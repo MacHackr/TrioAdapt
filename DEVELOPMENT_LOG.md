@@ -996,3 +996,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   über Modellzeit, Sensortiefs, Rettungen und Erkennung mit unveränderten
   Einzelprofilen. Die Effekte auf den Regler und auf die Rettungsregel
   werden getrennt und im Zusammenspiel betrachtet. Noch keine Messung.
+
+## 2026-12-26 23:38 · 75 · Zwei virtuelle Sensorpfade und unabhängige Rekonstruktion
+
+- Vollständige Zweitberechnung von TA‑06a in getrenntem Ordner.
+  Messpunktbeispiele, Einzelwerte und Gruppenberichte bytegleich.
+- TA‑06b erzeugt alle vier Zuordnungen je Störung und vergleicht die
+  zwei gemeinsamen Kanäle zusätzlich mit einem einzelnen Kanal. Separater
+  Pfad der Rettungsregel nur im Swift-Paket. Python prüft aus dem
+  interstitiellen Zustand sämtliche Messungen, Lücken und Rettungen.
+- Neun gezielte Swift- und 63 Python-Studientests bestanden. 895
+  App-Dateien statisch geprüft. Release SHA‑256
+  `2e525a7d8d687621879a71859ac422f4c89160233a696edc9dfc5e0c2fc54aa0`.
+  Die Serie aller 560 Fälle mit je 22 Verläufen, die Typprüfung und die
+  Kontrollwiederholung der älteren Läufe sind gestartet.

@@ -15,6 +15,8 @@ extension TrioAdapt {
         struct Sample: Sendable {
             let step: Int
             let sensor: Int?
+            let rescueSensor: Int?
+            let tissue: Double
             let plasma: Double
             let nadir: Double
             let truth: Perturbation
@@ -69,6 +71,11 @@ extension TrioAdapt {
         let profileAt: @Sendable(Double) -> BenchProfile
         let perturbationAt: @Sendable(Int) -> Perturbation
 
+        #if TRIO_ALGORITHM_PACKAGE
+            /// TA-06b diagnostic only. The app always uses a single synthetic channel.
+            var alternateRescueTape: [Stimulus]?
+        #endif
+
         /// One run owns the entire simulated world, including the controller and delivery state.
         /// The controller receives only an Observation. No future samples can be queried.
         func run<C: VirtualController>(
@@ -77,6 +84,11 @@ extension TrioAdapt {
             progress: ((Int) -> Void)? = nil
         ) throws -> [Sample] {
             guard (1 ... length).contains(steps), steps <= tape.count else { throw Metabolism.Failure.invalidInput }
+            #if TRIO_ALGORITHM_PACKAGE
+                if let alternateRescueTape, alternateRescueTape.count != tape.count {
+                    throw Metabolism.Failure.invalidInput
+                }
+            #endif
             var plant = initialPlant
             var pump = VirtualPump()
             var controller = initial
@@ -99,9 +111,21 @@ extension TrioAdapt {
                 let clock = startTime.addingTimeInterval(Double(step) * 300)
                 let signal = tape[step]
                 let before = plant.plasma
-                let raw = min(400, max(39, (plant.interstitial + signal.noise).rounded()))
+                let tissue = plant.interstitial
+                let raw = min(400, max(39, (tissue + signal.noise).rounded()))
                 let sensor = signal.missing ? nil : Int(raw)
-                lowStreak = (sensor ?? 400) < 65 ? lowStreak + 1 : 0
+                #if TRIO_ALGORITHM_PACKAGE
+                    let rescueSensor: Int?
+                    if let other = alternateRescueTape?[step] {
+                        let parallel = min(400, max(39, (tissue + other.noise).rounded()))
+                        rescueSensor = other.missing ? nil : Int(parallel)
+                    } else {
+                        rescueSensor = sensor
+                    }
+                #else
+                    let rescueSensor = sensor
+                #endif
+                lowStreak = (rescueSensor ?? 400) < 65 ? lowStreak + 1 : 0
                 var rescue = 0.0
                 if allowRescue, lowStreak >= 2, step - (lastRescue ?? -6) >= 6 {
                     rescue = 15
@@ -127,7 +151,8 @@ extension TrioAdapt {
                     nadir = min(nadir, plant.plasma)
                 }
                 samples.append(Sample(
-                    step: step, sensor: sensor, plasma: before, nadir: nadir, truth: truth, stimulus: signal,
+                    step: step, sensor: sensor, rescueSensor: rescueSensor, tissue: tissue,
+                    plasma: before, nadir: nadir, truth: truth, stimulus: signal,
                     review: event, scale: profile.scale, rescue: rescue, decision: decision, receipt: receipt
                 ))
                 if (step + 1).isMultiple(of: hour) || step + 1 == steps {

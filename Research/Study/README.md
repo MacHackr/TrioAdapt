@@ -226,3 +226,38 @@ für `checkpoint.py`. Erst die Serie `validation` und dann die Serie
 App-Projektionen `app_data.py --plan validation` bzw. `--plan cadence`
 umfassen zehn bzw. fünf rein virtuelle Original-Trio-Fälle je Profil.
 Letztere lassen Eingriffe nur bei Stunde 48 und 96 zu.
+
+## TA‑06 · Unsichere Messungen
+
+Die [Konstruktion gleicher Eingaben](AMBIGUITY.md) ist von der
+[getrennten Störung beider Messkanäle](SENSOR.md) unabhängig.
+Beide Aufbauten werden nur für das Studienprogramm kompiliert. Das
+iPhone verwendet im Modellversuch weiterhin eine gemeinsame Messquelle.
+
+```bash
+Research/swift.sh test --filter 'AmbiguityTests|SensorTrialTests'
+Research/swift.sh build -c release --product trio-study
+python3 Research/Study/ambiguity.py
+python3 Research/Study/sensor_runner.py --cache Research/.build/sensor-replication
+python3 Research/Study/sensor_runner.py --cache Research/.build/sensor-replication --cache-only
+```
+
+Der zweite Aufbau prüft nach jeder vollständig berechneten Kombination
+aus Regler, Profil, Startwert und Szenario alle 22 Verläufe und hält sie
+lokal in einem einzelnen komprimierten Eintrag fest. Bei einer
+Unterbrechung denselben Befehl für denselben Speicherordner wiederholen.
+Mit `--binary` lässt sich explizit die bisherige Kopie im Ordner wählen.
+`--plans primary`, `--plans transfer` und `--plans validation` beschränken
+die Messung auf eine der drei Gruppen. Die Ordneridentität erfordert
+denselben Programmstand, die unveränderte Fallmatrix und dieselben
+Dateien `SENSOR.md` und `sensor.py`. Veränderte Versuche in einem neuen
+Ordner durchführen.
+
+Das Einzelkommando `trio-study sensor adapt 3 4101 stable` gibt die
+ursprüngliche ungestörte CSV-Datei aus. Der getrennte Diagnosekanal liefert
+JSON mit den Messungen, Modellzuständen, Bedarfsfaktoren und simulierten
+Rettungen für jede vollständige Kombination. `sensor.py` rekonstruiert
+beide Messkanäle und die vollständige Folge der simulierten
+Kohlenhydratrettungen unabhängig in Python. Das Zusatzrauschen kann in
+einem oder in beiden Messkanälen liegen. Die Auswertung hinterlegt die
+Hashes beider Ausgaben, Zählwerte und Nenner je Verlauf.

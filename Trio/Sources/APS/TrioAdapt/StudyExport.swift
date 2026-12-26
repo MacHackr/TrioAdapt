@@ -12,6 +12,15 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "sensor" {
+                guard arguments.count == 5, let subject = Int(arguments[2]), let seed = UInt64(arguments[3]),
+                      let scenario = TrioAdapt.Scenario(rawValue: arguments[4]) else { throw Usage.parameters }
+                let result = try TrioAdapt.SensorTrial.run(arm: arguments[1], subject: subject, seed: seed, scenario: scenario)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                try FileHandle.standardError.write(contentsOf: encoder.encode(result.diagnostics))
+                return try export(result.samples)
+            }
             if arguments.first == "ambiguity" {
                 guard arguments.count == 5, let subject = Int(arguments[2]), let seed = UInt64(arguments[3]),
                       let scenario = TrioAdapt.Scenario(rawValue: arguments[4]) else { throw Usage.parameters }
