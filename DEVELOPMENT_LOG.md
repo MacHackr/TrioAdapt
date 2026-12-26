@@ -371,3 +371,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   `55880fd08abe563671c96da880f467df3b30e08aa8d82c3a1948d1b616f86da9`.
   Nächster Schritt ist der logarithmische Vergleich parallel zur
   unveränderten Hauptreferenz. Ergebnisse erst nach vollständiger Prüfung.
+
+## 2026-12-26 21:37 · 29 · Auswertung und Gegenprobe ohne Lernen
+
+- Exakte Falllisten, Zeitfenster, Reizgleichheit, Quoten und tägliche Summen
+  vor dem Paarvergleich geprüft. Strikte 14-teilige Regel ohne Toleranz.
+  Profilweises Resampling mit 10 000 Ziehungen. Für Entscheidungsgrößen
+  ganzzahlige Zeitschritte bzw. Brüche bis zur Intervallinterpolation.
+- 17 Python-Tests der Mess- und Suchwerkzeuge einschließlich Fehlerfällen,
+  Zensierung, Schwellen und Clusterbildung bestanden. 44 TrioAdapt-Tests
+  im Swift-Paket bestanden. 2 545 aggregierte Messgrößen aus Pilot gegen
+  Trio und vier vollständigen Plänen gegen die ausgeschaltete Lernfunktion.
+- Die kontrollierte Abschaltung zeigt eine TIR-Differenz von −3,49 Punkten
+  am Tag nach vorübergehendem Minderbedarf mit Lernen. Störungen durch
+  ungemeldete Mahlzeiten und Sensorversatz sind wesentliche Gegenbeispiele.
+  Die Hauptreferenz und die logarithmische Variante laufen weiter. Kein
+  Wechsel der festgelegten Fassung anhand dieser Daten.

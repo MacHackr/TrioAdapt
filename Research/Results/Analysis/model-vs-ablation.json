@@ -1,0 +1,226 @@
+{
+  "bootstrap": {
+    "method": "paired percentile linear",
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "gate": null,
+  "left": "adapt",
+  "plan": "model",
+  "right": "ablation",
+  "timing": [
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "quest",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "up",
+      "time": {
+        "ablation": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 0,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 16,
+            "events": 0,
+            "horizon_h": 144,
+            "median_responders": null,
+            "restricted_mean": 144.0
+          }
+        },
+        "adapt": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 2,
+            "by144": 16,
+            "by24": 12,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 18.5,
+            "restricted_mean": 19.375
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "noRescue",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "up",
+      "time": {
+        "ablation": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 0,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 16,
+            "events": 0,
+            "horizon_h": 144,
+            "median_responders": null,
+            "restricted_mean": 144.0
+          }
+        },
+        "adapt": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 2,
+            "by144": 16,
+            "by24": 11,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 20.5,
+            "restricted_mean": 21.3125
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "quest",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "down",
+      "time": {
+        "ablation": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 0,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 16,
+            "events": 0,
+            "horizon_h": 144,
+            "median_responders": null,
+            "restricted_mean": 144.0
+          }
+        },
+        "adapt": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 4,
+            "by144": 16,
+            "by24": 15,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 16.0,
+            "restricted_mean": 15.875
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "noRescue",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "down",
+      "time": {
+        "ablation": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 0,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 16,
+            "events": 0,
+            "horizon_h": 144,
+            "median_responders": null,
+            "restricted_mean": 144.0
+          }
+        },
+        "adapt": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 5,
+            "by144": 16,
+            "by24": 15,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 15.5,
+            "restricted_mean": 16.0
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "quest",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "stable",
+      "time": {
+        "ablation": {
+          "false_shifts": 0
+        },
+        "adapt": {
+          "false_shifts": 3
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "noRescue",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "stable",
+      "time": {
+        "ablation": {
+          "false_shifts": 0
+        },
+        "adapt": {
+          "false_shifts": 1
+        }
+      }
+    }
+  ]
+}

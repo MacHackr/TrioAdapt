@@ -57,3 +57,54 @@ Die Swift-Ereignisfolge erzeugt die beiden prädiktiven Arme frisch am
 Gerät. Ein lokaler Neulauf der Referenz kann von der archivierten
 Linux-Berechnung abweichen. Die App vergleicht dann die tatsächlich
 angezeigten Daten und kennzeichnet das Ergebnis.
+
+## Gepaarte Auswertung
+
+Python 3.12.14 und NumPy 2.3.5. Die Auswertung arbeitet direkt auf den
+gesicherten Falltabellen. Ein separater Zielordner erlaubt einen Vergleich
+mit bereits versionierten Ergebnissen.
+
+```bash
+python3 Research/Study/analyze.py pilot --against trio --output Research/.build/analysis
+for plan in primary stress settings model; do
+    python3 Research/Study/analyze.py "$plan" --against ablation --output Research/.build/analysis
+done
+# Nach Abschluss der jeweiligen Referenzserie
+python3 Research/Study/analyze.py primary --against trio --output Research/.build/analysis
+```
+
+- Jeder Vergleich benötigt exakt alle geplanten Fälle. Geprüft werden
+  u. a. Spalten, Reizgleichheit, ganzzahlige Zeitschritte je Glukosebereich,
+  Abdeckung, Tagesbilanz, Prüfereignisse und Zensierung. Eine korrekte
+  Prüfsummenform beweist für sich allein keine Herkunft. Eine Neuprüfung
+  der Rohwerte erfordert die vollständigen Simulationen.
+- Alle Tabellenwerte kommen zuerst vom Arm `left_arm` (Adapt) und dann vom
+  Arm `right_arm` (Vergleich). `difference` ist der Mittelwert der
+  paarweisen Differenzen links minus rechts. `lower/equal/higher` und
+  `profiles_*` zählen Paare und Profilmittel nach Vorzeichen. Größer
+  ist bei TIR günstig und bei TBR ungünstig. `min_case` und `max_case`
+  nennen je ein Extrembeispiel, bei Gleichstand das erste im Versuchsplan.
+- `lo` und `hi` sind deskriptive 2,5- und 97,5-Perzentile aus 10 000
+  Ziehungen mit Zurücklegen. PCG64, Start 20261226. Gleich viele virtuelle
+  Profile je Ziehung wie beobachtet, alle Startwerte des jeweiligen
+  Profils gemeinsam. Dieselbe Ziehungsmatrix für gleich große Gruppen.
+  Stützstellen linear interpoliert. Für die Entscheidungsgrößen wird
+  bis einschließlich Interpolation mit ganzzahligen Zählwerten und
+  Brüchen gerechnet. Kleine Profilzahlen, Mehrfachvergleiche und
+  modellbedingte Abhängigkeiten begrenzen jede Interpretation.
+- `any_edit`, `any_rescue`, `hit*`, `false_shift` und
+  `off_by_10pct_at_end` sind Anteile von 0 bis 1. `review_triggers`
+  umfasst Änderungen einschließlich gesperrter und begrenzter Anlässe.
+  `final_distance_from_baseline` bezeichnet den absoluten Abstand des
+  letzten Tagesmedians vom relativen Startniveau 1. Dieser Abstand misst
+  bei fortbestehender Änderung keinen Schätzfehler.
+- Die JSON-Dateien enthalten je Richtung 7 Einzelprüfungen für den
+  [Hauptentscheid](../PROTOCOL.md) sowie Erkennungszeiten bei festem
+  Profil. `median_responders` gilt ausschließlich für Fälle mit Treffer.
+  `restricted_mean` zählt alle Fälle bis zum Ende des jeweiligen Fensters.
+  Bei einem Impuls werden Rückkehrzeiten für alle Fälle und für die
+  Teilgruppe mit rechtzeitiger Reaktion getrennt angegeben. Eine schnelle
+  Rückkehr kann auch bedeuten, dass der Regler vorher kaum reagiert hat.
+  Beim Richtungswechsel bezieht sich die Erkennung auf die ersten 72 h.
+  Bei lokaler Wirkänderung kann ein Ausschlag des globalen Faktors
+  teilweise berechtigt sein. Nur bei `stable` wird er als Fehlreaktion gezählt.

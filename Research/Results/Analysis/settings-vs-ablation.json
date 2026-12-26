@@ -1,0 +1,13 @@
+{
+  "bootstrap": {
+    "method": "paired percentile linear",
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "gate": null,
+  "left": "adapt",
+  "plan": "settings",
+  "right": "ablation",
+  "timing": []
+}
