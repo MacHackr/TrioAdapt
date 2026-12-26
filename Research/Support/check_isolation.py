@@ -34,7 +34,7 @@ def check():
                 if match := re.search(pattern, text):
                     failures.append(f"{path}: review pump command at offset {match.start()}")
             if (SOURCES / "APS/TrioAdapt") in path.parents:
-                if re.search(r"\bimport\s+(?!Foundation\b)", text):
+                if re.search(r"\bimport\s+(?!(?:Foundation|Observation)\b)", text):
                     failures.append(f"{path}: unexpected import")
                 for word in BOUNDARY:
                     if re.search(r"\b" + word + r"\b", text):

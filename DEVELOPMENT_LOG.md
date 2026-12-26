@@ -309,3 +309,13 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   laufend berechneten Arme kommen vor der Referenzkopie an.
 - Nach Abschluss der vollen Hauptserie alle Blöcke gegen die Hashwerte
   der Referenz prüfen. Nächster Schritt ist die Einbettung in Home.
+
+## 2026-12-26 21:19 · 24 · Lebenszyklus des interaktiven Vergleichs
+
+- Gemeinsames mit Observation beobachtbares Modell für die Ansicht.
+  Wechselt der Fall, kann ein alter Bericht den neuen nicht ersetzen.
+  Lokale und gespeicherte Referenzen werden getrennt gekennzeichnet.
+- Zwei weitere Swift-Tests bestanden. Auswahl während eines laufenden
+  Versuchs geändert, Abbruch der Referenz geprüft und ungültiges Profil
+  ohne Veröffentlichung von Teilwerten verworfen. Die Schicht verwendet
+  Foundation und Observation, ohne Zugriff auf Geräte oder Nutzerdaten.
