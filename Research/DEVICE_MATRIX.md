@@ -1,0 +1,91 @@
+# Gerätepfade und Abnahme am isolierten Prüfstand
+
+**Status am 26. Dezember 2026** · Quellcode der im Repository festgelegten
+Treiberstände untersucht. Kein Apple-Build, keine Geräte- oder Funkprüfung
+durch diese Untersuchung. Kein Einsatz am Menschen, kein Insulin, keine
+Infusionsverbindung oder benutzte Therapiehardware. Nur geeignete dedizierte
+Laborhardware und synthetische Quellen. Falls eine Einrichtung ohne Körper,
+Insulin oder eine Änderung des Gerätezustands nicht möglich ist, entfällt
+die betreffende Prüfung. Keine Umgehung von Gerätefunktionen.
+
+## Welche Rückmeldung kann eintreffen?
+
+Grundlage sind [Trio-Gerätekatalog](../Trio/Sources/APS/Devices/DeviceCatalog.swift),
+die in diesem Branch unveränderten Submodule und die jeweilige Funktion
+`ensureCurrentPumpData(completion:)`. Alle Zeitangaben betreffen interne
+Abrufentscheidungen der Treiber. Sie sind keine zugesicherten Intervalle.
+Ein echter Gerätetest bleibt bei **jeder** Zeile offen.
+
+| Adapter im Trio-Target | Beobachtung im Quellcode | Konsequenz für die Zeitprüfung |
+|---|---|---|
+| MockKit · MockPumpManager | Rückmeldung über die Hauptwarteschlange. Im Fehlerfall kann der letzte Zeitstempel stehen bleiben. | Auch einen erfolgreichen Rückruf mit altem Zeitstempel zurückweisen. |
+| OmnipodKit · OmniPumpManager | `OmniPumpManagerState.isPumpDataStale` prüft auf mehr als sechs Minuten. Ohne aktiven Pod oder bei aktuellem Zwischenspeicher kann der alte Zeitstempel zurückkommen. | Ein weiterer Takt nach fünf Minuten kann scheitern, obwohl der Rückruf eintrifft. |
+| MinimedKit · MinimedPumpManager | Vier Minuten Toleranz, mit passivem Empfang sechs Minuten. Auch empfangene Statusmeldungen fließen in die Entscheidung ein. | Zeitpunkt für jeden Takt prüfen. Keine frische Messung aus der Verbindungsanzeige ableiten. |
+| MedtrumKit · MedtrumPumpManager | Bei frischem Status oder fehlender Aktivierung kann `nil` folgen. Reguläre Altersgrenze 4,5 Minuten, gesonderter Pfad kurz nach Aktivierung. | Fehlende Synchronisierung ist ein Abbruchgrund. |
+| DanaKit · DanaKitPumpManager | Bei höchstens vier Minuten Alter oder in bestimmten Gerätephasen wird direkt das Datum des letzten Status zurückgegeben. | Auch eine synchrone Rückgabe kann für das aktuelle Signal zu alt sein. |
+| TandemKit · TandemPumpManager | Unter 4,5 Minuten bei bestehender Verbindung kann die letzte Abstimmung übernommen werden. Laufende Abfragen können denselben Rückrufwert teilen. | Mehrere Antworten erzeugen keine zusätzlichen Takte. |
+
+TrioAdapt plant keine zusätzlichen Funkabfragen ein. Nach dem Rückruf
+erfolgt die Prüfung von Manageridentität und stabilem Status asynchron auf
+der vorhandenen Gerätewarteschlange. So führt die Rückgabe des Treibers
+keine verschachtelte Statusabfrage im selben Aufrufstapel aus. Ein vor
+dem Start oder für einen alten Messpunkt ausgegebener Prüfbeleg ist ungültig.
+Der Zeitstempel der Abfrage wird niemals durch die Systemzeit ersetzt.
+
+Die Anzeige trennt fehlende, ungültige, zukünftige, wiederholte, überalterte,
+vor dem Messpunkt liegende und nicht eindeutige Rückmeldungen. Die
+Zeitdifferenz ist der Synchronisationszeitpunkt laut Treiber **minus**
+Zeitstempel der Sensormessung. Ein negativer Wert belegt eine frühere
+Synchronisation. Die Anzeige lässt Differenzen von über einer Stunde weg,
+um Platzhalterdaten nicht als sinnvolle Laufzeiten auszugeben. Die interne
+Latenz misst dagegen die Zeit zwischen Eingang in den Prüfstand und
+Verbrauch durch den APS-Takt.
+
+## Lokale Sensorpfade
+
+Der Gerätekatalog umfasst LibreTransmitter, LibreLoop, G6SensorKit,
+G7SensorKit, AccuChekKit, EversenseKit und SyaiKit. Für diese Adapter
+nimmt `PluginSource` nur Daten des aktuell zugeordneten Managers entgegen.
+Die lokale Trio-Simulation ist ein weiterer zulässiger Pfad. Aus der
+Verfügbarkeit eines Eintrags im Katalog folgt **keine** Bestätigung, dass
+der betreffende Treiber kontaktlose synthetische Laborsignale unterstützt.
+Benötigt ein Gerät einen tatsächlichen Träger, ist es für den Versuch
+ausgeschlossen. Der Simulator bleibt die reproduzierbare Alternative.
+
+- Sensor- und Senderwechsel können dieselbe Managerinstanz weiterverwenden.
+  Start- oder Endereignisse beenden deshalb die Zeitmessung. Das gilt auch
+  bei rückwirkenden, nicht sicher zuordenbaren Ereignissen.
+- Bei Kalibrierung, gemischten Daten mit manuellen oder nur für die Anzeige
+  vorgesehenen Werten, Aufwärmphase, Sensorfehler oder einem unbekannten
+  Ereignis beendet der Prüfstand die Sitzung. Die reguläre Speicherung in
+  Trio hat einen eigenen Zweck und kann dennoch erfolgen.
+- Aus der normalen Verarbeitung in Trio gelangt der jüngste neue, erfolgreich
+  gespeicherte SGV-Wert vor eventueller Glättung in die Zeitprüfung. Eine
+  lokale Überkalibrierung kann diesen Wert schon verändert haben. Ausschließlich
+  ein frisches, separates Laborprofil ohne Kalibrierungen verwenden.
+- Nightscout und xDrip liefern keinen Prüftakt. Auf dem Testgerät dürfen
+  keine Konten, externen Datenquellen oder persönlichen Gesundheitsdaten
+  eingerichtet sein. Das Plugin-Etikett ist kein Netzwerknachweis.
+
+## Abnahmefolge ohne Abgabebefehle
+
+Vor dem ersten Gerätetest den [Apple-Test](BENCH.md#prüfung-auf-einem-apple-rechner)
+ausführen und die signierten Berechtigungen sowie die Trennung von
+Produktivgeräten unabhängig prüfen. In jeder Stufe zuerst die
+Simulatoren verwenden. Bei einem Fehler endet die Stufe. Die regulären
+Trio- und Treibermenüs gehören ausdrücklich nicht zur Befehlssperre des
+Prüfmodells. Ein eigenständiges Labor muss jeglichen Funkverkehr beobachten.
+
+| Stufe | Erwartung | Negativkontrolle |
+|---|---|---|
+| A · interner Vergleich | Synthetischer Lauf ohne Gerätekopplung. Kein Treiberaufruf aus der virtuellen Planung. | Schließen der Ansicht beendet den laufenden Versuch. |
+| B · beide Simulatoren | Neue Messung, aktueller Status und APS-Takt erzeugen eine Zählung. | Wiederholung, Sitzungswechsel oder verspätete Antwort zählen nicht erneut. |
+| C · ein lokaler Testadapter | Ausschließlich Timingdaten sichtbar. Keine Modellentscheidung gelangt zum Adapter. | Entzug der Verfügbarkeit unterbricht die Sitzung. Keine Wiederaufnahme im Hintergrund. |
+| D · zwei isolierte Testadapter | Pro anerkanntem Messpunkt höchstens ein Takt. Alle Antwortzeiten über die jeweilige Treiberstrecke nachvollziehbar. | Ein veralteter Status muss zum beschriebenen Abbruch führen. Ein abgebrochener Versuch ist kein Nachweis dauerhafter Kompatibilität. |
+
+Für jeden Versuch getrennt dokumentieren, welche Softwareversion, generische
+Treiberfamilien, Prüfart und Anzahl der angenommenen bzw. ausgelassenen
+Takte vorlagen. Keine Seriennummern, Glukoseverläufe, Geräteschlüssel
+oder personenbezogenen Daten ins Repository übernehmen. Abbruchgrund und
+Grenzen gehören zum Ergebnis. Ein akzeptierter Takt belegt weder eine
+Abgabe noch die physische Sicherheit der gesamten Gerätekette.

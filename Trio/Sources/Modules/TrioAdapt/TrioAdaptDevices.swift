@@ -75,6 +75,9 @@ struct AdaptDeviceView: View {
                         configuration(devices, active: state.active)
                         timing(state, ready: devices.ready)
                     }
+                    .onChange(of: devices.ready, initial: true) { _, ready in
+                        if !ready { runtime.stop(.unavailable) }
+                    }
                 }
             }
         }
@@ -137,6 +140,17 @@ struct AdaptDeviceView: View {
             if let cause = state.fault {
                 Text(reason(cause)).foregroundStyle(.secondary)
             }
+            if let result = state.confirmation {
+                Text(confirmation(result))
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            if let offset = state.syncOffset {
+                LabeledContent(
+                    "Pumpenzeit relativ zum Sensor",
+                    value: offset.formatted(.number.precision(.fractionLength(1))) + " s"
+                )
+            }
             LabeledContent("Verarbeitete Takte", value: String(state.ticks))
             LabeledContent("Davon mit Wartephase", value: String(state.waiting))
             LabeledContent("Übersprungene Werte", value: String(state.ignored))
@@ -183,6 +197,19 @@ struct AdaptDeviceView: View {
         case .awaitingLoop: return "Warte auf APS-Takt"
         case .running: return "Letzter Takt verarbeitet"
         case .stopped: return "Sitzung unterbrochen"
+        }
+    }
+
+    private func confirmation(_ result: Link.Confirmation) -> String {
+        switch result {
+        case .current: return "Synchronisierung liegt im Messfenster."
+        case .uncertain: return "Kein eindeutiger, stabiler Pumpenstatus."
+        case .missing: return "Der Treiber lieferte keinen Zeitstempel."
+        case .invalid: return "Der Zeitstempel ist ungültig."
+        case .future: return "Die Synchronisierung liegt in der Zukunft."
+        case .repeated: return "Der Treiber meldet keine neuere Synchronisierung als im letzten Takt."
+        case .cached: return "Die letzte Synchronisierung liegt vor der Sensormessung."
+        case .tooOld: return "Die letzte Synchronisierung ist mehr als zwei Minuten alt."
         }
     }
 

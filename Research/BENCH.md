@@ -87,6 +87,10 @@ laufenden Original-Trio ausgeführt.
 
 ## Anschlusspunkte
 
+Die [Gerätematrix und Abnahmefolge](DEVICE_MATRIX.md) beschreibt die
+Treiber des aktuellen Trio-Katalogs einschließlich ihrer unterschiedlichen
+Zwischenspeicher und der Grenzen bei kontaktlosen Laborsignalen.
+
 | Stelle im vorhandenen Trio | Ereignis für den Prüfstand | Abbruch oder Ausschluss |
 |---|---|---|
 | `PluginSource` | Rückruf des aktuellen lokalen CGM-Managers | Alter Manager, fehlerhafte Sitzung, Aufwärmphase, unzuverlässiger Wert |

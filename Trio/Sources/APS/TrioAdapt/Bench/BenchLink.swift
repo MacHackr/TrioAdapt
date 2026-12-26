@@ -7,8 +7,27 @@ extension TrioAdapt {
         enum Source: Sendable { case simulator, plugin }
         enum Endpoint: Sendable { case simulator, device }
         enum Phase: Sendable { case off, sensor, refresh, awaitingLoop, running, stopped }
+        enum Confirmation: Sendable {
+            case current
+            case uncertain
+            case missing
+            case invalid
+            case future
+            case repeated
+            case cached
+            case tooOld
+        }
+
         enum Fault: Error, Sendable {
-            case changed, clock, sensor, expired, missingPump, pump, unavailable, interrupted, model
+            case changed
+            case clock
+            case sensor
+            case expired
+            case missingPump
+            case pump
+            case unavailable
+            case interrupted
+            case model
         }
 
         /// Deliberately excludes glucose, dosing, model estimates, settings and device IDs.
@@ -20,6 +39,8 @@ extension TrioAdapt {
             fileprivate(set) var ticks = 0
             fileprivate(set) var waiting = 0
             fileprivate(set) var ignored = 0
+            fileprivate(set) var confirmation: Confirmation?
+            fileprivate(set) var syncOffset: TimeInterval?
             fileprivate(set) var latency: TimeInterval?
             fileprivate(set) var lastTick: Date?
 
@@ -138,6 +159,8 @@ extension TrioAdapt {
             frame = Frame(time: measured, value: value, received: now)
             lastSensor = measured
             status.sensor = token.source
+            status.confirmation = nil
+            status.syncOffset = nil
             status.phase = .refresh
         }
 
@@ -158,10 +181,29 @@ extension TrioAdapt {
             expire(at: now)
             guard status.active, let frame else { return }
             guard status.pump == nil || status.pump == endpoint else { return stop(.changed) }
-            guard reliable, let synchronized, synchronized.timeIntervalSince1970.isFinite,
-                  synchronized >= frame.time, synchronized <= now, synchronized > (lastSync ?? .distantPast),
-                  now.timeIntervalSince(synchronized) <= Self.maxAge
-            else { return stop(.pump) }
+            if let synchronized, abs(synchronized.timeIntervalSince(frame.time)) <= 3600 {
+                status.syncOffset = synchronized.timeIntervalSince(frame.time)
+            }
+            if !reliable {
+                status.confirmation = .uncertain
+            } else if let synchronized {
+                if !synchronized.timeIntervalSince1970.isFinite {
+                    status.confirmation = .invalid
+                } else if synchronized > now {
+                    status.confirmation = .future
+                } else if synchronized <= (lastSync ?? .distantPast) {
+                    status.confirmation = .repeated
+                } else if now.timeIntervalSince(synchronized) > Self.maxAge {
+                    status.confirmation = .tooOld
+                } else if synchronized < frame.time {
+                    status.confirmation = .cached
+                } else {
+                    status.confirmation = .current
+                }
+            } else {
+                status.confirmation = .missing
+            }
+            guard status.confirmation == .current, let synchronized else { return stop(.pump) }
             status.pump = endpoint
             lastSync = synchronized
             pending = nil

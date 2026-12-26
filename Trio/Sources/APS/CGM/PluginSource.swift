@@ -173,7 +173,11 @@ extension PluginSource: CGMManagerDelegate {
             switch readingResult {
             case .unreliableData, .error:
                 TrioAdapt.BenchRuntime.shared.stop(.sensor)
-            case .noData, .newData:
+            case let .newData(samples):
+                if samples.contains(where: { $0.wasUserEntered || $0.isDisplayOnly }) {
+                    TrioAdapt.BenchRuntime.shared.stop(.sensor)
+                }
+            case .noData:
                 break
             }
 
@@ -190,9 +194,13 @@ extension PluginSource: CGMManagerDelegate {
         }
     }
 
-    func cgmManager(_: LoopKit.CGMManager, hasNew events: [LoopKit.PersistedCgmEvent]) {
+    func cgmManager(_ manager: LoopKit.CGMManager, hasNew events: [LoopKit.PersistedCgmEvent]) {
         processQueue.async { [weak self] in
-            guard let self = self else { return }
+            guard let self,
+                  let activeSource = self.glucoseManager?.glucoseSource as? PluginSource,
+                  activeSource === self,
+                  self.cgmManager === manager, self.glucoseManager?.cgmManager === manager
+            else { return }
 
             dispatchPrecondition(condition: .onQueue(self.processQueue))
 
@@ -201,6 +209,16 @@ extension PluginSource: CGMManagerDelegate {
             events.forEach { event in
                 debug(.cgm, "CGM event \(event.type) at \(event.date)")
 
+                // A new physical sensor can reuse the same manager. A replayed lifecycle
+                // event is ambiguous too, so require a new, explicit timing session.
+                if event.type == .sensorStart || event.type == .sensorEnd ||
+                    event.type == .transmitterStart || event.type == .transmitterEnd
+                {
+                    TrioAdapt.BenchRuntime.shared.stop(.changed)
+                } else {
+                    // This includes calibration, sensor issues and future unclassified events.
+                    TrioAdapt.BenchRuntime.shared.stop(.sensor)
+                }
                 if event.type == .sensorStart {
                     info(.cgm, "Sensor started")
                     self.glucoseManager?.removeCalibrations()

@@ -313,14 +313,18 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
         processQueue.safeSync {
             let ticket = TrioAdapt.BenchRuntime.shared.request()
             pumpManager.ensureCurrentPumpData { [weak self, weak pumpManager] lastSync in
-                guard let self, let pumpManager, self.pumpManager === pumpManager else { return }
-                if let ticket {
-                    TrioAdapt.BenchRuntime.shared.confirm(
-                        ticket, endpoint: pumpManager is MockPumpManager ? .simulator : .device,
-                        synchronized: lastSync, reliable: Self.eligibleForBench(pumpManager.status)
-                    )
+                // A cached result can arrive inline. Other drivers finish on their own
+                // serial queue. Never synchronously ask the driver for status on that stack.
+                self?.processQueue.async { [weak self, weak pumpManager] in
+                    guard let self, let pumpManager, self.pumpManager === pumpManager else { return }
+                    if let ticket {
+                        TrioAdapt.BenchRuntime.shared.confirm(
+                            ticket, endpoint: pumpManager is MockPumpManager ? .simulator : .device,
+                            synchronized: lastSync, reliable: Self.eligibleForBench(pumpManager.status)
+                        )
+                    }
+                    self.updateUpdateFinished(true)
                 }
-                self.updateUpdateFinished(true)
             }
         }
     }

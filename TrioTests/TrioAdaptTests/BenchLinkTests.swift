@@ -2,8 +2,7 @@ import Foundation
 import Testing
 @testable import Trio
 
-@Suite("TrioAdapt · Isolated device timing")
-struct BenchLinkTests {
+@Suite("TrioAdapt · Isolated device timing") struct BenchLinkTests {
     typealias Link = TrioAdapt.BenchLink
     let zero = Date(timeIntervalSince1970: 1_767_220_000)
 
@@ -16,8 +15,7 @@ struct BenchLinkTests {
         return try #require(request)
     }
 
-    @Test("A full callback sequence admits exactly one virtual step")
-    func sequence() throws {
+    @Test("A full callback sequence admits exactly one virtual step")  func sequence() throws {
         var link = Link()
         #expect(link.intake(from: .plugin) == nil)
         #expect(link.request(at: zero) == nil)
@@ -42,8 +40,7 @@ struct BenchLinkTests {
         #expect(link.status == Link.Status())
     }
 
-    @Test("Stale callbacks and replays cannot cross restarts")
-    func restart() throws {
+    @Test("Stale callbacks and replays cannot cross restarts")  func restart() throws {
         var link = Link()
         link.begin(at: zero)
         let oldIntake = try #require(link.intake(from: .plugin))
@@ -69,22 +66,68 @@ struct BenchLinkTests {
         #expect(link.request(at: at(270)) == nil)
     }
 
-    @Test("Missing, old, uncertain or future pump responses invalidate the entire session")
-    func untrustedPump() throws {
-        for (sync, valid) in [(nil as Double?, true), (9, true), (13, true), (11, false)] {
+    @Test("Missing, old, uncertain or future pump responses invalidate the entire session")  func untrustedPump() throws {
+        let cases: [(Double?, Bool, Link.Confirmation)] = [
+            (nil, true, .missing), (9, true, .cached), (13, true, .future),
+            (11, false, .uncertain), (-290, true, .tooOld), (.nan, true, .invalid)
+        ]
+        for (sync, valid, result) in cases {
             var link = Link()
             link.begin(at: zero)
             let ticket = try staged(&link, offset: 10)
             link.confirm(ticket, endpoint: .device, synchronized: sync.map(at), reliable: valid, now: at(12))
             link.advance(at: at(14))
             #expect(link.status.fault == .pump)
+            #expect(link.status.confirmation == result)
             #expect(link.intake(from: .plugin) == nil)
             #expect(link.status.ticks == 0)
         }
     }
 
-    @Test("A time jump, bad sample, missing refresh or changed driver disarms the session")
-    func invalidation() throws {
+    @Test("A six-minute driver cache cannot stand in for the second five-minute measurement")  func cachedReport() throws {
+        var link = Link()
+        link.begin(at: zero)
+        let first = try staged(&link, offset: 0)
+        link.confirm(first, endpoint: .device, synchronized: at(1), reliable: true, now: at(2))
+        link.advance(at: at(2))
+        #expect(link.status.confirmation == .current)
+        #expect(link.status.syncOffset == 1)
+        let second = try staged(&link, offset: 300)
+        #expect(link.status.confirmation == nil)
+        #expect(link.status.syncOffset == nil)
+        link.confirm(second, endpoint: .device, synchronized: at(1), reliable: true, now: at(302))
+        link.advance(at: at(303))
+        #expect(link.status.ticks == 1)
+        #expect(link.status.confirmation == .repeated)
+        #expect(link.status.syncOffset == -299)
+        #expect(link.status.fault == .pump)
+        link.begin(at: at(305))
+        #expect(link.status.confirmation == nil)
+        #expect(link.status.syncOffset == nil)
+    }
+
+    @Test("A one-minute signal with small jitter yields only five-minute steps")  func fastSensor() throws {
+        var link = Link()
+        link.begin(at: zero)
+        let sensor = try #require(link.intake(from: .plugin))
+        for minute in 0 ..< 1440 {
+            let time = Double(minute * 60 + (minute % 7))
+            link.receive(sensor, value: 110, measured: at(time), now: at(time + 1))
+            if minute.isMultiple(of: 5) {
+                let request = link.request(at: at(time + 1))
+                let ticket = try #require(request)
+                link.confirm(ticket, endpoint: .device, synchronized: at(time + 2), reliable: true, now: at(time + 3))
+                link.advance(at: at(time + 4))
+            } else {
+                #expect(link.request(at: at(time + 2)) == nil)
+            }
+        }
+        #expect(link.status.ticks == 288)
+        #expect(link.status.ignored == 1152)
+        #expect(link.status.phase == .running)
+    }
+
+    @Test("A time jump, bad sample, missing refresh or changed driver disarms the session")  func invalidation() throws {
         var link = Link()
         for (time, value, fault) in [(5.0, 100, Link.Fault.clock), (0, 500, .sensor), (0, 1, .sensor)] {
             link.begin(at: zero)
@@ -110,8 +153,7 @@ struct BenchLinkTests {
         #expect(link.status.fault == .expired)
     }
 
-    @Test("Concurrent retries can consume a token only once")
-    func concurrent() throws {
+    @Test("Concurrent retries can consume a token only once")  func concurrent() throws {
         let runtime = TrioAdapt.BenchRuntime()
         runtime.begin()
         let input = try #require(runtime.intake(from: .plugin))

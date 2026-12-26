@@ -606,3 +606,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Ereignisprüfsummen und Ergebnisse erneut geprüft.
 - Der Referenzlauf setzt mit Profil 005 fort. Die dynamische Trio-Variante
   ist ein getrennter Versuch und bleibt von diesem Ergebnis ausgeschlossen.
+
+## 2026-12-26 22:24 · 46 · Rückrufe im Geräteprüfstand absichern
+
+- Unterschiede bei synchronen Rückgaben und Zwischenspeichern der sechs
+  Pumpenmanager im Gerätekatalog untersucht. Asynchrone Statusprüfung nach
+  dem Rückruf, getrennte Abbruchgründe und Zeitdifferenz in der iPhone-Ansicht.
+  Unveränderte Schranken für Aktualität. Keine zusätzlichen Treiberaufrufe.
+- Sensortausch bei gleicher Managerinstanz, unsichere Datenpakete, Ereignisse
+  und Verfügbarkeitsverlust beenden den Test. Abnahmematrix und Grenzen in
+  `Research/DEVICE_MATRIX.md` ergänzt.
+- Sieben Swift-Tests bestanden, darunter 1.440 Minutensignale mit 288 Takten
+  und eine Sechs-Minuten-Zwischenspeicherung. Einen unzulässigen mutierenden
+  Aufruf in einem Swift-Testmakro in eine lokale Variable aufgelöst.
+  App-Dateien geparst, statische Prüfung von 886 Swift-Dateien und zwei
+  Support-Tests bestanden. Kein Xcode- oder Gerätebefund.
