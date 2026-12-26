@@ -287,3 +287,12 @@ oder Ausschlag bei stabilem Bedarf werden in Prozentpunkten verglichen.
 Die übrigen Größen behalten ihre Einheit pro sechstägigem Verlauf.
 Für den Reglerkanal beziehen sich die Anteile ausschließlich auf die
 vorhandenen Messungen, für das Modell stets auf alle 1.728 Takte.
+
+Für die explorative [zeitliche Zuordnung von Tiefs](MEAL_TIMING.md)
+nach früheren Meldungen müssen die Trace-Ordner aus `confirm`,
+`transfer`, `retrospective` und `validation` noch vorliegen. Die
+Eingabe `--cache` bezeichnet den gemeinsamen übergeordneten Ordner.
+`python3 Research/Study/meal_timing.py` prüft die Rohdaten gegen ihre
+gesicherten Hashes, rekonstruiert alle acht Zeitanteile und zählt
+die Rettungen erneut. `--trio --plans primary` erzeugt entsprechend nur
+die vollständige ursprüngliche Referenzserie dieser Gruppe.

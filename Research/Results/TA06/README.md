@@ -90,3 +90,53 @@ Die Antwort auf einen niedrigen Sensorwert wurde nicht verändert.
 - Diese Teilstudie quantifiziert die Mehrdeutigkeit für die tatsächlich
   verwendeten virtuellen Eingaben zweier TrioAdapt-Varianten. Sie liefert
   keinen direkten Vergleich mit dem ursprünglichen Trio.
+
+## TA‑06c · Die Tiefs liegen je nach Modell in anderen Zeitfenstern
+
+[Auswertungsplan](../../Study/MEAL_TIMING.md) ·
+[Quellcode](../../Study/meal_timing.py) · 560 vollständige,
+bereits gesicherte Verläufe der beiden prädiktiven Verfahren mit festem
+Profil. Die Zuordnung verwendet nur frühere Mahlzeitenmeldungen.
+Die Tabelle zeigt **dauerhaft sinkenden Bedarf** bei der Kombination.
+Ein Takt entspricht fünf Minuten.
+
+| Modell und Gruppe | Abstand zur letzten Meldung | Anteil der Zeit | Takte unter 70 | Anteil aller Takte unter 70 | Unter 70 innerhalb des Fensters | Rettungen |
+|---|---|---:|---:|---:|---:|---:|
+| simglucose 003–010 | 185–300 min | 24,63 % | 10 | 3,61 % | 0,07 % | 1 |
+| simglucose 003–010 | >300 min | 37,87 % | 258 | 93,14 % | 1,23 % | 23 |
+| Hovorka 101–108 | 185–300 min | 24,76 % | 706 | 75,27 % | 10,31 % | 87 |
+| Hovorka 101–108 | >300 min | 37,72 % | 29 | 3,09 % | 0,28 % | 0 |
+| Hovorka 201–208 | 185–300 min | 24,69 % | 356 | 80,54 % | 10,43 % | 45 |
+| Hovorka 201–208 | >300 min | 37,68 % | 18 | 4,07 % | 0,35 % | 2 |
+
+Die Anteile beziehen sich auf alle vier Fenster einschließlich der
+ersten drei Stunden. Von 1 bis 3 Stunden nach einer Meldung liegen bei
+Hovorka 201–208 weitere neun Rettungen. Bei simglucose liegen dort
+nur eine Rettung und 3,25 % aller Takte unter 70.
+
+Auch die modellinterne Glukose unterscheidet sich deutlich. In den
+beiden gezeigten Zeitfenstern gibt es bei simglucose zwei bzw. 208 Takte
+unter 70, bei Hovorka 201–208 dagegen 311 bzw. null. Der erste
+Reglerentwurf liefert dasselbe qualitative Muster. Bei ihm liegen
+4,14 %, 78,28 % bzw. 79,45 % der Sensortakte unter 70 im Fenster
+185–300 Minuten.
+
+Die fest vorgegebene einmalige Mahlzeiteneingabe ist damit ein
+plausibler Gegenstand eines neuen Experiments. Ein pauschaler Eingriff
+in diesem Fenster würde jedoch im ersten Modell den Großteil der
+beobachteten Tiefs verfehlen. Ohne Gegenversuch lässt sich keine
+Ursache zuschreiben. Simulierte und tatsächliche Physiologie sind
+verschieden, die Modellgruppen dürfen nicht zu einem Mittelwert
+vermischt werden.
+
+| Gruppe | Vier Zählfenster je Verlauf | Zusammenfassung aller fünf Szenarien |
+|---|---|---|
+| 003–010 | [320 Läufe](meal-primary-predictive.csv) | [Zeitfenster](meal-primary-predictive-windows.csv) |
+| 101–108 | [160 Läufe](meal-transfer-predictive.csv) | [Zeitfenster](meal-transfer-predictive-windows.csv) |
+| 201–208 | [80 Läufe](meal-validation-predictive.csv) | [Zeitfenster](meal-validation-predictive-windows.csv) |
+
+`*_pct` ist der Prozentwert innerhalb des Zeitfensters.
+`*_share` ist der Anteil des Zeitfensters an allen Takten bzw.
+Ereignissen der entsprechenden Spalte. Bei leerem Nenner bleibt der
+Wert leer. Die vollständigen Referenzläufe werden je Population
+getrennt ergänzt.

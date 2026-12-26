@@ -1034,3 +1034,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Aus zeitlicher Nähe soll kein kausaler Effekt abgeleitet werden.
 - Reiner Versuchsplan. Als Nächstes die Summen der disjunkten Zeitfenster
   gegen sämtliche vorhandenen Kernergebnisse prüfen.
+
+## 2026-12-26 23:47 · 78 · Zeitliche Zuordnung von 967.680 Takten
+
+- In 560 vollständigen prädiktiven Verläufen die Hashes, alle acht
+  Sensor- und Modellzeitanteile und sämtliche Rettungen bestätigt.
+  Kontrollfälle zum Grenzzeitpunkt, zu fehlenden Werten und leeren
+  Ereignismengen. 69 Python-Studientests bestanden.
+- Bei dauerhaftem Abfall liegen im kombinierten Hovorka-Versuch
+  75,27 bzw. 80,54 % aller Sensorwerte unter 70 zwischen 185 und
+  300 Minuten nach einer Meldung. Bei simglucose nur 3,61 %.
+  Dies betrifft rund ein Viertel der beobachteten Zeit.
+- Ein Mechanismus muss sich auch im jeweils anderen Modell bewähren.
+  Die vollständigen Trio-Auswertungen je Gruppe erst nach deren Abschluss
+  ergänzen. Nächster Schritt ist der Entwurf eines gesonderten Versuchs.
