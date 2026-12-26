@@ -109,3 +109,22 @@ Dienste oder Treiber. Nur synthetische Signale auf einem getrennten
 Prüfgerät verwenden, ohne Cloud-Konten, Fernsteuerung, Health-Daten oder
 eine Verbindung zu Therapiehardware. Das Labor muss die Netz- und
 Funkumgebung unabhängig absichern.
+
+## Prüfung auf einem Apple-Rechner
+
+Basis ist das bestehende `Trio.xcworkspace`. Für die Tests die festgelegten
+Submodule und Swift-Pakete, Xcode 27 und einen iOS-27-Simulator verwenden.
+Eine abweichende Simulatorauswahl kann über `DESTINATION` angegeben werden.
+
+```bash
+git submodule update --init --recursive
+Research/Support/apple.sh simulator
+Research/Support/apple.sh device
+```
+
+Der erste Lauf baut den Testhost, wählt die TrioAdapt-Suites aus, verlangt
+mindestens 30 bestandene Tests ohne Fehler und erhält das XCResult lokal.
+Der zweite erstellt einen unsignierten Build für ein generisches iPhone.
+Beide legen einen eigenen Build-Ordner im temporären Verzeichnis an.
+Kein Upload, keine Provisionierung und keine Installation auf ein Gerät.
+Ein erfolgreicher Simulatorlauf ist kein physischer Prüfstandslauf.

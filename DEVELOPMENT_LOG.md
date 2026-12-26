@@ -253,3 +253,12 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   MockPumpManager erfolgreich geparst. Keine Ausführung der iOS-Dienste
   unter Linux. Nächste Schritte sind ein ausführbarer iOS-Buildcheck und
   die native Oberfläche für die virtuellen Paare und den Zeittest.
+
+## 2026-12-26 21:09 · 19 · Reproduzierbare iOS-Buildprüfung
+
+- `Research/Support/apple.sh` verwendet das originale Workspace und
+  die Schemes Trio und Trio Tests. Getrennte generische Geräteprüfung
+  und ad hoc signierter Simulator. Keine Teamdaten oder Verteilung.
+- Bash-Syntax geprüft, aktuell zwölf iOS-Suites ausgewählt. Linux meldet
+  wie vorgesehen die fehlende Xcode-Umgebung mit Status 2. Die Prüfung
+  mit einem macOS-Runner folgt gesondert.
