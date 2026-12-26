@@ -1022,3 +1022,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   107 geteilte Swift- und 26 Testdateien ohne Paketbedingung typgeprüft.
 - Die Matrizen und die Vollwiederholung der älteren Simulationen laufen
   noch. Erst vollständige Gruppen in die Auswertung aufnehmen.
+
+## 2026-12-26 23:45 · 77 · Mahlzeiten und Grenzen der bisherigen Architektur
+
+- Die vorgegebene einmalige Mahlzeiteneingabe kann nach der
+  virtuellen Ausführung nicht zurückgenommen werden. TA‑06c beschreibt
+  den zeitlichen Bezug der Tiefs zu früheren Meldungen, einschließlich der
+  Beobachtungszeiten und der Gegenprobe an der Modellglukose.
+- Fenster und Zuordnung vor der Auswertung festgelegt. Vier Abstracts
+  zum Lernen bei Mahlzeiten und zur gemeinsamen Anpassung eingeordnet.
+  Aus zeitlicher Nähe soll kein kausaler Effekt abgeleitet werden.
+- Reiner Versuchsplan. Als Nächstes die Summen der disjunkten Zeitfenster
+  gegen sämtliche vorhandenen Kernergebnisse prüfen.
