@@ -4,6 +4,7 @@ extension TrioAdapt {
     /// Receding-horizon research controller. Its sole action type is accepted by VirtualPump.
     struct PredictiveController: VirtualController, Sendable {
         private var model: DelayModel?
+        private var scheduled: DelayModel?
         private var signal = SensorTrack()
         private var estimator: NeedEstimator
         private var previousGrams = 0.0
@@ -28,7 +29,10 @@ extension TrioAdapt {
                 // Retain already committed mass but never stack the old estimate on a manual edit.
                 estimator.invalidate(longGap: true)
             }
-            if model == nil { model = DelayModel(hourly: profile.hourly) }
+            if model == nil {
+                model = DelayModel(hourly: profile.hourly)
+                scheduled = model
+            }
             var impact: DelayModel.Impact?
             if let received = input.previous, clock != nil {
                 guard received.total.isFinite, received.total >= 0 else {
@@ -36,6 +40,9 @@ extension TrioAdapt {
                     return hold(input)
                 }
                 impact = model?.advance(units: received.total, grams: previousGrams)
+                let old = previousProfile ?? profile
+                let nominal = old.hourly / 12 + previousGrams / old.gramsPerUnit
+                impact?.scheduled = scheduled?.advance(units: nominal, grams: 0).insulin
             } else if clock != nil {
                 reset()
                 return hold(input)

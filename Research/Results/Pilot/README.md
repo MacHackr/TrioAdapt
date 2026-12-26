@@ -29,3 +29,22 @@ Schätzung muss gegen die Variante ohne Lernen bestehen.
 ```bash
 python3 Research/Study/campaign.py pilot --arms frozen balance bayes --jobs 1 --output Research/.build/pilot-v1
 ```
+
+## Zeitlich angeglichene Referenzzufuhr
+
+`aligned.csv` enthält alle 40 Pilotläufe mit der zusätzlich verzögerten
+Profilzufuhr. Binär-SHA256
+`4423bb71fd2bad1a56703e67723c0b96cedca5dbce3a9cb0810c7ae053b9480b`.
+Beide Verläufe durchlaufen denselben Verzögerungsfilter. Bei vollständiger
+Abdeckung kürzt sich der Mahlzeitenbolus aus dem Vergleich heraus. Ein
+begrenzter Korrekturterm berücksichtigt die zurückliegende Glukose.
+
+Mit festen Profilen beträgt die mittlere TIR bei Anstieg 95,95 %, die
+TBR unter 70 bei Abfall 1,04 %. Gegenüber dem ersten Entwurf ist die
+Anpassung bei steigendem Bedarf besser. Bei konstantem Bedarf entstehen
+weiterhin Fehlreaktionen in 3 von 4 Fällen. Das kurze Fenster ist anfällig
+für die wiederkehrenden Wechsel zwischen Mahlzeiten und Nacht.
+
+```bash
+python3 Research/Study/campaign.py pilot --arms matched --jobs 1 --output Research/.build/pilot-v2
+```

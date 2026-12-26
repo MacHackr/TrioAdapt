@@ -7,6 +7,7 @@ extension TrioAdapt {
         struct Impact: Equatable, Sendable {
             let insulin: Double
             let carbs: Double
+            var scheduled: Double?
         }
 
         // Three serial exponential compartments for insulin, two paths for food.

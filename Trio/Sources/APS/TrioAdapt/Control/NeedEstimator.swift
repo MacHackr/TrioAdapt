@@ -7,6 +7,7 @@ extension TrioAdapt {
         private(set) var count = 0
         private(set) var observed = 0.0
         private(set) var insulin = 0.0
+        private(set) var scheduled = 0.0
         private(set) var meal = 0.0
         private(set) var basal = 0.0
         private(set) var mean = 0.0
@@ -18,6 +19,7 @@ extension TrioAdapt {
             count += 1
             observed += level - prior + (prior - NeedEstimator.resting) * NeedEstimator.reversion
             insulin += impact.insulin
+            scheduled += impact.scheduled ?? (profile.hourly / 12 + impact.carbs / profile.gramsPerUnit)
             meal += impact.carbs / profile.gramsPerUnit
             basal += profile.hourly / 12
             mean += (level - mean) / Double(count)
@@ -25,13 +27,14 @@ extension TrioAdapt {
         }
     }
 
-    /// Three pre-specified comparisons share one predictive policy. The frozen variant
+    /// Comparisons share one predictive policy. The frozen variant
     /// preserves feedback and delayed action, but never changes the need factor.
     struct NeedEstimator: Sendable {
         enum Method: String, Sendable {
             case frozen
             case balance
             case bayes
+            case matched
         }
 
         static let resting = 135.0
@@ -51,6 +54,7 @@ extension TrioAdapt {
         private var exposure = 0.0
         private var expectation = 0.0
         private var window = BalanceWindow()
+        private var matched = MatchedEstimate()
 
         init(method: Method) {
             self.method = method
@@ -81,6 +85,9 @@ extension TrioAdapt {
             case .frozen: return
             case .balance: proposed = massBalance(evidence, sensitivity: sensitivity)
             case .bayes: proposed = posterior(evidence, sensitivity: sensitivity)
+            case .matched:
+                proposed = matched.update(evidence, sensitivity: sensitivity)
+                uncertainty = matched.spread
             }
             guard proposed.isFinite else { return }
             updates += 1

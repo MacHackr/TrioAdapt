@@ -142,3 +142,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   bei stabilem Bedarf. Hypothese für die Überarbeitung ist eine verzerrte
   zeitliche Zuordnung von Mahlzeit und verzögerter Abgabe. Als Nächstes
   parallel verzögerte Referenzzufuhr und längere Zeitfenster untersuchen.
+
+## 2026-12-26 20:45 · 11 · Zeitlich angeglichene Referenzzufuhr
+
+- `MatchedEstimate` vergleicht bestätigte mit hypothetischer profilbasierter
+  Abgabe nach derselben Verzögerung. Gewichtet fünf und 15 Stunden lange
+  Gedächtnisse. Zehn Tests in drei Reglersuiten bestehen. Der alte Bayes-Lauf
+  001/101/Anstieg ist nach der Ergänzung bytegleich.
+- Alle 40 Pilotläufe gesichert (`Research/Results/Pilot/aligned.csv`).
+  TIR bei steigendem Bedarf besser als im ersten Entwurf. 3/4 Fehlreaktionen
+  bei stabilem Bedarf und eine verbleibende geringe TBR bei Anstieg sprechen
+  gegen eine ungeprüfte Übernahme. Prüfregel und Endpunkte bleiben unverändert.
+- Als Nächstes zeitliche Trennung von Tagesgang und bleibendem Wechsel,
+  reduzierte Stellwirkung bei unsicheren Signalen und breitere Entwicklungstests.
