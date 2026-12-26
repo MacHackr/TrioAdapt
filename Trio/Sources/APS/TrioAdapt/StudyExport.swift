@@ -7,7 +7,7 @@
             case parameters
 
             var description: String {
-                "Expected arm subject(1-10 or TA-03 101-108) seed scenario review [steps] [nominal|quest|noRescue]"
+                "Expected arm subject(1-10, 101-108, development 901-904) seed scenario review [steps] [nominal|quest|noRescue|development]"
             }
         }
 
@@ -27,8 +27,14 @@
                   (1 ... TrioAdapt.length).contains(steps)
             else { throw Usage.parameters }
             let option = arguments.count > 6 ? arguments[6] : "nominal"
-            guard ["nominal", "quest", "noRescue"].contains(option) else { throw Usage.parameters }
+            guard ["nominal", "quest", "noRescue", "development"].contains(option) else { throw Usage.parameters }
             func simulate<C: TrioAdapt.VirtualController>(_ controller: C) throws -> [TrioAdapt.Trial.Sample] {
+                if option == "development" {
+                    let training = try TrioAdapt.ForecastTraining(
+                        number: subject, seed: seed, scenario: scenario, policy: policy
+                    )
+                    return try training.run(controller, steps: steps)
+                }
                 if let profile = TrioAdapt.Hovorka.Parameters.all.first(where: { $0.number == subject }) {
                     guard option == "nominal", ["trio", "adapt", "ablation"].contains(arguments[0])
                     else { throw Usage.parameters }
@@ -52,6 +58,13 @@
                  "adapt":
                 let learning = arguments[0] == "adapt"
                 samples = try simulate(TrioAdapt.PredictiveController(learning: learning))
+            case "calibrated",
+                 "combined",
+                 "reversible":
+                guard option == "development", let mode = TrioAdapt.ForecastMode(rawValue: arguments[0]) else {
+                    throw Usage.parameters
+                }
+                samples = try simulate(TrioAdapt.PredictiveController(experiment: mode, options: .init()))
             case "balance",
                  "bayes",
                  "daily",

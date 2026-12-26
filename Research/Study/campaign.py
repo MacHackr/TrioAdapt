@@ -30,6 +30,10 @@ def design(name):
         return range(1, 3), (101, 102), SCENARIOS, ("fixed", "standard"), ("nominal",)
     if name == "primary":
         return range(3, 11), range(4101, 4105), SCENARIOS, ("fixed", "standard"), ("nominal",)
+    if name == "development":
+        scenarios = SCENARIOS + ("briefUp", "briefDown", "rampUp", "rampDown", "reverse",
+                                 "compression", "gap", "bias", "unannounced")
+        return (1, 2, 901, 902, 903, 904), (9001, 9002), scenarios, ("fixed", "standard"), ("development",)
     if name == "transfer":
         return range(101, 109), (8101, 8102), SCENARIOS, ("fixed", "standard"), ("nominal",)
     if name == "stress":
@@ -76,7 +80,7 @@ def write_summary(path, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", choices=("pilot", "primary", "stress", "settings", "model", "transfer"))
+    parser.add_argument("plan", choices=("pilot", "primary", "stress", "settings", "model", "transfer", "development"))
     parser.add_argument("--arms", nargs="+", required=True, help="Arm names supported by this binary")
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--binary", type=Path, default=PRODUCT)

@@ -566,3 +566,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Weder die Erkennung eines tatsächlichen Essens noch eine Verbesserung
   der Zielzeit ist damit nachgewiesen. Die beiden neuen Komponenten
   werden jetzt im geschlossenen synthetischen Regelkreis verglichen.
+
+## 2026-12-26 22:15 · 43 · Beide Erweiterungen in der virtuellen Planung
+
+- Zwei unabhängige Schalter für die neue Bedarfsschätzung und die
+  Prognosekorrektur. Jede Horizontkorrektur wird nur am zugehörigen
+  Planungspunkt angewandt. Die zusätzliche Reserve berücksichtigt die
+  bereits enthaltene Streuung. Keine Veränderung an Pumpentreibern.
+- 13 Swift- und 22 Python-Tests bestanden. Bei Korrekturgewichten null
+  exakt gleiche Entscheidungen, Quittungen und Modellglukose wie mit
+  beiden jeweiligen Grundverfahren. Eingabesperren auch am kompilierten
+  Werkzeug geprüft. Während eines früheren Builds geänderte CLI-Datei
+  führte zum Abbruch, der anschließende Build und Tests waren erfolgreich.
+- Den ersten 336-Fälle-Entwicklungsplan pro Arm dokumentiert. Release
+  SHA-256 `60b27633367e4f6c7066fdab01fd41d48de73481c384e1bbb2d43361e066a9bf`.
+  Erneute Regression der gesperrten TA‑01-Arme läuft. Neue Armnamen
+  werden ausschließlich bei den Entwicklungseingaben akzeptiert.

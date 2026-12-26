@@ -11,6 +11,13 @@ extension TrioAdapt {
         private var previousProfile: BenchProfile?
         private var clock: Date?
         private var recentLow = 0
+        private var extensionState: ForecastLearning?
+        var forecastAudit: [ForecastCalibration.Audit] { extensionState?.calibration?.audit ?? [] }
+
+        init(experiment: ForecastMode, options: ForecastOptions) {
+            self.init(learning: true)
+            extensionState = ForecastLearning(experiment, options: options, tuning: estimator.parameters)
+        }
 
         /// Fixed TA-01 pair. The ablation holds both estimate and uncertainty at their priors.
         init(learning: Bool) {
@@ -34,6 +41,7 @@ extension TrioAdapt {
             if previousProfile != nil, previousProfile != profile {
                 // Retain already committed mass but never stack the old estimate on a manual edit.
                 estimator.invalidate(longGap: true)
+                extensionState?.interrupt(long: true)
             }
             if model == nil {
                 model = DelayModel(hourly: profile.hourly)
@@ -59,15 +67,28 @@ extension TrioAdapt {
 
             guard signal.update(input.sensor), let observed = input.sensor else {
                 estimator.invalidate(longGap: signal.loss >= 24)
+                extensionState?.interrupt(long: signal.loss >= 24)
                 return hold(input)
             }
             if observed < 85 || input.rescueGrams > 0 { recentLow = hour }
             if recentLow > 0 { recentLow -= 1 }
             if previousValid, let impact {
-                estimator.observe(from: previousLevel, to: signal.level, impact: impact, profile: profile)
+                if extensionState?.reversible == nil {
+                    estimator.observe(from: previousLevel, to: signal.level, impact: impact, profile: profile)
+                } else {
+                    extensionState?.reversible?.observe(
+                        from: previousLevel, to: signal.level, impact: impact, profile: profile,
+                        event: input.announcedGrams + input.rescueGrams > 0
+                    )
+                }
             }
-            let factor = estimator.factor
-            let uncertainty = estimator.uncertainty
+            let factor = extensionState?.reversible?.factor ?? estimator.factor
+            let uncertainty = extensionState?.reversible?.uncertainty ?? estimator.uncertainty
+            let effective = 1 + estimator.parameters.influence * (factor - 1)
+            guard let model else { return hold(input) }
+            let projected = extensionState?.project(
+                input: input, signal: signal, model: model, impact: impact, factor: effective, tuning: estimator.parameters
+            )
             let short = signal.level + 4 * min(0, signal.velocity)
             if observed < 88 || short < 85 || input.rescueGrams > 0 {
                 return BenchDecision(
@@ -75,11 +96,9 @@ extension TrioAdapt {
                     factor: factor, state: .guarded, uncertainty: uncertainty
                 )
             }
-            guard let model else { return hold(input) }
             let planned = Self.plan(
-                input, model: model, signal: signal, impact: impact,
-                factor: 1 + estimator.parameters.influence * (factor - 1),
-                uncertainty: uncertainty, parameters: estimator.parameters
+                input, model: model, signal: signal, impact: impact, factor: effective,
+                uncertainty: uncertainty, parameters: estimator.parameters, projection: projected
             )
             guard planned.isFinite else {
                 reset()
@@ -95,7 +114,11 @@ extension TrioAdapt {
         }
 
         private mutating func reset() {
-            self = Self(estimator.method, parameters: estimator.parameters)
+            if let state = extensionState {
+                self = Self(experiment: state.mode, options: state.options)
+            } else {
+                self = Self(estimator.method, parameters: estimator.parameters)
+            }
         }
 
         private func hold(_ input: Observation) -> BenchDecision {
@@ -103,7 +126,8 @@ extension TrioAdapt {
             let cancel = (input.active?.hourly ?? 0) > input.profile.hourly
             return BenchDecision(
                 temporary: cancel ? TemporaryRate(hourly: 0, minutes: 0) : nil,
-                factor: estimator.factor, state: .waiting, uncertainty: estimator.uncertainty
+                factor: extensionState?.reversible?.factor ?? estimator.factor, state: .waiting,
+                uncertainty: extensionState?.reversible?.uncertainty ?? estimator.uncertainty
             )
         }
 
@@ -131,7 +155,8 @@ extension TrioAdapt {
 
         private static func plan(
             _ input: Observation, model: DelayModel, signal: SensorTrack, impact: DelayModel.Impact?,
-            factor: Double, uncertainty: Double, parameters tuning: PredictiveParameters
+            factor: Double, uncertainty: Double, parameters tuning: PredictiveParameters,
+            projection: ForecastCalibration.Projection?
         ) -> Double {
             let p = input.profile
             let basal = p.hourly * factor
@@ -143,7 +168,8 @@ extension TrioAdapt {
             var predicted = signal.level + 1.3 * signal.velocity
             var discrepancy = signal.velocity
             if let impact {
-                let modeled = sensitivity * (p.hourly / 12 + tuning.carbGain * impact.carbs / p.gramsPerUnit) - effectiveISF * impact.insulin
+                let modeled = sensitivity * (p.hourly / 12 + tuning.carbGain * impact.carbs / p.gramsPerUnit) - effectiveISF *
+                    impact.insulin
                 discrepancy -= modeled - reversion * (signal.level - resting)
             }
             discrepancy = min(3, max(-4, discrepancy)) * tuning.slopeWeight
@@ -163,7 +189,22 @@ extension TrioAdapt {
                 discrepancy *= tuning.persistence
                 if k % 3 == 2 {
                     let spread = min(1.0, Double(k + 1) / 18) * (7 + 34 * uncertainty) + tuning.reserve * postMeal
-                    points.append(Prediction(center: predicted, lower: predicted - spread, response: effects[k] * effectiveISF))
+                    if let projection {
+                        // Each correction is an error at one specific horizon, never an incremental
+                        // disturbance. Do not feed it back into the open-loop propagation.
+                        let correction = projection.at(k + 1)
+                        let center = predicted + correction.bias
+                        let extra = projection.tailWeight * max(0, correction.tail - spread)
+                        points
+                            .append(Prediction(
+                                center: center,
+                                lower: center - spread - extra,
+                                response: effects[k] * effectiveISF
+                            ))
+                    } else {
+                        points
+                            .append(Prediction(center: predicted, lower: predicted - spread, response: effects[k] * effectiveISF))
+                    }
                 }
             }
 

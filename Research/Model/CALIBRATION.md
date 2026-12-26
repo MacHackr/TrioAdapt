@@ -85,3 +85,21 @@ isolierte Ausreißer und den Austausch des ältesten Quantilwertes.
 ```bash
 Research/swift.sh test --filter ForecastCalibrationTests
 ```
+
+## Eingänge der Regression
+
+Die [Merkmale](../../Trio/Sources/APS/TrioAdapt/Control/ForecastLearning.swift)
+umfassen eine Konstante, Abstand zum Ziel, aktuelle Steigung, noch erwartete
+Wirkmenge über dem basalen Gleichgewicht, verbleibende gemeldete
+Kohlenhydrate, gegenwärtigen Durchsatz der Insulin- und Nahrungspfade
+sowie die geschätzte Bedarfsverschiebung. Bis auf die Konstante werden
+sie skaliert und auf −2 bis +2 begrenzt. Es gibt keine Profilnummer,
+Störungsart, Tagesuhr, künftige Wirkung oder Glukose des Simulators als
+Eingabe.
+
+Der gelernte Fehler gilt für einen einzelnen Horizont. Eine Korrektur
+für 60 Minuten wird daher nicht in die Fortschreibung für 90 Minuten
+übernommen. Die zusätzliche Reserve berücksichtigt nur den Anteil
+des Fehlerquantils, der die bestehende modellbasierte Reserve übersteigt.
+Nach einer Änderung des eingegebenen Profils bleiben verzögerte Mengen
+erhalten. Die Zuordnung alter Fehler zur neuen Situation wird verworfen.

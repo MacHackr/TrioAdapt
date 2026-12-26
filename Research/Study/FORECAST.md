@@ -134,3 +134,32 @@ vorab in [ForecastTraining.swift](../../Trio/Sources/APS/TrioAdapt/ForecastTrain
 hinterlegten Folge. Der Tagesbeginn nimmt acht verschiedene Phasen an.
 Die geprüfte Hauptserie von TA‑03 beschränkt sich weiter auf 101–108.
 Die neuen Ergebnisfälle sind für die Entwicklung gesperrt.
+
+## Erster Entwicklungstest
+
+Vor einer Suche werden vier Verfahren auf denselben 336 Entwicklungsläufen
+geprüft. Sechs Entwicklungsprofile × zwei Startwerte 9001 und 9002 × 14
+Szenarien × zwei Prüfregeln. Neben den fünf Kernszenarien gehören
+sechsstündige Impulse, dreitägige Rampen, Richtungswechsel, Druckartefakt,
+Messlücke, Sensorversatz und fehlende Mittagsmeldung dazu. Der Mittelwert
+über alle schwierigen Fälle ersetzt keine Betrachtung beider Richtungen.
+Die Ergebnisse der beiden Modellfamilien getrennt ansehen.
+
+| Arm | Bedarf | Prognose |
+|---|---|---|
+| `adapt` | festgelegte Tagesbilanz aus TA‑01 | festgelegte Planung aus TA‑01 |
+| `reversible` | [einzeln gepaarte Stunden](../Model/RETURN.md) | festgelegte Planung |
+| `calibrated` | festgelegte Tagesbilanz | [Korrektur je Horizont](../Model/CALIBRATION.md) |
+| `combined` | einzeln gepaarte Stunden | Korrektur je Horizont |
+
+Die erste Fassung verwendet ausschließlich die im Quellcode festgelegten
+Startwerte von `ForecastOptions`. Veränderte Schätzungen müssen im
+geschlossenen Regelkreis gegen dieselbe Architektur ohne Zusatz bestehen.
+Alle Arme nutzen unverändert den ausgewählten Satz von 15 Parametern
+aus TA‑01. Nur die beiden hier beschriebenen Erweiterungen variieren.
+
+```bash
+Research/swift.sh build -c release --product trio-study
+python3 Research/Study/campaign.py development --jobs 1 \
+  --arms adapt reversible calibrated combined --output Research/.build/forecast-first
+```
