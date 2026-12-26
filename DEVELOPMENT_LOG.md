@@ -438,3 +438,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   40 Verläufen erzeugt und kontrolliert. Der bereits vorhandene erste
   Zehnerblock ist unverändert. Abschlussabgleich gegen die endgültige
   Falltabelle steht noch aus.
+
+## 2026-12-26 21:44 · 34 · Unabhängige numerische Vergleichswerte für TA-03
+
+- Stationären Zufluss über eine Nullstelle und Zwölf-Stunden-Verläufe
+  separat mit Python und SciPy DOP853 berechnet. Andere Zustandsreihenfolge
+  und Einheiten als im vorgesehenen Swift-Löser. Neustart an jeder
+  Unstetigkeit einschließlich Mahlzeiten, Zufluss und Eliminationswechsel.
+- Acht stationäre Werte und 288 Messpunkte aus Plasma und verzögertem
+  Zustand erzeugt und durch eine zweite Ausführung reproduziert. Das
+  Signal enthält hohe und niedrige Werte. Es ist kein Reglerlauf.
+- Nächste Prüfung ist die unabhängige Swift-Integration einschließlich
+  Bilanz und Rückkehr ins Nüchterngleichgewicht.
