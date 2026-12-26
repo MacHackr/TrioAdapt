@@ -23,9 +23,16 @@ BUILD = ROOT / "Research/.build"
 PRODUCT = ROOT / "AlgorithmPackage/.build/release/trio-study"
 CHALLENGES = ("rampUp", "rampDown", "briefUp", "briefDown", "reverse", "gap", "bias", "compression",
               "peripheral", "hepatic", "slowAbsorption", "unannounced", "mildUp", "mildDown", "strongUp", "strongDown")
+CADENCE = {"cadence": "validation", "cadence-primary": "primary", "cadence-transfer": "transfer"}
+PLANS = ("pilot", "primary", "stress", "settings", "model", "transfer", "validation", "development", *CADENCE)
 
 
 def design(name):
+    if name in CADENCE:
+        profiles, seeds, scenarios, _, options = design(CADENCE[name])
+        return profiles, seeds, scenarios, ("spaced",), options
+    if name == "validation":
+        return range(201, 209), (9101,), SCENARIOS, ("fixed", "standard"), ("nominal",)
     if name == "pilot":
         return range(1, 3), (101, 102), SCENARIOS, ("fixed", "standard"), ("nominal",)
     if name == "primary":
@@ -80,7 +87,7 @@ def write_summary(path, rows):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", choices=("pilot", "primary", "stress", "settings", "model", "transfer", "development"))
+    parser.add_argument("plan", choices=PLANS)
     parser.add_argument("--arms", nargs="+", required=True, help="Arm names supported by this binary")
     parser.add_argument("--jobs", type=int, default=3)
     parser.add_argument("--binary", type=Path, default=PRODUCT)

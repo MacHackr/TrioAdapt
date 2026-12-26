@@ -753,3 +753,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Wechsel ausschließlich an ausgelassenen Tagen und manipulierte
   Präfixe. Nach dem Freischalten werden die historischen vollwertigen
   Verläufe erneut anhand ihrer Hashwerte geprüft.
+
+## 2026-12-26 22:49 · 57 · Getrennte Auswertungswege für Folgeversuche
+
+- Reservierte Gruppe und drei Häufigkeitspläne im Auswertungsprogramm
+  definiert. Getrennte Datenverzeichnisse und Dateinamen für alle
+  zusätzlichen Verfahren. Keine Öffnung der Prüffälle.
+- 38 Python-Tests bestanden. Alle sechs bisher vorliegenden vollständigen
+  Paarvergleiche einschließlich des Piloten frisch berechnet. CSV und
+  JSON in allen sechs Fällen bytegleich zur gesicherten Fassung.
+- Die zweite Auswahlstufe läuft. Die Swift- und Eingabeprüfung der neuen
+  Profilgruppe folgt erst nach vollständig rekonstruierter Auswahl.

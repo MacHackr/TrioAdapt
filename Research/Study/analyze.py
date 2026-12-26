@@ -1,15 +1,17 @@
-"""Generate paired TA-01 / TA-02 / TA-03 evidence from complete case summaries."""
+"""Generate paired evidence from complete case summaries, preserving the original TA-01 contrasts."""
 from __future__ import annotations
 
 import argparse
 import json
 from pathlib import Path
 
-from campaign import ROOT, cases, write_atomic, write_summary
+from campaign import CADENCE, ROOT, cases, write_atomic, write_summary
 from inference import (MAIN_ZONES, MEASURES, RANDOM_STATE, REPLICATES, describe_timing,
                        estimate, event_horizon, exact, grouped, load)
 
 RESULTS = ROOT / "Research/Results"
+FORECAST_ARMS = ("reversible", "calibrated", "combined")
+MAIN_PLANS = ("primary", "stress", "settings", "model", "transfer", "validation")
 
 
 def gate(groups):
@@ -109,37 +111,52 @@ def compare(plan, values, left, right):
     report = {
         "plan": plan, "left": left, "right": right,
         "bootstrap": {"n": REPLICATES, "seed": RANDOM_STATE, "unit": "subject", "method": "paired percentile linear"},
-        "gate": gate(groups) if plan in ("primary", "pilot", "transfer") else None,
+        "gate": gate(groups) if plan in ("primary", "pilot", "transfer", "validation") else None,
         "timing": trends,
     }
     return detail, report
 
 
-def dataset(plan, right, root=RESULTS):
-    folder = root / {"pilot": "Pilot", "transfer": "TA03"}.get(plan, "TA01")
+def dataset(plan, right, root=RESULTS, left="adapt"):
+    locations = {"pilot": "Pilot", "transfer": "TA03", "validation": "TA04", **dict.fromkeys(CADENCE, "TA05")}
+    folder = root / locations.get(plan, "TA01")
     path = folder / ("selected.csv" if plan == "pilot" else f"{plan}-adapt-ablation.csv")
     values = load(path, cases(plan, ["adapt", "ablation"]))
+    if left in FORECAST_ARMS or right in FORECAST_ARMS:
+        if plan in CADENCE:
+            values.update(load(folder / f"{plan}-combined.csv", cases(plan, ["combined"])))
+        elif plan in MAIN_PLANS:
+            extra = root / "TA04" / f"{plan}-{'-'.join(FORECAST_ARMS)}.csv"
+            values.update(load(extra, cases(plan, FORECAST_ARMS)))
+        else:
+            raise ValueError(f"No forecast results for {plan}")
     if right == "trio":
         baseline = folder / ("reference.csv" if plan == "pilot" else f"{plan}-trio.csv")
         values.update(load(baseline, cases(plan, [right])))
     elif right in ("logarithmic", "sigmoid") and plan == "primary":
         values.update(load(root / "TA02" / f"primary-{right}.csv", cases(plan, [right])))
-    elif right != "ablation":
+    elif right not in ("adapt", "ablation", *FORECAST_ARMS):
         raise ValueError(f"No {plan} comparison with {right}")
+    if {left, right} - {c.arm for c in values}:
+        raise ValueError("Selected arms missing from complete dataset")
     return values
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", choices=("pilot", "primary", "stress", "settings", "model", "transfer"))
-    parser.add_argument("--against", required=True, choices=("trio", "ablation", "logarithmic", "sigmoid"))
+    parser.add_argument("plan", choices=("pilot", *MAIN_PLANS))
+    parser.add_argument("--arm", default="adapt", choices=("adapt", "ablation", *FORECAST_ARMS))
+    parser.add_argument("--against", required=True, choices=("trio", "ablation", "logarithmic", "sigmoid", "adapt", *FORECAST_ARMS))
     parser.add_argument("--data", type=Path, default=RESULTS)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    values = dataset(args.plan, args.against, args.data)
-    rows, report = compare(args.plan, values, "adapt", args.against)
+    if args.arm == args.against:
+        parser.error("Choose different arms for a paired comparison")
+    values = dataset(args.plan, args.against, args.data, args.arm)
+    rows, report = compare(args.plan, values, args.arm, args.against)
     args.output.mkdir(exist_ok=True, parents=True)
-    name = f"{args.plan}-vs-{args.against}"
+    prefix = args.plan if args.arm == "adapt" else f"{args.plan}-{args.arm}"
+    name = f"{prefix}-vs-{args.against}"
     write_summary(args.output / (name + ".csv"), rows)
     write_atomic(args.output / (name + ".json"),
                  (json.dumps(report, indent=2, allow_nan=False, sort_keys=True) + "\n").encode())

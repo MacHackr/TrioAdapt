@@ -26,7 +26,7 @@ def recompute(binary: Path, case, expected: str):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=PRODUCT)
-    parser.add_argument("--plans", nargs="+", choices=PLANS, default=PLANS)
+    parser.add_argument("--plans", nargs="+", choices=(*PLANS, "transfer", "validation"), default=PLANS)
     parser.add_argument("--sample-trio", action="store_true", help="Include the first complete, saved primary reference case")
     parser.add_argument("--only-sample", action="store_true", help="First case per predictive arm and plan")
     args = parser.parse_args()

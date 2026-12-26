@@ -170,3 +170,24 @@ Ausgabe verdichten. Es verweigert die neuen Arme außerhalb der
 Entwicklung. `forecast_audit.py --all` prüft die Messung mit dem
 vorherigen TA‑01-Regler und dem Anfangszustand der neuen Kombination
 in je 546 vollständigen Einzelläufen.
+
+## Neue Versuchspläne
+
+Die Fallgruppe `validation` bezeichnet hier ausschließlich die acht
+reservierten synthetischen Profile von TA‑04. Jede Variante erhält 80
+Verläufe. Der Name ist keine klinische Validierung. Die drei
+[Pläne zur Prüfhäufigkeit](CADENCE.md) übernehmen die gleichen Profil-,
+Zeit- und Ereigniskombinationen und verwenden jeweils zwei Prüftermine.
+
+| Plan | Entsprechender Vergleich | Fälle je Arm |
+|---|---|---:|
+| `cadence` | `validation` | 40 |
+| `cadence-primary` | `primary` | 160 |
+| `cadence-transfer` | `transfer` | 80 |
+
+Für TA‑04 liest `analyze.py --arm combined` die drei zusätzlichen
+Varianten aus `Results/TA04`. Die unveränderten Auswertungen ohne diese
+Angabe verwenden weiterhin den bereits festgelegten Arm `adapt`.
+Dateinamen mit `-combined-vs-` sind stets Ergebnisse der zweiten
+Entwicklung. Der Vergleich unterschiedlicher Häufigkeiten erfolgt getrennt
+von der Auswertung bei gleich vielen Terminen.
