@@ -114,3 +114,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   gestartet. Bei Abbruch anhand der Anleitung in `Research/Study`
   fortsetzbar. Nächster Schritt ist der neue Prädiktor mit abgeschaltetem
   und aktivem Lernen und der Vergleich ausschließlich an Pilotfällen.
+
+## 2026-12-26 20:40 · 09 · Zwei unabhängige Bedarfsschätzer
+
+- Eigenes reduziertes Verzögerungsmodell mit Erhalt der virtuellen
+  Eingabemengen und kausaler Sensorverfolgung. Stundenweise Aktualisierung
+  über exponentiell gewichtete Bilanz bzw. Student-t-Gewichtung von 37
+  Bedarfshypothesen. Zusätzlich neutrale Variante für die Ablation.
+- Fünf Tests zur Massenerhaltung, Richtungsänderung, Rückkehr, fehlerhaften
+  Eingängen und begrenzten Änderungen bestehen. Die Wiederholung der beiden
+  ersten acht Tage langen Referenzverläufe (001/101, fest, auf und ab)
+  ist über alle CSV-Bytes identisch. Pilotkampagne läuft weiter.
+- Die Schätzer wurden bisher nur auf konstruierten Evidenzfenstern geprüft.
+  Nächster Schritt ist der Test im rückgekoppelten prädiktiven Regler.
