@@ -9,6 +9,8 @@ extension TrioAdapt {
         case adapt
         case ablation
         case trio
+        case original
+        case daily
     }
 
     /// The app uses a closed selection of virtual inputs. No therapy settings or device stores.
@@ -17,21 +19,58 @@ extension TrioAdapt {
         var seed: UInt64 = 4101
         var scenario: Scenario = .up
         var policy: ReviewPolicy = .fixed
+        var method: ForecastMode?
+        var dailyTrio = false
+
+        var predictiveArms: [Arm] {
+            var arms: [Arm] = [.adapt, .ablation]
+            if method != nil { arms.append(.original) }
+            if policy == .spaced { arms.append(.daily) }
+            return arms
+        }
+
+        /// A separate selection for the reference avoids silently changing the predictive worlds.
+        var referenceChoice: Replay {
+            var copy = self
+            if policy == .spaced, dailyTrio { copy.policy = .standard }
+            copy.dailyTrio = false
+            copy.method = nil
+            return copy
+        }
 
         enum Failure: Error { case invalidSubject, incomplete, invalidSample }
 
         func run(_ arm: Arm, progress: ((Int) -> Void)? = nil) throws -> Readout {
+            if arm == .daily {
+                guard policy == .spaced else { throw Failure.invalidSample }
+                var copy = self
+                copy.policy = .standard
+                return try copy.run(.adapt, progress: progress)
+            }
+
             func simulate<P: VirtualPlant>(_ world: VirtualWorld<P>) throws -> [Trial.Sample] {
                 switch arm {
-                case .ablation,
-                     .adapt:
-                    return try world.run(PredictiveController(learning: arm == .adapt), progress: progress)
+                case .adapt:
+                    if let method {
+                        return try world.run(PredictiveController(experiment: method, options: .selected), progress: progress)
+                    }
+                    return try world.run(PredictiveController(learning: true), progress: progress)
+                case .original:
+                    return try world.run(PredictiveController(learning: true), progress: progress)
+                case .ablation:
+                    return try world.run(PredictiveController(learning: false), progress: progress)
+                case .daily:
+                    throw Failure.invalidSample
                 case .trio:
                     return try world.run(Reference(), progress: progress)
                 }
             }
 
             let trace: [Trial.Sample] = try TrioAdapt.$replaying.withValue(true) {
+                if family == .validation {
+                    let trial = try ForecastTrial(number: subject, seed: seed, scenario: scenario, policy: policy)
+                    return try simulate(trial.world())
+                }
                 if let transfer { return try simulate(transfer.world()) }
                 guard let adult = VirtualAdult.all.first(where: { $0.number == subject }) else {
                     throw Failure.invalidSubject

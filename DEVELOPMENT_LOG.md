@@ -907,3 +907,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Bei positiver Sensorabweichung dagegen mehr verborgene Modelltiefs.
 - Die neuen Beobachtungen motivieren eine eigene Störungsuntersuchung.
   Die festgelegten Algorithmen und die Referenzläufe bleiben unverändert.
+
+## 2026-12-26 23:14 · 69 · Gemeinsamer iPhone-Kern für die zweite Entwicklung
+
+- Der Vergleich im echten App-Ziel unterstützt die drei eingefrorenen
+  Erweiterungen, den ersten Entwurf und getrennte Prüfhäufigkeiten.
+  Neue Gruppe 201–208 und minutengenaue Anfangszeiten. Eindeutige
+  Zuordnung der Referenzressourcen und unterschiedliche zulässige
+  Zeitpunkte für Profiländerungen je Prüfrhythmus.
+- 16 portable Swift-Tests bestanden. Direkter Gegencheck der Profilfälle
+  201 und 208 mit den Ergebnissen auf dem Studienrechner. 104 gemeinsame
+  Quelldateien und 24 Testdateien ohne Paket-Flag typgeprüft, statische
+  Befehlsgrenzen in 890 App-Dateien geprüft. Kein Apple-SDK-Build.
+- Nächste Änderung betrifft die Auswahl, die Kontrastbezeichnungen und
+  die Zeitachse der vorhandenen SwiftUI-Ansicht im Prüfstand.

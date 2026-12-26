@@ -47,10 +47,40 @@ extension TrioAdapt.Replay {
         case primary = "TA01"
         case transfer = "TA03"
 
-        var title: String { self == .primary ? "simglucose" : "Hovorka" }
-        var code: String { self == .primary ? "TA‑01" : "TA‑03" }
-        var subjects: ClosedRange<Int> { self == .primary ? 3 ... 10 : 101 ... 108 }
-        var seeds: [UInt64] { self == .primary ? [4101, 4102, 4103, 4104] : TrioAdapt.TransferTrial.seeds }
+        case validation = "TA04"
+
+        var title: String {
+            switch self {
+            case .primary: return "simglucose"
+            case .transfer: return "Hovorka"
+            case .validation: return "Hovorka II"
+            }
+        }
+
+        var code: String {
+            switch self {
+            case .primary: return "TA‑01"
+            case .transfer: return "TA‑03"
+            case .validation: return "TA‑04"
+            }
+        }
+
+        var subjects: ClosedRange<Int> {
+            switch self {
+            case .primary: return 3 ... 10
+            case .transfer: return 101 ... 108
+            case .validation: return 201 ... 208
+            }
+        }
+
+        var seeds: [UInt64] {
+            switch self {
+            case .primary: return [4101, 4102, 4103, 4104]
+            case .transfer: return TrioAdapt.TransferTrial.seeds
+            case .validation: return [TrioAdapt.ForecastTrial.seed]
+            }
+        }
+
         var scenarios: [TrioAdapt.Scenario] {
             self == .primary ? TrioAdapt.Scenario.phoneChoices : TrioAdapt.TransferTrial.scenarios
         }
@@ -59,13 +89,14 @@ extension TrioAdapt.Replay {
             switch self {
             case .primary: return "40664087d1d816cb9a429cbafd20d9551df3af57"
             case .transfer: return "d83535dabcc7ca1ba9946d0220156a3fa3bdbb06"
+            case .validation: return "98ed190012c85233d633048f2e64aa2e45074fc4"
             }
         }
     }
 
     /// Changing the family is a single state transition. The UI never queues an invalid mixed combination.
     var family: Family {
-        get { Family.transfer.subjects.contains(subject) ? .transfer : .primary }
+        get { Family.allCases.first { $0.subjects.contains(subject) } ?? .primary }
         set {
             guard newValue != family else { return }
             subject = newValue.subjects.lowerBound
@@ -81,7 +112,14 @@ extension TrioAdapt.Replay {
         return TrioAdapt.TransferTrial(subject: parameters, seed: seed, scenario: scenario, policy: policy)
     }
 
-    var startHour: Int { transfer?.offsetHours ?? 0 }
+    var startMinute: Int {
+        if let index = TrioAdapt.Hovorka.Parameters.forecastHoldout.firstIndex(where: { $0.number == subject }) {
+            return TrioAdapt.Hovorka.Parameters.changeMinutes[index]
+        }
+        return (transfer?.offsetHours ?? 0) * 60
+    }
+
+    var startHour: Int { startMinute / 60 }
 }
 
 extension TrioAdapt {
@@ -104,12 +142,16 @@ extension TrioAdapt {
         }
 
         let number: Int
-        let startHour: Int
+        let startMinute: Int
         var start: Int { number * day }
 
         init(_ number: Int, startHour: Int) {
+            self.init(number, startMinute: min(23, max(0, startHour)) * 60)
+        }
+
+        init(_ number: Int, startMinute: Int) {
             self.number = min(5, max(0, number))
-            self.startHour = min(23, max(0, startHour))
+            self.startMinute = min(1439, max(0, startMinute))
         }
 
         func snapped(_ minute: Int?) -> Int {
@@ -120,7 +162,12 @@ extension TrioAdapt {
         func index(at minute: Int?) -> Int { start + snapped(minute) / 5 }
 
         func clock(at minute: Int?) -> String {
-            let time = (startHour * 60 + snapped(minute)) % 1440
+            clockLabel(at: snapped(minute))
+        }
+
+        /// The last axis mark is the next day boundary, not the last measurement at minute 1435.
+        func clockLabel(at elapsed: Int) -> String {
+            let time = (startMinute + min(1440, max(0, elapsed))) % 1440
             return String(format: "%02d:%02d", time / 60, time % 60)
         }
 

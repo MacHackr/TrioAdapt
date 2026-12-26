@@ -9,16 +9,26 @@ extension TrioAdapt.Replay {
         let cases: [String: TrioAdapt.Readout]
     }
 
-    var resourceName: String { "\(family.rawValue)-\(subject)-\(seed)" }
+    var archiveCode: String { policy == .spaced ? "TA‑05" : family.code }
+
+    var resourceName: String {
+        let series = policy == .spaced ? "TA05" : family.rawValue
+        return "\(series)-\(subject)-\(seed)"
+    }
 
     private func reference() throws -> TrioAdapt.Readout? {
+        guard policy != .spaced || family == .validation else { return nil }
         guard let url = Bundle.main.url(forResource: resourceName, withExtension: "json") else { return nil }
         return try readPack(Data(contentsOf: url))
     }
 
     func readPack(_ data: Data) throws -> TrioAdapt.Readout? {
         let group = try JSONDecoder().decode(Pack.self, from: data)
-        let expected = ["up", "down", "pulseUp", "pulseDown", "stable"].flatMap { ["\($0)-fixed", "\($0)-standard"] }
+        let expected = TrioAdapt.TransferTrial.scenarios.flatMap { item in
+            let key = item.rawValue
+            return policy == .spaced ? [key + "-spaced"] : [key + "-fixed", key + "-standard"]
+        }
+        guard policy != .spaced || family == .validation else { throw Failure.incomplete }
         guard group.revision == family.revision, family.subjects.contains(subject), family.seeds.contains(seed),
               group.subject == subject, group.seed == seed,
               Set(group.cases.keys) == Set(expected)
@@ -27,7 +37,9 @@ extension TrioAdapt.Replay {
         for (name, readout) in group.cases {
             try readout.validate()
             guard !readout.cgm.contains(nil),
-                  !name.hasSuffix("-fixed") || readout.edits.isEmpty else { throw Failure.invalidSample }
+                  !name.hasSuffix("-fixed") || readout.edits.isEmpty,
+                  !name.hasSuffix("-spaced") || readout.edits.allSatisfy({ $0.isMultiple(of: 2 * TrioAdapt.day) })
+            else { throw Failure.invalidSample }
         }
         return result
     }
@@ -44,19 +56,19 @@ extension TrioAdapt.Replay {
             let worker = Task.detached(priority: .userInitiated) {
                 do {
                     if recomputeReference {
-                        let report = try run(.trio) { step in
+                        let report = try referenceChoice.run(.trio) { step in
                             stream.yield(.progress(.trio, step))
                         }
                         try Task.checkCancellation()
                         stream.yield(.result(.trio, report, archived: false))
                     } else {
-                        for arm in [TrioAdapt.Arm.adapt, .ablation] {
+                        for arm in predictiveArms {
                             try Task.checkCancellation()
                             let report = try run(arm)
                             try Task.checkCancellation()
                             stream.yield(.result(arm, report, archived: false))
                         }
-                        if let prior = try reference() {
+                        if let prior = try referenceChoice.reference() {
                             stream.yield(.result(.trio, prior, archived: true))
                         }
                     }

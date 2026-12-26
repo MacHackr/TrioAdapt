@@ -7,6 +7,8 @@ import Observation
     private(set) var adaptive: TrioAdapt.Readout?
     private(set) var fixed: TrioAdapt.Readout?
     private(set) var reference: TrioAdapt.Readout?
+    private(set) var original: TrioAdapt.Readout?
+    private(set) var daily: TrioAdapt.Readout?
     private(set) var fromArchive = false
     private(set) var prepared = false
     private(set) var working: TrioAdapt.Arm?
@@ -15,12 +17,24 @@ import Observation
     @ObservationIgnored private var work: Task<Void, Never>?
     @ObservationIgnored private var generation = 0
 
+    func result(_ arm: TrioAdapt.Arm) -> TrioAdapt.Readout? {
+        switch arm {
+        case .trio: return reference
+        case .adapt: return adaptive
+        case .ablation: return fixed
+        case .original: return original
+        case .daily: return daily
+        }
+    }
+
     func prepare(_ selection: TrioAdapt.Replay) {
         stop()
         choice = selection
         adaptive = nil
         fixed = nil
         reference = nil
+        original = nil
+        daily = nil
         fromArchive = false
         prepared = false
         launch(referenceOnly: false)
@@ -76,6 +90,8 @@ import Observation
                 adaptive = readout
                 working = .ablation
             case .ablation: fixed = readout
+            case .original: original = readout
+            case .daily: daily = readout
             case .trio:
                 if fromArchive, let reference, reference != readout {
                     message = "Die lokale Berechnung weicht von der archivierten Referenz ab. Sichtbar ist der lokale Lauf."
