@@ -387,3 +387,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   ungemeldete Mahlzeiten und Sensorversatz sind wesentliche Gegenbeispiele.
   Die Hauptreferenz und die logarithmische Variante laufen weiter. Kein
   Wechsel der festgelegten Fassung anhand dieser Daten.
+
+## 2026-12-26 21:38 · 30 · Wiederanlauf und Zwischenprüfungen
+
+- Vor der ersten Teilsicherung den Export auf lückenlose Gruppen ganzer
+  Profile begrenzt. Prüfung des historischen Programms, des Manifests,
+  aller Reizfolgen und früherer Zwischenstände. Unvollständige Daten
+  bleiben von der Auswertung ausgeschlossen. Der Abschluss verlangt die
+  ganze Kampagne ohne Fehler und eine zweite identische Auswertung aus
+  den Rohdaten.
+- 19 Python-Tests bestanden. Auch fehlende Dateien, noch nicht umbenannte
+  Teildateien, falsche Zeitzone, Binärdatei und Fallauswahl abgedeckt.
+- Die Ergebnisdateien ermöglichen eine Kontrolle der späteren
+  Rekonstruktion. Die großen lokalen Rohverläufe selbst bleiben außerhalb
+  von Git und müssten nach einem Verlust neu berechnet werden.

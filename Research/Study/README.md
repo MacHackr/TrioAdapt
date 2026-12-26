@@ -108,3 +108,29 @@ python3 Research/Study/analyze.py primary --against trio --output Research/.buil
   Beim Richtungswechsel bezieht sich die Erkennung auf die ersten 72 h.
   Bei lokaler Wirkänderung kann ein Ausschlag des globalen Faktors
   teilweise berechtigt sein. Nur bei `stable` wird er als Fehlreaktion gezählt.
+
+## Zwischenstände der langen Referenzläufe
+
+Für die ursprünglichen Binärdateien aus TA‑01 und TA‑02 gibt es eine
+gesonderte Sicherung. Sie prüft Binärdatei, Manifest, Vollständigkeit
+pro Profil und Reizgleichheit zu beiden prädiktiven Armen. Die Daten
+werden aus den Rohverläufen neu berechnet. Es wird nur der lückenlose
+Anfang der Profilfolge veröffentlicht. Eine Datei mit der Endung
+`.partial.csv` dient ausschließlich der Sicherung. Keine Hochrechnung,
+kein Einschluss in die gemeinsame Schlussauswertung.
+
+```bash
+python3 Research/Study/checkpoint.py primary trio Research/.build/confirm
+# Nach Abschluss der ganzen Serie
+python3 Research/Study/checkpoint.py primary trio Research/.build/confirm --finish
+```
+
+Der Abschluss verlangt zusätzlich ein leeres Fehlermanifest und bytegenaue
+Übereinstimmung der neu bewerteten Ergebnisse mit der abgeschlossenen
+Kampagne. Jede vorherige Teildatei muss exakt am Anfang dieses Exports
+stehen. Für einen Neuaufbau auf einer anderen Maschine ist kein gleicher
+Binär-Hash zu erwarten. Dort mit `campaign.py` in einen eigenen Ordner
+schreiben und die vollständigen CSV-Dateien vergleichen. Ein gesicherter
+Zwischenstand im Repository enthält komprimierte Kennzahlen. Für eine
+vollständige Rekonstruktion der Einzelverläufe ohne lokalen Cache ist ein
+erneuter Lauf erforderlich.
