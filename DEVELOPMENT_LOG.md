@@ -345,3 +345,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   erscheint nach 15 Minuten weiterhin ohne registrierten Lauf. Den zweiten
   Check auf den neuen Testquellpfad und den exakten vorigen Stand begrenzt.
   Ein erfolgreicher Xcode- oder Simulatorlauf ist weiter unbestätigt.
+
+## 2026-12-26 21:27 · 27 · Zusatzprotokoll für dynamische Trio-Optionen
+
+- TA‑02 vor den zusätzlichen Simulationen dokumentiert. Je 320 identische
+  Fälle für die logarithmische und sigmoidale Dynamik mit Anpassung der
+  Basalrate. Die historische Tagesmenge wird in beiden Armen nach
+  demselben, ausschließlich virtuellen Empfangsmodell konstruiert.
+- Originalcode für Historiengrenze, 2-h- und 10-Tage-Mittel, Gewichtung
+  und `DynamicISF` geprüft. Die Modelleingabe aus einer künstlichen
+  Vorgeschichte ist eine Einschränkung. Keine Ersetzung der Primäranalyse.
+- Nächste Schritte sind Tests der Tagesbilanz, Prüfung unveränderter Aufrufresultate
+  ohne Zusatzoption und die beiden Messserien.
