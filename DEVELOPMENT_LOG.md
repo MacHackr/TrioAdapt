@@ -60,3 +60,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Diese Prüfung belegt numerische Übereinstimmung bei D = 1. Neue
   Störungen und biologische Realitätsnähe sind nicht validiert.
   Als Nächstes virtuelle Befehlsgrenzen und den echten Referenzpfad testen.
+
+## 2026-12-26 20:27 · 05 · Beobachtung und virtuelle Abgabe
+
+- `BenchSignals.swift` trennt Reglerbeobachtung und verborgene Strecke.
+  Eigene Werttypen für temporäre Raten, Bestätigungen und Aktionen. Kein
+  Treiber, kein schreibbarer Therapieprofilspeicher. Gemeinsames
+  Mahlzeitenmodell und diskrete virtuelle Pumpenschritte.
+- `Research/swift.sh test --filter VirtualPumpTests` besteht (3 Tests).
+  Ablauf, Nullrate, Abbruch, einmaliger Bolus, ungültige Werte und
+  atomare Ablehnung geprüft. Für die Referenz ist insbesondere der
+  Produktionspfad in `Model/Helper/PumpEvent+helper.swift` relevant.
+  SMB werden dort als `.bolus` mit gesetztem Flag gespeichert.
+- Nächster Schritt ist der Adapter an die unveränderten Generatoren.
