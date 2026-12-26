@@ -23,7 +23,7 @@ BOUNDARIES = [0, 25, 45, 50, 60, 180, 235, 236, 255, 318, 323, 410, 420, 720]
 MEALS = {25: 70, 255: 33, 410: 21}
 
 
-def reference(config):
+def reference(config, compensated=None):
     weight, t, d, p, tau_i, tau_cho, tau_g = config
     vgl = .16 * weight
     vin = .12 * weight
@@ -42,10 +42,16 @@ def reference(config):
     state = np.array([tau_i * basal, tau_i * basal, ins, 0, 0, rho[0] * ins, rho[1] * ins, rho[2] * ins,
                       glucose, glucose * rho[0] * ins / (.066 + rho[1] * ins), glucose])
     # Exact restarts at all discontinuities. No fixed-step RK4 or Swift code used here.
-    for a, b in zip(BOUNDARIES, BOUNDARIES[1:]):
-        state[3] += MEALS.get(a, 0)
-        need = 1.25 if 60 <= a < 235 else .75 if 235 <= a < 420 else 1
-        delivery = (0 if 180 <= a < 236 else basal) + {45: .44, 318: .72}.get(a, 0)
+    checks = CHECKS if compensated is None else [7200, 17280]
+    boundaries = BOUNDARIES if compensated is None else [0, checks[-1]]
+    for a, b in zip(boundaries, boundaries[1:]):
+        if compensated is None:
+            state[3] += MEALS.get(a, 0)
+            need = 1.25 if 60 <= a < 235 else .75 if 235 <= a < 420 else 1
+            delivery = (0 if 180 <= a < 236 else basal) + {45: .44, 318: .72}.get(a, 0)
+        else:
+            need = compensated
+            delivery = basal * need
 
         def rhs(_, y):
             skin, transit, insulin, gut, digest, xt, xd, xp, g, slow, sensor = y
@@ -57,13 +63,13 @@ def reference(config):
                     -gut / tau_cho, (gut - digest) / tau_cho,
                     *(alpha[i] * (rho[i] * insulin - x) for i, x in enumerate((xt, xd, xp))),
                     source - outflow - flux, flux - xd * slow, (g - sensor) / tau_g]
-        times = sorted({x for x in CHECKS if a < x <= b} | {b})
-        sol = solve_ivp(rhs, (a, b), state, method="DOP853", t_eval=times, atol=1e-13, rtol=2e-12, max_step=2)
+        times = sorted({x for x in checks if a < x <= b} | {b})
+        sol = solve_ivp(rhs, (a, b), state, method="DOP853", t_eval=times, atol=1e-13, rtol=2e-12, max_step=2 if compensated is None else 15)
         if not sol.success or not np.isfinite(sol.y).all() or np.min(sol.y) < -1e-10:
             raise ValueError(f"Bad trajectory {config} {a}..{b}")
         state = sol.y[:, -1].copy()
         for i, time in enumerate(times):
-            if time in CHECKS:
+            if time in checks:
                 yield 18.0156 * sol.y[8, i]
                 yield 18.0156 * sol.y[10, i]
 

@@ -450,3 +450,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Signal enthält hohe und niedrige Werte. Es ist kein Reglerlauf.
 - Nächste Prüfung ist die unabhängige Swift-Integration einschließlich
   Bilanz und Rückkehr ins Nüchterngleichgewicht.
+
+## 2026-12-26 21:49 · 35 · Zweite Stoffwechselstrecke und langsames Abklingen
+
+- Unabhängige Swift-Integration mit elf Zuständen. 288 Glukosewerte gegen
+  DOP853 mit höchstens 0,000022 mg/dl Abweichung. Bilanz über Glukose,
+  Verdauung und Insulin, analytische Mahlzeitenantwort und Eingabefehler
+  geprüft. Ursprungssignal nach Erweiterung der Python-Prüfung unverändert.
+- Erster Test auf Gleichgewicht binnen 120 h gescheitert. Für Profil 106
+  eine Halbwertszeit von 16,75 h aus der Austauschmatrix berechnet. Die
+  unabhängige Integration reproduziert den Restfehler −0,18628982 mg/dl.
+  Beide Zeitpunkte bleiben getestet. Nach 288 h maximaler Rest 0,000179
+  mg/dl. Keine Änderung der Kriterien für den eigentlichen Reglervergleich.
+- Alle fünf Modelltests in Swift und beide Python-Prüfungen bestanden.
+  Anbindung an denselben virtuellen Regelkreis und Nachweis unveränderter
+  Primärläufe sind die nächsten Schritte.

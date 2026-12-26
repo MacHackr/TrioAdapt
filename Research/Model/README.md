@@ -66,3 +66,9 @@ python3 Research/Model/generate.py Research/.build/simglucose-0.2.11-py3-none-an
 Das Skript prüft den generierten Swift-Text exakt. Andere Plattformen oder
 SciPy-Versionen können in den letzten Dezimalstellen abweichen. Die
 Swift-Tests vergleichen die numerischen Werte mit absoluter Toleranz.
+
+## Andere Modellfamilie
+
+TA‑03 verwendet zusätzlich [eine eigene Hovorka-Variante](HOVORKA.md)
+mit veränderter Insulinelimination. Dort sind die unabhängigen numerischen
+Kontrollen und eine unerwartet langsame Rückkehr dokumentiert.
