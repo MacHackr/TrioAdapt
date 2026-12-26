@@ -285,3 +285,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Runnerliste führt xcode-27, actionlint 1.7.12 kennt das Label noch nicht.
   Keine Änderungen an Repository-Einstellungen. Nach Integration der
   Ansicht den Apple-Buildcheck erneut überprüfen.
+
+## 2026-12-26 21:15 · 22 · Vollständiger Pilot mit Originalarm
+
+- Referenzpilot in 2 345,4 s mit drei parallelen Prozessen abgeschlossen.
+  Alle 40 Fälle vollständig, Reize in allen drei Armen identisch.
+- Mit festen Profilen TIR bei beiden dauerhaften Änderungen höher, beim
+  24-h-Abfall und in der Kontrolle niedriger. Profilregel insgesamt je
+  ein Eingriff. Bei Adapt ein Tag nach Ende des Abfalls im Fall 001/101.
+  Dieser Verlauf wird später als Gegenbeispiel betrachtet.
+- Rohdaten und Tag der Änderung kontrolliert. Die Hauptserie hat zehn
+  vollständige Trio-Fälle und läuft unverändert weiter. Keine nachträgliche
+  Änderung von Auswahl, Schwellen oder Hauptregler.

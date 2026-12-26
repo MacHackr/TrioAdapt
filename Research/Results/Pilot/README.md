@@ -79,3 +79,35 @@ dieselbe Release-Datei wie in [TA‑01](../TA01/README.md).
 ```bash
 python3 Research/Study/campaign.py pilot --arms adapt ablation --jobs 1 --output Research/.build/pilot-v4
 ```
+
+## Vergleich mit Trio v1.1.0 im Piloten
+
+`reference.csv` enthält alle 40 Läufe des Originalarms. Stand des Adapters
+`68bde860ca1e854fb2924de711297c8518289002`, Binär-SHA256
+`bc85eb0bbbf817b385b93b7d8643dd29cd98e47e6725db9a1cc82e705059c248`.
+Die externen Reize stimmen in allen 40 Gruppen mit beiden ausgewählten
+prädiktiven Armen überein. Kein Ausweichpfad und keine fehlenden
+Entscheidungen im Auswertungsfenster der Referenz.
+
+| Feste Profile, vier Fälle je Zeile | TIR Trio | TIR Adapt | TBR <70 Trio | TBR <70 Adapt | Erkannt Trio / Adapt |
+|---|---:|---:|---:|---:|---:|
+| Anstieg | 94,23 % | 95,59 % | 0 % | 0 % | 3 / 4 |
+| Abfall | 97,86 % | 98,22 % | 0,68 % | 0,16 % | 4 / 4 |
+| 24 h Anstieg | 96,64 % | 96,67 % | 0,01 % | 0 % | 1 / 3 |
+| 24 h Abfall | 96,89 % | 96,11 % | 0,09 % | 0,01 % | 3 / 3 |
+| Stabil | 97,53 % | 97,31 % | 0,03 % | 0 % | je 0 Fehlreaktionen |
+
+Erkennung bis 48 Stunden bei dauerhaften Wechseln und vor dem Ende bei
+Impulsen. Jeweils null Messungen unter 54 mg/dl. Die dauerhafte Erhöhung
+erreichte im Mittel nach 33,1 h (Trio) und 21 h (Adapt) die Schwelle.
+Beim Abfall war Trio mit 16,25 h schneller als Adapt mit 21 h. Die Faktoren
+messen unterschiedliche interne Größen.
+
+In den 20 Fällen mit der separaten Prüfregel gab es insgesamt für jeden
+Arm eine Änderung. Bei Trio nach drei Tagen anhaltenden Minderbedarfs
+(001/101). Bei Adapt nach zwei Tagen im Szenario mit nur einem Tag
+Minderbedarf (001/101), also einen Tag **nach** der Rückkehr, mit einem
+Anstieg des Profilfaktors. Dies illustriert eine verzögerte Gegenreaktion.
+Die strikte Erfolgsbedingung ist im Pilot bereits durch den Gleichstand
+von null Eingriffen beim dauerhaften Mehrbedarf verfehlt. Diese kleine
+Entwicklungsserie nimmt das Ergebnis der Hauptauswertung nicht vorweg.
