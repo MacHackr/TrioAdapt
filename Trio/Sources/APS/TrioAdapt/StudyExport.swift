@@ -1,0 +1,54 @@
+#if TRIO_ALGORITHM_PACKAGE
+    import Foundation
+
+    /// A narrow, synthetic-only entry point. The CLI has no input format for real traces or settings.
+    public enum TrioAdaptStudy {
+        private enum Usage: Error, CustomStringConvertible {
+            case parameters
+
+            var description: String {
+                "Expected arm subject(1-10) seed scenario review [steps] [nominal|quest|noRescue]"
+            }
+        }
+
+        public static func writeRun(arguments: [String]) throws {
+            guard (5 ... 7).contains(arguments.count),
+                  let subject = Int(arguments[1]), (1 ... 10).contains(subject),
+                  let seed = UInt64(arguments[2]),
+                  let scenario = TrioAdapt.Scenario(rawValue: arguments[3]),
+                  let policy = TrioAdapt.ReviewPolicy(rawValue: arguments[4]),
+                  let steps = arguments.count > 5 ? Int(arguments[5]) : TrioAdapt.length,
+                  (1 ... TrioAdapt.length).contains(steps)
+            else { throw Usage.parameters }
+            let option = arguments.count > 6 ? arguments[6] : "nominal"
+            guard ["nominal", "quest", "noRescue"].contains(option) else { throw Usage.parameters }
+            let trial = TrioAdapt.Trial(
+                subject: TrioAdapt.VirtualAdult.all[subject - 1], seed: seed, scenario: scenario, policy: policy,
+                useQuestCF: option == "quest", allowRescue: option != "noRescue"
+            )
+            let samples: [TrioAdapt.Trial.Sample]
+            switch arguments[0] {
+            case "trio": samples = try trial.run(TrioAdapt.Reference(), steps: steps)
+            default: throw Usage.parameters
+            }
+            var output = "step,cgm,plasma,nadir,peripheral,hepatic,absorption,grams,reported,noise,review,scale,rescue,"
+            output += "factor,uncertainty,state,temp,minutes,rate,micro,meal,total\n"
+            for s in samples {
+                let physiology = [s.plasma, s.nadir, s.truth.peripheral, s.truth.hepatic, s.truth.absorption]
+                let stimulus = [s.stimulus.meal, s.stimulus.reported, s.stimulus.noise]
+                let values = [s.scale, s.rescue, s.decision.factor, s.decision.uncertainty]
+                let receipt = [s.receipt.hourly, s.receipt.micro, s.receipt.meal, s.receipt.total]
+                var fields = [String(s.step), s.sensor.map { String($0) } ?? ""]
+                fields += (physiology + stimulus).map { String($0) }
+                fields.append(s.review.rawValue)
+                fields += values.map { String($0) }
+                fields.append(s.decision.state.rawValue)
+                fields.append(s.decision.temporary.map { String($0.hourly) } ?? "")
+                fields.append(s.decision.temporary.map { String($0.minutes) } ?? "")
+                fields += receipt.map { String($0) }
+                output += fields.joined(separator: ",") + "\n"
+            }
+            try FileHandle.standardOutput.write(contentsOf: Data(output.utf8))
+        }
+    }
+#endif

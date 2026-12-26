@@ -87,3 +87,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die iOS-Persistenz, Sensor- und Pumpenhardware sind damit nicht getestet.
   Als Nächstes zeitliche Störungen, tägliche Prüfung und Messgrößen hinzufügen
   sowie die Laufzeit des virtuellen Regelkreises messen.
+
+## 2026-12-26 20:33 · 07 · Gekoppelte Mehrtagessimulation
+
+- Das in Trio enthaltene `Trial` verbindet Modell, kausale Beobachtung,
+  virtuelle Pumpe und Regler. Vorgezogene Zufallsziehung, spezifizierte
+  Störungen, tägliche Prüfung mit Sperrfrist und gesonderte Rettungsereignisse.
+  `AlgorithmPackage/Study` exportiert denselben Lauf für Auswertungen.
+- Vier `TrialTests` bestehen, darunter Identität der Verläufe bis zum
+  Wechsel und exakte Grenzwerte. Release-Build und erster 288-Schritte-Lauf
+  der Referenz (Entwicklungsprofil 001, Startwert 101) erfolgreich, ca. 11 s.
+  Drei vollständige Entwicklungsläufe mit der Referenz gestartet.
+- Nächste Schritte sind die reproduzierbare Auswertung und die alternativen
+  lernenden Regler. Keine Sichtung der reservierten Vergleichsfälle.

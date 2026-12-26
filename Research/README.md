@@ -84,3 +84,44 @@ beide Aufrufpfade absichtlich die identischen Eingabefenster der jeweiligen
 Fixture. Das prüft die Aufrufgrenze einschließlich der vier Fälle mit
 abweichenden gespeicherten Werten. Es belegt keine Identität der emulierten
 Eingänge mit einer realen Pumpe oder einem Sensor.
+
+## Geschlossener virtueller Regelkreis
+
+[Versuchsplan TA‑01](PROTOCOL.md) · [Strecke und numerische Prüfung](Model/README.md)
+
+```bash
+Research/swift.sh build -c release --product trio-study
+TZ=Europe/Berlin AlgorithmPackage/.build/release/trio-study trio 1 101 up fixed 288 > Research/.build/day.csv
+```
+
+Der Shell-Aufruf erzeugt 288 Fünf-Minuten-Schritte des ersten Einlauftags,
+noch ohne Störung. Für den gesamten Versuch die letzte Zahl weglassen.
+Der Export ist ein reines SwiftPM-Werkzeug für das in Trio enthaltene
+Experiment. Die ausführende Funktion nimmt keine eingelesenen Sensordaten
+oder realen Profile an. Bei einer Ausnahme wird der Lauf verworfen und
+der Prozess liefert einen Fehlerstatus. Fehler werden in der Auswertung
+nicht stillschweigend entfernt.
+
+- `Scenario.swift` erzeugt alle externen Zufallsgrößen vor dem ersten
+  Schritt. SplitMix64 mit getrenntem Startzustand pro Profil und Startwert.
+  Mahlzeiten um 07:30, 13:00, 19:00 Uhr ±40 min mit 65–135 % der virtuellen
+  Grundmengen, zufälliger Meldefehler mit Standardabweichung 12 %, begrenzt
+  auf ±30 %. Glukosesensor mit konstanter zufälliger Verschiebung (SD 2),
+  AR(1)-Fehler (ρ = 0,84, stationäre SD 6 mg/dl), Ganzzahlbereich 39–400.
+- `Trial.swift` läuft für jeden Regler getrennt. Erst erfolgt ggf. die
+  Auswertung des Vortags. Dann werden Sensor und standardisierte
+  Mahlzeitenreaktion bereitgestellt, der Regler aufgerufen und die
+  virtuelle Aktion über das nächste Fünf-Minuten-Intervall integriert.
+  Rettungskohlenhydrate sind in diesem Modell 15 virtuelle Gramm ohne
+  Mahlzeitenbolus. Für die Bedarfsänderung bei Schritt 576 kann es noch
+  keine beobachtete Reaktion im selben Schritt geben.
+- Spalten `peripheral`, `hepatic`, `absorption`, `plasma`, `nadir`, `noise`
+  und `grams` sind nur zur Auswertung und Fehlersuche bestimmt. Der Regler
+  sieht keine davon. `nadir` enthält den kleinsten Minutenwert des
+  anschließenden Fünf-Minuten-Intervalls. `rate` ist die wirksame Rate,
+  ein leeres Paar `temp,minutes` bedeutet keine neue temporäre Rate.
+- Review-Varianten `fixed`, `standard`, `strict`, `lenient`. Die zwei
+  Varianten zur Sensitivitätsanalyse verwenden 2 bzw. 6 % für TBR unter
+  70 und 20 bzw. 30 % für Zeit über 180. Sonst gilt TA‑01 unverändert.
+  Nach der Schrittzahl kann `quest` zur Verwendung der originalen simulierten
+  CF oder `noRescue` zum Abschalten der virtuellen Rettung stehen.

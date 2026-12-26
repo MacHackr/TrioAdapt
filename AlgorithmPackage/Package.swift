@@ -55,7 +55,8 @@ let package = Package(
     defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     products: [
-        .library(name: "Trio", targets: ["Trio"])
+        .library(name: "Trio", targets: ["Trio"]),
+        .executable(name: "trio-study", targets: ["TrioStudy"])
     ],
     targets: [
         .target(
@@ -73,6 +74,11 @@ let package = Package(
                 "APS/OpenAPSSwift/AlgorithmLoggingShim.swift"
             ] + algorithmModels + algorithmHelpers,
             swiftSettings: [.define("TRIO_ALGORITHM_PACKAGE")]
+        ),
+        .executableTarget(
+            name: "TrioStudy",
+            dependencies: ["Trio"],
+            path: "Study"
         ),
         // Same upstream scenario builders in an independent differential test target.
         .testTarget(
