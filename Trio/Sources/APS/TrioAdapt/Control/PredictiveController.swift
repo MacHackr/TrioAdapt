@@ -12,8 +12,9 @@ extension TrioAdapt {
         private var clock: Date?
         private var recentLow = 0
 
-        init(_ method: NeedEstimator.Method) {
-            estimator = NeedEstimator(method: method)
+        init(_ method: NeedEstimator.Method, parameters: PredictiveParameters? = nil) {
+            let selected = parameters ?? (method == .daily ? .daily : .original)
+            estimator = NeedEstimator(method: method, parameters: selected)
         }
 
         mutating func decide(_ input: Observation) throws -> BenchDecision {
@@ -71,7 +72,9 @@ extension TrioAdapt {
             }
             guard let model else { return hold(input) }
             let planned = Self.plan(
-                input, model: model, signal: signal, impact: impact, factor: factor, uncertainty: uncertainty
+                input, model: model, signal: signal, impact: impact,
+                factor: 1 + estimator.parameters.influence * (factor - 1),
+                uncertainty: uncertainty, parameters: estimator.parameters
             )
             guard planned.isFinite else {
                 reset()
@@ -87,7 +90,7 @@ extension TrioAdapt {
         }
 
         private mutating func reset() {
-            self = Self(estimator.method)
+            self = Self(estimator.method, parameters: estimator.parameters)
         }
 
         private func hold(_ input: Observation) -> BenchDecision {
@@ -103,15 +106,17 @@ extension TrioAdapt {
 
         /// Unit step response of the delay model to 30 minutes at one additional rate unit.
         /// Precomputing the linear term allows exact search of the pump grid at low cost.
-        private static let response: [Double] = {
+        private static func response(reversion: Double) -> [Double] {
             var model = DelayModel(hourly: 0)
             var effect = 0.0
             return (0 ..< horizon).map { tick in
                 let flux = model.advance(units: tick < 6 ? 1.0 / 12 : 0, grams: 0)
-                effect = (1 - NeedEstimator.reversion) * effect + flux.insulin
+                effect = (1 - reversion) * effect + flux.insulin
                 return effect
             }
-        }()
+        }
+
+        private static let baseResponse = response(reversion: NeedEstimator.reversion)
 
         private struct Prediction {
             let center: Double
@@ -121,20 +126,22 @@ extension TrioAdapt {
 
         private static func plan(
             _ input: Observation, model: DelayModel, signal: SensorTrack, impact: DelayModel.Impact?,
-            factor: Double, uncertainty: Double
+            factor: Double, uncertainty: Double, parameters tuning: PredictiveParameters
         ) -> Double {
             let p = input.profile
             let basal = p.hourly * factor
-            let effectiveISF = p.sensitivity / factor
-            let resting = NeedEstimator.resting
-            let reversion = NeedEstimator.reversion
+            let sensitivity = p.sensitivity * tuning.gain
+            let effectiveISF = sensitivity / factor
+            let resting = tuning.resting
+            let reversion = 1 - exp(-5 / tuning.reversionMinutes)
+            let effects = tuning.reversionMinutes == 230 ? baseResponse : response(reversion: reversion)
             var predicted = signal.level + 1.3 * signal.velocity
             var discrepancy = signal.velocity
             if let impact {
-                let modeled = p.sensitivity * (p.hourly / 12 + impact.carbs / p.gramsPerUnit) - effectiveISF * impact.insulin
+                let modeled = sensitivity * (p.hourly / 12 + tuning.carbGain * impact.carbs / p.gramsPerUnit) - effectiveISF * impact.insulin
                 discrepancy -= modeled - reversion * (signal.level - resting)
             }
-            discrepancy = min(3, max(-4, discrepancy))
+            discrepancy = min(3, max(-4, discrepancy)) * tuning.slopeWeight
             var future = model
             var postMeal = 0.0
             var points: [Prediction] = []
@@ -144,14 +151,14 @@ extension TrioAdapt {
                     units: basal / 12 + (k == 0 ? input.mealUnits : 0),
                     grams: k == 0 ? input.announcedGrams + input.rescueGrams : 0
                 )
-                let glucoseFromMeal = p.sensitivity * flux.carbs / p.gramsPerUnit
+                let glucoseFromMeal = sensitivity * tuning.carbGain * flux.carbs / p.gramsPerUnit
                 postMeal = postMeal * (1 - reversion) + glucoseFromMeal
                 predicted += (resting - predicted) * reversion + glucoseFromMeal
-                predicted += p.sensitivity * p.hourly / 12 - effectiveISF * flux.insulin + discrepancy
-                discrepancy *= 0.84
+                predicted += sensitivity * p.hourly / 12 - effectiveISF * flux.insulin + discrepancy
+                discrepancy *= tuning.persistence
                 if k % 3 == 2 {
-                    let spread = min(1.0, Double(k + 1) / 18) * (7 + 34 * uncertainty) + 0.085 * postMeal
-                    points.append(Prediction(center: predicted, lower: predicted - spread, response: response[k] * effectiveISF))
+                    let spread = min(1.0, Double(k + 1) / 18) * (7 + 34 * uncertainty) + tuning.reserve * postMeal
+                    points.append(Prediction(center: predicted, lower: predicted - spread, response: effects[k] * effectiveISF))
                 }
             }
 
@@ -164,12 +171,13 @@ extension TrioAdapt {
             for index in 0 ... Int((permitted * VirtualPump.increments).rounded()) {
                 let candidate = Double(index) / VirtualPump.increments
                 let deviation = candidate - basal
-                var cost = 42 * deviation * deviation + 22 * (candidate - last) * (candidate - last)
-                for point in points {
+                var cost = tuning.inertia * (42 * deviation * deviation + 22 * (candidate - last) * (candidate - last))
+                for (j, point) in points.enumerated() {
                     let drop = deviation * point.response
                     let error = point.center - drop - p.target
-                    let danger = max(0, 94 - point.lower + drop)
-                    cost += (error < 0 ? 1.5 : 1) * error * error + 7 * danger * danger
+                    let danger = max(0, tuning.constraint - point.lower + drop)
+                    let loss = (error < 0 ? 1.5 : 1) * error * error + 7 * danger * danger
+                    cost += j >= 8 ? tuning.lateWeight * loss : loss
                 }
                 if cost < best {
                     best = cost

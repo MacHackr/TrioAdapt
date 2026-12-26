@@ -35,6 +35,7 @@ extension TrioAdapt {
             case balance
             case bayes
             case matched
+            case daily
         }
 
         static let resting = 135.0
@@ -55,14 +56,18 @@ extension TrioAdapt {
         private var expectation = 0.0
         private var window = BalanceWindow()
         private var matched = MatchedEstimate()
+        private var daily = DailyEstimate()
+        let parameters: PredictiveParameters
 
-        init(method: Method) {
+        init(method: Method, parameters: PredictiveParameters = .original) {
             self.method = method
+            self.parameters = parameters
         }
 
         mutating func invalidate(longGap: Bool) {
             window = BalanceWindow()
-            if longGap { self = Self(method: method) }
+            daily.interrupt()
+            if longGap { self = Self(method: method, parameters: parameters) }
         }
 
         mutating func observe(
@@ -88,6 +93,9 @@ extension TrioAdapt {
             case .matched:
                 proposed = matched.update(evidence, sensitivity: sensitivity)
                 uncertainty = matched.spread
+            case .daily:
+                proposed = daily.update(evidence, sensitivity: sensitivity, parameters: parameters)
+                uncertainty = daily.uncertainty
             }
             guard proposed.isFinite else { return }
             updates += 1

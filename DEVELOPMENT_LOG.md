@@ -155,3 +155,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   gegen eine ungeprüfte Übernahme. Prüfregel und Endpunkte bleiben unverändert.
 - Als Nächstes zeitliche Trennung von Tagesgang und bleibendem Wechsel,
   reduzierte Stellwirkung bei unsicheren Signalen und breitere Entwicklungstests.
+
+## 2026-12-26 20:48 · 12 · Tagesvergleich und festgelegte Modellauswahl
+
+- `DailyEstimate` kombiniert gleitende volle Tage mit dem Kontrast gleicher
+  Acht-Stunden-Phasen. Bei einem Aussetzer wird die Zuordnung verworfen.
+  Modell- und Reglerparameter sind für den systematischen Test getrennt.
+- Alle 26 TrioAdapt-Tests bestehen. Der ältere Fall matched/001/101/Anstieg
+  bleibt bytegleich. 40 neue Pilotverläufe in `Research/Results/Pilot/daily.csv`.
+  Vier von vier dauerhaften Wechseln je Richtung erkannt, keine Fehlreaktion
+  in den vier Kontrollfällen. Bei 24 h Dauer je ein versäumtes Signal.
+- Die weitere zweistufige Modellauswahl über 513 Varianten ist vor dem
+  ersten Suchlauf in `Research/Study/SEARCH.md` festgelegt. Nur 001/002.
+  Die Referenzkampagne läuft weiter. Keine Aussage zu den Prüffällen.

@@ -48,3 +48,24 @@ für die wiederkehrenden Wechsel zwischen Mahlzeiten und Nacht.
 ```bash
 python3 Research/Study/campaign.py pilot --arms matched --jobs 1 --output Research/.build/pilot-v2
 ```
+
+## Verschiebung zwischen Tagen
+
+`daily.csv` umfasst 40 weitere Pilotläufe. Binär-SHA256
+`8fefe5471a79de377d08c01a88c131f185ca45dda0fd175d7facc39f1f26e4f2`.
+Ein gleitender ganzer Tag und der Vergleich der letzten acht Stunden mit
+demselben Vorzeitraum des Vortags ersetzen den kurzen Filter. Der Schätzer
+ändert das Vorhersagemodell in dieser Ausführung mit 72 % seines Ausschlags.
+
+Bei festen Profilen liegt die TIR bei Anstieg im Mittel bei 96,64 %,
+die TBR unter 70 bei Abfall bei 0,80 %. In allen vier konstanten Fällen
+bleibt die definierte Fehlreaktion aus. Alle vier Anstiege und alle vier
+Abfälle erfüllen die Erkennungsschwelle innerhalb von 48 Stunden. Der
+Mittelwert der Zeiten für Anstieg bzw. Abfall beträgt 24,75 bzw. 21,5 h.
+Nur drei von vier kurzen Änderungen je Richtung werden innerhalb des
+24-Stunden-Impulses erkannt. Spätere Änderungen sind keine rechtzeitige
+Erkennung. Der Tagesfilter kann auch nach Rückkehr noch beeinflusst sein.
+
+```bash
+python3 Research/Study/campaign.py pilot --arms daily --jobs 1 --output Research/.build/pilot-v3
+```
