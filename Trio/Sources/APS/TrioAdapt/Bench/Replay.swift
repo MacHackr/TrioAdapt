@@ -1,0 +1,147 @@
+import Foundation
+
+extension TrioAdapt {
+    /// Set only for the synchronous synthetic replay task, never for a live delegate.
+    /// Suppress synthetic oref log messages in the app's normal device log.
+    @TaskLocal static var replaying = false
+
+    enum Arm: String, Sendable, CaseIterable {
+        case adapt, ablation, trio
+    }
+
+    /// The app uses a closed selection of virtual inputs. No therapy settings or device stores.
+    struct Replay: Sendable, Equatable {
+        var subject = 3
+        var seed: UInt64 = 4101
+        var scenario: Scenario = .up
+        var policy: ReviewPolicy = .fixed
+
+        enum Failure: Error { case invalidSubject, incomplete, invalidSample }
+
+        func run(_ arm: Arm, progress: ((Int) -> Void)? = nil) throws -> Readout {
+            guard let adult = VirtualAdult.all.first(where: { $0.number == subject }) else {
+                throw Failure.invalidSubject
+            }
+            let trial = Trial(subject: adult, seed: seed, scenario: scenario, policy: policy)
+            let trace: [Trial.Sample] = try TrioAdapt.$replaying.withValue(true) {
+                switch arm {
+                case .adapt, .ablation:
+                    return try trial.run(PredictiveController(learning: arm == .adapt), progress: progress)
+                case .trio:
+                    return try trial.run(Reference(), progress: progress)
+                }
+            }
+            return try Readout(samples: trace)
+        }
+    }
+
+    /// A synthetic timeline reduced to what the comparison view actually needs.
+    /// The phone does not render meal boluses, rates or delivery quantities.
+    struct Readout: Sendable, Equatable, Decodable {
+        let cgm: [Int?]
+        let factors: [Double]
+        let preFactor: Double
+        let edits: [Int]
+        let rescueCount: Int
+
+        static let count = length - warmup
+
+        struct Summary: Equatable, Sendable {
+            let measured: Int
+            let inRange: Int
+            let below70: Int
+            let below54: Int
+            let changes: Int
+            let rescues: Int
+
+            var tir: Double { 100 * Double(inRange) / Double(measured) }
+            var tbr70: Double { 100 * Double(below70) / Double(measured) }
+            var tbr54: Double { 100 * Double(below54) / Double(measured) }
+            var coverage: Double { 100 * Double(measured) / Double(Readout.count) }
+        }
+
+        init(samples: [Trial.Sample]) throws {
+            guard samples.count == length else { throw Replay.Failure.incomplete }
+            let prior = samples[(warmup - day) ..< warmup].map(\.decision.factor).sorted()
+            let observed = samples.dropFirst(warmup)
+            preFactor = (prior[day / 2 - 1] + prior[day / 2]) / 2
+            cgm = observed.map(\.sensor)
+            factors = observed.map(\.decision.factor)
+            edits = observed.compactMap { $0.review == .up || $0.review == .down ? $0.step - warmup : nil }
+            rescueCount = observed.filter { $0.rescue > 0 }.count
+            try validate()
+        }
+
+        /// Also check app-bundled, synthetic reference traces before plotting.
+        func validate() throws {
+            guard cgm.count == Self.count, factors.count == Self.count else { throw Replay.Failure.incomplete }
+            guard preFactor.isFinite, preFactor > 0, cgm.contains(where: { $0 != nil }),
+                  cgm.compactMap({ $0 }).allSatisfy({ (39 ... 400).contains($0) }),
+                  factors.allSatisfy({ $0.isFinite && $0 > 0 }),
+                  edits == Array(Set(edits)).sorted(),
+                  edits.allSatisfy({ (1 ..< Self.count).contains($0) && $0.isMultiple(of: day) }),
+                  (0 ... Self.count).contains(rescueCount)
+            else { throw Replay.Failure.invalidSample }
+        }
+
+        var summary: Summary {
+            let valid = cgm.compactMap { $0 }
+            return Summary(
+                measured: valid.count, inRange: valid.filter { (70 ... 180).contains($0) }.count,
+                below70: valid.filter { $0 < 70 }.count, below54: valid.filter { $0 < 54 }.count,
+                changes: edits.count, rescues: rescueCount
+            )
+        }
+
+        /// First completed six-hour window with at least 80% of ticks on the given side.
+        private func elapsed(_ indices: Range<Int>, predicate: (Double) -> Bool) -> Int? {
+            let window = 6 * hour
+            var count = 0
+            for index in indices {
+                if predicate(factors[index] / preFactor) { count += 1 }
+                let span = index - indices.lowerBound + 1
+                if span > window, predicate(factors[index - window] / preFactor) { count -= 1 }
+                if span >= window, count * 5 >= window * 4 { return span * 5 }
+            }
+            return nil
+        }
+
+        func responseMinutes(_ scenario: Scenario) -> Int? {
+            let stop: Int
+            let rising: Bool
+            let half: Double
+            switch scenario {
+            case .pulseUp, .pulseDown: stop = day
+            case .briefUp, .briefDown: stop = 6 * hour
+            case .reverse: stop = 3 * day
+            default: stop = Self.count
+            }
+            switch scenario {
+            case .up, .pulseUp, .rampUp, .briefUp, .reverse, .mildUp, .strongUp: rising = true
+            case .down, .pulseDown, .rampDown, .briefDown, .mildDown, .strongDown: rising = false
+            default: return nil
+            }
+            switch scenario {
+            case .mildUp, .mildDown: half = 0.06
+            case .strongUp, .strongDown: half = 0.20
+            default: half = 0.125
+            }
+            return elapsed(0 ..< stop) { rising ? $0 >= 1 + half : $0 <= 1 - half }
+        }
+
+        func returnMinutes(_ scenario: Scenario) -> Int? {
+            let stop: Int
+            switch scenario {
+            case .pulseUp, .pulseDown: stop = day
+            case .briefUp, .briefDown: stop = 6 * hour
+            default: return nil
+            }
+            return elapsed(stop ..< Self.count) { abs($0 - 1) <= 0.10 + 1E-12 }
+        }
+
+        var falseShift: Bool {
+            let all = 0 ..< Self.count
+            return elapsed(all) { $0 >= 1.125 } != nil || elapsed(all) { $0 <= 0.875 } != nil
+        }
+    }
+}

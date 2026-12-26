@@ -43,6 +43,7 @@ enum TrioLogger {
         function: String,
         line: UInt
     ) {
+        guard !TrioAdapt.replaying else { return }
         // Strictly increasing within the process, so equal or backward wall clock steps keep call order
         let (timestamp, sink) = state.withLock { state in
             let timestamp = max(Date(), state.lastTimestamp.addingTimeInterval(0.000_001))

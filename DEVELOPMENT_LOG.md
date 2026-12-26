@@ -269,3 +269,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   exakten Vorgängercommit gebunden. Nur Leserechte, keine Zertifikate,
   Secret-Übergabe, TestFlight, Veröffentlichung oder zeitgesteuerte Aktion.
 - Der Ausgang des externen Buildchecks wird separat vermerkt.
+
+## 2026-12-26 21:14 · 21 · Auswertung direkt in Swift
+
+- `Replay` und `Readout` berechnen die virtuellen Verläufe und Zeitanteile
+  im bestehenden Target. Die reduzierte Ansicht stellt keine Pumpenbefehle
+  bereit. Unterdrückung synthetischer oref-Logs nur innerhalb der jeweiligen
+  Aufgabe. Kein globaler Wechsel der Protokollierung.
+- Vier Swift-Tests bestanden. Fall 007/4103, 24 h Abfall, festes Profil,
+  exakt 1 724 von 1 728 im Ziel, zwei unter 70, 13 h bis zur Erkennung
+  und 14 h bis zur Rückkehr. Abbruch, Defekte und Messlücken geprüft.
+- GitHub bestätigt Commit und Datei des Buildchecks, liefert bislang
+  keinen Actions-Lauf. Abruf der administrativen Actions-Einstellungen ist
+  mit der vorhandenen Verbindung nicht erlaubt (HTTP 403). Die offizielle
+  Runnerliste führt xcode-27, actionlint 1.7.12 kennt das Label noch nicht.
+  Keine Änderungen an Repository-Einstellungen. Nach Integration der
+  Ansicht den Apple-Buildcheck erneut überprüfen.
