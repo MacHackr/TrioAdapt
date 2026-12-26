@@ -552,3 +552,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Formeln und Einschränkungen in `Research/Model/CALIBRATION.md`.
   Der neue Baustein steuert noch keinen Lauf. Als Nächstes Reaktion
   auf ein Ende der Bedarfsänderung und Verwechslung mit Mahlzeiten.
+
+## 2026-12-26 22:12 · 42 · Gegenbewegungen und mehrdeutige Anstiege
+
+- Ergänzende Bedarfsschätzung aus überlappenden Tageswerten und einzeln
+  gepaarten Stunden. Gegenläufige Stunden können eine alte Schätzung bis
+  zum Neutralwert zurücknehmen. Eine auffällige Steigung ohne jüngere
+  Meldung schwächt nur die Evidenz für einen Anstieg.
+- Fünf isolierte Swift-Tests bestanden. Nach einem rechteckigen Impuls
+  liegt der Faktor im konstruierten Signal innerhalb von sechs Stunden
+  wieder höchstens 10 % von der Basis entfernt. Wiederkehrende Phasen,
+  niedrige Werte, Ausfälle und einzelne Ausreißer separat geprüft.
+- Weder die Erkennung eines tatsächlichen Essens noch eine Verbesserung
+  der Zielzeit ist damit nachgewiesen. Die beiden neuen Komponenten
+  werden jetzt im geschlossenen synthetischen Regelkreis verglichen.
