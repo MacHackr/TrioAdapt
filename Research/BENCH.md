@@ -50,3 +50,37 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   Zeitüberschreitung oder Abbruch wird der interne Zustand verworfen.
   Erneuter Start ist eine bewusste Aktion. Ein fehlender Takt wird nie
   im Nachhinein mit angenommenen Abgaben ergänzt.
+
+## Sperre im App-Code
+
+Die Branch-Vorgaben in `Config.xcconfig` setzen nach den lokalen Teamangaben
+eine getrennte Bundle-ID, eine eigene App-Gruppe, das Schema
+`TrioAdaptBench` und den Namen TrioAdapt. Der normale xDrip-Gruppenspeicher
+wird absichtlich nicht benutzt. Auf einem ausschließlich zum Testen
+verwendeten Gerät die tatsächlich signierten Entitlements kontrollieren.
+Die originalen automatischen Distributionsabläufe sind dafür nicht geeignet.
+
+Der `BaseAPSManager` der App nimmt die bestehenden Takte entgegen. Die
+früheren Aufrufe zur automatischen Abgabe, zum manuellen Bolus und zum
+Abbruch einer Abgabe sind entfernt. Auch der Moduswechsel zum Basaltest
+darf keinen Pumpenbefehl auslösen. Die Übergabe aus Watch und
+Behandlungsansicht endet mit einer Ablehnung. Der Kurzbefehl meldet
+dies ebenfalls. Der App-Delegate nimmt keine Push-Kommandos an. Der
+Pumpendelegat meldet die automatische Abgabe als ausgeschaltet und lehnt
+Anfragen zur Änderung des Basalprofils ab. Synchronisation von Limits und
+Zeitplänen mit der Pumpe ist aus den Providern entfernt. Ein altes
+Therapieprofil darf nicht als Datenquelle einer laufenden Berechnung dienen.
+
+```bash
+python3 Research/Support/check_isolation.py
+python3 -m unittest discover -s Research/Support -p 'test_*.py'
+Research/swift.sh test --filter BenchLinkTests
+```
+
+Der erste Check dient als Warnsystem für bekannte Befehlsformen,
+Anwendungskennungen und neue Abhängigkeiten. Er kann indirekte oder neu
+benannte Aufrufe übersehen. Die Treiber-Submodule sind **außerhalb** seines
+Geltungsbereichs. `TrioTests/TrioAdaptAppTests` erfordert den iOS-Testhost.
+Die unmodifizierte Basis einschließlich kompletter App-Logik steht im
+Branch `baseline/v1.1.0`. Zum Vergleich werden keine Befehle in einem
+laufenden Original-Trio ausgeführt.

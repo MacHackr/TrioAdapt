@@ -1,0 +1,70 @@
+"""Static regression checks for application-level separation. This is not a driver audit."""
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCES = ROOT / "Trio/Sources"
+TARGETS = ("Trio", "Model", "Trio Watch App", "Trio Watch App Extension", "Trio Watch Complication", "LiveActivity")
+ENDPOINTS = (
+    r"\.\s*(?:enactTempBasal|syncDeliveryLimits|syncBasalRateSchedule|suspendDelivery|resumeDelivery)\b",
+    r"\.\s*enactBolus\s*\(\s*(?!\s*amount\s*:)[^\s]",
+    r"\.\s*cancelBolus\s*(?:\{|\(\s*completion\s*:)",
+    r"\b(?:pump|pumpManager)\??\s*\.\s*(?:cancelBolus|enactBolus)\b",
+)
+BOUNDARY = (
+    "PumpManager", "DoseEntry", "DoseStore", "CoreData", "NotificationCenter",
+    "UserDefaults", "HealthKit", "Combine", "NSManagedObject", "URLSession", "FileStorage",
+    "SettingsManager", "DeterminationStorage", "Nightscout", "AppIntent", "Swinject",
+)
+
+
+def code(text):
+    return re.sub(r"//[^\n]*|/\*.*?\*/", "", text, flags=re.DOTALL)
+
+
+def check():
+    failures = []
+    count = 0
+    for target in TARGETS:
+        for path in (ROOT / target).rglob("*.swift"):
+            count += 1
+            text = code(path.read_text())
+            for pattern in ENDPOINTS:
+                if match := re.search(pattern, text):
+                    failures.append(f"{path}: review pump command at offset {match.start()}")
+            if (SOURCES / "APS/TrioAdapt") in path.parents:
+                if re.search(r"\bimport\s+(?!Foundation\b)", text):
+                    failures.append(f"{path}: unexpected import")
+                for word in BOUNDARY:
+                    if re.search(r"\b" + word + r"\b", text):
+                        failures.append(f"{path}: unexpected {word}")
+            elif re.search(r"\bBenchDecision\b", text):
+                failures.append(f"{path}: virtual output escapes the isolated module")
+    required = {
+        "APS/DeviceDataManager.swift": ["var automaticDosingEnabled: Bool { false }",
+                                        "completion(TrioAdapt.BenchRestriction.noDelivery)"],
+        "APS/APSManager.swift": ["TrioAdapt.BenchRuntime.shared.advance()",
+                                 "completion?(.failed(message: restriction.localizedDescription, error: restriction))",
+                                 "callback?(false, TrioAdapt.BenchRestriction.noDelivery.localizedDescription)"],
+        "Application/AppDelegate.swift": ["completionHandler(.noData)"],
+        "Shortcuts/Bolus/BolusIntentRequest.swift": ["TrioAdapt.BenchRestriction.noDelivery.localizedDescription"],
+    }
+    for path, clauses in required.items():
+        text = code((SOURCES / path).read_text())
+        for clause in clauses:
+            if clause not in text:
+                failures.append(f"{path}: missing {clause}")
+    config = (ROOT / "Config.xcconfig").read_text().split("#include?")[-1]
+    for line in ("APP_DISPLAY_NAME = TrioAdapt", "APP_URL_SCHEME = TrioAdaptBench",
+                 "BUNDLE_IDENTIFIER = org.nightscout.$(DEVELOPMENT_TEAM).trioadapt.bench",
+                 "TRIO_APP_GROUP_ID = group.org.nightscout.$(DEVELOPMENT_TEAM).trioadapt.bench"):
+        if line not in config.splitlines():
+            failures.append("Unverified build identity: " + line)
+    if failures:
+        sys.exit("\n".join(failures))
+    print(f"Checked {count} application Swift files, command boundaries and isolated build defaults.")
+
+
+if __name__ == "__main__":
+    check()

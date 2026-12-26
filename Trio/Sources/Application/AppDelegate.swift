@@ -32,50 +32,10 @@ class AppDelegate: NSObject, UIApplicationDelegate, ObservableObject, UNUserNoti
 
     func application(
         _: UIApplication,
-        didReceiveRemoteNotification userInfo: [AnyHashable: Any],
+        didReceiveRemoteNotification _: [AnyHashable: Any],
         fetchCompletionHandler completionHandler: @escaping (UIBackgroundFetchResult) -> Void
     ) {
-        debug(.remote, "Received remote notification")
-
-        do {
-            let jsonData = try JSONSerialization.data(withJSONObject: userInfo)
-            let encryptedMessage = try JSONDecoder().decode(EncryptedPushMessage.self, from: jsonData)
-
-            Task {
-                do {
-                    try await TrioRemoteControl.shared.handleRemoteNotification(encryptedData: encryptedMessage.encryptedData)
-                    completionHandler(.newData)
-                } catch {
-                    warning(.remote, "Handling remote notification failed", error: error)
-                    completionHandler(.failed)
-                }
-            }
-        } catch {
-            warning(.remote, "Decoding remote notification failed", error: error)
-            completionHandler(.failed)
-        }
-    }
-
-    func application(
-        _: UIApplication,
-        didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data
-    ) {
-        let tokenParts = deviceToken.map { data in String(format: "%02.2hhx", data) }
-        let token = tokenParts.joined()
-
-        Task {
-            do {
-                try await TrioRemoteControl.shared.handleAPNSChanges(deviceToken: token)
-            } catch {
-                warning(.remote, "Updating the push token failed", error: error)
-            }
-        }
-    }
-
-    func application(
-        _: UIApplication,
-        didFailToRegisterForRemoteNotificationsWithError error: Error
-    ) {
-        warning(.remote, "Registering for remote notifications failed", error: error)
+        // This isolated app must never process a remote treatment command.
+        completionHandler(.noData)
     }
 }

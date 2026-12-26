@@ -113,25 +113,7 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
                     .bolusIncrement = bolusIncrement > 0 ? bolusIncrement : 0.1
                 storage.save(modifiedPreferences, as: OpenAPS.Settings.preferences)
 
-                // Ensure the pump manager's delivery limits always reflect the user's
-                // current settings. Without this, the active pump manager instance
-                // may use a stale or default value from deserialized state
-                // — silently rejecting temp basals that oref correctly
-                // determines are within the user's configured maxBasal.
-                let pumpSettings = settingsManager.pumpSettings
-                let deliveryLimits = DeliveryLimits(
-                    maximumBasalRate: LoopQuantity(unit: .internationalUnitsPerHour, doubleValue: Double(pumpSettings.maxBasal)),
-                    maximumBolus: LoopQuantity(unit: .internationalUnit, doubleValue: Double(pumpSettings.maxBolus))
-                )
-
-                processQueue.async {
-                    pumpManager.syncDeliveryLimits(limits: deliveryLimits) { result in
-                        if case let .failure(error) = result {
-                            warning(.pump, "Syncing delivery limits to the pump failed", error: error)
-                        }
-                    }
-                }
-
+                // TrioAdapt never synchronizes delivery limits to a connected device.
                 if let medtrumPump = pumpManager as? MedtrumPumpManager {
                     // Medtrum's state.patchExpiresAt is actually lifespan + grace
                     // keeping this in line with omnipod, we will use just the lifetime
@@ -360,9 +342,7 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
 // MARK: - PumpManagerDelegate
 
 extension BaseDeviceDataManager: PumpManagerDelegate {
-    var automaticDosingEnabled: Bool {
-        settingsManager.settings.dosingMode.automation != .off // Trio may command the pump
-    }
+    var automaticDosingEnabled: Bool { false }
 
     // Display-only hint for pump UIs; Trio doesn't report one.
     var automatedTreatmentState: AutomatedTreatmentState? { nil }
@@ -370,9 +350,9 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
     func pumpManager(
         _: LoopKit.PumpManager,
         didRequestBasalRateScheduleChange _: LoopKit.BasalRateSchedule,
-        completion _: @escaping (Error?) -> Void
+        completion: @escaping (Error?) -> Void
     ) {
-        debug(.pump, "Pump requested a basal schedule change; not supported")
+        completion(TrioAdapt.BenchRestriction.noDelivery)
     }
 
     func pumpManagerPumpWasReplaced(_: PumpManager) {

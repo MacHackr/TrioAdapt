@@ -28,40 +28,11 @@ extension UnitsLimitsSettings {
                 }
             }
 
-            guard let pump = deviceManager?.pumpManager else {
-                save(settings)
-                return Just(()).setFailureType(to: Error.self).eraseToAnyPublisher()
+            guard deviceManager?.pumpManager == nil else {
+                return Fail<Void, Error>(error: TrioAdapt.BenchRestriction.noDelivery).eraseToAnyPublisher()
             }
-            let limits = DeliveryLimits(
-                maximumBasalRate: LoopQuantity(unit: .internationalUnitsPerHour, doubleValue: Double(settings.maxBasal)),
-                maximumBolus: LoopQuantity(unit: .internationalUnit, doubleValue: Double(settings.maxBolus))
-            )
-            return Future { promise in
-                self.processQueue.async {
-                    pump.syncDeliveryLimits(limits: limits) { result in
-                        switch result {
-                        case let .success(actual):
-                            // Store the limits from the pumpManager to ensure the correct values
-                            // Example: Dana pumps don't allow to set these limits, only to fetch them
-                            // This will ensure we always have the correct values stored
-                            save(PumpSettings(
-                                insulinActionCurve: settings.insulinActionCurve,
-                                maxBolus: Decimal(
-                                    actual.maximumBolus?
-                                        .doubleValue(for: .internationalUnit) ?? Double(settings.maxBolus)
-                                ),
-                                maxBasal: Decimal(
-                                    actual.maximumBasalRate?
-                                        .doubleValue(for: .internationalUnitsPerHour) ?? Double(settings.maxBasal)
-                                )
-                            ))
-                            promise(.success(()))
-                        case let .failure(error):
-                            promise(.failure(error))
-                        }
-                    }
-                }
-            }.eraseToAnyPublisher()
+            save(settings)
+            return Just(()).setFailureType(to: Error.self).eraseToAnyPublisher()
         }
     }
 }

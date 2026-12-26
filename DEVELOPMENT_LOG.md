@@ -224,3 +224,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - `Research/BENCH.md` dokumentiert Grenzen und Zeitvertrag. Nächste Schritte
   sind die Sperre der Abgabebefehle in Trio und der Anschluss der
   Gerätepfade. Noch kein iOS-Build oder Test mit physischer Hardware.
+
+## 2026-12-26 21:05 · 17 · Abgabegrenze des iPhone-Targets
+
+- Eigene App- und Gruppenkonfiguration. Die App hat keinen direkten
+  Pumpenpfad mehr für Abgabe, Abbruch, Profil- oder Limitänderungen.
+  Den bisherigen Therapiezyklus im APS-Manager durch Verbrauch eines
+  bestätigten Prüftakts ersetzt. Positive und automatische Anfragen
+  erhalten eine explizite Ablehnung. Push-Aufträge sind vom Eingang getrennt.
+- Swift-Parser für geänderte App-Dateien und neue iOS-Hosttests erfolgreich.
+  Statische Prüfung von 869 Swift-Dateien sowie zwei Tests der Suche nach
+  Pumpenaufrufen bestehen. Kein Xcode-Lauf in dieser Linux-Prüfung.
+- Die Sperre gilt für die untersuchten App-Pfade. Geräteinterne Abläufe
+  und Einrichtung bleiben außerhalb des Nachweises. Keine Freigabe zur
+  Anwendung am Menschen. Als Nächstes zeitliche Kopplung an reale
+  Delegates, Prüfansicht und eigenständige Prüfung des iOS-Builds.
