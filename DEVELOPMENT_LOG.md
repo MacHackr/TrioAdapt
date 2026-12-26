@@ -197,3 +197,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Zunächst den Piloten abschließen, die neue Release-Datei sichern und
   dann alle vier reservierten Pläne ausführen. Die Arbeit am iPhone-Target
   verändert diese Messfassung nicht.
+
+## 2026-12-26 21:00 · 15 · Datensicherung der beiden prädiktiven Arme
+
+- Festgeschriebene Release-Datei unter `Research/.build/pilot-v4/trio-study`
+  vor weiteren Änderungen kopiert. Alle 80 Piloten und 1 472 reservierten
+  Läufe in `Research/Results` gesichert. Je Paar stimmen die Reiz-Hashes
+  überein, keine abgebrochenen Verläufe oder Ersatzberechnungen.
+- Bei festem Profil mediane Erkennungszeit 16 h bei Anstieg und 18 h bei
+  Abfall. In 3/32 stabilen Fällen Fehlreaktion und im Mittel 0,68 Prozentpunkte
+  weniger TIR als ohne Nachlernen. Ergebnisse bleiben unverändert erhalten.
+- Referenz für alle vier Pläne um 20:59 UTC mit genau derselben Binärdatei
+  gestartet, zunächst `primary`. Wiederaufnahme mit den Befehlen aus
+  `Research/Results/TA01` und dem bereits kopierten `--binary` möglich.
+  Kein vorgezogener Schluss über den Vergleich mit Trio.

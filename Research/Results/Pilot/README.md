@@ -69,3 +69,13 @@ Erkennung. Der Tagesfilter kann auch nach Rückkehr noch beeinflusst sein.
 ```bash
 python3 Research/Study/campaign.py pilot --arms daily --jobs 1 --output Research/.build/pilot-v3
 ```
+
+## Festgelegter Regler und Kontrollfassung
+
+`selected.csv` enthält die identischen 40 Entwicklungsfälle je Arm nach
+[Auswahl](../Search/README.md) mit und ohne Nachlernen. Verwendet wurde
+dieselbe Release-Datei wie in [TA‑01](../TA01/README.md).
+
+```bash
+python3 Research/Study/campaign.py pilot --arms adapt ablation --jobs 1 --output Research/.build/pilot-v4
+```
