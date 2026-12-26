@@ -969,3 +969,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Release SHA‑256 `eb20741e96ff96772d273c8f776373158eabb98de8afea7287ded95c0898db77`.
   Der vollständige Durchlauf läuft. Danach Prüfung und Darstellung der
   absoluten Zeitspannen, verdeckten Modelltiefs und Zensierungen.
+
+## 2026-12-26 23:32 · 73 · Eindeutigkeit bei entgegengesetztem Bedarf und kurzfristigen Veränderungen
+
+- Alle 336 Ausgangsverläufe aus den drei Profilgruppen bytegleich.
+  Die geschlossenen Gegenläufe bestätigen für 1.008 Paare identische
+  Eingaben und Entscheidungen bis zum Abbruch. 4.032 Grenzen, 216
+  Gruppen und drei Messpunktfolgen gesichert. Erneute Auswertung aus
+  der Einzeldatei bestätigt die Zusammenfassung.
+- In der neuen Hovorka-Gruppe bleiben entgegengesetzte Sprünge bei
+  konstruierter Zusatzabweichung bis 20 mg/dl und höchstens 2 je
+  Messtakt mit der Kombination im Median 82,5 Minuten gleich. Bei
+  einem sechsstündigen Anstieg sind in simglucose 16/32 Fälle je
+  Verfahren bei 72 Stunden noch zensiert. Keine Aussage über die
+  Häufigkeit solcher Fehler.
+- Vollständige Wiederholung in getrenntem Ausgabeordner läuft. Nächster
+  Versuch trennt die beiden Zugriffswege auf denselben Sensor.
