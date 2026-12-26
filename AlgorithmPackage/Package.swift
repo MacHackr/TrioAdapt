@@ -66,12 +66,18 @@ let package = Package(
             exclude: ["Localizations"],
             sources: [
                 "APS/OpenAPSSwift",
+                "APS/TrioAdapt",
                 "APS/Extensions/DecimalExtensions.swift",
                 // The algorithm files use the app's `debug`/`warning` helpers, which the
                 // package gets from this shim instead of the (AppKit-dependent) Logger target
                 "APS/OpenAPSSwift/AlgorithmLoggingShim.swift"
             ] + algorithmModels + algorithmHelpers,
             swiftSettings: [.define("TRIO_ALGORITHM_PACKAGE")]
+        ),
+        .testTarget(
+            name: "TrioAdaptTests",
+            dependencies: ["Trio"],
+            path: "TrioAdaptTests"
         ),
         .testTarget(
             name: "OpenAPSSwiftTests",

@@ -46,3 +46,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Als Nächstes Streckenmodell und unabhängigen numerischen Test aufbauen,
   anschließend Referenzregler und virtuelle Pumpe integrieren. Die geplante
   Änderung der Wirkpfade ist eine experimentelle Modellannahme.
+
+## 2026-12-26 20:27 · 04 · 13-Zustands-Modell in Trio
+
+- Swift-Implementierung unter `Trio/Sources/APS/TrioAdapt`, über die
+  synchronisierte Xcode-Gruppe Teil von Trio. Das erweiterte SwiftPM-Manifest
+  baut dieselben Dateien. Test-Symlink folgt der Struktur des Originals.
+- 180 Werte gegen zwei unabhängige Integratoren geprüft. Mit einem Schritt pro
+  Minute lag der Maximalfehler bei 0,088464 mg/dl. Vier RK4-Teilschritte
+  verkleinern ihn auf höchstens 0,001141. Strengere Grenze 0,003, alle drei
+  Modelltests bestehen in Release. Gleichgewicht für beide Änderungen und
+  alle Profile bestätigt. Quellen, Lizenz und Reproduktion in `Research/Model`.
+- Diese Prüfung belegt numerische Übereinstimmung bei D = 1. Neue
+  Störungen und biologische Realitätsnähe sind nicht validiert.
+  Als Nächstes virtuelle Befehlsgrenzen und den echten Referenzpfad testen.

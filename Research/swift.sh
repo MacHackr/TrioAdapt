@@ -12,13 +12,17 @@ action=${1:?expected test, build or run}
 shift
 flags=()
 if [[ $(uname -s) == Linux ]]; then
-    shim="$here/.build/linux"
+    fingerprint=$( (swiftc --version; cat "$here"/Support/*.swift) | sha256sum | cut -d" " -f1)
+    shim="$here/.build/linux-$fingerprint"
     mkdir -p "$shim"
-    swiftc -emit-module -module-name CoreGraphics -emit-module-path "$shim/CoreGraphics.swiftmodule" \
-        "$here/Support/CoreGraphics.swift"
-    swiftc -emit-library -static -emit-module -module-name LinuxLocalization \
-        -emit-module-path "$shim/LinuxLocalization.swiftmodule" -o "$shim/libLinuxLocalization.a" \
-        "$here/Support/LinuxLocalization.swift"
+    if [[ ! -e "$shim/$fingerprint" || ! -e "$shim/libLinuxLocalization.a" || ! -e "$shim/CoreGraphics.swiftmodule" ]]; then
+        swiftc -emit-module -module-name CoreGraphics -emit-module-path "$shim/CoreGraphics.swiftmodule" \
+            "$here/Support/CoreGraphics.swift"
+        swiftc -emit-library -static -emit-module -module-name LinuxLocalization \
+            -emit-module-path "$shim/LinuxLocalization.swiftmodule" -o "$shim/libLinuxLocalization.a" \
+            "$here/Support/LinuxLocalization.swift"
+        touch "$shim/$fingerprint"
+    fi
     flags=(-Xswiftc "-I$shim" -Xswiftc -Xfrontend -Xswiftc -import-module \
            -Xswiftc -Xfrontend -Xswiftc LinuxLocalization -Xlinker "$shim/libLinuxLocalization.a")
 fi
