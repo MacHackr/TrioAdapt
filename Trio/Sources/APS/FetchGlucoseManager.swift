@@ -61,6 +61,7 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
     var cgmGlucosePluginId: String = ""
     var cgmManager: CGMManagerUI? {
         didSet {
+            if oldValue !== cgmManager { TrioAdapt.BenchRuntime.shared.stop(.changed) }
             rawCGMManager = cgmManager?.rawValue
             UserDefaults.standard.clearLegacyCGMManagerRawValue()
         }
@@ -97,17 +98,28 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
     }
 
     /// The function used to start the timer sync - Function of the variable defined in config
+    private struct FetchedBatch {
+        let readings: [BloodGlucose]
+        let benchIntake: TrioAdapt.BenchLink.Intake?
+    }
+
     private func subscribe() {
         timer.publisher
             .receive(on: processQueue)
-            .flatMap { [self] _ -> AnyPublisher<[BloodGlucose], Never> in
-                if let glucoseSource = self.glucoseSource {
-                    return glucoseSource.fetch(self.timer).eraseToAnyPublisher()
-                } else {
+            .flatMap { [self] _ -> AnyPublisher<FetchedBatch, Never> in
+                guard let glucoseSource = self.glucoseSource else {
                     return Empty(completeImmediately: false).eraseToAnyPublisher()
                 }
+                // Bind to the initiating source, before awaiting the result. A delayed response
+                // from a former source or a remote service must not enter the timing probe.
+                let local = self.cgmGlucoseSourceType == .simulator && glucoseSource is GlucoseSimulatorSource
+                let token = local ? TrioAdapt.BenchRuntime.shared.intake(from: .simulator) : nil
+                return glucoseSource.fetch(self.timer)
+                    .map { FetchedBatch(readings: $0, benchIntake: token) }
+                    .eraseToAnyPublisher()
             }
-            .sink { glucose in
+            .sink { batch in
+                let glucose = batch.readings
                 debug(.cgm, "Glucose source returned \(glucose.count) readings")
                 Publishers.CombineLatest(
                     Just(glucose),
@@ -120,7 +132,7 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
                         do {
                             try await self.glucoseStoreAndHeartDecision(
                                 syncDate: syncDate,
-                                glucose: newGlucose
+                                glucose: newGlucose, benchIntake: batch.benchIntake
                             )
                         } catch {
                             warning(.cgm, "Storing glucose failed", error: error)
@@ -144,13 +156,15 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
     /// Combine pipeline CGM managers can send backfill glucose readings, which come
     /// right after a new glucose reading, typically.
     func newGlucoseFromCgmManager(newGlucose: [BloodGlucose]) {
+        let local = cgmGlucoseSourceType == .plugin && glucoseSource is PluginSource && cgmManager != nil
+        let token = local ? TrioAdapt.BenchRuntime.shared.intake(from: .plugin) : nil
         glucoseStoreAndHeartLock.wait()
         let syncDate = glucoseStorage.syncDate()
         Task {
             do {
                 try await glucoseStoreAndHeartDecision(
                     syncDate: syncDate,
-                    glucose: newGlucose
+                    glucose: newGlucose, benchIntake: token
                 )
             } catch {
                 warning(.cgm, "Storing glucose from the CGM failed", error: error)
@@ -166,6 +180,7 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
 
     var glucoseSource: GlucoseSource? {
         didSet {
+            TrioAdapt.BenchRuntime.shared.stop(.changed)
             // Drop prior subscriptions so source swaps don't dupe emissions.
             cgmStatusSubscriptions.removeAll()
             let appGroupSource = glucoseSource as? AppGroupSource
@@ -308,7 +323,9 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
         return Manager.init(rawState: rawState)
     }
 
-    private func glucoseStoreAndHeartDecision(syncDate: Date, glucose: [BloodGlucose]) async throws {
+    private func glucoseStoreAndHeartDecision(
+        syncDate: Date, glucose: [BloodGlucose], benchIntake: TrioAdapt.BenchLink.Intake?
+    ) async throws {
         // calibration add if required only for sensor
         let newGlucose = overcalibrate(entries: glucose.filter { $0.sgv != nil })
 
@@ -364,6 +381,12 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
             await applyGlucoseSmoothing(context: smoothingContext)
         }
 
+        if let benchIntake,
+           let latest = filtered.max(by: { $0.dateString < $1.dateString }), let value = latest.sgv
+        {
+            TrioAdapt.BenchRuntime.shared.sample(benchIntake, value: value, measured: latest.dateString)
+        }
+
         // Push the fresh reading schedule so the pump can align its BLE heartbeat
         deviceDataManager.updatePumpBLEHeartbeat(
             lastCGMReadingDate: filtered.map(\.dateString).max(),
@@ -371,8 +394,6 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
         )
 
         deviceDataManager.heartbeat(date: Date())
-
-        TelemetryClient.shared.checkAndSendIfOverdueInBackground()
 
         endBackgroundTaskSafely(&backgroundTaskID, taskName: "Glucose Store and Heartbeat Decision")
     }

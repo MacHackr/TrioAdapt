@@ -157,11 +157,25 @@ extension PluginSource: CGMManagerDelegate {
         await glucoseManager?.deleteGlucoseSource()
     }
 
-    func cgmManager(_: CGMManager, hasNew readingResult: CGMReadingResult) {
+    func cgmManager(_ manager: CGMManager, hasNew readingResult: CGMReadingResult) {
         processQueue.async { [weak self] in
-            guard let self = self else { return }
-
+            guard let self,
+                  let activeSource = self.glucoseManager?.glucoseSource as? PluginSource,
+                  activeSource === self,
+                  self.cgmManager === manager, self.glucoseManager?.cgmManager === manager
+            else { return }
             dispatchPrecondition(condition: .onQueue(self.processQueue))
+
+            let status = manager.cgmManagerStatus
+            if !status.hasValidSensorSession || status.inSensorWarmup || status.isInoperable {
+                TrioAdapt.BenchRuntime.shared.stop(.sensor)
+            }
+            switch readingResult {
+            case .unreliableData, .error:
+                TrioAdapt.BenchRuntime.shared.stop(.sensor)
+            case .noData, .newData:
+                break
+            }
 
             switch self.readCGMResult(readingResult: readingResult) {
             case let .success(glucose):
@@ -232,7 +246,11 @@ extension PluginSource: CGMManagerDelegate {
         UUID().uuidString
     }
 
-    func cgmManager(_: CGMManager, didUpdate status: CGMManagerStatus) {
+    func cgmManager(_ manager: CGMManager, didUpdate status: CGMManagerStatus) {
+        guard cgmManager === manager else { return }
+        if !status.hasValidSensorSession || status.inSensorWarmup || status.isInoperable {
+            TrioAdapt.BenchRuntime.shared.stop(.sensor)
+        }
         debug(.cgm, "CGM status: valid sensor session \(status.hasValidSensorSession)")
         processQueue.async { [weak self] in
             guard let self = self else { return }

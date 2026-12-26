@@ -239,3 +239,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   und Einrichtung bleiben außerhalb des Nachweises. Keine Freigabe zur
   Anwendung am Menschen. Als Nächstes zeitliche Kopplung an reale
   Delegates, Prüfansicht und eigenständige Prüfung des iOS-Builds.
+
+## 2026-12-26 21:08 · 18 · Anschluss an die vorhandenen Gerätedienste
+
+- Lokale Messungen aus Glukosesimulator und aktuellem Plugin werden nach
+  dem regulären Speicherpfad einem neuen Prüftakt zugeordnet. Die Antwort
+  der Pumpenabfrage erfordert einen bekannten stabilen Zustand. Veraltete
+  Rückrufe, Wechsel und der Hintergrundübergang sind berücksichtigt.
+- Den automatischen Start der App-Telemetrie und von Crashlytics entfernt.
+  Bestehende Geräteablagen und andere Dienste sind davon unabhängig.
+- Statische Prüfung auf die neuen Übergabepunkte erweitert, zwei Python-Tests
+  bestanden. Geänderte Swift-Dateien einschließlich Hosttest mit
+  MockPumpManager erfolgreich geparst. Keine Ausführung der iOS-Dienste
+  unter Linux. Nächste Schritte sind ein ausführbarer iOS-Buildcheck und
+  die native Oberfläche für die virtuellen Paare und den Zeittest.

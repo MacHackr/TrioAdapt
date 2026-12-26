@@ -43,7 +43,13 @@ def check():
                 failures.append(f"{path}: virtual output escapes the isolated module")
     required = {
         "APS/DeviceDataManager.swift": ["var automaticDosingEnabled: Bool { false }",
-                                        "completion(TrioAdapt.BenchRestriction.noDelivery)"],
+                                        "completion(TrioAdapt.BenchRestriction.noDelivery)",
+                                        "TrioAdapt.BenchRuntime.shared.request()",
+                                        "synchronized: lastSync, reliable: Self.eligibleForBench(pumpManager.status)"],
+        "APS/FetchGlucoseManager.swift": ["TrioAdapt.BenchRuntime.shared.sample(",
+                                         "intake(from: .simulator)", "intake(from: .plugin)"],
+        "APS/CGM/PluginSource.swift": ["activeSource === self", "self.glucoseManager?.cgmManager === manager"],
+        "Application/TrioApp.swift": ["TrioAdapt.BenchRuntime.shared.stop(.interrupted)"],
         "APS/APSManager.swift": ["TrioAdapt.BenchRuntime.shared.advance()",
                                  "completion?(.failed(message: restriction.localizedDescription, error: restriction))",
                                  "callback?(false, TrioAdapt.BenchRestriction.noDelivery.localizedDescription)"],

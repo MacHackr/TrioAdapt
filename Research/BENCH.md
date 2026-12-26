@@ -84,3 +84,28 @@ Geltungsbereichs. `TrioTests/TrioAdaptAppTests` erfordert den iOS-Testhost.
 Die unmodifizierte Basis einschließlich kompletter App-Logik steht im
 Branch `baseline/v1.1.0`. Zum Vergleich werden keine Befehle in einem
 laufenden Original-Trio ausgeführt.
+
+## Anschlusspunkte
+
+| Stelle im vorhandenen Trio | Ereignis für den Prüfstand | Abbruch oder Ausschluss |
+|---|---|---|
+| `PluginSource` | Rückruf des aktuellen lokalen CGM-Managers | Alter Manager, fehlerhafte Sitzung, Aufwärmphase, unzuverlässiger Wert |
+| `BaseFetchGlucoseManager` | jüngste neue SGV-Messung nach erfolgreicher Speicherung | Backfill, Kalibrierung, Nightscout und xDrip liefern keinen Takt |
+| `BaseDeviceDataManager` | `ensureCurrentPumpData` des zugeordneten Managers | Keine Bestätigung, unklarer Zustand, Bolus, Übergang oder laufendes temporäres Profil |
+| `BaseAPSManager` | vorhandene `recommendsLoop`-Kette verbraucht eine bestätigte Kombination | Aufruf ohne freigegebenen Datensatz bleibt wirkungslos |
+| `TrioApp` | Abbruch beim Gang in den Hintergrund | keine Fortsetzung in derselben Sitzung |
+
+Ein stabiler Pumpenstatus `active` oder `suspended` ist für die Zeitmessung
+zulässig. Das ist keine Aufforderung, eine Pumpe zu aktivieren oder zu
+entsperren. Der Statusnachweis ordnet Zeitpunkte zu und bestätigt keine
+tatsächliche Abgabe. Geräte, die keine hinreichend frische Synchronisierung
+melden, sind für diesen Versuch ungeeignet. Es gibt keinen Ersatzzeitpunkt.
+
+Die ursprünglichen Dienste speichern reguläre Gerätemeldungen weiterhin
+in den lokalen Trio-Speichern. Die Sitzung selbst ist flüchtig. Automatische
+App-Telemetrie und Start von Crashlytics sind für diesen Branch getrennt.
+Das garantiert keinen vollständig netzfreien Betrieb aller übernommenen
+Dienste oder Treiber. Nur synthetische Signale auf einem getrennten
+Prüfgerät verwenden, ohne Cloud-Konten, Fernsteuerung, Health-Daten oder
+eine Verbindung zu Therapiehardware. Das Labor muss die Netz- und
+Funkumgebung unabhängig absichern.

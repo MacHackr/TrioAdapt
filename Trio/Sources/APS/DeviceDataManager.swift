@@ -73,6 +73,7 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
 
     var pumpManager: PumpManagerUI? {
         didSet {
+            if oldValue !== pumpManager { TrioAdapt.BenchRuntime.shared.stop(.changed) }
             lastPumpEventQueryStart = nil
             if let oldValue = oldValue {
                 trioAlertManager?.unregister(managerIdentifier: oldValue.pluginIdentifier)
@@ -289,8 +290,20 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
         }
     }
 
+    /// Only stable states have a meaningful timestamp for a timing probe.
+    static func eligibleForBench(_ status: PumpManagerStatus) -> Bool {
+        guard !status.deliveryIsUncertain, status.bolusState == .noBolus, let state = status.basalDeliveryState else {
+            return false
+        }
+        switch state {
+        case .active, .suspended: return true
+        default: return false
+        }
+    }
+
     private func updatePumpData() {
         guard let pumpManager = pumpManager else {
+            TrioAdapt.BenchRuntime.shared.stop(.missingPump)
             debug(.pump, "Pump update skipped: no pump configured")
             updateUpdateFinished(false)
             return
@@ -298,8 +311,15 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
 
         debug(.pump, "Updating pump data")
         processQueue.safeSync {
-            pumpManager.ensureCurrentPumpData { _ in
-                debug(.pump, "Pump data updated")
+            let ticket = TrioAdapt.BenchRuntime.shared.request()
+            pumpManager.ensureCurrentPumpData { [weak self, weak pumpManager] lastSync in
+                guard let self, let pumpManager, self.pumpManager === pumpManager else { return }
+                if let ticket {
+                    TrioAdapt.BenchRuntime.shared.confirm(
+                        ticket, endpoint: pumpManager is MockPumpManager ? .simulator : .device,
+                        synchronized: lastSync, reliable: Self.eligibleForBench(pumpManager.status)
+                    )
+                }
                 self.updateUpdateFinished(true)
             }
         }
@@ -356,6 +376,7 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
     }
 
     func pumpManagerPumpWasReplaced(_: PumpManager) {
+        TrioAdapt.BenchRuntime.shared.stop(.changed)
         info(.pump, "Pump replaced")
     }
 
@@ -365,6 +386,7 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
     }
 
     func pumpManager(_: PumpManager, didAdjustPumpClockBy adjustment: TimeInterval) {
+        TrioAdapt.BenchRuntime.shared.stop(.clock)
         info(.pump, "Pump clock adjusted by \(Int(adjustment)) s")
     }
 
@@ -444,6 +466,10 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
         }
         if status.deliveryIsUncertain, !oldStatus.deliveryIsUncertain {
             warning(.pump, "Pump delivery is uncertain")
+        }
+
+        if !Self.eligibleForBench(status) {
+            TrioAdapt.BenchRuntime.shared.stop(.pump)
         }
 
         // Before any of the pump-specific branches below, which return early.
@@ -550,6 +576,7 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
 
     func pumpManager(_: PumpManager, didError error: PumpManagerError) {
         dispatchPrecondition(condition: .onQueue(processQueue))
+        TrioAdapt.BenchRuntime.shared.stop(.pump)
         warning(.pump, "Pump error", description: error.failureReason, error: error)
         errorSubject.send(error)
     }
