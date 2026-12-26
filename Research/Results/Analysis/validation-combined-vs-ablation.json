@@ -1,0 +1,483 @@
+{
+  "bootstrap": {
+    "method": "paired percentile linear",
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "gate": {
+    "checks": [
+      {
+        "difference": 6.568287037037037,
+        "hi": 11.11111111111111,
+        "interval": "meets",
+        "lo": 2.6692708333333335,
+        "metric": "tir",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": ">= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.05787037037037037,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": -0.1736111111111111,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": 0.0,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 5.121527777777778,
+        "hi": 8.854528356481481,
+        "interval": "meets",
+        "lo": 1.9675925925925926,
+        "metric": "tir",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": ">= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.14467592592592593,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": -0.3472222222222222,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": 0.0,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.25,
+        "hi": 0.0,
+        "interval": "uncertain",
+        "lo": -0.625,
+        "metric": "edits",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "< 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 5.815972222222222,
+        "hi": 9.592194733796296,
+        "interval": "meets",
+        "lo": 2.199074074074074,
+        "metric": "tir",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": ">= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -5.9389467592592595,
+        "hi": -2.5824652777777777,
+        "interval": "meets",
+        "lo": -9.208622685185185,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -1.9603587962962963,
+        "hi": -0.6438078703703703,
+        "interval": "meets",
+        "lo": -3.2915581597222223,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": 2.7271412037037037,
+        "hi": 5.222800925925926,
+        "interval": "meets",
+        "lo": 0.5353009259259259,
+        "metric": "tir",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": ">= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -2.850115740740741,
+        "hi": -1.1574074074074074,
+        "interval": "meets",
+        "lo": -4.665798611111111,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.4557291666666667,
+        "hi": -0.07233796296296297,
+        "interval": "meets",
+        "lo": -0.8969907407407407,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.875,
+        "hi": -0.375,
+        "interval": "meets",
+        "lo": -1.375,
+        "metric": "edits",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "< 0",
+        "scenario": "down"
+      }
+    ],
+    "interval_pass": false,
+    "point_pass": true
+  },
+  "left": "combined",
+  "plan": "validation",
+  "right": "ablation",
+  "timing": [
+    {
+      "left_arm": "combined",
+      "n_pairs": 8,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "validation",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "up",
+      "time": {
+        "ablation": {
+          "detection": {
+            "at_risk": 8,
+            "by12": 0,
+            "by144": 0,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 8,
+            "events": 0,
+            "horizon_h": 144,
+            "median_responders": null,
+            "restricted_mean": 144.0
+          }
+        },
+        "combined": {
+          "detection": {
+            "at_risk": 8,
+            "by12": 1,
+            "by144": 8,
+            "by24": 7,
+            "by48": 8,
+            "by6": 0,
+            "by72": 8,
+            "censored": 0,
+            "events": 8,
+            "horizon_h": 144,
+            "median_responders": 20.0,
+            "restricted_mean": 22.75
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "combined",
+      "n_pairs": 8,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "validation",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "down",
+      "time": {
+        "ablation": {
+          "detection": {
+            "at_risk": 8,
+            "by12": 0,
+            "by144": 0,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 8,
+            "events": 0,
+            "horizon_h": 144,
+            "median_responders": null,
+            "restricted_mean": 144.0
+          }
+        },
+        "combined": {
+          "detection": {
+            "at_risk": 8,
+            "by12": 3,
+            "by144": 8,
+            "by24": 8,
+            "by48": 8,
+            "by6": 0,
+            "by72": 8,
+            "censored": 0,
+            "events": 8,
+            "horizon_h": 144,
+            "median_responders": 14.0,
+            "restricted_mean": 13.875
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "combined",
+      "n_pairs": 8,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "validation",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "pulseUp",
+      "time": {
+        "ablation": {
+          "detection": {
+            "at_risk": 8,
+            "by12": 0,
+            "by144": null,
+            "by24": 0,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 8,
+            "events": 0,
+            "horizon_h": 24,
+            "median_responders": null,
+            "restricted_mean": 24.0
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 8,
+            "by12": 8,
+            "by144": null,
+            "by24": 8,
+            "by48": 8,
+            "by6": 8,
+            "by72": 8,
+            "censored": 0,
+            "events": 8,
+            "horizon_h": 120,
+            "median_responders": 6.0,
+            "restricted_mean": 6.0
+          },
+          "return_responders": {
+            "at_risk": 0,
+            "by12": 0,
+            "by144": null,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 0,
+            "events": 0,
+            "horizon_h": 120,
+            "median_responders": null,
+            "restricted_mean": null
+          }
+        },
+        "combined": {
+          "detection": {
+            "at_risk": 8,
+            "by12": 1,
+            "by144": null,
+            "by24": 7,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 1,
+            "events": 7,
+            "horizon_h": 24,
+            "median_responders": 20.0,
+            "restricted_mean": 19.875
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 8,
+            "by12": 7,
+            "by144": null,
+            "by24": 8,
+            "by48": 8,
+            "by6": 1,
+            "by72": 8,
+            "censored": 0,
+            "events": 8,
+            "horizon_h": 120,
+            "median_responders": 9.0,
+            "restricted_mean": 10.125
+          },
+          "return_responders": {
+            "at_risk": 7,
+            "by12": 6,
+            "by144": null,
+            "by24": 7,
+            "by48": 7,
+            "by6": 1,
+            "by72": 7,
+            "censored": 0,
+            "events": 7,
+            "horizon_h": 120,
+            "median_responders": 9.0,
+            "restricted_mean": 10.428571428571429
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "combined",
+      "n_pairs": 8,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "validation",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "pulseDown",
+      "time": {
+        "ablation": {
+          "detection": {
+            "at_risk": 8,
+            "by12": 0,
+            "by144": null,
+            "by24": 0,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 8,
+            "events": 0,
+            "horizon_h": 24,
+            "median_responders": null,
+            "restricted_mean": 24.0
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 8,
+            "by12": 8,
+            "by144": null,
+            "by24": 8,
+            "by48": 8,
+            "by6": 8,
+            "by72": 8,
+            "censored": 0,
+            "events": 8,
+            "horizon_h": 120,
+            "median_responders": 6.0,
+            "restricted_mean": 6.0
+          },
+          "return_responders": {
+            "at_risk": 0,
+            "by12": 0,
+            "by144": null,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 0,
+            "events": 0,
+            "horizon_h": 120,
+            "median_responders": null,
+            "restricted_mean": null
+          }
+        },
+        "combined": {
+          "detection": {
+            "at_risk": 8,
+            "by12": 3,
+            "by144": null,
+            "by24": 8,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 0,
+            "events": 8,
+            "horizon_h": 24,
+            "median_responders": 14.0,
+            "restricted_mean": 13.875
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 8,
+            "by12": 4,
+            "by144": null,
+            "by24": 8,
+            "by48": 8,
+            "by6": 0,
+            "by72": 8,
+            "censored": 0,
+            "events": 8,
+            "horizon_h": 120,
+            "median_responders": 12.5,
+            "restricted_mean": 12.25
+          },
+          "return_responders": {
+            "at_risk": 8,
+            "by12": 4,
+            "by144": null,
+            "by24": 8,
+            "by48": 8,
+            "by6": 0,
+            "by72": 8,
+            "censored": 0,
+            "events": 8,
+            "horizon_h": 120,
+            "median_responders": 12.5,
+            "restricted_mean": 12.25
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "combined",
+      "n_pairs": 8,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "validation",
+      "policy": "fixed",
+      "right_arm": "ablation",
+      "scenario": "stable",
+      "time": {
+        "ablation": {
+          "false_shifts": 0
+        },
+        "combined": {
+          "false_shifts": 1
+        }
+      }
+    }
+  ]
+}

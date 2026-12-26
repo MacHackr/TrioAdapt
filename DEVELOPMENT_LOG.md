@@ -820,3 +820,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - 42 Python-Studientests bestanden. Erste neue vollständige Referenz
   aus dem Regressionstest stimmt mit TA‑01 überein. Ausstehend sind
   die restlichen Regressionen, die faktoriellen Kontraste und TA‑05.
+
+## 2026-12-26 23:03 · 62 · Beiträge und gegenläufige Effekte im zweiten Entwurf
+
+- 464 faktorielle Kontraste und vier direkte Gegenüberstellungen auf den
+  acht neuen Profilen. Unveränderte exakte Zählwerte, beidseitige
+  Rekonstruktion des Gesamteffekts, 10.000 gepaarte Profilziehungen.
+  45 Python-Studientests bestanden. Rohdatenregression bei 1.792 alten
+  prädiktiven und einem Original-Trio-Verlauf vollständig bytegleich.
+- Gegenüber dem ersten Entwurf 14/14 Punktbedingungen, 6/14 Intervalle.
+  Mehrbedarf wird 6,875 h später erkannt. Nach eintägigem Minderbedarf
+  trotz früherer Rückkehr 1,606 Punkte weniger Zielzeit am Folgetag.
+  Bei dauerhaftem Abfall zwei zusätzliche Modellwerte unter 54 im
+  festen Profil. Diese Befunde bleiben unabhängig vom Trio-Vergleich.
+- Als Nächstes zeitversetzte Prognosemessung sowie die zwei statt fünf
+  Prüftermine jeweils gegen ihren eigenen Verlauf untersuchen.
