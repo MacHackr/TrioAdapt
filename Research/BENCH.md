@@ -65,6 +65,14 @@ wird absichtlich nicht benutzt. Auf einem ausschließlich zum Testen
 verwendeten Gerät die tatsächlich signierten Entitlements kontrollieren.
 Die originalen automatischen Distributionsabläufe sind dafür nicht geeignet.
 
+Die beiden lokalisierten Namensschlüssel der iPhone-App lauten in allen
+22 mitgelieferten Sprachen ebenfalls TrioAdapt. Der dunkle Hintergrund
+mit drei Wellen in Mint, Weiß und Türkis kennzeichnet den Prüfstand. Die
+Einstellungen des Branches bieten keinen Wechsel zum Trio-Symbol an.
+Die Vektorquelle liegt in `Trio/Resources/Assets.xcassets/app_icon_images/trioAdapt.imageset`.
+Das App-Symbol im Icon-Composer-Paket `trioAdapt.icon` ist der opake
+RGB-Export bei 1024 × 1024 Pixeln, erzeugt mit Inkscape 1.4.
+
 Der `BaseAPSManager` der App nimmt die bestehenden Takte entgegen. Die
 früheren Aufrufe zur automatischen Abgabe, zum manuellen Bolus und zum
 Abbruch einer Abgabe sind entfernt. Auch der Moduswechsel zum Basaltest
@@ -78,6 +86,7 @@ Therapieprofil darf nicht als Datenquelle einer laufenden Berechnung dienen.
 
 ```bash
 python3 Research/Support/check_isolation.py
+python3 Research/Support/check_identity.py
 python3 -m unittest discover -s Research/Support -p 'test_*.py'
 Research/swift.sh test --filter BenchLinkTests
 ```
@@ -134,6 +143,8 @@ Research/Support/apple.sh device
 Der erste Lauf baut den Testhost, wählt die TrioAdapt-Suites aus, verlangt
 mindestens 30 bestandene Tests ohne Fehler und erhält das XCResult lokal.
 Der zweite erstellt einen unsignierten Build für ein generisches iPhone.
+Beide prüfen die Identität des erzeugten Pakets und vergleichen alle
+mitgelieferten Ergebnisdateien byteweise mit den gesicherten Versionen.
 Beide legen einen eigenen Build-Ordner im temporären Verzeichnis an.
 Kein Upload, keine Provisionierung und keine Installation auf ein Gerät.
 Ein erfolgreicher Simulatorlauf ist kein physischer Prüfstandslauf.

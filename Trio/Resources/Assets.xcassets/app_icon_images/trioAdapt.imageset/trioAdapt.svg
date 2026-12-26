@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>TrioAdapt</title>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="0.88" y2="1">
+      <stop offset="0" stop-color="#154955"/>
+      <stop offset="0.52" stop-color="#0b2937"/>
+      <stop offset="1" stop-color="#061827"/>
+    </linearGradient>
+    <linearGradient id="crest" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#59d3bb"/>
+      <stop offset="0.6" stop-color="#8ef0c9"/>
+      <stop offset="1" stop-color="#b8f8d7"/>
+    </linearGradient>
+    <linearGradient id="wake" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#35b3ac"/>
+      <stop offset="1" stop-color="#418d99"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#ink)"/>
+  <g fill="none" stroke-width="85" stroke-linecap="round">
+    <path d="M173 380C463 625 512 56 851 289" stroke="url(#crest)"/>
+    <path d="M173 558C463 803 512 234 851 467" stroke="#f8fffc"/>
+    <path d="M173 736C463 981 512 412 851 645" stroke="url(#wake)"/>
+  </g>
+</svg>

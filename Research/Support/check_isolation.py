@@ -69,7 +69,7 @@ def check():
             if clause not in text:
                 failures.append(f"{path}: missing {clause}")
     config = (ROOT / "Config.xcconfig").read_text().split("#include?")[-1]
-    for line in ("APP_DISPLAY_NAME = TrioAdapt", "APP_URL_SCHEME = TrioAdaptBench",
+    for line in ("APP_DISPLAY_NAME = TrioAdapt", "APP_ICON = trioAdapt", "APP_URL_SCHEME = TrioAdaptBench",
                  "BUNDLE_IDENTIFIER = org.nightscout.$(DEVELOPMENT_TEAM).trioadapt.bench",
                  "TRIO_APP_GROUP_ID = group.org.nightscout.$(DEVELOPMENT_TEAM).trioadapt.bench"):
         if line not in config.splitlines():

@@ -162,7 +162,7 @@ extension Settings {
                         header: HStack(spacing: 4) {
                             Button {
                                 copyVersionInfo(
-                                    "Trio v\(devVersion) (\(buildNumber)) \(buildDetails.branchAndSha)"
+                                    "TrioAdapt · Basis v\(devVersion) (\(buildNumber)) \(buildDetails.branchAndSha)"
                                 )
                             } label: {
                                 Image(systemName: "doc.on.doc.fill")
@@ -182,7 +182,7 @@ extension Settings {
                                         .padding(.trailing, 10)
                                         .accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: 4) {
-                                        Text("Trio v\(devVersion) (\(buildNumber))")
+                                        Text("TrioAdapt · Basis v\(devVersion) (\(buildNumber))")
                                             .font(.headline)
                                         if let expirationDate = buildDetails.calculateExpirationDate() {
                                             let formattedDate = DateFormatter.localizedString(

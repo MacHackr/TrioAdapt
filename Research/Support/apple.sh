@@ -14,6 +14,7 @@ fi
 export CI=true TZ=Europe/Berlin
 xcodebuild -version
 python3 Research/Support/check_isolation.py
+python3 Research/Support/check_identity.py
 if git submodule status --recursive | grep -Eq '^[-+U]'; then
     echo "Submodules missing, mismatched or conflicted." >&2
     exit 1
@@ -38,18 +39,15 @@ if [[ "$target" == device ]]; then
         -destination 'generic/platform=iOS' "${flags[@]}" CODE_SIGNING_ALLOWED=NO \
         2>&1 | tee "$work/device.log"
     app="$work/DerivedData/Build/Products/Debug-iphoneos/Trio.app"
-    test -f "$app/Trio"
-    test -f "$app/TA01-3-4101.json"
     xcrun lipo -verify_arch arm64 "$app/Trio"
-    test "$(plutil -extract CFBundleDisplayName raw "$app/Info.plist")" = TrioAdapt
-    test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = org.nightscout.offline.trioadapt.bench
-    test "$(plutil -extract AppGroupID raw "$app/Info.plist")" = group.org.nightscout.offline.trioadapt.bench
+    python3 Research/Support/check_identity.py --product "$app"
     echo "Unsigned iOS device build succeeded."
     exit 0
 fi
 destination=${DESTINATION:-"platform=iOS Simulator,name=iPhone 17,OS=27.0"}
 xcodebuild build-for-testing "${common[@]}" -scheme "$scheme" -destination "$destination" \
     "${flags[@]}" 'CODE_SIGN_IDENTITY=-' 2>&1 | tee "$work/build.log"
+python3 Research/Support/check_identity.py --product "$work/DerivedData/Build/Products/Debug-iphonesimulator/Trio.app"
 # Swift Testing suites are named after the type, also when the display name is localized.
 suites=()
 for file in TrioTests/TrioAdapt{,App}Tests/*Tests.swift; do

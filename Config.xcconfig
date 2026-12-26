@@ -1,5 +1,3 @@
-APP_ICON = trioBlack
-
 // DEVELOPER_TEAM will be set to your Apple Developer ID - typically using ConfigOverride.xcconfig
 DEVELOPER_TEAM = ##TEAM_ID##
 
@@ -18,6 +16,7 @@ COPYRIGHT_NOTICE =
 // URL scheme and shared container, even when reusing local team overrides.
 // Do not use Trio's original distribution workflow or xDrip group with this build.
 APP_DISPLAY_NAME = TrioAdapt
+APP_ICON = trioAdapt
 APP_URL_SCHEME = TrioAdaptBench
 BUNDLE_IDENTIFIER = org.nightscout.$(DEVELOPMENT_TEAM).trioadapt.bench
 TRIO_APP_GROUP_ID = group.org.nightscout.$(DEVELOPMENT_TEAM).trioadapt.bench

@@ -687,3 +687,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Anschließend mit `--first-only` die erste Stufe sichern. Nach der
   zweiten Stufe beide Tabellen in `Research/Results/Forecast/Search`
   prüfen und die Swift-Festschreibung erzeugen.
+
+## 2026-12-26 22:39 · 52 · Prüfversion auch auf dem iPhone-Startbildschirm erkennbar
+
+- Bei der Paketprüfung eine Überschreibung des Namens durch alle
+  22 Lokalisierungen gefunden. Beide Namensschlüssel korrigiert, ein
+  eigenes Symbol aus der Wellenform des Prüfstands erstellt und die
+  Wahl eines regulären Trio-Symbols für diesen Branch entfernt.
+- Neue Identitätsprüfung für Workspace, Trio-Target, Testhost, Gruppen,
+  URL-Schema und Symbol. Der Apple-Lauf prüft außerdem das fertige Paket
+  und alle mitgelieferten Projektionen. Die Basis bleibt im selben Target.
+- Fünf Support-Tests einschließlich veränderter Testpakete bestanden.
+  RGB-Export mit 1024 × 1024 Pixeln, Swift-Parser und 887 Dateien der
+  statischen Trennungsprüfung kontrolliert. Kein gebautes iOS-Paket
+  in der Linux-Umgebung, GitHub weiterhin ohne Apple-Lauf.
