@@ -511,3 +511,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Unabhängig vom App-UI hat `replay_audit.py --sample-trio` mit dem
   TA‑03-Build **1 473/1 473** vollständige Rohverläufe exakt reproduziert.
   Alle prädiktiven TA‑01-Fälle sowie die Referenz 003/4101, Anstieg, fest.
+
+## 2026-12-26 22:03 · 39 · Neue Lernhypothesen und separater Testbestand
+
+- Vor der Implementierung TA‑04 festgelegt. Kurzfristige Gegenbewegung
+  und Schätzung der Prognosefehler je Horizont getrennt und gemeinsam
+  prüfen. Vier einschlägige Forschungsabstracts und deren Grenzen im
+  Versuchsplan zusammengefasst.
+- Nur vier neue technische Entwicklungsprofile und die beiden bisherigen
+  Entwicklungsprofile für die Auswahl. Acht andere Varianten nach festem
+  Stichprobenverfahren mit versetzten Startzeiten für eine neue Prüfung
+  mit 80 Fällen je Arm reserviert. Wiederholungen früherer Ergebnisfälle
+  mit einer neuen Methode sind explorativ.
+- Nächste Schritte sind ein unabhängiger Eingabe- und Zeittest,
+  anschließend Vergleich der isolierten Erweiterungen in der Entwicklung.
