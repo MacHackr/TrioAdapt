@@ -401,3 +401,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Ergebnisdateien ermöglichen eine Kontrolle der späteren
   Rekonstruktion. Die großen lokalen Rohverläufe selbst bleiben außerhalb
   von Git und müssten nach einem Verlust neu berechnet werden.
+
+## 2026-12-26 21:39 · 31 · Einstieg in den Forschungsbranch
+
+- Projektstartseite im Repository auf die Forschungsfrage, Gerätetrennung,
+  Reproduktion, Auswertung und den echten App-Pfad ausgerichtet. Direkte
+  Verweise zum unveränderten Original und auf alle Lizenzhinweise erhalten.
+  Die üblichen Therapie- und Distributionsanleitungen gelten hier nicht.
+- Arbeitsregeln um die Wiederaufnahme angefangener Messungen und die
+  getrennten Grenzen von Linux, Simulator und Gerät ergänzt. Lokale Links
+  im neuen README geprüft. GitHub meldet weiterhin keine Apple-Buildläufe.
+- Als Nächstes Übertragbarkeit auf eine andere Modellstruktur untersuchen
+  und die ersten vollständigen Profilblöcke der Referenz sichern.

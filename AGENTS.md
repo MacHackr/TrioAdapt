@@ -30,3 +30,21 @@ If access fails, preserve the commit locally and report the failure.
   build products, secrets and device identifiers out of git.
 - The project website comes last. Its figures must trace to recorded runs.
   Distinguish Swift package checks, iOS builds and physical bench tests.
+
+## Resume a study
+
+- Start with the index in `README.md`, `Research/PROTOCOL.md` and the last
+  entries of `DEVELOPMENT_LOG.md`. Check the immutable revision with
+  `git rev-parse origin/baseline/v1.1.0` if the tracking ref is present.
+- The research entry points, cache ownership, exact case sets and resumption
+  rules are in `Research/Study/README.md`. An interrupted run or
+  `*.partial.csv` must stay outside the final comparisons. Never merge
+  outputs from different binary versions without auditing equivalence.
+- Before a checkpoint, run targeted tests plus the quick checks in the
+  project README where applicable. Keep `Research/Support/apple.sh` for
+  Apple hosts. A parser pass on Linux is not an iPhone build.
+- The documented Linux baseline has four unmatched upstream rate values.
+  Preserve the originals and report new differences separately.
+  The locked TA-01 winner and evaluation matrix remain frozen even if a
+  follow-up method looks better. Label any new procedure and its test
+  population, timing, uncertainty and adverse scenarios separately.
