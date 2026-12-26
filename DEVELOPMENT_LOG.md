@@ -621,3 +621,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Aufruf in einem Swift-Testmakro in eine lokale Variable aufgelöst.
   App-Dateien geparst, statische Prüfung von 886 Swift-Dateien und zwei
   Support-Tests bestanden. Kein Xcode- oder Gerätebefund.
+
+## 2026-12-26 22:25 · 47 · Zweite Zeitbasis für die Gerätesitzung
+
+- Ein abrupter Vorwärtssprung der Systemuhr konnte wie ein korrektes
+  Fünf-Minuten-Intervall aussehen. Die Sitzung prüft jetzt die seit
+  ihrem Start vergangene Dauer zusätzlich mit `ContinuousClock`.
+  Über zwei Sekunden Abweichung führen zum Abbruch. Zeitstempel von
+  Geräten werden dadurch weder geändert noch ergänzt.
+- Acht Swift-Tests einschließlich Sprüngen in beide Richtungen, exakten
+  Grenzwerten und konkurrierenden Rückmeldungen bestanden. Statische
+  Trennungsprüfung bestanden. Hardware und iOS-Laufzeit weiter offen.
+- Nächster Forschungsstand ist die vorab festgelegte zweite Auswahlrunde
+  mit zwei unabhängigen Modellfamilien und getrennten Tieffehlern.

@@ -7,44 +7,80 @@ extension TrioAdapt {
         static let shared = BenchRuntime()
         private let lock = NSLock()
         private var session = BenchLink()
+        private var origin: Timebase?
+
+        /// A forward jump can otherwise resemble normal progress on the 5-minute grid.
+        /// Wall time identifies a sample. Continuous time independently checks elapsed time.
+        struct Timebase: Sendable {
+            let wall: Date
+            let steady: ContinuousClock.Instant
+
+            func consistent(wall now: Date, steady tick: ContinuousClock.Instant) -> Bool {
+                let elapsed = steady.duration(to: tick).components
+                let seconds = Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
+                return tick >= steady && now >= wall && abs(now.timeIntervalSince(wall) - seconds) <= 2
+            }
+        }
+
+        private func update<T>(_ action: (inout BenchLink, Date) -> T) -> T {
+            lock.withLock {
+                let tick = ContinuousClock.now
+                let now = Date()
+                if session.status.active, origin?.consistent(wall: now, steady: tick) != true {
+                    session.stop(.clock)
+                }
+                let result = action(&session, now)
+                if !session.status.active { origin = nil }
+                return result
+            }
+        }
 
         var status: BenchLink.Status {
-            lock.withLock {
-                session.expire(at: Date())
+            update { session, now in
+                session.expire(at: now)
                 return session.status
             }
         }
 
         func begin() {
-            lock.withLock { session.begin(at: Date()) }
+            lock.withLock {
+                let tick = ContinuousClock.now
+                let now = Date()
+                origin = Timebase(wall: now, steady: tick)
+                session.begin(at: now)
+            }
         }
 
         func stop(_ reason: BenchLink.Fault? = nil) {
-            lock.withLock { session.stop(reason) }
+            lock.withLock {
+                session.stop(reason)
+                origin = nil
+            }
         }
 
         func intake(from source: BenchLink.Source) -> BenchLink.Intake? {
-            lock.withLock { session.intake(from: source) }
+            update { session, now in
+                session.expire(at: now)
+                return session.intake(from: source)
+            }
         }
 
         func sample(_ token: BenchLink.Intake, value: Int, measured: Date) {
-            lock.withLock { session.receive(token, value: value, measured: measured, now: Date()) }
+            update { $0.receive(token, value: value, measured: measured, now: $1) }
         }
 
         func request() -> BenchLink.Probe? {
-            lock.withLock { session.request(at: Date()) }
+            update { $0.request(at: $1) }
         }
 
         func confirm(
             _ probe: BenchLink.Probe, endpoint: BenchLink.Endpoint, synchronized: Date?, reliable: Bool
         ) {
-            lock.withLock {
-                session.confirm(probe, endpoint: endpoint, synchronized: synchronized, reliable: reliable, now: Date())
-            }
+            update { $0.confirm(probe, endpoint: endpoint, synchronized: synchronized, reliable: reliable, now: $1) }
         }
 
         func advance() {
-            lock.withLock { session.advance(at: Date()) }
+            update { $0.advance(at: $1) }
         }
     }
 }

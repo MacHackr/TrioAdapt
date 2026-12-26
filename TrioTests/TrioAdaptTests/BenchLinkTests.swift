@@ -2,7 +2,8 @@ import Foundation
 import Testing
 @testable import Trio
 
-@Suite("TrioAdapt · Isolated device timing") struct BenchLinkTests {
+@Suite("TrioAdapt · Isolated device timing")
+struct BenchLinkTests {
     typealias Link = TrioAdapt.BenchLink
     let zero = Date(timeIntervalSince1970: 1_767_220_000)
 
@@ -15,7 +16,8 @@ import Testing
         return try #require(request)
     }
 
-    @Test("A full callback sequence admits exactly one virtual step")  func sequence() throws {
+    @Test("A full callback sequence admits exactly one virtual step")
+    func sequence() throws {
         var link = Link()
         #expect(link.intake(from: .plugin) == nil)
         #expect(link.request(at: zero) == nil)
@@ -40,7 +42,8 @@ import Testing
         #expect(link.status == Link.Status())
     }
 
-    @Test("Stale callbacks and replays cannot cross restarts")  func restart() throws {
+    @Test("Stale callbacks and replays cannot cross restarts")
+    func restart() throws {
         var link = Link()
         link.begin(at: zero)
         let oldIntake = try #require(link.intake(from: .plugin))
@@ -66,7 +69,8 @@ import Testing
         #expect(link.request(at: at(270)) == nil)
     }
 
-    @Test("Missing, old, uncertain or future pump responses invalidate the entire session")  func untrustedPump() throws {
+    @Test("Missing, old, uncertain or future pump responses invalidate the entire session")
+    func untrustedPump() throws {
         let cases: [(Double?, Bool, Link.Confirmation)] = [
             (nil, true, .missing), (9, true, .cached), (13, true, .future),
             (11, false, .uncertain), (-290, true, .tooOld), (.nan, true, .invalid)
@@ -84,7 +88,8 @@ import Testing
         }
     }
 
-    @Test("A six-minute driver cache cannot stand in for the second five-minute measurement")  func cachedReport() throws {
+    @Test("A six-minute driver cache cannot stand in for the second five-minute measurement")
+    func cachedReport() throws {
         var link = Link()
         link.begin(at: zero)
         let first = try staged(&link, offset: 0)
@@ -106,7 +111,8 @@ import Testing
         #expect(link.status.syncOffset == nil)
     }
 
-    @Test("A one-minute signal with small jitter yields only five-minute steps")  func fastSensor() throws {
+    @Test("A one-minute signal with small jitter yields only five-minute steps")
+    func fastSensor() throws {
         var link = Link()
         link.begin(at: zero)
         let sensor = try #require(link.intake(from: .plugin))
@@ -127,7 +133,8 @@ import Testing
         #expect(link.status.phase == .running)
     }
 
-    @Test("A time jump, bad sample, missing refresh or changed driver disarms the session")  func invalidation() throws {
+    @Test("A time jump, bad sample, missing refresh or changed driver disarms the session")
+    func invalidation() throws {
         var link = Link()
         for (time, value, fault) in [(5.0, 100, Link.Fault.clock), (0, 500, .sensor), (0, 1, .sensor)] {
             link.begin(at: zero)
@@ -153,7 +160,23 @@ import Testing
         #expect(link.status.fault == .expired)
     }
 
-    @Test("Concurrent retries can consume a token only once")  func concurrent() throws {
+    @Test("Clock skew is bounded from the session origin, including positive time jumps")
+    func clocks() {
+        let start = ContinuousClock.now
+        let origin = TrioAdapt.BenchRuntime.Timebase(wall: zero, steady: start)
+        #expect(origin.consistent(wall: at(0), steady: start))
+        #expect(origin.consistent(wall: at(300), steady: start + .seconds(298)))
+        #expect(origin.consistent(wall: at(300), steady: start + .seconds(302)))
+        #expect(!origin.consistent(wall: at(300.01), steady: start + .seconds(298)))
+        #expect(!origin.consistent(wall: at(300), steady: start + .seconds(2)))
+        #expect(!origin.consistent(wall: at(300), steady: start + .seconds(302.25)))
+        #expect(!origin.consistent(wall: at(-0.2), steady: start))
+        #expect(!origin.consistent(wall: at(0), steady: start - .seconds(1)))
+        #expect(!origin.consistent(wall: at(.nan), steady: start))
+    }
+
+    @Test("Concurrent retries can consume a token only once")
+    func concurrent() throws {
         let runtime = TrioAdapt.BenchRuntime()
         runtime.begin()
         let input = try #require(runtime.intake(from: .plugin))

@@ -40,6 +40,11 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   CGM-Messung, in der Zukunft oder mehr als 120 Sekunden zurück liegen.
   Nach 60 Sekunden läuft eine unbeantwortete Abfrage ab. Ein alter
   Rückruf kann die nächste Sitzung nicht bestätigen.
+- Die seit dem Start verstrichene Zeit wird zusätzlich mit
+  `ContinuousClock` gemessen. Weicht die Geräteuhr seit dem Start um
+  mehr als zwei Sekunden ab, wird die Sitzung verworfen. Diese Grenze
+  dient der technischen Zuordnung. Ohne zweite Uhr könnte ein Sprung
+  vorwärts wie ein vollständiges Messintervall aussehen.
 - Die APS-Verarbeitung kann eine bestätigte Kombination genau einmal
   verbrauchen. Die Folge verwendet ein festes synthetisches Profil
   (001) ohne Mahlzeiten. Rückmeldung stammt ausschließlich von der
