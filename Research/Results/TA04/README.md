@@ -100,3 +100,43 @@ done
 python3 Research/Study/analyze.py validation --arm combined --against ablation --output Research/Results/Analysis
 python3 Research/Study/factorial.py validation
 ```
+
+## Was lernt die Prognosekorrektur?
+
+Bei beiden Varianten mit Prognosekorrektur sinkt der mittlere absolute
+Restfehler in jeder der 35 Kombinationen aus Horizont und Szenario,
+auch bei jedem einzelnen Profil. Die 80 Wiederholungen mit zusätzlichem
+Beobachter stimmen in jedem Byte mit der ursprünglichen Zeitreihe überein.
+Die [560 Zählerstände](validation-feedback.csv) enthalten pro Fall und
+Horizont nur Summen und Anzahlen. Die [140 Vergleiche](validation-errors.csv)
+gewichten alle acht Profile gleich. `left` bezeichnet den korrigierten
+Wert, `right` den Grundwert auf derselben realisierten Folge.
+
+Beispiel für die Kombination **120 Minuten vor der Rückmeldung** bei
+festen Einstellungen. Der absolute Fehler ist in mg/dl angegeben.
+Die letzte Spalte zeigt, wie viele der pro Profil 288 möglichen
+Rückmeldungen auswertbar waren.
+
+| Bedarf | Fehler vorher → nachher | Überschätzung > 20 mg/dl vorher → nachher | Auswertbar |
+|---|---:|---:|---:|
+| Anstieg | 20,30 → 15,58 | 11,97 % → 7,35 % | 75,95 % |
+| Abfall | 20,56 → 16,67 | 19,31 % → 15,58 % | 70,27 % |
+
+Die mittlere Rate großer Überschätzungen sinkt in allen 35 Gruppen je
+Arm. Trotzdem nimmt sie in 53 von 280 einzelnen Profil-Horizont-Szenarien
+der Kombination und 62 von 280 mit der Prognosekorrektur allein zu.
+Mahlzeiten und Rettungen verkürzen zusammenhängende Abschnitte. Bei 210
+Minuten sind in der Kombination über die fünf gleich großen Gruppen
+nur noch 54,87 % der Rückmeldungen verfügbar. Beim Bewerten werden die
+inzwischen tatsächlich erfolgten virtuellen Eingaben berücksichtigt.
+Gemessen wird somit die Korrektur eines **Modellfehlers entlang der
+beobachteten Folge**. Das ist keine freie Zwei-Stunden-Vorhersage.
+Siehe [Messplan](../../Study/FORECAST_EVALUATION.md) und
+[Rechenweg](../../Model/CALIBRATION.md).
+
+```bash
+# Aus allen Einzelläufen, erfordert das passende Release-Programm
+python3 Research/Study/forecast_diagnostic.py
+# Nur aus den archivierten Zählerständen
+python3 Research/Study/forecast_diagnostic.py --tables-only
+```

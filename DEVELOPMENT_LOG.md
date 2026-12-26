@@ -835,3 +835,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   festen Profil. Diese Befunde bleiben unabhängig vom Trio-Vergleich.
 - Als Nächstes zeitversetzte Prognosemessung sowie die zwei statt fünf
   Prüftermine jeweils gegen ihren eigenen Verlauf untersuchen.
+
+## 2026-12-26 23:05 · 63 · Vorab geschätzte Korrekturen und später eingetroffene Rückmeldungen
+
+- Bei 80 Fallwiederholungen stimmt jeder Rohdaten-Hash. 560 Zählerstände,
+  140 Gruppenvergleiche und Vierergruppe von Negativ- und Gewichtungstests
+  gesichert. Erneute Auswertung aus den Zählern ist bytegleich. 49
+  Python-Studientests bestanden.
+- Absoluter Restfehler im Mittel in jeder Kombination gesunken. Bei
+  120 Minuten und festem Profil trotz kleinerer mittlerer Fehler Anstieg
+  der großen Überschätzungen in je zwei von acht Profilen bei dauerhaftem
+  Mehr- und Minderbedarf. Nicht mit freier Glukoseprognose verwechseln.
+- Nächste Messung trennt eingesparte Profiländerungen von ausgelassenen
+  Gelegenheiten. Die TA‑01- und TA‑02-Referenzläufe dauern an.
