@@ -17,7 +17,7 @@ extension TrioAdapt {
     }
 
     /// The two pathways can vary separately in stress tests. Values are hidden from the controller.
-    struct Perturbation: Sendable {
+    struct Perturbation: Sendable, Equatable {
         let peripheral: Double
         let hepatic: Double
         let absorption: Double

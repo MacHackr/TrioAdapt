@@ -12,7 +12,7 @@ extension TrioAdapt {
         var initialScale = 1.0
         var absorptionScale = 1.0
 
-        struct Sample: Sendable {
+        struct Sample: Sendable, Equatable {
             let step: Int
             let sensor: Int?
             let rescueSensor: Int?
@@ -83,40 +83,78 @@ extension TrioAdapt {
             steps: Int = length,
             progress: ((Int) -> Void)? = nil
         ) throws -> [Sample] {
-            guard (1 ... length).contains(steps), steps <= tape.count else { throw Metabolism.Failure.invalidInput }
-            #if TRIO_ALGORITHM_PACKAGE
-                if let alternateRescueTape, alternateRescueTape.count != tape.count {
-                    throw Metabolism.Failure.invalidInput
-                }
-            #endif
-            var plant = initialPlant
-            var pump = VirtualPump()
-            var controller = initial
-            var reviewer = Reviewer()
-            var profile = profileAt(1)
-            var lastRescue: Int?
-            var lowStreak = 0
+            var meals = ProfileMeals()
+            return try run(initial, meals: &meals, steps: steps, progress: progress)
+        }
+
+        func run<C: VirtualController, M: MealPolicy>(
+            _ initial: C, meals: inout M, steps: Int = length, progress: ((Int) -> Void)? = nil
+        ) throws -> [Sample] {
+            var state = try Evolution(self, initial: initial, steps: steps)
             var samples: [Sample] = []
             samples.reserveCapacity(steps)
-            for step in 0 ..< steps {
+            while state.step < steps {
+                samples.append(try state.next(meals: &meals))
+                if state.step.isMultiple(of: hour) || state.step == steps {
+                    progress?(state.step)
+                }
+            }
+            return samples
+        }
+
+        /// All mutable state of a single run, with the immutable tape kept private.
+        /// TA-07 forks only the two value-type plants with a value-type PredictiveController.
+        /// The coordinator's own memory is copied separately by the experiment.
+        struct Evolution<C: VirtualController> {
+            private let world: VirtualWorld
+            private let limit: Int
+            private var plant: P
+            private var controller: C
+            private var profile: BenchProfile
+            private var reviewer = Reviewer()
+            private var pump = VirtualPump()
+            private var readings: [Int] = []
+            private var lastRescue: Int?
+            private var lowStreak = 0
+            private var previous: BenchDecision?
+            private(set) var step = 0
+
+            init(_ world: VirtualWorld, initial: C, steps: Int = length) throws {
+                guard (1 ... length).contains(steps), steps <= world.tape.count else {
+                    throw Metabolism.Failure.invalidInput
+                }
+                #if TRIO_ALGORITHM_PACKAGE
+                    if let alternate = world.alternateRescueTape, alternate.count != world.tape.count {
+                        throw Metabolism.Failure.invalidInput
+                    }
+                #endif
+                self.world = world
+                limit = steps
+                plant = world.initialPlant
+                controller = initial
+                profile = world.profileAt(1)
+            }
+
+            mutating func next<M: MealPolicy>(meals: inout M) throws -> Sample {
                 try Task.checkCancellation()
+                guard step < limit else { throw Metabolism.Failure.invalidInput }
                 let event: ReviewEvent
-                if policy.available(at: step) {
-                    let readings = samples.suffix(day).compactMap(\.sensor)
-                    event = reviewer.review(policy, at: step, readings: readings)
-                    profile = profileAt(reviewer.scale)
+                if world.policy.available(at: step) {
+                    event = reviewer.review(world.policy, at: step, readings: readings)
+                    profile = world.profileAt(reviewer.scale)
                 } else {
                     event = .none
                 }
-                let clock = startTime.addingTimeInterval(Double(step) * 300)
-                let signal = tape[step]
+                if step.isMultiple(of: day) { readings.removeAll(keepingCapacity: true) }
+                let clock = world.startTime.addingTimeInterval(Double(step) * 300)
+                let signal = world.tape[step]
                 let before = plant.plasma
                 let tissue = plant.interstitial
                 let raw = min(400, max(39, (tissue + signal.noise).rounded()))
                 let sensor = signal.missing ? nil : Int(raw)
                 #if TRIO_ALGORITHM_PACKAGE
                     let rescueSensor: Int?
-                    if let other = alternateRescueTape?[step] {
+                    if let other = world.alternateRescueTape?[step] {
                         let parallel = min(400, max(39, (tissue + other.noise).rounded()))
                         rescueSensor = other.missing ? nil : Int(parallel)
                     } else {
@@ -127,20 +165,22 @@ extension TrioAdapt {
                 #endif
                 lowStreak = (rescueSensor ?? 400) < 65 ? lowStreak + 1 : 0
                 var rescue = 0.0
-                if allowRescue, lowStreak >= 2, step - (lastRescue ?? -6) >= 6 {
+                if world.allowRescue, lowStreak >= 2, step - (lastRescue ?? -6) >= 6 {
                     rescue = 15
                     lastRescue = step
                     lowStreak = 0
                 }
 
                 let meal = profile.mealInput(announcedGrams: signal.reported)
-                let observed = Observation(
+                let request = Observation(
                     time: clock, sensor: sensor, announcedGrams: signal.reported, rescueGrams: rescue,
                     mealUnits: meal, profile: profile, active: pump.active, previous: pump.receipt
                 )
+                let level = try meals.select(request, after: previous)
+                let observed = request.applying(level)
                 let decision = try controller.decide(observed)
-                let receipt = try pump.accept(decision, profile: profile, meal: meal)
-                let truth = perturbationAt(step - warmup)
+                let receipt = try pump.accept(decision, profile: profile, meal: observed.mealUnits)
+                let truth = world.perturbationAt(step - warmup)
                 var nadir = before
                 for minute in 0 ..< 5 {
                     try plant.advance(
@@ -150,16 +190,17 @@ extension TrioAdapt {
                     )
                     nadir = min(nadir, plant.plasma)
                 }
-                samples.append(Sample(
+                if world.policy != .fixed, let sensor {
+                    readings.append(sensor)
+                }
+                previous = decision
+                defer { step += 1 }
+                return Sample(
                     step: step, sensor: sensor, rescueSensor: rescueSensor, tissue: tissue,
                     plasma: before, nadir: nadir, truth: truth, stimulus: signal,
                     review: event, scale: profile.scale, rescue: rescue, decision: decision, receipt: receipt
-                ))
-                if (step + 1).isMultiple(of: hour) || step + 1 == steps {
-                    progress?(step + 1)
-                }
+                )
             }
-            return samples
         }
     }
 }

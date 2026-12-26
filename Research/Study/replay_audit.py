@@ -6,8 +6,8 @@ from pathlib import Path
 import subprocess
 from time import monotonic
 
-from analyze import RESULTS, dataset
-from campaign import PRODUCT, cases
+from analyze import FORECAST_ARMS, RESULTS, dataset
+from campaign import CADENCE, PRODUCT, cases
 from inference import load
 
 PLANS = ("primary", "stress", "settings", "model")
@@ -23,12 +23,31 @@ def recompute(binary: Path, case, expected: str):
         raise ValueError(f"{case.key}: {actual} differs from stored {expected}")
 
 
+def predictive_jobs(plans, extended=False, sample=False):
+    seen = set()
+    for plan in plans:
+        group = [plan] + ([key for key, base in CADENCE.items() if base == plan] if extended else [])
+        for name in group:
+            records = dataset(name, "combined" if extended else "ablation")
+            arms = ["adapt", "ablation"]
+            if extended:
+                arms.extend(("combined",) if name in CADENCE else FORECAST_ARMS)
+            for arm in arms:
+                selected = cases(name, [arm])
+                for case in (selected[:1] if sample else selected):
+                    if case in seen:
+                        raise ValueError(f"{case.key} encountered twice")
+                    seen.add(case)
+                    yield case, records[case]["sha256"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--binary", type=Path, default=PRODUCT)
     parser.add_argument("--plans", nargs="+", choices=(*PLANS, "transfer", "validation"), default=PLANS)
     parser.add_argument("--sample-trio", action="store_true", help="Include the first complete, saved primary reference case")
     parser.add_argument("--only-sample", action="store_true", help="First case per predictive arm and plan")
+    parser.add_argument("--forecasts", action="store_true", help="Include TA-04 methods and matching TA-05 schedules")
     args = parser.parse_args()
     digest = sha256(args.binary.read_bytes()).hexdigest()
     print("Release under test", digest, flush=True)
@@ -41,12 +60,7 @@ def main():
             plan = plan[:len(table.read_text().splitlines()) - 1]
         ref = load(table, plan)
         jobs.append((plan[0], ref[plan[0]]["sha256"]))
-    for plan in args.plans:
-        records = dataset(plan, "ablation")
-        for arm in ("adapt", "ablation"):
-            selected = cases(plan, [arm])
-            for case in (selected[:1] if args.only_sample else selected):
-                jobs.append((case, records[case]["sha256"]))
+    jobs.extend(predictive_jobs(args.plans, args.forecasts, args.only_sample))
     start = monotonic()
     for i, (case, expected) in enumerate(jobs, 1):
         recompute(args.binary, case, expected)

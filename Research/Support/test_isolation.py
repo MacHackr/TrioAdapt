@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from check_isolation import ENDPOINTS, code
+from check_isolation import ENDPOINTS, MEAL_STATE, code
 
 
 class BoundaryTests(unittest.TestCase):
@@ -23,6 +23,11 @@ class BoundaryTests(unittest.TestCase):
         self.assertFalse(self.detected("state.cancelBolus()"))
         self.assertFalse(self.detected("// Avoid pump.enactTempBasal()"))
         self.assertTrue(self.detected("pump?.cancelBolus()"))
+
+    def test_synthetic_meal_state_is_private_to_the_experiment(self):
+        for symbol in ("MealPolicy", "MealLevel", "ProfileMeals", "MealCoordinator", "MealForest", "MealMemory"):
+            self.assertTrue(MEAL_STATE.search(code("let item = TrioAdapt." + symbol + "()")))
+        self.assertFalse(MEAL_STATE.search(code("// MealPolicy\nlet meal = simulatedMealLevel")))
 
 
 if __name__ == "__main__":

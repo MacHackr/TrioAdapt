@@ -1062,3 +1062,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Erst den Simulator schrittweise kopierbar machen, gegen bestehende
   Rohdaten prüfen und die Erzeugung der Lernfälle testen. Die genaue
   Auswahl vor dem ersten Fit separat festschreiben.
+
+## 2026-12-26 23:54 · 80 · Kopierbare Versuchszustände und begrenzte Eingabe
+
+- Der virtuelle Versuchsablauf besitzt jetzt einen eigenen Zustand
+  pro Verlauf. Beobachter, aktive virtuelle Pumpe, Regler, Organismus
+  und Rettungslogik können für die prädiktiven Varianten gemeinsam
+  kopiert werden. Beobachtungen des alten Tages werden an jeder
+  Tagesgrenze getrennt, auch wenn dort keine Prüfung stattfindet.
+- Alle 301 Rasterwerte, Informationsreihenfolge, Fortsetzung beider
+  Modelle und bisherige Prüfregeln in 21 bestandenen Swift-Tests.
+  Der erste Build wurde durch gleichzeitige Formatierung ungültig.
+  Alle Ergebnisse beziehen sich auf den anschließenden sauberen Lauf.
+  71 Python-Studien- und acht Infrastrukturtests bestanden. 896
+  App-Dateien statisch auf die erweiterte Grenze geprüft.
+- Der Regressionsplan umfasst nun 5.720 prädiktive Fälle plus eine
+  Originalreferenz. Die Ausführung folgt nach dem Release-Build.
+  Noch keine Erzeugung oder Auswertung der neuen Lerndaten.

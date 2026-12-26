@@ -17,6 +17,8 @@ BOUNDARY = (
     "UserDefaults", "HealthKit", "Combine", "NSManagedObject", "URLSession", "FileStorage",
     "SettingsManager", "DeterminationStorage", "Nightscout", "AppIntent", "Swinject",
 )
+MEAL_STATE = re.compile(r"\b(?:MealPolicy|MealLevel|MealMemory|MealCoordinator|MealForest|ProfileMeals)\b")
+DEVICE_SIDE = {"BenchLink.swift", "BenchRuntime.swift"}
 
 
 def code(text):
@@ -34,12 +36,14 @@ def check():
                 if match := re.search(pattern, text):
                     failures.append(f"{path}: review pump command at offset {match.start()}")
             if (SOURCES / "APS/TrioAdapt") in path.parents:
+                if path.name in DEVICE_SIDE and (MEAL_STATE.search(text) or re.search(r"\bVirtualWorld\b", text)):
+                    failures.append(f"{path}: simulation-only coordination in device input path")
                 if re.search(r"\bimport\s+(?!(?:Foundation|Observation)\b)", text):
                     failures.append(f"{path}: unexpected import")
                 for word in BOUNDARY:
                     if re.search(r"\b" + word + r"\b", text):
                         failures.append(f"{path}: unexpected {word}")
-            elif re.search(r"\bBenchDecision\b", text):
+            elif re.search(r"\bBenchDecision\b", text) or MEAL_STATE.search(text):
                 failures.append(f"{path}: virtual output escapes the isolated module")
     required = {
         "APS/DeviceDataManager.swift": ["var automaticDosingEnabled: Bool { false }",

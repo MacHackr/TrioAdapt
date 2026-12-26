@@ -154,7 +154,16 @@ unterscheiden. Jede Abweichung bedarf einer gesonderten Untersuchung.
 python3 Research/Study/replay_audit.py --only-sample
 # Alle 1472 prädiktiven Läufe und zusätzlich ein vollständiger Trio-Lauf
 python3 Research/Study/replay_audit.py --sample-trio
+# Bei einer Änderung des gemeinsamen Simulators zusätzlich TA‑03, TA‑04 und TA‑05
+python3 Research/Study/replay_audit.py --forecasts --sample-trio \
+  --plans primary stress settings model transfer validation
 ```
+
+Die erweiterte Liste enthält 5.720 prädiktive Läufe und ein
+Original-Trio-Beispiel. Die beiden bisherigen prädiktiven Arme und
+die drei TA‑04-Varianten werden in den sechs genannten Plänen geprüft.
+Für jede der drei Gruppen mit weiteren Prüfplänen kommen die drei
+zugehörigen prädiktiven Arme mit je zwei Prüfterminen hinzu.
 
 Die gesonderte [Übertragungsstudie TA‑03](TRANSFER.md) hat eigene
 Parameter und Startwerte. Auch für deren Referenzlauf kann
