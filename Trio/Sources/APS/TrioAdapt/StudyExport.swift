@@ -12,6 +12,15 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "ambiguity" {
+                guard arguments.count == 5, let subject = Int(arguments[2]), let seed = UInt64(arguments[3]),
+                      let scenario = TrioAdapt.Scenario(rawValue: arguments[4]) else { throw Usage.parameters }
+                let result = try TrioAdapt.AmbiguityTrial.run(arm: arguments[1], subject: subject, seed: seed, source: scenario)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                try FileHandle.standardError.write(contentsOf: encoder.encode(result.pairs))
+                return try export(result.samples)
+            }
             if arguments.first == "forecast-diagnostic" {
                 guard arguments.count == 4, let mode = TrioAdapt.ForecastMode(rawValue: arguments[1]),
                       mode != .reversible, let number = Int(arguments[2]),

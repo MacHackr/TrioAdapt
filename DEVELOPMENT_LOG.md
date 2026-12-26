@@ -956,3 +956,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Literatur zur fehlerhaften Messung und ihrer Erkennung im Dokument
   eingeordnet. Keine Übernahme klinischer Häufigkeiten oder Ausgabe
   von Anweisungen für eine Person oder ein physisches Gerät.
+
+## 2026-12-26 23:28 · 72 · Konstruktion und geschlossene Gegenprüfung identischer Eingabefolgen
+
+- TA‑06a als ausschließlicher SwiftPM-Versuch mit enger Fallauswahl,
+  Konstruktion aus beiden Modellzuständen sowie getrennten Reglern
+  und virtuellen Pumpen. Jede Beobachtung, Entscheidung, Quittung und
+  Rettung muss im bestätigten Zeitraum identisch sein.
+- Fünf neue Swift-Tests und 59 Python-Studientests bestanden. In den
+  drei exemplarischen Modellgruppen stimmen die Ausgangs-Hashes mit
+  den alten Daten überein. 894 Swift-Dateien statisch geprüft.
+- Release SHA‑256 `eb20741e96ff96772d273c8f776373158eabb98de8afea7287ded95c0898db77`.
+  Der vollständige Durchlauf läuft. Danach Prüfung und Darstellung der
+  absoluten Zeitspannen, verdeckten Modelltiefs und Zensierungen.

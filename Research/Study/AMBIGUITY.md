@@ -127,3 +127,35 @@ dieser 112 Kombinationen werden neun Paare berechnet.
   Andere Rauschfolgen, alternative Modellparameter, unbekannte Mahlzeiten
   und die Spielräume der Rundung können die Mehrdeutigkeit verlängern.
   Zusätzliche unabhängige Messungen könnten sie verkürzen.
+
+## Nachrechnen
+
+```bash
+Research/swift.sh test --filter AmbiguityTests
+Research/swift.sh build -c release --product trio-study
+python3 Research/Study/ambiguity.py
+# Aus den Einzelzeilen des Archivs ohne neue Modellrechnung
+python3 Research/Study/ambiguity.py --tables-only
+```
+
+Der [Swift-Aufbau](../../Trio/Sources/APS/TrioAdapt/AmbiguityTrial.swift)
+ist nur Teil des Studienprogramms. `trio-study ambiguity combined 208
+9101 stable` gibt den gewöhnlichen Lauf als CSV aus und auf dem getrennten
+Diagnosekanal die Punkte der sechs alternativen Verläufe als JSON.
+Das Programm akzeptiert weder fremde Messwerte noch vorgegebene Aktionen.
+Je Alternative wird zunächst der zweite Modellzustand unter der
+Vorgeschichte des ersten berechnet. Die so bestimmte Zusatzstörung
+geht in den Messkanal eines weiteren, eigenständig geschlossenen Laufs.
+Beide Regler haben dieselben Anfangswerte und unabhängige Zustände.
+
+Die [Auswertung](ambiguity.py) rechnet die Messwerte und alle Stoppregeln
+anhand der Zustände nach. Der erste ausgeschlossene Takt ist Teil des
+Nachweises, zählt aber nicht zur Dauer. Ein leerer Eintrag in
+`natural_min` bedeutet, dass es innerhalb der bestätigten Zeit keine
+Abweichung allein durch die natürliche Messfolge gibt. Die Zahl der
+vollständigen Stunden schließt den Zeitraum bis exakt an die Grenze ein.
+Ein Modellwert am Ende einer Stunde wird nur berichtet, wenn der
+entsprechende Messzeitpunkt selbst noch eingeschlossen ist. Die Werte
+`plasma_delta_60` und `plasma_delta_360` sind zweite minus erste Welt in
+mg/dl. Die Daten in der Spalte `evidence_sha256` beziehen sich jeweils
+auf die komplette JSON-Ausgabe eines Startfalls.
