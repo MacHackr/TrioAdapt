@@ -262,3 +262,10 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Bash-Syntax geprüft, aktuell zwölf iOS-Suites ausgewählt. Linux meldet
   wie vorgesehen die fehlende Xcode-Umgebung mit Status 2. Die Prüfung
   mit einem macOS-Runner folgt gesondert.
+
+## 2026-12-26 21:10 · 20 · Einmalige Ausführung mit Xcode 27 angefordert
+
+- Apple-Buildcheck ausschließlich auf diesem Entwicklungsbranch und an den
+  exakten Vorgängercommit gebunden. Nur Leserechte, keine Zertifikate,
+  Secret-Übergabe, TestFlight, Veröffentlichung oder zeitgesteuerte Aktion.
+- Der Ausgang des externen Buildchecks wird separat vermerkt.

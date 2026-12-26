@@ -1,0 +1,26 @@
+name: TrioAdapt isolated Apple build check
+on:
+  push:
+    branches: [experimental/development]
+    paths: [.github/workflows/trioadapt-apple-check.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    # Single build, tied to the exact preceding revision. No schedule or distribution.
+    if: github.repository == 'MacHackr/TrioAdapt' && github.event.before == '2bb15245e7d963a9151f897390533da4a172afeb'
+    runs-on: xcode-27
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [simulator, device]
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - name: Verify the existing Trio workspace
+        run: Research/Support/apple.sh "${{ matrix.target }}"
