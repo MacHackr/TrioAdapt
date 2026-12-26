@@ -941,3 +941,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Nächste Schritte sind ein vollständiger portabler Testlauf sowie die
   getrennte Untersuchung von Sensordruck, positiven Messabweichungen
   und echten, kurzzeitigen Veränderungen im Modell.
+
+## 2026-12-26 23:24 · 71 · Messbare Grenzen der Eindeutigkeit vorab festgelegt
+
+- Der vollständige Swift-Lauf nach der iPhone-Integration bestand 98
+  portable Tests in 29 Sammlungen. Original-Trio läuft jetzt auch für
+  die acht Profile von TA‑04 und anschließend für TA‑05 mit der
+  eingefrorenen Programmfassung aus `98ed19001`.
+- TA‑06a hält eine konstruktive Prüfung von 1.008 Paaren fest. Unter
+  vier begrenzten Zusatzstörungen wird gemessen, wie lange identische
+  Eingaben trotz verschiedener Stoffwechselverläufe möglich sind. Die
+  336 Ausgangsverläufe werden gegen schon vorhandene Hashes geprüft.
+  Noch keine Ergebnisse dieser Prüfung.
+- Literatur zur fehlerhaften Messung und ihrer Erkennung im Dokument
+  eingeordnet. Keine Übernahme klinischer Häufigkeiten oder Ausgabe
+  von Anweisungen für eine Person oder ein physisches Gerät.
