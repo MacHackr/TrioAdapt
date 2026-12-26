@@ -75,6 +75,10 @@ extension TrioAdapt {
         }
 
         mutating func decide(_ input: Observation) throws -> BenchDecision {
+            try decide(input, dynamicVariables: nil)
+        }
+
+        mutating func decide(_ input: Observation, dynamicVariables: TrioCustomOrefVariables?) throws -> BenchDecision {
             let clock = input.time
             guard clock.timeIntervalSince1970 > 86400, clock > (previousTime ?? .distantPast) else {
                 throw DeterminationError.missingInputs
@@ -103,10 +107,11 @@ extension TrioAdapt {
             let cutoff = clock.addingTimeInterval(-hours * 3600)
             let recent = Array(glucose.prefix { $0.dateString >= cutoff })
             let determination = try window.determine(
-                using: autosens, current: current, variables: Self.variables(at: clock), recent: recent
+                using: autosens, current: current, variables: dynamicVariables ?? Self.variables(at: clock), recent: recent
             )
             guard determination.deliverAt != nil else { throw DeterminationError.determinationError }
-            let decision = Self.virtualize(determination, factor: Double(autosens.ratio))
+            let ratio = dynamicVariables == nil ? autosens.ratio : (determination.sensitivityRatio ?? autosens.ratio)
+            let decision = Self.virtualize(determination, factor: Double(ratio))
             decisions += 1
             lastIOB = determination.iob?.nearestDouble
             // VirtualPump rejects invalid commands by throwing and terminating that trial.
@@ -154,7 +159,7 @@ extension TrioAdapt {
             return action
         }
 
-        private static func variables(at date: Date) -> TrioCustomOrefVariables {
+        static func variables(at date: Date) -> TrioCustomOrefVariables {
             TrioCustomOrefVariables(
                 average_total_data: 0, weightedAverage: 0, currentTDD: 0, past2hoursAverage: 0, date: date,
                 overridePercentage: 100, useOverride: false, duration: 0, unlimited: false, overrideTarget: 0,

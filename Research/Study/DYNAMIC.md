@@ -66,3 +66,23 @@ Die Impulse und die Kontrolle bleiben sichtbar. Die strenge Entscheidungsregel
 wird pro Vergleich separat angewandt. Ergebnisse werden nicht gepoolt.
 Bei einem negativen Verlauf weder Startwerte noch Parameter austauschen.
 Die zusätzliche Bewertungsfrage ist, ob der Befund richtungsstabil bleibt.
+
+## Reproduktion
+
+Mit dem Swift-Release-Build aus [der Studienanleitung](README.md) und
+einem eigenen Ausgabeordner je Konfiguration ausführen. Die Ergebnisse sind
+nach Abschluss der Serie in `primary-<arm>.csv` enthalten.
+
+```bash
+for arm in logarithmic sigmoid; do
+  python3 Research/Study/campaign.py primary --arms "$arm" --jobs 1 \
+    --binary "$PWD/AlgorithmPackage/.build/release/trio-study" \
+    --output "Research/.build/$arm"
+done
+```
+
+Die Tests in `AlgorithmPackage/ReferenceChecks/DynamicReferenceTests.swift`
+prüfen die Bilanz auch unabhängig von der Oref-Entscheidung über mehr als
+zehn Tage. Für die verwendete Linux-Version ist die reale Binärdatei
+ausschlaggebend. Den mit `--binary` übergebenen Pfad gegebenenfalls an
+das Verzeichnis des verwendeten Werkzeugs anpassen.

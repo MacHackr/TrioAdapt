@@ -35,6 +35,8 @@
             let samples: [TrioAdapt.Trial.Sample]
             switch arguments[0] {
             case "trio": samples = try trial.run(TrioAdapt.Reference(), steps: steps)
+            case "logarithmic", "sigmoid":
+                samples = try trial.run(TrioAdapt.DynamicReference(sigmoid: arguments[0] == "sigmoid"), steps: steps)
             case "adapt", "ablation":
                 let learning = arguments[0] == "adapt"
                 samples = try trial.run(TrioAdapt.PredictiveController(learning: learning), steps: steps)

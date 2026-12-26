@@ -357,3 +357,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Vorgeschichte ist eine Einschränkung. Keine Ersetzung der Primäranalyse.
 - Nächste Schritte sind Tests der Tagesbilanz, Prüfung unveränderter Aufrufresultate
   ohne Zusatzoption und die beiden Messserien.
+
+## 2026-12-26 21:33 · 28 · Tagesbilanz und zusätzliche Referenzarme
+
+- Aus der virtuellen Quittungshistorie die rollenden Eingaben an Trios
+  Originalfunktionen berechnet. Die dynamischen Konfigurationen sind eigene
+  Versuchsarme. Kein Eingriff in Oref und keine Verwendung von Patientendaten.
+- Drei Tests der dynamischen Referenz samt unabhängigem 11-Tage-Summenvergleich
+  und alle 14 bisherigen Paritätsbeispiele bestanden. Nach dem Release-Build
+  je 2 304 Zeilen für 003/4101, Anstieg, fest, nominal in Trio, Adapt und
+  Ablation bytegenau mit den eingefrorenen TA‑01-Verläufen verglichen.
+- TA‑02-Binärdatei (Linux, Swift 6.2.3) SHA-256
+  `55880fd08abe563671c96da880f467df3b30e08aa8d82c3a1948d1b616f86da9`.
+  Nächster Schritt ist der logarithmische Vergleich parallel zur
+  unveränderten Hauptreferenz. Ergebnisse erst nach vollständiger Prüfung.
