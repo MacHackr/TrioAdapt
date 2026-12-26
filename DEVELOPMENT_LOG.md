@@ -538,3 +538,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   zum ersten Wechselschritt nicht zwischen Anstieg und Abfall.
 - Als Nächstes zeitverzögerte Zuordnung von Prognosefehlern zu den
   jeweiligen früheren Zuständen und Prüfung ihrer Kausalität.
+
+## 2026-12-26 22:09 · 41 · Verzögertes Lernen der eigenen Prognosefehler
+
+- Für sieben Horizonte werden nur bereits fällige Vorhersagen bewertet.
+  Die spätere Zuordnung verwendet die wirkliche Folge virtueller Aktionen
+  statt einer unterstellten konstanten Zufuhr. Rekursive Regression und
+  einseitiges rollendes Fehlerquantil getrennt geführt.
+- Fünf Swift-Tests bestanden. Bei einem exakt passenden Testmodell mit
+  unvorhersehbaren Folgeaktionen über 600 Takte ist die Summe der
+  absoluten Zuordnungsfehler je Horizont kleiner als 1e−8. Mahlzeit,
+  Lücke, Lernzeitpunkt, Ausreißer und Quantilwechsel separat geprüft.
+- Formeln und Einschränkungen in `Research/Model/CALIBRATION.md`.
+  Der neue Baustein steuert noch keinen Lauf. Als Nächstes Reaktion
+  auf ein Ende der Bedarfsänderung und Verwechslung mit Mahlzeiten.
