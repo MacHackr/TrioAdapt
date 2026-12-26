@@ -595,3 +595,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   in ihrer Richtung auseinander. Kein Vergleich mit dem originalen Trio.
 - Die Trennung beider Werte und die Nachteile bei Tempo und Zielzeit werden
   bei der Suche berücksichtigt. Die neue Testserie ist weiter gesperrt.
+
+## 2026-12-26 22:21 · 45 · Zweiter vollständiger Profilblock des Originalalgorithmus
+
+- TA‑01 umfasst jetzt 80 von 320 Referenzläufen der Hauptserie, aus den
+  komprimierten Verläufen neu bewertet. Die ersten 40 bleiben bytegleich.
+  Der Zwischenstand bleibt als `.partial.csv` von der Auswertung getrennt.
+- Vier zusätzliche lokale Vergleiche für das iPhone mit je zehn Fällen
+  des virtuellen Profils 004 erzeugt. Alle acht Pakete anhand der
+  Ereignisprüfsummen und Ergebnisse erneut geprüft.
+- Der Referenzlauf setzt mit Profil 005 fort. Die dynamische Trio-Variante
+  ist ein getrennter Versuch und bleibt von diesem Ergebnis ausgeschlossen.
