@@ -427,3 +427,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   und stationäre Tests vor der Reglerauswertung vorgesehen.
 - Die Verfahren und Koeffizienten von TA‑01 bleiben gesperrt. Die
   explorativen Änderungen an der Lernlogik erhalten eigene Testfälle.
+
+## 2026-12-26 21:43 · 33 · Erster vollständiger Referenzblock und App-Daten
+
+- TA‑01, 003, Startwerte 4101 bis 4104. Alle 40 Rohverläufe erneut
+  ausgewertet, externe Reize gegen beide prädiktiven Arme und
+  Vollständigkeit des Blocks geprüft. Teilsicherung 40/320 mit SHA-256
+  `ca0237773cb8e9132c2cbd86d2b38c0c93b51e680c9b2d8fbe2b8404aef1c47f`.
+- Die vier reinen Anzeigedateien für den App-Vergleich aus denselben
+  40 Verläufen erzeugt und kontrolliert. Der bereits vorhandene erste
+  Zehnerblock ist unverändert. Abschlussabgleich gegen die endgültige
+  Falltabelle steht noch aus.
