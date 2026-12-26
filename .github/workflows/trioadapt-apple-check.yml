@@ -2,13 +2,13 @@ name: TrioAdapt isolated Apple build check
 on:
   push:
     branches: [experimental/development]
-    paths: [.github/workflows/trioadapt-apple-check.yml]
+    paths: [TrioTests/TrioAdaptAppTests/BenchRenderingTests.swift]
 permissions:
   contents: read
 jobs:
   verify:
     # Single build, tied to the exact preceding revision. No schedule or distribution.
-    if: github.repository == 'MacHackr/TrioAdapt' && github.event.before == '2bb15245e7d963a9151f897390533da4a172afeb'
+    if: github.repository == 'MacHackr/TrioAdapt' && github.event.before == '4f89c6e7b379b226fcdb1569ecfac80ac3e48280'
     runs-on: xcode-27
     timeout-minutes: 65
     strategy:

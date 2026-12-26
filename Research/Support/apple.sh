@@ -37,7 +37,13 @@ if [[ "$target" == device ]]; then
     xcodebuild build "${common[@]}" -scheme "$scheme" -configuration Debug \
         -destination 'generic/platform=iOS' "${flags[@]}" CODE_SIGNING_ALLOWED=NO \
         2>&1 | tee "$work/device.log"
-    test -f "$work/DerivedData/Build/Products/Debug-iphoneos/Trio.app/Trio"
+    app="$work/DerivedData/Build/Products/Debug-iphoneos/Trio.app"
+    test -f "$app/Trio"
+    test -f "$app/TA01-3-4101.json"
+    xcrun lipo -verify_arch arm64 "$app/Trio"
+    test "$(plutil -extract CFBundleDisplayName raw "$app/Info.plist")" = TrioAdapt
+    test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = org.nightscout.offline.trioadapt.bench
+    test "$(plutil -extract AppGroupID raw "$app/Info.plist")" = group.org.nightscout.offline.trioadapt.bench
     echo "Unsigned iOS device build succeeded."
     exit 0
 fi

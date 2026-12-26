@@ -334,3 +334,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   SwiftFormat für die neuen Dateien und statische Prüfung erfolgreich.
   Diese Prüfungen sind keine iOS-Typprüfung und kein physischer Test.
   Die Xcode-Verifikation und Hosttests werden erneut angefordert.
+
+## 2026-12-26 21:25 · 26 · Tests für sichtbare App-Integration
+
+- iOS-Hosttests für Vergleichsübersicht, Diagramm, 320/393/430 Punkte,
+  helle und dunkle Darstellung sowie größere Schrift. Prüfung auf
+  eindeutige Szenarioauswahl. Der Gerätebuild prüft zusätzlich arm64,
+  App- und Gruppennamen sowie die mitgelieferte Referenzdatei.
+- Shell-Syntax und Swift-Parsing bestanden. Die erste Buildanforderung
+  erscheint nach 15 Minuten weiterhin ohne registrierten Lauf. Den zweiten
+  Check auf den neuen Testquellpfad und den exakten vorigen Stand begrenzt.
+  Ein erfolgreicher Xcode- oder Simulatorlauf ist weiter unbestätigt.
