@@ -134,3 +134,22 @@ schreiben und die vollständigen CSV-Dateien vergleichen. Ein gesicherter
 Zwischenstand im Repository enthält komprimierte Kennzahlen. Für eine
 vollständige Rekonstruktion der Einzelverläufe ohne lokalen Cache ist ein
 erneuter Lauf erforderlich.
+
+## Regressionsprüfung vollständiger Verläufe
+
+`replay_audit.py` führt die prädiktiven Arme von TA‑01 mit einem neuen
+Build aus und prüft die SHA-256-Werte der **vollständigen** Rohverläufe
+direkt gegen die gespeicherten Tabellen. Eine erneute Berechnung auf
+abweichenden Plattformen kann sich z. B. schon im letzten Dezimalzeichen
+unterscheiden. Jede Abweichung bedarf einer gesonderten Untersuchung.
+
+```bash
+# Kurze Prüfung pro Plan mit beiden prädiktiven Armen
+python3 Research/Study/replay_audit.py --only-sample
+# Alle 1472 prädiktiven Läufe und zusätzlich ein vollständiger Trio-Lauf
+python3 Research/Study/replay_audit.py --sample-trio
+```
+
+Die gesonderte [Übertragungsstudie TA‑03](TRANSFER.md) hat eigene
+Parameter und Startwerte. Auch für deren Referenzlauf kann
+`checkpoint.py transfer trio Research/.build/transfer` benutzt werden.

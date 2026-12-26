@@ -17,6 +17,7 @@ from metrics import Case, score
 BINARIES = {
     "TA01": "8653b1136eb6d8e9b0a83db2b29af9f2c62b1903c94e3502f82aba2dc50664ad",
     "TA02": "55880fd08abe563671c96da880f467df3b30e08aa8d82c3a1948d1b616f86da9",
+    "TA03": "767a5ffee6a3172f3486dceb428e219dfcb32a6fb5f8bea10276065bbd36b007",
 }
 
 
@@ -41,7 +42,7 @@ def verified(work: Path, plan: str, arm: str, study: str):
 
 
 def publish(work: Path, plan: str, arm: str, finish: bool):
-    study = "TA01" if arm == "trio" else "TA02"
+    study = "TA02" if arm != "trio" else "TA03" if plan == "transfer" else "TA01"
     if study == "TA02" and plan != "primary":
         raise ValueError("TA-02 covers only the primary matrix")
     planned = verified(work, plan, arm, study)
@@ -85,7 +86,7 @@ def publish(work: Path, plan: str, arm: str, finish: bool):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", choices=("primary", "stress", "settings", "model"))
+    parser.add_argument("plan", choices=("primary", "stress", "settings", "model", "transfer"))
     parser.add_argument("arm", choices=("trio", "logarithmic", "sigmoid"))
     parser.add_argument("cache", type=Path)
     parser.add_argument("--finish", action="store_true", help="Require a complete success manifest and matching final CSV")

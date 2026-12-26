@@ -46,3 +46,13 @@ class MetricTests(TestCase):
         self.assertFalse({x.subject for x in a} & {x.subject for x in b})
         self.assertFalse({x.seed for x in a} & {x.seed for x in b})
         self.assertRaises(ValueError, parse, b"step,cgm\n0,100\n")
+
+    def test_transfer_changes_the_population_and_phase_but_keeps_the_endpoint_cells(self):
+        a = cases("primary", ["trio"])
+        b = cases("transfer", ["trio"])
+        self.assertEqual(len(b), 160)
+        self.assertEqual(len(set(b)), 160)
+        self.assertEqual({x.subject for x in b}, set(range(101, 109)))
+        self.assertEqual({x.seed for x in b}, {8101, 8102})
+        self.assertEqual({(x.scenario, x.policy, x.option) for x in a},
+                         {(x.scenario, x.policy, x.option) for x in b})

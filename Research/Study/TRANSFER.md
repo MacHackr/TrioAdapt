@@ -102,3 +102,29 @@ Minuten. Der Faktor in der letzten Spalte verändert nur das Startprofil.
   adaptiven ODE-Löser. Maximal zulässige absolute Abweichung für
   Glukose an den Kontrollpunkten 0,01 mg/dl. Keine veränderte
   Sensorstreuung oder Nachkalibrierung anhand der geschlossenen Läufe.
+
+## Ausführung
+
+Der [zweite Modellbericht](../Model/HOVORKA.md) enthält die unabhängigen
+Kontrollrechnungen. [TransferTrial.swift](../../Trio/Sources/APS/TrioAdapt/TransferTrial.swift)
+erzeugt die Welt mit dem gemeinsamen Ablauf aus
+[Trial.swift](../../Trio/Sources/APS/TrioAdapt/Trial.swift).
+Ausschließlich Profilnummern 101 bis 108, beide angegebenen Startwerte
+und die vereinbarten fünf Szenarien und zwei Prüfregeln sind zulässig.
+
+```bash
+Research/swift.sh test --filter TrioAdapt
+Research/swift.sh build -c release --product trio-study
+python3 Research/Study/replay_audit.py --sample-trio
+python3 Research/Study/campaign.py transfer --arms adapt ablation --jobs 1 --output Research/.build/transfer
+python3 Research/Study/campaign.py transfer --arms trio --jobs 3 --output Research/.build/transfer
+```
+
+Der zweite Lauf im selben Ordner muss dieselbe Release-Datei verwenden.
+Für eine Prüfung der versionierten Zusammenfassungen nach Abschluss beider
+Serien gelten die Kommandos
+
+```bash
+python3 Research/Study/analyze.py transfer --against ablation --output Research/.build/analysis
+python3 Research/Study/analyze.py transfer --against trio --output Research/.build/analysis
+```

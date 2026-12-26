@@ -1,4 +1,4 @@
-"""Generate paired TA-01 / TA-02 evidence from complete case summaries."""
+"""Generate paired TA-01 / TA-02 / TA-03 evidence from complete case summaries."""
 from __future__ import annotations
 
 import argparse
@@ -109,14 +109,14 @@ def compare(plan, values, left, right):
     report = {
         "plan": plan, "left": left, "right": right,
         "bootstrap": {"n": REPLICATES, "seed": RANDOM_STATE, "unit": "subject", "method": "paired percentile linear"},
-        "gate": gate(groups) if plan in ("primary", "pilot") else None,
+        "gate": gate(groups) if plan in ("primary", "pilot", "transfer") else None,
         "timing": trends,
     }
     return detail, report
 
 
 def dataset(plan, right, root=RESULTS):
-    folder = root / ("Pilot" if plan == "pilot" else "TA01")
+    folder = root / {"pilot": "Pilot", "transfer": "TA03"}.get(plan, "TA01")
     path = folder / ("selected.csv" if plan == "pilot" else f"{plan}-adapt-ablation.csv")
     values = load(path, cases(plan, ["adapt", "ablation"]))
     if right == "trio":
@@ -131,7 +131,7 @@ def dataset(plan, right, root=RESULTS):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", choices=("pilot", "primary", "stress", "settings", "model"))
+    parser.add_argument("plan", choices=("pilot", "primary", "stress", "settings", "model", "transfer"))
     parser.add_argument("--against", required=True, choices=("trio", "ablation", "logarithmic", "sigmoid"))
     parser.add_argument("--data", type=Path, default=RESULTS)
     parser.add_argument("--output", type=Path, required=True)

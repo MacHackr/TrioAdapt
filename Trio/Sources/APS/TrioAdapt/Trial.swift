@@ -26,6 +26,49 @@ extension TrioAdapt {
             let receipt: Receipt
         }
 
+        var world: VirtualWorld<Metabolism> {
+            VirtualWorld(
+                initialPlant: Metabolism(subject),
+                tape: stimuli(subject: subject.number, seed: seed, scenario: scenario),
+                startTime: VirtualClock.baseline, policy: policy, allowRescue: allowRescue,
+                profileAt: { BenchProfile(subject, scale: initialScale * $0, useQuestCF: useQuestCF) },
+                perturbationAt: { elapsed in
+                    let change = scenario.change(at: elapsed)
+                    return Perturbation(
+                        change.peripheral, hepatic: change.hepatic, absorption: change.absorption * absorptionScale
+                    )
+                }
+            )
+        }
+
+        func run<C: VirtualController>(
+            _ initial: C, steps: Int = length, progress: ((Int) -> Void)? = nil
+        ) throws -> [Sample] {
+            try world.run(initial, steps: steps, progress: progress)
+        }
+    }
+
+    /// The plant, stimulus tape and hidden changes stay entirely outside the controller.
+    protocol VirtualPlant: Sendable {
+        var plasma: Double { get }
+        var interstitial: Double { get }
+        mutating func advance(unitsPerMinute: Double, newMeal: Double, perturbation: Perturbation) throws
+    }
+
+    enum VirtualClock {
+        static let baseline = Date(timeIntervalSince1970: 1_767_222_000) // 2026-01-01 00:00 in Berlin
+    }
+
+    struct VirtualWorld<P: VirtualPlant>: Sendable {
+        typealias Sample = Trial.Sample
+        let initialPlant: P
+        let tape: [Stimulus]
+        let startTime: Date
+        let policy: ReviewPolicy
+        let allowRescue: Bool
+        let profileAt: @Sendable(Double) -> BenchProfile
+        let perturbationAt: @Sendable(Int) -> Perturbation
+
         /// One run owns the entire simulated world, including the controller and delivery state.
         /// The controller receives only an Observation. No future samples can be queried.
         func run<C: VirtualController>(
@@ -33,14 +76,12 @@ extension TrioAdapt {
             steps: Int = length,
             progress: ((Int) -> Void)? = nil
         ) throws -> [Sample] {
-            guard (1 ... length).contains(steps) else { throw Metabolism.Failure.invalidInput }
-            let tape = stimuli(subject: subject.number, seed: seed, scenario: scenario)
-            let startTime = Date(timeIntervalSince1970: 1_767_222_000) // 2026-01-01 00:00 in Berlin
-            var plant = Metabolism(subject)
+            guard (1 ... length).contains(steps), steps <= tape.count else { throw Metabolism.Failure.invalidInput }
+            var plant = initialPlant
             var pump = VirtualPump()
             var controller = initial
             var reviewer = Reviewer()
-            var profile = BenchProfile(subject, scale: initialScale, useQuestCF: useQuestCF)
+            var profile = profileAt(1)
             var lastRescue: Int?
             var lowStreak = 0
             var samples: [Sample] = []
@@ -51,7 +92,7 @@ extension TrioAdapt {
                 if step > warmup, step.isMultiple(of: day) {
                     let readings = samples.suffix(day).compactMap(\.sensor)
                     event = reviewer.review(policy, at: step, readings: readings)
-                    profile = BenchProfile(subject, scale: initialScale * reviewer.scale, useQuestCF: useQuestCF)
+                    profile = profileAt(reviewer.scale)
                 } else {
                     event = .none
                 }
@@ -75,10 +116,7 @@ extension TrioAdapt {
                 )
                 let decision = try controller.decide(observed)
                 let receipt = try pump.accept(decision, profile: profile, meal: meal)
-                let change = scenario.change(at: step - warmup)
-                let truth = Perturbation(
-                    change.peripheral, hepatic: change.hepatic, absorption: change.absorption * absorptionScale
-                )
+                let truth = perturbationAt(step - warmup)
                 var nadir = before
                 for minute in 0 ..< 5 {
                     try plant.advance(
@@ -100,3 +138,5 @@ extension TrioAdapt {
         }
     }
 }
+
+extension TrioAdapt.Metabolism: TrioAdapt.VirtualPlant {}

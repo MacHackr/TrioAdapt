@@ -465,3 +465,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Alle fünf Modelltests in Swift und beide Python-Prüfungen bestanden.
   Anbindung an denselben virtuellen Regelkreis und Nachweis unveränderter
   Primärläufe sind die nächsten Schritte.
+
+## 2026-12-26 21:53 · 36 · Gemeinsamer Regelkreis für beide Strecken
+
+- Umgebungszustand und Regler durch `VirtualWorld` getrennt. Nur die
+  Umgebung besitzt Modell, Reizfolge und Zeitpunkt der Störung.
+  Mahlzeitenrotation gegen Tagesuhr, unveränderte Sensorfehler und
+  identische Beobachtungen bis zum Wechsel mit neutralem Testregler geprüft.
+- 53 Swift-Tests, 20 Python-Tests und statische Prüfung der 881
+  App-Quelldateien bestanden. Die 73 ursprünglichen Eingaben des
+  Algorithmus-Targets sind byteidentisch zur Referenz. SHA-256 der
+  TA‑03-Release-Datei
+  `767a5ffee6a3172f3486dceb428e219dfcb32a6fb5f8bea10276065bbd36b007`.
+- Zusätzliche Regression mit vollständiger Neuberechnung sämtlicher
+  1 472 prädiktiver TA‑01-Verläufe und einer Acht-Tage-Referenz gestartet.
+  Die TA‑03-Auswertung bleibt separat. Aufbau des Modellvergleichs in
+  der App und die zweite Lernvariante folgen.

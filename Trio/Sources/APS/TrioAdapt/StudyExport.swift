@@ -7,7 +7,7 @@
             case parameters
 
             var description: String {
-                "Expected arm subject(1-10) seed scenario review [steps] [nominal|quest|noRescue]"
+                "Expected arm subject(1-10 or TA-03 101-108) seed scenario review [steps] [nominal|quest|noRescue]"
             }
         }
 
@@ -19,7 +19,7 @@
                 return try TrioAdapt.StudyScreen.run(index: candidate, stage: stage)
             }
             guard (5 ... 7).contains(arguments.count),
-                  let subject = Int(arguments[1]), (1 ... 10).contains(subject),
+                  let subject = Int(arguments[1]),
                   let seed = UInt64(arguments[2]),
                   let scenario = TrioAdapt.Scenario(rawValue: arguments[3]),
                   let policy = TrioAdapt.ReviewPolicy(rawValue: arguments[4]),
@@ -28,21 +28,37 @@
             else { throw Usage.parameters }
             let option = arguments.count > 6 ? arguments[6] : "nominal"
             guard ["nominal", "quest", "noRescue"].contains(option) else { throw Usage.parameters }
-            let trial = TrioAdapt.Trial(
-                subject: TrioAdapt.VirtualAdult.all[subject - 1], seed: seed, scenario: scenario, policy: policy,
-                useQuestCF: option == "quest", allowRescue: option != "noRescue"
-            )
+            func simulate<C: TrioAdapt.VirtualController>(_ controller: C) throws -> [TrioAdapt.Trial.Sample] {
+                if let profile = TrioAdapt.Hovorka.Parameters.all.first(where: { $0.number == subject }) {
+                    guard option == "nominal", ["trio", "adapt", "ablation"].contains(arguments[0])
+                    else { throw Usage.parameters }
+                    let transfer = TrioAdapt.TransferTrial(subject: profile, seed: seed, scenario: scenario, policy: policy)
+                    return try transfer.world().run(controller, steps: steps)
+                }
+                guard (1 ... 10).contains(subject) else { throw Usage.parameters }
+                let trial = TrioAdapt.Trial(
+                    subject: TrioAdapt.VirtualAdult.all[subject - 1], seed: seed, scenario: scenario, policy: policy,
+                    useQuestCF: option == "quest", allowRescue: option != "noRescue"
+                )
+                return try trial.run(controller, steps: steps)
+            }
             let samples: [TrioAdapt.Trial.Sample]
             switch arguments[0] {
-            case "trio": samples = try trial.run(TrioAdapt.Reference(), steps: steps)
-            case "logarithmic", "sigmoid":
-                samples = try trial.run(TrioAdapt.DynamicReference(sigmoid: arguments[0] == "sigmoid"), steps: steps)
-            case "adapt", "ablation":
+            case "trio": samples = try simulate(TrioAdapt.Reference())
+            case "logarithmic",
+                 "sigmoid":
+                samples = try simulate(TrioAdapt.DynamicReference(sigmoid: arguments[0] == "sigmoid"))
+            case "ablation",
+                 "adapt":
                 let learning = arguments[0] == "adapt"
-                samples = try trial.run(TrioAdapt.PredictiveController(learning: learning), steps: steps)
-            case "frozen", "balance", "bayes", "matched", "daily":
+                samples = try simulate(TrioAdapt.PredictiveController(learning: learning))
+            case "balance",
+                 "bayes",
+                 "daily",
+                 "frozen",
+                 "matched":
                 guard let method = TrioAdapt.NeedEstimator.Method(rawValue: arguments[0]) else { throw Usage.parameters }
-                samples = try trial.run(TrioAdapt.PredictiveController(method), steps: steps)
+                samples = try simulate(TrioAdapt.PredictiveController(method))
             default: throw Usage.parameters
             }
             var output = "step,cgm,plasma,nadir,peripheral,hepatic,absorption,grams,reported,noise,review,scale,rescue,"
