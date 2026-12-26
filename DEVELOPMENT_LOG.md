@@ -297,3 +297,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Rohdaten und Tag der Änderung kontrolliert. Die Hauptserie hat zehn
   vollständige Trio-Fälle und läuft unverändert weiter. Keine nachträgliche
   Änderung von Auswahl, Schwellen oder Hauptregler.
+
+## 2026-12-26 21:18 · 23 · Wiederholbarer direkter Vergleich auf dem Telefon
+
+- Asynchrone Ereignisfolge mit Abbruch und expliziter Neuberechnung der
+  Referenz. `app_data.py` prüft und erzeugt reduzierte Ansichtsdateien aus
+  vollständigen synthetischen Fällen. Erster Block 003/4101 mit allen zehn
+  Hauptfällen eingebunden. Der Algorithmus hat keinen Zugriff auf die Kopie.
+- Python-Rückprüfung und zwei Swift-Tests bestanden. Die Lesefunktion
+  verweigert Verwechslungen von Profil, Startwert und Version. Die beiden
+  laufend berechneten Arme kommen vor der Referenzkopie an.
+- Nach Abschluss der vollen Hauptserie alle Blöcke gegen die Hashwerte
+  der Referenz prüfen. Nächster Schritt ist die Einbettung in Home.

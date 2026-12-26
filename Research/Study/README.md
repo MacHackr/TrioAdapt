@@ -35,3 +35,25 @@ Die Fälle und Eingriffsschwellen sind in [TA‑01](../PROTOCOL.md) beschrieben.
 `stress` prüft zusätzliche Störungen, `settings` die Abhängigkeit von
 Prüfschwellen und `model` die Wahl der Ausgangs-ISF bzw. der simulierten
 Rettung. Die ergänzenden Pläne verwenden eigene Startwerte.
+
+## Anzeige im iPhone-Target
+
+`app_data.py` reduziert vollständige TA-01-Referenzfälle auf die Messungen,
+internen Faktoren, Eingriffszeitpunkte und Rettungsanzahl. Kein Profil, keine
+Pumpenrate, keine Abgabe. Jeder Block enthält alle zehn Kombinationen eines
+Profils und Startwerts. Er wird anhand des Reiz-Hashes gegen die anderen Arme
+geprüft. Sobald `primary-trio.csv` vorliegt, ist auch der vollständige
+Einzelhash verbindlich. Ohne eine vorhandene Referenzkopie kann der Nutzer
+den Vergleich auf dem iPhone selbst berechnen.
+
+```bash
+python3 Research/Study/app_data.py --subject 3 --seed 4101
+# Alle Blöcke nach Vorliegen der kompletten Referenzserie
+python3 Research/Study/app_data.py --write
+python3 Research/Study/app_data.py
+```
+
+Die Swift-Ereignisfolge erzeugt die beiden prädiktiven Arme frisch am
+Gerät. Ein lokaler Neulauf der Referenz kann von der archivierten
+Linux-Berechnung abweichen. Die App vergleicht dann die tatsächlich
+angezeigten Daten und kennzeichnet das Ergebnis.
