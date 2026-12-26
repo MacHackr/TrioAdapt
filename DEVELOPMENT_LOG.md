@@ -100,3 +100,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Drei vollständige Entwicklungsläufe mit der Referenz gestartet.
 - Nächste Schritte sind die reproduzierbare Auswertung und die alternativen
   lernenden Regler. Keine Sichtung der reservierten Vergleichsfälle.
+
+## 2026-12-26 20:36 · 08 · Auswertungs- und Wiederanlaufpfad
+
+- `Research/Study` berechnet die vorab definierten Messgrößen, prüft
+  Zeilenfolge und Bilanz und sichert jeden vollständigen Lauf atomar.
+  Sechs Python-Tests bestehen. Ein eigener Prozess pro Regelkreis.
+- Drei erste Acht-Tage-Läufe des Referenzkerns mit dem Build aus
+  `68bde860c` vollständig (135–142 s). Beispiel 001/101 ohne Eingriffe
+  erreicht das definierte halbe Signal bei Mehrbedarf nach 52,5 h und
+  bei Minderbedarf nach 11 h. Einzelfälle, keine Aussage zum Vergleich.
+- 40 Pilotläufe der Referenz mit `campaign.py pilot --arms trio --jobs 3`
+  gestartet. Bei Abbruch anhand der Anleitung in `Research/Study`
+  fortsetzbar. Nächster Schritt ist der neue Prädiktor mit abgeschaltetem
+  und aktivem Lernen und der Vergleich ausschließlich an Pilotfällen.
