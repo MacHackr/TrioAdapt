@@ -790,3 +790,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Zu diesem Commit sind die 80 regulären und 40 seltener geprüften
   Fälle der Profile 201–208 noch nicht gefahren. Der nächste Stand
   öffnet diese Gruppe und prüft auch die historischen Rohverläufe.
+
+## 2026-12-26 22:58 · 60 · Reservierte Gruppen und unabhängige Prognosemessung
+
+- TA‑04 und TA‑05 sind mit 80 regulären und 40 seltener geprüften
+  Profilfällen in Swift verfügbar. Derselbe Profilkatalog steht dem
+  iOS-Ziel zur Verfügung. Beim ersten Kompilieren fehlte die Qualifikation
+  zweier verschachtelter Typen. Generator und Ausgabe korrigiert, beide
+  Rangfolgen sowie alle 14 eingefrorenen Zahlen erneut bestätigt.
+- Release SHA‑256 `9caf4850bfe25d3b3e7d3e62aaf8f5c59e846bbc6077d89de5c461d8019065fe`.
+  Der erste Fall mit Zusatzbeobachtung liefert bytegleiches Roh-CSV.
+  Neun ungültige Kombinationen wurden abgewiesen. 16 gezielte Swift-Tests,
+  38 Python-Studientests, sieben Supporttests und die statische Prüfung
+  von 890 Swift-Dateien bestanden. Die Rohdatenregression läuft noch.
+- Nächste Schritte sind die gesondert abgelegten Paarvergleiche und
+  die Analyse des selteneren Überprüfens. Original-Trio läuft für TA‑01
+  und TA‑02 parallel weiter. Keine Ergebnisse aus Teilgruppen ableiten.

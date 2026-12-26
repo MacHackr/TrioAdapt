@@ -174,3 +174,39 @@ Die [Auswertung der beiden Komponenten](FORECAST_EVALUATION.md)
 vergleicht alle vier prädiktiven Kombinationen und die vorab
 ausgegebenen Korrekturen für sieben Zeithorizonte. Die [Frage der
 Prüfhäufigkeit](CADENCE.md) erhält einen separaten Versuch.
+
+## Freigabe und Wiederholung der neuen Gruppe
+
+Festschreibung im Commit `54e6a861d`. Index 477 wird mit den gesicherten
+Parametern in `ForecastSelection.swift` verwendet. Bei der Freigabe wurden
+nur zwei verschachtelte Swift-Typnamen qualifiziert. Die acht
+Profilparameterkombinationen und ihre Uhrzeiten sind unverändert aus
+dem vorbereiteten Generator übernommen. Der Entwicklungspfad mit
+`option=development` bleibt beim Startpunkt, damit der erste Versuch
+reproduzierbar bleibt.
+
+```bash
+python3 Research/Study/forecast_freeze.py
+OPENBLAS_NUM_THREADS=1 python3 Research/Model/forecast_design.py
+Research/swift.sh test --filter 'ForecastTrialTests|ForecastDiagnosticTests|CadenceTests'
+Research/swift.sh build -c release --product trio-study
+
+data=Research/.build/validation
+python3 Research/Study/campaign.py validation --arms adapt ablation --jobs 1 --output "$data"
+python3 Research/Study/campaign.py validation --arms reversible calibrated combined --jobs 1 --output "$data"
+python3 Research/Study/campaign.py validation --arms trio --jobs 1 --output "$data"
+```
+
+Alle drei Schritte nacheinander im selben Ordner mit demselben
+Programm ausführen. Für die Vollauswertung müssen alle 480 Fälle
+erfolgreich und paarweise auf dieselben äußeren Ereignisse zurückführbar
+sein. Bei der gesonderten Untersuchung der früheren Pläne nur die drei
+neuen Arme in einem eigenen Arbeitsordner rechnen. Die bisherigen
+Ergebnisse sind eingefroren und werden nicht überschrieben.
+
+Der Einzellauf `trio-study forecast-diagnostic combined 201 up` nutzt
+explizit ein festes Profil. Die Standardausgabe enthält unverändert
+die vollständige simulierte CSV-Datei. Der Diagnosekanal liefert sieben
+JSON-Einträge auf der Standardfehlerausgabe. Der Aufrufer muss den
+Erfolgsstatus prüfen und die Rohdatei mit dem zugehörigen ordentlichen
+Lauf vergleichen.

@@ -48,3 +48,22 @@ If access fails, preserve the commit locally and report the failure.
   The locked TA-01 winner and evaluation matrix remain frozen even if a
   follow-up method looks better. Label any new procedure and its test
   population, timing, uncertainty and adverse scenarios separately.
+
+## Follow-up experiments
+
+- TA-04 selection is frozen at `54e6a861d` (index 477). The two qualified
+  Swift type names on the integration commit do not change its 14 values.
+  `python3 Research/Study/forecast_freeze.py` reproduces both complete
+  rankings from integer counts. Keep the three manifest-bound inputs
+  (`FORECAST_SEARCH.md`, `forecast_search.py`, `forecast_runner.py`) with
+  their archival versions when reproducing this selection.
+- `validation` is a synthetic experiment identifier only. Profiles 201–208
+  were reserved for TA-04. Do not select or tune a new method on them.
+  `cadence` uses the same eight profiles but a different observation policy.
+  Keep these separate from the exploratory repeats of older scenarios.
+  See `Research/Study/FORECAST.md` and `Research/Study/CADENCE.md`.
+- For iPhone integration, inspect `Research/BENCH.md` and
+  `Research/DEVICE_MATRIX.md`. Run `check_identity.py`, `check_isolation.py`
+  and `check_shared_target.py` in `Research/Support`. The latter type-checks
+  the portable subset without the package-only condition. The Apple SDK
+  build and the physical isolated device test remain separate checks.

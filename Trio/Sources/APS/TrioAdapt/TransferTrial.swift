@@ -33,7 +33,7 @@ extension TrioAdapt {
 
         func world() throws -> VirtualWorld<Hovorka> {
             guard Hovorka.Parameters.all.contains(subject), Self.seeds.contains(seed), Self.scenarios.contains(scenario),
-                  policy == .fixed || policy == .standard else { throw Metabolism.Failure.invalidInput }
+                  policy == .fixed || policy == .standard || policy == .spaced else { throw Metabolism.Failure.invalidInput }
             return Self.makeWorld(
                 subject: subject, tape: shiftedTape(), minutes: offsetHours * 60, policy: policy, scenario: scenario
             )

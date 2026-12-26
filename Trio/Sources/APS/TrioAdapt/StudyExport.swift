@@ -7,11 +7,27 @@
             case parameters
 
             var description: String {
-                "Expected arm subject(1-10, 101-108, development 901-904) seed scenario review [steps] [nominal|quest|noRescue|development]"
+                "Expected arm subject(1-10, 101-108, 201-208, development 901-904) seed scenario review [steps] [nominal|quest|noRescue|development]"
             }
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "forecast-diagnostic" {
+                guard arguments.count == 4, let mode = TrioAdapt.ForecastMode(rawValue: arguments[1]),
+                      mode != .reversible, let number = Int(arguments[2]),
+                      let scenario = TrioAdapt.Scenario(rawValue: arguments[3])
+                else { throw Usage.parameters }
+                let trial = try TrioAdapt.ForecastTrial(
+                    number: number, seed: TrioAdapt.ForecastTrial.seed, scenario: scenario, policy: .fixed
+                )
+                let audit = TrioAdapt.ForecastDiagnostic()
+                let monitored = TrioAdapt.ForecastDiagnostic.Monitored(
+                    policy: .init(experiment: mode, options: .selected), sink: audit
+                )
+                let samples = try trial.world().run(monitored)
+                try FileHandle.standardError.write(contentsOf: JSONEncoder().encode(audit.result()))
+                return try export(samples)
+            }
             if arguments.first == "forecast-search" {
                 guard arguments.count == 3, let candidate = Int(arguments[1]), (-1 ... 512).contains(candidate),
                       let stage = Int(arguments[2]), (1 ... 2).contains(stage)
@@ -33,8 +49,13 @@
                   (1 ... TrioAdapt.length).contains(steps)
             else { throw Usage.parameters }
             let option = arguments.count > 6 ? arguments[6] : "nominal"
-            guard policy != .spaced else { throw Usage.parameters }
             guard ["nominal", "quest", "noRescue", "development"].contains(option) else { throw Usage.parameters }
+            let current = ["trio", "adapt", "ablation", "reversible", "calibrated", "combined"]
+            if policy == .spaced {
+                guard option == "nominal", ["trio", "adapt", "ablation", "combined"].contains(arguments[0]),
+                      TrioAdapt.TransferTrial.scenarios.contains(scenario)
+                else { throw Usage.parameters }
+            }
             func simulate<C: TrioAdapt.VirtualController>(_ controller: C) throws -> [TrioAdapt.Trial.Sample] {
                 if option == "development" {
                     let training = try TrioAdapt.ForecastTraining(
@@ -42,13 +63,22 @@
                     )
                     return try training.run(controller, steps: steps)
                 }
+                if (201 ... 208).contains(subject) {
+                    guard option == "nominal", current.contains(arguments[0]) else { throw Usage.parameters }
+                    return try TrioAdapt.ForecastTrial(
+                        number: subject, seed: seed, scenario: scenario, policy: policy
+                    ).world().run(controller, steps: steps)
+                }
                 if let profile = TrioAdapt.Hovorka.Parameters.all.first(where: { $0.number == subject }) {
-                    guard option == "nominal", ["trio", "adapt", "ablation"].contains(arguments[0])
+                    guard option == "nominal", current.contains(arguments[0])
                     else { throw Usage.parameters }
                     let transfer = TrioAdapt.TransferTrial(subject: profile, seed: seed, scenario: scenario, policy: policy)
                     return try transfer.world().run(controller, steps: steps)
                 }
                 guard (1 ... 10).contains(subject) else { throw Usage.parameters }
+                if policy == .spaced {
+                    guard (3 ... 10).contains(subject), (4101 ... 4104).contains(seed) else { throw Usage.parameters }
+                }
                 let trial = TrioAdapt.Trial(
                     subject: TrioAdapt.VirtualAdult.all[subject - 1], seed: seed, scenario: scenario, policy: policy,
                     useQuestCF: option == "quest", allowRescue: option != "noRescue"
@@ -68,10 +98,9 @@
             case "calibrated",
                  "combined",
                  "reversible":
-                guard option == "development", let mode = TrioAdapt.ForecastMode(rawValue: arguments[0]) else {
-                    throw Usage.parameters
-                }
-                samples = try simulate(TrioAdapt.PredictiveController(experiment: mode, options: .init()))
+                guard let mode = TrioAdapt.ForecastMode(rawValue: arguments[0]) else { throw Usage.parameters }
+                let options: TrioAdapt.ForecastOptions = option == "development" ? .init() : .selected
+                samples = try simulate(TrioAdapt.PredictiveController(experiment: mode, options: options))
             case "balance",
                  "bayes",
                  "daily",
@@ -81,6 +110,10 @@
                 samples = try simulate(TrioAdapt.PredictiveController(method))
             default: throw Usage.parameters
             }
+            try export(samples)
+        }
+
+        private static func export(_ samples: [TrioAdapt.Trial.Sample]) throws {
             var output = "step,cgm,plasma,nadir,peripheral,hepatic,absorption,grams,reported,noise,review,scale,rescue,"
             output += "factor,uncertainty,state,temp,minutes,rate,micro,meal,total\n"
             for s in samples {

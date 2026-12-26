@@ -3,7 +3,7 @@
 extension TrioAdapt.ForecastOptions {
     static let selectedIndex = 477
     static let selected = Self(
-        change: ReturnSettings(
+        change: TrioAdapt.ReturnSettings(
             pressure: 0.334375,
             span: 3,
             anchorWeight: 0.5276000000000001,
@@ -14,7 +14,7 @@ extension TrioAdapt.ForecastOptions {
             riseWeight: 0.6671161976964571,
             fallWeight: 1.1317769376181475
         ),
-        prediction: CalibrationSettings(
+        prediction: TrioAdapt.CalibrationSettings(
             gain: 0.486551724137931,
             tailWeight: 0.41465140478668056,
             halfLife: 82.25127830533236,
