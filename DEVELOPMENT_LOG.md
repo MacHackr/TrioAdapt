@@ -860,3 +860,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   an drei weiteren greift die Sperre. Nur bedingte Beobachtung.
 - 52 Python-Studientests bestanden. Nächster Schritt ist der gepaarte
   Vergleich der Glukoseverteilung über beide Zeitpläne.
+
+## 2026-12-26 23:08 · 65 · Glukoseverteilung über zwei und fünf Prüftermine
+
+- Acht vorab festgelegte Bedingungen und zusätzliche Warnsignale für
+  Modellglukose und Rettungen getrennt geprüft. Durch zwei statt fünf
+  Termine in derselben Kombination nur 5/8 Bedingungen erreicht. Beim
+  Abfall +0,318 Punkte Zeit unter 70 (Profilintervall +0,036 bis +0,644)
+  und alle drei Warnsignale. Kein positiver Schluss aus weniger Eingriffen.
+- 55 Python-Studientests bestanden. Der direkte TA‑05-Hauptvergleich ist
+  an die vollständigen Original-Trio-Tabellen gebunden. Die getrennte
+  Untersuchung früherer Fälle läuft mit festen Einstellungen weiter.

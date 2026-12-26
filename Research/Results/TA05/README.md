@@ -52,3 +52,39 @@ Original-Trio-Läufe.
 python3 Research/Study/forecast_export.py cadence
 python3 Research/Study/cadence_events.py cadence
 ```
+
+## Was kostet die geringere Prüfhäufigkeit bei gleichem Regler?
+
+Die Kombination erreicht gegen ihren eigenen täglichen Verlauf nur **fünf
+der acht** Punktbedingungen. Alle Zeitanteile in Prozentpunkten, zwei
+minus fünf Prüftermine bei sonst gleichem Versuch.
+
+| Bedarf | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Δ Rettungen je Verlauf |
+|---|---:|---:|---:|---:|
+| Anstieg | −0,109 | −0,014 | 0 | 0 |
+| Abfall | −0,166 | +0,318 | −0,007 | +0,375 |
+| 24 h Anstieg | −0,051 | +0,065 | 0 | +0,125 |
+| 24 h Abfall | +0,275 | +0,217 | 0 | +0,250 |
+| Stabil | −0,022 | +0,087 | 0 | +0,125 |
+
+Bei dauerhaftem Abfall steigt die Sensorzeit unter 70 mg/dl von 2,539
+auf 2,857 %. Das gepaarte 95-%-Intervall der Differenz reicht von +0,036
+bis +0,644 Punkten. Alle drei separat erhobenen Warnsignale sind
+vorhanden. Die Modellzeit unter 70 steigt um 0,058 Punkte, die Zeit
+unter 54 um 0,094 Punkte und die Rettungen von 5,50 auf 5,875 pro
+Verlauf. Das ist ein negativer Befund, obwohl die Zahl der ausgeführten
+Änderungen abnimmt.
+
+Mit gleichen zwei Terminen erfüllt die Kombination gegenüber dem
+ersten Entwurf sowie gegenüber der Variante ohne Lernen alle acht
+Punktbedingungen. Das beantwortet eine andere Frage. Bei beiden ändern
+sich unter der selteneren Regel die Verläufe. Im Vergleich mit sich
+selbst erreichen sie nur drei bzw. vier der acht Bedingungen.
+
+- [Gepaarte Effekte und Intervalle](cadence-predictive.csv)
+- [Acht Bedingungen und zusätzliche Warnsignale](cadence-predictive.json)
+- [Auswertungsprogramm](../../Study/cadence_report.py) mit
+  `python3 Research/Study/cadence_report.py cadence`. Der Schalter
+  `--trio` erfordert vollständige Referenzserien und erzeugt eigene
+  Dateien. Nur der im Plan ausgewiesene Vergleich der Kombination bei
+  zwei gegen Trio bei fünf Terminen ist der Hauptvergleich.
