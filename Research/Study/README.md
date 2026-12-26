@@ -261,3 +261,29 @@ beide Messkanäle und die vollständige Folge der simulierten
 Kohlenhydratrettungen unabhängig in Python. Das Zusatzrauschen kann in
 einem oder in beiden Messkanälen liegen. Die Auswertung hinterlegt die
 Hashes beider Ausgaben, Zählwerte und Nenner je Verlauf.
+
+Nach Vorliegen der vollständigen Einzelmatrizen erzeugt
+`OPENBLAS_NUM_THREADS=1 python3 Research/Study/sensor_report.py` pro Gruppe
+3.906 Effektschätzungen mit gepaarten Profilintervallen. Die Option
+`--plans` wählt Gruppen wie bei der Messung aus. Erforderlich sind auch
+die archivierten Auswertungen von TA‑01, TA‑03 und TA‑04. Jede Zeile 00
+wird gegen diese geprüft. Ein abweichender Nenner, eine Lücke in der
+Fallliste oder ein mehrfach verwendeter Diagnosedatensatz stoppt die
+Auswertung. Die Zahlen in den Einzelmatrizen sind Takte oder Ereignisse,
+`response` ist ein Indikator. Zuordnung für die Effekttabellen
+
+| `contrast` | `left` | `right` |
+|---|---|---|
+| `controller_channel` | (10 + 11) / 2 | (00 + 01) / 2 |
+| `rescue_channel` | (01 + 11) / 2 | (00 + 10) / 2 |
+| `interaction` | 11 − 10 | 01 − 00 |
+| `both_vs_ordinary` | 11 | 00 |
+| `difference_of_changes` | 11 − 00 der Kombination | 11 − 00 des ersten Entwurfs |
+
+`difference` ist jeweils der Mittelwert der gepaarten Differenzen links
+minus rechts. `lo` und `hi` beruhen auf ganzen virtuellen Profilen.
+Zielzeit, niedrige Zeit, Folgetag und Anteile mit Faktorenreaktion
+oder Ausschlag bei stabilem Bedarf werden in Prozentpunkten verglichen.
+Die übrigen Größen behalten ihre Einheit pro sechstägigem Verlauf.
+Für den Reglerkanal beziehen sich die Anteile ausschließlich auf die
+vorhandenen Messungen, für das Modell stets auf alle 1.728 Takte.

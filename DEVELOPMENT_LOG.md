@@ -1010,3 +1010,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   `2e525a7d8d687621879a71859ac422f4c89160233a696edc9dfc5e0c2fc54aa0`.
   Die Serie aller 560 Fälle mit je 22 Verläufen, die Typprüfung und die
   Kontrollwiederholung der älteren Läufe sind gestartet.
+
+## 2026-12-26 23:43 · 76 · Auswertung der beiden Messkanäle
+
+- Die Auswertung bildet aus den rekonstruierten Zählwerten je Gruppe
+  3.906 Effekte mit exakten Brüchen bis zur Ausgabe und den bisherigen
+  gepaarten Profilintervallen. Abgleich der ungestörten Fälle mit den
+  vorhandenen Ergebnissen, einschließlich Reaktion und Folgetag.
+- 66 Python-Studientests bestanden. Erste zehn Vierergruppen zu allen
+  sieben Störungen probeweise mit den älteren Quellen abgeglichen.
+  107 geteilte Swift- und 26 Testdateien ohne Paketbedingung typgeprüft.
+- Die Matrizen und die Vollwiederholung der älteren Simulationen laufen
+  noch. Erst vollständige Gruppen in die Auswertung aufnehmen.
