@@ -413,3 +413,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   im neuen README geprüft. GitHub meldet weiterhin keine Apple-Buildläufe.
 - Als Nächstes Übertragbarkeit auf eine andere Modellstruktur untersuchen
   und die ersten vollständigen Profilblöcke der Referenz sichern.
+
+## 2026-12-26 21:43 · 32 · Zweite Modellfamilie und versetzte Tageszeiten
+
+- Vor den zusätzlichen Reglerläufen TA‑03 festgelegt. Acht eigene
+  Parameterkombinationen eines Hovorka-Modells, 160 Verläufe je Arm.
+  Geänderte Elimination als zweite Art, den Bedarf zu verschieben.
+  Wechsel und Prüfuhr je nach Fall zu acht verschiedenen Tageszeiten.
+- Drei Publikationen zu Aufbau und Parametern abgeglichen. In der
+  Gleichung für die endogene Glukoseproduktion unterscheiden sich zwei
+  Quellen um Faktor zehn. Wahl, Einheitenprüfung und Begrenzung auf
+  nichtnegative Produktion im Plan dokumentiert. Numerische Gegenprobe
+  und stationäre Tests vor der Reglerauswertung vorgesehen.
+- Die Verfahren und Koeffizienten von TA‑01 bleiben gesperrt. Die
+  explorativen Änderungen an der Lernlogik erhalten eigene Testfälle.
