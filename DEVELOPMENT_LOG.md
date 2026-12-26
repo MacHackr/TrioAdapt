@@ -73,3 +73,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Produktionspfad in `Model/Helper/PumpEvent+helper.swift` relevant.
   SMB werden dort als `.bolus` mit gesetztem Flag gespeichert.
 - Nächster Schritt ist der Adapter an die unveränderten Generatoren.
+
+## 2026-12-26 20:30 · 06 · Originaler Regler im Prüfstand
+
+- `Reference.swift` verwendet die originalen Generatoren. Keine zweite
+  Implementierung der oref-Entscheidung. Getrennter Zustand pro Regler,
+  Pumpenhistorie, Mahlzeiten, Glukose, Aktualisierung von Autosens wie in Trio.
+- `Research/swift.sh test --filter TrioAdapt` besteht (10 Tests in 4 Suiten).
+  Direkter Vergleich mit allen 14 Originalfällen stimmt in Autosens und
+  kompletter normalisierter Entscheidung überein. Das gilt auch bei den
+  vier Abweichungen zwischen gespeichertem Golden und Linux-Lauf. Eigene
+  Tests für Bolus/SMB im IOB, 30-Minuten-Cache und Datenalter bestehen.
+- Die iOS-Persistenz, Sensor- und Pumpenhardware sind damit nicht getestet.
+  Als Nächstes zeitliche Störungen, tägliche Prüfung und Messgrößen hinzufügen
+  sowie die Laufzeit des virtuellen Regelkreises messen.

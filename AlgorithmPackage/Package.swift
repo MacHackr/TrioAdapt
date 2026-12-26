@@ -74,6 +74,12 @@ let package = Package(
             ] + algorithmModels + algorithmHelpers,
             swiftSettings: [.define("TRIO_ALGORITHM_PACKAGE")]
         ),
+        // Same upstream scenario builders in an independent differential test target.
+        .testTarget(
+            name: "TrioAdaptReferenceChecks",
+            dependencies: ["Trio"],
+            path: "ReferenceChecks"
+        ),
         .testTarget(
             name: "TrioAdaptTests",
             dependencies: ["Trio"],

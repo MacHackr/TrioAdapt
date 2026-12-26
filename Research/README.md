@@ -58,3 +58,29 @@ Verhalten des signierten iPhone-Builds nicht belegen.
    den Mikrobolus. Genau deshalb bleiben simulierte Ergebnisse außerhalb
    dieser Speicherung. Die im Labor genutzte virtuelle Pumpe hat keinen
    Verweis auf einen Pumpentreiber.
+
+## Differenzieller Referenztest
+
+```bash
+Research/swift.sh test --filter TrioAdapt
+```
+
+[Reference.swift](../Trio/Sources/APS/TrioAdapt/Reference.swift) führt Trios
+Generatoren direkt aus. Die virtuelle Uhr ersetzt die Systemzeit. Der Adapter
+erzeugt 24 Stunden Pumpen-, Mahlzeiten- und Glukosehistorie, für Meal und
+Determine Basal wird der Sensorverlauf wie in der App auf 6,5 Stunden gekürzt.
+Der Mahlzeitenbolus und die Meldung werden eine Sekunde vor dem zugehörigen
+Schritt registriert. SMB werden wie in `PumpEvent+helper.swift` als Bolus mit
+Kennzeichen eingetragen. Bei zu wenigen oder veralteten Messungen ist keine
+neue virtuelle Abgabe zulässig. Eine laufende Rate kann bis zum Ablauf wirken.
+Der Adapter spart in diesem Fall die in der App zusätzlich ausgeführte
+Berechnung zur Anzeige von IOB und COB.
+
+Der SwiftPM-Test `TrioAdaptReferenceChecks` bindet über Links dieselben
+14 Szenarien und Eingabefunktionen ein wie die Upstream-Tests. Verglichen
+werden der Autosens-Faktor sowie das vollständige normalisierte JSON der
+Entscheidung (nur die zufällige UUID wird vereinheitlicht). Hier bekommen
+beide Aufrufpfade absichtlich die identischen Eingabefenster der jeweiligen
+Fixture. Das prüft die Aufrufgrenze einschließlich der vier Fälle mit
+abweichenden gespeicherten Werten. Es belegt keine Identität der emulierten
+Eingänge mit einer realen Pumpe oder einem Sensor.
