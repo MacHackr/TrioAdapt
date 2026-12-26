@@ -33,3 +33,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Nächster Schritt ist der vorab festgelegte Versuch mit kausalen, gepaarten
   Regelkreisen. Die Versuchsergebnisse dürfen nicht in den Speicher für
   ausführbare Bestimmungen gelangen.
+
+## 2026-12-26 20:21 · 03 · Plan TA‑01 vor dem Vergleich
+
+- `Research/PROTOCOL.md` legt Richtungen, Eingriffsregel, getrennte
+  Prüfbedingungen ohne Toleranz, Anpassung, Rückkehr und Zensierung fest.
+  Getrennte virtuelle Entwicklungs- und Auswertungsprofile. Keine
+  Vergleichsergebnisse zum Zeitpunkt der Festlegung.
+- Literaturabgleich über Europe PMC. simglucose 0.2.11 (MIT) als externes
+  Modell für numerische Vergleichswerte ausgewählt. Wheel-SHA256
+  `e1313326a2ac595b17a3f3f898af999c951336eba7f0104551e8e4acad1376f7` geprüft.
+- Als Nächstes Streckenmodell und unabhängigen numerischen Test aufbauen,
+  anschließend Referenzregler und virtuelle Pumpe integrieren. Die geplante
+  Änderung der Wirkpfade ist eine experimentelle Modellannahme.
