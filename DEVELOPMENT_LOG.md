@@ -1095,3 +1095,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die beiden Hovorka-Gruppen laufen weiter. Anschließend die gesamte
   Messprüfung aus dem lokalen Cache wiederholen. Die Lücken erfordern
   ein gesondertes Experiment mit einer zeitbewussten Bilanz.
+
+## 2026-12-26 23:59 · 82 · Kausales Gedächtnis für das virtuelle Experiment
+
+- Laufende Beobachtungsfenster, letzte brauchbare Episode und
+  gewichtete Zusammenfassung von bis zu fünf Antworten. 41 ganzzahlige
+  Merkmale, unabhängige Rekonstruktion aus zeitlich geordneten
+  CSV-Verläufen in Python. Die neue Wahl selbst kann nicht in ihre
+  Eingaben gelangen.
+- Sieben Swift- und drei gezielte Python-Tests bestanden. Tests
+  umfassen Überlappungen, Mindestabdeckung, die Endpunkte der Fenster,
+  spätere Datenänderungen und den Neustart bei Profilwechsel. 897
+  Swift-Dateien auf die Schnittstellengrenze geprüft.
+- Release von Schritt 80 mit SHA‑256
+  `be4a196a5ed2ccec3695e3c7a4bf64b0caeb226df0718061c20dc7143bc19e6e`
+  läuft im erweiterten Wiederholungstest. Seine 108 geteilten und 27
+  Testdateien auch ohne Paketflag typgeprüft. Remote-Referenz und
+  main erneut unverändert auf `3491b2b12`. Als Nächstes aus jedem
+  vorbereiteten Zustand vier Fortsetzungen mit geprüftem Präfix erzeugen.
