@@ -1048,3 +1048,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Ein Mechanismus muss sich auch im jeweils anderen Modell bewähren.
   Die vollständigen Trio-Auswertungen je Gruppe erst nach deren Abschluss
   ergänzen. Nächster Schritt ist der Entwurf eines gesonderten Versuchs.
+
+## 2026-12-26 23:50 · 79 · TA‑07 und Prüfung der bisherigen Ergebnisse
+
+- Der Release aus Schritt 75 reproduziert alle 1.953 für diesen
+  Änderungsumfang ausgewählten früheren Rohverläufe bytegenau. Davon
+  eine acht Tage lange Original-Trio-Wiederholung und 1.952 Verläufe
+  der bisherigen prädiktiven Paarung auf allen drei Gruppen.
+- TA‑07 vor der Implementierung festgelegt. Ausschließlich
+  numerische Fortsetzungen eines gemeinsamen Zustands zum Erzeugen
+  von Lernzielen. Gesperrte Prüfgruppe 301–308, separate Kontrollen
+  für unveränderten, konstanten und situationsabhängigen Anteil.
+- Erst den Simulator schrittweise kopierbar machen, gegen bestehende
+  Rohdaten prüfen und die Erzeugung der Lernfälle testen. Die genaue
+  Auswahl vor dem ersten Fit separat festschreiben.
