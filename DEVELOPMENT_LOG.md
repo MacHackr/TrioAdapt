@@ -18,3 +18,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Vorbereitete Linux-Kompatibilität für CoreGraphics und Lokalisierung vorgefunden.
   Unveränderte Pakettests angestoßen. Nächster Schritt ist die Bestandsaufnahme
   der tatsächlichen Algorithmusaufrufe und ein reproduzierbarer Referenzlauf.
+
+## 2026-12-26 20:18 · 02 · Unveränderte Referenz gemessen
+
+- `Research/reference.sh` exportiert den Originalcommit in ein eigenes Verzeichnis.
+  `Research/swift.sh` kapselt die Linux-Importe. `verify_sources.py` bestätigt
+  73/73 identische Eingaben des originalen SwiftPM-Targets.
+- Zwei Läufe mit Swift 6.2.3, Berlin, ohne Aufzeichnen der Goldens. Beide zeigen
+  vier identische Abweichungen eines Paritätstests unter 234 Tests. Der
+  Archivlauf hat wie das Original Exitcode 1, alle 28 Glättungstests bestehen.
+  Betroffen sind nur Änderungswert und Text der Rate, siehe `Research/README.md`.
+  Die Diagnose prüft die Unterschiede bytegenau. Keine Goldens überschrieben.
+- Die Aufrufkette enthält bereits Autosens, optional dynamische ISF und SMB.
+  Nächster Schritt ist der vorab festgelegte Versuch mit kausalen, gepaarten
+  Regelkreisen. Die Versuchsergebnisse dürfen nicht in den Speicher für
+  ausführbare Bestimmungen gelangen.
