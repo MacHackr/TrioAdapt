@@ -58,3 +58,10 @@ verbieten eine pauschale Aussage über den Nutzen des Lernens.
 nur zwei virtuellen Profilen. Intervalle dieser Entwicklungsdaten sind
 ausschließlich Rechenbeispiele. Das Ergebnis wird nicht mit den
 zurückgehaltenen Profilen gepoolt.
+
+## Übertragbarkeit
+
+Die [zweite Modellfamilie](../TA03/README.md) ergibt ein Gegenbeispiel
+bei anhaltendem Mehrbedarf. Trotz schneller Erkennung und höherer TIR
+steigt unter festem Profil die Zeit unter 70 um 0,430 Punkte. Auch mit
+der täglichen Prüfregel nehmen beide niedrigen Bereiche zu.

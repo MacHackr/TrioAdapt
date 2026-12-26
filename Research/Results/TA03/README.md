@@ -1,0 +1,52 @@
+# TA‑03 · Übertragbarkeit
+
+Der [vorab definierte Plan](../../Study/TRANSFER.md) prüft eine
+[zweite Modellfamilie](../../Model/HOVORKA.md). Softwarestand
+`d83535dabcc7ca1ba9946d0220156a3fa3bdbb06`, Swift 6.2.3 unter Linux,
+SHA-256 `767a5ffee6a3172f3486dceb428e219dfcb32a6fb5f8bea10276065bbd36b007`.
+Identische Parameter des Reglers wie in der Hauptauswertung. Pro Feld
+16 Fallpaare aus acht künstlichen Profilen und zwei Startwerten. Alle
+Ergebnisse sind Simulationen. Kein Einsatz an Menschen.
+
+## Beitrag des Lernens
+
+[320 vollständige Verläufe](transfer-adapt-ablation.csv) ·
+[gepaarte Schätzungen](../Analysis/transfer-vs-ablation.csv) ·
+[Entscheidung und Zeitfenster](../Analysis/transfer-vs-ablation.json)
+
+Bei festen Einstellungen bezeichnen alle Zahlen in den drei mittleren
+Spalten **Prozentpunkte**, mit Lernen minus ohne Lernen. Die letzte Spalte
+zählt Eingriffe unter der täglichen Prüfregel über alle 16 Verläufe.
+
+| Bedarf | Δ TIR | Δ unter 70 | Δ unter 54 | Änderungen mit / ohne Lernen |
+|---|---:|---:|---:|---:|
+| Anstieg | +2,984 | +0,430 | +0,011 | 10 / 8 |
+| Abfall | +5,545 | −5,422 | −1,928 | 23 / 30 |
+| Anstieg für 24 h | −0,047 | −0,532 | −0,040 | 13 / 11 |
+| Abfall für 24 h | +0,300 | −1,400 | −0,282 | 19 / 20 |
+| Konstant | +0,271 | −0,991 | −0,065 | 9 / 12 |
+
+Bei anhaltendem Anstieg steigt die Zeit unter 70 von 0,213 % auf 0,644 %.
+Das Intervall der Differenz liegt bei +0,101 bis +0,868 Punkten. Auch mit
+Eingriffsregel steigen beide niedrigen Zeitanteile. Zusammen mit zwei
+zusätzlichen Einstellungen verfehlt das Lernen fünf der 14 Kriterien.
+Der Befund aus der ersten Modellfamilie ist **nicht übertragbar**.
+
+Bei Abfall gewinnt das Lernen im Mittel an Zielzeit. Trotzdem liegen
+die Werte im Mittel 4,71 % der Zeit unter 70 und 0,56 % unter 54 mg/dl.
+Durchschnittlich 9,31 simulierte Rettungen in sechs Tagen sind eine
+zusätzliche Belastung. In acht von 16 Fällen lag auch die unverrauschte
+Plasmaglukose zeitweise unter 54. Bei 107/8101 beträgt das Minutenminimum
+41,9995 mg/dl, trotz insgesamt 21 Rettungen. Bei 107/8102 liegt schon bei
+unverändertem Bedarf die Zeit unter 70 bei 6,71 %. Solche Extremfälle
+dürfen nicht durch günstige Mittelwerte verdeckt werden.
+
+Beide anhaltenden Änderungen werden in jeweils 16/16 Fällen innerhalb
+von 48 Stunden erkannt. Die Mediane liegen bei 17 und 14,5 Stunden.
+Bei eintägigen Impulsen sind es bis zu deren Ende 12 bzw. 15 von 16.
+Ein Fehlalarm in der konstanten Kontrolle. Erkennung des internen
+Faktors allein reicht offenkundig nicht aus.
+
+Diese Auswertung isoliert die Lernwirkung innerhalb der prädiktiven
+Architektur. Der direkte Vergleich mit Trio benötigt die gesonderte
+`transfer-trio.csv`.

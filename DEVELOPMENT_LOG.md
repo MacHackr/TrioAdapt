@@ -481,3 +481,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   1 472 prädiktiver TA‑01-Verläufe und einer Acht-Tage-Referenz gestartet.
   Die TA‑03-Auswertung bleibt separat. Aufbau des Modellvergleichs in
   der App und die zweite Lernvariante folgen.
+
+## 2026-12-26 21:55 · 37 · Übertragbarkeit der Lernfunktion
+
+- 320 vollständige TA‑03-Läufe, 160 überprüfte Paare mit identischen
+  externen Reizen. Beide dauerhaften Wechsel in je 16/16 Fällen binnen
+  48 h erkannt. Bei Anstieg trotz mehr Zielzeit auch mehr Zeit unter
+  70 und 54 mg/dl sowie zehn statt acht modellierte Änderungen.
+  Fünf der 14 Kriterien gegenüber der Kontrollfassung verfehlt.
+- Bei Abfall trotz relativer Verbesserung absolut hohe Belastung.
+  Beispiel 107/8101 mit 21 simulierten Rettungen und Minutenminimum
+  41,9995 mg/dl im Modell. Keine Streichung oder Parameteränderung.
+  Detailtabellen und Gegenbeispiel unter `Research/Results/TA03`.
+- Die Originalreferenz dieses Zusatzplans wird mit derselben eingefrorenen
+  Release-Datei ausgeführt. Die bisherigen Werte vergleichen ausschließlich
+  die Varianten mit und ohne Nachlernen.
