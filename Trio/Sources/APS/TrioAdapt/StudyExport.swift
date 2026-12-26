@@ -33,6 +33,7 @@
                   (1 ... TrioAdapt.length).contains(steps)
             else { throw Usage.parameters }
             let option = arguments.count > 6 ? arguments[6] : "nominal"
+            guard policy != .spaced else { throw Usage.parameters }
             guard ["nominal", "quest", "noRescue", "development"].contains(option) else { throw Usage.parameters }
             func simulate<C: TrioAdapt.VirtualController>(_ controller: C) throws -> [TrioAdapt.Trial.Sample] {
                 if option == "development" {

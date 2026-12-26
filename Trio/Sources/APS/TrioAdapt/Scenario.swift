@@ -99,7 +99,13 @@ extension TrioAdapt {
     }
 
     enum ReviewPolicy: String, CaseIterable, Sendable {
-        case fixed, standard, strict, lenient
+        case fixed, standard, strict, lenient, spaced
+
+        /// Programmed study opportunities only. This never schedules a real reminder or changes an app setting.
+        func available(at step: Int) -> Bool {
+            guard self != .fixed, step > warmup, step < length, step.isMultiple(of: day) else { return false }
+            return self != .spaced || (step - warmup).isMultiple(of: 2 * day)
+        }
     }
 
     enum ReviewEvent: String, Sendable {
@@ -113,7 +119,7 @@ extension TrioAdapt {
 
         /// A synthetic observer. It sees neither the controller's internal estimate nor the true perturbation.
         mutating func review(_ policy: ReviewPolicy, at step: Int, readings: [Int]) -> ReviewEvent {
-            guard policy != .fixed, step > warmup, step < length, step.isMultiple(of: day) else { return .none }
+            guard policy.available(at: step) else { return .none }
             guard readings.count * 10 >= day * 9 else { return .inadequate }
             let low = readings.filter { $0 < 70 }.count * 100
             let veryLow = readings.filter { $0 < 54 }.count * 100

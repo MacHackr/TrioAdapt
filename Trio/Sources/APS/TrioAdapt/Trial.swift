@@ -89,7 +89,7 @@ extension TrioAdapt {
             for step in 0 ..< steps {
                 try Task.checkCancellation()
                 let event: ReviewEvent
-                if step > warmup, step.isMultiple(of: day) {
+                if policy.available(at: step) {
                     let readings = samples.suffix(day).compactMap(\.sensor)
                     event = reviewer.review(policy, at: step, readings: readings)
                     profile = profileAt(reviewer.scale)

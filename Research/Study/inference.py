@@ -80,8 +80,11 @@ def check_row(raw):
     if values["edits"] != values["reviews_down"] + values["reviews_up"]:
         raise ValueError("Contradictory review counts")
     reviews = sum(value for name, value in values.items() if name.startswith("reviews_"))
-    if reviews != (0 if case.policy == "fixed" else 5) or values["edits"] > 3:
+    opportunities = {"fixed": 0, "standard": 5, "strict": 5, "lenient": 5, "spaced": 2}
+    if reviews != opportunities.get(case.policy) or values["edits"] > min(3, reviews):
         raise ValueError("Unexpected number of reviews")
+    if case.policy == "spaced" and (values["reviews_blocked"] or values["reviews_limit"]):
+        raise ValueError("Two 48-hour opportunities cannot hit the cooldown or scale limit")
     if case.option == "noRescue" and values["rescues"] != 0:
         raise ValueError("Rescue recorded in no-rescue arm")
     if not 0 < values["coverage"] <= 100 or values["plasma_coverage"] != 100:

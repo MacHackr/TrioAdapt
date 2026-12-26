@@ -739,3 +739,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Der erste Rang der Vorauswahl ist keine Festlegung für die App.
 - Zur Nachprüfung dient `python3 Research/Study/forecast_freeze.py --first-only`.
   TA‑04 und TA‑05 bleiben bis zur gesicherten Auswahl ungeöffnet.
+
+## 2026-12-26 22:47 · 56 · Seltenere Beurteilung und ausgelassene Anlässe
+
+- Zwei festgelegte Termine als eigener Modellzustand. Ein fehlender
+  Termin führt auch nicht zum nachträglichen Lesen älterer Messungen.
+  Für die Kommandozeile bis zur Festschreibung gesperrt.
+- Der unabhängige Python-Beobachter rekonstruiert die Regel aus dem
+  vorigen Tag und betrachtet ausgelassene Gelegenheiten ohne Eingriff.
+  Alle äußeren Einflüsse und die Verläufe bis zur ersten abweichenden
+  Profiländerung müssen übereinstimmen.
+- 13 Swift- und 35 Python-Tests bestanden. Unter anderem ein kontrollierter
+  Wechsel ausschließlich an ausgelassenen Tagen und manipulierte
+  Präfixe. Nach dem Freischalten werden die historischen vollwertigen
+  Verläufe erneut anhand ihrer Hashwerte geprüft.
