@@ -211,3 +211,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   gestartet, zunächst `primary`. Wiederaufnahme mit den Befehlen aus
   `Research/Results/TA01` und dem bereits kopierten `--binary` möglich.
   Kein vorgezogener Schluss über den Vergleich mit Trio.
+
+## 2026-12-26 21:02 · 16 · Zeitliche Kopplung am technischen Prüfstand
+
+- `BenchLink` und `BenchRuntime` trennen Geräteereignisse, Rechenzustand
+  und ausschließlich virtuelle Rückmeldung. Keine Treiberreferenz und
+  keine Dosis, Messwerte oder Faktoren in der Statusschnittstelle.
+  Alter, Reihenfolge, Wiederholungen und Sitzungswechsel sind definiert.
+- Fünf neue Swift-Tests bestanden. 580 aufeinanderfolgende Takte mit
+  Zeitabweichungen, ungültige Werte, Neustarts, Sensorwechsel, unklare
+  Pumpenrückmeldung, Zeitfehler und 100 konkurrierende Wiederholungen.
+- `Research/BENCH.md` dokumentiert Grenzen und Zeitvertrag. Nächste Schritte
+  sind die Sperre der Abgabebefehle in Trio und der Anschluss der
+  Gerätepfade. Noch kein iOS-Build oder Test mit physischer Hardware.

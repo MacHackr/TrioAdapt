@@ -1,0 +1,196 @@
+import Foundation
+
+extension TrioAdapt {
+    /// An isolated timing probe in Trio's existing CGM → pump refresh → APS sequence.
+    /// This state machine owns only a mathematical endpoint. It never has a driver reference.
+    struct BenchLink: Sendable {
+        enum Source: Sendable { case simulator, plugin }
+        enum Endpoint: Sendable { case simulator, device }
+        enum Phase: Sendable { case off, sensor, refresh, awaitingLoop, running, stopped }
+        enum Fault: Error, Sendable {
+            case changed, clock, sensor, expired, missingPump, pump, unavailable, interrupted, model
+        }
+
+        /// Deliberately excludes glucose, dosing, model estimates, settings and device IDs.
+        struct Status: Equatable, Sendable {
+            fileprivate(set) var phase: Phase = .off
+            fileprivate(set) var fault: Fault?
+            fileprivate(set) var sensor: Source?
+            fileprivate(set) var pump: Endpoint?
+            fileprivate(set) var ticks = 0
+            fileprivate(set) var waiting = 0
+            fileprivate(set) var ignored = 0
+            fileprivate(set) var latency: TimeInterval?
+            fileprivate(set) var lastTick: Date?
+
+            var active: Bool { phase != .off && phase != .stopped }
+        }
+
+        /// Tokens bind asynchronous work to a single, deliberately started session.
+        struct Intake: Equatable, Sendable {
+            fileprivate let epoch: UInt64
+            fileprivate let source: Source
+        }
+
+        struct Probe: Equatable, Sendable {
+            fileprivate let epoch: UInt64
+            fileprivate let tick: Int
+        }
+
+        private struct Frame: Sendable {
+            let time: Date
+            let value: Int
+            let received: Date
+        }
+
+        private static let profile = BenchProfile(VirtualAdult.all[0])
+        private static let interval = 300.0
+        private static let allowedJitter = 45.0
+        private static let maxAge = 120.0
+        private static let syncTimeout = 60.0
+        private(set) var status = Status()
+        private var epoch: UInt64 = 0
+        private var start: Date?
+        private var lastClock: Date?
+        private var anchor: Date?
+        private var lastSensor: Date?
+        private var lastSync: Date?
+        private var frame: Frame?
+        private var pending: Probe?
+        private var shadow = PredictiveController(learning: true)
+        private var endpoint = VirtualPump()
+
+        mutating func begin(at now: Date) {
+            clear()
+            status = Status(phase: .sensor)
+            guard now.timeIntervalSince1970.isFinite else { return stop(.clock) }
+            start = now
+            lastClock = now
+        }
+
+        mutating func stop(_ fault: Fault? = nil) {
+            guard status.active || fault == nil else { return }
+            clear()
+            if let fault {
+                status.fault = fault
+                status.phase = .stopped
+            } else {
+                status = Status()
+            }
+        }
+
+        private mutating func clear() {
+            epoch &+= 1
+            start = nil
+            lastClock = nil
+            anchor = nil
+            lastSensor = nil
+            lastSync = nil
+            frame = nil
+            pending = nil
+            shadow = PredictiveController(learning: true)
+            endpoint = VirtualPump()
+        }
+
+        /// The timer can invalidate a pending session even if no more callbacks arrive.
+        mutating func expire(at now: Date) {
+            guard status.active, let start else { return }
+            guard now.timeIntervalSince1970.isFinite, now >= (lastClock ?? start) else { return stop(.clock) }
+            lastClock = now
+            if let frame, now.timeIntervalSince(frame.received) > Self.syncTimeout {
+                return stop(.expired)
+            }
+            if now.timeIntervalSince(lastSensor ?? start) > Self.interval + Self.allowedJitter + Self.maxAge {
+                stop(.expired)
+            }
+        }
+
+        func intake(from source: Source) -> Intake? {
+            status.active ? Intake(epoch: epoch, source: source) : nil
+        }
+
+        /// A 1-minute CGM may send extra samples. Only one sample per logical 5-minute
+        /// interval is admitted. Jitter is bounded relative to the first sample, so it cannot drift.
+        mutating func receive(_ token: Intake, value: Int, measured: Date, now: Date) {
+            guard status.active, token.epoch == epoch else { return }
+            expire(at: now)
+            guard status.active, let start else { return }
+            guard status.sensor == nil || status.sensor == token.source else { return stop(.changed) }
+            guard measured.timeIntervalSince1970.isFinite, measured <= now else { return stop(.clock) }
+            if measured < start || measured <= (lastSensor ?? .distantPast) {
+                status.ignored += 1
+                return
+            }
+            guard now.timeIntervalSince(measured) <= Self.maxAge, (39 ... 400).contains(value) else {
+                return stop(.sensor)
+            }
+            if let anchor {
+                let elapsed = measured.timeIntervalSince(anchor)
+                let expected = Double(status.ticks) * Self.interval
+                if elapsed < expected - Self.allowedJitter {
+                    status.ignored += 1
+                    return
+                }
+                guard elapsed <= expected + Self.allowedJitter else { return stop(.expired) }
+            }
+            guard frame == nil else { return stop(.interrupted) }
+            if anchor == nil { anchor = measured }
+            frame = Frame(time: measured, value: value, received: now)
+            lastSensor = measured
+            status.sensor = token.source
+            status.phase = .refresh
+        }
+
+        mutating func request(at now: Date) -> Probe? {
+            expire(at: now)
+            guard status.phase == .refresh, frame != nil, pending == nil else { return nil }
+            let probe = Probe(epoch: epoch, tick: status.ticks)
+            pending = probe
+            return probe
+        }
+
+        /// A successful callback alone does not establish freshness. The driver's sync
+        /// time must be new, recent and associated with this reading.
+        mutating func confirm(
+            _ probe: Probe, endpoint: Endpoint, synchronized: Date?, reliable: Bool, now: Date
+        ) {
+            guard pending == probe, status.phase == .refresh else { return }
+            expire(at: now)
+            guard status.active, let frame else { return }
+            guard status.pump == nil || status.pump == endpoint else { return stop(.changed) }
+            guard reliable, let synchronized, synchronized.timeIntervalSince1970.isFinite,
+                  synchronized >= frame.time, synchronized <= now, synchronized > (lastSync ?? .distantPast),
+                  now.timeIntervalSince(synchronized) <= Self.maxAge
+            else { return stop(.pump) }
+            status.pump = endpoint
+            lastSync = synchronized
+            pending = nil
+            status.phase = .awaitingLoop
+        }
+
+        /// Called at the APS entry point. Stimulus is exogenous, feedback is virtual.
+        /// This path has no return value and cannot export any numerical decision.
+        mutating func advance(at now: Date) {
+            expire(at: now)
+            guard status.phase == .awaitingLoop, let frame, let anchor else { return }
+            guard now.timeIntervalSince(frame.time) <= Self.maxAge else { return stop(.expired) }
+            let logicalTime = anchor.addingTimeInterval(Self.interval * Double(status.ticks))
+            let input = Observation(
+                time: logicalTime, sensor: frame.value, announcedGrams: 0, rescueGrams: 0,
+                mealUnits: 0, profile: Self.profile, active: endpoint.active, previous: endpoint.receipt
+            )
+            do {
+                let result = try shadow.decide(input)
+                _ = try endpoint.accept(result, profile: Self.profile, meal: 0)
+                status.ticks += 1
+                if result.state == .waiting { status.waiting += 1 }
+                status.latency = now.timeIntervalSince(frame.received)
+                status.lastTick = now
+                status.phase = .running
+                self.frame = nil
+            } catch {
+                stop(.model)
+            }
+        }
+    }
+}

@@ -1,0 +1,132 @@
+import Foundation
+import Testing
+@testable import Trio
+
+@Suite("TrioAdapt · Isolated device timing")
+struct BenchLinkTests {
+    typealias Link = TrioAdapt.BenchLink
+    let zero = Date(timeIntervalSince1970: 1_767_220_000)
+
+    func at(_ seconds: Double) -> Date { zero.addingTimeInterval(seconds) }
+
+    func staged(_ link: inout Link, offset: Double, value: Int = 110) throws -> Link.Probe {
+        let token = try #require(link.intake(from: .simulator))
+        link.receive(token, value: value, measured: at(offset), now: at(offset + 1))
+        let request = link.request(at: at(offset + 1))
+        return try #require(request)
+    }
+
+    @Test("A full callback sequence admits exactly one virtual step")
+    func sequence() throws {
+        var link = Link()
+        #expect(link.intake(from: .plugin) == nil)
+        #expect(link.request(at: zero) == nil)
+        link.begin(at: zero)
+        for step in 0 ..< 580 {
+            let time = Double(step) * 300 + Double(step % 20)
+            let ticket = try staged(&link, offset: time, value: 110 + step % 7)
+            link.advance(at: at(time + 2))
+            #expect(link.status.ticks == step)
+            #expect(link.request(at: at(time + 2)) == nil)
+            link.confirm(ticket, endpoint: .device, synchronized: at(time + 2), reliable: true, now: at(time + 3))
+            link.advance(at: at(time + 4))
+            link.confirm(ticket, endpoint: .simulator, synchronized: nil, reliable: false, now: at(time + 5))
+            link.advance(at: at(time + 5))
+            #expect(link.status.phase == .running)
+            #expect(link.status.ticks == step + 1)
+            #expect(link.status.pump == .device)
+            #expect(link.status.latency == 3)
+        }
+        #expect(link.status.waiting == 2)
+        link.stop()
+        #expect(link.status == Link.Status())
+    }
+
+    @Test("Stale callbacks and replays cannot cross restarts")
+    func restart() throws {
+        var link = Link()
+        link.begin(at: zero)
+        let oldIntake = try #require(link.intake(from: .plugin))
+        let oldRequest = try staged(&link, offset: 10)
+        link.stop(.interrupted)
+        link.begin(at: at(20))
+        link.receive(oldIntake, value: 123, measured: at(22), now: at(22))
+        #expect(link.status.phase == .sensor)
+        let request = try staged(&link, offset: 30)
+        link.confirm(oldRequest, endpoint: .device, synchronized: at(32), reliable: true, now: at(32))
+        link.advance(at: at(33))
+        #expect(link.status.ticks == 0)
+        link.confirm(request, endpoint: .simulator, synchronized: at(33), reliable: true, now: at(34))
+        link.advance(at: at(35))
+        #expect(link.status.ticks == 1)
+        #expect(link.status.waiting == 1)
+        let fresh = try #require(link.intake(from: .simulator))
+        for t in [10.0, 30, 90, 150, 210, 270] {
+            link.receive(fresh, value: 123, measured: at(t), now: at(max(t, 35)))
+        }
+        #expect(link.status.ignored == 6)
+        #expect(link.status.ticks == 1)
+        #expect(link.request(at: at(270)) == nil)
+    }
+
+    @Test("Missing, old, uncertain or future pump responses invalidate the entire session")
+    func untrustedPump() throws {
+        for (sync, valid) in [(nil as Double?, true), (9, true), (13, true), (11, false)] {
+            var link = Link()
+            link.begin(at: zero)
+            let ticket = try staged(&link, offset: 10)
+            link.confirm(ticket, endpoint: .device, synchronized: sync.map(at), reliable: valid, now: at(12))
+            link.advance(at: at(14))
+            #expect(link.status.fault == .pump)
+            #expect(link.intake(from: .plugin) == nil)
+            #expect(link.status.ticks == 0)
+        }
+    }
+
+    @Test("A time jump, bad sample, missing refresh or changed driver disarms the session")
+    func invalidation() throws {
+        var link = Link()
+        for (time, value, fault) in [(5.0, 100, Link.Fault.clock), (0, 500, .sensor), (0, 1, .sensor)] {
+            link.begin(at: zero)
+            let ticket = try #require(link.intake(from: .simulator))
+            link.receive(ticket, value: value, measured: at(time), now: zero)
+            #expect(link.status.fault == fault)
+        }
+        link.begin(at: zero)
+        _ = try staged(&link, offset: 0)
+        link.expire(at: at(62))
+        #expect(link.status.fault == .expired)
+        link.begin(at: zero)
+        _ = try staged(&link, offset: 1)
+        link.expire(at: zero)
+        #expect(link.status.fault == .clock)
+        link.begin(at: zero)
+        _ = try staged(&link, offset: 0)
+        let newSource = try #require(link.intake(from: .plugin))
+        link.receive(newSource, value: 120, measured: at(2), now: at(2))
+        #expect(link.status.fault == .changed)
+        link.begin(at: zero)
+        link.expire(at: at(466))
+        #expect(link.status.fault == .expired)
+    }
+
+    @Test("Concurrent retries can consume a token only once")
+    func concurrent() throws {
+        let runtime = TrioAdapt.BenchRuntime()
+        runtime.begin()
+        let input = try #require(runtime.intake(from: .plugin))
+        runtime.sample(input, value: 120, measured: Date())
+        let request = try #require(runtime.request())
+        DispatchQueue.concurrentPerform(iterations: 100) { _ in
+            runtime.confirm(request, endpoint: .device, synchronized: Date(), reliable: true)
+            runtime.advance()
+        }
+        #expect(runtime.status.ticks == 1)
+        runtime.stop(.changed)
+        #expect(!runtime.status.active)
+        runtime.begin()
+        runtime.sample(input, value: 130, measured: Date())
+        #expect(runtime.request() == nil)
+        #expect(runtime.status.ticks == 0)
+    }
+}
