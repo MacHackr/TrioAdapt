@@ -6,12 +6,12 @@ struct AdaptTimeline: View {
     let comparison: TrioAdapt.Readout?
     let otherName: String
     let scenario: TrioAdapt.Scenario
-    var startHour = 0
+    var startMinute = 0
     @State private var selectedDay = 0
     @State private var showFactor = false
     @State private var cursor: Int?
 
-    private var day: TrioAdapt.DisplayDay { TrioAdapt.DisplayDay(selectedDay, startHour: startHour) }
+    private var day: TrioAdapt.DisplayDay { TrioAdapt.DisplayDay(selectedDay, startMinute: startMinute) }
     private var start: Int { day.start }
     private var minute: Int { day.snapped(cursor) }
     private var index: Int { day.index(at: cursor) }
@@ -163,11 +163,11 @@ struct AdaptTimeline: View {
         .chartXScale(domain: 0 ... 1440)
         .chartYScale(domain: floor ... ceiling)
         .chartXAxis {
-            AxisMarks(values: [0, 360, 720, 1080, 1440]) { item in
+            AxisMarks(values: [0, 480, 960, 1440]) { item in
                 AxisGridLine()
                 AxisValueLabel {
                     if let t = item.as(Int.self) {
-                        Text(String(format: "%02d", (startHour + t / 60) % 24))
+                        Text(day.clockLabel(at: t)).monospacedDigit()
                     }
                 }
             }

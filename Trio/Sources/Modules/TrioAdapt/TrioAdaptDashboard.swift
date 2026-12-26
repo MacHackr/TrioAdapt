@@ -22,8 +22,8 @@ struct TrioAdaptDashboard: View {
                 }
                 .pickerStyle(.segmented)
                 if page == .model {
-                    controls
-                    if let adaptive = model.adaptive {
+                    AdaptExperimentSetup(selection: $selection)
+                    if selection == model.choice, let adaptive = model.adaptive {
                         results(adaptive)
                     } else if model.working != nil {
                         ProgressView("Virtuelle Verläufe berechnen …")
@@ -72,103 +72,36 @@ struct TrioAdaptDashboard: View {
         }
     }
 
-    private var controls: some View {
-        AdaptCard {
-            Text("Versuchsaufbau").font(.headline)
-            Picker("Stoffwechselmodell", selection: $selection.family) {
-                ForEach(TrioAdapt.Replay.Family.allCases, id: \.self) { family in
-                    Text(family.title).tag(family)
-                }
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("trioadapt.model")
-            Text(setupNote)
-                .font(.footnote).foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Picker("Änderung", selection: $selection.scenario) {
-                ForEach(selection.family.scenarios, id: \.self) { item in
-                    Text(item.title).tag(item)
-                }
-            }
-            .pickerStyle(.menu)
-            .labelsHidden()
-            .font(.title3.weight(.semibold))
-            .accessibilityLabel("Änderung des simulierten Bedarfs")
-            .accessibilityIdentifier("trioadapt.scenario")
-            ViewThatFits(in: .horizontal) {
-                HStack { profilePicker
-                    Spacer()
-                    seedPicker }
-                VStack(alignment: .leading) { profilePicker
-                    seedPicker }
-            }
-            Divider()
-            Toggle("Eingriffsregel simulieren", isOn: Binding(
-                get: { selection.policy == .standard },
-                set: { selection.policy = $0 ? .standard : .fixed }
-            ))
-                .accessibilityIdentifier("trioadapt.review")
-            Text(
-                selection.policy == .fixed
-                    ? "Das Ausgangsprofil bleibt fest. Die automatischen Reaktionen des jeweiligen Reglers bleiben aktiv."
-                    : "Eine feste Regel prüft jeden Tag die letzten 24 Stunden. Gezählt werden ausgeführte Änderungen im Modell."
-            )
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-        }
-    }
-
-    private var setupNote: String {
-        if selection.family == .transfer {
-            let time = String(format: "%02d:00", selection.startHour)
-            return "TA‑03 · Geänderte Elimination. Jeder Versuchstag beginnt um " + time +
-                " Uhr. Die Mahlzeiten folgen der Tagesuhr."
-        }
-        return "TA‑01 · Veränderte Insulinwirkung. Der Versuchstag beginnt um Mitternacht."
-    }
-
-    private var profilePicker: some View {
-        Menu {
-            Picker("Virtuelles Profil", selection: $selection.subject) {
-                ForEach(selection.family.subjects, id: \.self) { number in
-                    Text(String(format: "Profil %03d", number)).tag(number)
-                }
-            }
-        } label: {
-            Label(String(format: "Profil %03d", selection.subject), systemImage: "square.stack.3d.up")
-        }
-        .frame(minHeight: 44)
-    }
-
-    private var seedPicker: some View {
-        Menu {
-            Picker("Startwert", selection: $selection.seed) {
-                ForEach(selection.family.seeds, id: \.self) { number in
-                    Text(String(number)).tag(number)
-                }
-            }
-        } label: {
-            Label("Serie " + String(selection.seed), systemImage: "shuffle")
-        }
-        .frame(minHeight: 44)
-    }
-
     @ViewBuilder private func results(_ adaptive: TrioAdapt.Readout) -> some View {
-        let other = comparator == .trio ? model.reference : model.fixed
-        let name = comparator == .trio ? "Trio 1.1.0" : "Ohne Lernen"
+        let other = model.result(comparator)
+        let name = selection.title(for: comparator)
+        let otherPolicy = selection.policy(for: comparator)
         AdaptCard {
             Text("Sechs Auswertungstage").font(.headline)
             Text("Ein virtueller Einzelfall nach zwei Einlauftagen. Die Werte gelten nur für diese Simulation.")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
-            Picker("Vergleich mit TrioAdapt", selection: $comparator) {
-                Text("Trio 1.1.0").tag(TrioAdapt.Arm.trio)
-                Text("Ohne Lernen").tag(TrioAdapt.Arm.ablation)
+            Menu {
+                Picker("Vergleich mit TrioAdapt", selection: $comparator) {
+                    ForEach(selection.comparators, id: \.self) { arm in
+                        Text(selection.title(for: arm)).tag(arm)
+                    }
+                }
+            } label: {
+                AdaptPickerLabel(title: "Vergleich", value: name)
             }
-            .pickerStyle(.segmented)
+            .accessibilityIdentifier("trioadapt.comparator")
+            if comparator == .daily {
+                Text("Gleiches Lernverfahren mit fünf statt zwei Prüfterminen.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            } else if selection.policy != otherPolicy {
+                Text("TrioAdapt mit zwei gegen Trio 1.1.0 mit fünf Prüfterminen.")
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
             AdaptSummaryView(
                 primary: adaptive, comparison: other, title: name,
-                scenario: selection.scenario, policy: selection.policy, frozen: comparator == .ablation
+                scenario: selection.scenario, policy: selection.policy, frozen: comparator == .ablation,
+                comparisonPolicy: otherPolicy
             )
             if other == nil, comparator == .trio {
                 Text("Für diesen Fall liegt noch kein Trio-Lauf vor. Starte die lokale Berechnung unter dem Diagramm.")
@@ -176,9 +109,15 @@ struct TrioAdaptDashboard: View {
                     .foregroundStyle(.secondary)
             }
         }
+        if selection.policy != .fixed {
+            AdaptInspectionView(
+                primary: adaptive, comparison: other, otherName: name,
+                policy: selection.policy, otherPolicy: otherPolicy
+            )
+        }
         AdaptTimeline(
             primary: adaptive, comparison: other, otherName: name, scenario: selection.scenario,
-            startHour: selection.startHour
+            startMinute: selection.startMinute
         )
         .id("\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)")
     }
@@ -205,7 +144,7 @@ struct TrioAdaptDashboard: View {
                     Text(
                         model.fromArchive
                             ?
-                            "Gespeicherte Referenz aus \(selection.family.code). Beide prädiktiven Varianten wurden hier neu berechnet."
+                            "Gespeicherte Referenz aus \(selection.referenceChoice.archiveCode). Die prädiktiven Varianten wurden lokal berechnet."
                             : "Alle sichtbaren Verläufe wurden auf diesem iPhone berechnet."
                     )
                     .font(.footnote)
@@ -239,7 +178,10 @@ struct TrioAdaptDashboard: View {
                         "Alle Arme erhalten dieselben simulierten Mahlzeiten und Sensorfehler. Jeder steuert ein eigenes, rückgekoppeltes Modell."
                     )
                     Text(
-                        "TrioAdapt vergleicht die letzten 24 Stunden und die jüngste Achtstundenphase mit dem Vortag. Der Regler ohne Lernen verwendet dieselbe Planung mit festem Bedarfsfaktor."
+                        "Der erste Entwurf vergleicht die letzten 24 Stunden und die jüngste Achtstundenphase mit dem Vortag. Die Variante ohne Lernen verwendet den ersten Planer mit festem Bedarfsfaktor."
+                    )
+                    Text(
+                        "Die Kombination vergleicht einzelne Stunden mit dem Vortag und korrigiert wiederkehrende Prognosefehler. Beide Erweiterungen lassen sich einzeln wählen. Zwei Prüftermine sind nur für den ersten Entwurf und die Kombination verfügbar."
                     )
                     Text(
                         "Trio verwendet die Swift-Berechnung von v1.1.0 mit Autosens. Ein Vergleich der internen Faktoren misst die Reaktionszeit, keine therapeutische Wirkung."

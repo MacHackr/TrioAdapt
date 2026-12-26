@@ -921,3 +921,23 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Befehlsgrenzen in 890 App-Dateien geprüft. Kein Apple-SDK-Build.
 - Nächste Änderung betrifft die Auswahl, die Kontrastbezeichnungen und
   die Zeitachse der vorhandenen SwiftUI-Ansicht im Prüfstand.
+
+## 2026-12-26 23:20 · 70 · Prüftermine als interaktiver Vergleich in der bestehenden Trio-App
+
+- In SwiftUI sind beide Generationen, ihre Komponenten, die drei
+  Profilgruppen und verschiedene Prüftermine wählbar. Bei Belastungen
+  gelten nun die vorgesehenen Startwerte 5101 und 5102. Tagesachse
+  minutengenau, einschließlich der Grenze zum Folgetag. Separate Anzeige
+  geplanter Termine, ausgeführter Änderungen und ausgelassener Anlässe.
+- Jede mitgelieferte Originalreferenz wird anhand ihrer Messungen und der
+  Prüfregel auf die gespeicherten Eingriffszeitpunkte geprüft. 20 gezielte
+  Swift-Tests einschließlich aller 120 bisherigen Fälle und einer
+  manipulierten Kopie bestanden. Eine Makro-Expansion mit KeyPath und
+  die portable Foundation-Brücke für Paketressourcen im Test korrigiert.
+- 105 gemeinsame Dateien und 26 portable Tests ohne Paket-Flag typgeprüft.
+  893 App-Dateien statisch geprüft, Identität und sieben Supporttests
+  bestanden. SwiftUI und zusätzliche Darstellungstests für drei Breiten
+  syntaktisch geprüft. Xcode-Build und physische Prüfung bleiben offen.
+- Nächste Schritte sind ein vollständiger portabler Testlauf sowie die
+  getrennte Untersuchung von Sensordruck, positiven Messabweichungen
+  und echten, kurzzeitigen Veränderungen im Modell.

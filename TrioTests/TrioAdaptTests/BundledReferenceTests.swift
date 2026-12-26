@@ -1,0 +1,53 @@
+import Foundation
+import Testing
+@testable import Trio
+
+@Suite("TrioAdapt · Packaged reference review integrity") struct BundledReferenceTests {
+    typealias TA = TrioAdapt
+
+    private func resources() throws -> [URL] {
+        #if SWIFT_PACKAGE
+            let root = URL(fileURLWithPath: #filePath).resolvingSymlinksInPath()
+                .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+            let folder = root.appendingPathComponent("Trio/Resources/TrioAdapt")
+            let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+        #else
+            let files = Bundle.main.paths(forResourcesOfType: "json", inDirectory: nil).map { URL(fileURLWithPath: $0) }
+        #endif
+        return files.filter { url in
+            let name = url.lastPathComponent
+            return url.pathExtension == "json" && ["TA01-", "TA03-", "TA04-", "TA05-"].contains { name.hasPrefix($0) }
+        }
+        .sorted { $0.lastPathComponent < $1.lastPathComponent }
+    }
+
+    @Test("Every bundled case agrees with the reconstructed review decisions and expected cohort")  func packs() throws {
+        let files = try resources()
+        #expect(files.count >= 12)
+        for file in files {
+            let name = file.deletingPathExtension().lastPathComponent
+            let parts = name.split(separator: "-")
+            try #require(parts.count == 3)
+            let subject = try #require(Int(parts[1]))
+            let seed = try #require(UInt64(parts[2]))
+            let policy: TA.ReviewPolicy = parts[0] == "TA05" ? .spaced : .standard
+            let replay = TA.Replay(subject: subject, seed: seed, policy: policy)
+            #expect(replay.resourceName == name)
+            let trace = try replay.readPack(Data(contentsOf: file))
+            #expect(trace != nil)
+        }
+    }
+
+    @Test("A plausible time alone is insufficient to authenticate an edit")  func rejectChangedDecision() throws {
+        let files = try resources()
+        let url = try #require(files.first)
+        let raw = try JSONSerialization.jsonObject(with: Data(contentsOf: url))
+        var pack = try #require(raw as? [String: Any])
+        var cases = try #require(pack["cases"] as? [String: [String: Any]])
+        let edits = try #require(cases["up-standard"]?["edits"] as? [Int])
+        cases["up-standard"]?["edits"] = edits.isEmpty ? [TA.day] : [Int]()
+        pack["cases"] = cases
+        let changed = try JSONSerialization.data(withJSONObject: pack)
+        #expect(throws: TA.Replay.Failure.invalidSample) { try TA.Replay().readPack(changed) }
+    }
+}

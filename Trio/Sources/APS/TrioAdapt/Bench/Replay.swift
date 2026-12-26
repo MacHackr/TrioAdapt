@@ -78,7 +78,9 @@ extension TrioAdapt {
                 let trial = Trial(subject: adult, seed: seed, scenario: scenario, policy: policy)
                 return try simulate(trial.world)
             }
-            return try Readout(samples: trace)
+            let result = try Readout(samples: trace)
+            _ = try result.inspections(policy)
+            return result
         }
     }
 

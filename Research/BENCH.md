@@ -165,7 +165,8 @@ ein Banner auf den experimentellen Modus hin und führt zum Prüfstand zurück.
    die modellierte Eingriffsregel ausgeschaltet. Die Werte gehören zu
    genau einem virtuellen Profil und Startwert. Die Kohortenauswertung
    liegt in `Research/Results`.
-2. Zwischen **Trio 1.1.0** und **Ohne Lernen** als Vergleich wechseln.
+2. Im Menü **Vergleich** zwischen **Trio 1.1.0**, **Ohne Lernen** und
+   je nach Auswahl zusätzlichen Vergleichsarmen wechseln.
    Die Tagestasten wechseln den sichtbaren Zeitraum. Im Diagramm oder
    mit dem Schieberegler einen Messpunkt wählen. Ein fehlender Abschnitt
    einer Messreihe wird im Diagramm nicht überbrückt.
@@ -180,16 +181,61 @@ ein Banner auf den experimentellen Modus hin und führt zum Prüfstand zurück.
    gesperrt. Kein automatischer Wiederanlauf. Die Ansichten der Treiber
    können eigene Befehle enthalten und liegen außerhalb der App-Sperre.
 
-## Zwei Modellfamilien im selben Tab
+## Zwei Modellfamilien und drei Profilgruppen im selben Tab
 
-Die Modellauswahl beschränkt die Aufrufe auf die zur Familie passenden
-Profile, Startwerte und Szenarien. **simglucose** unterstützt auch
-explorative Einzelaufrufe der Stressszenarien mit den Startwerten der
-Hauptserie. Diese sind von den formalen Stressfällen mit 5101 und 5102
-zu unterscheiden. **Hovorka** verwendet die fünf Situationen aus TA‑03,
-die Profile 101–108 und die Startwerte 8101 und 8102. Die Tagesachse
-folgt der simulierten Uhr. Jeder der sechs Tage beginnt zur gleichen
-modellierten Uhrzeit wie der Wechsel am ersten Tag.
+Die Modellauswahl beschränkt die Aufrufe auf die zur Gruppe passenden
+Profile, Startwerte und Szenarien. **simglucose** unterstützt die
+Hauptserie 4101–4104 und die Belastungsfälle mit 5101 und 5102. Letztere
+haben feste Einstellungen. **Hovorka** verwendet die fünf Situationen aus
+TA‑03, die Profile 101–108 und die Startwerte 8101 und 8102. **Hovorka II**
+bezeichnet die acht zusätzlichen Profile 201–208 mit Startwert 9101 in
+derselben Modellfamilie. Die Tagesachse folgt der simulierten Uhr. Jeder
+der sechs Tage beginnt zur gleichen modellierten Uhrzeit wie der Wechsel
+am ersten Tag. Die neuen Fälle starten zu Minutenzeiten, etwa 22:40 Uhr
+bei Profil 208. Die letzte Achsenbeschriftung bezeichnet den Beginn des
+nächsten Tages. Der letzte wählbare Messwert liegt fünf Minuten davor.
+
+### Zwei Reglergenerationen
+
+Der **erste Entwurf** ist der vorab festgelegte Regler von TA‑01. Die
+**Kombination** ist das Ergebnis der getrennten Auswahl für TA‑04. Ihr
+können im selben Szenario der erste Entwurf und die weitergehende
+Ablation **Ohne Lernen** gegenübergestellt werden. **Nur Rückkehrschätzung**
+und **Nur Prognosekorrektur** trennen diese beiden Bestandteile der
+zweiten Generation. Alle Berechnungen verwenden den simulierten
+Organismus und einen eigenen virtuellen Aktor. Reale Geräte und
+Einstellungen sind keine Eingaben. Die Datenpfade des Gerätetests bleiben
+getrennt.
+
+### Prüftermine im Modell
+
+Neben **Festes Profil** stehen in den regulären Fällen **Fünf Termine**
+und für ersten Entwurf und Kombination **Zwei Termine** zur Wahl. Die
+letzte Einstellung aktiviert einen weiteren eigenständigen Vergleich mit
+demselben Verfahren bei fünf Prüfterminen. Der Schalter **Trio mit fünf
+Terminen vergleichen** ändert allein die Trio-Referenz und ermöglicht in
+der zweiten Hovorka-Gruppe den Hauptvergleich von [TA‑05](Study/CADENCE.md).
+Bei deaktiviertem Schalter erfolgt dieser Vergleich bei gleicher
+Prüfhäufigkeit. Falls keine passende Archivdatei existiert, lässt sich
+der passende Trio-Lauf lokal starten. Es wird kein Verlauf eines anderen
+Prüfplans eingesetzt.
+
+Die Terminkarte zeigt den Unterschied zwischen vorgesehenen Prüfungen
+und tatsächlichen Eingriffen. Im aufklappbaren Teil steht für jeden
+Zeitpunkt das Ergebnis der modellierten Regel. Ein ausgelassener Anlass
+wird jeweils aus einer Kopie berechnet. Der Vergleich mit fünf Terminen
+ist ein komplett eigener geschlossener Lauf. Die Prüfung kontrolliert bei
+**jeder** eingebundenen Referenz, dass sich die archivierten Eingriffe
+aus den Messungen und der Prüfregel exakt rekonstruieren lassen.
+
+Ein prüfbares Beispiel ist Profil 208, Serie 9101, dauerhafter Abfall,
+Kombination und zwei Termine. Im Vergleich **Fünf Termine** sind nach 24
+und 120 Stunden Änderungen zu sehen. Bei zwei Terminen bleibt es bei der
+Änderung nach 48 Stunden. Von 1.728 Messungen liegen dann 94 statt 76
+unter 70 mg/dl. Es gab 10 statt 8 simulierte Rettungen. Die
+[separat rekonstruierten Termine](Results/TA05/cadence-events.csv)
+und der [Swift-Test](../TrioTests/TrioAdaptTests/ReviewDisplayTests.swift)
+halten dieses negative Beispiel fest.
 
 Die Tagesansicht zeigt die gültige Zeit im Ziel und die Minuten unter
 den beiden Grenzen, zusätzlich die Minuten ohne Messung. Eine vierstündige

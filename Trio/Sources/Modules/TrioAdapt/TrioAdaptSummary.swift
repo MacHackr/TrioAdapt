@@ -7,6 +7,7 @@ struct AdaptSummaryView: View {
     let scenario: TrioAdapt.Scenario
     let policy: TrioAdapt.ReviewPolicy
     let frozen: Bool
+    var comparisonPolicy: TrioAdapt.ReviewPolicy?
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
@@ -29,6 +30,9 @@ struct AdaptSummaryView: View {
             }
             Divider()
             row("Rettungen", String(a.rescues), b.map { String($0.rescues) })
+            if policy != .fixed {
+                row("Prüfungen", String(count(policy)), b.map { _ in String(count(comparisonPolicy ?? policy)) })
+            }
             row("Eingriffe", String(a.changes), b.map { String($0.changes) })
             if policy == .fixed, scenario.isGlobal {
                 row("Erkennung", time(primary.responseMinutes(scenario)), comparison.map {
@@ -74,6 +78,10 @@ struct AdaptSummaryView: View {
             }
             .font(.subheadline)
         }
+    }
+
+    private func count(_ rule: TrioAdapt.ReviewPolicy) -> Int {
+        (1 ... 5).filter { rule.available(at: TrioAdapt.warmup + $0 * TrioAdapt.day) }.count
     }
 
     private func percent(_ value: Double) -> String {

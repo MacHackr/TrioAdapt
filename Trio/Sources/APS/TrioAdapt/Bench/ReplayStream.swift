@@ -17,7 +17,7 @@ extension TrioAdapt.Replay {
     }
 
     private func reference() throws -> TrioAdapt.Readout? {
-        guard policy != .spaced || family == .validation else { return nil }
+        guard !isStress, policy != .spaced || family == .validation else { return nil }
         guard let url = Bundle.main.url(forResource: resourceName, withExtension: "json") else { return nil }
         return try readPack(Data(contentsOf: url))
     }
@@ -36,10 +36,10 @@ extension TrioAdapt.Replay {
         let result = group.cases["\(scenario.rawValue)-\(policy.rawValue)"]
         for (name, readout) in group.cases {
             try readout.validate()
-            guard !readout.cgm.contains(nil),
-                  !name.hasSuffix("-fixed") || readout.edits.isEmpty,
-                  !name.hasSuffix("-spaced") || readout.edits.allSatisfy({ $0.isMultiple(of: 2 * TrioAdapt.day) })
+            guard !readout.cgm.contains(nil), let suffix = name.split(separator: "-").last,
+                  let schedule = TrioAdapt.ReviewPolicy(rawValue: String(suffix))
             else { throw Failure.invalidSample }
+            _ = try readout.inspections(schedule)
         }
         return result
     }
