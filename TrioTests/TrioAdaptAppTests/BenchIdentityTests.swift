@@ -1,0 +1,25 @@
+import Foundation
+import Testing
+import UIKit
+@testable import Trio
+
+/// Verify the installed test host, including localization and the main asset catalog.
+@MainActor @Suite("TrioAdapt · iPhone application identity")
+struct BenchIdentityTests {
+    @Test("The development bundle does not use the treatment app identity")
+    func installed() throws {
+        let host = Bundle.main
+        let identifier = try #require(host.bundleIdentifier)
+        #expect(identifier.hasSuffix(".trioadapt.bench"))
+        #expect(host.object(forInfoDictionaryKey: "AppGroupID") as? String == "group." + identifier)
+        for key in ["CFBundleName", "CFBundleDisplayName"] {
+            #expect(host.object(forInfoDictionaryKey: key) as? String == "TrioAdapt")
+        }
+        let urls = try #require(host.infoDictionary?["CFBundleURLTypes"] as? [[String: Any]])
+        #expect(urls.compactMap { $0["CFBundleURLSchemes"] as? [String] } == [["TrioAdaptBench"]])
+        let icons = try #require(host.infoDictionary?["CFBundleIcons"] as? [String: Any])
+        let primary = try #require(icons["CFBundlePrimaryIcon"] as? [String: Any])
+        #expect(primary["CFBundleIconName"] as? String == Icon_.primary.rawValue)
+        #expect(UIImage(named: "app_icon_images/trioAdapt", in: host, compatibleWith: nil) != nil)
+    }
+}

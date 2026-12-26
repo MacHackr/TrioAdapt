@@ -141,7 +141,11 @@ Research/Support/apple.sh device
 ```
 
 Der erste Lauf baut den Testhost, wählt die TrioAdapt-Suites aus, verlangt
-mindestens 30 bestandene Tests ohne Fehler und erhält das XCResult lokal.
+für jede Testsammlung eine erfolgreiche Zuordnung im XCResult und
+mindestens so viele bestandene Tests wie Deklarationen im Quellcode.
+Fehlgeschlagene oder übersprungene Tests beenden die Prüfung. Das XCResult
+bleibt lokal. Die Datei enthält die Daten des Testhosts und gehört nicht
+ins Repository.
 Der zweite erstellt einen unsignierten Build für ein generisches iPhone.
 Beide prüfen die Identität des erzeugten Pakets und vergleichen alle
 mitgelieferten Ergebnisdateien byteweise mit den gesicherten Versionen.
@@ -196,3 +200,28 @@ In der App wird die Zeit nur bei festem Profil angezeigt. Bei Impulsen
 bezieht sich die Rückkehranzeige nur auf vorher erfolgreich erkannte
 Änderungen. Ergebnisse ohne diese Einschränkung stehen gesondert in den
 Auswertungstabellen.
+
+## Was ohne Apple-SDK prüfbar ist
+
+```bash
+python3 Research/Support/check_shared_target.py
+```
+
+Der Zusatztest übernimmt die aktuelle SwiftPM-Quellliste und prüft die
+gemeinsam genutzten Dateien **ohne** die Schalter `SWIFT_PACKAGE` und
+`TRIO_ALGORITHM_PACKAGE`. Er kompiliert insbesondere auch die sonst
+ausgeschlossenen Zweige der portablen Tests zur Ressourcensuche im
+App-Paket. Als Ersatz für das plattformspezifische Logging dient die
+ursprüngliche SwiftPM-Hilfe in einem temporären Verzeichnis. Linux erhält
+dieselben kleinen Hilfsmodule für Lokalisierung und Geometrie wie der
+reguläre SwiftPM-Versuch. Die SwiftUI-, UIKit- und Treibermodule der
+iPhone-App bleiben von dieser Typprüfung ausgeschlossen.
+
+Der GitHub-Versuch für einen unsignierten Apple-Build ergab zu beiden
+auslösenden Revisionen `4d2c8f5e3` und `22ddc8c4b` keinen registrierten
+Prüflauf. Das Repository lieferte zum Prüfzeitpunkt insgesamt null
+Actions-Läufe. Der Grund ist aus dieser Beobachtung nicht ableitbar.
+Die einmalig gebundene Datei liegt zur Nachvollziehbarkeit in
+[Support/apple-check.example.yml](Support/apple-check.example.yml)
+außerhalb aktiver Workflows. Ihre Auslösebedingung ist historisch.
+Für einen neuen lokalen Test wird ausschließlich `apple.sh` benötigt.

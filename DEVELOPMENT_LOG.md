@@ -701,3 +701,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   RGB-Export mit 1024 × 1024 Pixeln, Swift-Parser und 887 Dateien der
   statischen Trennungsprüfung kontrolliert. Kein gebautes iOS-Paket
   in der Linux-Umgebung, GitHub weiterhin ohne Apple-Lauf.
+
+## 2026-12-26 22:42 · 53 · Apple-Prüfung mit Nachweis pro Testsammlung
+
+- Bei der zusätzlichen Typprüfung ohne Swift-Paket-Schalter wurden
+  101 gemeinsame Quellen und 21 portable Testdateien erfolgreich
+  geprüft. Nur die Logging-Hilfe und zwei Linux-Hilfsmodule zugeschaltet.
+  Kein SwiftUI- oder Gerätetest.
+- Eigene Host-Prüfung der eingebetteten App-Identität. Der Apple-Lauf
+  kontrolliert nun alle 22 Testnamen und mindestens 72 Deklarationen im
+  Ergebnisbaum. Sieben Support-Tests mit künstlichen Testdaten bestanden.
+- GitHub meldet weiterhin null Actions-Läufe und null Prüfläufe für beide
+  einmaligen Versuche. Historisches Beispiel aus aktiven Workflows
+  verschoben. Keine Änderung der GitHub-Einstellungen. Der native Build,
+  seine Ergebnisprüfung und der physische Prüfstand sind weiter offen.

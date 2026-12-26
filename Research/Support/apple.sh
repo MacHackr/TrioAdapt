@@ -57,12 +57,5 @@ xcodebuild test-without-building "${common[@]}" -scheme "$scheme" -destination "
     -parallel-testing-enabled NO -resultBundlePath "$work/results.xcresult" "${suites[@]}" \
     2>&1 | tee "$work/test.log"
 xcrun xcresulttool get test-results summary --path "$work/results.xcresult" > "$work/summary.json"
-python3 - "$work/summary.json" <<'PY'
-import json
-import sys
-with open(sys.argv[1]) as f:
-    summary = json.load(f)
-print(summary)
-if summary.get("passedTests", 0) < 30 or summary.get("failedTests", 1) != 0:
-    raise SystemExit("Failed or incomplete iOS test selection")
-PY
+xcrun xcresulttool get test-results tests --path "$work/results.xcresult" > "$work/tests.json"
+python3 Research/Support/apple_results.py "$work"
