@@ -715,3 +715,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   einmaligen Versuche. Historisches Beispiel aus aktiven Workflows
   verschoben. Keine Änderung der GitHub-Einstellungen. Der native Build,
   seine Ergebnisprüfung und der physische Prüfstand sind weiter offen.
+
+## 2026-12-26 22:44 · 54 · Vorabplan TA‑05 für seltenere Profilprüfungen
+
+- Zwei Gelegenheiten statt fünf im selben sechstägigen Modell. Gleiche
+  Beurteilung anhand der letzten 24 Stunden. Hauptvergleich der neuen
+  Kombination gegen die tägliche Trio-Referenz und getrennte Vergleiche
+  mit demselben Regler und mit identischer Terminzahl.
+- Vorab acht Bedingungen festgelegt. Auch ausgelassene Anlässe, Modell-
+  und Sensortiefs, Rettungen und der Folgetag werden untersucht.
+  Die Prüffrequenz selbst ist im Modell vorgegeben.
+- Der Zusatzplan verwendet die noch ungeöffnete Gruppe 201–208.
+  Entwicklungsstufe eins von TA‑04 läuft, keine Variante ausgewählt.
+  Die früheren Kampagnen und ihre Kriterien bleiben unverändert.
