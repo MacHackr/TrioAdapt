@@ -848,3 +848,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Mehr- und Minderbedarf. Nicht mit freier Glukoseprognose verwechseln.
 - Nächste Messung trennt eingesparte Profiländerungen von ausgelassenen
   Gelegenheiten. Die TA‑01- und TA‑02-Referenzläufe dauern an.
+
+## 2026-12-26 23:07 · 64 · Weniger angesetzte Prüfungen und ausgelassene Änderungsanlässe
+
+- TA‑05 mit zwei statt fünf Terminen für die acht neuen Profile. 120
+  prädiktive Verläufe neu bewertet und mit der täglichen Variante gepaart.
+  Von 120 Paaren bleiben 77 bis auf Prüfmarken über acht Tage identisch.
+  Bei den übrigen stimmt die komplette Vorgeschichte bis zur Abweichung.
+- Beim Abfall unter der Kombination 4 statt 7 durchgeführte Änderungen.
+  An 7 von 24 ausgelassenen Terminen wäre eine Änderung zulässig gewesen,
+  an drei weiteren greift die Sperre. Nur bedingte Beobachtung.
+- 52 Python-Studientests bestanden. Nächster Schritt ist der gepaarte
+  Vergleich der Glukoseverteilung über beide Zeitpläne.
