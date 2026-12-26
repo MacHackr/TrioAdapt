@@ -35,3 +35,42 @@ Der erste Rang von Index 375 in dieser Stufe legt die Auswahl nicht fest.
 ```bash
 python3 Research/Study/forecast_freeze.py --first-only
 ```
+
+## Zweite Stufe und Festschreibung
+
+**Keine der 25 Varianten erreicht P = 0.** Bei 13.104 Fällen einschließlich
+Bezugspunkt zeigen die zwei vordersten Varianten dieselbe kleinste
+Verschlechterung P = 125/1512. Index **477** hat mit S = 35,060619 den
+geringeren gewichteten Verlust als Index 451 mit S = 36,747432. Der
+Startpunkt erreicht Rang drei. Die eigentliche Prüfung erfolgt mit 477,
+auch für die isolierten Komponenten. Die Prüfung umfasst damit bewusst
+eine Variante mit beobachtetem Nachteil.
+
+| Differenz von 477 gegenüber dem lernenden TA‑01-Regler | simglucose | Hovorka |
+|---|---:|---:|
+| Zielzeit am Sensor | −0,14378 | +0,58676 |
+| Sensor unter 70 mg/dl | −0,00448 | −1,07777 |
+| Sensor unter 54 mg/dl | **+0,00344** | −0,10093 |
+| Modell unter 70 mg/dl | −0,00620 | −1,34566 |
+| Modell unter 54 mg/dl | 0 | −0,15260 |
+
+Werte in Prozentpunkten über alle Entwicklungsfälle der zweiten Stufe,
+einschließlich der Belastungsszenarien. Im simglucose-Teil stehen 49
+statt 39 Messpunkte unter 54 mg/dl in insgesamt 168 Läufen. Alle sechs
+abweichenden Fallpaare betreffen künstliche Druckartefakte. Profil 001
+mit Startwert 9021 trägt +2 und +6 Punkte bei, Profil 002 mit demselben
+Startwert −1 und −1 sowie mit 9023 jeweils +2. Die unterschiedliche
+Richtung bei Sensor und Modell ist ein Grund, künftige Störungen
+ausdrücklich zu prüfen. Die Beobachtung berechtigt nicht dazu, niedrige
+Sensorwerte generell zu verwerfen oder Ergebnisse auszublenden.
+
+```bash
+python3 Research/Study/forecast_freeze.py
+```
+
+Der Befehl überprüft beide Stufen einschließlich aller **34.692**
+Messreihen und der [14 Koeffizienten](../../../../Trio/Sources/APS/TrioAdapt/Generated/ForecastSelection.swift).
+Eine Wiederholung der Suche auf demselben Host ist mit den Befehlen
+im [Ausführungsabschnitt](../../../Study/FORECAST_SEARCH.md#ausführung)
+möglich. Für den historischen Programmstand einen separaten Archivordner
+verwenden, ohne den aktiven Branch oder die Vergleichsreferenz zu ändern.

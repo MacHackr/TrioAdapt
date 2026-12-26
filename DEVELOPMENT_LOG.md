@@ -776,3 +776,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   übereinstimmen. Keine Veränderung der Auswahl oder Hauptentscheidung.
 - Vor Abschluss der zweiten Auswahlstufe. Profilgruppe 201–208 ist
   weiterhin ungeöffnet. Branch und Basis erneut per Remote geprüft.
+
+## 2026-12-26 22:52 · 59 · Zweite Auswahl festgeschrieben vor der unabhängigen Prüfung
+
+- Alle 34.692 Messreihen beider Entwicklungsstufen und die Rangfolgen
+  vollständig rekonstruiert. Stufe zwei hat **keine Variante mit P = 0**.
+  Nummern 477 und 451 haben gleiches minimales P = 125/1512. 477 gewinnt
+  über den kleineren S-Wert. Alle 14 Koeffizienten im Swift-Code gesichert.
+- 49 statt 39 Sensorwerte unter 54 mg/dl im simglucose-Entwicklungsteil.
+  Betroffen sind sechs Paare mit künstlichem Druckartefakt. Die
+  entsprechende Modellzeit ändert sich im Mittel nicht. Im Hovorka-Teil
+  sinken die tiefen Anteile. Keine nachträgliche Anpassung der Auswahl.
+- Zu diesem Commit sind die 80 regulären und 40 seltener geprüften
+  Fälle der Profile 201–208 noch nicht gefahren. Der nächste Stand
+  öffnet diese Gruppe und prüft auch die historischen Rohverläufe.
