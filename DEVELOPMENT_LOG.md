@@ -894,3 +894,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   gegen die Tabelle geprüft. Keine Auswertung des unvollständigen Arms.
 - Nächste Sicherung nach 160 Fällen. Der Vergleich auf dem iPhone wird
   um die zweite Reglergeneration und zwei Prüftermine erweitert.
+
+## 2026-12-26 23:14 · 68 · Wiederholungen mit Meldefehlern, Sensorabweichungen und geänderten Annahmen
+
+- Übrige 1.248 prädiktive Zusatzläufe vollständig archiviert. Alle 3.928
+  neuen Verläufe der jüngsten Serie wurden damit erneut aus den Rohdaten
+  bewertet. Getrennte Berichte für Störungen, Prüfregeln und alternative
+  Profilempfindlichkeit bzw. ausbleibende Rettungen.
+- Bei fehlender Mittagsmeldung 4/16 statt 16/16 deutliche Ausschläge.
+  Bei künstlichem Sensordruck 72 statt 61 simulierte Rettungen und
+  +0,116 Punkte Sensorzeit unter 54, obwohl kein Modellminimum 54 erreicht.
+  Bei positiver Sensorabweichung dagegen mehr verborgene Modelltiefs.
+- Die neuen Beobachtungen motivieren eine eigene Störungsuntersuchung.
+  Die festgelegten Algorithmen und die Referenzläufe bleiben unverändert.

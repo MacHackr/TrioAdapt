@@ -173,3 +173,37 @@ Stunden, in Hovorka dauert es im Mittel 5,56 Stunden länger.
 - Hovorka · [480 weitere Läufe](transfer-reversible-calibrated-combined.csv)
   · [Komponenten](transfer-factorial.csv) · [Vergleich](../Analysis/transfer-combined-vs-adapt.csv)
   · [Zeitfenster](../Analysis/transfer-combined-vs-adapt.json)
+
+### Wo versagt die Unterscheidung zwischen Störung und Bedarfswechsel?
+
+Auch die folgenden Belastungsfälle aus TA‑01 sind explorativ. Je 16
+Paare, wieder Kombination gegen ersten Entwurf. Die Simulation kennt
+die Ursache einer Störung. Der Regler kennt ausschließlich die
+Informationen seiner Schnittstelle.
+
+- **Fehlende Mittagsmeldung.** Ohne globalen Wechsel tritt der definierte
+  Faktorausschlag bei 4/16 statt 16/16 Fällen auf. Differenz der Anteile
+  −75 Punkte, gepaartes Profilintervall −100 bis −50. Ein starkes Signal
+  für genau diese systematisch ausgelassene Meldung.
+- **Druckartefakt.** Die Sensorzeit unter 54 steigt von 0,387 auf 0,503 %
+  (Differenz +0,116 Punkte, Intervall +0,018 bis +0,210). Die simulierten
+  Rettungen steigen von 61 auf 72 über die 16 Fälle. Das tiefste
+  Intervallminimum der Modellglukose beträgt 71,88 bzw. 69,54 mg/dl.
+  Beide Modellreihen bleiben somit über 54, während der Sensor wiederholt
+  tiefe Werte anzeigt. Die Rettungsregel greift selbst auf den Sensor zu.
+  Die Differenz lässt sich nicht allein dem Schätzverfahren zuschreiben.
+- **Zu hoher Sensorwert.** Die Sensorzeit unter 54 beträgt zweimal null,
+  die Modellzeit darunter nimmt von 0,014 auf 0,065 % zu. Die Trennung
+  zwischen Beobachtung und Modell ist auch in dieser Richtung wichtig.
+- **Abweichende Annahmen.** Bei der alternativen anfänglichen
+  Insulinempfindlichkeit aus `quest` und
+  Anstieg sinkt die Zielzeit um 0,152 Punkte. Ohne simulierte Rettungen
+  und bei Abfall sinkt die Zeit unter 70 um 0,224 Punkte. Bei strenger
+  Prüfregel und Anstieg kommt im Gesamtkollektiv ein Eingriff hinzu.
+  Eine einheitliche Überlegenheit lässt sich daraus nicht ableiten.
+
+| Frühere Matrix | zusätzliche Läufe | Komponenten | Vergleich |
+|---|---:|---|---|
+| Belastungen | [768](stress-reversible-calibrated-combined.csv) | [Kontraste](stress-factorial.csv) | [Gepaarte Effekte](../Analysis/stress-combined-vs-adapt.csv) |
+| Prüfregeln | [192](settings-reversible-calibrated-combined.csv) | [Kontraste](settings-factorial.csv) | [Gepaarte Effekte](../Analysis/settings-combined-vs-adapt.csv) |
+| Modellannahmen | [288](model-reversible-calibrated-combined.csv) | [Kontraste](model-factorial.csv) | [Gepaarte Effekte](../Analysis/model-combined-vs-adapt.csv) |
