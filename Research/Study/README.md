@@ -191,3 +191,38 @@ Angabe verwenden weiterhin den bereits festgelegten Arm `adapt`.
 Dateinamen mit `-combined-vs-` sind stets Ergebnisse der zweiten
 Entwicklung. Der Vergleich unterschiedlicher Häufigkeiten erfolgt getrennt
 von der Auswertung bei gleich vielen Terminen.
+
+### Sicherung der Folgestudien
+
+Programmstand `98ed190012c85233d633048f2e64aa2e45074fc4`, Swift 6.2.3
+unter Linux. Nach jeweils vollständig abgeschlossenen Kampagnen kann
+`forecast_export.py` die neuen prädiktiven Arme archivieren. Der Export
+erfordert die im Skript festgelegte Linux-Binärdatei, leere Fehlerlisten
+und die exakte Reihenfolge der Fälle. Er prüft sämtliche Rohdaten-Hashes,
+berechnet alle Kennzahlen neu und verlangt identische Reize, auch zwischen
+zwei und fünf Prüfterminen. Der Aufruf ist für die Archivierung dieser
+konkreten Messreihe gedacht. Zum unabhängigen Nachrechnen mit einem
+neuen Build die Tabellen von `campaign.py` in einem neuen Arbeitsordner
+mit den gesicherten Tabellen vergleichen. Keine älteren Resultate ersetzen.
+
+```bash
+# Erst tägliche Zeitpläne und zusätzlich bei TA-04 feste Einstellungen
+python3 Research/Study/forecast_export.py validation
+for plan in primary transfer stress settings model; do
+    python3 Research/Study/forecast_export.py "$plan"
+done
+# Dann die zugehörigen selteneren Termine
+for plan in cadence cadence-primary cadence-transfer; do
+    python3 Research/Study/forecast_export.py "$plan"
+done
+```
+
+Der Rohdatenordner der früheren Fallgruppen für die drei Zusatzarme
+heißt `Research/.build/retrospective`, der für die drei selteneren
+Prüfpläne `Research/.build/cadence`. Die Original-Trio-Läufe der
+neuen Gruppe folgen separat den in dieser Datei beschriebenen Regeln
+für `checkpoint.py`. Erst die Serie `validation` und dann die Serie
+`cadence` abschließen, da die zweite auch die erste gegenprüft. Die
+App-Projektionen `app_data.py --plan validation` bzw. `--plan cadence`
+umfassen zehn bzw. fünf rein virtuelle Original-Trio-Fälle je Profil.
+Letztere lassen Eingriffe nur bei Stunde 48 und 96 zu.

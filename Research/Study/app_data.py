@@ -8,12 +8,15 @@ from pathlib import Path
 from statistics import median
 
 from campaign import ROOT, BUILD, cases, write_atomic
+from checkpoint import FORECAST_RELEASE
 from inference import load
 from metrics import DAY, START, LENGTH, exposure, parse, score, timing
 
 DESTINATION = ROOT / "Trio/Resources/TrioAdapt"
 STUDY = ROOT / "Research/Results"
 FAMILIES = {
+    "validation": ("TA04", FORECAST_RELEASE, BUILD / "validation"),
+    "cadence": ("TA05", FORECAST_RELEASE, BUILD / "cadence"),
     "primary": ("TA01", "40664087d1d816cb9a429cbafd20d9551df3af57", BUILD / "confirm"),
     "transfer": ("TA03", "d83535dabcc7ca1ba9946d0220156a3fa3bdbb06", BUILD / "transfer"),
 }
@@ -68,7 +71,8 @@ def audit_record(item, case, expected):
     if not all(math.isfinite(x) and x > 0 for x in [*item["factors"], item["preFactor"]]):
         raise ValueError("Invalid factor")
     edits = item["edits"]
-    if (edits != sorted(set(edits)) or any(x not in range(DAY, 6 * DAY, DAY) for x in edits)
+    allowed = {"spaced": (2 * DAY, 4 * DAY), "standard": range(DAY, 6 * DAY, DAY), "fixed": ()}[case.policy]
+    if (edits != sorted(set(edits)) or any(type(x) is not int or x not in allowed for x in edits)
             or any(b - a < 2 * DAY for a, b in zip(edits, edits[1:]))):
         raise ValueError("Invalid review timing")
     fields = {**exposure(item["cgm"]), **timing(case.scenario, item["factors"], item["preFactor"]),
@@ -83,7 +87,7 @@ def audit_record(item, case, expected):
 
 def block(plan, subject, seed):
     selected = [c for c in cases(plan, ["trio"]) if (c.subject, c.seed) == (subject, seed)]
-    if len(selected) != 10:
+    if len(selected) != (5 if plan == "cadence" else 10):
         raise ValueError("Invalid virtual profile or seed for this plan")
     return {f"{c.scenario}-{c.policy}": c for c in selected}
 
@@ -139,7 +143,7 @@ def main():
             if data != out.read_bytes():
                 raise SystemExit(f"{out.name} differs from source data")
         audit(out.read_bytes(), args.plan, subject, seed, trio)
-        print(f"{out.name} verified, 10 synthetic readouts.")
+        print(f"{out.name} verified, {len(block(args.plan, subject, seed))} synthetic readouts.")
 
 
 if __name__ == "__main__":

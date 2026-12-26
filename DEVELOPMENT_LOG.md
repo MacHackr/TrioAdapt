@@ -806,3 +806,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Nächste Schritte sind die gesondert abgelegten Paarvergleiche und
   die Analyse des selteneren Überprüfens. Original-Trio läuft für TA‑01
   und TA‑02 parallel weiter. Keine Ergebnisse aus Teilgruppen ableiten.
+
+## 2026-12-26 23:01 · 61 · Vollständige prädiktive Matrix TA‑04 und verifizierbarer Export
+
+- Für die acht reservierten Profile alle 400 Fälle aus fünf Varianten
+  gerechnet. Zweite Auswertung aus 921.600 Rohzeilen reproduziert beide
+  CSV-Dateien bytegenau. Eingaben und Abdeckung sind fallweise gepaart.
+  Die 80 Original-Trio-Läufe bilden einen eigenen späteren Vergleich.
+- Export prüft nun auch die Eingaben über Prüfpläne hinweg, die
+  Programmfassung, Fehlerliste und Fallmatrix. Referenzsicherung und
+  iPhone-Projektion um TA‑04 und TA‑05 ergänzt. Für zwei Prüftermine
+  akzeptiert die Projektion nur Eingriffe zu Stunde 48 und 96.
+- 42 Python-Studientests bestanden. Erste neue vollständige Referenz
+  aus dem Regressionstest stimmt mit TA‑01 überein. Ausstehend sind
+  die restlichen Regressionen, die faktoriellen Kontraste und TA‑05.
