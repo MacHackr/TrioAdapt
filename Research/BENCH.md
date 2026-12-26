@@ -128,3 +128,30 @@ Der zweite erstellt einen unsignierten Build für ein generisches iPhone.
 Beide legen einen eigenen Build-Ordner im temporären Verzeichnis an.
 Kein Upload, keine Provisionierung und keine Installation auf ein Gerät.
 Ein erfolgreicher Simulatorlauf ist kein physischer Prüfstandslauf.
+
+## Bedienung in TrioAdapt
+
+Nach der bestehenden Initialisierung öffnet Trio eine Forschungs-
+Einführung. Sie fordert keine persönlichen Therapieparameter an. Die
+App nutzt die bisherige Home-Navigation. Der mittlere Tab **Prüfstand**
+ersetzt in diesem Branch den Behandlungsknopf. In den übrigen Tabs weist
+ein Banner auf den experimentellen Modus hin und führt zum Prüfstand zurück.
+
+1. Im **Modellvergleich** einen Fall auswählen. Bei festem Profil bleibt
+   die modellierte Eingriffsregel ausgeschaltet. Die Werte gehören zu
+   genau einem virtuellen Profil und Startwert. Die Kohortenauswertung
+   liegt in `Research/Results`.
+2. Zwischen **Trio 1.1.0** und **Ohne Lernen** als Vergleich wechseln.
+   Die Tagestasten wechseln den sichtbaren Zeitraum. Im Diagramm oder
+   mit dem Schieberegler einen Messpunkt wählen. Ein fehlender Abschnitt
+   einer Messreihe wird im Diagramm nicht überbrückt.
+3. **Trio lokal berechnen** wiederholt den Referenzlauf. Die App kennzeichnet
+   gespeicherte Daten und berichtet Abweichungen zur lokalen Berechnung.
+   Der Rechenauftrag wird beim Verlassen der Ansicht oder Gang in den
+   Hintergrund abgebrochen. Kein Auftrag gelangt an ein Gerät.
+4. Der getrennte **Gerätetest** zeigt nach Bestätigung der physischen
+   Trennung die bereits vorhandenen Einstellungsansichten für CGM und
+   Pumpe. Auf einem Testgerät zuerst die Simulatoren prüfen. Wenn eine
+   Komponente fehlt oder Übergangszustände meldet, bleibt der Start
+   gesperrt. Kein automatischer Wiederanlauf. Die Ansichten der Treiber
+   können eigene Befehle enthalten und liegen außerhalb der App-Sperre.

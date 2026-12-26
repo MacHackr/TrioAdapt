@@ -84,7 +84,7 @@ extension Notification.Name {
         _ = resolver.resolve(IOBService.self)!
         _ = resolver.resolve(MealTimeReminderService.self)!
         _ = resolver.resolve(GlucoseAlertCoordinator.self)!
-        _ = resolver.resolve(NotLoopingMonitor.self)!
+        // No clinical loop or not-looping alarm is expected on this branch.
         _ = DeviceAlertsStore.shared
         // Last: needs the pump manager's AlertResponder registration and the
         // seeded DeviceAlertsStore in place before re-presenting alerts.
@@ -324,14 +324,9 @@ extension Notification.Name {
                             .onOpenURL(perform: handleURL)
                     }
                 } else if onboardingManager.shouldShowOnboarding {
-                    // Show onboarding if needed
-                    Onboarding.RootView(
-                        resolver: resolver,
-                        onboardingManager: onboardingManager,
-                        wasMigrationSuccessful: !initState.migrationFailed
-                    )
-                    .preferredColorScheme(colorScheme(for: .dark) ?? nil)
-                    .transition(.opacity)
+                    Onboarding.AdaptIntroduction(manager: onboardingManager)
+                        .preferredColorScheme(colorScheme(for: colorSchemePreference))
+                        .transition(.opacity)
                 } else {
                     Main.RootView(resolver: resolver)
                         .preferredColorScheme(colorScheme(for: colorSchemePreference) ?? nil)
@@ -355,7 +350,6 @@ extension Notification.Name {
             .onChange(of: showLoadingView) { _, isLoading in
                 if !isLoading {
                     presentDevelopmentBranchWarningIfNeeded()
-                    requestAlarmAuthorizationIfNeeded()
                 }
             }
             // A first-time user is still in onboarding when the loading screen goes away, so the
@@ -381,10 +375,8 @@ extension Notification.Name {
                    let rootVC = windowScene.windows.first(where: { $0.isKeyWindow })?.rootViewController
                 {
                     rootVC.excludeKeyboardFromSafeAreaTree()
-                    AppVersionChecker.shared.checkAndNotifyVersionStatus(in: rootVC)
                 }
                 presentDevelopmentBranchWarningIfNeeded()
-                requestAlarmAuthorizationIfNeeded()
                 if initState.complete {
                     performCleanupIfNecessary()
                 }
@@ -402,16 +394,6 @@ extension Notification.Name {
         }
 
         developmentBranchAlerter.alertIfNeeded()
-    }
-
-    /// Onboarding asks for AlarmKit, but users who onboarded before it existed were never asked,
-    /// leaving critical alarms on the in-app audio fallback. No-op once decided or below iOS 26.
-    @MainActor private func requestAlarmAuthorizationIfNeeded() {
-        guard initState.complete, !onboardingManager.shouldShowOnboarding else {
-            return
-        }
-
-        Task { await CriticalAlertAlarmScheduler.requestAuthorization() }
     }
 
     func configureTabBarAppearance() {

@@ -319,3 +319,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Versuchs geändert, Abbruch der Referenz geprüft und ungültiges Profil
   ohne Veröffentlichung von Teilwerten verworfen. Die Schicht verwendet
   Foundation und Observation, ohne Zugriff auf Geräte oder Nutzerdaten.
+
+## 2026-12-26 21:24 · 25 · Integration in die vorhandene iPhone-App
+
+- Forschungs-Einführung und mittlerer Home-Tab im bestehenden Trio-Target.
+  Die anderen Stacks bleiben erreichbar und tragen eine Prüfstand-Markierung.
+  Keine zusätzliche App. Lokale Berechnung, 21 Szenarien, Wechsel zwischen
+  Original und ausgeschaltetem Lernen, Zeitachsen mit Messlücken, Schieberegler,
+  Zielbereich, beide Tiefbereiche, Rettungen und Eingriffe integriert.
+- Der Gerätebereich benutzt die bestehenden Router-Ziele für CGM und Pumpe.
+  Bestätigung physischer Trennung, flüchtige Zustände und Zeitprüfung. Den
+  automatischen Start des klinischen Nicht-Loop-Alarms entfernt.
+- Parser für alle sechs neuen und beide geänderten SwiftUI-Dateien,
+  SwiftFormat für die neuen Dateien und statische Prüfung erfolgreich.
+  Diese Prüfungen sind keine iOS-Typprüfung und kein physischer Test.
+  Die Xcode-Verifikation und Hosttests werden erneut angefordert.

@@ -24,10 +24,8 @@ extension Home {
         @State var isConfirmStopTempTargetShown = false
         @State var isMenuPresented = false
         @State var showTreatments = false
-        @State var selectedTab: Int = 0
-        static let treatmentTabTag = 4
-        @State var showQuickPickTreatmentsPicker = false
-        @State var showQuickPickTreatmentsNoHistory = false
+        @State var selectedTab: Int = 4
+        private static let benchTab = 4
         @State var showPumpSelection: Bool = false
         @State var showCGMSelection: Bool = false
         @State var pendingPump: PumpCatalogEntry?
@@ -378,252 +376,45 @@ extension Home {
             }
         }
 
-        /// iOS 26 with UIDesignRequiresCompatibility draws the classic tab bar, not glass;
-        /// iOS 27 ignores the key
-        private static let designRequiresCompatibility: Bool = {
-            if #available(iOS 27.0, *) { return false }
-            return Bundle.main.object(forInfoDictionaryKey: "UIDesignRequiresCompatibility") as? Bool ?? false
-        }()
-
-        @ViewBuilder func tabBar() -> some View {
-            if #available(iOS 26.0, *), !RootView.designRequiresCompatibility {
-                modernTabBar()
-            } else {
-                legacyTabBar()
-            }
-        }
-
-        /// Legacy layout on the glass bar: a dead middle slot with the
-        /// treatment button overlaid; the slot's selection is swallowed.
-        @available(iOS 26.0, *)
-        @ViewBuilder private func modernTabBar() -> some View {
-            ZStack(alignment: .bottom) {
-                TabView(selection: modernTabSelection) {
-                    let carbsRequiredBadge: String? = carbsRequiredBadgeValue
-
-                    NavigationStack { mainView() }
-                        .tabItem { Label("", systemImage: "chart.xyaxis.line").accessibilityLabel(Text("Main")) }
-                        .badge(carbsRequiredBadge).tag(0)
-
-                    NavigationStack { History.RootView(resolver: resolver) }
-                        .tabItem { Label("", systemImage: historySFSymbol).accessibilityLabel(Text("History")) }.tag(1)
-
-                    Spacer()
-                        // nbsp title + empty image: invisible item that still
-                        // holds a full-width slot for the overlaid button
-                        .tabItem { Label {
-                            Text(String(repeating: "\u{00A0}", count: 12))
-                        } icon: {
-                            Image(uiImage: UIImage())
-                        } }
-                        .tag(RootView.treatmentTabTag)
-
-                    NavigationStack { Adjustments.RootView(resolver: resolver) }
-                        .tabItem {
-                            Label(
-                                "",
-                                systemImage: "slider.horizontal.2.gobackward"
-                            ).accessibilityLabel(Text("Adjustments")) }.tag(2)
-
-                    NavigationStack(path: self.$settingsPath) {
-                        Settings.RootView(resolver: resolver) }
-                        .environment(settingsSearchHighlight)
-                        .tabItem { Label(
-                            "",
-                            systemImage: "gear"
-                        ).accessibilityLabel(Text("Settings")) }.tag(3)
-                }
-                .tint(Color.tabBar)
-
-                // fixed distance from the physical screen bottom; immune to
-                // safe-area changes (keyboard, accessories)
-                GeometryReader { geo in
-                    treatmentButton
-                        .position(treatmentButtonPosition(in: geo))
-                }
-                .ignoresSafeArea(.all, edges: .bottom)
-            }
-            .ignoresSafeArea(.container, edges: .bottom)
-            .ignoresSafeArea(.keyboard, edges: .bottom)
-            .blur(radius: state.waitForSuggestion ? 8 : 0)
-            .onChange(of: selectedTab) {
-                if selectedTab != 3, !settingsPath.isEmpty {
-                    settingsPath = NavigationPath()
-                }
-            }
-        }
-
-        /// System bars laid out vertically (the tab bar on iPhone Duo) add side safe-area
-        /// insets instead of a bottom one; the button then takes the rail's dead slot
-        /// rather than floating over the content. Trio's iPhone layout is otherwise
-        /// portrait-only, so other iPhones have no side insets and keep the bottom bar.
-        private func treatmentButtonPosition(in geo: GeometryProxy) -> CGPoint {
-            let insets = geo.safeAreaInsets
-            guard UIDevice.current.userInterfaceIdiom == .phone, insets.leading + insets.trailing > 0 else {
-                return CGPoint(x: geo.size.width / 2, y: geo.size.height - 52)
-            }
-            // rail centre is 48 pt in from the screen edge, the dead slot 156 pt up
-            let x = insets.trailing > 0 ? geo.size.width + insets.trailing - 48 : 48 - insets.leading
-            return CGPoint(x: x, y: geo.size.height - 156)
-        }
-
-        private var modernTabSelection: Binding<Int> {
-            Binding(
-                get: { selectedTab },
-                set: { newValue in
-                    if newValue == RootView.treatmentTabTag {
-                        let previous = selectedTab
-                        selectedTab = newValue
-                        DispatchQueue.main.async {
-                            selectedTab = previous
-                        }
-                    } else {
-                        selectedTab = newValue
-                    }
-                }
-            )
-        }
-
-        private var treatmentButton: some View {
-            Image(systemName: "plus.circle.fill")
-                .font(.system(size: 40))
-                .foregroundStyle(Color.tabBar)
-                .padding(.vertical, 2)
-                .padding(.horizontal, 24)
-                .contentShape(Rectangle())
-                .onTapGesture {
-                    state.showModal(for: .treatmentView)
-                }
-                .onLongPressGesture(minimumDuration: 0.5) {
-                    guard state.enableQuickPickTreatments else { return }
-                    let impactHeavy = UIImpactFeedbackGenerator(style: .heavy)
-                    impactHeavy.impactOccurred()
-                    Task {
-                        await state.loadQuickPickTreatmentSuggestions()
-                        if state.quickPickBolusSuggestions.isEmpty, state.quickPickCarbSuggestions.isEmpty {
-                            showQuickPickTreatmentsNoHistory = true
-                        } else {
-                            showQuickPickTreatmentsPicker = true
-                        }
-                    }
-                }
-                .accessibilityLabel(Text("Add Treatment"))
-                .accessibilityAddTraits(.isButton)
-                // the tap/long-press gestures are invisible to VoiceOver; expose both
-                .accessibilityAction {
-                    state.showModal(for: .treatmentView)
-                }
-                .accessibilityAction(named: Text("Quick Pick Treatments")) {
-                    guard state.enableQuickPickTreatments else { return }
-                    Task {
-                        await state.loadQuickPickTreatmentSuggestions()
-                        if state.quickPickBolusSuggestions.isEmpty, state.quickPickCarbSuggestions.isEmpty {
-                            showQuickPickTreatmentsNoHistory = true
-                        } else {
-                            showQuickPickTreatmentsPicker = true
-                        }
-                    }
-                }
-        }
-
-        private var carbsRequiredBadgeValue: String? {
-            guard let carbsRequired = state.enactedAndNonEnactedDeterminations.first?.carbsRequired,
-                  state.showCarbsRequiredBadge
-            else {
-                return nil
-            }
-            let carbsRequiredDecimal = Decimal(carbsRequired)
-            if carbsRequiredDecimal > state.settingsManager.settings.carbsRequiredThreshold {
-                let numberAsNSNumber = NSDecimalNumber(decimal: carbsRequiredDecimal)
-                return (Formatter.decimalFormatterWithTwoFractionDigits.string(from: numberAsNSNumber) ?? "") + " g"
-            }
-            return nil
-        }
-
-        @ViewBuilder private func legacyTabBar() -> some View {
-            ZStack(alignment: .bottom) {
-                TabView(selection: $selectedTab) {
-                    let carbsRequiredBadge: String? = {
-                        guard let carbsRequired = state.enactedAndNonEnactedDeterminations.first?.carbsRequired,
-                              state.showCarbsRequiredBadge
-                        else {
-                            return nil
-                        }
-                        let carbsRequiredDecimal = Decimal(carbsRequired)
-                        if carbsRequiredDecimal > state.settingsManager.settings.carbsRequiredThreshold {
-                            let numberAsNSNumber = NSDecimalNumber(decimal: carbsRequiredDecimal)
-                            return (Formatter.decimalFormatterWithTwoFractionDigits.string(from: numberAsNSNumber) ?? "") + " g"
-                        }
-                        return nil
-                    }()
-
-                    NavigationStack { mainView() }
-                        .tabItem { Label("Main", systemImage: "chart.xyaxis.line") }
-                        .badge(carbsRequiredBadge).tag(0)
-
-                    NavigationStack { History.RootView(resolver: resolver) }
-                        .tabItem { Label("History", systemImage: historySFSymbol) }.tag(1)
-
-                    Spacer()
-
-                    NavigationStack { Adjustments.RootView(resolver: resolver) }
-                        .tabItem {
-                            Label(
-                                "Adjustments",
-                                systemImage: "slider.horizontal.2.gobackward"
-                            ) }.tag(2)
-
-                    NavigationStack(path: self.$settingsPath) {
-                        Settings.RootView(resolver: resolver) }
-                        .environment(settingsSearchHighlight)
-                        .tabItem { Label(
-                            "Settings",
-                            systemImage: "gear"
-                        ) }.tag(3)
-                }
-                .tint(Color.tabBar)
-
-                treatmentButton
-            }.ignoresSafeArea(.keyboard, edges: .bottom).blur(radius: state.waitForSuggestion ? 8 : 0)
-                .onChange(of: selectedTab) {
-                    // reset only when leaving Settings; programmatic pushes survive the switch
-                    if selectedTab != 3, !settingsPath.isEmpty {
-                        settingsPath = NavigationPath()
-                    }
-                }
-        }
-
+        /// The engineering build uses the former treatment slot as its entry point.
+        /// History, home, adjustments and the existing device settings keep their own stacks.
         var body: some View {
-            ZStack(alignment: .center) {
-                tabBar()
+            TabView(selection: $selectedTab) {
+                NavigationStack { mainView() }
+                    .tabItem { Label("Main", systemImage: "chart.xyaxis.line") }.tag(0)
 
-                if state.waitForSuggestion {
-                    CustomProgressView(text: String(localized: "Updating IOB...", comment: "Progress text when updating IOB"))
+                NavigationStack { History.RootView(resolver: resolver) }
+                    .tabItem { Label("History", systemImage: historySFSymbol) }.tag(1)
+
+                NavigationStack { TrioAdaptDashboard(resolver: resolver) }
+                    .tabItem { Label("Prüfstand", systemImage: "waveform.path.ecg.rectangle") }
+                    .tag(Self.benchTab)
+
+                NavigationStack { Adjustments.RootView(resolver: resolver) }
+                    .tabItem { Label("Adjustments", systemImage: "slider.horizontal.2.gobackward") }.tag(2)
+
+                NavigationStack(path: $settingsPath) {
+                    Settings.RootView(resolver: resolver)
+                }
+                .environment(settingsSearchHighlight)
+                .tabItem { Label("Settings", systemImage: "gear") }.tag(3)
+            }
+            .tint(Color.tabBar)
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if selectedTab != Self.benchTab {
+                    Button { selectedTab = Self.benchTab } label: {
+                        Label("TrioAdapt · Prüfstand · Keine Insulinabgabe", systemImage: "lock.shield")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(AdaptPalette.mint)
+                            .padding(.horizontal)
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                            .background(AdaptPalette.ink)
+                    }
+                    .accessibilityHint("Zum Prüfstand zurückkehren")
                 }
             }
-            .sheet(isPresented: $showQuickPickTreatmentsPicker) {
-                QuickPickTreatmentsView(
-                    bolusSuggestions: state.quickPickBolusSuggestions,
-                    carbSuggestions: state.quickPickCarbSuggestions,
-                    onEnact: { bolusAmount, carbAmount in
-                        await state.enactQuickPickTreatment(bolusAmount: bolusAmount, carbAmount: carbAmount)
-                    },
-                    isPresented: $showQuickPickTreatmentsPicker
-                )
-            }
-            .alert(
-                String(
-                    localized: "No treatment history yet",
-                    comment: "Alert title when no quick-pick treatments history exists"
-                ),
-                isPresented: $showQuickPickTreatmentsNoHistory
-            ) {
-                Button(String(localized: "OK"), role: .cancel) {}
-            } message: {
-                Text(String(
-                    localized: "Quick-Pick Treatments learns from your manual boluses and carb entries over time. Once you've logged a few, it will suggest amounts based on what you typically enter at this time of day.",
-                    comment: "Alert body explaining that quick-pick treatments history is empty"
-                ))
+            .onChange(of: selectedTab) {
+                if selectedTab != 3, !settingsPath.isEmpty { settingsPath = NavigationPath() }
             }
         }
     }
