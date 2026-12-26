@@ -674,3 +674,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   `22ae08a311fc8b5e77af1fdefe7c69e9729bd2dac2e45baf01f57f61e35fbf87`.
   Die Prüfsummenliste bindet Parameterplan, Auswertung und Programm.
   Anschließend startet die vorab festgelegte Suche mit einem Prozess.
+
+## 2026-12-26 22:35 · 51 · Vollständige Neuberechnung der Rangfolge vorbereitet
+
+- `forecast_freeze.py` erzeugt die Parametersätze unabhängig aus den
+  Nummern, prüft alle Zählwerte und verlangt Übereinstimmung jeder
+  Tabellenzeile beider Stufen. Kein automatisches Überschreiben einer
+  vorliegenden Festschreibung.
+- 32 Python-Tests bestanden. Vertauschte Ränge, veränderte Zähler und
+  fehlende Varianten werden in separaten Manipulationstests verworfen.
+  Die erste Stufe läuft noch, bislang keine Auswahl.
+- Anschließend mit `--first-only` die erste Stufe sichern. Nach der
+  zweiten Stufe beide Tabellen in `Research/Results/Forecast/Search`
+  prüfen und die Swift-Festschreibung erzeugen.
