@@ -646,3 +646,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Der Vergleichsregler dieser Phase ist die gesperrte TA‑01-Auswahl.
 - Plan gegen den Ereigniskatalog, die Zeitfenster und die Prüfregeln
   geprüft. Noch keine systematische Suche und keine Öffnung von TA‑04.
+
+## 2026-12-26 22:29 · 49 · Geschlossene Fallmatrix und Zählwerte für die Suche
+
+- Festes Swift-Werkzeug für 513 Kombinationen und den getrennten
+  Vergleichsregler. Kein freier Dateieingang. Pro Fall nur ganzzahlige
+  Ereignisse, Messabdeckung und eine Prüfsumme über alle äußeren Eingaben.
+  Bei einer Messlücke unterscheiden sich die Nenner von Sensor und Modell.
+- Sieben Swift-Tests in zwei Testsammlungen bestanden. 42 und 504 Fälle
+  ohne Überschneidung der Startwerte, 513 verschiedene Parametersätze,
+  Grenzwerte der Zeitfenster, zensierte Zeiten und getrennte Zählwerte
+  gegen eine vollständige Entwicklungsspur geprüft.
+- Vor der Hauptsuche folgt der unabhängige Vergleich des neuen verkürzten
+  Ergebnispfads mit der vollständigen CSV-Ausgabe. Keine neue Testgruppe
+  wurde angesteuert.

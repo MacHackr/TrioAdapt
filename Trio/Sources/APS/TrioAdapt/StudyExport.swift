@@ -12,6 +12,12 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "forecast-search" {
+                guard arguments.count == 3, let candidate = Int(arguments[1]), (-1 ... 512).contains(candidate),
+                      let stage = Int(arguments[2]), (1 ... 2).contains(stage)
+                else { throw Usage.parameters }
+                return try TrioAdapt.ForecastSearch.run(index: candidate, stage: stage)
+            }
             if arguments.first == "screen" {
                 guard arguments.count == 3, let candidate = Int(arguments[1]), (0 ... 512).contains(candidate),
                       let stage = Int(arguments[2]), (1 ... 2).contains(stage)
