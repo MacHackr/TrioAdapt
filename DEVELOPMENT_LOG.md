@@ -871,3 +871,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - 55 Python-Studientests bestanden. Der direkte TA‑05-Hauptvergleich ist
   an die vollständigen Original-Trio-Tabellen gebunden. Die getrennte
   Untersuchung früherer Fälle läuft mit festen Einstellungen weiter.
+
+## 2026-12-26 23:11 · 66 · Explorative Wiederholungen in beiden früheren Modellgruppen
+
+- 1.440 zusätzliche TA‑04- und 720 TA‑05-Verläufe in den früheren
+  Haupt- und Übertragungsgruppen mit erneuter Rohdatenbewertung,
+  928 Komponentenkontrasten und 3.600 kontrollierten Prüfterminen.
+- Bei sinkendem Bedarf unter festem Profil geht die Zeit unter 70 in
+  Hovorka um 1,320 Punkte zurück, in simglucose steigt sie um 0,020.
+  Beide Gruppen erfüllen bei der Kombination mit zwei statt fünf
+  Prüfterminen nur 4/8 Punktbedingungen. Kein Austausch des vorab
+  definierten Hauptvergleichs.
+- Die übrigen explorativen Belastungsfälle laufen weiter. Der nächste
+  Referenzblock ist vollständig und wird separat für das iPhone geprüft.

@@ -88,3 +88,33 @@ selbst erreichen sie nur drei bzw. vier der acht Bedingungen.
   `--trio` erfordert vollständige Referenzserien und erzeugt eigene
   Dateien. Nur der im Plan ausgewiesene Vergleich der Kombination bei
   zwei gegen Trio bei fünf Terminen ist der Hauptvergleich.
+
+## Explorative Gegenprobe auf den früheren Fällen
+
+Jeweils die Kombination mit zwei Prüfterminen gegen ihren eigenen
+Verlauf mit fünf Terminen. Sensorzeitanteile in Prozentpunkten,
+Änderungszahlen über die jeweilige Gruppe. Keine neuen unabhängigen
+Testprofile. Bei der Entwicklung waren diese Modellgruppen bereits bekannt.
+
+| Gruppe | Bedarf | Paare | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Änderungen zwei / fünf |
+|---|---|---:|---:|---:|---:|---:|
+| simglucose 003–010 | Anstieg | 32 | −0,069 | −0,004 | 0 | 1 / 4 |
+| simglucose 003–010 | Abfall | 32 | −0,025 | +0,043 | +0,004 | 2 / 4 |
+| Hovorka 101–108 | Anstieg | 16 | −0,033 | −0,043 | +0,004 | 5 / 10 |
+| Hovorka 101–108 | Abfall | 16 | +0,029 | +0,054 | +0,036 | 11 / 19 |
+
+Vier von acht Punktbedingungen in jeder dieser Modellgruppen. In
+beiden nimmt bei dauerhaftem Abfall die Zeit unter 70 und 54 zu.
+Die Prüfung aller drei prädiktiven Arme findet ohne Prüfmarken
+449 von 480 identische Verlaufspaare in simglucose und 128 von
+240 in Hovorka. In allen übrigen Fällen liegt die erste Abweichung
+bei einem ausgelassenen zulässigen Eingriff.
+
+- simglucose · [erster Entwurf und Variante ohne Lernen](cadence-primary-adapt-ablation.csv)
+  · [Kombination](cadence-primary-combined.csv) · [Termine](cadence-primary-events.csv)
+  · [Auslassungen](cadence-primary-missed.csv) · [Vergleiche](cadence-primary-predictive.csv)
+  · [Bewertung](cadence-primary-predictive.json)
+- Hovorka · [erster Entwurf und Variante ohne Lernen](cadence-transfer-adapt-ablation.csv)
+  · [Kombination](cadence-transfer-combined.csv) · [Termine](cadence-transfer-events.csv)
+  · [Auslassungen](cadence-transfer-missed.csv) · [Vergleiche](cadence-transfer-predictive.csv)
+  · [Bewertung](cadence-transfer-predictive.json)

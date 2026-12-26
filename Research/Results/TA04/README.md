@@ -140,3 +140,36 @@ python3 Research/Study/forecast_diagnostic.py
 # Nur aus den archivierten Zählerständen
 python3 Research/Study/forecast_diagnostic.py --tables-only
 ```
+
+## Explorative Wiederholung in den beiden früheren Modellgruppen
+
+Die früheren Fälle waren teilweise bekannt, als die neuen Verfahren
+entwickelt wurden. Die folgende Gegenprobe ist daher getrennt von
+der Gruppe 201–208 zu lesen. Die Differenzen beziehen sich auf die
+Kombination gegenüber dem ersten Entwurf bei **festem** Profil,
+Zeitanteile in Prozentpunkten. Die letzte Spalte verwendet die
+eingeschränkte mittlere Erkennungszeit einschließlich Nichttreffern
+und die Einheit Stunden.
+
+| Modellgruppe | Richtung | Paare | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Δ Erkennung |
+|---|---|---:|---:|---:|---:|---:|
+| simglucose 003–010 | Anstieg | 32 | +0,333 | +0,016 | 0 | +15,156 |
+| simglucose 003–010 | Abfall | 32 | −0,143 | +0,020 | −0,007 | −1,219 |
+| Hovorka 101–108 | Anstieg | 16 | +0,279 | −0,539 | −0,011 | +5,375 |
+| Hovorka 101–108 | Abfall | 16 | +1,085 | −1,320 | −0,141 | −1,188 |
+
+Die Kombination erreicht gegen den ersten Entwurf in simglucose acht
+von 14 Punktbedingungen und in der ersten Hovorka-Gruppe 13 von 14.
+Beim Anstieg in Hovorka ändert die gemeinsame Prüfregel die Einstellungen
+genauso häufig wie bisher. Die Gesamtbilanz der früheren Gruppen ist
+uneinheitlich. Nach vorübergehendem Minderbedarf steigt die Zielzeit
+am Folgetag in simglucose um 1,215 Punkte und fällt in Hovorka um 0,781.
+Die mittlere Rückkehrdauer über alle Fälle sinkt in simglucose um 3,50
+Stunden, in Hovorka dauert es im Mittel 5,56 Stunden länger.
+
+- simglucose · [960 weitere Läufe](primary-reversible-calibrated-combined.csv)
+  · [Komponenten](primary-factorial.csv) · [Vergleich](../Analysis/primary-combined-vs-adapt.csv)
+  · [Zeitfenster](../Analysis/primary-combined-vs-adapt.json)
+- Hovorka · [480 weitere Läufe](transfer-reversible-calibrated-combined.csv)
+  · [Komponenten](transfer-factorial.csv) · [Vergleich](../Analysis/transfer-combined-vs-adapt.csv)
+  · [Zeitfenster](../Analysis/transfer-combined-vs-adapt.json)
