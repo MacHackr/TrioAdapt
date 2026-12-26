@@ -582,3 +582,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   SHA-256 `60b27633367e4f6c7066fdab01fd41d48de73481c384e1bbb2d43361e066a9bf`.
   Erneute Regression der gesperrten TA‑01-Arme läuft. Neue Armnamen
   werden ausschließlich bei den Entwicklungseingaben akzeptiert.
+
+## 2026-12-26 22:20 · 44 · Erster Vergleich der neuen Komponenten
+
+- 1.344 Entwicklungsläufe auf vier Arme verteilt. Die 224 Gruppenergebnisse
+  in `Research/Results/Forecast` lassen sich aus den Paaren bytegleich
+  reproduzieren. Alle 1.472 früheren TA‑01-Verläufe mit und ohne Lernen
+  blieben mit dem neuen Programm einschließlich der Dateihashes identisch.
+- Die Prognosekorrektur senkt im Hovorka-Entwicklungssatz die Sensor-TBR70
+  im Mittel von 2,286 auf 1,039 %. Die neue Schätzung allein verschlechtert
+  diesen Wert. Bei simglucose fallen Sensor und tatsächliche Modellwerte
+  in ihrer Richtung auseinander. Kein Vergleich mit dem originalen Trio.
+- Die Trennung beider Werte und die Nachteile bei Tempo und Zielzeit werden
+  bei der Suche berücksichtigt. Die neue Testserie ist weiter gesperrt.
