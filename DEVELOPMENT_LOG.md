@@ -884,3 +884,13 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   definierten Hauptvergleichs.
 - Die übrigen explorativen Belastungsfälle laufen weiter. Der nächste
   Referenzblock ist vollständig und wird separat für das iPhone geprüft.
+
+## 2026-12-26 23:12 · 67 · Original-Trio TA‑01 drei vollständige Profilblöcke
+
+- Teilstand 120/320 Fälle der primären Originalserie, SHA‑256
+  `c13b6cfc34f6327546cd633d178e88884a7d9ffda3014c0258860912cd775a48`.
+  Unabhängige Rohdatenbewertung und exakter Abgleich des älteren Präfixes.
+  Vier zusätzliche Anzeigepakete für Modell 005, alle zwölf Projektionen
+  gegen die Tabelle geprüft. Keine Auswertung des unvollständigen Arms.
+- Nächste Sicherung nach 160 Fällen. Der Vergleich auf dem iPhone wird
+  um die zweite Reglergeneration und zwei Prüftermine erweitert.
