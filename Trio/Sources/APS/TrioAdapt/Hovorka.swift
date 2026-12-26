@@ -17,7 +17,7 @@ extension TrioAdapt {
             var sd: Double { 0.00082 * disposal }
             var se: Double { 0.052 * production }
 
-            private init(
+            init(
                 _ id: Int, _ mass: Double, _ transport: Double, _ disposal: Double, _ production: Double,
                 _ subcutaneous: Double, _ gut: Double, _ lag: Double, _ profile: Double
             ) {

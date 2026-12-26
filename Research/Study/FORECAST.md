@@ -117,3 +117,20 @@ Abstracts, geprüft am 26. Dezember 2026.
 
 Die Studien verwenden andere Methoden und Daten. Ihre Ergebnisse werden
 weder auf TrioAdapt übertragen noch mit den simulierten Werten zusammengefasst.
+
+## Eingabeprüfung vor der Entwicklung
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 Research/Model/forecast_design.py
+Research/swift.sh test --filter 'ForecastDesignTests|TransferTrialTests'
+```
+
+Der Generator wurde mit SciPy 1.17.0 ausgeführt. Er prüft die acht
+Schichten jeder Dimension vor der Rundung und die gespeicherten Werte
+nach der Rundung. Das Entwicklungsprogramm akzeptiert ausschließlich
+001–002, 901–904 und Startwerte von 9001 bis 9099. Bei 001 und 002
+streuen zusätzlich Startprofil und Aufnahmegeschwindigkeit nach einer
+vorab in [ForecastTraining.swift](../../Trio/Sources/APS/TrioAdapt/ForecastTraining.swift)
+hinterlegten Folge. Der Tagesbeginn nimmt acht verschiedene Phasen an.
+Die geprüfte Hauptserie von TA‑03 beschränkt sich weiter auf 101–108.
+Die neuen Ergebnisfälle sind für die Entwicklung gesperrt.

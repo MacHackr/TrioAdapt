@@ -18,7 +18,10 @@ extension TrioAdapt {
         /// Rotate meals, leaving the noise process in its original chronological order.
         func shiftedTape() -> [Stimulus] {
             let original = stimuli(subject: subject.number, seed: seed, scenario: scenario)
-            let offset = offsetHours * hour
+            return Self.rotateMeals(original, by: offsetHours * hour)
+        }
+
+        static func rotateMeals(_ original: [Stimulus], by offset: Int) -> [Stimulus] {
             var shifted = original
             for index in shifted.indices {
                 let origin = (index / day) * day + (index + offset) % day
@@ -29,13 +32,21 @@ extension TrioAdapt {
         }
 
         func world() throws -> VirtualWorld<Hovorka> {
-            guard Self.seeds.contains(seed), Self.scenarios.contains(scenario),
+            guard Hovorka.Parameters.all.contains(subject), Self.seeds.contains(seed), Self.scenarios.contains(scenario),
                   policy == .fixed || policy == .standard else { throw Metabolism.Failure.invalidInput }
+            return Self.makeWorld(
+                subject: subject, tape: shiftedTape(), minutes: offsetHours * 60, policy: policy, scenario: scenario
+            )
+        }
+
+        static func makeWorld(
+            subject: Hovorka.Parameters, tape: [Stimulus], minutes: Int, policy: ReviewPolicy, scenario: Scenario
+        ) -> VirtualWorld<Hovorka> {
             let model = Hovorka(subject)
             let nominal = VirtualPump.rounded(model.stationaryHourlyInput * subject.profile)
             return VirtualWorld(
-                initialPlant: model, tape: shiftedTape(),
-                startTime: VirtualClock.baseline.addingTimeInterval(Double(offsetHours) * 3600),
+                initialPlant: model, tape: tape,
+                startTime: VirtualClock.baseline.addingTimeInterval(Double(minutes) * 60),
                 policy: policy, allowRescue: true, profileAt: { BenchProfile(transfer: nominal, scale: $0) },
                 perturbationAt: { scenario.change(at: $0) }
             )

@@ -525,3 +525,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   mit einer neuen Methode sind explorativ.
 - Nächste Schritte sind ein unabhängiger Eingabe- und Zeittest,
   anschließend Vergleich der isolierten Erweiterungen in der Entwicklung.
+
+## 2026-12-26 22:06 · 40 · Stratifizierte Testprofile und Entwicklungssperre
+
+- Acht vorab festgelegte Hyperwürfelpunkte und Tageszeiten reproduzierbar
+  erzeugt. Der Entwicklungszugang kennt nur 001–002 und 901–904 sowie
+  separate Startwerte. Die TA‑03-Matrix akzeptiert ebenfalls keine neue
+  Testvariante. Keine geschlossenen Reglerläufe im reservierten Bestand.
+- Sechs Swift-Tests der Grenzen und der zeitlichen Zuordnung beider
+  Modellfamilien sowie zweite Erzeugungsprüfung mit SciPy bestanden.
+  Bei neutralem Testregler unterscheiden sich die Eingangswerte bis
+  zum ersten Wechselschritt nicht zwischen Anstieg und Abfall.
+- Als Nächstes zeitverzögerte Zuordnung von Prognosefehlern zu den
+  jeweiligen früheren Zuständen und Prüfung ihrer Kausalität.
