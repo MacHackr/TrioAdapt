@@ -35,6 +35,9 @@
             let samples: [TrioAdapt.Trial.Sample]
             switch arguments[0] {
             case "trio": samples = try trial.run(TrioAdapt.Reference(), steps: steps)
+            case "adapt", "ablation":
+                let learning = arguments[0] == "adapt"
+                samples = try trial.run(TrioAdapt.PredictiveController(learning: learning), steps: steps)
             case "frozen", "balance", "bayes", "matched", "daily":
                 guard let method = TrioAdapt.NeedEstimator.Method(rawValue: arguments[0]) else { throw Usage.parameters }
                 samples = try trial.run(TrioAdapt.PredictiveController(method), steps: steps)

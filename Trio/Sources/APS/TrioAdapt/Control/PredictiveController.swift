@@ -12,6 +12,11 @@ extension TrioAdapt {
         private var clock: Date?
         private var recentLow = 0
 
+        /// Fixed TA-01 pair. The ablation holds both estimate and uncertainty at their priors.
+        init(learning: Bool) {
+            self.init(learning ? .daily : .frozen, parameters: .selected)
+        }
+
         init(_ method: NeedEstimator.Method, parameters: PredictiveParameters? = nil) {
             let selected = parameters ?? (method == .daily ? .daily : .original)
             estimator = NeedEstimator(method: method, parameters: selected)

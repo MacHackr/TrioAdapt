@@ -180,3 +180,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Als Nächstes den vorab festgelegten Lauf über beide Stufen durchführen,
   während die Referenzkampagne fortgesetzt wird. Profil- und Sensordaten
   des Prüfstands sind zu keiner Zeit Eingaben der Optimierung.
+
+## 2026-12-26 20:56 · 14 · Festlegung für die Schlussauswertung
+
+- Suche mit `ead3a14f9` abgeschlossen, insgesamt 11 892 Verläufe auf 001
+  und 002. Beide Ranglisten und alle 96 Entwicklungsfälle des Gewinners
+  unter `Research/Results/Search`. Auswahl gemäß Plan, Index 329. Zwei
+  von zwölf stabilen Stufe-2-Fällen lösen trotz der Wahl eine Fehlreaktion
+  aus. Keine Auswahl nach Einblick in 003–010.
+- Koeffizienten aus der Gewinnerzeile in den gemeinsam genutzten Swift-Code
+  übertragen. `adapt` lernt, `ablation` behält Faktor und Unsicherheit
+  am Anfangswert. Die Vergleichsarme, Szenarien und Auswertungsregeln
+  von TA‑01 sind mit diesem Commit festgeschrieben.
+- `freeze.py` prüft Auswahl und Swift-Datei. 28 Swift- und acht Python-Tests
+  bestanden, einschließlich exakter Übereinstimmung mit dem Suchpunkt.
+  Zunächst den Piloten abschließen, die neue Release-Datei sichern und
+  dann alle vier reservierten Pläne ausführen. Die Arbeit am iPhone-Target
+  verändert diese Messfassung nicht.
