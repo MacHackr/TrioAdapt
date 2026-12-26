@@ -8,6 +8,7 @@ import Observation
     private(set) var fixed: TrioAdapt.Readout?
     private(set) var reference: TrioAdapt.Readout?
     private(set) var fromArchive = false
+    private(set) var prepared = false
     private(set) var working: TrioAdapt.Arm?
     private(set) var progress = 0.0
     private(set) var message: String?
@@ -21,6 +22,7 @@ import Observation
         fixed = nil
         reference = nil
         fromArchive = false
+        prepared = false
         launch(referenceOnly: false)
     }
 
@@ -49,6 +51,8 @@ import Observation
                     guard let self, !Task.isCancelled, self.generation == current else { return }
                     self.publish(event)
                 }
+                guard !Task.isCancelled, self?.generation == current else { return }
+                if !referenceOnly { self?.prepared = true }
             } catch is CancellationError {
                 return
             } catch {

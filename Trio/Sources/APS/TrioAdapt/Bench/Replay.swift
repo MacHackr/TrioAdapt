@@ -6,7 +6,9 @@ extension TrioAdapt {
     @TaskLocal static var replaying = false
 
     enum Arm: String, Sendable, CaseIterable {
-        case adapt, ablation, trio
+        case adapt
+        case ablation
+        case trio
     }
 
     /// The app uses a closed selection of virtual inputs. No therapy settings or device stores.
@@ -19,17 +21,23 @@ extension TrioAdapt {
         enum Failure: Error { case invalidSubject, incomplete, invalidSample }
 
         func run(_ arm: Arm, progress: ((Int) -> Void)? = nil) throws -> Readout {
-            guard let adult = VirtualAdult.all.first(where: { $0.number == subject }) else {
-                throw Failure.invalidSubject
-            }
-            let trial = Trial(subject: adult, seed: seed, scenario: scenario, policy: policy)
-            let trace: [Trial.Sample] = try TrioAdapt.$replaying.withValue(true) {
+            func simulate<P: VirtualPlant>(_ world: VirtualWorld<P>) throws -> [Trial.Sample] {
                 switch arm {
-                case .adapt, .ablation:
-                    return try trial.run(PredictiveController(learning: arm == .adapt), progress: progress)
+                case .ablation,
+                     .adapt:
+                    return try world.run(PredictiveController(learning: arm == .adapt), progress: progress)
                 case .trio:
-                    return try trial.run(Reference(), progress: progress)
+                    return try world.run(Reference(), progress: progress)
                 }
+            }
+
+            let trace: [Trial.Sample] = try TrioAdapt.$replaying.withValue(true) {
+                if let transfer { return try simulate(transfer.world()) }
+                guard let adult = VirtualAdult.all.first(where: { $0.number == subject }) else {
+                    throw Failure.invalidSubject
+                }
+                let trial = Trial(subject: adult, seed: seed, scenario: scenario, policy: policy)
+                return try simulate(trial.world)
             }
             return try Readout(samples: trace)
         }
@@ -80,7 +88,9 @@ extension TrioAdapt {
                   factors.allSatisfy({ $0.isFinite && $0 > 0 }),
                   edits == Array(Set(edits)).sorted(),
                   edits.allSatisfy({ (1 ..< Self.count).contains($0) && $0.isMultiple(of: day) }),
-                  (0 ... Self.count).contains(rescueCount)
+                  edits.count <= 3,
+                  zip(edits, edits.dropFirst()).allSatisfy({ $1 - $0 >= 2 * day }),
+                  (0 ... (Self.count / 6)).contains(rescueCount)
             else { throw Replay.Failure.invalidSample }
         }
 
@@ -111,19 +121,34 @@ extension TrioAdapt {
             let rising: Bool
             let half: Double
             switch scenario {
-            case .pulseUp, .pulseDown: stop = day
-            case .briefUp, .briefDown: stop = 6 * hour
+            case .pulseDown,
+                 .pulseUp: stop = day
+            case .briefDown,
+                 .briefUp: stop = 6 * hour
             case .reverse: stop = 3 * day
             default: stop = Self.count
             }
             switch scenario {
-            case .up, .pulseUp, .rampUp, .briefUp, .reverse, .mildUp, .strongUp: rising = true
-            case .down, .pulseDown, .rampDown, .briefDown, .mildDown, .strongDown: rising = false
+            case .briefUp,
+                 .mildUp,
+                 .pulseUp,
+                 .rampUp,
+                 .reverse,
+                 .strongUp,
+                 .up: rising = true
+            case .briefDown,
+                 .down,
+                 .mildDown,
+                 .pulseDown,
+                 .rampDown,
+                 .strongDown: rising = false
             default: return nil
             }
             switch scenario {
-            case .mildUp, .mildDown: half = 0.06
-            case .strongUp, .strongDown: half = 0.20
+            case .mildDown,
+                 .mildUp: half = 0.06
+            case .strongDown,
+                 .strongUp: half = 0.20
             default: half = 0.125
             }
             return elapsed(0 ..< stop) { rising ? $0 >= 1 + half : $0 <= 1 - half }
@@ -132,8 +157,10 @@ extension TrioAdapt {
         func returnMinutes(_ scenario: Scenario) -> Int? {
             let stop: Int
             switch scenario {
-            case .pulseUp, .pulseDown: stop = day
-            case .briefUp, .briefDown: stop = 6 * hour
+            case .pulseDown,
+                 .pulseUp: stop = day
+            case .briefDown,
+                 .briefUp: stop = 6 * hour
             default: return nil
             }
             return elapsed(stop ..< Self.count) { abs($0 - 1) <= 0.10 + 1E-12 }

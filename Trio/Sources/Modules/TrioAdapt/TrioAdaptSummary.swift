@@ -30,19 +30,24 @@ struct AdaptSummaryView: View {
             Divider()
             row("Rettungen", String(a.rescues), b.map { String($0.rescues) })
             row("Eingriffe", String(a.changes), b.map { String($0.changes) })
-            if scenario.isGlobal {
+            if policy == .fixed, scenario.isGlobal {
                 row("Erkennung", time(primary.responseMinutes(scenario)), comparison.map {
                     frozen ? "fix" : time($0.responseMinutes(scenario))
                 })
                 if scenario.isTemporary {
                     row("Rückkehr", recovery(primary), comparison.map { frozen ? "fix" : recovery($0) })
                 }
-            } else if scenario == .stable {
+            } else if policy == .fixed, scenario == .stable {
                 row("Fehlreaktion", primary.falseShift ? "ja" : "nein", comparison.map { $0.falseShift ? "ja" : "nein" })
             }
             if policy == .fixed {
                 Text("Profileingriffe sind in diesem Versuch ausgeschaltet.")
                     .font(.footnote).foregroundStyle(.secondary)
+            } else {
+                Text(
+                    "Der Einfluss des Lernens auf die Erkennungszeit lässt sich bei Profileingriffen schwer trennen. Schalte die Regel für diesen Vergleich aus."
+                )
+                .font(.footnote).foregroundStyle(.secondary)
             }
             DisclosureGroup("Messgrößen") {
                 VStack(alignment: .leading, spacing: 9) {
@@ -50,7 +55,7 @@ struct AdaptSummaryView: View {
                     Text(
                         "Rettungen zählen simulierte zusätzliche Kohlenhydratgaben. Sie können die beobachtete Zeit im niedrigen Bereich verkürzen."
                     )
-                    if scenario.isGlobal || scenario == .stable {
+                    if policy == .fixed, scenario.isGlobal || scenario == .stable {
                         Text(
                             "Erkennung verlangt mindestens den halben Sprung in 80 % eines abgeschlossenen Sechsstundenfensters. Die Basis ist der Median am Vortag. Bei konstantem Bedarf ist ein Ausschlag von ±12,5 % nach derselben Zeitregel eine Fehlreaktion."
                         )

@@ -496,3 +496,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Originalreferenz dieses Zusatzplans wird mit derselben eingefrorenen
   Release-Datei ausgeführt. Die bisherigen Werte vergleichen ausschließlich
   die Varianten mit und ohne Nachlernen.
+
+## 2026-12-26 21:58 · 38 · Beide Modelle im vorhandenen iPhone-Prüfstand
+
+- Modellwechsel mit zusammengehörigen Profilen, Startwerten und Szenarien
+  als eine Zustandsänderung. Zeitachse mit versetztem Beginn, Messlücken
+  und Tagesauswertung beider niedrigen Bereiche. Interne Reaktionszeiten
+  nur bei festem Profil. Wiederaufnahme bei unterbrochenem Datenaufbau.
+- Der iPhone-Modellcode reproduziert Zeitpunkte und Anteile aus
+  106/8102, kurzer Abfall. Zwölf ausgewählte Swift-Tests und 22
+  Python-Tests bestanden. Alle 40 momentan gespeicherten App-Verläufe
+  gegen Tabellen und Rohdaten geprüft. SwiftUI-Quellen geparst,
+  Renderprüfung auf einem Apple-Host weiter offen.
+- Unabhängig vom App-UI hat `replay_audit.py --sample-trio` mit dem
+  TA‑03-Build **1 473/1 473** vollständige Rohverläufe exakt reproduziert.
+  Alle prädiktiven TA‑01-Fälle sowie die Referenz 003/4101, Anstieg, fest.

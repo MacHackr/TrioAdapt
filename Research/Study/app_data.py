@@ -1,34 +1,53 @@
-"""Project verified synthetic reference runs for read-only display in the iPhone app."""
+"""Generate and independently audit display-only synthetic reference packs for the Trio iPhone target."""
 import argparse
-import csv
+from dataclasses import replace
 import gzip
 import json
+import math
 from pathlib import Path
 from statistics import median
 
 from campaign import ROOT, BUILD, cases, write_atomic
-from metrics import DAY, START, Case, parse, score
+from inference import load
+from metrics import DAY, START, LENGTH, exposure, parse, score, timing
 
-REVISION = "40664087d1d816cb9a429cbafd20d9551df3af57"
 DESTINATION = ROOT / "Trio/Resources/TrioAdapt"
-STUDY = ROOT / "Research/Results/TA01"
+STUDY = ROOT / "Research/Results"
+FAMILIES = {
+    "primary": ("TA01", "40664087d1d816cb9a429cbafd20d9551df3af57", BUILD / "confirm"),
+    "transfer": ("TA03", "d83535dabcc7ca1ba9946d0220156a3fa3bdbb06", BUILD / "transfer"),
+}
 
 
-def csv_index(path, arm):
-    with path.open() as stream:
-        return {Case(r["arm"], int(r["subject"]), int(r["seed"]), r["scenario"], r["policy"], r["option"]): r
-                for r in csv.DictReader(stream) if r["arm"] == arm}
+def indexes(plan):
+    folder = STUDY / FAMILIES[plan][0]
+    adapt = load(folder / f"{plan}-adapt-ablation.csv", cases(plan, ["adapt", "ablation"]))
+    final = folder / f"{plan}-trio.csv"
+    partial = final.with_suffix(".partial.csv")
+    wanted = cases(plan, ["trio"])
+    complete = final.exists()
+    if not complete:
+        line_count = len(partial.read_text().splitlines()) - 1
+        if not 0 < line_count <= len(wanted) or line_count % (len(wanted) // 8):
+            raise ValueError("Partial export is not aligned with the complete profile blocks")
+        wanted = wanted[:line_count]
+    trio = load(final if complete else partial, wanted)
+    for case in wanted:
+        for arm in ("adapt", "ablation"):
+            if trio[case]["stimuli"] != adapt[replace(case, arm=arm)]["stimuli"]:
+                raise ValueError(f"{case.key}: unpaired stimulus hash")
+    return trio, complete
 
 
-def project(data, case, expected_tape, expected_hash=None):
+def project(data, case, expected):
     if case.arm != "trio" or case.option != "nominal":
-        raise ValueError("Only synthetic TA-01 reference cases are allowed")
+        raise ValueError("Only synthetic reference cases are allowed")
     summary = score(case, data)
-    if summary["stimuli"] != expected_tape or (expected_hash and summary["sha256"] != expected_hash):
+    if summary["stimuli"] != expected["stimuli"] or summary["sha256"] != expected["sha256"]:
         raise ValueError(f"{case.key}: source digest mismatch")
     rows = parse(data)
     assessed = rows[START:]
-    output = {
+    return {
         "sha256": summary["sha256"],
         "cgm": [r["cgm"] for r in assessed],
         "factors": [r["factor"] for r in assessed],
@@ -36,50 +55,91 @@ def project(data, case, expected_tape, expected_hash=None):
         "edits": [i for i, r in enumerate(assessed) if r["review"] in ("up", "down")],
         "rescueCount": sum(r["rescue"] > 0 for r in assessed),
     }
-    if summary["edits"] != len(output["edits"]) or summary["rescues"] != output["rescueCount"]:
-        raise ValueError("Projection failed to preserve review information")
-    return output
 
 
-def archive(folder, subject, seed, adapt, trio):
-    group = {"revision": REVISION, "subject": subject, "seed": seed, "cases": {}}
-    for case in cases("primary", ["trio"]):
-        if (case.subject, case.seed) != (subject, seed):
-            continue
-        counterpart = Case("adapt", subject, seed, case.scenario, case.policy)
+def audit_record(item, case, expected):
+    keys = {"sha256", "cgm", "factors", "preFactor", "edits", "rescueCount"}
+    if set(item) != keys or item["sha256"] != expected["sha256"]:
+        raise ValueError("Wrong keys or hash for the display pack")
+    if len(item["cgm"]) != LENGTH - START or len(item["factors"]) != LENGTH - START:
+        raise ValueError("Incomplete trace")
+    if any(type(x) is not int or not 39 <= x <= 400 for x in item["cgm"]):
+        raise ValueError("Invalid sensor value in a complete case")
+    if not all(math.isfinite(x) and x > 0 for x in [*item["factors"], item["preFactor"]]):
+        raise ValueError("Invalid factor")
+    edits = item["edits"]
+    if (edits != sorted(set(edits)) or any(x not in range(DAY, 6 * DAY, DAY) for x in edits)
+            or any(b - a < 2 * DAY for a, b in zip(edits, edits[1:]))):
+        raise ValueError("Invalid review timing")
+    fields = {**exposure(item["cgm"]), **timing(case.scenario, item["factors"], item["preFactor"]),
+              "edits": len(edits), "rescues": item["rescueCount"]}
+    for day in range(6):
+        part = exposure(item["cgm"][day * DAY:(day + 1) * DAY])
+        for name in ("tir", "tbr70", "tbr54"):
+            fields[f"d{day + 1}_{name}"] = part[name]
+    if any(value != expected[name] for name, value in fields.items()):
+        raise ValueError(f"{case.key}: displayed numbers differ from results")
+
+
+def block(plan, subject, seed):
+    selected = [c for c in cases(plan, ["trio"]) if (c.subject, c.seed) == (subject, seed)]
+    if len(selected) != 10:
+        raise ValueError("Invalid virtual profile or seed for this plan")
+    return {f"{c.scenario}-{c.policy}": c for c in selected}
+
+
+def archive(folder, plan, subject, seed, trio):
+    group = {"revision": FAMILIES[plan][1], "subject": subject, "seed": seed, "cases": {}}
+    for key, case in block(plan, subject, seed).items():
         data = gzip.decompress((folder / "traces" / (case.key + ".csv.gz")).read_bytes())
-        group["cases"][case.scenario + "-" + case.policy] = project(
-            data, case, adapt[counterpart]["stimuli"], trio[case]["sha256"] if trio else None
-        )
-    if len(group["cases"]) != 10:
-        raise ValueError("A reference pack needs all ten primary cases for this virtual profile and seed")
+        group["cases"][key] = project(data, case, trio[case])
     return (json.dumps(group, allow_nan=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
+
+
+def audit(data, plan, subject, seed, trio):
+    contents = json.loads(data)
+    always = {"revision": FAMILIES[plan][1], "subject": subject, "seed": seed}
+    items = contents.pop("cases")
+    expected = block(plan, subject, seed)
+    if contents != always or items.keys() != expected.keys():
+        raise ValueError("Pack and profile do not match")
+    for key, case in expected.items():
+        audit_record(items[key], case, trio[case])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--cache", type=Path, default=BUILD / "confirm")
+    parser.add_argument("--plan", choices=FAMILIES, default="primary")
+    parser.add_argument("--cache", type=Path)
     parser.add_argument("--destination", type=Path, default=DESTINATION)
-    parser.add_argument("--subject", type=int, choices=range(3, 11))
-    parser.add_argument("--seed", type=int, choices=range(4101, 4105))
+    parser.add_argument("--subject", type=int)
+    parser.add_argument("--seed", type=int)
     parser.add_argument("--write", action="store_true")
+    parser.add_argument("--tables-only", action="store_true", help="Audit saved projections without the raw cache")
     args = parser.parse_args()
-    adapt = csv_index(STUDY / "primary-adapt-ablation.csv", "adapt")
-    final = STUDY / "primary-trio.csv"
-    trio = csv_index(final, "trio") if final.exists() else None
-    if not trio and not (args.subject and args.seed):
+    name, _, default_cache = FAMILIES[args.plan]
+    trio, complete = indexes(args.plan)
+    if args.write and args.tables_only:
+        parser.error("Writing requires verified raw trajectories")
+    if not complete and not args.tables_only and args.subject is None:
         parser.error("Bulk export requires the completed reference summary.")
     if args.write:
         args.destination.mkdir(parents=True, exist_ok=True)
-    for subject in [args.subject] if args.subject else range(3, 11):
-        for seed in [args.seed] if args.seed else range(4101, 4105):
-            out = args.destination / f"TA01-{subject}-{seed}.json"
-            data = archive(args.cache, subject, seed, adapt, trio)
+    ids = sorted({(x.subject, x.seed) for x in trio
+                  if (args.subject is None or x.subject == args.subject) and (args.seed is None or x.seed == args.seed)})
+    if not ids:
+        parser.error("No verified results for the selected profile and seed")
+    for subject, seed in ids:
+        out = args.destination / f"{name}-{subject}-{seed}.json"
+        if not args.tables_only:
+            data = archive(args.cache or default_cache, args.plan, subject, seed, trio)
+            audit(data, args.plan, subject, seed, trio)
             if args.write:
                 write_atomic(out, data)
             if data != out.read_bytes():
                 raise SystemExit(f"{out.name} differs from source data")
-            print(f"{out.name} verified, 10 synthetic readouts.")
+        audit(out.read_bytes(), args.plan, subject, seed, trio)
+        print(f"{out.name} verified, 10 synthetic readouts.")
 
 
 if __name__ == "__main__":

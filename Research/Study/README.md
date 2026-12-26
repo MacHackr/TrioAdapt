@@ -38,19 +38,25 @@ Rettung. Die ergänzenden Pläne verwenden eigene Startwerte.
 
 ## Anzeige im iPhone-Target
 
-`app_data.py` reduziert vollständige TA-01-Referenzfälle auf die Messungen,
+`app_data.py` reduziert vollständige Referenzfälle aus TA‑01 und TA‑03 auf Messungen,
 internen Faktoren, Eingriffszeitpunkte und Rettungsanzahl. Kein Profil, keine
 Pumpenrate, keine Abgabe. Jeder Block enthält alle zehn Kombinationen eines
 Profils und Startwerts. Er wird anhand des Reiz-Hashes gegen die anderen Arme
-geprüft. Sobald `primary-trio.csv` vorliegt, ist auch der vollständige
-Einzelhash verbindlich. Ohne eine vorhandene Referenzkopie kann der Nutzer
-den Vergleich auf dem iPhone selbst berechnen.
+geprüft. Auch für Teilsicherungen ist der vollständige Einzelhash
+verbindlich. Die Projektion wird mit den gespeicherten Ergebniszeilen
+abgeglichen. Ohne eine vorhandene Referenzkopie kann der Nutzer den
+Vergleich auf dem iPhone selbst berechnen.
 
 ```bash
+# Ohne Rohcache pro Fall die projizierten Kennzahlen mit den Tabellen vergleichen
+python3 Research/Study/app_data.py --tables-only
+# Einzelne Datei auch gegen den Rohcache prüfen
 python3 Research/Study/app_data.py --subject 3 --seed 4101
 # Alle Blöcke nach Vorliegen der kompletten Referenzserie
 python3 Research/Study/app_data.py --write
 python3 Research/Study/app_data.py
+python3 Research/Study/app_data.py --plan transfer --write
+python3 Research/Study/app_data.py --plan transfer
 ```
 
 Die Swift-Ereignisfolge erzeugt die beiden prädiktiven Arme frisch am

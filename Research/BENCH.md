@@ -155,3 +155,24 @@ ein Banner auf den experimentellen Modus hin und führt zum Prüfstand zurück.
    Komponente fehlt oder Übergangszustände meldet, bleibt der Start
    gesperrt. Kein automatischer Wiederanlauf. Die Ansichten der Treiber
    können eigene Befehle enthalten und liegen außerhalb der App-Sperre.
+
+## Zwei Modellfamilien im selben Tab
+
+Die Modellauswahl beschränkt die Aufrufe auf die zur Familie passenden
+Profile, Startwerte und Szenarien. **simglucose** unterstützt auch
+explorative Einzelaufrufe der Stressszenarien mit den Startwerten der
+Hauptserie. Diese sind von den formalen Stressfällen mit 5101 und 5102
+zu unterscheiden. **Hovorka** verwendet die fünf Situationen aus TA‑03,
+die Profile 101–108 und die Startwerte 8101 und 8102. Die Tagesachse
+folgt der simulierten Uhr. Jeder der sechs Tage beginnt zur gleichen
+modellierten Uhrzeit wie der Wechsel am ersten Tag.
+
+Die Tagesansicht zeigt die gültige Zeit im Ziel und die Minuten unter
+den beiden Grenzen, zusätzlich die Minuten ohne Messung. Eine vierstündige
+Lücke erzeugt zwei getrennte Glukoselinien. Der interne Reglerzustand kann
+auch während einer Messlücke definiert sein. Die Erkennungszeit und der
+Anteil der Fälle mit einer Reaktion sind unterschiedliche Kennzahlen.
+In der App wird die Zeit nur bei festem Profil angezeigt. Bei Impulsen
+bezieht sich die Rückkehranzeige nur auf vorher erfolgreich erkannte
+Änderungen. Ergebnisse ohne diese Einschränkung stehen gesondert in den
+Auswertungstabellen.

@@ -9,7 +9,7 @@ extension TrioAdapt.Replay {
         let cases: [String: TrioAdapt.Readout]
     }
 
-    var resourceName: String { "TA01-\(subject)-\(seed)" }
+    var resourceName: String { "\(family.rawValue)-\(subject)-\(seed)" }
 
     private func reference() throws -> TrioAdapt.Readout? {
         guard let url = Bundle.main.url(forResource: resourceName, withExtension: "json") else { return nil }
@@ -19,12 +19,16 @@ extension TrioAdapt.Replay {
     func readPack(_ data: Data) throws -> TrioAdapt.Readout? {
         let group = try JSONDecoder().decode(Pack.self, from: data)
         let expected = ["up", "down", "pulseUp", "pulseDown", "stable"].flatMap { ["\($0)-fixed", "\($0)-standard"] }
-        guard group.revision == "40664087d1d816cb9a429cbafd20d9551df3af57",
+        guard group.revision == family.revision, family.subjects.contains(subject), family.seeds.contains(seed),
               group.subject == subject, group.seed == seed,
               Set(group.cases.keys) == Set(expected)
         else { throw Failure.incomplete }
         let result = group.cases["\(scenario.rawValue)-\(policy.rawValue)"]
-        try result?.validate()
+        for (name, readout) in group.cases {
+            try readout.validate()
+            guard !readout.cgm.contains(nil),
+                  !name.hasSuffix("-fixed") || readout.edits.isEmpty else { throw Failure.invalidSample }
+        }
         return result
     }
 

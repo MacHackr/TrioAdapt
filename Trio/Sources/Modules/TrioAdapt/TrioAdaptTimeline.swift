@@ -2,25 +2,19 @@ import Charts
 import SwiftUI
 
 struct AdaptTimeline: View {
-    private struct Sample: Identifiable {
-        let id: String
-        let minute: Int
-        let segment: String
-        let value: Double
-        let main: Bool
-    }
-
     let primary: TrioAdapt.Readout
     let comparison: TrioAdapt.Readout?
     let otherName: String
     let scenario: TrioAdapt.Scenario
+    var startHour = 0
     @State private var selectedDay = 0
     @State private var showFactor = false
     @State private var cursor: Int?
 
-    private var start: Int { selectedDay * TrioAdapt.day }
-    private var minute: Int { max(0, min(1435, ((cursor ?? 720) + 2) / 5 * 5)) }
-    private var index: Int { start + minute / 5 }
+    private var day: TrioAdapt.DisplayDay { TrioAdapt.DisplayDay(selectedDay, startHour: startHour) }
+    private var start: Int { day.start }
+    private var minute: Int { day.snapped(cursor) }
+    private var index: Int { day.index(at: cursor) }
 
     var body: some View {
         AdaptCard {
@@ -28,7 +22,7 @@ struct AdaptTimeline: View {
                 Text("Verlauf").font(.headline)
                 Spacer()
                 Button {
-                    selectedDay -= 1
+                    selectedDay = max(0, selectedDay - 1)
                 } label: {
                     Image(systemName: "chevron.left").frame(width: 40, height: 44)
                 }
@@ -36,7 +30,7 @@ struct AdaptTimeline: View {
                 .accessibilityLabel("Voriger Tag")
                 Text("Tag \(selectedDay + 1)").font(.subheadline.bold()).monospacedDigit()
                 Button {
-                    selectedDay += 1
+                    selectedDay = min(5, selectedDay + 1)
                 } label: {
                     Image(systemName: "chevron.right").frame(width: 40, height: 44)
                 }
@@ -52,7 +46,7 @@ struct AdaptTimeline: View {
                 .font(.footnote).foregroundStyle(.secondary)
             plot
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(String(format: "%02d:%02d", minute / 60, minute % 60))
+                Text(day.clock(at: cursor))
                     .font(.subheadline.weight(.semibold))
                 Spacer()
                 VStack(alignment: .trailing, spacing: 5) {
@@ -68,7 +62,12 @@ struct AdaptTimeline: View {
                 set: { cursor = Int($0) }
             ), in: 0 ... 1435, step: 5)
                 .accessibilityLabel("Messzeit")
-                .accessibilityValue(String(format: "%02d Uhr %02d", minute / 60, minute % 60))
+                .accessibilityValue(day.clock(at: cursor) + " Uhr")
+            if !showFactor {
+                Divider()
+                dayReport(primary, name: "TrioAdapt", color: AdaptPalette.adaptive)
+                if let comparison { dayReport(comparison, name: otherName, color: AdaptPalette.reference) }
+            }
             if scenario.isTemporary, selectedDay <= 1 {
                 Text(pulseNote).font(.footnote).foregroundStyle(.secondary)
             }
@@ -78,8 +77,12 @@ struct AdaptTimeline: View {
                 )
                 .font(.footnote).foregroundStyle(.secondary)
             }
-            if primary.edits.contains(start) || comparison?.edits.contains(start) == true {
-                Label("Profiländerung zum Tagesbeginn", systemImage: "slider.horizontal.3")
+            if primary.edits.contains(start) {
+                Label("TrioAdapt · Profiländerung am Tagesanfang", systemImage: "slider.horizontal.3")
+                    .font(.footnote)
+            }
+            if comparison?.edits.contains(start) == true {
+                Label(otherName + " · Profiländerung am Tagesanfang", systemImage: "slider.horizontal.3")
                     .font(.footnote)
             }
         }
@@ -105,32 +108,27 @@ struct AdaptTimeline: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// Missing samples split the line. No interpolation across an outage.
-    private func points(_ series: TrioAdapt.Readout, main: Bool) -> [Sample] {
-        let key = main ? "a" : "b"
-        var group = 0
-        var output: [Sample] = []
-        output.reserveCapacity(TrioAdapt.day)
-        for k in 0 ..< TrioAdapt.day {
-            let i = start + k
-            let value: Double
-            if showFactor {
-                value = series.factors[i] / series.preFactor
-            } else if let reading = series.cgm[i] {
-                value = Double(reading)
-            } else {
-                group += 1
-                continue
+    private func dayReport(_ trace: TrioAdapt.Readout, name: String, color: Color) -> some View {
+        let zones = day.zones(trace)
+        let tir = zones.timeInRange.map { $0.formatted(.number.precision(.fractionLength(1))) + " %" } ?? "–"
+        return VStack(alignment: .leading, spacing: 3) {
+            Text(name + " · Tag " + String(day.number + 1))
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(color)
+            Text("Im Ziel \(tir) · Unter 70 für \(zones.low * 5) min · Unter 54 für \(zones.veryLow * 5) min")
+                .font(.footnote).monospacedDigit()
+                .fixedSize(horizontal: false, vertical: true)
+            if zones.valid < TrioAdapt.day {
+                Text("\((TrioAdapt.day - zones.valid) * 5) Minuten ohne Messwert").font(.caption)
             }
-            output.append(Sample(
-                id: key + String(k), minute: k * 5, segment: key + String(group), value: value, main: main
-            ))
         }
-        return output
+        .accessibilityElement(children: .combine)
     }
 
     private var plot: some View {
-        let items = points(primary, main: true) + (comparison.map { points($0, main: false) } ?? [])
+        let a = day.points(primary, main: true, factor: showFactor)
+        let b = comparison.map { day.points($0, main: false, factor: showFactor) } ?? []
+        let items = a + b
         let peak = items.map(\.value).max() ?? 0
         let minimum = items.map(\.value).min() ?? 1
         let floor = showFactor ? min(0.65, minimum - 0.05) : 30.0
@@ -168,7 +166,9 @@ struct AdaptTimeline: View {
             AxisMarks(values: [0, 360, 720, 1080, 1440]) { item in
                 AxisGridLine()
                 AxisValueLabel {
-                    if let t = item.as(Int.self) { Text("\(t / 60) h") }
+                    if let t = item.as(Int.self) {
+                        Text(String(format: "%02d", (startHour + t / 60) % 24))
+                    }
                 }
             }
         }

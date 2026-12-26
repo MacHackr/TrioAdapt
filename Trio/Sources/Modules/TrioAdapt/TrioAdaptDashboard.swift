@@ -67,7 +67,7 @@ struct TrioAdaptDashboard: View {
     }
 
     private func resumeComparison() {
-        if page == .model, model.working == nil, model.adaptive == nil || model.fixed == nil {
+        if page == .model, model.working == nil, !model.prepared {
             model.prepare(selection)
         }
     }
@@ -75,8 +75,18 @@ struct TrioAdaptDashboard: View {
     private var controls: some View {
         AdaptCard {
             Text("Versuchsaufbau").font(.headline)
+            Picker("Stoffwechselmodell", selection: $selection.family) {
+                ForEach(TrioAdapt.Replay.Family.allCases, id: \.self) { family in
+                    Text(family.title).tag(family)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("trioadapt.model")
+            Text(setupNote)
+                .font(.footnote).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             Picker("Änderung", selection: $selection.scenario) {
-                ForEach(TrioAdapt.Scenario.phoneChoices, id: \.self) { item in
+                ForEach(selection.family.scenarios, id: \.self) { item in
                     Text(item.title).tag(item)
                 }
             }
@@ -108,10 +118,19 @@ struct TrioAdaptDashboard: View {
         }
     }
 
+    private var setupNote: String {
+        if selection.family == .transfer {
+            let time = String(format: "%02d:00", selection.startHour)
+            return "TA‑03 · Geänderte Elimination. Jeder Versuchstag beginnt um " + time +
+                " Uhr. Die Mahlzeiten folgen der Tagesuhr."
+        }
+        return "TA‑01 · Veränderte Insulinwirkung. Der Versuchstag beginnt um Mitternacht."
+    }
+
     private var profilePicker: some View {
         Menu {
             Picker("Virtuelles Profil", selection: $selection.subject) {
-                ForEach(3 ... 10, id: \.self) { number in
+                ForEach(selection.family.subjects, id: \.self) { number in
                     Text(String(format: "Profil %03d", number)).tag(number)
                 }
             }
@@ -124,8 +143,8 @@ struct TrioAdaptDashboard: View {
     private var seedPicker: some View {
         Menu {
             Picker("Startwert", selection: $selection.seed) {
-                ForEach(4101 ... 4104, id: \.self) { number in
-                    Text(String(number)).tag(UInt64(number))
+                ForEach(selection.family.seeds, id: \.self) { number in
+                    Text(String(number)).tag(number)
                 }
             }
         } label: {
@@ -157,8 +176,11 @@ struct TrioAdaptDashboard: View {
                     .foregroundStyle(.secondary)
             }
         }
-        AdaptTimeline(primary: adaptive, comparison: other, otherName: name, scenario: selection.scenario)
-            .id("\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)")
+        AdaptTimeline(
+            primary: adaptive, comparison: other, otherName: name, scenario: selection.scenario,
+            startHour: selection.startHour
+        )
+        .id("\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)")
     }
 
     private var referenceControl: some View {
@@ -176,13 +198,14 @@ struct TrioAdaptDashboard: View {
                 }
                 Button("Berechnung abbrechen", role: .cancel) { model.stop() }
                     .buttonStyle(.bordered)
-            } else if model.adaptive == nil, model.working == nil {
+            } else if !model.prepared, model.working == nil {
                 Button("Erneut versuchen") { model.prepare(selection) }.buttonStyle(.bordered)
             } else {
                 if model.reference != nil {
                     Text(
                         model.fromArchive
-                            ? "Gespeicherte Referenz aus TA‑01. TrioAdapt und der Regler ohne Lernen wurden hier neu berechnet."
+                            ?
+                            "Gespeicherte Referenz aus \(selection.family.code). Beide prädiktiven Varianten wurden hier neu berechnet."
                             : "Alle sichtbaren Verläufe wurden auf diesem iPhone berechnet."
                     )
                     .font(.footnote)
