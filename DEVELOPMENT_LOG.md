@@ -985,3 +985,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Häufigkeit solcher Fehler.
 - Vollständige Wiederholung in getrenntem Ausgabeordner läuft. Nächster
   Versuch trennt die beiden Zugriffswege auf denselben Sensor.
+
+## 2026-12-26 23:32 · 74 · Faktorieller Plan zur Trennung beider Messkanäle
+
+- Vorab festgelegt, welche zusätzlichen Sensorstörungen Regler und
+  Rettungsregel im Modell jeweils erhalten. Sieben Störmuster, fünf
+  Szenarien und zwei festgelegte Regler. Die 560 regulären Ausgangsläufe
+  werden über 3.920 Vierer geteilt. Weitere 11.760 Läufe sind geplant.
+- Die gewöhnliche Rettungsregel bleibt in jeder Welt aktiv. Vergleich
+  über Modellzeit, Sensortiefs, Rettungen und Erkennung mit unveränderten
+  Einzelprofilen. Die Effekte auf den Regler und auf die Rettungsregel
+  werden getrennt und im Zusammenspiel betrachtet. Noch keine Messung.
