@@ -728,3 +728,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Der Zusatzplan verwendet die noch ungeöffnete Gruppe 201–208.
   Entwicklungsstufe eins von TA‑04 läuft, keine Variante ausgewählt.
   Die früheren Kampagnen und ihre Kriterien bleiben unverändert.
+
+## 2026-12-26 22:45 · 55 · Erste Stufe vollständig rekonstruiert
+
+- Alle 21.588 Entwicklungsfälle einschließlich Referenz pro Fall
+  gespeichert. Alle 513 Ränge aus den Zählwerten und unabhängig
+  erzeugten Parametern reproduziert. 497 Kombinationen erreichen P = 0.
+- Die Startvariante liegt auf Rang 189. Damit treten exakt 25 Varianten
+  jeweils in 504 neuen Entwicklungsfällen an. Die zweite Stufe läuft.
+  Der erste Rang der Vorauswahl ist keine Festlegung für die App.
+- Zur Nachprüfung dient `python3 Research/Study/forecast_freeze.py --first-only`.
+  TA‑04 und TA‑05 bleiben bis zur gesicherten Auswahl ungeöffnet.
