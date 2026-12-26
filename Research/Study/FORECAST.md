@@ -169,3 +169,8 @@ python3 Research/Study/campaign.py development --jobs 1 \
 Der [vor der Suche festgeschriebene Plan](FORECAST_SEARCH.md) trennt
 Modell- und Sensortiefs, wertet zwei feste Stufen neu aus und legt die
 Rangfolge vor der Öffnung der zusätzlichen Prüfgruppe fest.
+
+Die [Auswertung der beiden Komponenten](FORECAST_EVALUATION.md)
+vergleicht alle vier prädiktiven Kombinationen und die vorab
+ausgegebenen Korrekturen für sieben Zeithorizonte. Die [Frage der
+Prüfhäufigkeit](CADENCE.md) erhält einen separaten Versuch.

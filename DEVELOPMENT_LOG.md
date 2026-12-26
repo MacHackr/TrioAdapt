@@ -764,3 +764,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   JSON in allen sechs Fällen bytegleich zur gesicherten Fassung.
 - Die zweite Auswahlstufe läuft. Die Swift- und Eingabeprüfung der neuen
   Profilgruppe folgt erst nach vollständig rekonstruierter Auswahl.
+
+## 2026-12-26 22:50 · 58 · Diagnose der beiden Lernprozesse vor der Prüfung
+
+- Ergänzende Festlegung für den faktoriellen Vergleich mit und ohne
+  jede Erweiterung. Zeitanteile und Änderungen innerhalb desselben
+  Vierers vergleichen. Zusammenspiel und Gesamteffekt getrennt ausweisen.
+- Verbindliche Auswertung der vorab ausgegebenen Prognosekorrekturen
+  über alle sieben Horizonte bei festem Profil. Zeitpunkt der späteren
+  Rückmeldung zählt. Rohverläufe müssen mit den regulären Läufen
+  übereinstimmen. Keine Veränderung der Auswahl oder Hauptentscheidung.
+- Vor Abschluss der zweiten Auswahlstufe. Profilgruppe 201–208 ist
+  weiterhin ungeöffnet. Branch und Basis erneut per Remote geprüft.
