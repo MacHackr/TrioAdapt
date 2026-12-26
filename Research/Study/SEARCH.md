@@ -42,3 +42,19 @@ Umsetzung des geschätzten Bedarfs gemeinsam geprüft.
   keine der getrennten Bedingungen des [Versuchsplans](../PROTOCOL.md).
   Die eigentliche Schlussauswertung gewichtet weder Tiefs gegen TIR noch
   eine Richtung gegen die andere auf.
+
+## Ausführen
+
+```bash
+Research/swift.sh build -c release --product trio-study
+python3 Research/Study/screen.py --output Research/.build/search --jobs 1
+```
+
+Der SwiftPM-Pfad `StudyScreen.swift` kodiert die Punkte und die beiden
+festen Entwicklungspläne. Er stellt keine Einstelloberfläche der iPhone-App
+bereit. `screen.py` sichert jeden Punkt, prüft die Fallmenge und berechnet die
+vorab definierte Sortierung. Die schlechtesten 20 % werden auf die nächste
+ganze Zahl von Läufen aufgerundet. In Stufe 2 betragen die Varianten des
+Anfangsprofils für die sechs Startwerte 85, 90, 100, 100, 110 und 115 %.
+Die zugehörigen Multiplikatoren der virtuellen Absorptionsgeschwindigkeit
+sind 1,12, 0,83, 1, 1,2, 1 und 0,9. Diese Unterschiede gelten von Beginn an.

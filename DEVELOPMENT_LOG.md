@@ -168,3 +168,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die weitere zweistufige Modellauswahl über 513 Varianten ist vor dem
   ersten Suchlauf in `Research/Study/SEARCH.md` festgelegt. Nur 001/002.
   Die Referenzkampagne läuft weiter. Keine Aussage zu den Prüffällen.
+
+## 2026-12-26 20:49 · 13 · Reproduzierbare Entwicklungssuche
+
+- Suchpfad ist nur in SwiftPM enthalten. Parameterbereiche und komplette
+  Fallmengen sind fest vorgegeben. `Research/Study/screen.py` wertet
+  Verlust und ungünstigstes Fünftel aus und speichert jedes Zwischenergebnis.
+- Der unveränderte Pilotfall daily/001/101/Anstieg ist nach Erweiterung der
+  Eingänge bytegleich. Fünf der 20 Fälle des Ausgangspunkts zusätzlich mit
+  dem getrennten Python-Scoring abgeglichen. Der Basispunkt braucht ca. 0,54 s.
+- Als Nächstes den vorab festgelegten Lauf über beide Stufen durchführen,
+  während die Referenzkampagne fortgesetzt wird. Profil- und Sensordaten
+  des Prüfstands sind zu keiner Zeit Eingaben der Optimierung.

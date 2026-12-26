@@ -12,6 +12,12 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "screen" {
+                guard arguments.count == 3, let candidate = Int(arguments[1]), (0 ... 512).contains(candidate),
+                      let stage = Int(arguments[2]), (1 ... 2).contains(stage)
+                else { throw Usage.parameters }
+                return try TrioAdapt.StudyScreen.run(index: candidate, stage: stage)
+            }
             guard (5 ... 7).contains(arguments.count),
                   let subject = Int(arguments[1]), (1 ... 10).contains(subject),
                   let seed = UInt64(arguments[2]),

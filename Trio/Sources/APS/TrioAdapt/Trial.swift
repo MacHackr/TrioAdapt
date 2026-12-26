@@ -8,6 +8,9 @@ extension TrioAdapt {
         let policy: ReviewPolicy
         var useQuestCF = false
         var allowRescue = true
+        // Nuisance variation for development-only robustness checks.
+        var initialScale = 1.0
+        var absorptionScale = 1.0
 
         struct Sample: Sendable {
             let step: Int
@@ -37,7 +40,7 @@ extension TrioAdapt {
             var pump = VirtualPump()
             var controller = initial
             var reviewer = Reviewer()
-            var profile = BenchProfile(subject, useQuestCF: useQuestCF)
+            var profile = BenchProfile(subject, scale: initialScale, useQuestCF: useQuestCF)
             var lastRescue: Int?
             var lowStreak = 0
             var samples: [Sample] = []
@@ -48,7 +51,7 @@ extension TrioAdapt {
                 if step > warmup, step.isMultiple(of: day) {
                     let readings = samples.suffix(day).compactMap(\.sensor)
                     event = reviewer.review(policy, at: step, readings: readings)
-                    profile = BenchProfile(subject, scale: reviewer.scale, useQuestCF: useQuestCF)
+                    profile = BenchProfile(subject, scale: initialScale * reviewer.scale, useQuestCF: useQuestCF)
                 } else {
                     event = .none
                 }
@@ -72,7 +75,10 @@ extension TrioAdapt {
                 )
                 let decision = try controller.decide(observed)
                 let receipt = try pump.accept(decision, profile: profile, meal: meal)
-                let truth = scenario.change(at: step - warmup)
+                let change = scenario.change(at: step - warmup)
+                let truth = Perturbation(
+                    change.peripheral, hepatic: change.hepatic, absorption: change.absorption * absorptionScale
+                )
                 var nadir = before
                 for minute in 0 ..< 5 {
                     try plant.advance(
@@ -84,7 +90,7 @@ extension TrioAdapt {
                 }
                 samples.append(Sample(
                     step: step, sensor: sensor, plasma: before, nadir: nadir, truth: truth, stimulus: signal,
-                    review: event, scale: reviewer.scale, rescue: rescue, decision: decision, receipt: receipt
+                    review: event, scale: profile.scale, rescue: rescue, decision: decision, receipt: receipt
                 ))
                 if (step + 1).isMultiple(of: hour) || step + 1 == steps {
                     progress?(step + 1)
