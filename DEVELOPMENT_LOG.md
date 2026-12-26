@@ -127,3 +127,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   ist über alle CSV-Bytes identisch. Pilotkampagne läuft weiter.
 - Die Schätzer wurden bisher nur auf konstruierten Evidenzfenstern geprüft.
   Nächster Schritt ist der Test im rückgekoppelten prädiktiven Regler.
+
+## 2026-12-26 20:42 · 10 · Prädiktiver Regler und negatives Pilotresultat
+
+- Neuer Entscheidungsweg ohne oref: Modellantwort über 210 min, diskrete
+  Optimierung einer virtuellen temporären Rate, asymmetrische Kosten und
+  Rücksicht auf bereits abgegebene Mengen. Maximale virtuelle Rate
+  begrenzt. Keine Mikroboli des neuen Reglers.
+- Drei neue Tests für Aussetzer, Schutz bei niedrigen Werten und Kausalität
+  bestehen. 120 Läufe aller drei Varianten abgeschlossen. Vollständige
+  Fallwerte in `Research/Results/Pilot/initial.csv`, Beurteilung daneben.
+- Die dynamischen Schätzer verschlechtern im Mittel die TIR bei steigendem
+  Bedarf gegenüber dem gleichen Regler ohne Lernen. Häufige Fehlreaktionen
+  bei stabilem Bedarf. Hypothese für die Überarbeitung ist eine verzerrte
+  zeitliche Zuordnung von Mahlzeit und verzögerter Abgabe. Als Nächstes
+  parallel verzögerte Referenzzufuhr und längere Zeitfenster untersuchen.

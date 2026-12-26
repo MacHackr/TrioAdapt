@@ -1,0 +1,175 @@
+import Foundation
+
+extension TrioAdapt {
+    /// Receding-horizon research controller. Its sole action type is accepted by VirtualPump.
+    struct PredictiveController: VirtualController, Sendable {
+        private var model: DelayModel?
+        private var signal = SensorTrack()
+        private var estimator: NeedEstimator
+        private var previousGrams = 0.0
+        private var previousProfile: BenchProfile?
+        private var clock: Date?
+        private var recentLow = 0
+
+        init(_ method: NeedEstimator.Method) {
+            estimator = NeedEstimator(method: method)
+        }
+
+        mutating func decide(_ input: Observation) throws -> BenchDecision {
+            let profile = input.profile
+            let previousLevel = signal.level
+            let previousValid = signal.valid >= 3
+            if let clock, input.time.timeIntervalSince(clock) != 300 {
+                // Out-of-sequence data cannot be interpreted as a full new 5-minute receipt.
+                guard input.time > clock else { return hold(input) }
+                reset()
+            }
+            if previousProfile != nil, previousProfile != profile {
+                // Retain already committed mass but never stack the old estimate on a manual edit.
+                estimator.invalidate(longGap: true)
+            }
+            if model == nil { model = DelayModel(hourly: profile.hourly) }
+            var impact: DelayModel.Impact?
+            if let received = input.previous, clock != nil {
+                guard received.total.isFinite, received.total >= 0 else {
+                    reset()
+                    return hold(input)
+                }
+                impact = model?.advance(units: received.total, grams: previousGrams)
+            } else if clock != nil {
+                reset()
+                return hold(input)
+            }
+            previousGrams = input.announcedGrams + input.rescueGrams
+            clock = input.time
+            previousProfile = profile
+
+            guard signal.update(input.sensor), let observed = input.sensor else {
+                estimator.invalidate(longGap: signal.loss >= 24)
+                return hold(input)
+            }
+            if observed < 85 || input.rescueGrams > 0 { recentLow = hour }
+            if recentLow > 0 { recentLow -= 1 }
+            if previousValid, let impact {
+                estimator.observe(from: previousLevel, to: signal.level, impact: impact, profile: profile)
+            }
+            let factor = estimator.factor
+            let uncertainty = estimator.uncertainty
+            let short = signal.level + 4 * min(0, signal.velocity)
+            if observed < 88 || short < 85 || input.rescueGrams > 0 {
+                return BenchDecision(
+                    temporary: TemporaryRate(hourly: 0, minutes: 30),
+                    factor: factor, state: .guarded, uncertainty: uncertainty
+                )
+            }
+            guard let model else { return hold(input) }
+            let planned = Self.plan(
+                input, model: model, signal: signal, impact: impact, factor: factor, uncertainty: uncertainty
+            )
+            guard planned.isFinite else {
+                reset()
+                return hold(input)
+            }
+            let ceiling = recentLow > 0 ? profile.hourly : VirtualPump.maxRate
+            let amount = VirtualPump.rounded(min(ceiling, max(0, planned)))
+            let state: BenchDecision.State = recentLow > 0 ? .guarded : abs(factor - 1) >= 0.05 ? .adapting : .tracking
+            return BenchDecision(
+                temporary: TemporaryRate(hourly: amount, minutes: 30),
+                factor: factor, state: state, uncertainty: uncertainty
+            )
+        }
+
+        private mutating func reset() {
+            self = Self(estimator.method)
+        }
+
+        private func hold(_ input: Observation) -> BenchDecision {
+            // Cancel an outstanding high temp, but let a protective reduction expire.
+            let cancel = (input.active?.hourly ?? 0) > input.profile.hourly
+            return BenchDecision(
+                temporary: cancel ? TemporaryRate(hourly: 0, minutes: 0) : nil,
+                factor: estimator.factor, state: .waiting, uncertainty: estimator.uncertainty
+            )
+        }
+
+        private static let horizon = 42
+
+        /// Unit step response of the delay model to 30 minutes at one additional rate unit.
+        /// Precomputing the linear term allows exact search of the pump grid at low cost.
+        private static let response: [Double] = {
+            var model = DelayModel(hourly: 0)
+            var effect = 0.0
+            return (0 ..< horizon).map { tick in
+                let flux = model.advance(units: tick < 6 ? 1.0 / 12 : 0, grams: 0)
+                effect = (1 - NeedEstimator.reversion) * effect + flux.insulin
+                return effect
+            }
+        }()
+
+        private struct Prediction {
+            let center: Double
+            let lower: Double
+            let response: Double
+        }
+
+        private static func plan(
+            _ input: Observation, model: DelayModel, signal: SensorTrack, impact: DelayModel.Impact?,
+            factor: Double, uncertainty: Double
+        ) -> Double {
+            let p = input.profile
+            let basal = p.hourly * factor
+            let effectiveISF = p.sensitivity / factor
+            let resting = NeedEstimator.resting
+            let reversion = NeedEstimator.reversion
+            var predicted = signal.level + 1.3 * signal.velocity
+            var discrepancy = signal.velocity
+            if let impact {
+                let modeled = p.sensitivity * (p.hourly / 12 + impact.carbs / p.gramsPerUnit) - effectiveISF * impact.insulin
+                discrepancy -= modeled - reversion * (signal.level - resting)
+            }
+            discrepancy = min(3, max(-4, discrepancy))
+            var future = model
+            var postMeal = 0.0
+            var points: [Prediction] = []
+            points.reserveCapacity(horizon / 3)
+            for k in 0 ..< horizon {
+                let flux = future.advance(
+                    units: basal / 12 + (k == 0 ? input.mealUnits : 0),
+                    grams: k == 0 ? input.announcedGrams + input.rescueGrams : 0
+                )
+                let glucoseFromMeal = p.sensitivity * flux.carbs / p.gramsPerUnit
+                postMeal = postMeal * (1 - reversion) + glucoseFromMeal
+                predicted += (resting - predicted) * reversion + glucoseFromMeal
+                predicted += p.sensitivity * p.hourly / 12 - effectiveISF * flux.insulin + discrepancy
+                discrepancy *= 0.84
+                if k % 3 == 2 {
+                    let spread = min(1.0, Double(k + 1) / 18) * (7 + 34 * uncertainty) + 0.085 * postMeal
+                    points.append(Prediction(center: predicted, lower: predicted - spread, response: response[k] * effectiveISF))
+                }
+            }
+
+            // The profile ceiling and pending insulin limit constrain the feasible candidates.
+            let pending = model.pendingInsulin + input.mealUnits - (p.hourly / 12 * DelayModel.carry)
+            let permitted = pending > 6 ? p.hourly : min(VirtualPump.maxRate, 3 * p.hourly)
+            let last = input.previous?.hourly ?? p.hourly
+            var best = Double.infinity
+            var answer = 0.0
+            for index in 0 ... Int((permitted * VirtualPump.increments).rounded()) {
+                let candidate = Double(index) / VirtualPump.increments
+                let deviation = candidate - basal
+                var cost = 42 * deviation * deviation + 22 * (candidate - last) * (candidate - last)
+                for point in points {
+                    let drop = deviation * point.response
+                    let error = point.center - drop - p.target
+                    let danger = max(0, 94 - point.lower + drop)
+                    cost += (error < 0 ? 1.5 : 1) * error * error + 7 * danger * danger
+                }
+                if cost < best {
+                    best = cost
+                    answer = candidate
+                }
+            }
+            return answer
+        }
+    }
+}
