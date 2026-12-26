@@ -163,3 +163,9 @@ Research/swift.sh build -c release --product trio-study
 python3 Research/Study/campaign.py development --jobs 1 \
   --arms adapt reversible calibrated combined --output Research/.build/forecast-first
 ```
+
+## Systematische Auswahl
+
+Der [vor der Suche festgeschriebene Plan](FORECAST_SEARCH.md) trennt
+Modell- und Sensortiefs, wertet zwei feste Stufen neu aus und legt die
+Rangfolge vor der Öffnung der zusätzlichen Prüfgruppe fest.

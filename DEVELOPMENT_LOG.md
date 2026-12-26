@@ -634,3 +634,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Trennungsprüfung bestanden. Hardware und iOS-Laufzeit weiter offen.
 - Nächster Forschungsstand ist die vorab festgelegte zweite Auswahlrunde
   mit zwei unabhängigen Modellfamilien und getrennten Tieffehlern.
+
+## 2026-12-26 22:27 · 48 · Auswahlverfahren TA‑04 vor der Suche festgelegt
+
+- 512 Halton-Punkte und der erste Entwurf, 42 Entwicklungsfälle in
+  Stufe eins. Erste 24 plus Startpunkt in 504 neuen Entwicklungsfällen
+  je Variante. Die bisherigen 15 TA‑01-Koeffizienten bleiben fest.
+- Die Zunahme von Tiefs wird für Sensor und Modell sowie die zwei
+  Modellfamilien getrennt bewertet und hat Vorrang. Zusätzlich Verlust
+  an Zielzeit, Folgetag, Rückkehr, Erkennungszeit und schwerste Verläufe.
+  Der Vergleichsregler dieser Phase ist die gesperrte TA‑01-Auswahl.
+- Plan gegen den Ereigniskatalog, die Zeitfenster und die Prüfregeln
+  geprüft. Noch keine systematische Suche und keine Öffnung von TA‑04.
