@@ -129,3 +129,32 @@ Die zusätzliche Vorrangregel verhindert nur eine Verschlechterung von
 Familienmitteln, sofern passende Varianten gefunden werden. Sie kann weder
 Verschlechterungen in einzelnen Profilen oder Richtungen ausschließen noch
 beide Modellfamilien als unabhängige Stichprobe realer Menschen validieren.
+
+## Ausführung
+
+Der Swift-Code für die Suche ist nur in der Testumgebung verfügbar.
+Die Eingabe `forecast-search` akzeptiert ausschließlich die Nummern
+−1 bis 512 und die beiden Stufen. Die Kommandozeile exportiert pro
+Kombination alle Zählwerte. Eine rotierende Prüfung aller Datenwörter der
+äußeren Einflüsse einschließlich der Messlücken dient der Paarzuordnung.
+Diese einfache 64-Bit-Prüfsumme ist kein Integritätsnachweis für die
+unabhängige Studie. Dort gelten weiterhin die vollständigen Rohdaten und
+deren SHA-256-Werte.
+
+```bash
+Research/swift.sh test --filter 'ForecastSearchTests|ForecastDesignTests'
+Research/swift.sh build -c release --product trio-study
+work=Research/.build/forecast-search
+python3 Research/Study/forecast_audit.py --cache "$work/precheck" --all
+python3 Research/Study/forecast_runner.py --output "$work" --jobs 1
+```
+
+Der erste Python-Aufruf wertet die vollständige Ausgabe für Index −1 und
+0 über beide Stufen aus und vergleicht jede Zeile mit der Kurzfassung.
+Bei einer neuen Programmversion ein frisches Arbeitsverzeichnis benutzen.
+Die Suche bindet die ausführbare Datei, die Festlegung und beide
+Auswertungsskripte an eine gemeinsame Prüfsummenliste. Jede Variante wird
+erst nach erfolgreicher Validierung gespeichert. Dasselbe Kommando setzt die
+Suche im gleichen Ordner mit dem gleichen Programm fort. Bei zwischenzeitlich
+verändertem Swift-Build mit `--binary "$work/trio-study"` ausdrücklich die
+ursprüngliche Kopie auswählen.

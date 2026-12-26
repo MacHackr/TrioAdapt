@@ -159,3 +159,14 @@ python3 Research/Study/replay_audit.py --sample-trio
 Die gesonderte [Übertragungsstudie TA‑03](TRANSFER.md) hat eigene
 Parameter und Startwerte. Auch für deren Referenzlauf kann
 `checkpoint.py transfer trio Research/.build/transfer` benutzt werden.
+
+## Zweite Entwicklung TA‑04
+
+Die Auswertung der alten Fehler hat zu einem [neuen Plan](FORECAST.md)
+mit eigenen Testprofilen geführt. [Auswahl und Wiederaufnahme der Suche](FORECAST_SEARCH.md)
+sind von der Hauptstudie getrennt. Das historische Programm zu Commit
+`87448485d` kann die 42 bzw. 504 Entwicklungsfälle in einer einzigen
+Ausgabe verdichten. Es verweigert die neuen Arme außerhalb der
+Entwicklung. `forecast_audit.py --all` prüft die Messung mit dem
+vorherigen TA‑01-Regler und dem Anfangszustand der neuen Kombination
+in je 546 vollständigen Einzelläufen.

@@ -660,3 +660,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Vor der Hauptsuche folgt der unabhängige Vergleich des neuen verkürzten
   Ergebnispfads mit der vollständigen CSV-Ausgabe. Keine neue Testgruppe
   wurde angesteuert.
+
+## 2026-12-26 22:33 · 50 · Zweite Auswertung gegen alle 1092 vollständigen Verläufe geprüft
+
+- Vor der Parametersuche die beiden Referenzpunkte −1 und 0 über 42 und
+  504 Fälle je Verfahren auf dem normalen CSV-Weg einzeln gerechnet.
+  1.092 Übereinstimmungen bei allen Zählwerten und Prüfsummen der äußeren
+  Eingaben. Keine Verwechslung der 1.728 Modellpunkte mit Lückentagen.
+- 29 Python-Tests bestanden. Negative Prüfungen für manipulierte Eingaben,
+  alte Berechnungen und unzulässige Kommandozeilen erfolgreich. Vorrang
+  der Tiefenprüfung mit exakten Brüchen umgesetzt.
+- Swift-Stand `87448485d`. SHA-256 des Release-Programms
+  `22ae08a311fc8b5e77af1fdefe7c69e9729bd2dac2e45baf01f57f61e35fbf87`.
+  Die Prüfsummenliste bindet Parameterplan, Auswertung und Programm.
+  Anschließend startet die vorab festgelegte Suche mit einem Prozess.
