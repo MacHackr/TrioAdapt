@@ -1079,3 +1079,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Der Regressionsplan umfasst nun 5.720 prädiktive Fälle plus eine
   Originalreferenz. Die Ausführung folgt nach dem Release-Build.
   Noch keine Erzeugung oder Auswertung der neuen Lerndaten.
+
+## 2026-12-26 23:58 · 81 · TA‑06b · Messlücken stoppen die Erkennung
+
+- In der ersten Gruppe 320 ungestörte Quellen und 6.720 gestörte
+  Verläufe vollständig abgeglichen. Die Zusammenfassung enthält 3.906
+  getrennte Effekte. SHA‑256 der Einzelmatrix
+  `798fd5133502a5f2dabf98a52ba7b586d34b6e778fe85c74c2d2bb4c2676c12b`.
+- Zwei tägliche Lücken von je 15 Minuten lassen bei 97,92 % Abdeckung
+  weniger als die nötigen zwölf Stunden ununterbrochener Evidenz zu.
+  Die Kombination erkennt keinen der 32 Anstiege und keinen der
+  32 Abfälle. Bei wiederholtem Druck erklärt der Rettungskanal fast
+  alle zusätzlichen virtuellen Rettungen. Modell und Sensor getrennt
+  berichtet. Kein Vergleich mit dem ursprünglichen Trio in TA‑06b.
+- Die beiden Hovorka-Gruppen laufen weiter. Anschließend die gesamte
+  Messprüfung aus dem lokalen Cache wiederholen. Die Lücken erfordern
+  ein gesondertes Experiment mit einer zeitbewussten Bilanz.

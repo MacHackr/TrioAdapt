@@ -91,7 +91,79 @@ Die Antwort auf einen niedrigen Sensorwert wurde nicht verändert.
   verwendeten virtuellen Eingaben zweier TrioAdapt-Varianten. Sie liefert
   keinen direkten Vergleich mit dem ursprünglichen Trio.
 
-## TA‑06c · Die Tiefs liegen je nach Modell in anderen Zeitfenstern
+## B · Sensorfehler wirken über zwei Wege
+
+[Plan und Störmuster](../../Study/SENSOR.md) ·
+[unabhängige Messprüfung](../../Study/sensor.py) ·
+[gepaarte Effekte](../../Study/sensor_report.py)
+
+Bei gleichem Bedarf vergleichen wir zuerst einen gemeinsamen,
+zusätzlich gestörten Messkanal mit der gewöhnlichen Messung (11 minus
+00). In zwei weiteren künstlichen Welten sieht jeweils nur der Regler
+oder nur die simulierte Rettungsregel den zusätzlichen Fehler. Die
+mittleren Beiträge beider Kanäle erklären zusammen 11 minus 00.
+Der Interaktionsterm misst, wie stark sich der Effekt eines Kanals in
+Anwesenheit der anderen Störung ändert. Das ist eine nachträgliche
+Diagnose, kein Vorschlag, eine Rettung bei Menschen auszulassen.
+
+### simglucose 003–010
+
+[7.040 vollständige Verläufe](sensor-primary.csv) ·
+[3.906 Effektschätzungen mit Intervallen](sensor-primary-effects.csv)
+
+Je 32 Paare und acht virtuelle Profile. Die Tabelle zeigt die
+**Kombination bei stabilem Bedarf**. Δ Zeitanteile in Prozentpunkten
+über sechs Tage. Rettungen sind zusätzliche simulierte Ereignisse je
+Verlauf. Ein Ausschlag ist eine mindestens sechs Stunden anhaltende
+Abweichung des Faktors um mindestens 12,5 % vom Ausgangswert.
+
+| Störung | Δ Sensorzielzeit | Δ Sensor unter 70 | Δ Modellzielzeit | Δ Modell unter 70 | Δ Rettungen | Δ Anteil mit Ausschlag |
+|---|---:|---:|---:|---:|---:|---:|
+| Druck 10 | +0,024 | +0,024 | +0,060 | 0 | +0,063 | 0 |
+| Druck 24 | +0,116 | +0,065 | +0,166 | +0,013 | +0,125 | 0 |
+| Druck 48 | −0,090 | +0,391 | +0,177 | +0,027 | +1,094 | 0 |
+| Täglicher Druck 55 | −1,161 | +1,452 | +0,257 | −0,045 | +4,719 | +6,25 |
+| Abweichung −25 | +0,190 | +0,161 | −3,194 | −0,043 | +0,313 | +43,75 |
+| Abweichung +25 | −0,302 | +0,114 | +0,971 | +0,441 | +0,188 | +15,625 |
+| Zweimal täglich 15 min Lücke | +0,257 | +0,020 | +0,215 | 0 | +0,031 | −18,75 |
+
+**Wiederholter Druck.** Die Zahl der Rettungen steigt in der Kombination
+von 3 auf 154. Bei 152 davon liegt die Modellglukose im selben Takt
+bei mindestens 70 mg/dl. Das belegt keine fehlende Notwendigkeit.
+Vom Anstieg um 4,719 je Verlauf entfallen im Mittel 4,703 auf den
+Rettungskanal und 0,016 auf den Reglerkanal. Das 95-%-Profilintervall
+der gesamten Zunahme reicht von +3,500 bis +5,969 Ereignissen.
+Beim ersten Entwurf steigt die Anzahl von 3 auf 127. Die Zunahme
+ist in der Kombination um 0,844 je Verlauf größer, Intervall
+[+0,281, +1,375].
+
+**Anhaltender Messfehler.** Bei der Abweichung nach unten erscheint die
+Sensorzielzeit leicht besser. Die Modellzielzeit sinkt um 3,194 Punkte,
+Intervall [−4,006, −2,490]. Bei der Abweichung nach oben liegen 67
+Modelltakte unter 54 mg/dl. In 62 davon zeigt der Sensor gleichzeitig
+mindestens 70. Ohne Zusatzfehler gab es in dieser Gruppe keinen solchen
+Modelltakt. Die geringe mittlere Differenz kann einzelne erhebliche
+Abweichungen verdecken.
+
+**Lücken und wechselnder Bedarf.** Ein Rückgang der Ausschläge bei
+stabilem Bedarf ist hier kein Fortschritt. Bei dauerhaftem Anstieg fällt
+die Zahl der erkannten Änderungen in der Kombination von 31 auf 0, bei
+Abfall von 32 auf 0. Auch bei den beiden 24-Stunden-Impulsen gibt es
+keinen Treffer. Beim ersten Entwurf bleiben zwei von 32 dauerhaften
+Anstiegen und kein Abfall erkennbar. Jeweils 36 von 1.728 Messungen
+fehlen, entsprechend einer Abdeckung von 97,92 %.
+
+Der zeitliche Abstand ist entscheidend. In der Kombination löscht
+[`interrupt(long: false)`](../../../Trio/Sources/APS/TrioAdapt/Control/ReversibleEstimate.swift)
+die gesammelten Stunden. Für die nächste Aktualisierung braucht es
+zwölf abgeschlossene Stunden. Zwischen den beiden Lücken liegen aber
+nur 141 Messpunkte, selbst ohne die zusätzliche Wiederanlaufzeit zu
+wenig für 144 auswertbare Übergänge. Das Problem betrifft die
+Anpassung des Faktors. Die kurzzeitige Rückkopplung kann weiterarbeiten.
+Das Ergebnis verlangt einen eigenen Versuch zu unterbrochenen
+Messreihen. Die eingefrorene Variante bleibt unverändert.
+
+## C · Die Tiefs liegen je nach Modell in anderen Zeitfenstern
 
 [Auswertungsplan](../../Study/MEAL_TIMING.md) ·
 [Quellcode](../../Study/meal_timing.py) · 560 vollständige,
