@@ -56,7 +56,8 @@ let package = Package(
     platforms: [.macOS(.v14)],
     products: [
         .library(name: "Trio", targets: ["Trio"]),
-        .executable(name: "trio-study", targets: ["TrioStudy"])
+        .executable(name: "trio-study", targets: ["TrioStudy"]),
+        .executable(name: "trio-pool", targets: ["TrioPooling"])
     ],
     targets: [
         .target(
@@ -79,6 +80,11 @@ let package = Package(
             name: "TrioStudy",
             dependencies: ["Trio"],
             path: "Study"
+        ),
+        .executableTarget(
+            name: "TrioPooling",
+            dependencies: ["Trio"],
+            path: "Pooling"
         ),
         // Same upstream scenario builders in an independent differential test target.
         .testTarget(

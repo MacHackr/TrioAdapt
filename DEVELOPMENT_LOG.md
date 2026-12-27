@@ -4694,3 +4694,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Für beide Varianten je 240 Takte mit verschobenen Zeitstempeln
   entscheidungsgleich, je 19 abgeschlossene Stunden. Noch kein
   Gruppenvergleich. Als Nächstes eigener Ausgabepfad und Pilot.
+
+## 2026-12-27 11:07 · 338 · TA‑21 · Geschlossene Versuchsreihen und Ausgabe
+
+- Die Ausführung verwendet je drei getrennte virtuelle Welten
+  mit denselben äußeren Reizen. Der erste Entwurf, die adaptive
+  und die gleichgewichtete Mischung liefern vollständige Verläufe.
+  Der Beobachter hält die vorab ausgestellten Stundenprognosen
+  getrennt vom Steuereingang fest.
+- Die iPhone-Rechenfunktion ist auf die 480 ursprünglichen
+  Aufgaben der beiden festgelegten Gruppen begrenzt. Zusätzliche
+  Entwicklungsfälle sind ausschließlich im Paket verfügbar.
+  Eigenes Kommando trio-pool im bestehenden AlgorithmPackage,
+  keine Änderung an den früheren Programmen.
+- Alle neuen Quellen und zwei Tests gegen das vorhandene
+  Swift-Modul typgeprüft. Der Messdatenexport stimmt Quelltext
+  für Quelltext mit TA‑01 überein. Jetzt aus diesem Git-Archiv
+  optimiert bauen und die getrennte Pilotgruppe kontrollieren.
