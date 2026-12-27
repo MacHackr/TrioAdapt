@@ -3989,3 +3989,12 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Keine Evidenz für zuverlässige individuelle Entlastung aus
   der gelernten Terminwahl. Die Wiederholungen mit TA-12 und
   die getrennten vollständigen Vergleiche mit Trio folgen.
+
+## 2026-12-27 09:07 · 286 · TA-01 – erste Referenzwerte für geänderte Prüfkriterien
+
+- Beide Durchläufe zu Profil 003 mit 6101 und 6102 sind
+  vollständig. Vier direkte Kontrollen stimmen auf 1.363.162
+  Bytes mit dem gemeinsamen Ablauf überein. Acht von 64
+  Fällen mit strenger und großzügiger Tagesregel gesichert.
+- Die Serie wird fortgesetzt. Kein Vergleich vor dem Abschluss
+  der acht Profile und dem Abgleich der späteren Kontrollen.
