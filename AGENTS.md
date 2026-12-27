@@ -505,3 +505,10 @@ If access fails, preserve the commit locally and report the failure.
   `TRIOADAPT_COMPLETE_LOWS=1` for all 1,016 paired comparisons,
   spanning two signals, seven windows and three areas. Keep
   post-trial model plasma separate from the live pathway.
+
+## App checks for the matched stable comparator
+
+- For the app's two first-controller groups, compare each aggregate
+  and profile with the original TA-25 cases under
+  `TRIOADAPT_COMPLETE_GROUPS=1`. Limit this display to the
+  whole-controller contrast. Other app groups use other methods.

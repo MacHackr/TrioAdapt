@@ -205,6 +205,7 @@
                 try deadlines(group, arm: arm, plan: plan, strict: strict)
                 try checkOverlap(group, arm: arm, plan: plan, strict: strict)
                 try checkRules(group, arm: arm, plan: plan, strict: strict)
+                try checkStable(group, arm: arm, plan: plan, strict: strict)
                 verified += original.count
                 print("\(family.code) \(read) packs, \(original.count) pairs, \(comparisons) paired counts")
             }

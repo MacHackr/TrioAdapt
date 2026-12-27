@@ -1377,3 +1377,31 @@ Die [Ergebnisse](Results/TA23/README.md) beschreiben nur die
 künstliche Tagesregel und die Zahl der Eingriffe im Modell.
 Auch eine exakt bekannte Anzahl nach einer Abweichung belegt keinen
 späteren Glukoseverlauf. Es werden keine neuen Zielzeiten gezeigt.
+
+## Welcher Teil des Abstands kommt beim Wechsel hinzu?
+
+1. Unter **Gruppe** die Hauptgruppe **simglucose** berechnen.
+   **Alle Profile** wählen, danach den dauerhaften Anstieg, die
+   tägliche Prüfung und **Profiländerungen**. Die Differenz
+   zum Original beträgt −3. Bei konstantem Bedarf sind es
+   ebenfalls −3. Die zusätzliche Differenz ist null.
+2. Die einzelnen Paare zeigen trotzdem Bewegung. Drei haben eine
+   negative und drei eine positive zusätzliche Differenz, 26
+   bleiben gleich. Beim dauerhaften Rückgang verteilen sich die
+   32 Fälle auf 1, 1 und 30. Der Profilfilter berechnet beide
+   Summen und die Zahl der Vorzeichen neu.
+3. **24 Stunden +25 %** wählen. Hier liegen sieben Änderungen
+   gegenüber vier bei Trio vor. Der Abstand von +3 bedeutet
+   gegenüber den −3 bei konstantem Bedarf eine **zusätzliche
+   Differenz von +6**. Der Wert sechs ist keine Zahl beobachteter
+   Eingriffe.
+
+Die Funktion umfasst die vollständigen Vergleiche des ersten
+Entwurfs mit Trio in TA‑01 und TA‑03, auch für die drei
+Sensorzeitanteile. Sie ordnet die Fälle anhand von Profil,
+Startwert und Prüfregel zu, unabhängig von ihrer Sortierung.
+Andere Gruppen der App verwenden andere Verfahren. Die
+[gesonderte Auswertung von TA‑25](Results/TA25/README.md)
+trennt zusätzlich die Wirkung des Nachlernens von der übrigen
+Entscheidungslogik, einschließlich des ersten Entwurfs bei den
+Profilen 201 bis 208.

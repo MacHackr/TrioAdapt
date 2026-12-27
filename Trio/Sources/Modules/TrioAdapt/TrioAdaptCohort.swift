@@ -158,7 +158,11 @@ struct AdaptCohortResult: View {
             .pickerStyle(.menu)
             .accessibilityIdentifier("trioadapt.group.measure")
             if let contrast = group.contrast(chosen, scenario: scenario, policy: policy, subject: subject) {
-                AdaptCohortContrast(contrast: contrast, open: open)
+                AdaptCohortContrast(
+                    contrast: contrast,
+                    twin: group.stableContrast(chosen, scenario: scenario, policy: policy, subject: subject),
+                    open: open
+                )
             }
         }
     }

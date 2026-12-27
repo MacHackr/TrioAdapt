@@ -3,6 +3,7 @@ import SwiftUI
 struct AdaptCohortContrast: View {
     typealias Group = TrioAdapt.Cohort
     let contrast: Group.Contrast
+    let twin: Group.StableContrast?
     let open: (Group.Key) -> Void
     @State private var showAll = false
     private var measure: Group.Measure { contrast.measure }
@@ -22,6 +23,9 @@ struct AdaptCohortContrast: View {
             total("Differenz", value: format(contrast.delta, n: count, signed: true), tone: .primary)
             Text("TrioAdapt minus Trio · \(count) Paare · sechs Tage je Verlauf")
                 .font(.caption).foregroundStyle(.secondary)
+            if let twin {
+                stable(twin)
+            }
             if let common = contrast.common {
                 reachability(common)
             }
@@ -76,6 +80,25 @@ struct AdaptCohortContrast: View {
         .font(.footnote)
         .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
+    }
+
+    private func stable(_ value: Group.StableContrast) -> some View {
+        VStack(alignment: .leading, spacing: 9) {
+            Divider()
+            Text("Was ändert sich durch den Wechsel?").font(.subheadline.weight(.semibold))
+            total("Differenz bei konstantem Bedarf", value: format(value.stable, n: count, signed: true), tone: .primary)
+            total("Zusätzliche Differenz", value: format(value.extra, n: count, signed: true), tone: .primary)
+            Text(
+                "Vom Unterschied oben ziehen wir den bei konstantem Bedarf ab. Profil, Mahlzeiten, Messstörungen und Prüfregel sind für jedes Paar gleich."
+            )
+            .font(.caption).foregroundStyle(.secondary)
+            Text("Je Paar · \(value.lower) negativ · \(value.equal) null · \(value.higher) positiv")
+                .font(.caption.monospacedDigit())
+            Text("Das vergleicht beide Gesamtverfahren. Den Beitrag des Nachlernens allein misst es nicht.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .accessibilityIdentifier("trioadapt.group.stable")
     }
 
     private func total(_ name: String, value: String, tone: Color) -> some View {

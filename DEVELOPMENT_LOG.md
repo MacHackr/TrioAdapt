@@ -5417,3 +5417,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die bestehende Detailansicht unter dem Zeitdiagramm kann per Bereich, Sensor oder Modellplasma und aktuellem Tag umgeschaltet werden. Pfeile setzen den gemeinsamen Zeitzeiger auf den nächsten Abschnitt. Die Anleitung beschreibt den nachrechenbaren Wechsel von −25 auf +130 Minuten unter 70 mg/dl bei 202/9101.
 - Apple-Darstellungstest um den Vergleich und Sprung erweitert. Swift-Syntaxprüfung der neuen Ansicht und 48 Unterstützungstests unter Linux bestanden. Kein Xcode- oder Gerätelauf. Die Darstellung auf kleinen Bildschirmen bleibt am Apple-Ziel zu prüfen.
+
+## 2026-12-27 16:32 · 471 · iPhone · Was kommt beim Bedarfswechsel hinzu
+
+- Die Gruppenansicht ordnet bei TA‑01 und TA‑03 die passenden Fälle mit konstantem Bedarf anhand von Profil, Startwert und Tagesregel zu. Für die drei Sensorzeitanteile und Modelländerungen zeigt sie den zusätzlichen Abstand sowie die Vorzeichen je Paar. Die isolierte Wirkung des Nachlernens ist separat dokumentiert.
+- 13 Swift-Tests im gemeinsamen Prüfaufbau bestanden, einschließlich entgegengesetzt sortierter Fälle bei gleicher Summe und eines Vorzeichenwechsels. Die neue Archivprüfung ist typgeprüft und kontrolliert 28 Messgrößen je Gesamtgruppe und je Profil gegen TA‑25. SwiftUI-Quellen syntaktisch geprüft, der gemeinsame Release-Lauf ist vorgemerkt. Xcode bleibt offen.
