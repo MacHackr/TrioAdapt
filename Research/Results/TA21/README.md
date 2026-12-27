@@ -285,3 +285,24 @@ Die Profile waren in der früheren Forschung bereits bekannt.
 [Prognosen und Glukosezeiten](Analysis/transfer-agreement.csv) ·
 [Gleiche Gewichte](Analysis/transfer-pool-vs-equal.csv) ·
 [Erster Entwurf](Analysis/transfer-pool-vs-adapt.csv)
+
+## Expertenmischung gegen das Original im zweiten Modell
+
+Die gelernte Gewichtung erfüllt sechs von 14 Punkten, die gleiche
+Gewichtung vier. Die Profilintervalle stützen zwei bzw. einen.
+Bei Anstieg ohne Nachstellen gewinnt die gelernte Mischung
+0,127 Prozentpunkte Zielzeit. Es entstehen aber 0,184 Punkte
+mehr unter 70.
+
+Unter täglicher Prüfung gibt es bei Anstieg neun statt zwölf
+Änderungen. Die Zielzeit fällt um 0,094 Punkte, die Zeit unter
+70 steigt um 0,333 Punkte. Bei Rückgang bleibt es auf beiden
+Seiten bei 20 Änderungen. Jetzt fällt die Zielzeit um 1,081
+Punkte und die Zeit unter 70 steigt um 0,586 Punkte. Es ergeben
+sich 100 statt 85 simulierte Rettungen. Die Erfahrungen mit der
+Gewichtung in dieser Modellfamilie führen zu keinem gemeinsamen
+Vorteil gegenüber der unveränderten Referenz.
+
+[Gelernte Gewichte](Analysis/transfer-pool-vs-trio.csv) ·
+[Gleiche Gewichte](Analysis/transfer-equal-vs-trio.csv) ·
+[Prüfbeleg](Analysis/transfer-trio.json)

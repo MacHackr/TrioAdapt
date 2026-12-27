@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "measurements": "c57ec6eeaca9ab3619b077460e3217be019ff3f68e3c784c328232aa834ea058",
+    "pool_analysis.py": "c0bd00c030b3244aa76814e3400cf0dc3df65c90fd740b069c8430f24c77c598",
+    "pool_runner.py": "e4d799c512a0e2899c6bfd33177e5818699fb66abeb9899fd1ee8ea9e57d35b7",
+    "trio": "3603891f9bd66e09aeb81453b8ce18aa0483f39580649f314459d24da4543865"
+  },
+  "outputs": {
+    "transfer-equal-vs-trio.csv": "978acfd1a01a5f3d32ebd343417ca52b7cd8d09463efe5eea06822a0265887b0",
+    "transfer-equal-vs-trio.json": "5ab8133084ecd5fe7176fe3a7823afba6ca4f272bd8ef68079cbb9b145efbf88",
+    "transfer-pool-vs-trio.csv": "e3655bcba7418c71ea8eb1bc5b84d2a7038efc2beeeeaf7290b812dd51064beb",
+    "transfer-pool-vs-trio.json": "aee85aedcf21d7a24e552a6e9f2419ae96d33e6c30351a6a4bd76afd3dae78cd"
+  },
+  "plan": "transfer"
+}

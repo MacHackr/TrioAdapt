@@ -6016,3 +6016,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 192 Vergleiche mit gemeinsamer Vorgeschichte und unterschiedlichen zukünftigen Störungsdauern gegen die Tagesziele des Originals geprüft.
 - Für 105/8102 bei Rückgang mit dem ersten Entwurf legen die erfolgreichen Pläne gegensätzliche erste Schritte fest. Keine der 256 mit Vorwissen erfolgreichen Kombinationen ist mit gemeinsamer erster Entscheidung erreichbar.
+
+## 2026-12-27 22:22 · 587 · TA‑21 · Expertenmischung gegen das Original im zweiten Modell
+
+- Zu den 480 bestätigten Simulationen und 60.992 erneut berechneten Stunden beide Vergleiche mit der Referenz erzeugt und geprüft. Die gelernte Mischung erfüllt sechs statt vier der 14 Punkte.
+- Unter täglicher Prüfung sinkt die Zielzeit bei beiden Störungsrichtungen. Beim Rückgang bleibt die Zahl der Änderungen gleich.
