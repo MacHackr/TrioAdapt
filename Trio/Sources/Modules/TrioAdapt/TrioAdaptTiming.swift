@@ -82,3 +82,58 @@ struct AdaptTimingDetail: View {
         }
     }
 }
+
+/// The same relative intervals appear in the local walkthrough and the isolated timing view.
+struct AdaptWindowDetail: View {
+    typealias Window = TrioAdapt.BenchLink.Window
+    let window: Window
+    private var expired: Bool { window.remaining < 0 }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label(Self.caption(window), systemImage: expired ? "clock.badge.exclamationmark" : "clock")
+                .font(.subheadline.monospacedDigit().weight(.semibold))
+            Text(bound)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+            if !expired {
+                Text("Momentaufnahme bis zur Abbruchgrenze. Der letzte Zeitpunkt zählt noch.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("trioadapt.timing.window")
+    }
+
+    static func caption(_ window: Window) -> String {
+        let stage: String
+        switch window.stage {
+        case .firstSensor: stage = "Erste Messung"
+        case .nextSensor: stage = "Nächste Messung"
+        case .queue: stage = "Gerätewarteschlange"
+        case .reply: stage = "Treiberantwort"
+        case .aps: stage = "APS-Takt"
+        }
+        let seconds = window.remaining
+        if seconds < 0 { return stage + " · Frist verpasst" }
+        if seconds == 0 { return stage + " · Grenze erreicht" }
+        if seconds < 1 { return stage + " · unter 1 s übrig" }
+        return stage + " · " + seconds.rounded(.down).formatted(.number.precision(.fractionLength(0))) + " s übrig"
+    }
+
+    private var bound: String {
+        switch window.limiting {
+        case .sensor: return "Maßgeblich sind die 120 Sekunden seit der Messung."
+        case .callback: return "Maßgeblich sind die 60 Sekunden seit Annahme der Messung in Trio."
+        case .both: return "Die 120 Sekunden ab Messung und die 60 Sekunden ab Annahme enden zusammen."
+        case nil:
+            if window.stage == .firstSensor { return "Bis zu 465 Sekunden ab Sitzungsstart." }
+            return "Die Wartezeit endet 165 Sekunden nach dem nächsten Sollzeitpunkt im Fünf-Minuten-Raster."
+        }
+    }
+}

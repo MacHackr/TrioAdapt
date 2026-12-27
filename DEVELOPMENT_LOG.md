@@ -4302,3 +4302,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Schreibweise der Abschnitte bei künftigen Erweiterungen
   prüfen. Die Haupttabelle bleibt bis zum Abschluss der
   Originalgruppe von der Auswertung ausgeschlossen.
+
+## 2026-12-27 09:57 · 309 · iPhone zeigt die laufende Frist und den ausgebliebenen Schritt
+
+- Die bestehende Sekundenansicht liest Phase und technischen
+  Zeitrest atomar. Vor der ersten Messung und bei späterer
+  Funkstille gilt die verankerte Frist. Danach zeigt die App
+  die kürzere Restzeit in Warteschlange, Treiberaufruf und APS.
+  Der erste verpasste Abschnitt bleibt zur Fehlersuche sichtbar.
+  Keine zusätzliche Abfrage eines Geräts und kein Export.
+- Die lokalen Signalfolgen zeigen dieselbe Zeitrechnung. Ein
+  Zeitstempel außerhalb des Rasters bleibt vom zeitbedingten
+  Abbruch getrennt. Das Prüfen der lokalen Ansicht liest nur
+  eine Kopie. Bestehende Signale und Zeitgrenzen sind unverändert.
+- 37 Swift-Tests in sieben Gruppen bestanden. Darin 5.551
+  zulässige Zeitpaare an allen drei Abschnitten und 8.281
+  Rasterkombinationen. Identität, Isolation und 14 Hilfstests
+  bestanden. Geänderte SwiftUI- und Rendertestdateien geparst,
+  unter Linux kein iOS-SDK. Zusätzliche Typprüfung läuft.

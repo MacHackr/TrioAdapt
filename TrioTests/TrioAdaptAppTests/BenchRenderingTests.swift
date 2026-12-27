@@ -135,6 +135,32 @@ import UIKit
         #expect(image.size.width == 320 && image.size.height > 420)
     }
 
+    @Test("A pending or expired window remains legible at large text sizes") func liveWindow() throws {
+        typealias Window = TrioAdapt.BenchLink.Window
+        let windows = [
+            Window(stage: .firstSensor, remaining: 465, limiting: nil),
+            Window(stage: .nextSensor, remaining: 302.875, limiting: nil),
+            Window(stage: .queue, remaining: 0.125, limiting: .both),
+            Window(stage: .reply, remaining: 0, limiting: .callback),
+            Window(stage: .aps, remaining: -0.125, limiting: .sensor)
+        ]
+        let captions = windows.map(AdaptWindowDetail.caption)
+        #expect(captions[1].contains("302 s"))
+        #expect(captions[2].contains("unter 1 s"))
+        #expect(captions[3].contains("Grenze erreicht"))
+        #expect(captions[4].contains("Frist verpasst"))
+        for item in windows {
+            let view = AdaptWindowDetail(window: item)
+                .environment(\.dynamicTypeSize, .accessibility2)
+                .padding(.horizontal, 24)
+                .frame(width: 320)
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            let image = try #require(renderer.uiImage)
+            #expect(image.size.width == 320 && image.size.height > 100)
+        }
+    }
+
     @Test("Local device examples render at large text sizes without device managers") func signalExamples() throws {
         for result in TrioAdapt.BenchDiagnostic.run() {
             let view = AdaptCard {

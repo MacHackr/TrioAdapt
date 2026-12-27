@@ -68,11 +68,11 @@ struct AdaptDeviceView: View {
                 AdaptDiagnosticCard()
             } else {
                 TimelineView(.periodic(from: .now, by: 1)) { _ in
-                    let state = runtime.status
+                    let snapshot = runtime.snapshot
                     let devices = equipment
                     VStack(alignment: .leading, spacing: 16) {
-                        configuration(devices, active: state.active)
-                        timing(state, ready: devices.ready)
+                        configuration(devices, active: snapshot.status.active)
+                        timing(snapshot, ready: devices.ready)
                     }
                     .onChange(of: devices.ready, initial: true) { _, ready in
                         if !ready { runtime.stop(.unavailable) }
@@ -154,13 +154,16 @@ struct AdaptDeviceView: View {
         }
     }
 
-    private func timing(_ state: Link.Status, ready: Bool) -> some View {
-        AdaptCard {
+    private func timing(_ snapshot: Link.Snapshot, ready: Bool) -> some View {
+        let state = snapshot.status
+        return AdaptCard {
             Text("Vom Sensor zum APS-Takt").font(.headline)
             Label(phaseText(state.phase), systemImage: state.active ? "waveform.path.ecg" : "pause.circle")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(AdaptPalette.adaptive)
-            if let cause = state.fault {
+            if let deadline = snapshot.window ?? state.expiredWindow {
+                AdaptWindowDetail(window: deadline)
+            } else if let cause = state.fault {
                 Text(reason(cause)).foregroundStyle(.secondary)
             }
             if let result = state.confirmation {
@@ -242,7 +245,7 @@ struct AdaptDeviceView: View {
         case .changed: return "Mindestens eine Quelle wurde gewechselt."
         case .clock: return "Die Zeitstempel sind widersprüchlich."
         case .sensor: return "Der Sensorwert oder die Sitzung ist ungültig."
-        case .expired: return "Das Zeitfenster für den nächsten Messpunkt oder die Antwort ist verstrichen."
+        case .expired: return "Der Zeitstempel des nächsten Messpunkts liegt nach dem zulässigen Raster."
         case .missingPump: return "Die Pumpenverbindung fehlt."
         case .pump: return "Die Pumpenbestätigung ist veraltet, fehlt oder ist nicht eindeutig."
         case .unavailable: return "Die Quelle ist nicht verfügbar."

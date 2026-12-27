@@ -5,6 +5,18 @@ extension TrioAdapt {
     struct BenchTiming: Equatable, Sendable {
         enum Limit: Equatable, Sendable { case sensor, callback, both }
 
+        /// Shared by expiration, the live readout and the retrospective tick summary.
+        /// A strictly negative balance means the inclusive window has closed.
+        struct Balance: Equatable, Sendable {
+            let remaining: TimeInterval
+            let limiting: Limit
+
+            init(sensor: TimeInterval, callback: TimeInterval) {
+                remaining = min(sensor, callback)
+                limiting = sensor == callback ? .both : (sensor < callback ? .sensor : .callback)
+            }
+        }
+
         struct Intervals: Equatable, Sendable {
             let atAdmission: TimeInterval
             let untilClaim: TimeInterval
@@ -28,10 +40,9 @@ extension TrioAdapt {
                 untilReply = confirmed.timeIntervalSince(claimed)
                 untilAPS = advanced.timeIntervalSince(confirmed)
                 elapsed = delay
-                let sensor = maximumAge - age
-                let callback = responseTimeout - delay
-                remaining = min(sensor, callback)
-                limiting = sensor == callback ? .both : (sensor < callback ? .sensor : .callback)
+                let balance = Balance(sensor: maximumAge - age, callback: responseTimeout - delay)
+                remaining = balance.remaining
+                limiting = balance.limiting
             }
         }
 

@@ -35,12 +35,11 @@ extension TrioAdapt {
             }
         }
 
-        var status: BenchLink.Status {
-            update { session, now in
-                session.expire(at: now)
-                return session.status
-            }
+        var snapshot: BenchLink.Snapshot {
+            update { session, now in session.snapshot(at: now) }
         }
+
+        var status: BenchLink.Status { snapshot.status }
 
         func begin() {
             lock.withLock {

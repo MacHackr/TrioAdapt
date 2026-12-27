@@ -71,6 +71,9 @@ struct AdaptSignalTrace: View {
                 Label("Abweichung im Selbsttest", systemImage: "exclamationmark.triangle").font(.headline)
             }
             if let end = result.steps.last {
+                if let missed = end.status.expiredWindow {
+                    AdaptWindowDetail(window: missed)
+                }
                 AdaptTimingDetail(history: end.status.timing)
             }
             ForEach(result.steps.indices, id: \.self) { i in
@@ -89,6 +92,11 @@ struct AdaptSignalTrace: View {
                 Text("\(step.status.phase.shortTitle) · Takte \(step.status.ticks)")
                     .font(.caption)
                     .foregroundStyle(step.status.phase == .stopped ? Color.primary : Color.secondary)
+                if let current = step.window {
+                    Text(AdaptWindowDetail.caption(current))
+                        .font(.caption.monospacedDigit())
+                        .foregroundStyle(.secondary)
+                }
                 if step.status.ignored > 0 {
                     Text("Übersprungen \(step.status.ignored)")
                         .font(.caption).foregroundStyle(.secondary)

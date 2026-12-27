@@ -7,6 +7,19 @@ extension TrioAdapt {
         enum Source: Sendable { case simulator, plugin }
         enum Endpoint: Sendable { case simulator, device }
         enum Phase: Sendable { case off, sensor, refresh, awaitingLoop, running, stopped }
+        struct Window: Equatable, Sendable {
+            enum Stage: Sendable { case firstSensor, nextSensor, queue, reply, aps }
+            let stage: Stage
+            let remaining: TimeInterval
+            let limiting: BenchTiming.Limit?
+        }
+
+        /// One clock sample for the state and the remaining time. No sensor value or probe.
+        struct Snapshot: Equatable, Sendable {
+            let status: Status
+            let window: Window?
+        }
+
         enum Confirmation: Sendable {
             case current
             case uncertain
@@ -34,6 +47,7 @@ extension TrioAdapt {
         struct Status: Equatable, Sendable {
             fileprivate(set) var phase: Phase = .off
             fileprivate(set) var fault: Fault?
+            fileprivate(set) var expiredWindow: Window?
             fileprivate(set) var sensor: Source?
             fileprivate(set) var pump: Endpoint?
             fileprivate(set) var ticks = 0
@@ -116,25 +130,46 @@ extension TrioAdapt {
             endpoint = VirtualPump()
         }
 
-        /// The timer can invalidate a pending session even if no more callbacks arrive.
-        mutating func expire(at now: Date) {
-            guard status.active, let start else { return }
-            guard now.timeIntervalSince1970.isFinite, now >= (lastClock ?? start) else { return stop(.clock) }
-            lastClock = now
+        private func window(at now: Date, start: Date) -> Window {
             if let frame {
                 // Both windows remain in force through the APS tick, even after confirmation.
-                if now.timeIntervalSince(frame.received) > Self.syncTimeout ||
-                    now.timeIntervalSince(frame.time) > Self.maxAge
-                {
-                    stop(.expired)
-                }
-                return
+                let balance = BenchTiming.Balance(
+                    sensor: Self.maxAge - now.timeIntervalSince(frame.time),
+                    callback: Self.syncTimeout - now.timeIntervalSince(frame.received)
+                )
+                let stage: Window.Stage = frame.confirmed != nil ? .aps : (frame.claimed != nil ? .reply : .queue)
+                return Window(stage: stage, remaining: balance.remaining, limiting: balance.limiting)
             }
             // Jitter is relative to the first sample, never the latest one. For example, a
             // sample 45 s early followed by one 45 s late can be 390 s apart on a valid grid.
             let expected = anchor?.addingTimeInterval(Self.interval * Double(status.ticks))
                 ?? start.addingTimeInterval(Self.interval)
-            if now.timeIntervalSince(expected) > Self.allowedJitter + Self.maxAge { stop(.expired) }
+            return Window(
+                stage: anchor == nil ? .firstSensor : .nextSensor,
+                remaining: (Self.allowedJitter + Self.maxAge) - now.timeIntervalSince(expected), limiting: nil
+            )
+        }
+
+        /// The timer can invalidate a pending session even if no more callbacks arrive.
+        @discardableResult mutating func expire(at now: Date) -> Window? {
+            guard status.active, let start else { return nil }
+            guard now.timeIntervalSince1970.isFinite, now >= (lastClock ?? start) else {
+                stop(.clock)
+                return nil
+            }
+            lastClock = now
+            let current = window(at: now, start: start)
+            guard current.remaining >= 0 else {
+                status.expiredWindow = current
+                stop(.expired)
+                return nil
+            }
+            return current
+        }
+
+        mutating func snapshot(at now: Date) -> Snapshot {
+            let current = expire(at: now)
+            return Snapshot(status: status, window: current)
         }
 
         func intake(from source: Source) -> Intake? {

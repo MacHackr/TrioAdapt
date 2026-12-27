@@ -90,6 +90,38 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   Erneuter Start ist eine bewusste Aktion. Ein fehlender Takt wird nie
   im Nachhinein mit angenommenen Abgaben ergänzt.
 
+### Laufende Zeitprüfung
+
+Die Geräteansicht liest Phase und Restzeit gemeinsam unter derselben
+Sperre. Sie aktualisiert die Anzeige über die bestehende Sekundenansicht
+von SwiftUI. Der Bildschirm kann langsamer reagieren als die
+Treiberantwort. Jeder relevante Rückruf prüft die Zeit erneut, unabhängig
+davon, wann die App die Anzeige zuletzt gezeichnet hat.
+
+| Sichtbarer Abschnitt | Worauf der Prüfstand wartet |
+|---|---|
+| Erste Messung | erster zulässiger Wert nach Start |
+| Nächste Messung | neuer Wert im verankerten Raster |
+| Gerätewarteschlange | einmalige Beanspruchung des Belegs nach Annahme der Messung |
+| Treiberantwort | Bestätigung nach Beanspruchung einschließlich der Statusprüfungen |
+| APS-Takt | Eingang in die virtuelle Verarbeitung nach erfolgreicher Bestätigung |
+
+Die Zahl zeigt die Zeit bis zur Abbruchgrenze zum Lesezeitpunkt.
+Sie ist keine Vorhersage des nächsten Signals. Ganze Sekunden werden
+abgerundet. Unter einer Sekunde unterscheidet die Anzeige ausdrücklich
+zwischen einer positiven Restzeit und der noch gültigen Grenze.
+Ein Wechsel von der Gerätewarteschlange zur Antwort oder zum APS gibt
+keine neue Frist. Die kürzere der beiden laufenden Fristen gilt weiter.
+
+Bei Überschreitung bleibt der zuletzt offene Abschnitt mit der
+maßgeblichen Frist sichtbar. Daraus lässt sich kein Defekt eines
+Geräts ableiten. Eine zu spät datierte Messung außerhalb des Rasters,
+eine unzuverlässige Treiberantwort und ein Uhrensprung erscheinen
+getrennt. In der lokalen Signalprüfung lassen sich diese Phasen ohne
+Geräte verfolgen. Die [Tests](../TrioTests/TrioAdaptTests/BenchWindowTests.swift)
+prüfen unter anderem alle 5.551 ganzzahligen Kombinationen aus
+zulässigem Alter bei Eingang und zulässiger Verzögerung bis zum APS.
+
 ### Zeitanteile des letzten und des knappsten Takts
 
 **Zeiten pro Abschnitt** zeigt die letzte erfolgreiche Verarbeitung

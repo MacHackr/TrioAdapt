@@ -72,6 +72,7 @@ extension TrioAdapt {
             let second: Int
             let action: Action
             let status: BenchLink.Status
+            let window: BenchLink.Window?
         }
 
         struct Result: Equatable, Sendable {
@@ -92,7 +93,11 @@ extension TrioAdapt {
 
             private mutating func record(_ t: Int, _ action: Action) {
                 if let last = steps.last, t < last.second { valid = false }
-                steps.append(Step(second: t, action: action, status: link.status))
+                // Inspect a copy. Reading the trace cannot act as an extra timer event.
+                var preview = link
+                let snapshot = preview.snapshot(at: time(t))
+                if snapshot.status != link.status { valid = false }
+                steps.append(Step(second: t, action: action, status: link.status, window: snapshot.window))
             }
 
             mutating func begin(_ t: Int) {
