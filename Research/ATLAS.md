@@ -27,6 +27,11 @@ Treiberantwort haben unterschiedliche Bedeutungen.
 
 ## Was wird verglichen?
 
+Der [Weg durch die Architektur](ARCHITECTURE.md) erklärt, wie
+sich der erste Regler vom Original unterscheidet. Zur
+[Inbetriebnahme im isolierten Labor](IPHONE.md) gibt es einen
+eigenen Einstieg.
+
 Ein *Fall* ist eine Kombination aus virtuellem Profil, Startwert,
 Störung, Modelloption und Prüfregel. Für einen Vergleich laufen zwei
 eigene virtuelle Organismen mit denselben äußeren Reizen. Alle

@@ -5468,3 +5468,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die frühere Angabe nur mit NumPy war für die vollständige Offline-Prüfung unzureichend. Am archivierten Commit 10146cc08 wurde beim Import über die gepaarten Zeitvergleiche und TA‑10 auch pandas benötigt. In einer zweiten isolierten Umgebung mit NumPy 2.3.5 und pandas 2.2.3 lassen sich alle 25 Prüfskripte laden. Die beiden veröffentlichten Versionslisten trennen Prüfung und vollständige Test- und Modellumgebung.
 - Paketprüfung mit fünf beziehungsweise neun installierten Paketen bestanden, 1.316 interne Dokumentationslinks überprüft. Erneute Auswertungen auf dem Archiv und der volle Testlauf in der frischen Umgebung laufen. Die App-Typprüfung ohne Swift-Paketflag meldet 188 gemeinsame Swift- und 82 portable Testdateien erfolgreich, kein Apple-SDK.
+
+## 2026-12-27 16:54 · 481 · Vom Messpunkt zur Entscheidung im ersten Regler
+
+- Die Architekturbeschreibung verknüpft die zwei unabhängigen Rückkopplungen mit dem Originaladapter, den verzögerten Wirkungen, dem zeitgleichen Vortagsvergleich und der wiederholten Suche. Sie benennt ausdrücklich die mit der Lernkontrolle eingefrorene Unsicherheit und die unterschiedlichen Rollen der späteren Varianten.
+- Aussagen gegen Trial, BenchSignals, Reference, DelayModel, NeedEstimator, DailyEstimate und PredictiveController geprüft. Die nachträgliche Auswertung und die Grenze der Gerätesignale sind getrennt. 1.336 interne Verweise in 117 Markdown-Dateien bestanden die Dokumentationsprüfung. Der TA‑25b-Hauptvergleich ist in der kleineren Python-Umgebung reproduziert.
