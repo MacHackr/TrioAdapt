@@ -1528,3 +1528,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   bestätigen die Trennung von Auswahl und Prüfung, Verteilung und
   Zeitpunkte. SHA-256 der Tabelle
   `7e0c859cb7d7100e9f245dc12fa73538917f337b9ef22f0c4fac5e0c5aacbcb9`.
+
+## 2026-12-27 01:10 · 111 · TA‑07 · vier geschlossene Rückkopplungen und Trio als Referenz
+
+- `Coordination.simulate` teilt nur die feste Baumtabelle. Jeder
+  Eingriff startet eine eigene virtuelle Welt mit eigenem Verlauf.
+  `MealTrial` verwendet dieselbe Uhr und dieselben Reize für alle
+  Verfahren. Im Studienprogramm gibt `coordinated` die vier
+  Verläufe und die protokollierten Entscheidungen aus. Einzel- und
+  Gruppenaufrufe der Referenz für 301–308 ergänzt.
+- Release SHA-256 `04b8a4a3d30182c15784c37188ec9251ba8a0ccb988f45f1261abe2a9f4e64b0`.
+  Die vier Vergleichsreihen und die 30 vorgeschriebenen Kontrollen
+  des Referenzprogramms sind angelaufen. Erst nach bestandener
+  Prüfung die eigentlichen Trio-Läufe für 301–308 starten.
+- 12 Swift-Tests in vier Suiten bestanden. Alle 73 ursprünglichen
+  Paketquellen stimmen mit der Referenz überein, beide Adapter mit
+  dem TA-02-Stand `4b94387c0`. Auch die gesonderte Neuberechnung
+  mit der TA-08-Binärdatei bestätigte alle 5.720 gespeicherten
+  prädiktiven Verläufe aus TA-01/03/04/05 bytegenau.

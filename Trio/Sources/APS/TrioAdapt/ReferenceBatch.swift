@@ -118,6 +118,12 @@
                     }
                     return try simulate(worlds, controller: Reference(), arm: arm, subject: subject, seed: seed)
                 }
+                if arm == "trio", (301 ... 308).contains(subject) {
+                    let worlds = try cells.map { scenario, policy in
+                        try MealTrial(number: subject, seed: seed, scenario: scenario, policy: policy).world()
+                    }
+                    return try simulate(worlds, controller: Reference(), arm: arm, subject: subject, seed: seed)
+                }
                 throw Metabolism.Failure.invalidInput
             }
 

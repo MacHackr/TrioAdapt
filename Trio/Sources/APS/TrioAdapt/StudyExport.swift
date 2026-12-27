@@ -7,11 +7,22 @@
             case parameters
 
             var description: String {
-                "Expected arm subject(1-10, 101-108, 201-208, development 901-904) seed scenario review [steps] [nominal|quest|noRescue|development]"
+                "Expected arm subject(1-10, 101-108, 201-208, 301-308, development 901-904) seed scenario review [steps] [nominal|quest|noRescue|development]"
             }
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "coordinated" {
+                guard arguments.count == 5, let number = Int(arguments[1]), let seed = UInt64(arguments[2]),
+                      let scenario = TrioAdapt.Scenario(rawValue: arguments[3]),
+                      let policy = TrioAdapt.ReviewPolicy(rawValue: arguments[4]) else { throw Usage.parameters }
+                let result = try TrioAdapt.MealEvaluation.run(subject: number, seed: seed, scenario: scenario, policy: policy)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                try FileHandle.standardError.write(contentsOf: encoder.encode(result.evidence))
+                for trace in result.samples { try export(trace) }
+                return
+            }
             if arguments.first == "gaps" {
                 guard arguments.count == 5, let number = Int(arguments[1]), let seed = UInt64(arguments[2]),
                       let scenario = TrioAdapt.Scenario(rawValue: arguments[3]),
@@ -131,6 +142,13 @@
                         number: subject, seed: seed, scenario: scenario, policy: policy
                     )
                     return try training.run(controller, steps: steps)
+                }
+                if (301 ... 308).contains(subject) {
+                    guard option == "nominal", ["trio", "combined"].contains(arguments[0])
+                    else { throw Usage.parameters }
+                    return try TrioAdapt.MealTrial(
+                        number: subject, seed: seed, scenario: scenario, policy: policy
+                    ).world().run(controller, steps: steps)
                 }
                 if (201 ... 208).contains(subject) {
                     guard option == "nominal", current.contains(arguments[0]) else { throw Usage.parameters }
