@@ -140,7 +140,9 @@ Nach Veröffentlichung beider Indizes prüft
 [`final_check.py`](final_check.py) zusätzlich die
 [niedrigen Abschnitte](EXPOSURE.md), die 96 Paare aus
 Sensorarchiv und Modellbereichen und die [zeitliche Aufteilung der
-1.016 direkten Vergleichspaare](CLOCK_OVERLAP_RUN.md). Ein vollständiger Lauf auf
+1.016 direkten Vergleichspaare](CLOCK_OVERLAP_RUN.md). Alle Varianten prüfen
+auch die [sieben separat berechneten App-Verläufe](../PHONE_REPLAY.md)
+gegen die beiden iPhone-Archive. Ein vollständiger Lauf auf
 einem **festen Commit** verwendet Python 3.12 mit
 [NumPy und pandas](../requirements-audit.txt). Die Prüfung
 benötigt weder Apple-Dienste noch die Arbeitsordner der Simulationen.
@@ -159,15 +161,15 @@ python3 -B Research/Study/final_check.py --scope all
 | Umfang | Gegenprüfung |
 |---|---|
 | `quick` | Strenger Archivbestand, Referenzen, niedrige Abschnitte und Zeitüberschneidungen |
-| `standard` | Zusätzlich alle gepaarten Berichte aus `Results/Analysis` und die Profilgewichtung |
+| `standard` | Zusätzlich alle gepaarten Berichte aus `Results/Analysis`, die Profilgewichtung und die Einzelprüfsummen aller [Originalverläufe](../Results/Originals/README.md) |
 | `pairs` | Zusätzlich zu `standard` die Vergleiche zu Prüfterminen aus TA‑05 und TA‑09, Auswertungen von TA‑11 bis TA‑18, TA‑20, TA‑23, der [Lernvergleich TA‑25](LEARNING_CONTRAST_RUN.md) sowie die [gemeinsame Kontrolle TA‑25b](../Results/TA25b/README.md) und die [ergänzten Verläufe TA‑25c](RULE_COMPLETION_RUN.md) |
 | `learning` | Zusätzlich zu `standard` alle festgelegten Vergleiche und Prognoseprüfungen in TA‑21 und TA‑22 einschließlich beider technischer Pilotgruppen |
-| `all` | Alle vorgenannten Prüfungen gemeinsam |
+| `all` | Alle vorgenannten Prüfungen und die erneute Berechnung aller Fallkennzahlen aus 1.856 CSV-Exporten des Originals |
 
 Der Lauf ohne Umfang wählt `standard`. Auswertungen, die selbst
 Dateien erzeugen, schreiben in temporäre Ordner. Der Prüfer
 vergleicht die Dateimengen und jedes Byte. Er kontrolliert die
-Ergebnisdateien und beide App-Verzeichnisse vor und nach dem Lauf
+Ergebnisdateien, beide App-Verzeichnisse und die sieben Gegenproben vor und nach dem Lauf
 auf Veränderungen. Die zusätzlichen Auswertungen verwenden veröffentlichte
 Zwischenergebnisse. Die minutengenaue Neuberechnung der Organmodelle,
 die Abfolge der Suchentscheidungen aus allen Rohwerten und ein

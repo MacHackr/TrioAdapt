@@ -85,7 +85,18 @@ class FinalArchiveTests(TestCase):
             audit("quick")
             self.assertEqual([x.args for x in launch.call_args_list],
                              [("verify_results", "--strict"), ("exposure", "all"), ("app_plasma", "all"),
-                              ("clock_report", "all")])
+                              ("clock_report", "all"), ("../Support/phone_replay", "check")])
+
+    def test_replay_results_are_in_the_immutable_snapshot(self):
+        from final_check import ASSETS
+        self.assertIn("ReplayHarness/records", [p.parent.name+"/"+p.name for p in ASSETS])
+        proof = self.sensor.parent / "records"
+        proof.mkdir()
+        payload = proof / "primary.json.gz"
+        payload.write_bytes(b"first")
+        observed = snapshot(self.data, (self.sensor, self.plasma, proof))
+        payload.write_bytes(b"other")
+        self.assertNotEqual(observed, snapshot(self.data, (self.sensor, self.plasma, proof)))
 
     def test_concurrent_change_fails_at_end(self):
         with patch("final_check.snapshot", side_effect=[{}, {self.data: b"another"}]), \

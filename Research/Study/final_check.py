@@ -12,7 +12,8 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 DATA = HERE.parent/"Results"
-ASSETS = tuple(ROOT/"Trio/Resources"/name for name in ("TrioAdapt", "TrioAdaptPlasma"))
+ASSETS = (ROOT/"Trio/Resources/TrioAdapt", ROOT/"Trio/Resources/TrioAdaptPlasma",
+          ROOT/"Research/Support/ReplayHarness/records")
 COHORTS = ("primary", "transfer", "validation", "coordination", "offset")
 MAIN = COHORTS[:4]
 DIRECT = ("primary", "transfer", "stress")
@@ -21,7 +22,7 @@ SEALS = ("ReferenceIndex.json", "ResultsIndex.json")
 
 
 def snapshot(data=DATA, assets=ASSETS):
-    """Include the two final indexes and both kinds of iPhone resource in the change guard."""
+    """Include the two final indexes, both iPhone resources and fresh app-code records in the guard."""
     hashes = {}
     for folder in (data, *assets):
         if folder.is_symlink() or not folder.is_dir():
@@ -119,6 +120,8 @@ def audit(section):
     check("exposure", "all")
     check("app_plasma", "all")
     check("clock_report", "all")
+    # Recompare the previously recomputed app results. This check calls no Swift compiler or simulator.
+    check("../Support/phone_replay", "check")
     if section in ("pairs", "all"):
         temporary_reports()
         paired_reports()

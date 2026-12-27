@@ -5631,3 +5631,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 4 Profilarchive mit 80 separat neu ausgewerteten CSV-Verläufen und 184320 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
 - Zweite Auswertung aus dem unabhängigen Git-Archiv 6a96854f7 ohne historischen Cache abgeschlossen. 41 Vergleichstabellen mit 22.473 Feldern reproduziert. Nur vollständige Teilstudien auswerten, bis sämtliche zwölf Referenzreihen vorliegen.
+
+## 2026-12-27 18:10 · 517 · App-Neuberechnungen in die vollständige Offlineprüfung aufnehmen
+
+- Die Schlussprüfung kontrolliert jetzt auch die sieben geplanten Gegenproben aus dem lokalen Ereignisstrom gegen die zugehörigen Sensor- und Modellpakete. Änderungen an den abgelegten Gegenproben während des Prüflaufs werden erkannt.
+- 15 gezielte Tests zur Ablaufreihenfolge und zu den Archiven bestanden. Der vollständige Lauf bleibt an beide fertigen Indizes und alle sieben tatsächlichen Neuberechnungen gebunden. Die Offlineprüfung startet selbst keinen Regler.
