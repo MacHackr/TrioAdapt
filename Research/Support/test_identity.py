@@ -7,7 +7,7 @@ import plistlib
 import tempfile
 import unittest
 
-from check_identity import check_localizations, check_product, check_sources, RESOURCES
+from check_identity import check_localizations, check_product, check_sources, comparison_files, RESOURCES
 
 
 class IdentityTests(unittest.TestCase):
@@ -21,11 +21,29 @@ class IdentityTests(unittest.TestCase):
         source["strings"]["CFBundleDisplayName"]["localizations"]["de"]["stringUnit"]["value"] = "Trio"
         self.assertRaises(ValueError, check_localizations, source)
 
+    def test_model_subset_and_complete_set(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            a, b = root/"TrioAdapt", root/"TrioAdaptPlasma"
+            a.mkdir()
+            b.mkdir()
+            for i in range(96):
+                (a/f"TA01-{i}-4100.json").touch()
+            self.assertRaises(ValueError, comparison_files, root, complete=False)
+            for i in range(95):
+                (b/f"TA01-{i}-4100-zones.json").touch()
+            self.assertEqual(len(comparison_files(root, complete=False)), 191)
+            self.assertRaises(ValueError, comparison_files, root, complete=True)
+            (b/"TA01-95-4100-zones.json").touch()
+            self.assertEqual(len(comparison_files(root, complete=True)), 192)
+            (b/"TA01-96-4100-zones.json").touch()
+            self.assertRaises(ValueError, comparison_files, root, complete=False)
+
     def test_product_validation_on_fixture(self):
         with tempfile.TemporaryDirectory() as work, redirect_stdout(io.StringIO()):
             root = Path(work)
             (root / "Trio").write_bytes(b"synthetic file, not executable")
-            for resource in sorted((RESOURCES / "TrioAdapt").glob("TA*.json")):
+            for resource in comparison_files().values():
                 (root / resource.name).write_bytes(resource.read_bytes())
             source = dict(CFBundleName="TrioAdapt", CFBundleDisplayName="TrioAdapt",
                           CFBundleIdentifier="org.nightscout.offline.trioadapt.bench",
@@ -39,7 +57,16 @@ class IdentityTests(unittest.TestCase):
                 info.write_bytes(plistlib.dumps({**source, name: "original"}))
                 self.assertRaises(ValueError, check_product, root)
             info.write_bytes(plistlib.dumps(source))
-            (root / resource.name).write_bytes(b"altered")
+            for group in ("TrioAdapt", "TrioAdaptPlasma"):
+                resource = next((RESOURCES/group).glob("TA*.json"))
+                stored = root/resource.name
+                stored.rename(root/"outside")
+                self.assertRaises(ValueError, check_product, root)
+                stored.write_bytes(b"altered")
+                self.assertRaises(ValueError, check_product, root)
+                stored.write_bytes(resource.read_bytes())
+                (root/"outside").rename(root/f"other-{group}")
+            (root/"TA99-9999-9999-zones.json").touch()
             self.assertRaises(ValueError, check_product, root)
 
 

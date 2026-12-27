@@ -5134,3 +5134,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 480 Verläufe, alle 160 historischen Kontrollen bestätigt, 737.280 Takte und 1.452.664 aufgelöste Prognosen. Auf 106 von 160 Messfolgen kleinerer Prognosefehler, in 76 davon dennoch eine schlechtere Sensorzeit gegenüber festen Grenzen im geschlossenen Kreis.
 - 8/14 Punktbedingungen gegenüber festen Grenzen. Gegen den ersten Entwurf 2/14, beim Rückgang mit täglicher Prüfung 142 statt 125 simulierte Rettungen. Die beiden internen Vergleiche nachgerechnet. Der direkte Trio-Vergleich erfordert alle Originalverläufe dieser Gruppe.
+
+## 2026-12-27 14:10 · 417 · Apple · Ressourcen der Modellansicht im erzeugten Paket abgleichen
+
+- Die Prüfung des gebauten Produkts umfasst jetzt auch die separaten Bereichsdateien. Vollständige Dateimenge und Bytevergleich. Nach Veröffentlichung des Referenzindex sind alle 96 Paare erforderlich.
+- 25 Supporttests mit lokaler Paketattrappe bestanden. Sie decken vertauschte Identität, falsche Zuordnung sowie fehlende, zusätzliche und geänderte Dateien ab. Quellprüfung mit derzeit 106 Dateien. Kein Xcode-Lauf.

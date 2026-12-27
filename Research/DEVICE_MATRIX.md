@@ -173,3 +173,15 @@ Takte vorlagen. Keine Seriennummern, Glukoseverläufe, Geräteschlüssel
 oder personenbezogenen Daten ins Repository übernehmen. Abbruchgrund und
 Grenzen gehören zum Ergebnis. Ein akzeptierter Takt belegt weder eine
 Abgabe noch die physische Sicherheit der gesamten Gerätekette.
+
+### Anzeigedateien des Testhosts
+
+Die [Apple-Prüfung](Support/apple.sh) vergleicht die Namen und
+Inhalte beider Gruppen von Modellarchiven mit dem gebauten Paket.
+Jede Datei mit Modellbereichen benötigt die passende Sensordatei.
+Bis zur vollständigen Auswertung können einzelne Ergänzungen noch
+fehlen. Nach dem Referenzindex werden alle 96 Paare verlangt.
+Die [Prüfung mit lokaler Paketattrappe](Support/test_identity.py)
+testet die Ablehnung fehlender, zusätzlicher und veränderter
+Dateien. Ein erfolgreicher Test der Attrappe liefert keinen
+Nachweis für ein tatsächlich von Xcode gebautes Produkt.

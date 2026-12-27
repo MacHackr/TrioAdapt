@@ -3,6 +3,7 @@ import argparse
 from pathlib import Path
 import json
 import plistlib
+import re
 import struct
 import xml.etree.ElementTree as ET
 
@@ -10,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RESOURCES = ROOT / "Trio/Resources"
 NAMES = ("CFBundleName", "CFBundleDisplayName")
 ICON = "trioAdapt"
+PACK = re.compile(r"TA[0-9]{2}-[0-9]+-[0-9]+(?:-zones)?\.json")
 
 
 def require(condition, detail):
@@ -89,6 +91,22 @@ def check_sources():
     print(f"Source checks passed for Trio, TrioTests, icon, schemes, app group and {locales} localized names.")
 
 
+def comparison_files(root=RESOURCES, *, complete=None):
+    """Keep the original sensor packs and retrospective display supplements distinct."""
+    signals = {p.name: p for p in (root/"TrioAdapt").glob("*.json")}
+    bands = {p.name: p for p in (root/"TrioAdaptPlasma").glob("*.json")}
+    require(signals and bands, "Missing synthetic sensor or model archive")
+    require(all(PACK.fullmatch(n) and not n.endswith("-zones.json") for n in signals),
+            "Malformed sensor pack name")
+    require(all(n.endswith("-zones.json") and n.removesuffix("-zones.json")+".json" in signals for n in bands),
+            "Unmatched model supplement")
+    if complete is None:
+        complete = (ROOT / "Research/Results/ReferenceIndex.json").is_file()
+    if complete:
+        require(len(signals) == len(bands) == 96, "Incomplete final set of comparison resources")
+    return {**signals, **bands}
+
+
 def check_product(app):
     info = plistlib.loads((app / "Info.plist").read_bytes())
     require(info["CFBundleIdentifier"] == "org.nightscout.offline.trioadapt.bench", "Unexpected offline bundle")
@@ -99,11 +117,14 @@ def check_product(app):
     icons = info["CFBundleIcons"]
     require(icons["CFBundlePrimaryIcon"]["CFBundleIconName"] == ICON, "Wrong primary icon")
     require(not icons.get("CFBundleAlternateIcons"), "Unexpected alternate icon")
-    files = sorted((RESOURCES / "TrioAdapt").glob("TA*.json"))
-    require(files, "Missing synthetic comparison archives")
-    for resource in files:
-        require((app / resource.name).read_bytes() == resource.read_bytes(), f"Changed resource {resource.name}")
-    print(f"Built product check passed with {len(files)} synthetic archives.")
+    files = comparison_files()
+    bundled = {p.name for p in app.iterdir() if PACK.fullmatch(p.name)}
+    require(bundled == set(files), "Missing or unexpected synthetic comparison files in the built app")
+    for name, resource in files.items():
+        actual = app / name
+        require(not actual.is_symlink() and actual.is_file() and actual.read_bytes() == resource.read_bytes(),
+                f"Changed resource {name}")
+    print(f"Built product check passed with {len(files)} synthetic data files.")
 
 
 if __name__ == "__main__":
@@ -111,5 +132,6 @@ if __name__ == "__main__":
     parser.add_argument("--product", type=Path, help="Built offline Trio.app from apple.sh only")
     args = parser.parse_args()
     check_sources()
+    print(f"Checked {len(comparison_files())} source sensor and model files.")
     if args.product:
         check_product(args.product)
