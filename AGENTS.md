@@ -136,3 +136,14 @@ If access fails, preserve the commit locally and report the failure.
   statement about the artificial daily reviewer. It has no meaning
   as a medical deadline. Confirm identical daily trajectories except
   the reviews, and count short-notice requests separately.
+
+## Transfer reference execution
+
+- The pre-measurement technical amendment `Research/Study/TRANSFER_EXECUTION.md`
+  supersedes the earlier single-run execution instruction only for the
+  previously unstarted reference of TA-03 and only upon verification.
+  Require the old 30 controls plus ten full TA-03 single-run controls,
+  byte equality of the 320 archived TA-03 adaptive cases, upstream
+  integrity and two further independent checks before the final
+  report. The original TA-03 binary stays the direct control.
+  Never overwrite a historical binary or mix trial series.

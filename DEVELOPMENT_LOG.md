@@ -1940,3 +1940,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Glukoseendpunkten und beobachtbarer Entlastung präzisiert.
   Keine Änderung der früheren Auswahl oder Auswertung. Nächste
   Frage ist die Behandlung konkurrierender zeitlicher Erklärungen.
+
+## 2026-12-27 02:21 · 141 · TA‑03 · Technische Ergänzung vor Beginn der Referenzmessungen
+
+- Bei null Referenzdateien von TA‑03 im bisherigen Messordner
+  den ursprünglich geplanten Einzellauf unter Bedingungen für
+  eine weitere Ausführung mit identischen Anfängen geöffnet.
+  Grund sind die nachgewiesenen Wiederholungen und die begrenzte
+  Prozessorzeit. Keine weitere Messreihe ändert ihren Ablauf.
+- Vorab mindestens 40 vollständige Kontrollen, 320 adaptive
+  Wiederholungen und unveränderte Upstreamquellen verlangt.
+  Zwei zusätzliche direkte Fälle sind vor der Schlussauswertung
+  zu bestätigen. Alle Kriterien und Fallzahlen bleiben unverändert.
+  Nächster Schritt ist der gesonderte Einzellauf der zehn neuen
+  Kontrollen mit der historischen Binärdatei.
