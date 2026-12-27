@@ -5087,3 +5087,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die fünf betrachteten Verfahren sparen bei dauerhaftem Anstieg in keinem der acht Profile eine Änderung gegenüber Trio. Damit kann keine nichtnegative Gewichtung alle 14 Bedingungen erfüllen.
 - Alle 16.777.216 geordneten Ziehungen je Verfahren bestätigen dies, bei 70 einzelnen Intervallentscheidungen keine Abweichung gegenüber der Monte-Carlo-Rechnung. Einzelprofilentfernung und Verteilungen wiederholt geprüft.
+
+## 2026-12-27 13:36 · 408 · TA‑20 · Gemeinsame Erstentscheidung bei unbekannter Dauer in 201 bis 208
+
+- Die Auswertung aller 96 künstlichen Paare auf der Basis von Trio und sechs Varianten wurde unabhängig wiederholt. Bei 202 mit sinkendem Bedarf benötigt die Kombination mindestens eine Änderung in der dauerhaften Welt, keine in der kurzen. Die für beide möglichen Verläufe gemeinsame erste Wahl hebt das Minimum der Summe von eins auf zwei.
+- 128 von 256 zulässigen Paaren mit derselben Erstentscheidung sparen gegenüber den beiden täglichen Trio-Verläufen jeweils mindestens eine Änderung bei Erhalt der drei Sensoranteile. Die Modellplasma-Gegenprobe bleibt separat sichtbar.

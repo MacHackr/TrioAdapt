@@ -166,3 +166,33 @@ Verfahren könnte andere Verläufe oder Entscheidungen erzeugen.
 
 [Belege für die einzelnen Fallpaare](coordination-trio-pairs.csv) ·
 [Zusammenfassung](coordination-trio-groups.csv)
+
+### 201–208 · Was die Unkenntnis der Dauer auf Profil 202 kostet
+
+Bei der Kombination sind die drei Sensorbedingungen über sechs
+Tage in beiden Welten bei drei von acht Anstiegen und zwei
+von acht Rückgängen erreichbar. Die gleiche erste Entscheidung
+bleibt für alle fünf Paare möglich. Weniger Änderungen als Trio
+in **beiden** Welten gelingen rückblickend nur für einen
+Rückgang. Für sieben Anstiegspaare und vier Rückgangspaare
+hat die Referenz bereits in mindestens einer Welt keine Änderung.
+
+Bei **202, Rückgang** hat das täglich geprüfte Trio zwei
+Änderungen in jeder Welt. Dauert die Veränderung an, erreichen
+16 von 32 Plänen die drei Glukoseziele. Sie setzen alle die
+erste Prüfung voraus und benötigen mindestens eine Änderung.
+Dauert sie nur einen Tag, erreichen alle 32 Pläne das Ziel,
+darunter auch ein Plan ohne Änderung. Die Vorgeschichte bis
+zur ersten Entscheidung ist gleich. Die günstigste gemeinsame
+erste Entscheidung kostet in der kurzen Welt deshalb eine
+zusätzliche Änderung, insgesamt **zwei statt einer** über
+die beiden Welten. Unter 256 zulässigen Planpaaren mit
+derselben ersten Wahl liegen 128 in beiden Welten unter
+der jeweiligen Änderungszahl von Trio.
+
+Das gemeinsame Ziel hier umfasst nur die drei Sensoranteile.
+Beim [Abgleich des täglichen Verlaufs](../Exposure/README.md#kombination-auf-den-profilen-201208)
+zeigt gerade Profil 202 eine gegenläufige niedrige Plasmazeit.
+
+[Alle Planpaare je Fall](validation-trio-pairs.csv) ·
+[Zusammenfassung](validation-trio-groups.csv)
