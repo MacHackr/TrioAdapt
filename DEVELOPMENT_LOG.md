@@ -2685,3 +2685,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   der neuen Fallkennungen geprüft. Auch abweichende
   Dezimalschreibweisen werden abgewiesen. Der abschließende
   Beleg setzt die vollständige Tabelle und Rohdaten voraus.
+
+## 2026-12-27 04:52 · 195 · TA‑10b · Regelauswahl nach vollständiger Prüfung sichern
+
+- Alle 3.072 Einzelverläufe der Kontrollen und des vorläufigen
+  Index 1 unabhängig rekonstruiert. 7.077.888 Zeitschritte,
+  maximale Signaldifferenz 4,58 × 10⁻¹⁵. Je Fall gleiche äußere
+  Vorgeschichte und innerhalb eines Verfahrens identischer
+  Verlauf vor dem ersten Prüftermin.
+- Regel, mit Quellstand und Nachweisen verknüpfte Entscheidung
+  und alle Einzelbelege unter TA10/Feedback. Die erneute
+  Berechnung der Rangfolge mit dem historischen Swift-Programm
+  bestätigt Index 1. Keine der 36 Varianten erreicht alle
+  48 vorab definierten Glukosebedingungen. Kein Austausch.
+- Nächste Schritte nach Sicherung dieses Stands sind die getrennte
+  TA-10b-Testgruppe und das erstmalige Erzeugen der vier vorab
+  definierten TA-11-Modelle.

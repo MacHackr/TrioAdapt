@@ -306,6 +306,18 @@ aus 1.536 Kontrollen und 55.296 Kandidatenläufen. Die
 Plasmabereiche und die verhinderten Eingriffe. Die
 [Falleingänge](Feedback/sources.csv) und der
 [Herkunftsnachweis](Feedback/search.json) binden die Auswahl an den
-gesonderten Swift-Release. Vor der endgültigen Festlegung sind
-alle 3.072 vollständigen Verläufe der Kontrollen und von Index 1
-unabhängig zu rekonstruieren.
+gesonderten Swift-Release. Die [unabhängige Prüfung](Feedback/audit.json)
+der Kontrollen und von Index 1 umfasste 3.072 vollständige
+Verläufe mit 7.077.888 Zeitschritten. Sie prüft unter anderem die
+äußeren Reize, den Messzeitpunkt, die virtuellen Quittungen,
+die simulierten Profiländerungen und den zeitlichen Filter.
+Die größte absolute Differenz im nachgerechneten Signal betrug
+4,58 × 10⁻¹⁵ bei einer Grenze von 10⁻⁹. Die
+[Einzelnachweise](Feedback/audit.csv) enthalten die Prüfsummen
+der Verläufe und ihrer Vorgeschichte vor der ersten Prüfung.
+
+Mit diesem Nachweis ist [Index 1 festgelegt](Feedback/choice.json).
+Diese technische Prüfung bestätigt die Ausführung der gewählten
+Regel. Die oben beschriebenen Verfehlungen der Glukoseziele
+bleiben bestehen. Die getrennten Prüfgruppen verwenden die Auswahl
+unabhängig vom Ausgang der nachfolgenden Vergleiche.
