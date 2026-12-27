@@ -1,0 +1,19 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "101.tar.xz": "4541fce7d8b24dcd2038266dbd9b544b8e85a84c1a6f051d6e04d2a019913d83",
+    "102.tar.xz": "bda33b0e5d15aa7c21895875594bae634fa0cc4779e003d9ba74117ca5e1d17d",
+    "103.tar.xz": "9fc27b295b1b3ab3b7fe2ff2a4d95094098b2bd752861b2194b9a091cd3384ec",
+    "104.tar.xz": "d9f7a1cb6164c23a6d240f4a1884916d363cb59d55c9fb6a56a65fdd0040c954",
+    "105.tar.xz": "6e80ee522c02d99ab9a83c881ea94e8495ebafb0c536bc7c90298bf62d1be79e",
+    "106.tar.xz": "4efd1ebb960b5e7f88d453074e3c2049787a1e14daf80d6d02054293374b1c7a",
+    "107.tar.xz": "50bd31fe443232d4bbd5e7f65bb99224ceee3c65b686d9e03229eab77158f624",
+    "108.tar.xz": "d1cfe514f49a7451e41d339298d611a1a06c26934dfe6647c3b2a6dc07973de5"
+  },
+  "profiles": 8,
+  "series": "transfer-trio",
+  "steps": 368640,
+  "table": "TA03/transfer-trio.csv",
+  "table_sha256": "837ab2740fe11efd5de4982e0ea3bb1fcb9a9133a8b5f60076a0c6b6d4ecd66f",
+  "traces": 160
+}

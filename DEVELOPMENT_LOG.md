@@ -5942,3 +5942,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die drei vollständigen Vergleiche mit v1.1.0 ergeben 4, 10 und 11 von 14 erfüllten Punktkriterien, davon 0, 5 und 6 mit stützendem Profilintervall. Für jeden Vergleich wurden 160 Paare und 10.000 Wiederholungen mit gemeinsam gezogenen Profilen ausgewertet.
 - Bei Rückgang unter täglicher Prüfung braucht der erste Entwurf 23 statt 20 Änderungen. Gleichzeitig verliert er 1,841 Punkte Zielzeit und gewinnt 1,132 Punkte unter 70. Bei beiden eintägigen Impulsen sind mehr Änderungen nötig. Auch das Gedächtnis verfehlt die gemeinsame Anforderung. Die fehlenden fünf Minuten Zielzeit sind über 16 Fälle aufsummiert.
+
+## 2026-12-27 22:16 · 572 · Vollständige Originalexporte für transfer-trio
+
+- 8 Profilarchive mit 160 separat neu ausgewerteten CSV-Verläufen und 368640 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
