@@ -433,6 +433,10 @@ If access fails, preserve the commit locally and report the failure.
 - Validate on the complete TA-12 calendar archive and on both
   observed settings rules. Neither changes the main analysis.
   Bounds on edits are not intervals for glucose or human effort.
+- Keep the TA-23 grid in the iPhone app read-only. Require every
+  profile before displaying the full group. Separate the two offset
+  conditions. The first changed decision links to its recorded case
+  and marks the last observed day, never a fabricated continuation.
 - Before a final status, use the offline command in
   `Research/Study/README.md` on a fixed commit. Do not write to the
   research data archive after publishing its final index.
@@ -458,3 +462,12 @@ If access fails, preserve the commit locally and report the failure.
   This includes anonymous and debug paths. Retain the local self-test
   and keep the original request-format fixtures independent of transport.
   Other services and device drivers may require network isolation.
+
+## TA-24 · Paired clocks
+
+- Follow `Research/Study/CLOCK_OVERLAP.md`. This descriptive analysis
+  uses the seven complete iPhone reference families. Preserve both
+  separate observation clocks, the common stimulus digest and missing
+  slots. Rows represent the original, columns the designated learner.
+  The tables describe paired simultaneous states, never transitions.
+  Do not feed either side's display data into a controller.

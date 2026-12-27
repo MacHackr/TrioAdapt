@@ -5271,3 +5271,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Originalreferenz hat in den Reizfolgen 5101 und 5102 alle 16 Szenarien für 003 bis 005 abgeschlossen. 96/256 in stress-trio.partial.csv gesichert, SHA-256 7be1f64715e204d6e5a3f9c739ec5cb2e65bee22660836927d87430225617c37. Alle 16 direkten Referenzkontrollen wiederholt und 5.534.572 Bytes abgeglichen.
 - Beide iPhone-Dateien pro Profil aus den Rohkurven erzeugt. Alle sechs Pakete auch unabhängig von den Rohdaten auf Übereinstimmung mit den gespeicherten Kennzahlen und dem jeweiligen Zeitraster geprüft. Fehlende Messwerte bleiben leer. Gemeinsame Auswertung erst nach den übrigen fünf Profilen und den Spätkontrollen.
+
+## 2026-12-27 15:35 · 442 · TA‑24 · Ausgleich gegenläufiger Ziel- und Tiefzeiten vorab festlegen
+
+- Zusätzliche beschreibende Frage nach den bereits sichtbaren Mittelwerten und Tiefphasen. Der Plan legt vor Berechnung der neuen Matrizen die vollständigen sieben App-Gruppen, die 1.016 Paare, das Fünf-Minuten-Raster, beide Messgrößen, die Abgrenzung der Lücken und die Reihenfolge der Achsen fest. Keine Anpassung der Kriterien oder der Regler.
+- AGENTS.md benennt außerdem die Grenzen der lokalen Tagesregelansicht von TA‑23. Als Nächstes zeitliche Paarung, Übereinstimmung mit den alten Tabellen und Gegenrechnungen umsetzen.
