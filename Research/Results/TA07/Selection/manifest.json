@@ -1,0 +1,25 @@
+{
+  "cells_per_variant": 1008,
+  "inputs": {
+    "FORKS.md": "cfcbdc730fb30744cb35dbbb4e0dab65a6fc4188e1963907f513b3e91c4d2842",
+    "FORK_SELECTION.md": "6f5bb07a2b796a8b8ef26d40eb9adaea1850db074625f3e53950fbe3e2efdd41",
+    "ForecastSelection.swift": "f19c0e6b9c5069a45241d6f11970ac6491d4eabc999eab876f003e05a18df5d3",
+    "MealTrees.swift": "acf2a0feb26100626d56790c75b162b29275df125d8b94296d30819a639bff00",
+    "forecast_search.py": "a3947732f415826abb37e88d66b7ca1efdfc20e81918680b337e1a0bf13904a3",
+    "forest-audit.json": "d28d4c35e3614086e5999d2673ab9fde8f7e1d9219212df7a8cafbb05380042f",
+    "manifest.json": "a6b71bcef17381f34fe4989d7c2c0c01ec15f1ca630bb7811e9acbef4f04241e",
+    "meal_forest.py": "eb0ca1bc10ba15768b19b822039582e10d8812b670b229aa94e0029cc650cd8c",
+    "meal_forks.py": "3caf043907fa5940a3a1e136e3321f30bcad7ee20085af4747ab6b5b74a4ab2c",
+    "meal_runner.py": "964fb918fe6b41266b1c85d2c0e36022ddc222e5afadeec536e5054a79d643fe",
+    "meal_search.py": "8feddc99c18c826a07023b2f63a0a836df67d6e6598dc74dadd9080ae3e2b3e1",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "trio-study": "a01765ee936c127e512022d5515cd5781b70b323235040a993c039e3adfd22ff"
+  },
+  "measurements": 20160,
+  "memory_zero_priority": 3,
+  "ranking_sha256": "f453691ba23303271aad51cc3b324abc94885ede2f23f1c4ebc3ebdefa0c87c9",
+  "selected": 5,
+  "tz": "Europe/Berlin",
+  "uncompressed_sha256": "eebe0f0b5d80d509b652b9b4602f79d9b01235b0d22e216a2e35c83230e14113",
+  "variants": 20
+}

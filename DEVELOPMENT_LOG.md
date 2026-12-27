@@ -1437,3 +1437,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Laufender Aufruf mit `--binary Research/.build/gaps/trio-study`
   und `--cache Research/.build/gaps` (Swift-Stand `b0a54909b`).
   Auswertung pro Gruppe nach vollständiger Sicherung.
+
+## 2026-12-27 00:56 · 105 · TA‑07 · vollständige Rangfolge aus 20.160 Läufen
+
+- Alle 20 Varianten abgeschlossen. Zweite Auswertung aus dem
+  Messcache identisch. 3/9 Varianten mit Gedächtnis haben P = 0.
+  Die festgelegte Rangregel identifiziert Index 5, w = 3 und p = 6,
+  S = 30,0794. Für den Vergleich ohne Gedächtnis wird derselbe
+  Index verwendet, obwohl dort Index 3 die eigene Rangliste anführt.
+- Rein auf Entwicklungsdaten gegenüber TA‑04. In Modellfamilie 1
+  wurden 42/5.904 reguläre Meldungen mit einer anderen Stufe bewertet,
+  in Modellfamilie 2 waren es 1.165/11.808. Dort sinkt im Mittel die
+  Sensorzeit unter 70 um 0,3446 Prozentpunkte und die Zahl der
+  Rettungen um 0,804. Kein Ergebnis für die neuen Profile und
+  kein Wirksamkeitsnachweis.
+- Die Tabelle lässt sich mit `meal_results.reproduce` unabhängig
+  aus allen Zählwerten nachrechnen. Die 672 separaten Kontrollen
+  laufen mit dem ausgewählten Index. Profile 301–308 bleiben gesperrt.
