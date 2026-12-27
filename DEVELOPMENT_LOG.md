@@ -4913,3 +4913,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - TA‑21 und TA‑22 in Übersicht und Studienwegweiser eingeordnet. Drei Quellen zur Mischung von Modellen über die Verlagsmetadaten bei Crossref und zwei Methoden zur zeitlichen Anpassung von Prognosebereichen anhand ihrer arXiv-Zusammenfassungen geprüft. Die eigene Zählaussage steht getrennt von den zitierten Arbeiten.
 - Für den längeren Horizont braucht die Worst-Case-Schranke mindestens 4.468 abgeschlossene Prognosen in einem Kontext und Abschnitt, um fünf Prozentpunkte Fehler zu garantieren. Ein ganzer Versuch umfasst höchstens 2.304 Zeitpunkte. Deshalb die mathematische Prüfung von Aussagen über die Güte der tatsächlichen Regelung getrennt. 1.007 lokale Verweise in 99 Markdown-Dateien kontrolliert.
+
+## 2026-12-27 12:29 · 376 · Prüfstand · Erweiterte Modellversuche von Gerätepfaden trennen
+
+- Die statische Prüfung erkennt zusätzlich Verbindungen zwischen den rein synthetischen Modellen für Bedarfswechsel, Modellmischung oder Prognosegrenzen und den Geräteadaptern. Sie schlägt auch bei gemischten Quelldateien oder Verwendungen außerhalb des isolierten Modell- und Anzeigebereichs an. Der ausdrücklich vorgesehene TA‑01-Beobachter im isolierten Prüfstand bleibt getrennt davon.
+- Acht Python-Tests einschließlich eingeschleuster Aufrufe in beiden Richtungen bestanden. 985 Swift-Dateien einschließlich der in Arbeit befindlichen Anzeigen auf Befehlsgrenzen geprüft. Die Quellprüfung ist eine zusätzliche Kontrolle und ersetzt weder ein Treiberaudit noch einen Hardwareversuch.

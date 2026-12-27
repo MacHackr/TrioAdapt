@@ -20,6 +20,17 @@ BOUNDARY = (
 )
 MEAL_STATE = re.compile(r"\b(?:MealPolicy|MealLevel|MealMemory|MealCoordinator|MealForest|ProfileMeals)\b")
 DEVICE_SIDE = {"BenchLink.swift", "BenchRuntime.swift", "BenchDiagnostic.swift", "BenchReadiness.swift"}
+DEVICE_VIEWS = {"TrioAdaptDevices.swift", "TrioAdaptDiagnostic.swift", "TrioAdaptTiming.swift"}
+SYNTHETIC_ONLY = re.compile(
+    r"\b(?:ForecastPool|PoolObserver|PoolController|PoolStudy|PoolComparison|"
+    r"ForecastBands|BandController|BandStudy|BandComparison|"
+    r"TrioAdaptPoolRun|TrioAdaptBandRun|RegimeController|RegimeTracker|"
+    r"RegimePosterior|RegimeEvidence|VirtualWorld)\b"
+)
+DEVICE_LINKS = re.compile(
+    r"\b(?:BenchLink|BenchRuntime|BenchReadiness|BenchDiagnostic|BenchDeviceReadiness|"
+    r"ensureCurrentPumpData|refreshForBench|BenchSensorIntake)\b"
+)
 LOCAL_ONLY = {"BenchDiagnostic.swift", "TrioAdaptDiagnostic.swift"}
 MANAGER = SOURCES / "APS/DeviceDataManager.swift"
 FETCHER = SOURCES / "APS/FetchGlucoseManager.swift"
@@ -32,6 +43,16 @@ DEVICE_ACCESS = re.compile(
 
 def code(text):
     return re.sub(r"//[^\n]*|/\*.*?\*/", "", text, flags=re.DOTALL)
+
+
+def simulation_leak(path, text):
+    """Source tripwire in both directions. The original, isolated TA-01 shadow is separate."""
+    if not SYNTHETIC_ONLY.search(text):
+        return False
+    internal = (SOURCES / "APS/TrioAdapt") in path.parents
+    views = (SOURCES / "Modules/TrioAdapt") in path.parents
+    return (not (internal or views) or path.name in DEVICE_SIDE | DEVICE_VIEWS
+            or bool(DEVICE_LINKS.search(text)))
 
 
 def scoped_sensor_input(text):
@@ -106,6 +127,8 @@ def check():
         for path in (ROOT / target).rglob("*.swift"):
             count += 1
             text = code(path.read_text())
+            if simulation_leak(path, text):
+                failures.append(f"{path}: synthetic-only model outside its display or mixed with device inputs")
             if path.name in LOCAL_ONLY and DEVICE_ACCESS.search(text):
                 failures.append(f"{path}: local signal exercise accesses shared infrastructure")
             if path != MANAGER and ACTIVE_READ.search(text):

@@ -2,11 +2,34 @@
 import re
 import unittest
 
-from check_isolation import (ACTIVE_READ, DEVICE_ACCESS, ENDPOINTS, FETCHER, MANAGER, MEAL_STATE, SOURCES,
-                             code, scoped_aps, scoped_sensor_input, scoped_status_read)
+from check_isolation import (ACTIVE_READ, DEVICE_ACCESS, DEVICE_SIDE, DEVICE_VIEWS, ENDPOINTS, FETCHER,
+                             MANAGER, MEAL_STATE, SOURCES, code, scoped_aps, scoped_sensor_input,
+                             scoped_status_read, simulation_leak)
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_synthetic_forecasts_cannot_enter_the_device_path(self):
+        internal = SOURCES / "APS/TrioAdapt"
+        interface = SOURCES / "Modules/TrioAdapt"
+        for name in ("ForecastPool", "PoolController", "PoolStudy", "PoolObserver", "PoolComparison",
+                     "ForecastBands", "BandController", "BandStudy", "BandComparison", "RegimeController",
+                     "RegimeTracker", "RegimePosterior", "RegimeEvidence", "VirtualWorld"):
+            reference = f"let sample = TrioAdapt.{name}"
+            with self.subTest(name=name):
+                self.assertTrue(simulation_leak(MANAGER, reference))
+                self.assertTrue(simulation_leak(FETCHER, reference))
+                for file in DEVICE_SIDE:
+                    self.assertTrue(simulation_leak(internal / "Bench" / file, reference))
+                for file in DEVICE_VIEWS:
+                    self.assertTrue(simulation_leak(interface / file, reference))
+                for path in (internal / "Control" / "Example.swift", interface / "Preview.swift"):
+                    self.assertFalse(simulation_leak(path, reference))
+                    self.assertFalse(simulation_leak(path, code(reference + " // BenchLink")))
+                    self.assertTrue(simulation_leak(path, reference + "\nTrioAdapt.BenchRuntime.shared"))
+                    self.assertTrue(simulation_leak(path, reference + "\nmanager.refreshForBench(ticket)"))
+        self.assertFalse(simulation_leak(internal / "Bench" / "BenchLink.swift",
+                                         "private var shadow = PredictiveController(learning: true)"))
+
     def detected(self, example):
         return any(re.search(p, code(example)) for p in ENDPOINTS)
 
