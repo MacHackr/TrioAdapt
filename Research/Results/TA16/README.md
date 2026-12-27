@@ -112,3 +112,28 @@ auftreten. Er prüft keine angepassten Grenzen.
 [Einzelfälle](coordination-trio-signals.csv) ·
 [Gruppen](coordination-trio-groups.csv) ·
 [Beiträge](coordination-trio-contrasts.csv)
+
+## Wie viel des Zeitvorsprungs auf 201–208 ist erreichbar?
+
+Bei festem Profil reagiert die Kombination auf einen
+dauerhaften Anstieg binnen 24 Stunden in sieben gegenüber vier
+Fällen. **Alle drei zusätzlichen Treffer** entfallen auf
+Profile, in denen die relative Schwelle für Trio bereits
+durch den Ausgangswert unerreichbar ist. Bei 201, 205 und
+206 lässt die Obergrenze von 1,2 relativ höchstens 1,053,
+1,081 und 1,091 zu. Verlangt ist 1,125. In den fünf für
+beide Seiten erreichbaren Fällen stehen vier gegen vier
+Treffer, nach sechs Tagen fünf gegen fünf.
+
+Beim Rückgang liegt 208 mit 0,7 bereits an der Untergrenze.
+Die Kombination erreicht binnen 24 Stunden alle acht Fälle,
+Trio fünf. In den sieben für beide erreichbaren Fällen sind
+es sieben gegen fünf, am Ende sieben gegen sechs. Hier bleibt
+ein Teil des Unterschieds auch innerhalb der gemeinsamen
+Grenzen bestehen. Dass der Faktor eine Schwelle nicht erreichen
+kann, sagt noch nichts über die Änderungen der simulierten
+Abgabe aus. Siehe [TA‑17](../TA17/README.md).
+
+[Einzelfälle](validation-trio-signals.csv) ·
+[Gruppen](validation-trio-groups.csv) ·
+[Beiträge](validation-trio-contrasts.csv)

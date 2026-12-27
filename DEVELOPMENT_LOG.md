@@ -5066,3 +5066,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 320 vollständige Tripel, 1.474.560 nachgerechnete Entscheidungen und 2.905.922 abgeschlossene Vorhersagen. Wiederholte Auswertung bestätigt. Manifest `23ce20ad7c764585bd209dd56d95debe5d3c4630d32d9870f841bb74781aac36`.
 - Auf dem lernenden Verlauf sinkt der Verlust in 256 von 320 Fällen. Davon 165 mit mindestens einer schlechteren Glukosezeit gegenüber der festen Variante. Vier mit weniger Änderungen ohne schlechtere Glukosezeit. 10/14 gegenüber festem Abstand, nur 2/14 gegenüber dem ersten Entwurf. Keine Parameteränderung.
+
+## 2026-12-27 13:33 · 404 · TA‑16 · Erreichbare Reaktionsgrenzen auf den Profilen 201 bis 208
+
+- Die drei zusätzlichen 24-Stunden-Treffer der Kombination beim Anstieg stammen vollständig aus durch Trios Faktorgrenze ausgeschlossenen Fällen 201, 205 und 206. Innerhalb der fünf offenen Paare vier zu vier.
+- Beim Abfall ist die Untergrenze für 208 relevant. Unter den sieben offenen Paaren bleiben sieben zu fünf nach 24 Stunden und sieben zu sechs nach sechs Tagen. Die ursprüngliche Auswertung bleibt unverändert. Drei Tabellen und Nachweis unabhängig neu geprüft.

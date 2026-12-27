@@ -1,0 +1,17 @@
+group,arm,scenario,policy,period,hours,n,profiles,excluded,accessible,hits,later,open_without_hit
+validation,trio,up,fixed,by24,24,8,8,3,5,4,1,0
+validation,trio,up,fixed,by_end,144,8,8,3,5,5,0,0
+validation,trio,up,standard,by24,24,8,8,3,5,4,1,0
+validation,trio,up,standard,by_end,144,8,8,3,5,5,0,0
+validation,trio,down,fixed,by24,24,8,8,1,7,5,1,1
+validation,trio,down,fixed,by_end,144,8,8,1,7,6,0,1
+validation,trio,down,standard,by24,24,8,8,1,7,5,1,1
+validation,trio,down,standard,by_end,144,8,8,1,7,6,0,1
+validation,trio,pulseUp,fixed,by24,24,8,8,3,5,4,0,1
+validation,trio,pulseUp,fixed,by_end,24,8,8,3,5,4,0,1
+validation,trio,pulseUp,standard,by24,24,8,8,3,5,4,0,1
+validation,trio,pulseUp,standard,by_end,24,8,8,3,5,4,0,1
+validation,trio,pulseDown,fixed,by24,24,8,8,1,7,5,0,2
+validation,trio,pulseDown,fixed,by_end,24,8,8,1,7,5,0,2
+validation,trio,pulseDown,standard,by24,24,8,8,1,7,5,0,2
+validation,trio,pulseDown,standard,by_end,24,8,8,1,7,5,0,2
