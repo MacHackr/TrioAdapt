@@ -396,3 +396,33 @@ Prozentpunkten Zielzeit. Das Resultat bleibt explorativ.
 [Paare](Analysis/coordination-trio-pairs.csv) ·
 [Mittelwerte](Analysis/coordination-trio-summary.csv) ·
 [Profile](Analysis/coordination-trio-profiles.csv)
+
+## Einmaliger Aufschub auf den Profilen 201–208
+
+Je 40 tägliche Verläufe aus fünf Situationen. Der Vergleich
+mit Trio umfasst sowohl den Wechsel des Reglers als auch das
+Auslassen eines geeigneten Termins. Für die isolierte Wirkung
+des Aufschubs gilt der frühere Vergleich desselben Reglers
+mit und ohne Aufschub.
+
+| Variante | Angebote / 200 | Änderungen / 19 | Δ Zielzeit | Δ unter 70 | Δ unter 54 |
+|---|---:|---:|---:|---:|---:|
+| Erster Entwurf | 31 | 24 | −0,893 | +0,592 | −0,049 |
+| Kombination | 19 | 15 | +0,084 | −0,104 | −0,055 |
+| Mit Gedächtnis | 13 | 11 | +0,328 | −0,302 | −0,103 |
+
+Über die fünf Situationen **zusammen** sind die Mittelwerte der
+beiden letzten Zeilen in allen verlangten Richtungen günstig.
+Bei der Kombination erfüllt nur einer der 40 Einzelfälle alle
+Anforderungen, mit Gedächtnis zwei. Bei mindestens einer der
+geprüften Verlaufsgrößen schneiden 24 bzw. 20 Fälle schlechter
+ab. Es gibt je eine Änderung statt zwei bei dauerhaftem Anstieg.
+Beim Abfall sinkt die Änderungszahl von neun auf sieben bzw.
+fünf, die Zielzeit aber ebenfalls um 0,803 bzw. 0,282 Punkte.
+Bei stabilem Bedarf gibt es zwei bzw. eine Änderung gegenüber
+einer bei Trio. Die Unterschiede der Angebote enthalten die
+asymmetrische Vorprüfung. Siehe auch [TA‑18](../TA18/README.md).
+
+[Paare](Analysis/validation-trio-pairs.csv) ·
+[Mittelwerte](Analysis/validation-trio-summary.csv) ·
+[Profile](Analysis/validation-trio-profiles.csv)

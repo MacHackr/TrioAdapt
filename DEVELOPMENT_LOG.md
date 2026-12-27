@@ -5039,3 +5039,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - `exposure.py` liest je Gruppe alle vorab festgelegten Zellen, rekonstruiert ganzzahlige Minuten und verlangt identische Reize, Beobachtungszeit und die vollständige Tabelle. Drei Dateien je Gruppe mit Summen, allen Einzelfällen, Überlappungen und Prüfsummen. Getrennte Gruppen pro TA‑11-Startwert.
 - Sechs Tests bestanden. Alle 1.816 linken Eingangszeilen überprüft. Grenzfälle für kurze Abschnitte, mehrere tiefe Folgen innerhalb einer längeren, gemeinsame Gründe, ungleiche Beobachtungszeit, fehlende Eindeutigkeit und Manipulation einer Ausgabedatei. Ergebnisse folgen jeweils erst nach Abschluss beider Seiten.
+
+## 2026-12-27 13:28 · 399 · TA‑14 · Aufschub und tägliches Trio auf den Profilen 201 bis 208
+
+- Die Kombination mit einmaliger Auslassung ergibt 15 statt 19 Änderungen über 40 Fälle, das Gedächtnis elf. In beiden Fällen günstige Mittelwerte über alle Szenarien, dagegen nur ein bzw. zwei Einzelfälle mit allen Bedingungen, 24 bzw. 20 mit mindestens einer schlechteren Verlaufsgröße.
+- Der dauerhafte Abfall bleibt bei der Zielzeit ungünstig. Der erste Entwurf mit Aufschub benötigt 24 statt 19 Änderungen. 120 Paare, Gruppierung und Profilanalyse nach dem Schreiben bestätigt.
