@@ -61,7 +61,9 @@ Für die Originalarme der beiden anderen Pläne ausschließlich
 verwenden. Der erste Abgleich mit den zehn direkten Verläufen steht in
 [`sensitivity-primary-control.json`](sensitivity-primary-control.json).
 Ein `*.partial.csv` dient der Datensicherung und darf nicht für eine
-Schlussfolgerung über die Gruppe verwendet werden.
+Schlussfolgerung über die Gruppe verwendet werden. Mit einer vollständigen
+Tabelle lässt sich jeder Originalfall per [direkter Gegenprobe](../../Study/README.md#originalrechnungen-einzeln-nachprüfen)
+einzeln aus dem aktuellen Quelltext wiederholen.
 
 Jede CSV-Zeile entspricht einem vollständigen Acht-Tage-Lauf. Die Spalten
 und die Wiederaufnahme nach einem Abbruch beschreibt die

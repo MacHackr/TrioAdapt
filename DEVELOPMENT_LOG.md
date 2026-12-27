@@ -3691,3 +3691,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   genau diese Binärdatei unabhängig überprüfbar bleiben. Als
   Nächstes eine Nachrechnung kompletter Originaleinzelfälle
   anhand der im Repository gespeicherten Signaturen ergänzen.
+
+## 2026-12-27 08:05 · 266 · Einzelfälle ohne historischen Binärstand gegenprüfen
+
+- original_replay.py nimmt nur vorab registrierte Fälle aus einer
+  vollständigen Tabelle. Direkter Einzelaufruf oder Prüfung alter
+  komprimierter Rohdaten, abweichende Signaturen und ungerundete
+  Feldwerte führen zum Abbruch. Keine Ausgabe in Messordner.
+- Fünf Tests zur Fallauswahl, Vollständigkeit, Einzelrechnung,
+  Feldprüfung und Unveränderlichkeit bestanden. Alle 40 alten
+  Pilotverläufe mit 92.160 Schritten und sämtlichen Tabellenfeldern
+  neu bewertet und bestätigt. Prüfsumme der Tabelle
+  7d08209697fd1044ec3bf3cc094a9f0a54acb593388237cccf07f13b014186df.
+- Ein zusätzlicher neuer Einzellauf aus f5d3dd7e0 für den ersten
+  Pilotfall läuft separat. Noch kein Ergebnis dieser Neuberechnung.
+  Die direkte Prüfung ersetzt keine Chargenfreigabe.

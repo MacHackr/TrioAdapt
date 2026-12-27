@@ -42,6 +42,54 @@ Die Fälle und Eingriffsschwellen sind in [TA‑01](../PROTOCOL.md) beschrieben.
 Prüfschwellen und `model` die Wahl der Ausgangs-ISF bzw. der simulierten
 Rettung. Die ergänzenden Pläne verwenden eigene Startwerte.
 
+## Originalrechnungen einzeln nachprüfen
+
+[`original_replay.py`](original_replay.py) ist die von den historischen
+Messordnern unabhängige Gegenprobe für das Original. Sie schreibt weder
+Ergebnisse noch ein neues Manifest. Voraussetzung ist die **fertige**
+Falltabelle des Plans im Repository. Eine `*.partial.csv` reicht selbst
+für die Wiederholung nur eines Falls nicht aus. Die Standardprüfung des
+Schemas umfasst alle geplanten Fälle, ihre Reihenfolge und die
+Konsistenz der Glukosezeiten und Prüftermine.
+
+```bash
+Research/swift.sh build -c release --product trio-study
+binary=AlgorithmPackage/.build/release/trio-study
+
+# Ein neuer vollständiger Originalverlauf aus der Pilotreihe
+python3 Research/Study/original_replay.py pilot --index 1 --binary "$binary"
+
+# Nur bei vorhandenen lokalen Rohdaten, ohne neue Berechnung
+python3 Research/Study/original_replay.py pilot --all --traces Research/.build/pilot-oref/traces
+```
+
+Der direkte Modus startet **jede** ausgewählte Acht-Tage-Simulation
+separat. Das gilt auch dann, wenn die Studie gleiche Rechenwege
+mehrerer Fälle zusammengefasst hat. Die Prüfung erwartet für die
+vollständige unkomprimierte Ausgabe über 2.304 Takte dieselbe SHA-256
+und vergleicht danach alle neu berechneten Kennzahlen und die
+Signatur der externen Ereignisse als Zeichenketten. Eine geänderte
+Gleitkommaausgabe, Reihenfolge oder leere Zelle wird sichtbar.
+Ein abweichender Plattformstand kann eine Abweichung erklären und
+muss untersucht werden. Keine automatische Toleranz.
+
+`--index` beginnt mit 1 in der Tabellenreihenfolge. Stattdessen
+prüft `--subject` alle Fälle einer Modellnummer oder `--all`
+den ganzen Plan. Der Modus `--traces` liest aus dem angegebenen
+Ordner jeweils die `*.csv.gz` des Versuchs. Er prüft alte Rohdaten
+und kann keine neue Swift-Rechnung belegen. Protokolliert werden
+Tabellen- und gegebenenfalls Binärprüfsumme sowie geprüfte Fallzahl.
+
+Verfügbare Plannamen sind `pilot`, `primary`, `stress`, `settings`,
+`model`, `transfer`, `validation`, `cadence`, `coordination` und
+`offset`. Nur für `primary` sind zusätzlich `--arm logarithmic`
+und `--arm sigmoid` möglich. Dieser Aufruf vergleicht mit der
+entsprechenden TA‑02-Tabelle. Die Verfügbarkeit der vollständigen
+Tabelle entscheidet, ob die jeweilige Prüfung bereits möglich ist.
+Die Erst- und Nachkontrollen der gruppierten Serien bleiben separat
+verpflichtend. Die einzelnen Wiederholungen zählen nicht erneut in
+der Auswertung.
+
 ## Anzeige im iPhone-Target
 
 `app_data.py` reduziert vollständige Referenzfälle auf Messungen,
