@@ -3513,3 +3513,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Fälle. Ein einziges ungünstiges Fünf-Minuten-Feld und das Fehlen
   einer vorigen Reaktion werden erkannt. Keine echten Vergleichsdaten
   eingelesen. Als Nächstes folgen Profile und Richtungszuordnung.
+
+## 2026-12-27 07:21 · 253 · TA‑15 gemeinsame Richtungen je Profil und Startwert
+
+- Separate Fall-, Profil- und Gruppensummen sowie richtungsübergreifende
+  Häufigkeiten für dauerhafte und vorübergehende Änderungen. Mittel über
+  die Startwerte und Erfüllung unter jedem Startwert bleiben getrennt.
+- Vier weitere Python-Tests mit künstlichen Zahlen bestanden. Ein
+  Treffer in der Gegenrichtung bei einem anderen Startwert wird nicht
+  als gemeinsamer Erfolg gewertet. Zwei Startbedingungen eines
+  TA‑11-Profils bleiben ein Profil. Eine dritte wird verworfen.
+- Vor der Anwendung auf Messreihen folgt der zweite Rechenweg.
