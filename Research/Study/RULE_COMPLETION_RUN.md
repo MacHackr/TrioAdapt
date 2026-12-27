@@ -38,3 +38,30 @@ Aufbau von TA‑01 verwenden. Der Kontrolllauf prüft jede der
 veröffentlichte Originalzeile. Die neue Kopie muss im entpackten
 Zustand bytegenau passen. Eine Wiederaufnahme verwendet nur zum
 selben Programm und denselben Eingangsdaten passende Belege.
+
+## Vollständige ursprüngliche Zeitreihen prüfen
+
+```bash
+python3 Research/Study/rule_originals.py --write
+python3 Research/Study/rule_originals.py
+```
+
+Dieser Schritt benötigt alle 640 ursprünglichen Exportdateien
+der Hauptgruppe für die Arme `adapt` und `trio` in den beiden
+Prüfregeln. Er erzeugt zunächst je Verlauf eine wiederaufnehmbare
+Zwischendatei und abschließend `days.json.gz`. Für eine erneute
+vollständige Prüfung aus den Originalen einen neuen Ordner mit
+`--folder` wählen. Der gesamte Rohdatenexport muss zur
+veröffentlichten Zusammenfassung und Prüfsumme passen.
+
+Der [Nachweis je Abschnitt](rule_evidence.py) kontrolliert jede
+Prüfmarkierung und den jeweils geltenden Profilstand. Er berechnet
+sieben Prüfsummen vom Einlauf bis zum Ende von Tag sechs. Alle
+Exportspalten außer der bereits separat geprüften Prüfmarkierung
+gehen ein. Für dieselben Änderungen bis Tag j müssen die Daten
+bis zum Ende des Folgetags übereinstimmen. Sobald eine Änderung
+abweicht, lässt sich die alte Kurve nicht weiterverwenden. Bei
+einer vollständigen Übereinstimmung der Änderungen zählen für die
+jeweilige Regel ihre eigenen neu berechneten Prüfmarkierungen.
+Die ursprünglichen Gesamtzahlen der alternativen Regel werden
+dadurch nicht an einen später abweichenden Verlauf angehängt.

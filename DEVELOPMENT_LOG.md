@@ -5427,3 +5427,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden ursprünglichen Startverläufe gegen alle archivierten Ergebnisfelder geprüft. 417.468 und 338.503 unkomprimierte Bytes. Der neue Kontrollablauf vergleicht jeden frischen Export aus dem Zusatzaufbau mit diesen Daten und bindet sein Ergebnis an die Prüfsummen von Programm und Eingangstabellen.
 - Sechs Tests zur kontrollierten Ersetzung und zum Prüfbeleg bestanden. Fehlende Originaldaten, andere Programmfassung oder abweichende Exportbytes führen zum Abbruch. Die separate Übersetzung läuft. Die Größenangaben betreffen zunächst ausschließlich die historischen Eingänge.
+
+## 2026-12-27 16:36 · 473 · TA‑25c · Gleiche Regelwege nur mit belegter Rückkopplung
+
+- Die Zuordnung vergleicht vor jeder Wiederverwendung alle ausgeführten Änderungen, die Tageswerte und sieben Prüfsummen der Verlaufsspalten. Nicht ausgeführte Prüfungen werden separat kontrolliert. Eine erneute Herleitung mit umgekehrter Reihenfolge muss dieselben Ergebnisse liefern.
+- Zehn Tests der bisherigen Zusatzrechnung bestanden. Ein unabhängiges kleines Modell mit Rückkopplung bestätigt die hergeleiteten Werte durch 81 vollständige Neustarts. Abweichende Ereignisbezeichnung, Profilstand, unpassende Vorgeschichte oder unvollständiges Ende werden erkannt. Der erneute Abgleich aller 640 Originaldateien läuft.
