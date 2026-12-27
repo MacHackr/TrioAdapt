@@ -1,0 +1,17 @@
+cohort,arm,scenario,phase,profiles,n,initial_factor,initial_amount,factor,amount,cgm,unresolved,relapse,by1,by2,by3,first_n,first_median_complete,permanent_n,permanent_median_complete,initial_f0a0,f0a0g0,f0a0g1,initial_f0a1,f0a1g0,f0a1g1,initial_f1a0,f1a0g0,f1a0g1,initial_f1a1,f1a1g0,f1a1g1,after_hit_amount,after_hit_unresolved,after_hit_relapse
+coordination,combined,up,change,8,8,8,8,8,8,0,0,0,8,8,8,8,1.0,8,1.0,0,0,0,0,0,0,0,0,0,8,8,0,,,
+coordination,combined,down,change,8,8,8,6,8,6,0,3,3,4,5,5,8,1.0,5,1.0,0,0,0,0,0,0,2,2,0,6,6,0,,,
+coordination,combined,pulseUp,return,8,8,8,8,8,8,8,0,0,8,8,8,8,1.0,8,1.0,0,0,0,0,0,0,0,0,0,8,0,8,8,0,0
+coordination,combined,pulseDown,return,8,8,8,6,8,8,7,0,0,8,8,8,8,1.0,8,1.0,0,0,0,0,0,0,2,0,0,6,1,7,6,0,0
+coordination,memory,up,change,8,8,8,8,8,8,0,0,0,8,8,8,8,1.0,8,1.0,0,0,0,0,0,0,0,0,0,8,8,0,,,
+coordination,memory,down,change,8,8,8,8,8,8,0,0,1,7,7,7,8,1.0,8,1.0,0,0,0,0,0,0,0,0,0,8,8,0,,,
+coordination,memory,pulseUp,return,8,8,8,8,8,8,8,0,0,8,8,8,8,1.0,8,1.0,0,0,0,0,0,0,0,0,0,8,0,8,8,0,0
+coordination,memory,pulseDown,return,8,8,8,8,8,8,7,0,0,8,8,8,8,1.0,8,1.0,0,0,0,0,0,0,0,0,0,8,1,7,8,0,0
+coordination,regime,up,change,8,8,3,8,3,8,0,0,0,8,8,8,8,1.0,8,1.0,0,0,0,5,5,0,0,0,0,3,3,0,,,
+coordination,regime,down,change,8,8,7,6,7,6,0,2,2,5,6,6,8,1.0,6,1.0,0,0,0,1,1,0,2,2,0,5,5,0,,,
+coordination,regime,pulseUp,return,8,8,3,8,7,8,5,0,0,8,8,8,8,1.0,8,1.0,0,0,0,5,0,1,0,0,0,3,3,4,8,0,0
+coordination,regime,pulseDown,return,8,8,7,6,6,8,3,0,0,8,8,8,8,1.0,8,1.0,0,0,0,1,2,0,2,0,0,5,3,3,6,0,0
+coordination,regimeMemory,up,change,8,8,4,8,4,8,0,0,0,8,8,8,8,1.0,8,1.0,0,0,0,4,4,0,0,0,0,4,4,0,,,
+coordination,regimeMemory,down,change,8,8,7,8,7,8,0,0,0,8,8,8,8,1.0,8,1.0,0,0,0,1,1,0,0,0,0,7,7,0,,,
+coordination,regimeMemory,pulseUp,return,8,8,4,8,7,8,6,0,0,8,8,8,8,1.0,8,1.0,0,0,0,4,0,1,0,0,0,4,2,5,8,0,0
+coordination,regimeMemory,pulseDown,return,8,8,7,8,5,8,3,0,0,8,8,8,8,1.0,8,1.0,0,0,0,1,2,1,0,0,0,7,3,2,8,0,0

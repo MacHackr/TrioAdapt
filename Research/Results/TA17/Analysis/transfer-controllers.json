@@ -1,0 +1,65 @@
+{
+  "arms": [
+    "adapt",
+    "ablation",
+    "combined",
+    "memory",
+    "regime",
+    "regimeMemory"
+  ],
+  "inputs": {
+    "ACTUATION.md": "639278b26dbddb891a2e0ea3e7f5e81d775e7601e8ea6c7e4ef554feaa3d2d47",
+    "actuation_analysis.py": "261a22b2b272bda8484b359968b843d53708a3368435af56f75d1941804d5ef6",
+    "actuation_measure.py": "372f61bb336c1caf05943574117a754fd134aa66904b0b4fc794b656afab75e3",
+    "actuation_tables.py": "1ca2eaaf28711660a9c583fa96fd69b532225eec0e18338942a048da08fb8a45",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_tables.py": "f5a55a3c9c6e31d7e1cc221c60398ed2b0c11d43e1690ce44b929f456e5f3f26",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "1620aac9452c10b3f05590ca9cca477b1ba32c9d7c3fa03a9cab55c614c745a9"
+  },
+  "outputs": {
+    "transfer-controllers-contributions.csv": "007ce39eedca09f930abebe0d82bd4d1642db8a1cfce2e1e8f363323f451b705",
+    "transfer-controllers-daily.csv": "a51a05b6964c056eba0792d73b811b36987e45fa1e38a13714e6c00779c3076f",
+    "transfer-controllers-effects.csv": "edae1e307d44eab2ac0b94f339c08daf7b62646e6d6735f8c7e5f82b82f6156f",
+    "transfer-controllers-profiles.csv": "e1524cf7e10218eafbb7451ea00e649dea13b44db23c5de16e80f7aa1444e57f",
+    "transfer-controllers-summary.csv": "51349cf809a4337e934aa6b6e3fe36b5053ee1c64395b73e1371b75f2b33871e"
+  },
+  "pairs": [
+    [
+      "adapt",
+      "ablation"
+    ],
+    [
+      "combined",
+      "adapt"
+    ],
+    [
+      "memory",
+      "combined"
+    ],
+    [
+      "regime",
+      "combined"
+    ],
+    [
+      "regimeMemory",
+      "regime"
+    ],
+    [
+      "regimeMemory",
+      "memory"
+    ]
+  ],
+  "plan": "transfer",
+  "rows": {
+    "contributions": 144,
+    "daily": 144,
+    "effects": 24,
+    "profiles": 192,
+    "summary": 24
+  },
+  "stage": "controllers"
+}

@@ -1,0 +1,55 @@
+{
+  "arms": [
+    "combined",
+    "memory",
+    "regime",
+    "regimeMemory"
+  ],
+  "inputs": {
+    "ACTUATION.md": "639278b26dbddb891a2e0ea3e7f5e81d775e7601e8ea6c7e4ef554feaa3d2d47",
+    "actuation_analysis.py": "261a22b2b272bda8484b359968b843d53708a3368435af56f75d1941804d5ef6",
+    "actuation_measure.py": "372f61bb336c1caf05943574117a754fd134aa66904b0b4fc794b656afab75e3",
+    "actuation_tables.py": "1ca2eaaf28711660a9c583fa96fd69b532225eec0e18338942a048da08fb8a45",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_tables.py": "f5a55a3c9c6e31d7e1cc221c60398ed2b0c11d43e1690ce44b929f456e5f3f26",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "00b8e8f3df5ca6a2d884419efdf67a371d69cf404f19d758fe71b7714a2c14ce"
+  },
+  "outputs": {
+    "coordination-controllers-contributions.csv": "0089fc2c093b6b638afea50451d87c32d63cf84707a8ff6e4b61dd669e03e13e",
+    "coordination-controllers-daily.csv": "8c71e9ea1cbea90e7f2d45388774112f71d681822a9acd29d7d1a579b9908082",
+    "coordination-controllers-effects.csv": "7116f8871ef8d66bc1ebd5f225e1b19dfd3b279d66cf6f3f7246a0649aaa8414",
+    "coordination-controllers-profiles.csv": "cc96401489ce712f47924f897ac65a1a279957a2446a981da6717a18edd1dab0",
+    "coordination-controllers-summary.csv": "3c5a1717426a2febaf4ae312eb5aba02a6c52f16ff92937257bc201d7d1eb736"
+  },
+  "pairs": [
+    [
+      "memory",
+      "combined"
+    ],
+    [
+      "regime",
+      "combined"
+    ],
+    [
+      "regimeMemory",
+      "regime"
+    ],
+    [
+      "regimeMemory",
+      "memory"
+    ]
+  ],
+  "plan": "coordination",
+  "rows": {
+    "contributions": 96,
+    "daily": 96,
+    "effects": 16,
+    "profiles": 128,
+    "summary": 16
+  },
+  "stage": "controllers"
+}

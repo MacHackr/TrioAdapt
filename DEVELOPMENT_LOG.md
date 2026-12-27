@@ -3909,3 +3909,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Interpretation und kein Vergleich mit unvollständigem Trio.
 - Siehe Results/TA17/README.md. Die unabhängige Kontrolle der
   vier weiteren Gruppen folgt getrennt.
+
+## 2026-12-27 08:51 · 281 · TA‑17 über beide Modellfamilien gegenprüfen
+
+- Die vier weiteren Gruppen sind aus Rohdaten und aus den
+  Anteilen separat bestätigt. Zusammen mit der Hauptgruppe
+  2.080 feste Kurven, 9.984 Tagespaare und 3.232
+  geprüfte Berichtszeilen in 25 Tabellen.
+- Beim Wechselfilter tritt der Mengenausschlag bei Anstieg
+  in jeder Gruppe häufiger auf als der Faktorausschlag,
+  bei Abfall in den ersten drei Hovorka-Gruppen seltener.
+  Im Fall 404/9302 mit Mahlzeitengedächtnis heben sich
+  Beiträge teilweise auf. Der Grenzwert wird allein mit der
+  Rate erreicht und bei der Gesamtsumme verfehlt.
+- Jede weitere Messung mit Trio setzt die entsprechende
+  vollständige TA‑13-Stufe voraus. Befehle und Einheiten in
+  Study/ACTUATION_RUN.md. Keine Neuabstimmung des Reglers.

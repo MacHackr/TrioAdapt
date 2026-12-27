@@ -95,3 +95,45 @@ Quellverläufen mit festem Profil und 4.608 gepaarten Tageswerten.
 Dies sind wiederverwendete synthetische Verläufe. Vergleiche mit
 dem unveränderten Trio erfordern die jeweiligen vollständigen
 Originalgruppen.
+
+## Wie weit trägt der Befund?
+
+Die folgende Gegenprobe verwendet den Wechselfilter ohne
+Mahlzeitengedächtnis. In jeder Zelle steht der Anteil der Fälle
+mit entsprechendem Ausschlag innerhalb des ersten Tages bei
+dauerhaftem Wechsel. Angegeben sind Zähler und Nenner.
+
+| Gruppe | Anstieg · Faktor | Anstieg · Menge | Abfall · Faktor | Abfall · Menge |
+|---|---:|---:|---:|---:|
+| [simglucose](Analysis/primary-controllers-summary.csv) | 2/32 | 30/32 | 23/32 | 30/32 |
+| [Hovorka I](Analysis/transfer-controllers-summary.csv) | 7/16 | 16/16 | 15/16 | 13/16 |
+| [Hovorka II](Analysis/validation-controllers-summary.csv) | 4/8 | 8/8 | 8/8 | 7/8 |
+| [Hovorka III](Analysis/coordination-controllers-summary.csv) | 3/8 | 8/8 | 7/8 | 6/8 |
+| [Abweichende Startprofile](Analysis/offset-controllers-summary.csv) | 5/8 | 8/8 | 6/8 | 7/8 |
+
+Bei Anstieg reagiert die Tagesmenge in allen fünf Gruppen
+häufiger als der Faktor. In keiner Gruppe erfüllt ein Fall
+dieses Verfahrens bei Anstieg schon binnen 24 Stunden das
+rückblickende Dauerkriterium für den Sensorabstand. Bei Abfall
+tritt in drei Hovorka-Gruppen das umgekehrte Verhältnis der
+beiden Ausschläge auf. Die Startfehler umfassen vier Profile
+mit je zwei Zuständen, keine acht unabhängigen Profile.
+
+**Ein gegenläufiger Beitrag ändert die Einordnung.** Bei Profil
+404, Start 9302, Abfall, festem Profil und Verfahren
+`memory` liegt die Änderung aus der laufenden Rate allein bei
+−13,29 Prozentpunkten, relativ zur ungestörten Tagesmenge.
+Der Mahlzeitenanteil trägt +1,23 Punkte bei. Die Mikrokomponente
+bleibt unverändert. Damit beträgt die Tagesdifferenz −12,06 %.
+Der Grenzwert −12,5 % ist verfehlt, obwohl die Rate für sich
+genommen darüber hinausging. Direkt prüfbar an den gekürzten
+[Werten des ersten Tages](Measurements/offset-controllers.csv)
+mit `(−260 + 0 + 24) / 1957`. Das ist eine Zerlegung der
+gebuchten Werte. Sie schätzt keinen isolierten kausalen Effekt
+einer einzelnen Komponente auf die Glukose.
+
+Über alle fünf Gruppen sind 2.080 Kurven mit festem Profil,
+9.984 gepaarte Tageswerte und fünf Tabellen pro Gruppe
+gesichert. Die unabhängige Berechnung aus den Rohwerten und
+den gekürzten Differenzen ist in
+[ACTUATION_RUN.md](../../Study/ACTUATION_RUN.md) beschrieben.
