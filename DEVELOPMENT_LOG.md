@@ -5753,3 +5753,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Aufzählung kombiniert zwei Hälften mit je höchstens vier Profilen und zählt ohne Näherung. Die Verschärfungen unterscheiden einen Ausgleich zwischen Profilen von einer nicht verschlechterten Einzelauswertung. Die vier Auswahlregeln entfernen jeweils den gesamten Prüfstart vor dem ersten Vergleich.
 - 13 Tests bestehen. Kleine vollständige Räume mit unabhängigen Python-Ganzzahlen, vertauschte Prüfdaten, unveränderte Profile, verschärfte Modell- und Rückkehrkriterien, strikte Gleichstandsgrenzen und Werte jenseits von 16 Bit abgedeckt. Kein Hauptgruppen-Ergebnis vor dieser Methodenprüfung.
+
+## 2026-12-27 19:08 · 541 · TA26 · Prüfverläufe und Nachweis getrennt ausgeben
+
+- Die Ausgabeschicht stellt die gewohnte Richtung der Rohdifferenzen wieder her. Eigene Tabellen pro Profilauswahl, Teilung, Auswertungsgruppe und rückblickend möglicher Anzahl eingesetzter Lernverfahren. Verknüpfung mit der Prüfung eines vollständigen Archivs.
+- 24 Tests der TA26-Programme und des Gesamtprüfers bestehen. Eine bewusste Umkehr zwischen Auswahl- und Testdaten bestätigt, dass die Bewertung ausschließlich die zurückgehaltenen Daten verwendet.
