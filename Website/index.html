@@ -188,6 +188,20 @@
             <div class="recovery-scale" aria-hidden="true"><span>6 h</span><span id="recoveryEnd"></span></div>
             <div class="recovery-key" aria-hidden="true"><span><i class="settled"></i>Durchgehend angenähert</span><span><i class="once"></i>Nur zeitweise nah genug</span><span><i></i>Noch kein passendes Fenster</span></div>
             <div id="recoveryRead" aria-live="polite" aria-atomic="true"></div>
+            <div class="window-head">
+              <div><h4>Was passiert im einzelnen Paar?</h4>
+                <p>Die beiden umrandeten Felder stehen für denselben Start. Jede Kurve zeigt, wie viele der letzten 72 Messungen nah genug am eigenen Kontrollverlauf lagen. Die gestrichelte Linie markiert 58 Treffer.</p>
+              </div>
+              <label for="windowPair">Profil / Startwert<select id="windowPair"></select></label>
+            </div>
+            <p id="windowStatus" role="status">Die Messfenster werden berechnet.</p>
+            <figure id="windowPlot" hidden>
+              <figcaption class="window-clock"><label for="windowTime">Ende des Sechsstundenfensters</label><output id="windowPicked" for="windowTime"></output></figcaption>
+              <svg id="windowGraph" role="img" aria-label="Messungen innerhalb des Abstands über die Zeit" aria-describedby="windowDescription"></svg>
+              <input id="windowTime" type="range" min="6" step="1" value="24">
+              <p id="windowDescription" class="window-description"></p>
+              <div id="windowValues" aria-live="polite"></div>
+            </figure>
           </div>
           <div id="recoveryMean"></div>
           <p class="source" id="recoveryMethod"></p>
@@ -414,6 +428,7 @@
   <script src="scripts/plot.js"></script>
   <script src="scripts/browser.js"></script>
   <script src="data/recovery.js"></script>
+  <script src="scripts/windows.js"></script>
   <script src="scripts/recovery.js"></script>
   <script src="scripts/learning.js"></script>
   <script src="data/grid.js"></script>

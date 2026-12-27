@@ -105,7 +105,12 @@ Die [Annäherungszeiten](tools/recovery.py) benötigen die vorher erstellte
 Hauptreihe der Website. Für beide Verfahren werden sämtliche 768
 Zeitmessungen der TA‑13-Sensoranalyse mit festem Profil aus den
 Einzeldaten erneut berechnet und gegen die veröffentlichten Zeiten,
-Mittelwerte und Paarrichtungen geprüft.
+Mittelwerte und Paarrichtungen geprüft. Der [Fenstertest](tools/test_windows.cjs)
+liest die eingebetteten Verläufe mit derselben Funktion wie die Seite.
+Für jedes der 1.161.984 Fenster zählt er separat alle 72 Messungen
+durch und prüft das Ergebnis gegen die laufende Summe im Browser.
+Er vergleicht auch die Zahl der Verletzungen und alle 768 Zeitmessungen
+mit den Originaltabellen.
 
 Die [81 Tagesregeln](tools/rule_grid.py) verwenden nur die später
 vollständig aufgelösten Verläufe aus TA‑25c. Vor dem Export werden
@@ -130,6 +135,7 @@ noch Seiten ins Internet gestellt.
 
 ```bash
 node Website/tools/test_pair.cjs primary validation coordination offset
+node Website/tools/test_windows.cjs
 python3 -m pip install playwright==1.62.0
 python3 -B Website/tools/browser_checks.py
 python3 -B Website/tools/browser_checks.py --offline Research/.build/website/TrioAdapt.html

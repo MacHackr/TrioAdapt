@@ -56,6 +56,7 @@ def rendered(page):
 
 def layouts(page):
     page.evaluate("document.querySelectorAll('details').forEach(e=>e.open=true)")
+    page.wait_for_selector("#windowPlot[aria-busy=false]:visible")
     for width in VIEWPORTS:
         page.set_viewport_size(dict(width=width, height=847))
         rendered(page)
@@ -64,14 +65,14 @@ def layouts(page):
             const crop = [...document.querySelectorAll("main,header,footer,.hero, .lab, .metric, .areas > div, .legend, .seg, table, .fold, .quick-notice, .comparison-bar, .method, .notice, .handset, .device-controls, .bench-tour")]
               .filter(e=>e.scrollWidth > e.clientWidth+2 && e.clientWidth)
               .map(e=>[e.id || e.className || e.tagName,e.scrollWidth,e.clientWidth]);
-            const graphs = ["#speedGraph","#trialGraph"].map(q=>{
+            const graphs = ["#speedGraph","#trialGraph","#windowGraph"].map(q=>{
               const svg = document.querySelector(q);
               return Math.abs(svg.getBoundingClientRect().width - svg.viewBox.baseVal.width)<1.1;
             });
             return [d.scrollWidth,d.clientWidth,crop,graphs];
         }""")
         print(width, value, flush=True)
-        check(value == [width, width, [], [True, True]], "layout", width, value)
+        check(value == [width, width, [], [True, True, True]], "layout", width, value)
     page.evaluate("document.querySelectorAll('details').forEach(e=>e.open=false)")
 
 
@@ -218,7 +219,33 @@ def outputs(page):
           marks.all_text_contents() == ["31 von 32"]*2, "recovery at one day")
     check(means.all_text_contents() == ["17,13 h","12,36 h","+4,77 h"],
           "return after temporary fall", means.all_text_contents())
+    def snapshot_windows():
+        page.wait_for_selector("#windowPlot[aria-busy=false]:visible")
+        check(page.locator("#windowGraph polyline").count() == 2 and
+              page.locator("#recoveryRead .picked").count() == 2, "both window curves")
+        return (page.locator("#windowValues strong").all_text_contents(),
+                page.locator("#windowValues dd").all_text_contents())
+
+    check(snapshot_windows() == (["72 von 72","72 von 72"],
+          ["14 h 15 min","37 h 40 min","20 h 40 min","20 h 40 min"]),
+          "first and lasting windows can disagree")
+    page.locator("#windowTime").press("Home")
+    check(hour.input_value()=="6" and snapshot_windows()[0] == ["5 von 72"]*2, "same hour on both screens")
+    hour.evaluate("el=>{el.value=24;el.dispatchEvent(new Event('input'))}")
     page.locator("#recoveryLimit [data-limit='5']").click()
+    check(snapshot_windows()[0]==["36 von 72","72 von 72"], "changing the allowed distance")
+    pair_choice = page.locator("#windowPair")
+    pair_choice.select_option("004/4104")
+    check(snapshot_windows()[1] == ["21 h 30 min","21 h 30 min","9 h","Offen"], "censored recovery")
+    page.evaluate("""() => {
+      const field = document.getElementById("windowPair")
+      for (const id of ["003/4101","007/4102","008/4103","009/4104"]) {
+        field.value=id
+        field.dispatchEvent(new Event("change"))
+      }
+    }""")
+    check(snapshot_windows()[1] == ["14 h 45 min","46 h 25 min","21 h 55 min","21 h 55 min"],
+          "last pair selection wins")
     check(marks.all_text_contents() == ["23 von 32","16 von 32"] and
           means.all_text_contents()[:2] == ["22,53 h","45,20 h"], "strict recovery definition")
     check(page.locator("#recoveryMean p b").all_text_contents() == ["16","0","16"],

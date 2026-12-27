@@ -816,3 +816,29 @@ footer .brand svg { width: 32px; height: 31px }
 }
 
 #recoveryMean p { margin-top: 20px; font-size: 16px; max-width: 81ch }
+
+/* Raw rolling windows of one chosen pair, both procedures against their own stable runs. */
+.recovery-cells .picked { outline: 2px solid var(--night); outline-offset: 1px; box-shadow: inset 0 0 0 1px white }
+.window-head { margin: 28px 0 22px; display: flex; justify-content: space-between; gap: 18px 5%; border-top: 1px solid #bacfc4; padding-top: 24px }
+.window-head h4 { font-size: 19px; margin-bottom: 5px }
+.window-head p { font-size: 16px; max-width: 62ch; color: var(--muted) }
+.window-head label { flex: 0 0 min(38%,230px); font-size: 15px; font-weight: 580 }
+#windowPair { display: block; min-height: 46px; border: 1px solid #86a79c; border-radius: 9px; font-size: 16px; padding: 8px 12px; background: white; width: 100%; margin-top: 7px }
+.window-clock { font-weight: 590; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 20px; justify-content: space-between; margin-bottom: 15px }
+#windowPicked { font-size: 23px; letter-spacing: -.03em }
+#windowGraph { width: 100%; height: auto; display: block; fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums }
+#windowTime { margin: 0 5px 0 21px; width: calc(100% - 26px); height: 36px; accent-color: var(--teal); cursor: ew-resize }
+#windowValues { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px 6%; margin-top: 20px; font-variant-numeric: tabular-nums }
+.window-description, .window-result p, #windowStatus { font-size: 15px; color: var(--muted) }
+.window-result { padding: 18px; border-radius: 13px; background: #fdfefa }
+.window-result strong { font-size: 25px; letter-spacing: -.035em; font-weight: 605 }
+.window-result h4 { font-weight: 610; font-size: 17px }
+.window-result dl { font-size: 15px; margin-top: 11px; border-top: 1px solid var(--thin); padding-top: 11px }
+.window-result dl > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 1px 9px; justify-content: space-between }
+.window-result dd { font-weight: 600 }
+@media (max-width: 740px) {
+  .window-head { display: grid }
+  #windowValues { grid-template-columns: minmax(0,1fr) }
+  .window-result { padding: 14px }
+  .window-result dl > div + div { margin-top: 6px }
+}
