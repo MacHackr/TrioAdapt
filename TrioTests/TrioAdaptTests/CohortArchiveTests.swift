@@ -43,6 +43,44 @@
             return records
         }
 
+        /// Reconcile both sides, the paired intersections and the separated timing effect
+        /// for each candidate, scenario and lead time. No precomputed offers ship in the app.
+        func deadlines(_ group: Group, arm: String, plan: String, strict: Bool) throws {
+            let path = "Research/Results/TA18/Analysis/\(plan)-trio-comparisons.csv"
+            let url = root.appendingPathComponent(path)
+            if !strict, group.family != .primary, !FileManager.default.fileExists(atPath: url.path) { return }
+            let data = try String(contentsOf: url, encoding: .utf8)
+            try #require(!data.contains("\""))
+            let rows = data.split(whereSeparator: \.isNewline)
+            let first = try #require(rows.first)
+            let fields = first.split(separator: ",").map(String.init)
+            var seen = Set<String>()
+            for row in rows.dropFirst() {
+                let values = row.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
+                guard fields.count == values.count else { throw Group.Failure.incomplete }
+                let columns = Dictionary(uniqueKeysWithValues: zip(fields, values))
+                guard columns["condition"] == plan, columns["arm"] == arm, columns["against"] == "trio" else { continue }
+                let label = try #require(columns["scenario"])
+                let scenario: TA.Scenario? = label == "all" ? nil : try #require(TA.Scenario(rawValue: label))
+                let minutes = try #require(Int(columns["lead"] ?? ""))
+                let lead = try #require(TA.ReviewCertainty.Lead(rawValue: minutes))
+                let entry = try #require(group.deadline(lead, scenario: scenario))
+                guard seen.insert("\(label) \(minutes)").inserted else { throw Group.Failure.mismatched }
+                let counts = [
+                    "cases": entry.cases, "daily": entry.daily, "reference": entry.referenceOffers, "candidate": entry.offers,
+                    "timingDelta": entry.timingDelta, "sameRuleDelta": entry.sameRuleDelta,
+                    "fewer": entry.fewer, "same": entry.same, "more": entry.more,
+                    "edits": entry.edits, "referenceEdits": entry.referenceEdits,
+                    "both": entry.both, "withCGM": entry.withCGM
+                ]
+                for (field, value) in counts where Double(columns[field] ?? "") != Double(value) {
+                    Issue.record("TA-18 mismatch at \(plan) \(label) \(minutes) minutes for \(field)")
+                    return
+                }
+            }
+            #expect(seen.count == 54)
+        }
+
         func expected(_ measure: Measure, _ row: [String: String]) throws -> Int {
             func number(_ name: String) throws -> Double { try #require(Double(row[name] ?? "")) }
             switch measure {
@@ -125,6 +163,8 @@
                     }
                 }
                 #expect(comparisons == read * 54)
+                let plan = String(try #require(prefix.split(separator: "/").last))
+                try deadlines(group, arm: arm, plan: plan, strict: strict)
                 verified += original.count
                 print("\(family.code) \(read) packs, \(original.count) pairs, \(comparisons) paired counts")
             }

@@ -957,3 +957,33 @@ Beim Abbrechen oder Verlassen des Vergleichs bleiben keine
 Teilergebnisse zurück. Die Vergleichsrechnung läuft ausschließlich
 mit synthetischen Modellen. Ihr Ergebnis geht weder in ein Trio-Profil
 noch in einen Gerätepfad ein.
+
+## Gleich viel Vorlauf für beide Regler
+
+Nach dem Laden einer vollständigen **Gruppe** unter **Wie viele
+Prüfungen bleiben?** eine der neun Fristen auswählen. Die Zahlen
+betreffen ausschließlich die täglich geprüften Verläufe. Bei einer
+bestimmten Frist dürfen beide Regler einen Termin streichen, wenn
+die bis dahin bekannten Werte keine Änderung am Tagesende mehr
+zulassen. Es gibt je Versuch fünf mögliche Termine.
+
+- **Angeboten** bezeichnet die verbliebenen Termine unter der
+  Annahme der [gleichen Vorlaufregel](Study/CERTAINTY.md).
+  **Geändert** ist die Anzahl der vom virtuellen Prüfer tatsächlich
+  ausgeführten Änderungen. Ein Angebot kann ohne Änderung enden.
+- Die Balken haben denselben Nenner. Die Zusatzzeile zu Trio allein
+  zeigt den Effekt der Terminregel gegenüber fünf festen Terminen.
+  Der Vergleich beider Balken zeigt, was bei gleichem Vorlauf
+  zwischen den Regelungen übrig bleibt.
+- Anstieg und Abfall sowie die kurzen Änderungen einzeln ansehen.
+  Zwischen 10 und 15 Minuten kann sogar die Richtung des
+  Unterschieds wechseln. Das Feld **zugleich** verlangt für das
+  jeweilige Verlaufspaar weniger Angebote und weniger Änderungen.
+  Die zusätzliche Glukoseprüfung gilt nur für dieselben täglichen
+  Fälle und beantwortet die Frage bei fest gehaltenem Profil nicht.
+
+Der Filter für einzelne Profile gilt auch hier. Die neun Zählungen
+entstehen lokal aus den Tagesverläufen. Die Auswahl der Frist
+verschiebt keine frühere Entscheidung und plant weder Benachrichtigungen
+noch Geräteabfragen. Ein verbliebener Termin erfasst keine tatsächlich
+aufgewendete Arbeitszeit.

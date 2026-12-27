@@ -4888,3 +4888,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Falllisten enthalten genau 1.236 Tripel, darunter 20 rein technische Kontrollen. Der Läufer trennt die sechs Gruppen, bindet Quellen, Binärhash und historische Vergleichsdateien und prüft feste und täglich überprüfte Profile bei unveränderten Eingriffen gegeneinander. Zwischenergebnisse im Rohcache werden vor ihrer Wiederverwendung erneut geprüft.
 - 14 Python-Tests bestanden. Die Anleitung unterscheidet den vollständigen Nachweis einzelner Suchentscheidungen aus dem Rohcache von der Wiederholung der Prognoserechnung anhand des veröffentlichten komprimierten Eingangsbands. Nächster Schritt ist der technische Pilot mit dem isolierten Release-Build.
+
+## 2026-12-27 12:13 · 371 · iPhone · Gleiche Vorlaufregel in vollständigen Gruppen
+
+- Der Prüfstand berechnet aus beiden täglichen Verläufen lokal, welche Prüftermine bei neun möglichen Fristen übrig bleiben. Trennung von Terminregel und Unterschied der Regler, Schnittmenge aus weniger Angeboten, weniger Änderungen und unveränderten oder günstigeren Glukosezeiten. Die Auswahl ist auf Gruppen-, Profil- und Ereignisebene möglich.
+- 27 Swift-Tests in sechs Gruppen bestanden, darunter der Richtungswechsel zwischen zehn und fünfzehn Minuten und die Vollständigkeit sämtlicher Gruppen. Die geteilten Typen sind ohne Paketschalter geprüft. Für die spätere Release-Gegenprobe wurden alle 54 Zeilen je Verfahren mit den TA‑18-Vergleichsfeldern verbunden. Die native Oberfläche benötigt weiterhin die Apple-Prüfung.

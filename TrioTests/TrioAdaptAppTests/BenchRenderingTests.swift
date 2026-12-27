@@ -7,7 +7,7 @@ import UIKit
 /// In-process SwiftUI rendering of the actual comparison views. No UI automation,
 /// paired hardware, app screenshots or settings taken from a user.
 @MainActor @Suite("TrioAdapt · iPhone presentation", .serialized) struct BenchRenderingTests {
-    @Test("The native group report renders at narrow and regular widths with the bundled primary archives")  func groupCheck() throws {
+    @Test("The native group report renders at narrow and regular widths with the bundled primary archives") func groupCheck() throws {
         // The layout fixture uses the same archived counts on both sides, so the two
         // strict edit criteria are known to fail. The release suite checks real adaptation.
         typealias Group = TrioAdapt.Cohort
@@ -26,6 +26,12 @@ import UIKit
         }
         let group = try Group(.primary, records: records)
         #expect(group.checks().filter { $0.contrast.meets }.count == 12)
+        let short = try #require(group.deadline(.ten))
+        let long = try #require(group.deadline(.quarter))
+        #expect(short.offers == 36 && short.referenceOffers == 36 && short.edits == 28)
+        #expect(long.offers == 776 && long.referenceOffers == 776 && long.referenceEdits == 28)
+        #expect(short.same == 160 && long.same == 160)
+        #expect(short.both == 0 && long.both == 0)
         for width in [320, 393] {
             let view = VStack {
                 AdaptCohortResult(group: group, open: { _ in })

@@ -38,6 +38,7 @@ extension TrioAdapt {
             let summary: Readout.Summary
             let response, recovery: Int?
             let falseShift: Bool
+            let offers: Offers?
             private let prior: Double
             private let range: ClosedRange<Double>
 
@@ -51,6 +52,7 @@ extension TrioAdapt {
                 prior = trace.preFactor
                 range = low ... high
                 summary = result
+                offers = key.policy == .standard ? try Offers(trace) : nil
                 response = trace.responseMinutes(key.scenario)
                 recovery = trace.returnMinutes(key.scenario)
                 falseShift = key.scenario == .stable && trace.falseShift
@@ -233,5 +235,77 @@ extension TrioAdapt.Replay.Family {
         case .coordination: return .memory
         case .offset: return .regime
         }
+    }
+}
+
+extension TrioAdapt.Cohort {
+    /// Count invitations at the same nine deadlines for the two daily worlds. The 289 states
+    /// per day and the raw traces can be discarded after one pass over each verified record.
+    struct Offers: Equatable, Sendable {
+        typealias Lead = TrioAdapt.ReviewCertainty.Lead
+        private let counts: [Lead: Int]
+
+        init(_ record: TrioAdapt.Readout) throws {
+            let rule = try TrioAdapt.ReviewCertainty(record, policy: .standard)
+            counts = Dictionary(uniqueKeysWithValues: Lead.allCases.map { ($0, rule.offers($0)) })
+        }
+
+        subscript(_ lead: Lead) -> Int? { counts[lead] }
+    }
+
+    struct Deadline: Equatable, Sendable {
+        let cases: Int
+        var daily: Int { cases * 5 }
+        let offers, referenceOffers: Int
+        let edits, referenceEdits: Int
+        let fewer, same, more: Int
+        let both, withCGM: Int
+        var timingDelta: Int { referenceOffers - daily }
+        var sameRuleDelta: Int { offers - referenceOffers }
+
+        init?(_ pairs: [Pair], at lead: Offers.Lead) {
+            guard !pairs.isEmpty else { return nil }
+            var left = 0, right = 0, leftEdits = 0, rightEdits = 0
+            var fewer = 0, more = 0, both = 0, cgm = 0
+            for pair in pairs {
+                guard pair.key.policy == .standard,
+                      let a = pair.learned.offers?[lead], let b = pair.original.offers?[lead] else { return nil }
+                let x = pair.learned.summary
+                let y = pair.original.summary
+                guard (x.changes ... 5).contains(a), (y.changes ... 5).contains(b) else { return nil }
+                left += a
+                right += b
+                leftEdits += x.changes
+                rightEdits += y.changes
+                if a < b { fewer += 1 }
+                if a > b { more += 1 }
+                if a < b, x.changes < y.changes {
+                    both += 1
+                    if x.inRange >= y.inRange, x.below70 <= y.below70, x.below54 <= y.below54 {
+                        cgm += 1
+                    }
+                }
+            }
+            cases = pairs.count
+            offers = left
+            referenceOffers = right
+            edits = leftEdits
+            referenceEdits = rightEdits
+            self.fewer = fewer
+            self.more = more
+            same = cases - fewer - more
+            self.both = both
+            withCGM = cgm
+        }
+    }
+
+    func deadline(
+        _ lead: Offers.Lead, scenario: TrioAdapt.Scenario? = nil, subject: Int? = nil
+    ) -> Deadline? {
+        let subset = records.filter { pair in
+            pair.key.policy == .standard && (scenario == nil || pair.key.scenario == scenario)
+                && (subject == nil || pair.key.subject == subject)
+        }
+        return Deadline(subset, at: lead)
     }
 }

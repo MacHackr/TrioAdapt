@@ -128,7 +128,7 @@ import Testing
         #expect(group.contrast(.by24, scenario: .up, policy: .standard) == nil)
     }
 
-    @Test("Unavailable factor thresholds stay in the full denominator and out of the common subset")  func rangeComparison() throws {
+    @Test("Unavailable factor thresholds stay in the full denominator and out of the common subset") func rangeComparison() throws {
         let open = try readout(factors: Array(repeating: 1.2, count: TA.day))
         let closed = try readout(prior: 1.14)
         let group = try Group(.validation, records: rows(.validation) { key in
@@ -187,5 +187,56 @@ import Testing
             })
         }
         #expect(attempts == 0)
+    }
+}
+
+extension CohortTests {
+    @Test("More offers at fifteen minutes but fewer at ten for the same unaltered pair") func lateEvidence() throws {
+        let stable = try readout()
+        let earlyHigh = try readout(first: Array(repeating: 192, count: 80), edits: [TA.day])
+        let source = try rows(.validation) { key in
+            (stable, key.policy == .fixed ? stable : earlyHigh)
+        }
+        let group = try Group(.validation, records: source)
+        let before = try #require(group.deadline(.quarter))
+        #expect(before.cases == 40 && before.daily == 200)
+        #expect(before.offers == 200 && before.referenceOffers == 160)
+        #expect(before.more == 40 && before.both == 0 && before.withCGM == 0)
+        #expect(before.edits == 0 && before.referenceEdits == 40)
+        let later = try #require(group.deadline(.ten))
+        #expect(later.offers == 0 && later.referenceOffers == 40)
+        #expect(later.fewer == 40 && later.both == 40 && later.withCGM == 40)
+        #expect(later.edits == before.edits && later.referenceEdits == before.referenceEdits)
+        #expect(later.sameRuleDelta == -40 && later.timingDelta == -160)
+        #expect(group.deadline(.end) == later)
+        #expect(group.deadline(.ten, scenario: .up)?.daily == 40)
+        #expect(group.deadline(.ten, subject: 203)?.referenceEdits == 5)
+        #expect(group.deadline(.ten, scenario: .down, subject: 203)?.fewer == 1)
+        #expect(group.deadline(.ten, subject: 3) == nil)
+        #expect(group.deadline(.ten, scenario: .gap) == nil)
+        #expect(Group.Deadline(source, at: .ten) == nil)
+        #expect(Group.Deadline([], at: .ten) == nil)
+    }
+
+    @Test("Do not conflate paired improvements with equal totals or glucose protection") func deadlineBalance() throws {
+        let stable = try readout()
+        let low = try readout(first: [69])
+        let changed = try readout(first: Array(repeating: 195, count: 80), edits: [TA.day])
+        let group = try Group(.transfer, records: rows(.transfer) { key in
+            guard key.policy == .standard else { return (stable, stable) }
+            if key.subject == 101 { return key.seed == 8101 ? (low, changed) : (changed, stable) }
+            return (stable, stable)
+        })
+        let total = try #require(group.deadline(.ten))
+        #expect(total.cases == 80 && total.offers == 5 && total.referenceOffers == 5)
+        #expect(total.more == 5 && total.same == 70 && total.fewer == 5)
+        #expect(total.both == 5 && total.withCGM == 0)
+        #expect(total.sameRuleDelta == 0)
+        for lead in TA.ReviewCertainty.Lead.allCases {
+            let item = try #require(group.deadline(lead, subject: 101))
+            #expect(item.referenceEdits == 5 && item.edits == 5)
+            #expect(item.more + item.same + item.fewer == item.cases)
+            #expect(item.offers - item.daily == item.timingDelta + item.sameRuleDelta)
+        }
     }
 }

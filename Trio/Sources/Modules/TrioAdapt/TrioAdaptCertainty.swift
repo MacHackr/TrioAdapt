@@ -44,7 +44,7 @@ struct AdaptCertaintyView: View {
             Text("Wie früh muss ein Termin feststehen? Jeder noch mögliche Eingriff der Modellregel erfordert ein Angebot.")
             Picker("Vorlauf", selection: $lead) {
                 ForEach(Lead.allCases, id: \.self) { item in
-                    Text(label(item)).tag(item)
+                    Text(item.deadlineTitle).tag(item)
                 }
             }
             .pickerStyle(.menu)
@@ -53,7 +53,7 @@ struct AdaptCertaintyView: View {
             .padding(.horizontal, 12)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(AdaptPalette.adaptive.opacity(0.08), in: RoundedRectangle(cornerRadius: 12))
-            Text("Angebote bei „\(label(lead))“")
+            Text("Angebote bei „\(lead.deadlineTitle)“")
                 .font(.subheadline.weight(.semibold))
             count(first, name: "TrioAdapt", color: AdaptPalette.adaptive)
             count(other, name: otherName, color: AdaptPalette.reference)
@@ -148,15 +148,5 @@ struct AdaptCertaintyView: View {
     private func resolution(_ item: Report.Entry) -> String {
         let when = item.certainMinutes == 0 ? "am Tagesende" : "\(item.certainMinutes) Minuten vorher"
         return item.changed ? "Die Änderung stand \(when) fest." : "Der Verzicht auf eine Änderung stand \(when) fest."
-    }
-
-    private func label(_ value: Lead) -> String {
-        switch value {
-        case .sixHours: return "6 Stunden vorher"
-        case .twoHours: return "2 Stunden vorher"
-        case .hour: return "1 Stunde vorher"
-        case .end: return "Am Tagesende"
-        default: return "\(value.rawValue) Minuten vorher"
-        }
     }
 }

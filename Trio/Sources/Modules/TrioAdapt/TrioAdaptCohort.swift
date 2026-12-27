@@ -125,6 +125,7 @@ struct AdaptCohortResult: View {
                     .font(.footnote.weight(.medium))
             }
         }
+        AdaptCohortDeadline(group: group, subject: subject)
         AdaptCard {
             Text("Paare untersuchen").font(.headline)
             Picker("Verlauf", selection: $scenario) {
