@@ -92,3 +92,11 @@ class FinalArchiveTests(TestCase):
                 patch("final_check.check") as launch:
             self.assertRaises(ValueError, audit, "standard")
             self.assertIn("--reports", launch.call_args_list[0].args)
+
+    def test_all_recreates_original_fields_and_standard_checks_csv_hashes(self):
+        for section in ("standard", "all"):
+            with patch("final_check.snapshot", return_value={}), patch("final_check.check") as launch, \
+                    patch("final_check.temporary_reports"), redirect_stdout(StringIO()):
+                audit(section)
+                expected = ("original_archive", "check", "all") + (("--rescore",) if section == "all" else ())
+                self.assertEqual(launch.call_args_list[1].args, expected)

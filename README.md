@@ -76,6 +76,7 @@ reicht als Erfolgsmaß nicht aus.
 
 | Ziel | Pfad |
 |---|---|
+| Alle Schritte eines Originalverlaufs prüfen | [Synthetische Rohdaten und Prüfbefehle](Research/Results/Originals/README.md) |
 | Die Untersuchungen einordnen | [Wegweiser zu Methoden, Daten und Code](Research/ATLAS.md) |
 | TrioAdapt auf einem leeren Test-iPhone prüfen | [Vom Xcode-Build zu drei Kontrollen ohne Funkgerät](Research/IPHONE.md) |
 | Den Versuch in der bestehenden App nachvollziehen | [Prüfstand, Softwaregrenzen und Bedienung](Research/BENCH.md) |

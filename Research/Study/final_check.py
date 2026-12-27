@@ -114,6 +114,8 @@ def audit(section):
         check("verify_results", "--strict")
     else:
         check("verify_results", "--strict", "--profiles", "--reports")
+        # Match every raw reference export to its case before using its summary.
+        check("original_archive", "check", "all", *(["--rescore"] if section == "all" else []))
     check("exposure", "all")
     check("app_plasma", "all")
     check("clock_report", "all")

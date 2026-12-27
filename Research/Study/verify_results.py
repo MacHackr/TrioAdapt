@@ -51,10 +51,11 @@ def documents(root):
             raise ValueError(f"Unexpected symlink {path}")
         if path.is_dir() or path.suffix == ".md" or path == root/NAME:
             continue
-        if path.suffix not in (".csv", ".gz", ".json"):
+        relative = path.relative_to(root).as_posix()
+        original = re.fullmatch(r"Originals/[a-z]+-(?:trio|logarithmic|sigmoid)/[0-9]{3}\.tar\.xz", relative)
+        if path.suffix not in (".csv", ".gz", ".json") and not original:
             raise ValueError(f"{path}: unexpected data type")
-        label = path.relative_to(root).as_posix()
-        files[label] = checksum(path)
+        files[relative] = checksum(path)
     return files
 
 

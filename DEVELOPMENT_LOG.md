@@ -5587,3 +5587,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:41 · 507 · 404/9302 · Identischer erster Tag und gegensätzliche Entscheidungen
 
 - 96 Paarungen aus Dauer- und Pulswelten zweimal geprüft. Beim ersten Entwurf für 404/9302 sind je acht Kalender für die drei Sensorbedingungen erreichbar, aber die erste Entscheidung muss entgegengesetzt ausfallen. Beim Wechselfilter bleibt die gemeinsame erste Wahl möglich, kostet aber eine zusätzliche Änderung.
+
+## 2026-12-27 17:51 · 508 · Originalverläufe unabhängig vom Simulationscache prüfen
+
+- Verlustfreies Archiv je Profil nur aus vollständigen Tabellen. Neu berechnete Fallwerte, sämtliche CSV-Bytes, genaue Reihenfolge und Prüfsummen vor und nach dem Packen prüfen. Keine Apple-Abhängigkeit, Wiederherstellung nur in unbenutztem Ordner.
+- Ergebnisindex auf eng begrenzte Tar-XZ-Pfade erweitert. Standardprüfung liest jeden Export, vollständige Prüfung bewertet alle 4.276.224 geplanten Schritte neu.
+- 24 gezielte Python-Tests erfolgreich, einschließlich abgeschnittener Dateien, überzähliger Mitglieder und Schutz der historischen Messordner. Die Archivierung verändert keinen Simulationslauf.

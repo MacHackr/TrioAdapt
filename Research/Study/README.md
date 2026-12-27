@@ -210,8 +210,10 @@ Die Anzahl bezeichnet weder unabhängige Profile noch Teilnehmende.
 
 Die Projektion enthält nur die für die Ansicht benötigten Daten.
 Die Zusammenfassungen und ihre Hashes allein können die übrigen
-Schritte einer Rohkurve nicht wiederherstellen. Dafür dient die
-folgende Neuberechnung.
+Schritte einer Rohkurve nicht wiederherstellen. Die [verlustfrei archivierten
+Originalexporte](../Results/Originals/README.md) ermöglichen eine Überprüfung aller
+Kennzahlen ohne Kompilierung. Die folgende Neuberechnung prüft zusätzlich
+die Ausführung des Reglers.
 
 ## Originalrechnungen einzeln nachprüfen
 
@@ -230,8 +232,9 @@ binary=AlgorithmPackage/.build/release/trio-study
 # Ein neuer vollständiger Originalverlauf aus der Pilotreihe
 python3 Research/Study/original_replay.py pilot --index 1 --binary "$binary"
 
-# Nur bei vorhandenen lokalen Rohdaten, ohne neue Berechnung
-python3 Research/Study/original_replay.py pilot --all --traces Research/.build/pilot-oref/traces
+# Aus dem Git-Archiv, ohne neue Simulation
+python3 Research/Study/original_archive.py restore pilot-trio --output Research/.build/restored/pilot
+python3 Research/Study/original_replay.py pilot --all --traces Research/.build/restored/pilot
 ```
 
 Der direkte Modus startet **jede** ausgewählte Acht-Tage-Simulation

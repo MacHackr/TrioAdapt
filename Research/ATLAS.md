@@ -21,6 +21,7 @@ Treiberantwort haben unterschiedliche Bedeutungen.
 3. **Die Arbeit fortsetzen.** [Arbeitsregeln](../AGENTS.md) und die
    jüngsten [Entwicklungsschritte](../DEVELOPMENT_LOG.md) lesen.
    Zuerst [versionierte Ergebnisse nachrechnen](Study/README.md#veröffentlichte-ergebnisse-ohne-simulation-reproduzieren),
+   [vollständige CSV-Verläufe öffnen](Results/Originals/README.md),
    dann bei Bedarf [einzelne Originalrechnungen wiederholen](Study/README.md#originalrechnungen-einzeln-nachprüfen).
    Ein Ergebnis aus einer `*.partial.csv` bleibt bis zum Abschluss
    der vorgesehenen Gruppe von jeder Schlussfolgerung ausgeschlossen.

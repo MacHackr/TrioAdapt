@@ -524,3 +524,10 @@ If access fails, preserve the commit locally and report the failure.
   readout must receive no archived inputs. Keep exact model-zone and
   CGM comparisons separate. These checks cover the portable app event
   stream, not native Apple compilation, hardware or clinical use.
+
+- Keep historical raw caches outside Git. Only finalized original-arm
+  exports prepared by `original_archive.py pack <series>` go under
+  `Research/Results/Originals`. Never reconstruct missing measurements from
+  rounded tables or from phone views. Never restore into a campaign cache.
+  Use `check all --rescore` for the final 12 series. Restoring a recorded
+  export is not an independent rerun of the controller.
