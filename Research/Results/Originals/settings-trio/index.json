@@ -1,0 +1,19 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "003.tar.xz": "0ca8fe424a68b503921f3ab7aeacdca9253db18203bd38a1b77eaea5997a37fb",
+    "004.tar.xz": "42ea92ae3c4e723685118896efa56f3655e445ff305c3502bba0b87288451af6",
+    "005.tar.xz": "25bbcae884c166d8b95eab2661ff66db4d06226b6ec5276ab1af7c09a00e31a5",
+    "006.tar.xz": "6c08948437a0621865f660e78e23fa9a49c0b286e4a941eaa3124200bdb31082",
+    "007.tar.xz": "60dae651085a6b1709d796d761c7938d1d683d667b8733782f3971ba689a7491",
+    "008.tar.xz": "0c78835541c8358d88b64d32d33b27533cc07f5be9a284b904468c0f79961980",
+    "009.tar.xz": "60572c1135e48b881a10765071965d318e3885a765dbf2bc4aeb4a782e305197",
+    "010.tar.xz": "03ae3e1820bee870a6250bcf80ed3cbf30976b6793146e417fddedc60856d787"
+  },
+  "profiles": 8,
+  "series": "settings-trio",
+  "steps": 147456,
+  "table": "TA01/settings-trio.csv",
+  "table_sha256": "60bd702aeb97133a1cd9afd46d6bf735d906f25a179b102bd420490848b02fd5",
+  "traces": 64
+}
