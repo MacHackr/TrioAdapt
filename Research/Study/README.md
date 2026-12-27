@@ -306,6 +306,15 @@ gesicherten Hashes, rekonstruiert alle acht Zeitanteile und zählt
 die Rettungen erneut. `--trio --plans primary` erzeugt entsprechend nur
 die vollständige ursprüngliche Referenzserie dieser Gruppe.
 
+### Zusätzliche Prüfung des Lernstillstands in TA‑06b
+
+`python3 Research/Study/gap_history.py --cache Research/.build/sensor-replication`
+benötigt den vollständigen TA‑06b-Cache und die drei Einzelmatrizen.
+Es prüft deren Hashes, die genaue Lage aller Lücken und die Zeit der
+letzten Änderung des Faktors. Mit `--source` und `--output` sind
+abweichende Ordner für die Eingabe- und Ausgabetabellen möglich.
+Die nachträgliche Diagnose erhält keine Verbindung zur Auswahl von TA‑07.
+
 ## TA‑07 · Fortsetzungen ab einer Mahlzeitenmeldung
 
 [Plan und Fallmatrix](FORKS.md) · [Merkspeicher](../Model/MEAL_MEMORY.md).

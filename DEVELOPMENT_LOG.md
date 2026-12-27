@@ -1157,3 +1157,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Insgesamt 12.320 vollständige Verläufe aus 560 Quellen. Die zweite
   Prüfung aller Rohdaten und die zusätzliche Untersuchung der
   Faktorhistorie nach dem ersten Ausfall laufen noch.
+
+## 2026-12-27 00:09 · 86 · Keine Bewegung nach der ersten kurzen Lücke
+
+- Diagnose der 1.120 gestörten Reglerserien aus TA‑06b. Bei beiden
+  Kanalzuordnungen und bei allen 280 Fällen je Zuordnung kein weiterer
+  Faktorschritt der Kombination nach der ersten Lücke. Unter
+  gemeinsamer Messstörung 32 von 36 Treffern erst nach dem Stillstand
+  bestätigt, bei keinem der 18 erkannten Impulse Rückkehr.
+- Zwei neue Grenztests. Die erste Testannahme verlangte alle 72
+  Werte oberhalb der Schwelle. TA‑01 verlangt 80 %, also mindestens
+  58 von 72. Test und ungenaue Kurzbeschreibung präzisiert. Bestehende
+  Messwerte, Zeitregel und Berechnung unverändert. Beide Tests bestanden.
+- Eine spätere Variante muss periodische Ausfälle, Impulserkennung
+  und tatsächliche Fortschreibung gemeinsam prüfen. Neue Lerndaten
+  von TA‑07 werden weiterhin ausschließlich in den Entwicklungsläufen
+  erzeugt.

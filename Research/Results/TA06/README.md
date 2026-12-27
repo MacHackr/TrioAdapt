@@ -114,8 +114,9 @@ Diagnose, kein Vorschlag, eine Rettung bei Menschen auszulassen.
 Je 32 Paare und acht virtuelle Profile. Die Tabelle zeigt die
 **Kombination bei stabilem Bedarf**. Δ Zeitanteile in Prozentpunkten
 über sechs Tage. Rettungen sind zusätzliche simulierte Ereignisse je
-Verlauf. Ein Ausschlag ist eine mindestens sechs Stunden anhaltende
-Abweichung des Faktors um mindestens 12,5 % vom Ausgangswert.
+Verlauf. Ein Ausschlag liegt vor, wenn in einem abgeschlossenen
+Sechs-Stunden-Fenster mindestens 58 der 72 Faktorwerte um
+mindestens 12,5 % in dieselbe Richtung vom Ausgangswert abweichen.
 
 | Störung | Δ Sensorzielzeit | Δ Sensor unter 70 | Δ Modellzielzeit | Δ Modell unter 70 | Δ Rettungen | Δ Anteil mit Ausschlag |
 |---|---:|---:|---:|---:|---:|---:|
@@ -249,6 +250,49 @@ Mehrere Störungen derselben Ausgangsserie verwenden denselben
 ungestörten Verlauf. Auch innerhalb eines Profils sind Wiederholungen
 abhängig. Daher beruhen die Intervalle auf ganzen Profilen. Die
 Gruppen werden weder gepoolt noch als unabhängige Studien gezählt.
+
+### Nachprüfung der vermeintlichen Treffer bei Messlücken
+
+[1.120 Faktorverläufe ab der ersten Lücke](gap-history.csv) ·
+[Auswertungsprogramm](../../Study/gap_history.py)
+
+Nachträgliche Diagnose aus demselben Cache. Alle folgenden Zahlen für
+**beide Kanäle gestört** (11), ausschließlich Kombination. Die andere
+Anordnung mit Lücke am Regler und ungestörter Rettungsmessung (10)
+ergibt dieselben Anzahlen. Die beiden Anordnungen sind abhängig.
+
+| Gruppe | Verläufe insgesamt | Faktor ab erster Lücke konstant | Treffer über vier Änderungsszenarien | davon erst nach Lücke bestätigt | erkannte Impulse ohne Rückkehr |
+|---|---:|---:|---:|---:|---:|
+| 003–010 | 160 | 160 | 0 von 128 | 0 | keine Treffer |
+| 101–108 | 80 | 80 | 26 von 64 | 22 | 13 von 13 |
+| 201–208 | 40 | 40 | 10 von 32 | 10 | 5 von 5 |
+
+Die erste Lücke liegt je nach Modelluhr 60 bis 665 Minuten nach
+der Bedarfsänderung. Bei den späteren Lücken folgen nie mehr als
+141 gültige Messungen hintereinander. In diesen 280 Fällen ändert sich
+der Faktor nach der ersten Unterbrechung kein einziges Mal. Ein
+Faktor, der kurz davor schon die Schwelle überschritten hat, kann
+allein durch Verharren den [vorab definierten Treffer](../../PROTOCOL.md)
+erreichen. Bei 32 von 36 Treffern endet das erste qualifizierende
+Zeitfenster erst nach der Unterbrechung. **Keiner der 18 erkannten
+24-Stunden-Impulse** erreicht im Nachlauf das Rückkehrkriterium.
+Ein auffällig früher Treffer kann also mit einem dauerhaft veralteten
+Schätzwert einhergehen. Das ist keine Aussage darüber, ob der
+kurzfristige Regler selbst stehen bleibt.
+
+Der erste Entwurf verhält sich anders. In 263 der 280 Verläufe
+verändert er den Faktor nach dem Ausfall noch zwischen einem und fünf
+Mal. [Die alte Tagesbilanz](../../../Trio/Sources/APS/TrioAdapt/Control/DailyEstimate.swift)
+liefert vor dem Aufbau von zwölf vollständigen Stunden den neutralen
+Wert. Der umgebende Schätzer kann sich diesem in mehreren Schritten
+annähern. Solche Änderungen sind **kein Nachweis neuer brauchbarer
+Bedarfsevidenz**. Bei zehn Treffern in den vier Änderungsszenarien
+liegen alle Bestätigungen nach der ersten Lücke.
+
+Die Zeitregel wird hier präzise mit mindestens 58 von 72 Werten
+angegeben. Eine frühere Kurzbeschreibung klang nach 72 von 72.
+Das vorab festgelegte Kriterium und der ausführbare Code wurden nicht
+geändert.
 
 ## C · Die Tiefs liegen je nach Modell in anderen Zeitfenstern
 
