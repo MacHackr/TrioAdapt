@@ -2,7 +2,7 @@
 import re
 import unittest
 
-from check_isolation import ENDPOINTS, MEAL_STATE, code
+from check_isolation import DEVICE_ACCESS, ENDPOINTS, MEAL_STATE, code
 
 
 class BoundaryTests(unittest.TestCase):
@@ -23,6 +23,12 @@ class BoundaryTests(unittest.TestCase):
         self.assertFalse(self.detected("state.cancelBolus()"))
         self.assertFalse(self.detected("// Avoid pump.enactTempBasal()"))
         self.assertTrue(self.detected("pump?.cancelBolus()"))
+
+    def test_local_diagnostic_does_not_open_a_device_session(self):
+        for example in ("import LoopKit", "BenchRuntime.shared.begin()", "resolver.resolve(manager)",
+                        "manager.shared.start()", "URLSession()", "import CoreBluetooth"):
+            self.assertTrue(DEVICE_ACCESS.search(code(example)))
+        self.assertFalse(DEVICE_ACCESS.search(code("// no shared state\nlet temporary = BenchLink()")))
 
     def test_synthetic_meal_state_is_private_to_the_experiment(self):
         for symbol in ("MealPolicy", "MealLevel", "ProfileMeals", "MealCoordinator", "MealForest", "MealMemory"):

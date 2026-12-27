@@ -3412,3 +3412,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   beim letzten erlaubten Zeitpunkt und eine Sekunde später.
 - Nur lokale Ereignisse. Als Nächstes sollen sie im Prüfstand inspizierbar
   sein. Die Referenzen main und baseline/v1.1.0 stehen auf 3491b2b12.
+
+## 2026-12-27 07:06 · 245 · Lokale Signalkette im Gerätetest nachvollziehen
+
+- Vor der Gerätebestätigung kann die Ansicht mit einer lokalen Uhr
+  dieselben 16 Signalfolgen wiedergeben. Jeder Schritt zeigt Ereignis,
+  Phase, Taktzähler und übersprungene Messwerte. Die Anzeige trennt
+  erwartete Abbrüche von abweichendem Verhalten.
+- Zusätzliche Quellprüfung auf Gerätemanager, gemeinsame Sitzungen und
+  Funkzugriffe im lokalen Test, inklusive Mutationstest. 953 Swift-Dateien
+  geprüft, neun Python-Tests und die Syntaxprüfung der SwiftUI-Dateien
+  bestanden. Die neue Renderprüfung über alle 16 Beispiele benötigt
+  den weiterhin ausstehenden Apple-Testlauf.
+- Research/BENCH.md dokumentiert Bedienung, Beispiele und Grenzen.
+  Die Terminplanung aus TA‑14 wird als nächstes getrennt in den
+  virtuellen Modellvergleich eingebunden.

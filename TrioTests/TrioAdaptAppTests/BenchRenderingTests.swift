@@ -7,7 +7,24 @@ import UIKit
 /// In-process SwiftUI rendering of the actual comparison views. No UI automation,
 /// paired hardware, app screenshots or settings taken from a user.
 @MainActor @Suite("TrioAdapt · iPhone presentation", .serialized) struct BenchRenderingTests {
-    @Test("The optional matched histories render with the bundled Trio pair")  func matched() async throws {
+    @Test("Local device examples render at large text sizes without device managers") func signalExamples() throws {
+        for result in TrioAdapt.BenchDiagnostic.run() {
+            let view = AdaptCard {
+                AdaptSignalTrace(result: result)
+            }
+            .environment(\.dynamicTypeSize, .accessibility1)
+            .environment(\.colorScheme, result.expectedStop ? .dark : .light)
+            .padding(.horizontal, 16)
+            .frame(width: 320)
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            let image = try #require(renderer.uiImage)
+            #expect(image.size.width == 320)
+            #expect(image.size.height > 200)
+        }
+    }
+
+    @Test("The optional matched histories render with the bundled Trio pair") func matched() async throws {
         let model = TrioAdaptComparison()
         model.prepare(TrioAdapt.Replay(scenario: .pulseDown))
         let deadline = ContinuousClock.now.advanced(by: .seconds(90))

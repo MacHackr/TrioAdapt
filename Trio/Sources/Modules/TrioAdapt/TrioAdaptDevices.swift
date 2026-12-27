@@ -67,7 +67,9 @@ struct AdaptDeviceView: View {
                         if !accepted { runtime.stop() }
                     }
             }
-            if acknowledged {
+            if !acknowledged {
+                AdaptDiagnosticCard()
+            } else {
                 TimelineView(.periodic(from: .now, by: 1)) { _ in
                     let state = runtime.status
                     let devices = equipment

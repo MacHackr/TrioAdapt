@@ -206,6 +206,32 @@ ein Banner auf den experimentellen Modus hin und führt zum Prüfstand zurück.
    gesperrt. Kein automatischer Wiederanlauf. Die Ansichten der Treiber
    können eigene Befehle enthalten und liegen außerhalb der App-Sperre.
 
+### Lokaler Selbsttest der Signalkette
+
+Im **Gerätetest** vor der Bestätigung **Signalkette lokal prüfen** wählen.
+Die Karte verwendet 16 getrennte Instanzen von `BenchLink` und virtuelle
+Zeitstempel. Sie enthält weder einen Gerätemanager noch eine Referenz
+auf die gemeinsame Sitzung. Die Ergebnisse verschwinden beim Wechsel
+in die eigentliche Gerätesitzung oder beim Verlassen der Ansicht.
+
+- Fünf Folgen prüfen reguläre Takte, zusätzliche Messwerte, abwechselnde
+  Verzögerungen, doppelte Antworten und einen Neustart. Bei **Antwort nach
+  Neustart** bleibt die Sitzung in Sekunde 22 trotz Antwort und APS-Aufruf
+  im Wartezustand. Erst in Sekunde 24 zählt der erste Takt.
+- Elf Folgen müssen die Verarbeitung stoppen. Bei **Später APS-Takt**
+  kommt beispielsweise die Pumpenbestätigung rechtzeitig, aber der
+  Messwert ist beim nachfolgenden APS-Aufruf schon 121 Sekunden alt.
+- Im Menü kann jede Folge einzeln geprüft werden. Angezeigt werden die
+  Sekunden seit Testbeginn, das Ereignis sowie der Zustand und die Zähler
+  unmittelbar danach. Ein Abbruch an der erwarteten Stelle gilt als
+  bestanden. Bei einer Abweichung wird die erste auffällige Folge gewählt.
+
+Die drei portablen Tests der Suite `BenchDiagnosticTests` prüfen die
+festen Erwartungen, Wiederholbarkeit, ungültige Antworten und Fristen.
+Sie ersetzen keine Funk-, Treiber-, Geräte- oder iOS-Prüfung. Das
+Prüfprogramm verändert weder die Freigabe der Geräteeinrichtung noch
+die Trennung zwischen virtueller Regelung und Hardware.
+
 ### Lokale Referenz mit dem Archiv vergleichen
 
 Bei vorhandener Projektion bleibt der archivierte Vergleich für die

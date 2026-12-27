@@ -18,7 +18,12 @@ BOUNDARY = (
     "SettingsManager", "DeterminationStorage", "Nightscout", "AppIntent", "Swinject",
 )
 MEAL_STATE = re.compile(r"\b(?:MealPolicy|MealLevel|MealMemory|MealCoordinator|MealForest|ProfileMeals)\b")
-DEVICE_SIDE = {"BenchLink.swift", "BenchRuntime.swift"}
+DEVICE_SIDE = {"BenchLink.swift", "BenchRuntime.swift", "BenchDiagnostic.swift"}
+LOCAL_ONLY = {"BenchDiagnostic.swift", "TrioAdaptDiagnostic.swift"}
+DEVICE_ACCESS = re.compile(
+    r"\b(?:shared|resolver|BenchRuntime|PumpManager|DeviceDataManager|FetchGlucoseManager|"
+    r"NotificationCenter|URLSession|CoreBluetooth|LoopKit|MockKit|Swinject)\b"
+)
 
 
 def code(text):
@@ -32,6 +37,8 @@ def check():
         for path in (ROOT / target).rglob("*.swift"):
             count += 1
             text = code(path.read_text())
+            if path.name in LOCAL_ONLY and DEVICE_ACCESS.search(text):
+                failures.append(f"{path}: local signal exercise accesses shared infrastructure")
             for pattern in ENDPOINTS:
                 if match := re.search(pattern, text):
                     failures.append(f"{path}: review pump command at offset {match.start()}")
@@ -59,7 +66,10 @@ def check():
                                      "event.type == .transmitterStart || event.type == .transmitterEnd",
                                      "$0.wasUserEntered || $0.isDisplayOnly",
                                      "TrioAdapt.BenchRuntime.shared.stop(.changed)"],
-        "Modules/TrioAdapt/TrioAdaptDevices.swift": ["if !ready { runtime.stop(.unavailable) }"],
+        "Modules/TrioAdapt/TrioAdaptDevices.swift": ["if !ready { runtime.stop(.unavailable) }",
+                                                    "AdaptDiagnosticCard()"],
+        "Modules/TrioAdapt/TrioAdaptDiagnostic.swift": ["let latest = Demo.run()"],
+        "APS/TrioAdapt/Bench/BenchDiagnostic.swift": ["private var link = BenchLink()"],
         "Application/TrioApp.swift": ["TrioAdapt.BenchRuntime.shared.stop(.interrupted)"],
         "APS/APSManager.swift": ["TrioAdapt.BenchRuntime.shared.advance()",
                                  "completion?(.failed(message: restriction.localizedDescription, error: restriction))",
