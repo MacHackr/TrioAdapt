@@ -5783,3 +5783,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die drei Bereiche des nativen Tabs sind als ausdrücklich schematischer Rundgang zugänglich. Der Einzelfall zeigt die gemessenen Sensor- und Modellzeiten von 202/9101, die Gruppe die Änderungszahlen der Hauptstudie. Im Gerätebereich werden die Schritte bis zum virtuellen Takt erklärt. Keine Treiberverbindung oder persönliche Eingabe im Browser.
 - Chromium prüft alle drei Ansichten, beide Messkanäle, 16 Breiten und lokale Dokumentverweise. Die beiden automatischen Barrierefreiheitsprüfungen bestehen. Die 22 Eingaben der nativen Darstellungstests bestehen auch mit dem neu gebauten optimierten Swift-Modul. Das ist weiterhin kein Apple-Build.
+
+## 2026-12-27 19:39 · 547 · TA01 · Zwei weitere vollständige Belastungsprofile
+
+- Die Originalkurven für 006 und 007 mit beiden Startwerten erweitern die durchgehende Belastungsreihe von 96 auf 160 der 256 geplanten Fälle. Der Zwischenstand hat SHA-256 `e00b3148066eafd3e2afa0a96b5bbc811716828f70bfa7f9a813bf287e92ccf9`.
+- Die 16 direkten Kontrollläufe stimmen über 5.534.572 Bytes überein. Alle zehn zugehörigen Sensorpakete aus dem App-Bestand wurden gegen die vollständigen Fälle geprüft. Noch kein Gruppenvergleich.
+- Nach einem Ausfall des Cloud-Rechners sind die Arbeitsdateien erhalten. Die unterbrochenen Versuche starten aus ihren getrennten Zwischenspeichern mit unveränderten Programmen und Prüfregeln neu. Ein abgebrochener Versuch zählt nicht als Ergebnis.
