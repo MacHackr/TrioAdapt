@@ -76,8 +76,9 @@ reicht als Erfolgsmaß nicht aus.
 
 | Ziel | Pfad |
 |---|---|
-| Die 23 Untersuchungen einordnen | [Wegweiser zu Methoden, Daten und Code](Research/ATLAS.md) |
-| Den Versuch in der bestehenden App nachvollziehen | [Prüfstand, iPhone-Build und Grenzen](Research/BENCH.md) |
+| Die Untersuchungen einordnen | [Wegweiser zu Methoden, Daten und Code](Research/ATLAS.md) |
+| TrioAdapt auf einem leeren Test-iPhone prüfen | [Vom Xcode-Build zu drei Kontrollen ohne Funkgerät](Research/IPHONE.md) |
+| Den Versuch in der bestehenden App nachvollziehen | [Prüfstand, Softwaregrenzen und Bedienung](Research/BENCH.md) |
 | Das Verfahren lesen | [Regler](Trio/Sources/APS/TrioAdapt/Control) · [Vergleichsarm](Trio/Sources/APS/TrioAdapt/Reference.swift) · [Ablauf](Trio/Sources/APS/TrioAdapt/Trial.swift) |
 | Die Forschungsfrage und Entscheidungsregel prüfen | [Hauptprotokoll](Research/PROTOCOL.md) · [dynamische Trio-Optionen](Research/Study/DYNAMIC.md) |
 | Die Methoden einordnen | [Forschungsstand und Grenzen der Vergleichbarkeit](Research/RELATED_WORK.md) |

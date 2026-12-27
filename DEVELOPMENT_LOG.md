@@ -5453,3 +5453,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die insgesamt 1.474.560 Schritte der Hauptgruppe beider Regler und Kalender stimmen mit den gespeicherten Zusammenfassungen überein. 4.480 Abschnittsprüfsummen sowie die Zuordnung zu den ursprünglichen Eingängen wurden erzeugt und erneut gelesen. SHA‑256 des komprimierten Belegs `0d511e219e7a3b6d1f6edb958c528346dbc85301ecd50f9276d0c4223286022b`.
 - Bericht und Offline-Abgleich sind Bestandteil der Schlussprüfung. 27 Tests zur Zusatzrechnung und Schlussprüfung bestanden. Der isolierte Bau mit 73 unveränderten Rechenquellen ist abgeschlossen. Die frische Originalkontrolle des experimentellen Arms stimmt, der Kontrolllauf von Trio ist noch aktiv. Keine zusätzliche alternative Simulation ausgewertet.
+
+## 2026-12-27 16:45 · 478 · iPhone · Vom isolierten Entwicklungsprodukt zu drei Gegenproben
+
+- Die kurze Einstiegshilfe verbindet das vorhandene Workspace-Schema, Simulatorprüfung, generischen Gerätebau und die separate Prüfung eines signierten Entwicklungsprodukts. Drei lokale Kontrollen enthalten überprüfbare Vergleichswerte und den Weg in die Gerätematrix. Keine Signierung oder Installation aus dieser Umgebung vorgenommen.
+- Beschriftungen mit den Swift-Quellen und die lokale Ausnahme für ConfigOverride.xcconfig mit Git abgeglichen. Die Dokumentationsprüfung erfasst 1.311 Links in 116 Markdown-Dateien. Der tatsächliche Apple-Build, die Installation und der Funkversuch bleiben offen.
