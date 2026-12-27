@@ -12,6 +12,10 @@ extension TrioAdapt {
         case original
         case daily
         case combined
+        case memory
+        case commonRegime
+        case zero
+        case long
         case constant
         case current
         case restart
@@ -53,6 +57,8 @@ extension TrioAdapt {
         }
 
         var predictiveArms: [Arm] {
+            if procedure == .regime { return [.adapt, .combined, .zero, .long] }
+            if procedure == .regimeMemory { return [.adapt, .memory, .commonRegime, .zero, .long] }
             if procedure == .memory { return [.adapt, .combined, .constant, .current] }
             if procedure == .gaps { return [.adapt, .restart, .whole, .join] }
             if procedure == .notice { return [.adapt, .daily, .bound, .unlocked, .noticeOnly, .late, .spacedControl] }
@@ -74,7 +80,7 @@ extension TrioAdapt {
         enum Failure: Error { case invalidSubject, incomplete, invalidSample }
 
         func run(_ arm: Arm, progress: ((Int) -> Void)? = nil) throws -> Readout {
-            if procedure == .gaps || procedure == .memory || procedure == .notice {
+            if procedure == .gaps || procedure == .memory || procedure == .notice || procedure.infersChange {
                 guard families.contains(family), family.subjects.contains(subject),
                       availableSeeds.contains(seed), availableScenarios.contains(scenario),
                       reviewChoices.contains(policy), arm == .trio || predictiveArms.contains(arm)
@@ -91,7 +97,18 @@ extension TrioAdapt {
             }
 
             var appointments: ReviewSchedule?
+            var history: RegimeHistory?
             func simulate<P: VirtualPlant>(_ world: VirtualWorld<P>) throws -> [Trial.Sample] {
+                if procedure.infersChange, arm != .trio {
+                    if arm == .combined || arm == .memory {
+                        let control: Coordination = arm == .memory ? .memory : .combined
+                        return try control.simulate(world, progress: progress)
+                    }
+                    let loop = try regimeLoop(for: arm)
+                    let result = try RegimeHistory.simulate(loop, world: world, progress: progress)
+                    history = result.history
+                    return result.samples
+                }
                 if procedure == .notice, arm != .trio {
                     let result = try ReviewSchedule.simulate(arm, world: world, controller: noticeController, progress: progress)
                     appointments = result.log
@@ -142,7 +159,7 @@ extension TrioAdapt {
                 let trial = Trial(subject: adult, seed: seed, scenario: scenario, policy: policy)
                 return try simulate(trial.world)
             }
-            let result = try Readout(samples: trace, appointments: appointments)
+            let result = try Readout(samples: trace, appointments: appointments, history: history)
             _ = try result.inspections(policy)
             return result
         }

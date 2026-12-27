@@ -11,7 +11,7 @@ extension TrioAdapt.Replay {
         if procedure == .notice { return [.standard] }
         if isStress { return [.fixed] }
         if procedure == .gaps, family != .validation { return [.fixed] }
-        if procedure == .gaps || procedure == .memory { return [.fixed, .standard] }
+        if procedure == .gaps || procedure == .memory || procedure.infersChange { return [.fixed, .standard] }
         if method == .calibrated || method == .reversible { return [.fixed, .standard] }
         return [.fixed, .standard, .spaced]
     }
@@ -52,7 +52,11 @@ extension TrioAdapt.Replay {
         case .ablation: return "Ohne Lernen"
         case .original: return "Erster Entwurf"
         case .daily: return "Fünf Termine"
-        case .combined: return "Gewöhnliche Mahlzeitenregel"
+        case .combined: return procedure == .regime ? "Kombination ohne Wechselfilter" : "Gewöhnliche Mahlzeitenregel"
+        case .memory: return "Gedächtnis ohne Wechselfilter"
+        case .commonRegime: return "Wechsel ohne Gedächtnis"
+        case .zero: return "Ohne Startabweichung im Modell"
+        case .long: return "Ohne kurzzeitige Zustände"
         case .constant: return "Konstante Stufe"
         case .current: return "Ohne Mahlzeitengedächtnis"
         case .restart: return "Neustart bei jeder Lücke"

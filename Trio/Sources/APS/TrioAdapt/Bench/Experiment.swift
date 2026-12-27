@@ -8,8 +8,12 @@ extension TrioAdapt.Replay {
         case reversible
         case calibrated
         case memory
+        case regime
+        case regimeMemory
         case gaps
         case notice
+
+        var infersChange: Bool { self == .regime || self == .regimeMemory }
 
         init(_ value: TrioAdapt.ForecastMode?) {
             switch value {
@@ -28,7 +32,9 @@ extension TrioAdapt.Replay {
             case .first,
                  .gaps,
                  .memory,
-                 .notice: return nil
+                 .notice,
+                 .regime,
+                 .regimeMemory: return nil
             }
         }
 
@@ -39,6 +45,8 @@ extension TrioAdapt.Replay {
             case .reversible: return "Nur Rückkehrschätzung"
             case .calibrated: return "Nur Prognosekorrektur"
             case .memory: return "Mahlzeitengedächtnis"
+            case .regime: return "Bedarfswechsel"
+            case .regimeMemory: return "Bedarfswechsel mit Gedächtnis"
             case .gaps: return "Lernen mit Messlücken"
             case .notice: return "Prüftermine mit Vorlauf"
             }
@@ -46,7 +54,7 @@ extension TrioAdapt.Replay {
     }
 
     var families: [Family] {
-        Family.allCases.filter { $0 != .coordination || procedure == .memory || procedure == .notice }
+        Family.allCases.filter { $0 != .coordination || procedure == .memory || procedure == .notice || procedure.infersChange }
     }
 
     var availableScenarios: [TrioAdapt.Scenario] {
@@ -57,6 +65,8 @@ extension TrioAdapt.Replay {
     var preferredComparator: TrioAdapt.Arm {
         switch procedure {
         case .memory: return .combined
+        case .regime: return .combined
+        case .regimeMemory: return .memory
         case .gaps: return .restart
         case .notice: return .daily
         default: return .trio
@@ -66,6 +76,8 @@ extension TrioAdapt.Replay {
     var studyName: String {
         switch procedure {
         case .memory: return family == .coordination ? "TA‑07" : "TA‑07 · Übertragung"
+        case .regime,
+             .regimeMemory: return "TA‑10c"
         case .gaps: return "TA‑08"
         case .notice: return "TA‑09b"
         default: return isStress ? "TA‑01 · Belastung" : policy == .spaced ? "TA‑05" : family.code

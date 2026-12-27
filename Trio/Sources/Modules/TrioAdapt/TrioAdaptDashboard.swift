@@ -91,7 +91,10 @@ struct TrioAdaptDashboard: View {
                 AdaptPickerLabel(title: "Vergleich", value: name)
             }
             .accessibilityIdentifier("trioadapt.comparator")
-            if selection.procedure == .notice {
+            if let note = selection.regimeNote(for: comparator) {
+                Text(note).font(.footnote).foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            } else if selection.procedure == .notice {
                 Text(noticeComparison)
                     .font(.footnote).foregroundStyle(.secondary)
             } else if comparator == .daily {

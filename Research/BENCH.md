@@ -389,3 +389,47 @@ den weiteren Modellverlauf verändern kann.
 [Prüfergebnisse](Results/TA09/Timing/README.md) ·
 [Tests des gemeinsamen App-Pfads](../TrioTests/TrioAdaptTests/ReviewScheduleTests.swift) ·
 [Darstellungstest für Xcode](../TrioTests/TrioAdaptAppTests/BenchRenderingTests.swift)
+
+### Bedarfswechsel im virtuellen Vergleich
+
+Im bestehenden Tab **Prüfstand → Modellvergleich** das Verfahren
+**Bedarfswechsel** oder **Bedarfswechsel mit Gedächtnis** wählen.
+Für den direkten Vergleich mit dem ursprünglichen Algorithmus unter
+**Vergleich** auf **Trio 1.1.0** umstellen. Beide neuen Verfahren
+verwenden die feste zeitliche Auswahl 31 und die
+[geprüfte Reaktionsregel 1](Results/TA10/Feedback/choice.json).
+Die Variante ohne Mahlzeitengedächtnis teilt die virtuelle
+Mahlzeitenvorgabe mit Trio. Der Vergleich der Variante mit Gedächtnis
+umfasst zusätzlich eine andere Reaktion auf Mahlzeiten.
+
+Das Menü bietet je nach Versuch verschiedene Gegenproben.
+
+| Wahl | Was gegenüber dem Hauptverlauf wechselt |
+|---|---|
+| Kombination oder Gedächtnis ohne Wechselfilter | frühere globale Schätzung bei derselben Mahlzeitenregel |
+| Wechsel ohne Gedächtnis | nur die Wahl der Mahlzeitenregel bei gleichem Wechselfilter |
+| Ohne Startabweichung im Modell | der Vergleichsschätzer lässt keine Abweichung zu Beginn zu |
+| Ohne kurzzeitige Zustände | der Vergleichsschätzer modelliert nur anhaltende Wechsel |
+
+Die beiden letzten Vergleiche sind zusätzliche lokale Simulationen.
+Sie gehören **nicht** zur [Vergleichsmatrix von TA‑10c](Study/REGIME_REFERENCE.md).
+Sie verändern weder die äußeren Ereignisse noch die Anfangseinstellung.
+Jeder virtuelle Regelkreis erhält danach seine eigenen Beobachtungen
+und Quittungen. Kein Regler liest die Daten eines anderen.
+
+Im Diagramm einen Tag und eine Uhrzeit wählen. Unter der Kurve steht
+die Schätzung am letzten vollständigen Stundenende. **Richtung** und
+**Dauer** zeigen zwei verschiedene Aufteilungen derselben Verteilung.
+Der Anteil ohne Wechsel kommt in beiden vor. Eine hohe Modellmasse
+ist keine Garantie für einen Wechsel. Nach einem Profileingriff
+bleibt das bis dahin gelernte Wissen erhalten, während der
+virtuelle Faktor zurückgesetzt wird. Messlücken können eine
+Aktualisierung verhindern oder nach sechs nicht ausreichend
+beobachteten Stunden die Schätzung neu starten.
+
+Die 144 Stundenpunkte werden zusammen mit dem vollständigen Lauf
+im Speicher erzeugt. Die Ansicht zeigt die Daten des Hauptverfahrens.
+Der Code prüft die Stundengrenzen gegen den berechneten Faktor und
+die bearbeiteten Prüftermine. Es gibt keine Übernahme aus den
+Gerätemenüs, aus dem Archiv der Trio-Referenz oder aus einem
+vorangegangenen Durchlauf.

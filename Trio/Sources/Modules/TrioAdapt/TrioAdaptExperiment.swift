@@ -15,6 +15,17 @@ struct AdaptExperimentSetup: View {
             }
             .accessibilityElement(children: .combine)
             experimentPicker
+            if selection.procedure.infersChange {
+                Text(
+                    "Das Modell schätzt stündlich, ob ein Startfehler, ein kurzer oder ein anhaltender Wechsel zu den bisherigen Messungen passt. Die Kurve zeigt seine letzte vollständige Schätzung."
+                )
+                .font(.footnote).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+                if selection.procedure == .regimeMemory {
+                    Text("Zusätzlich fließen frühere virtuelle Mahlzeiten in die Mahlzeitenregel ein.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
+            }
             if selection.procedure == .notice {
                 noticeControllerPicker
                 Text(

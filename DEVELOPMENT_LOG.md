@@ -2721,3 +2721,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   historische Einzelkontrollen übereinstimmen. Auch für die
   beiden prädiktiven Messreihen und die Terminplanung gelten
   die jeweils getrennten Kontrollen der Protokolle.
+
+## 2026-12-27 05:05 · 197 · Bedarfswechsel im bestehenden iPhone-Prüfstand
+
+- In der vorhandenen Trio-App zwei virtuelle Varianten mit der
+  gesicherten zeitlichen Auswahl 31 und der Reaktionsregel 1.
+  Die Ansicht erklärt die letzten abgeschlossenen Stunden und
+  unterscheidet den Vergleich mit Trio, den bisherigen Methoden
+  und den zwei ergänzenden lokalen Filterproben.
+- 27 Swift-Tests in acht Gruppen bestanden. In einem
+  Hovorka-Fall stimmen alle angezeigten Werte und Prüftermine
+  der zwei neuen Verfahren und ihrer Vorgänger mit separaten
+  Simulationen überein. Beide vereinfachten Filter verlieren
+  genau die vorgesehene Modellkomponente.
+- Swift-Parser, 943 Anwendungsdateien einschließlich der
+  Befehlssperren, Projektidentität und 22 lokalisierte Namen
+  geprüft. Kein Apple-SDK oder physischer Prüfstand vorhanden.
+  Die vier neuen Startprofile folgen als eigener Schritt.
