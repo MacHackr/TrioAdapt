@@ -5307,3 +5307,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 80 Paare und 1.120 Abschnitte aus dem Roharchiv der Mahlzeitenkoordination neu geprüft. Der zweite Durchgang kommt ohne das Simulationsverzeichnis aus.
 - Bei täglicher Prüfung und Rückgang treten in allen acht Paaren beide Richtungen der Zielzeit auf. 273,75 gegenüber 270 exklusiven Minuten ergeben +3,75 netto. Im Profil 308 ist die modellierte Tiefzeit unter 70 über 220 Minuten länger, obwohl der Gruppenmittelwert sinkt.
+
+## 2026-12-27 15:44 · 449 · TA‑05 · Zehn Referenzen bei größerem Prüfabstand
+
+- Die Originaldurchläufe 201 und 202 sind für alle fünf Szenarien mit Prüfangebot nach Tag 2 und 4 verfügbar. Zehn von 40 in cadence-trio.partial.csv, SHA-256 f6caafe84def1c0c60d4204b9e1c68d3c4e1785cd849707fc9f3031c0dc82cec.
+- Fünf neue iPhone-Verläufe aus den Rohdaten erzeugt und alle zehn gegenüber den Tabellen geprüft. Noch kein Gruppenvergleich. Die sechs weiteren Profile werden mit derselben unveränderten Referenz fortgesetzt.
