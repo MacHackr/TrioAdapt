@@ -4848,3 +4848,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Vorab festgeschrieben, nach Kenntnis der TA‑01-Hauptauswertung. Das neue Verfahren behält die frühere Grundplanung und lernt je zwei zeitlich verzögerte untere und obere Grenzen sowie die Mitten auf dem eigenen Verlauf. Die virtuelle Zusatzsuche läuft jeweils auch mit festen Grenzen.
 - Das Zählgesetz gilt je ununterbrochenem Abschnitt und Kontext. Festgelegt sind getrennte neue Reizfolgen für zwei Modellfamilien sowie technische Kontrollen und drei frühere Vergleichsgruppen. Erforderlich sind eine zweite unabhängige Rechnung, identische historische Rohdateien und die Ausweisung auch aller unerwünschten Ergebnisse. Kein Anschluss an reale Daten oder Treiber.
+
+## 2026-12-27 11:56 · 363 · TA‑21 · Neue Reizfolgen für zwei simglucose-Profile
+
+- 480 geschlossene Verläufe und 61.111 abgerechnete Stunden vollständig nachgerechnet. 9/14 Punkte gegenüber gleicher Gewichtung, 4/14 gegenüber TA‑01. Nur zwei Profile und neue Mahlzeitenverschiebungen. Der kleinere Gesamtverlust bei der Prognose geht mit weniger Zielzeit in allen vier dauerhaften Vergleichen einher.
+- Bei sinkendem Bedarf trotz etwas kürzerer Zeit unter 70 mehr virtuelle Rettungen in beiden Prüfregeln. Der Tag nach dem kurzen Rückgang fällt bei beiden Glukosemaßen ungünstiger aus.
