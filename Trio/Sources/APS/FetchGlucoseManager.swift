@@ -331,6 +331,7 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
         // Start background task
         var backgroundTaskID: UIBackgroundTaskIdentifier = .invalid
         backgroundTaskID = startBackgroundTask(withName: "Glucose Store and Heartbeat Decision")
+        defer { endBackgroundTaskSafely(&backgroundTaskID, taskName: "Glucose Store and Heartbeat Decision") }
 
         // Check if sensor emitted calibrations
         let calibrations = glucose.filter { $0.mbg != nil }
@@ -339,17 +340,16 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
             try await glucoseStorage.storeGlucose(calibrations)
         }
 
-        guard newGlucose.isNotEmpty else {
-            endBackgroundTaskSafely(&backgroundTaskID, taskName: "Glucose Store and Heartbeat Decision")
-            return
-        }
+        guard newGlucose.isNotEmpty else { return }
 
+        var backfillSucceeded = true
         let backfillGlucose = newGlucose.filter { $0.dateString <= syncDate }
         if backfillGlucose.isNotEmpty {
             debug(.cgm, "Backfilling \(backfillGlucose.count) glucose readings")
             do {
                 try await glucoseStorage.backfillGlucose(backfillGlucose)
             } catch {
+                backfillSucceeded = false
                 warning(.cgm, "Backfilling glucose failed", error: error)
             }
         }
@@ -363,33 +363,31 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
             )
         }
 
-        guard filtered.isNotEmpty else {
-            endBackgroundTaskSafely(&backgroundTaskID, taskName: "Glucose Store and Heartbeat Decision")
-            return
-        }
-        debug(.cgm, "Storing \(filtered.count) new glucose readings")
+        if filtered.isNotEmpty {
+            debug(.cgm, "Storing \(filtered.count) new glucose readings")
+            try await glucoseStorage.storeGlucose(filtered)
 
-        try await glucoseStorage.storeGlucose(filtered)
-
-        if settingsManager.settings.smoothGlucose {
-            let smoothingContext = CoreDataStack.shared.newTaskContext()
-            smoothingContext.name = "smoothingGlucose"
-            await applyGlucoseSmoothing(context: smoothingContext)
+            if settingsManager.settings.smoothGlucose {
+                let smoothingContext = CoreDataStack.shared.newTaskContext()
+                smoothingContext.name = "smoothingGlucose"
+                await applyGlucoseSmoothing(context: smoothingContext)
+            }
         }
 
+        // The ordinary history can keep minutes 0, 4 and 8 of a one-minute stream.
+        // The volatile test still needs the actual sample at minute 5, with its own timestamp.
+        // Inspect at most the newest SGV after the pre-batch sync date. A failed backfill vetoes the probe.
         if let benchIntake,
-           let latest = filtered.max(by: { $0.dateString < $1.dateString }), let value = latest.sgv
+           let latest = TrioAdapt.BenchReading(newGlucose, after: syncDate, time: \.dateString, glucose: \.sgv)
         {
             // The driver or source may have changed while awaiting storage and smoothing.
-            let state = readiness(afterStorageFor: benchIntake.source)
+            let state = backfillSucceeded ? readiness(afterStorageFor: benchIntake.source) : .unavailable
             if let ticket = TrioAdapt.BenchRuntime.shared.sample(
-                benchIntake, value: value, measured: latest.dateString, readiness: state
+                benchIntake, value: latest.value, measured: latest.measured, readiness: state
             ) {
                 deviceDataManager.refreshForBench(ticket)
             }
         }
-
-        endBackgroundTaskSafely(&backgroundTaskID, taskName: "Glucose Store and Heartbeat Decision")
     }
 
     private func readiness(afterStorageFor source: TrioAdapt.BenchLink.Source) -> TrioAdapt.BenchReadiness {

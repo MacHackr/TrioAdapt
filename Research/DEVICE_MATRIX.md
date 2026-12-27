@@ -70,6 +70,17 @@ Antwort endet die ursprüngliche Frist bei Sekunde 90 einschließlich.
 Eine Antwort in Sekunde 91 ist zu spät. Für den Übertrag auf einen
 bestimmten Treiber ist ein eigener Testnachweis erforderlich.
 
+Beim Test eines Minutensensors beide Uhren im seriellen Normalfall
+getrennt protokollieren. Mit einer leeren Historie und Sekunden
+0 bis 3.600 einschließlich bleiben aus 61 fehlerfreien Minutenwerten
+16 Einträge im Abstand von 240 Sekunden in der Trio-Historie.
+Für den Prüfstand sind 13 Anfragen im Abstand von 300 Sekunden
+und 48 zusätzliche Eingänge zu erwarten, sofern der simulierte
+Gegenpart jede Anfrage rechtzeitig und mit neuem Zeitstempel
+beantwortet. Ein Start mit vorherigen Messungen kann die Phase
+der Speicherung verändern. Den Unterschied nicht durch manuelles
+Nachtragen oder Ändern der Zeitstempel ausgleichen.
+
 Nach dem Rückruf erfolgt die Prüfung von Manageridentität und
 stabilem Status asynchron auf
 der vorhandenen Gerätewarteschlange. So führt die Rückgabe des Treibers

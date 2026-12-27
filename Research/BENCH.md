@@ -44,7 +44,9 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   nächsten Platz gehören. Er verlängert keine der beiden Fristen.
   Ein Quellwechsel, ungültiger neuer Wert, Signalverlust oder eine
   abgelaufene Frist stoppt den Test weiterhin.
-- Nach der asynchronen Speicherung wird die Quelle erneut geprüft.
+- Nach Abschluss des regulären Speicherschritts wird die Quelle erneut geprüft.
+  Die flüchtige Messung kommt aus dem aktuellen Eingang. Trifft
+  der Speicherfilter eine andere Auswahl, bleibt diese davon unabhängig.
   Ein Plugin muss weiter zum aktiven CGM-Manager gehören. Erst ein
   von der laufenden Sitzung angenommener Messpunkt löst die Meldung
   an die Gerätewarteschlange aus. Eine alte Speicherantwort mit
@@ -140,7 +142,7 @@ Für jede davon erscheinen die Taktnummer und folgende Dauern.
 
 | Intervall | Bedeutung |
 |---|---|
-| Messalter bei Annahme | Zeitpunkt der Messung bis zur Annahme nach Speicherung in der App |
+| Messalter bei Annahme | Zeitpunkt der Messung bis zur Annahme nach dem regulären Speicherschritt |
 | Bis zur Geräteabfrage | Annahme bis zur einmaligen Beanspruchung des Belegs auf der Gerätewarteschlange |
 | Abruf mit Statusprüfung | Beanspruchung bis zur geprüften Bestätigung, einschließlich der Freigaben, der Kommunikation des Treibers und der Rückkehr zur App-Warteschlange |
 | Bestätigung bis APS | Bestätigung bis zur Verarbeitung am APS-Eingang |
@@ -246,10 +248,45 @@ Zwischenspeicher und der Grenzen bei kontaktlosen Laborsignalen.
 | Stelle im vorhandenen Trio | Ereignis für den Prüfstand | Abbruch oder Ausschluss |
 |---|---|---|
 | `PluginSource` | Rückruf des aktuellen lokalen CGM-Managers | Alter Manager, fehlerhafte Sitzung, Aufwärmphase, unzuverlässiger Wert |
-| `BaseFetchGlucoseManager` | jüngste neue SGV-Messung nach erfolgreicher Speicherung | Backfill, Kalibrierung, Nightscout und xDrip liefern keinen Takt |
+| `BaseFetchGlucoseManager` | jüngste neue SGV-Messung nach Abschluss der anstehenden Schreibvorgänge | Backfill, Kalibrierung, Nightscout und xDrip liefern keinen Takt |
 | `BaseDeviceDataManager` | `ensureCurrentPumpData` des zugeordneten Managers | Keine Bestätigung, unklarer Zustand, Bolus, Übergang oder laufendes temporäres Profil |
 | `BaseAPSManager` | `recommendsLoop` überträgt den Beleg einer bestätigten Kombination | Falsche Sitzung, falscher Takt oder Wiederholung bleiben wirkungslos |
 | `TrioApp` | Abbruch beim Gang in den Hintergrund | keine Fortsetzung in derselben Sitzung |
+
+### Zwei verschiedene Zeitraster am Sensoreingang
+
+Trio lässt in der normalen Historie eine Messung erst nach **mehr
+als 210 Sekunden** Abstand zur vorigen durch. Bei lückenlosem
+Minutentakt sind das beispielsweise die Minuten 0, 4, 8, 12 und
+16. Der Zeitversuch benötigt die Minuten 0, 5, 10 und 15. Nur
+gespeicherte Messungen weiterzureichen würde den Takt bereits
+beim zweiten Versuch verfehlen.
+
+Der normale Filter und die Datenbankauswahl bleiben unverändert.
+Für die bewusst gestartete Sitzung prüft
+[`BenchReading`](../Trio/Sources/APS/TrioAdapt/Bench/BenchReading.swift)
+nach Abschluss der regulären Schreibvorgänge den jüngsten lokalen
+SGV-Eingang nach dem **vorherigen** Synchronisationszeitpunkt.
+Auch die in Minute 5 durch den Speicherabstand ausgelassene
+Messung kann so die Prüfung durchlaufen. Sie wird dafür weder
+zusätzlich gespeichert noch geglättet, verschoben oder interpoliert.
+Die bestehende Kalibrierungsfunktion der App liegt vor beiden Pfaden.
+
+Mehrere Meldungen in einem Rückruf ergeben höchstens einen Kandidaten.
+Bei widersprüchlichen Werten am jüngsten Zeitpunkt stoppt die aktuelle
+Sitzung. Ein alter Beleg aus einer früheren Sitzung bleibt wirkungslos.
+Liefert eine Nachtragung einen Fehler, kann der aktuelle Eingang
+keine Statusabfrage starten. Dasselbe gilt, wenn eine anstehende
+Speicherung fehlschlägt. Der Abschluss der Hintergrundaufgabe liegt
+auch auf dem Fehlerpfad. Verpasste Fenster werden nicht nachgeholt.
+
+Die portablen `BenchReadingTests` prüfen vier Startphasen des
+Speicherfilters, die Eingangsauswahl und die Abweisung ungültiger
+Bündel. `BenchStorageTests` auf einem Apple-Host führt zusätzlich
+die Filtermethode mit dem echten Datentyp der App aus. Beide
+Prüfungen benutzen künstliche Zeitpunkte und lokale Antworten.
+
+### Gerätezustand
 
 Ein stabiler Pumpenstatus `active` oder `suspended` ist für die Zeitmessung
 zulässig. Das ist keine Aufforderung, eine Pumpe zu aktivieren oder zu

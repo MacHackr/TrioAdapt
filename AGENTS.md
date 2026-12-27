@@ -20,6 +20,13 @@ If access fails, preserve the commit locally and report the failure.
   from device telemetry. A learned decision must never command a physical
   pump, change a stored therapy profile or enter a remote control channel.
   Treat a missing or ambiguous connection as unavailable. Test this boundary.
+- The volatile bench input is the newest local SGV after the pre-batch
+  sync date, once required writes finish. A minute stream can have history
+  entries at minutes 0/4/8 and eligible clock samples at 0/5/10. Keep
+  normal history thinning independent. Do not retain extra samples or
+  bind a second ticket while waiting for the first. Recheck
+  `BenchReadingTests`, `BenchInflightTests`, the Apple `BenchStorageTests`
+  and `Research/Support/check_isolation.py` after sensor-path changes.
 - Leave the upstream Swift oref implementation and its golden fixtures intact.
   Run the actual reference code. Describe any harness assumptions. Do not
   present a proxy for a settings review as observed human behaviour.

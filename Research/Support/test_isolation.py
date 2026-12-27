@@ -13,7 +13,8 @@ class BoundaryTests(unittest.TestCase):
         interface = SOURCES / "Modules/TrioAdapt"
         for name in ("ForecastPool", "PoolController", "PoolStudy", "PoolObserver", "PoolComparison",
                      "ForecastBands", "BandController", "BandStudy", "BandComparison", "RegimeController",
-                     "RegimeTracker", "RegimePosterior", "RegimeEvidence", "VirtualWorld"):
+                     "RegimeTracker", "RegimePosterior", "RegimeEvidence", "VirtualWorld",
+                     "TrioAdaptComparisonRun", "TrioAdaptSupplement"):
             reference = f"let sample = TrioAdapt.{name}"
             with self.subTest(name=name):
                 self.assertTrue(simulation_leak(MANAGER, reference))
@@ -26,6 +27,7 @@ class BoundaryTests(unittest.TestCase):
                     self.assertFalse(simulation_leak(path, reference))
                     self.assertFalse(simulation_leak(path, code(reference + " // BenchLink")))
                     self.assertTrue(simulation_leak(path, reference + "\nTrioAdapt.BenchRuntime.shared"))
+                    self.assertTrue(simulation_leak(path, reference + "\nTrioAdapt.BenchReading"))
                     self.assertTrue(simulation_leak(path, reference + "\nmanager.refreshForBench(ticket)"))
         self.assertFalse(simulation_leak(internal / "Bench" / "BenchLink.swift",
                                          "private var shadow = PredictiveController(learning: true)"))
@@ -48,7 +50,7 @@ class BoundaryTests(unittest.TestCase):
         self.assertFalse(self.detected("// Avoid pump.enactTempBasal()"))
         self.assertTrue(self.detected("pump?.cancelBolus()"))
 
-    def test_only_accepted_storage_notifies(self):
+    def test_only_an_admitted_measurement_after_the_storage_step_notifies(self):
         source = FETCHER.read_text()
         self.assertTrue(scoped_sensor_input(source))
         for clause in ("try await glucoseStorage.storeGlucose(filtered)", "readiness(afterStorageFor: benchIntake.source)",
@@ -58,6 +60,23 @@ class BoundaryTests(unittest.TestCase):
                 self.assertFalse(scoped_sensor_input(source.replace(clause, "mutated")))
         self.assertFalse(scoped_sensor_input(source + "\n deviceDataManager.refreshForBench(ticket)"))
         self.assertFalse(scoped_sensor_input(source + "\n TrioAdapt.BenchRuntime.shared.sample()"))
+
+    def test_history_spacing_is_independent_of_the_volatile_sensor_clock(self):
+        source = FETCHER.read_text()
+        for clause, replacement in (
+            ("BenchReading(newGlucose,", "BenchReading(filtered,"),
+            ("after: syncDate,", "after: .distantPast,"),
+            (r"glucose: \.sgv", r"glucose: \.mbg"),
+            ("measured: latest.measured", "measured: Date()"),
+            ("backfillSucceeded = false", "backfillSucceeded = true"),
+            ("backfillSucceeded ? readiness", "true ? readiness"),
+            ("filteredByDate, at: syncDate", "newGlucose, at: .distantPast"),
+            ("if filtered.isNotEmpty", "guard filtered.isNotEmpty else { return }\n if filtered.isNotEmpty"),
+            ("try await glucoseStorage.storeGlucose(filtered)", "try? await glucoseStorage.storeGlucose(filtered)"),
+        ):
+            with self.subTest(clause=clause):
+                self.assertIn(clause, source)
+                self.assertFalse(scoped_sensor_input(source.replace(clause, replacement)))
 
     def test_pump_query_scope(self):
         source = MANAGER.read_text()

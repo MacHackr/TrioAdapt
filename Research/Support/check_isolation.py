@@ -19,19 +19,19 @@ BOUNDARY = (
     "SettingsManager", "DeterminationStorage", "Nightscout", "AppIntent", "Swinject",
 )
 MEAL_STATE = re.compile(r"\b(?:MealPolicy|MealLevel|MealMemory|MealCoordinator|MealForest|ProfileMeals)\b")
-DEVICE_SIDE = {"BenchLink.swift", "BenchRuntime.swift", "BenchDiagnostic.swift", "BenchReadiness.swift"}
+DEVICE_SIDE = {"BenchLink.swift", "BenchRuntime.swift", "BenchDiagnostic.swift", "BenchReadiness.swift", "BenchReading.swift"}
 DEVICE_VIEWS = {"TrioAdaptDevices.swift", "TrioAdaptDiagnostic.swift", "TrioAdaptTiming.swift"}
 SYNTHETIC_ONLY = re.compile(
     r"\b(?:ForecastPool|PoolObserver|PoolController|PoolStudy|PoolComparison|"
     r"ForecastBands|BandController|BandStudy|BandComparison|"
-    r"TrioAdaptPoolRun|TrioAdaptBandRun|RegimeController|RegimeTracker|"
+    r"TrioAdaptPoolRun|TrioAdaptBandRun|TrioAdaptComparisonRun|TrioAdaptSupplement|RegimeController|RegimeTracker|"
     r"RegimePosterior|RegimeEvidence|VirtualWorld)\b"
 )
 DEVICE_LINKS = re.compile(
-    r"\b(?:BenchLink|BenchRuntime|BenchReadiness|BenchDiagnostic|BenchDeviceReadiness|"
+    r"\b(?:BenchLink|BenchRuntime|BenchReadiness|BenchDiagnostic|BenchDeviceReadiness|BenchReading|"
     r"ensureCurrentPumpData|refreshForBench|BenchSensorIntake)\b"
 )
-LOCAL_ONLY = {"BenchDiagnostic.swift", "TrioAdaptDiagnostic.swift"}
+LOCAL_ONLY = {"BenchDiagnostic.swift", "TrioAdaptDiagnostic.swift", "BenchReading.swift"}
 MANAGER = SOURCES / "APS/DeviceDataManager.swift"
 FETCHER = SOURCES / "APS/FetchGlucoseManager.swift"
 ACTIVE_READ = re.compile(r"\.\s*ensureCurrentPumpData\b")
@@ -56,13 +56,20 @@ def simulation_leak(path, text):
 
 
 def scoped_sensor_input(text):
-    """Only a successful post-storage admission may notify the device queue from this source."""
+    """Keep persistence spacing separate. Never notify before writes and admission succeed."""
     source = " ".join(code(text).split())
     clauses = (
+        "let newGlucose = overcalibrate(entries: glucose.filter { $0.sgv != nil })",
+        "var backfillSucceeded = true",
+        "try await glucoseStorage.backfillGlucose(backfillGlucose) } catch { backfillSucceeded = false",
+        "filteredByDate = newGlucose.filter { $0.dateString > syncDate }",
+        "filtered = glucoseStorage.filterTooFrequentGlucose(filteredByDate, at: syncDate)",
+        "if filtered.isNotEmpty {",
         "try await glucoseStorage.storeGlucose(filtered)",
-        "if let benchIntake,",
-        "let state = readiness(afterStorageFor: benchIntake.source)",
-        "if let ticket = TrioAdapt.BenchRuntime.shared.sample( benchIntake, value: value, measured: latest.dateString, "
+        "await applyGlucoseSmoothing(context: smoothingContext) } } if let benchIntake,",
+        r"let latest = TrioAdapt.BenchReading(newGlucose, after: syncDate, time: \.dateString, glucose: \.sgv)",
+        "let state = backfillSucceeded ? readiness(afterStorageFor: benchIntake.source) : .unavailable",
+        "if let ticket = TrioAdapt.BenchRuntime.shared.sample( benchIntake, value: latest.value, measured: latest.measured, "
         "readiness: state ) { deviceDataManager.refreshForBench(ticket) }",
         "case .simulator: return cgmGlucoseSourceType == .simulator && glucoseSource is GlucoseSimulatorSource",
         "case .plugin: guard cgmGlucoseSourceType == .plugin, let plugin = glucoseSource as? PluginSource,",
@@ -73,7 +80,11 @@ def scoped_sensor_input(text):
         _, found, body = body.partition(clause)
         if not found:
             return False
-    return source.count("deviceDataManager.refreshForBench(") == 1 and source.count("BenchRuntime.shared.sample(") == 1
+    return (source.count("deviceDataManager.refreshForBench(") == 1
+            and source.count("BenchRuntime.shared.sample(") == 1
+            and source.count("TrioAdapt.BenchReading(") == 1
+            and source.count("backfillSucceeded = true") == 1
+            and "guard filtered.isNotEmpty" not in source)
 
 
 def scoped_status_read(text):

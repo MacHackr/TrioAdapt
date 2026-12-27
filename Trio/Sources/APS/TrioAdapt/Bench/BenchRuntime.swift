@@ -66,7 +66,7 @@ extension TrioAdapt {
 
         /// An old storage completion must not start a query or stop a later connection.
         func sample(
-            _ token: BenchLink.Intake, value: Int, measured: Date, readiness: BenchReadiness = .ready
+            _ token: BenchLink.Intake, value: Int?, measured: Date, readiness: BenchReadiness = .ready
         ) -> BenchLink.Probe? {
             update { session, now in
                 guard session.receive(token, value: value, measured: measured, now: now, readiness: readiness) else { return nil }

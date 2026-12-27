@@ -179,7 +179,7 @@ extension TrioAdapt {
         /// A 1-minute CGM may send extra samples. Only one sample per logical 5-minute
         /// interval is admitted. Jitter is bounded relative to the first sample, so it cannot drift.
         @discardableResult mutating func receive(
-            _ token: Intake, value: Int, measured: Date, now: Date, readiness: BenchReadiness = .ready
+            _ token: Intake, value: Int?, measured: Date, now: Date, readiness: BenchReadiness = .ready
         ) -> Bool {
             guard status.active, token.epoch == epoch else { return false }
             expire(at: now)
@@ -191,7 +191,7 @@ extension TrioAdapt {
                 status.ignored += 1
                 return false
             }
-            guard now.timeIntervalSince(measured) <= Self.maxAge, (39 ... 400).contains(value) else {
+            guard let value, now.timeIntervalSince(measured) <= Self.maxAge, (39 ... 400).contains(value) else {
                 return rejectSample(.sensor)
             }
             if let anchor {
