@@ -197,3 +197,18 @@ einen Anstieg von 140 Minuten bei. Beide Startlagen benutzen
 dieselben vier Profile und dieselben äußeren Reize.
 
 [Gruppen](offset-trio-groups.csv) · [Fälle](offset-trio-cases.csv) · [Prüfbeleg](offset-trio.json)
+
+## TA‑11 · Modellbereiche in beiden Ausgangslagen
+
+Für die 80 Originalverläufe sind die acht zugehörigen
+[Plasmapakete](../../../Trio/Resources/TrioAdaptPlasma) geprüft.
+Bei dauerhaftem Rückgang und täglicher Kontrolle sind von 69.120
+Minuten über die acht Verläufe des ursprünglichen Trio 1.105
+**gleichzeitig** im Sensor und im Modellplasma unter 70 mg/dl.
+375 weitere Minuten zählen nur im Sensor, 545 nur im Modell.
+Unter 54 sind es 185 gemeinsame, 115 nur im Sensor und 35 nur
+im Modell. Die Richtung der Abweichung hängt somit von der
+betrachteten Grenze ab. Die Modellbereiche werden der App erst
+für die nachträgliche Auswertung zur Verfügung gestellt.
+
+[Minuten pro Fall](offset-plasma.csv) · [Prüfsummen](offset-plasma.json)

@@ -5514,3 +5514,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die reguläre TA‑11-Auswertung und der zweite Lauf stimmen in allen acht Dateien überein. Das vorab bestimmte Verfahren erreicht zusammen 8/14 Punktschätzer und 5/14 Intervallbedingungen, je Startlage getrennt 10/14 und 8/14 Punkte.
 - Beim dauerhaften Rückgang bleibt es trotz schnellerer Faktorreaktion bei 10 gegen 10 Änderungen. Mit täglicher Prüfung −0,615 Punkte Zielzeit und +0,253 unter 70. Bei Anstieg dagegen 5 gegen 8 Änderungen und +3,479 Punkte Zielzeit, aber +0,065 unter 70. Nach einem eintägigen Rückgang folgen 9 statt 6 Änderungen über sechs Tage. Die vier weiteren Paarungen sind Zusatzvergleiche.
+
+## 2026-12-27 17:32 · 490 · TA‑11 · Modellbereiche in beiden Ausgangslagen
+
+- Die 80 Originalkurven zweimal geprüft, zuerst gegen die Rohverläufe und dann anhand der archivierten Sensor- und Plasmapakete. Bei Rückgang und täglicher Prüfung für Trio 375 / 545 Minuten unter 70 ausschließlich im Sensor / Modellplasma. Unter 54 sind es 115 / 35 Minuten.
