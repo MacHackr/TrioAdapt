@@ -191,3 +191,18 @@ jeder Gruppe waren 8.624 Aufrufe für 23.040 Zeitpunkte erforderlich.
 Alle 73 Eingabedateien des ursprünglichen Algorithmuspakets wurden
 geprüft. Die zusätzlichen unabhängigen Einzelläufe innerhalb der
 Gruppe 401–404 gehören zur späteren Abschlussprüfung.
+
+### Abschluss der Originalrechnung
+
+[Alle 80 Verläufe](offset-trio.csv) bilden vier virtuelle Profile mit
+je zwei entgegengesetzten Startabweichungen, fünf Ereignissen und
+zwei Prüfregeln ab. Die Berechnung umfasst 184.320 Fünf-Minuten-Schritte.
+Für identische Vorgeschichten konnten 87.134 wiederholte Aufrufe
+entfallen. 97.186 Aufrufe blieben erforderlich.
+
+Die zusätzliche direkte Rechnung für 401/9301 bei Anstieg mit
+festem Profil und 404/9302 bei Abfall mit täglicher Prüfung stimmt in
+allen 682.352 Byte mit den neu zusammengesetzten Verläufen überein.
+Die acht App-Pakete enthalten je zehn Sensorverläufe.
+[Rechenbeleg und Stichproben](offset-trio-history.json) ·
+[Rückkehr nach einem eintägigen Wechsel](offset-trio-recovery.csv).
