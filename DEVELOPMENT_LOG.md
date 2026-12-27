@@ -4570,3 +4570,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   131b7a852bd739d7a89f82cf284b9496a5d576acc5848b7b56e08179a967419c.
   Die Referenz mit optionaler logarithmischer Einstellung
   wird erst nach Abschluss als Gruppe ausgewertet.
+
+## 2026-12-27 10:43 · 329 · TA‑20 · Preis einer unbekannten Dauer vorab festgehalten
+
+- Die ersten 24 Stunden eines dauerhaften und eines eintägigen
+  Wechsels sind beobachtungsseitig gleich. TA‑20 prüft, wie oft
+  die getrennt optimalen Terminpläne an der ersten Grenze
+  unvereinbar sind. Vor der ersten Kopplung der Terminpläne
+  sind Paare, Ziele, drei Informationsstände, Zeugen und Prüfung
+  anhand aller 1.024 geordneten Planpaare festgelegt.
+- Nur die fünf vorhandenen Termine eines festgehaltenen Reglers.
+  Spätere freie Termine liefern eine optimistische Untergrenze.
+  Frühere Einzelbefunde sind bekannt, daher explorativ. Nächster
+  Schritt ist die Implementierung mit unabhängiger Gegenrechnung.
+- Remotevergleich um 10:40 UTC. Hauptzweig und Referenz bleiben
+  auf 3491b2b12894cabc5701f9b036be00e25c685485. GitHub meldet
+  für das Repository weiterhin keinen Actions-Lauf.

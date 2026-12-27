@@ -330,3 +330,16 @@ If access fails, preserve the commit locally and report the failure.
 - The fraction of reweightings meeting all criteria measures
   sensitivity within this finite set. Do not present it as a
   clinical probability, significance or an adjusted joint interval.
+
+## TA-20 first review
+
+- Read `Research/Study/FIRST_REVIEW.md`. This is a retrospective
+  information bound for the five existing examination dates of
+  each fixed controller. Pair sustained and temporary disturbances
+  using the same subject and seed. Require the TA-12 schedule
+  certificates and TA-13 first decision identities.
+- Preserve the two individual glucose constraints, missing minima
+  and all zero-edit targets. Verify the common first choice and
+  common whole calendar against explicit ordered pairs. Separate
+  own daily targets from daily original Trio. A shared first
+  choice is necessary, never sufficient for a deployable policy.
