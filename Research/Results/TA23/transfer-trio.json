@@ -1,0 +1,17 @@
+{
+  "arm": "adapt",
+  "default": "12_3_73_2",
+  "inputs": {
+    "TA03/transfer-adapt-ablation.csv": "16eeed42aa20305f391479b6e7a44b7ae7af356f36cc8483385b295d25da92ca",
+    "TA03/transfer-trio.csv": "837ab2740fe11efd5de4982e0ea3bb1fcb9a9133a8b5f60076a0c6b6d4ecd66f"
+  },
+  "outputs": {
+    "transfer-trio-cases.csv": "73bc3e897919f2a63ba81c8310a992a4173b3d28617a8f9f29318a6f8a41b2e5",
+    "transfer-trio-groups.csv": "c3c5c98ceb5ac9d15071822669643159699b58c6969c9da08f2c0461eab470ce",
+    "transfer-trio-joint.csv": "d3530d5a1c984028cc2d9da521bcf4625e0885094dd9a804e7209bcafb41a651"
+  },
+  "pairs": 80,
+  "plan": "transfer",
+  "reference": "trio",
+  "rules": 81
+}

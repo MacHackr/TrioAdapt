@@ -200,3 +200,25 @@ auf die gesonderten Reizfolgen 6101 und 6102.
 
 [Kontrollsummen](check-settings-trio-groups.csv) ·
 [Nachweis](check-settings-trio.json)
+
+## Zweites Modell · Die Richtung entscheidet
+
+Für alle 81 benachbarten Prüfregeln liegt der erste Entwurf beim
+Anstieg um mindestens eine und höchstens vier Änderungen unter dem
+Original. Bei Rückgang liegt er durchgehend um drei bis vier
+Änderungen darüber. Für keine der 81 Regeln ist eine gleichzeitige
+Ersparnis in beiden Richtungen möglich. Das gilt auch für die
+acht Abwandlungen, die nur einen Parameter ändern.
+
+Bei eintägigem Anstieg ist eine Ersparnis 63-mal ausgeschlossen
+und 18-mal unbestimmt. Beim eintägigen Rückgang liegt der erste
+Entwurf immer mindestens eine Änderung darüber. Bei konstantem
+Bedarf gibt es dagegen für 27 Regeln eine gesicherte Ersparnis.
+Die Grenzen gelten für die jeweils 16 betrachteten Fälle.
+Nach einer von der Aufzeichnung abweichenden Entscheidung bleibt
+die weitere Entwicklung offen.
+
+[Einzelfälle](transfer-trio-cases.csv) ·
+[Szenarien](transfer-trio-groups.csv) ·
+[Beide Richtungen](transfer-trio-joint.csv) ·
+[Nachweis](transfer-trio.json)

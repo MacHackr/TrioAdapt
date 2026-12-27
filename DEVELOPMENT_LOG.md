@@ -6026,3 +6026,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 480 Simulationen und 1.452.664 Prognosen überprüft. Die Vergleiche beider Varianten mit der unveränderten Referenz liegen vollständig vor.
 - Das lernende Verfahren unterschreitet die Zielzeit bei beiden dauerhaften Änderungen mit und ohne Nachstellen. Die Zeit unter 70 steigt in allen vier Feldern. Bei Rückgang unter täglicher Prüfung entstehen 57 zusätzliche simulierte Rettungen.
+
+## 2026-12-27 22:22 · 589 · TA‑23 · Zweites Modell · Die Richtung entscheidet
+
+- 6.480 Kombinationen aus 80 Verläufen und 81 Prüfregeln je Vergleich zweimal ausgewertet. Das Vorzeichen der Ersparnis wechselt bei allen Regeln zwischen anhaltendem Anstieg und Rückgang.
+- Es besteht keine Unbestimmtheit für den gemeinsamen Test beider Richtungen. Auch beim kurzen Rückgang sind zusätzliche Änderungen unvermeidlich. Die Grenzen betreffen ausschließlich die Zahl der Änderungen.
