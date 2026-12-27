@@ -5575,3 +5575,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:39 · 504 · TA‑10c · Alternative Tagesregeln mit beiden Wechselfiltern gegen Trio
 
 - Sechs Vergleichsausgaben und beide Eingangsbelege bestätigt. Bei strengerer Regel und Anstieg 8/7 Änderungen für beide Varianten. Beim Rückgang 6/9 bzw. 5/9 und bei großzügigerer Regel jeweils 1/4. Die niedrigen Zeiten sinken bei Rückgang zugleich mit der Zielzeit.
+
+## 2026-12-27 17:39 · 505 · TA‑11 · Frühzeitige Reaktion trotz unauffälligem Faktor
+
+- 40 Originalkurven, 192 gepaarte Tage und fünf Tabellen geprüft. Beim Anstieg des Modellbedarfs haben sechs von acht Originalfällen früh die entsprechende Mengenreaktion ohne vergleichbare Faktorreaktion. Beim Rückgang unterscheidet sich die mittlere Abweichung der virtuellen Tagesmenge am ersten Tag um nur 0,04 Prozentpunkte.

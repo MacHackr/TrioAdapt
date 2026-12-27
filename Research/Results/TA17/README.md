@@ -222,3 +222,30 @@ eine andere zeitliche Verteilung und Unterschiede der
 [Paarmessungen](Measurements/validation-trio.csv) ·
 [Zusammenfassung](Analysis/validation-trio-summary.csv) ·
 [Beiträge](Analysis/validation-trio-contributions.csv)
+
+## TA‑11 · Frühzeitige Reaktion trotz unauffälligem Faktor
+
+Bei unveränderten Profileinstellungen vergleichen wir jedes
+Verfahren mit seinem eigenen Verlauf ohne Störung. Dieser
+Faktorvergleich zur selben Zeit ist vom
+[Vortagsvergleich](../TA16/README.md) zu unterscheiden.
+
+| Fall | Faktorsignal bis 24 h | Relative Änderung der Tagesmenge ab 12,5 % | Nur Mengenreaktion |
+|---|---:|---:|---:|
+| Anstieg · Wechselfilter | 5 / 8 | 8 / 8 | 3 / 8 |
+| Anstieg · Trio | 1 / 8 | 7 / 8 | 6 / 8 |
+| Rückgang · Wechselfilter | 6 / 8 | 7 / 8 | 1 / 8 |
+| Rückgang · Trio | 3 / 8 | 6 / 8 | 3 / 8 |
+
+Vier Modelle mit je zwei Startabweichungen. In der Bewegung der
+virtuellen Tagesmenge liegt nur **ein Fall** zwischen den
+Verfahren, in der Faktorreaktion sind es vier bzw. drei.
+Beim dauerhaften Rückgang beträgt die Abweichung der
+Tagesmenge vom ungestörten Vergleich am ersten Tag im Mittel
+−17,72 % mit Wechselfilter und −17,68 % mit Trio. Nach einem
+eintägigen Rückgang sind es am zweiten Tag −2,32 % und −0,28 %.
+Diese relativen Größen beschreiben die Simulation.
+
+[Messungen](Measurements/offset-trio.csv) ·
+[Vergleiche](Analysis/offset-trio-summary.csv) ·
+[Beiträge](Analysis/offset-trio-contributions.csv)

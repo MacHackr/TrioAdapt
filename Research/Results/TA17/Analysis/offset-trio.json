@@ -1,0 +1,61 @@
+{
+  "arms": [
+    "trio"
+  ],
+  "inputs": {
+    "ACTUATION.md": "639278b26dbddb891a2e0ea3e7f5e81d775e7601e8ea6c7e4ef554feaa3d2d47",
+    "actuation_analysis.py": "261a22b2b272bda8484b359968b843d53708a3368435af56f75d1941804d5ef6",
+    "actuation_measure.py": "372f61bb336c1caf05943574117a754fd134aa66904b0b4fc794b656afab75e3",
+    "actuation_tables.py": "1ca2eaaf28711660a9c583fa96fd69b532225eec0e18338942a048da08fb8a45",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_tables.py": "f5a55a3c9c6e31d7e1cc221c60398ed2b0c11d43e1690ce44b929f456e5f3f26",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "05174db51201d04d8bbc250fca38c2d7bc20270996815675e061b9113b6029f8",
+    "trio": "3abf7159543fb7f44bef5eb1aa67d09346298e75ec6a96f41ba91031a76f07ed"
+  },
+  "outputs": {
+    "offset-trio-contributions.csv": "e63533406495b7d781327d5f2b93d9d415f5f4f6ed3f65333bbd13446d684156",
+    "offset-trio-daily.csv": "a0f99a7651f8c291e567682541d5ab686023f4fe930305e7520af63d97938ded",
+    "offset-trio-effects.csv": "360d3d8eefb16d2eaa3f33b271606e29f3fe612f00c888a50eae7de7cb4489db",
+    "offset-trio-profiles.csv": "13cbf9024452a6c1216dd7433b0d7314f0f9cc61bbb1b431f848b2b801295784",
+    "offset-trio-summary.csv": "4873fc5e5e761b361bafc95c580e2744af74d4f906e4fb695d6522c8e6d9ee0f"
+  },
+  "pairs": [
+    [
+      "adapt",
+      "trio"
+    ],
+    [
+      "ablation",
+      "trio"
+    ],
+    [
+      "combined",
+      "trio"
+    ],
+    [
+      "memory",
+      "trio"
+    ],
+    [
+      "regime",
+      "trio"
+    ],
+    [
+      "regimeMemory",
+      "trio"
+    ]
+  ],
+  "plan": "offset",
+  "rows": {
+    "contributions": 432,
+    "daily": 72,
+    "effects": 72,
+    "profiles": 48,
+    "summary": 12
+  },
+  "stage": "trio"
+}
