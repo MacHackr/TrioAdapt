@@ -2912,3 +2912,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Exportbestandteile, falsche Gruppen, fehlende Fälle und veränderte
   Verläufe geprüft. Technische Verarbeitung jeweils erst nach dem
   vollständigen Vorliegen einer Gruppe und Verfahrensstufe.
+
+## 2026-12-27 05:29 · 209 · TA‑10c · Hovorka-Übertragung der beiden Verfahren
+
+- 320 neue Verläufe auf 101–108 mit 320 früheren
+  bytegleichen Kontrollen. Alle zwölf Ausgabedateien
+  gegen ihre Prüfsummen kontrolliert.
+- Bei sinkendem Bedarf ein zusätzlicher Treffer nach 24 Stunden,
+  gleichzeitig eine um 2,46 Stunden längere mittlere
+  Reaktionszeit als bei der früheren Kombination. Keine
+  falsche Verschiebung im konstanten Szenario.
+- Unter der täglichen Prüfung reduziert die Gedächtnisregel
+  im neuen Filter 20 auf 14 Eingriffe bei sinkendem Bedarf.
+  TA-07 kommt hier mit zehn aus. Sämtliche Paarungen und beide
+  Nachfenster separat dokumentiert.

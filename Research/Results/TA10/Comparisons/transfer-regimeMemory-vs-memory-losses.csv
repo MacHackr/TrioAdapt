@@ -1,0 +1,15 @@
+plan,left_arm,right_arm,scenario,policy,option,n_pairs,n_subjects,window,scheduled,left_edits,left_rescues,right_edits,right_rescues,tir_worse,tbr70_worse,tbr54_worse,plasma_tir_worse,plasma_tbr70_worse,plasma_tbr54_worse,any_worse,listed
+transfer,regimeMemory,memory,up,fixed,nominal,16,8,full,0,0,5,0,3,3,2,0,4,2,0,5,102/8102 106/8101 107/8101 107/8102 108/8102
+transfer,regimeMemory,memory,up,standard,nominal,16,8,full,80,10,7,11,5,5,5,0,5,2,0,7,102/8101 102/8102 104/8102 106/8101 107/8101 107/8102 108/8102
+transfer,regimeMemory,memory,down,fixed,nominal,16,8,full,0,0,46,0,41,10,6,6,12,8,2,15,101/8101 101/8102 102/8101 102/8102 103/8101 103/8102 104/8101 104/8102 105/8101 105/8102 106/8101 106/8102 107/8101 107/8102 108/8102
+transfer,regimeMemory,memory,down,standard,nominal,16,8,full,80,14,50,10,42,9,7,4,9,8,2,12,101/8101 101/8102 102/8101 104/8101 104/8102 105/8101 105/8102 106/8101 106/8102 107/8101 107/8102 108/8102
+transfer,regimeMemory,memory,pulseUp,fixed,nominal,16,8,full,0,0,12,0,8,5,3,1,7,3,0,8,101/8101 102/8101 102/8102 104/8101 106/8101 106/8102 107/8101 107/8102
+transfer,regimeMemory,memory,pulseUp,fixed,nominal,16,8,post,0,0,3,0,3,5,1,0,5,1,0,6,101/8101 102/8101 102/8102 107/8102 108/8101 108/8102
+transfer,regimeMemory,memory,pulseUp,standard,nominal,16,8,full,80,8,16,9,17,6,2,0,6,2,0,8,101/8101 102/8102 104/8101 104/8102 106/8101 106/8102 107/8101 107/8102
+transfer,regimeMemory,memory,pulseUp,standard,nominal,16,8,post,16,4,6,5,8,3,1,0,5,1,0,6,101/8101 102/8101 102/8102 107/8102 108/8101 108/8102
+transfer,regimeMemory,memory,pulseDown,fixed,nominal,16,8,full,0,0,35,0,21,11,9,5,12,10,2,13,101/8101 101/8102 102/8101 102/8102 103/8101 104/8101 104/8102 105/8101 106/8101 107/8101 107/8102 108/8101 108/8102
+transfer,regimeMemory,memory,pulseDown,fixed,nominal,16,8,post,0,0,1,0,1,10,0,0,9,0,0,11,101/8101 101/8102 102/8101 104/8101 104/8102 105/8101 105/8102 106/8101 107/8101 108/8101 108/8102
+transfer,regimeMemory,memory,pulseDown,standard,nominal,16,8,full,80,14,33,12,24,9,9,6,7,10,2,13,101/8101 101/8102 102/8101 102/8102 103/8101 104/8101 104/8102 105/8101 106/8101 107/8101 107/8102 108/8101 108/8102
+transfer,regimeMemory,memory,pulseDown,standard,nominal,16,8,post,16,10,3,6,3,6,1,1,7,1,0,8,101/8101 102/8101 104/8102 105/8101 106/8101 107/8102 108/8101 108/8102
+transfer,regimeMemory,memory,stable,fixed,nominal,16,8,full,0,0,8,0,7,4,2,1,4,2,0,4,104/8102 106/8101 107/8101 107/8102
+transfer,regimeMemory,memory,stable,standard,nominal,16,8,full,80,7,11,6,13,4,3,1,4,3,0,5,102/8102 104/8102 106/8101 107/8101 107/8102

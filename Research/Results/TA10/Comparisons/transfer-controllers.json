@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394",
+    "transfer.json": "3797124bd90cf6564e0d4fbd714715b2032d428703ccd7968437b6d116956a1b"
+  },
+  "outputs": {
+    "transfer-regime-vs-combined-losses.csv": "8a05effdab083cff87349632113aae59cb2f8def7a05d24828a87c7af72bc354",
+    "transfer-regime-vs-combined.csv": "63a5a2db71b569413084e06349eafbfef66f30328498e3dc81d8ecfb0376dd99",
+    "transfer-regime-vs-combined.json": "55e009f32d3f0077c0323d24f39461bb3b66ebaf6233a5fda8819906242b30a1",
+    "transfer-regimeMemory-vs-memory-losses.csv": "aef2c22f175e16c4bc833d17254a463225e8f64816c64b90797bff3dbf65b9ca",
+    "transfer-regimeMemory-vs-memory.csv": "43a3400dc6b6101a601c05225493d8c802bfea63c873d1eebfa70a32ca65d69d",
+    "transfer-regimeMemory-vs-memory.json": "6686f1858ea5bc4f351b25edad61fa2293629dd6c1a138cd5c36ffe878aad33d",
+    "transfer-regimeMemory-vs-regime-losses.csv": "57857e8d2569e464d07a68e02f674f665d2bdfef7171784fb80f31dec0b23c22",
+    "transfer-regimeMemory-vs-regime.csv": "acb2956649318cff76062e8f4181d552f5c11e668c0154e9c06ecf494d1fd156",
+    "transfer-regimeMemory-vs-regime.json": "47131073778f8914105c9e3f6231fb35bd85aeaaba074be5aef142787dbf806c"
+  },
+  "plan": "transfer",
+  "scope": "controllers",
+  "source_sha256": "69b2405b720be4bfdef66b87f7de48176dcbb120edc9d29120772f943b483caf"
+}

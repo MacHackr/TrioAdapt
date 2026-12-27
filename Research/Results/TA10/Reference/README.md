@@ -68,3 +68,45 @@ geringerem Bedarf und festem Profil weniger Tiefs unter 70
 Die Eingriffe mit täglicher Prüfung bleiben in beiden Richtungen
 gleich. [Alle Einzeleffekte des Filtervergleichs](../Comparisons/primary-regime-vs-combined.csv) ·
 [Betroffene Fälle](../Comparisons/primary-regime-vs-combined-losses.csv).
+
+## Hovorka · Übertragung auf 101–108
+
+[320 neue Verläufe](transfer.csv) · [640 Prüfbelege](transfer-verification.csv) ·
+[Nachfenster](transfer-recovery.csv) · [Herkunft](transfer.json)
+
+Bei Anstieg reagiert der Wechselfilter in 7 von 16 Fällen
+innerhalb von 24 Stunden, die frühere Kombination in 12. Nach
+48 Stunden sind es jeweils 14, am Ende jeweils 16. Die
+mittlere Reaktionszeit beträgt 31,83 gegen 24,31 Stunden.
+Bei Abfall erreicht der Filter einen zusätzlichen Treffer bis
+Stunde 24 (16 gegen 15). Im Mittel über alle Endzeiten ist er
+trotzdem langsamer (16,02 gegen 13,56 Stunden). Bei unverändertem
+Bedarf gibt es keine falsche Verschiebung gegenüber zwei zuvor.
+
+| Dauerhafter Bedarf | Profil | Δ TIR | Δ unter 70 | Δ unter 54 | Eingriffe neu / bisher | Rettungen neu / bisher |
+|---|---|---:|---:|---:|---:|---:|
+| höher | fest | +0,532 | +0,065 | 0 | 0 / 0 | 6 / 3 |
+| höher | täglich geprüft | +0,383 | +0,112 | +0,004 | 10 / 10 | 10 / 5 |
+| niedriger | fest | −0,380 | +0,148 | +0,033 | 0 / 0 | 113 / 107 |
+| niedriger | täglich geprüft | −0,463 | −0,014 | +0,061 | 20 / 19 | 84 / 89 |
+
+Nach einem Tag Mehrbedarf beträgt die begrenzte Rückkehrzeit
+12,03 gegen 19,63 Stunden, nach einem Tag Minderbedarf 27,02
+gegen 22,56 Stunden. Beide Intervalle der Differenzen umfassen
+null. Beim Tagesanstieg kehrt das Signal zwar früher zurück,
+die Zeit unter 70 am ersten Tag danach nimmt aber im Mittel
+um 0,130 Punkte zu.
+
+Beim [Wechselfilter gegen die Kombination](../Comparisons/transfer-regime-vs-combined.json)
+sind 4 von 14 Bedingungen erfüllt. Das
+[Gedächtnis innerhalb des Wechselfilters](../Comparisons/transfer-regimeMemory-vs-regime.json)
+erreicht 11 von 14. Bei geringerem Bedarf sinkt die Zeit
+unter 70 mit festem Profil um 1,682 Punkte. Es gibt 46
+gegenüber 113 Rettungen. Mit der täglichen Prüfregel sinken
+die Eingriffe von 20 auf 14. Vergleicht man das neue Verfahren
+hingegen mit der [früheren Gedächtnisregel](../Comparisons/transfer-regimeMemory-vs-memory.json),
+sind es bei geringerem Bedarf 14 gegenüber 10 Eingriffen und
+50 gegenüber 42 Rettungen mit täglicher Prüfung. In dieser
+Paarung bleiben nur 5 von 14 Bedingungen erfüllt.
+[Effekte](../Comparisons/transfer-regime-vs-combined.csv) ·
+[Einzelverluste](../Comparisons/transfer-regime-vs-combined-losses.csv).

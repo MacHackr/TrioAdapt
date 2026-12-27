@@ -1,0 +1,15 @@
+plan,left_arm,right_arm,scenario,policy,option,n_pairs,n_subjects,window,scheduled,left_edits,left_rescues,right_edits,right_rescues,tir_worse,tbr70_worse,tbr54_worse,plasma_tir_worse,plasma_tbr70_worse,plasma_tbr54_worse,any_worse,listed
+transfer,regime,combined,up,fixed,nominal,16,8,full,0,0,6,0,3,3,2,0,5,2,0,5,102/8102 106/8101 107/8101 107/8102 108/8102
+transfer,regime,combined,up,standard,nominal,16,8,full,80,10,10,10,5,5,5,1,5,1,0,7,102/8101 102/8102 104/8102 106/8101 107/8101 107/8102 108/8102
+transfer,regime,combined,down,fixed,nominal,16,8,full,0,0,113,0,107,10,7,7,11,10,3,13,101/8101 101/8102 102/8101 102/8102 103/8101 103/8102 104/8101 104/8102 105/8101 105/8102 107/8101 107/8102 108/8102
+transfer,regime,combined,down,standard,nominal,16,8,full,80,20,84,19,89,8,8,5,10,7,3,12,101/8101 101/8102 102/8102 103/8101 103/8102 104/8101 104/8102 105/8101 105/8102 107/8101 107/8102 108/8102
+transfer,regime,combined,pulseUp,fixed,nominal,16,8,full,0,0,19,0,13,5,4,1,6,2,0,9,101/8101 102/8101 102/8102 104/8101 104/8102 106/8101 106/8102 107/8101 107/8102
+transfer,regime,combined,pulseUp,fixed,nominal,16,8,post,0,0,3,0,3,5,1,0,5,0,0,6,101/8101 102/8101 102/8102 107/8102 108/8101 108/8102
+transfer,regime,combined,pulseUp,standard,nominal,16,8,full,80,9,28,10,29,6,4,2,7,3,1,8,101/8101 102/8102 104/8101 104/8102 106/8101 106/8102 107/8101 107/8102
+transfer,regime,combined,pulseUp,standard,nominal,16,8,post,16,4,8,5,9,4,1,1,5,2,1,6,101/8101 102/8101 102/8102 107/8102 108/8101 108/8102
+transfer,regime,combined,pulseDown,fixed,nominal,16,8,full,0,0,50,0,37,13,9,7,13,11,2,14,101/8101 101/8102 102/8101 102/8102 103/8101 104/8101 104/8102 105/8101 105/8102 106/8101 107/8101 107/8102 108/8101 108/8102
+transfer,regime,combined,pulseDown,fixed,nominal,16,8,post,0,0,1,0,1,10,1,0,10,1,0,11,101/8101 101/8102 102/8101 104/8101 104/8102 105/8101 106/8101 107/8101 107/8102 108/8101 108/8102
+transfer,regime,combined,pulseDown,standard,nominal,16,8,full,80,18,45,15,37,9,8,7,9,11,2,14,101/8101 101/8102 102/8101 102/8102 103/8101 104/8101 104/8102 105/8101 105/8102 106/8101 107/8101 107/8102 108/8101 108/8102
+transfer,regime,combined,pulseDown,standard,nominal,16,8,post,16,12,3,8,3,5,1,0,7,1,0,8,101/8101 102/8101 104/8102 105/8101 106/8101 107/8102 108/8101 108/8102
+transfer,regime,combined,stable,fixed,nominal,16,8,full,0,0,14,0,12,5,3,1,5,3,1,7,101/8101 101/8102 102/8102 104/8102 106/8101 107/8101 107/8102
+transfer,regime,combined,stable,standard,nominal,16,8,full,80,7,16,9,16,4,3,0,5,3,1,7,101/8101 101/8102 102/8102 104/8102 106/8101 107/8101 107/8102
