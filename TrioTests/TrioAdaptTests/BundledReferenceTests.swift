@@ -43,7 +43,12 @@ import Testing
 
     @Test("A plausible time alone is insufficient to authenticate an edit") func rejectChangedDecision() throws {
         let files = try resources()
-        let url = try #require(files.first)
+        // The lexicographically first file can be profile 10 or a different study.
+        // Bind the deliberate edit mismatch to the exact replay used in the assertion.
+        let replay = TA.Replay()
+        let url = try #require(files.first { $0.deletingPathExtension().lastPathComponent == replay.resourceName })
+        let original = try replay.readPack(Data(contentsOf: url))
+        try #require(original != nil)
         let raw = try JSONSerialization.jsonObject(with: Data(contentsOf: url))
         var pack = try #require(raw as? [String: Any])
         var cases = try #require(pack["cases"] as? [String: [String: Any]])
@@ -51,6 +56,6 @@ import Testing
         cases["up-standard"]?["edits"] = edits.isEmpty ? [TA.day] : [Int]()
         pack["cases"] = cases
         let changed = try JSONSerialization.data(withJSONObject: pack)
-        #expect(throws: TA.Replay.Failure.invalidSample) { try TA.Replay().readPack(changed) }
+        #expect(throws: TA.Replay.Failure.invalidSample) { try replay.readPack(changed) }
     }
 }

@@ -289,7 +289,7 @@ App nutzt die bisherige Home-Navigation. Der mittlere Tab **Prüfstand**
 ersetzt in diesem Branch den Behandlungsknopf. In den übrigen Tabs weist
 ein Banner auf den experimentellen Modus hin und führt zum Prüfstand zurück.
 
-1. Im **Modellvergleich** einen Fall auswählen. Bei festem Profil bleibt
+1. Im Bereich **Einzelfall** einen Versuch auswählen. Bei festem Profil bleibt
    die modellierte Eingriffsregel ausgeschaltet. Die Werte gehören zu
    genau einem virtuellen Profil und Startwert. Die Kohortenauswertung
    liegt in `Research/Results`.
@@ -302,16 +302,73 @@ ein Banner auf den experimentellen Modus hin und führt zum Prüfstand zurück.
    gespeicherte Daten und berichtet Abweichungen zur lokalen Berechnung.
    Der Rechenauftrag wird beim Verlassen der Ansicht oder Gang in den
    Hintergrund abgebrochen. Kein Auftrag gelangt an ein Gerät.
-4. Der getrennte **Gerätetest** zeigt nach Bestätigung der physischen
+4. Unter **Gruppe** einen vollständigen Plan gegen Trio 1.1.0
+   berechnen. Ergebnisse untersuchen und einzelne Paare öffnen.
+5. Der getrennte Bereich **Geräte** zeigt nach Bestätigung der physischen
    Trennung die bereits vorhandenen Einstellungsansichten für CGM und
    Pumpe. Auf einem Testgerät zuerst die Simulatoren prüfen. Wenn eine
    Komponente fehlt oder Übergangszustände meldet, bleibt der Start
    gesperrt. Kein automatischer Wiederanlauf. Die Ansichten der Treiber
    können eigene Befehle enthalten und liegen außerhalb der App-Sperre.
 
+### Eine Modellgruppe in der App berechnen
+
+Im Bereich **Gruppe** sind die Verfahren fest zugeordnet.
+Bei TA‑01 und TA‑03 rechnet der erste Entwurf, bei TA‑04 die
+Kombination, bei TA‑07 das Mahlzeitengedächtnis und bei TA‑11
+der Wechselregler ohne Mahlzeitengedächtnis. Jede Ausführung
+umfasst fünf Szenarien mit festem und täglich geprüftem Profil.
+Die beiden Startabweichungen in TA‑11 verwenden dieselben Reize.
+
+1. **TA‑01 · simglucose** wählen und **320 Paare berechnen**
+   drücken. Die App prüft zuerst alle 32 mitgelieferten Pakete
+   einschließlich der zehn Fälle je Paket. Eine unvollständige
+   Gruppe kann keine Auswertung liefern. Die lernende Seite
+   rechnet danach mit einer eigenen virtuellen Welt pro Fall.
+   Sie hat keinen Zugriff auf die archivierten Antworten.
+2. Der Gruppenbericht zählt 14 Kriterien aus beiden dauerhaften
+   Änderungen. Bei TIR und den zwei niedrigen Bereichen zählt
+   Gleichstand. Die Änderungszahl muss dagegen strikt sinken.
+   Die Anzeige verwendet die ganzzahligen Messpunktzahlen bei
+   voller Abdeckung. Die Gruppen enthalten keine Messlücken.
+   Die [Unsicherheitsintervalle](Results/Analysis/README.md)
+   werden separat berechnet. Die Zahlen in der App geben die
+   Punktschätzungen wieder.
+3. Ein Kriterium antippen, um Verlauf, Regel und Messgröße
+   gemeinsam zu wählen. Für die zwei eintägigen Störungen oder
+   den konstanten Bedarf das Menü unter *Paare untersuchen*
+   verwenden. Die Auswahl eines einzelnen Profils wiederholt
+   die Anzeige nur mit seinen Startwerten. Der ursprüngliche
+   Gruppenbericht bleibt unverändert.
+4. **Faktorreaktion bis 24 h** für den dauerhaften Anstieg bei
+   festem Profil auswählen. In der dokumentierten Hauptgruppe
+   sind es 28 gegenüber 3 von 32. Die zusätzliche Zeile sollte
+   17 beidseitig erreichbare Fälle mit 15 gegenüber 3 Treffern
+   zeigen. Siehe [Faktorgrenzen](Results/TA16/README.md).
+5. Eine Zeile öffnet denselben Fall im Bereich **Einzelfall**
+   einschließlich Modellprofil, Startwert, Verfahren und Prüfregel.
+   Die ursprüngliche Archivkurve wird auch dann neu geladen, wenn
+   man diesen Einzelfall vorher lokal gegenprüfte.
+
+Die Berechnung läuft außerhalb der Bedienoberfläche und kann
+abgebrochen werden. Ein Wechsel der Modellgruppe, Verlassen
+der Gruppenansicht oder Hintergrundbetrieb unterbricht einen
+laufenden Auftrag. Bereits vollständig berechnete Gruppenzahlen
+bleiben an die aktuelle Ansicht gebunden. Es werden keine
+Zwischenstände exportiert oder an ein Gerät weitergegeben.
+
+Der optimierte Pakettest prüft ohne iOS-SDK die verfügbare
+vollständige Gruppe gegen die archivierten Studientabellen.
+Er verlangt mindestens die Hauptgruppe. Mit
+`TRIOADAPT_COMPLETE_GROUPS=1` sind alle fünf Gruppen erforderlich.
+
+```bash
+Research/swift.sh test -c release --filter CohortArchiveTests
+```
+
 ### Lokaler Selbsttest der Signalkette
 
-Im **Gerätetest** vor der Bestätigung **Signalkette lokal prüfen** wählen.
+Unter **Geräte** vor der Bestätigung **Signalkette lokal prüfen** wählen.
 Die Karte verwendet 16 getrennte Instanzen von `BenchLink` und virtuelle
 Zeitstempel. Sie enthält weder einen Gerätemanager noch eine Referenz
 auf die gemeinsame Sitzung. Die Ergebnisse verschwinden beim Wechsel
@@ -467,7 +524,7 @@ Auswertungstabellen.
 
 ### TA‑14 · Eine mögliche Änderung einmal auslassen
 
-Im Modellvergleich ist **Einmaliger Prüfaufschub** nur sichtbar,
+Im Bereich **Einzelfall** ist **Einmaliger Prüfaufschub** nur sichtbar,
 wenn das Programm den fest ausgewählten Regressionswert samt
 Schwelle enthält. In der ersten Erhebungsfassung fehlen beide.
 Ein Benutzer kann keine eigenen Koeffizienten eingeben. Die
@@ -531,7 +588,7 @@ für die aus den späteren Trainingsdaten erlernte Regel.
 
 ### TA‑15 · Beide Richtungen beim gleichen Fall prüfen
 
-Im **Modellvergleich** bei Anstieg, Abfall oder einem der
+Im Bereich **Einzelfall** bei Anstieg, Abfall oder einem der
 24-Stunden-Pulse **Beide Richtungen prüfen** wählen. Die Karte
 erscheint nur bei den für diesen Vergleich untersuchten Reglerpaaren
 mit der festen oder täglichen Prüfregel. Die Dauer der Störung,
@@ -710,7 +767,7 @@ den weiteren Modellverlauf verändern kann.
 
 ### Bedarfswechsel im virtuellen Vergleich
 
-Im bestehenden Tab **Prüfstand → Modellvergleich** das Verfahren
+Im bestehenden Tab **Prüfstand → Einzelfall** das Verfahren
 **Bedarfswechsel** oder **Bedarfswechsel mit Gedächtnis** wählen.
 Für den direkten Vergleich mit dem ursprünglichen Algorithmus unter
 **Vergleich** auf **Trio 1.1.0** umstellen. Beide neuen Verfahren
@@ -798,7 +855,7 @@ Entwurf, Kombination, Mahlzeitengedächtnis und die beiden
 Wechselfilter. Keine Gerätemessung und keine Bewertung einer
 Therapie.
 
-1. Im Modellvergleich **Erster Entwurf**, simglucose,
+1. Unter **Einzelfall** die Auswahl **Erster Entwurf**, simglucose,
    Profil 003, Serie 4101, dauerhaft +25 %, festes Profil
    auswählen. Warten, bis die Simulation abgeschlossen ist.
 2. Unter der Tageskurve **Gegenprobe berechnen** auswählen.

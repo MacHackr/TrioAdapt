@@ -42,6 +42,12 @@ extension TrioAdapt.Replay {
     }
 
     func readPack(_ data: Data) throws -> TrioAdapt.Readout? {
+        let cases = try validatedPack(data)
+        return cases["\(scenario.rawValue)-\(policy.rawValue)"]
+    }
+
+    /// Validate every member once before using a pack for a complete paired group.
+    func validatedPack(_ data: Data) throws -> [String: TrioAdapt.Readout] {
         guard procedure != .gaps else { throw Failure.invalidSample }
         let group = try JSONDecoder().decode(Pack.self, from: data)
         guard policy != .spaced || family == .validation, !isStress || policy == .fixed else { throw Failure.incomplete }
@@ -49,7 +55,6 @@ extension TrioAdapt.Replay {
               group.subject == subject, group.seed == seed,
               Set(group.cases.keys) == archivedKeys
         else { throw Failure.incomplete }
-        let result = group.cases["\(scenario.rawValue)-\(policy.rawValue)"]
         for (name, readout) in group.cases {
             try readout.validate()
             guard let suffix = name.split(separator: "-").last,
@@ -65,7 +70,7 @@ extension TrioAdapt.Replay {
             }
             _ = try readout.inspections(schedule)
         }
-        return result
+        return group.cases
     }
 
     enum Event: Sendable {

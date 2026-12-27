@@ -7,6 +7,40 @@ import UIKit
 /// In-process SwiftUI rendering of the actual comparison views. No UI automation,
 /// paired hardware, app screenshots or settings taken from a user.
 @MainActor @Suite("TrioAdapt · iPhone presentation", .serialized) struct BenchRenderingTests {
+    @Test("The native group report renders at narrow and regular widths with the bundled primary archives")  func groupCheck() throws {
+        // The layout fixture uses the same archived counts on both sides, so the two
+        // strict edit criteria are known to fail. The release suite checks real adaptation.
+        typealias Group = TrioAdapt.Cohort
+        var records: [Group.Pair] = []
+        var name = ""
+        var cases: [String: TrioAdapt.Readout] = [:]
+        for key in Group.keys(.primary) {
+            let trial = key.trial.referenceChoice
+            if name != trial.resourceName {
+                name = trial.resourceName
+                cases = try trial.validatedPack(Group.bundled(trial))
+            }
+            let result = try #require(cases["\(key.scenario.rawValue)-\(key.policy.rawValue)"])
+            let counts = try Group.Counts(result, key: key)
+            records.append(Group.Pair(key: key, learned: counts, original: counts))
+        }
+        let group = try Group(.primary, records: records)
+        #expect(group.checks().filter { $0.contrast.meets }.count == 12)
+        for width in [320, 393] {
+            let view = VStack {
+                AdaptCohortResult(group: group, open: { _ in })
+            }
+            .environment(\.dynamicTypeSize, width == 320 ? .accessibility1 : .large)
+            .environment(\.colorScheme, width == 320 ? .dark : .light)
+            .padding(.horizontal, 16)
+            .frame(width: CGFloat(width))
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            let image = try #require(renderer.uiImage)
+            #expect(image.size.width == CGFloat(width) && image.size.height > 700)
+        }
+    }
+
     @Test("The same appointment lead is displayed for both daily records") func certainty() throws {
         let trial = TrioAdapt.Replay(subject: 6, seed: 4102, scenario: .up, policy: .standard)
         let first = try trial.run(.adapt)

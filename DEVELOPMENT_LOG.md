@@ -4460,3 +4460,27 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Auch die beiden vorübergehenden Änderungen und die stabile
   Kontrolle sind dokumentiert. Die Prüfung aller 32 möglichen
   Terminpläne im Nachhinein bleibt eine andere Fragestellung.
+
+## 2026-12-27 10:22 · 320 · iPhone vergleicht vollständige Gruppen und öffnet Einzelfälle
+
+- Im mittleren Trio-Tab sind Einzelfall, Gruppe und Geräte
+  getrennt. Fünf feste Zuordnungen für 720 Fallpaare. Eine Gruppe
+  startet nach bewusster Auswahl und prüft zunächst alle Archive.
+  Pro Fall rechnet der neue Regler lokal. Bei Abbruch, falschem
+  Profil oder fehlenden Paketen gibt es keine Teilergebnisse.
+  Die Gruppenansicht merkt sich nur fertige Zähler im Speicher.
+- 14 Kriterien ohne Rundung, Profilwahl, Reihenfolge nach
+  Unterschied, beide niedrigen Bereiche, Rettungen, Reaktions-
+  und Rückkehrzeiten, Fehlreaktionen und erreichbare Skalen.
+  Das Öffnen eines Falls lädt die entsprechende Originalkurve.
+- Ein Test nahm nach Hinzufügen von Profil 010 alphabetisch
+  die falsche Datei. Nun wird explizit das untersuchte Paket
+  ausgewählt und vor der gezielten Änderung geprüft. Ein durch
+  die gleichzeitige Teständerung abgebrochener Build wurde
+  wiederholt. Zwölf Tests in drei Gruppen bestanden. Der neue
+  Teil für gemeinsame Faktorgrenzen und die vollständige
+  Reproduktion laufen mit den optimierten Pakettests.
+- 971 App-Quellen auf Befehlsgrenzen geprüft. Identität,
+  14 Hilfstests und 858 lokale Verweise bestanden. SwiftUI und
+  Rendertests geparst. Keine Ausführung im iOS-SDK. Später
+  TRIOADAPT_COMPLETE_GROUPS=1 nach allen fünf Originalgruppen.
