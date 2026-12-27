@@ -2006,3 +2006,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Vier neue iPhone-Datensätze für 007 aus den vollständigen
   Rohdaten erzeugt und alle 20 Dateien an der Tabelle geprüft.
   Die Teilmenge bleibt von der Vergleichsauswertung ausgeschlossen.
+
+## 2026-12-27 02:31 · 146 · TA‑03 · Getrennte Nachweise vor Messung und Abschluss
+
+- Die Vorprüfung bindet ein frisches Archiv der Vergleichsrevision,
+  sämtliche Eingabeprogramme und die Hashwerte der 320 Wiederholungen
+  an die Binärdatei. Erst alle 40 identischen Kontrollen zusammen
+  erlauben den Start. Für Zwischenstände werden vollständige
+  Profile geprüft, vor Abschluss zwei neue Einzelläufe verglichen.
+- 156 Python-Studienprüfungen erfolgreich, darunter fünf neue Tests
+  für falsche Reihenfolge, fehlende Nachweise und abweichende
+  Einzelkontrollen. 73 Quellen und 320 Hashwerte in der neuen
+  Vorprüfung erneut bestätigt. Der 40er-Abgleich läuft weiter.

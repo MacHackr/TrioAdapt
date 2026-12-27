@@ -166,8 +166,51 @@ Für jede der drei Gruppen mit weiteren Prüfplänen kommen die drei
 zugehörigen prädiktiven Arme mit je zwei Prüfterminen hinzu.
 
 Die gesonderte [Übertragungsstudie TA‑03](TRANSFER.md) hat eigene
-Parameter und Startwerte. Auch für deren Referenzlauf kann
-`checkpoint.py transfer trio Research/.build/transfer` benutzt werden.
+Parameter und Startwerte. Für den zunächst geplanten einzelnen
+Referenzlauf bleibt `checkpoint.py transfer trio Research/.build/transfer`
+verfügbar. Der [technische Nachtrag vor Messbeginn](TRANSFER_EXECUTION.md)
+ergänzt einen bedingten anderen Ablauf. Nur nach den folgenden
+Kontrollen darf er die Einzelausführung für diese Messreihe ersetzen.
+
+### Überprüfung der gemeinsamen Anfangsverläufe bei TA‑03
+
+Die historische Einzeldatei unter `Research/.build/transfer/trio-study`
+zu `d83535dab` bleibt unverändert. Das Studienprogramm zu
+`8972ad309` zusätzlich als `Research/.build/transfer-prefix/trio-study`
+bereitstellen. Es gelten die archivierten SHA-256-Werte beider
+Linux-Binärdateien. Ein Neubau auf einer anderen Plattform ist ein
+getrennter Versuch. Für die ersten drei Kontrollen werden wie bei
+[TA‑02](PREFIX.md) die früheren Einzelläufe aus `confirm`,
+`validation` und `prefix-single` gebraucht. Swift und Git müssen
+auf dem Suchpfad liegen.
+
+```sh
+python3 Research/Study/transfer_direct.py --build
+python3 Research/Study/transfer_prefix.py --foundation
+python3 Research/Study/transfer_prefix.py --build --write
+python3 Research/Study/transfer_series.py run
+```
+
+Der zweite Befehl erzeugt ein neues Archiv der unveränderten
+Vergleichsrevision und wiederholt die 320 früheren Versuche. Der
+dritte prüft alle 40 Kontrollfälle und ihre Eingabegeschichten.
+Der letzte startet die eigentliche Messung in `transfer-reference`.
+Nach der ersten vollständig geprüften Gruppe dort, frühestens
+bei Vorliegen einer Datei `histories/*.audit.json`, zusätzlich die
+beiden unabhängigen historischen Kontrollen ausführen.
+
+```sh
+python3 Research/Study/transfer_direct.py --followup --build
+python3 Research/Study/transfer_series.py check
+python3 Research/Study/transfer_series.py finish
+```
+
+`check` erzeugt Zwischenstände nur für lückenlos abgeschlossene
+Profile mit jeweils zwei Startwerten. `finish` setzt alle 160
+Fälle und die Übereinstimmung der beiden späteren Kontrollen voraus.
+Zwischenstände bleiben von `analyze.py` ausgeschlossen. Nie die
+Einzel- und Gruppenordner verbinden oder die Kontrollen in den
+Messordner kopieren.
 
 ## Zweite Entwicklung TA‑04
 

@@ -2,11 +2,20 @@
 
 Der [vorab definierte Plan](../../Study/TRANSFER.md) prüft eine
 [zweite Modellfamilie](../../Model/HOVORKA.md). Softwarestand
+für die adaptiven Arme und die technischen Einzelkontrollen
 `d83535dabcc7ca1ba9946d0220156a3fa3bdbb06`, Swift 6.2.3 unter Linux,
 SHA-256 `767a5ffee6a3172f3486dceb428e219dfcb32a6fb5f8bea10276065bbd36b007`.
 Identische Parameter des Reglers wie in der Hauptauswertung. Pro Feld
 16 Fallpaare aus acht künstlichen Profilen und zwei Startwerten. Alle
 Ergebnisse sind Simulationen. Kein Einsatz an Menschen.
+
+Für die noch getrennt zu prüfende Referenz gilt die
+[Ergänzung zur Ausführung](../../Study/TRANSFER_EXECUTION.md).
+Der zweite Softwarestand `8972ad3096917365c084a48184013cb9dd38374e`
+(SHA-256 `251f6161831362591715d17f35293e90204503690ee7cba80990a6022826991a`)
+hat alle 320 adaptiven Verläufe bytegenau reproduziert. Vor jeder
+eigentlichen Referenzmessung müssen zusätzlich die 40 Einzelkontrollen
+übereinstimmen. Die beiden Softwarestände werden getrennt geführt.
 
 ## Beitrag des Lernens
 
