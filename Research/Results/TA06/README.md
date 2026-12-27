@@ -343,3 +343,20 @@ vermischt werden.
 Ereignissen der entsprechenden Spalte. Bei leerem Nenner bleibt der
 Wert leer. Die vollständigen Referenzläufe werden je Population
 getrennt ergänzt.
+
+### Originalreferenz · simglucose 003–010
+
+Bei Trio 1.1.0 mit festem Profil liegen **82 von 1.191 Takten
+unter 70** im Fenster 185–300 Minuten nach der letzten Meldung
+(6,88 %). Das entspricht 82 von 68.090 Messungen in diesem
+Fenster (0,12 %). Die erste Quote beschreibt die Lage aller
+niedrigen Werte, die zweite die Häufigkeit niedriger Werte im
+Fenster.
+
+Auf die Zeit nach 300 Minuten entfallen 37,87 % der Messungen,
+aber 1.058 der 1.191 niedrigen Werte, alle 92 Werte unter 54 und
+104 von 114 Rettungsereignissen. Die späte Häufung in dieser
+Modellgruppe tritt damit auch bei Trio auf. Aufeinanderfolgende
+Messungen können zum selben Ereignis gehören.
+[160 Originalverläufe](meal-primary-trio.csv) ·
+[Fenster je Szenario](meal-primary-trio-windows.csv)

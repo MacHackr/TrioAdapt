@@ -4538,3 +4538,13 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Punktschätzungen der dauerhaften Richtungen. Zielzeit bei
   Abfall −0,458 Prozentpunkte. Beide Änderungsintervalle reichen
   bis zum Gleichstand. Die reservierte TA‑05 bleibt getrennt.
+
+## 2026-12-27 10:30 · 326 · TA‑06c · Zeitfenster des Originals im ersten Modell
+
+- Die 276.480 Takte der 160 gemessenen Trio-Verläufe bei festem
+  Profil in vier Fenster aufgeteilt. In der Hauptgruppe fallen
+  82/1.191 niedrige Messungen auf Minute 185–300, 1.058/1.191
+  auf die Zeit nach Minute 300. Dort liegen auch 92/92 Werte
+  unter 54 und 104/114 modellierte Rettungen.
+- Ereigniszahl und Zahl aufeinanderfolgender niedriger Messungen
+  sind zu unterscheiden. Die Zeitlage belegt keine Ursache.
