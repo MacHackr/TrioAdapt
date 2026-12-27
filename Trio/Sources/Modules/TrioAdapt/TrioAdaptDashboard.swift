@@ -152,6 +152,9 @@ struct TrioAdaptDashboard: View {
             if let message = model.message {
                 Text(message).font(.footnote).accessibilityLabel("Hinweis. " + message)
             }
+            if let audit = model.audit {
+                AdaptReferenceAudit(report: audit, startMinute: model.choice.startMinute)
+            }
             if model.working == .trio {
                 ProgressView(value: model.progress) {
                     Text("Trio auf diesem iPhone berechnen")

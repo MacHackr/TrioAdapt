@@ -6,11 +6,13 @@ import Observation
     private(set) var choice = TrioAdapt.Replay()
     private(set) var adaptive: TrioAdapt.Readout?
     private(set) var fixed: TrioAdapt.Readout?
-    private(set) var reference: TrioAdapt.Readout?
+    private var display = TrioAdapt.ReferenceDisplay()
+    var reference: TrioAdapt.Readout? { display.visible }
+    var audit: TrioAdapt.ReferenceAudit? { display.audit }
+    var fromArchive: Bool { display.fromArchive }
     private(set) var original: TrioAdapt.Readout?
     private(set) var daily: TrioAdapt.Readout?
     private var controls: [TrioAdapt.Arm: TrioAdapt.Readout] = [:]
-    private(set) var fromArchive = false
     private(set) var prepared = false
     private(set) var working: TrioAdapt.Arm?
     private(set) var progress = 0.0
@@ -34,11 +36,10 @@ import Observation
         choice = selection
         adaptive = nil
         fixed = nil
-        reference = nil
+        display = TrioAdapt.ReferenceDisplay()
         original = nil
         daily = nil
         controls.removeAll()
-        fromArchive = false
         prepared = false
         launch(referenceOnly: false)
     }
@@ -96,13 +97,7 @@ import Observation
             case .original: original = readout
             case .daily: daily = readout
             case .trio:
-                if fromArchive, let reference, reference != readout {
-                    message = "Die lokale Berechnung weicht von der archivierten Referenz ab. Sichtbar ist der lokale Lauf."
-                } else if fromArchive, !archived {
-                    message = "Die angezeigten Messwerte, Faktoren und Ereignisse stimmen mit der archivierten Referenz überein."
-                }
-                reference = readout
-                fromArchive = archived
+                display.receive(readout, archived: archived)
             default: controls[arm] = readout
             }
         }

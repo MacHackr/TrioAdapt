@@ -34,6 +34,25 @@ import UIKit
         }
     }
 
+    @Test("Archived and local reference diagnostics at accessibility size") func referenceAudit() throws {
+        let selection = TrioAdapt.Replay()
+        let url = try #require(Bundle.main.url(forResource: selection.resourceName, withExtension: "json"))
+        let data = try Data(contentsOf: url)
+        let a = try #require(selection.readPack(data))
+        let b = try #require(TrioAdapt.Replay(scenario: .down).readPack(data))
+        let report = TrioAdapt.ReferenceAudit(archived: a, local: b)
+        #expect(!report.matches)
+        let view = AdaptReferenceDifferences(report: report, startMinute: 1360)
+            .environment(\.dynamicTypeSize, .accessibility2)
+            .padding(.horizontal, 16)
+            .frame(width: 320)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        let rendered = try #require(renderer.uiImage)
+        #expect(rendered.size.width == 320)
+        #expect(rendered.size.height > 400)
+    }
+
     @Test(
         "Second-generation setup and review history render with both schedules",
         arguments: [320, 393, 430]
@@ -148,7 +167,7 @@ import UIKit
         320,
         393,
         430
-    ])  func regime(width: Int) throws {
+    ]) func regime(width: Int) throws {
         let day = TrioAdapt.DisplayDay(2, startMinute: 65)
         let point = TrioAdapt.RegimeHistory.Point(
             step: day.start + 4 * TrioAdapt.hour,

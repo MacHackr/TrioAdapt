@@ -2499,3 +2499,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die dritte Vorkontrolle für TA‑03 stimmt mit allen zehn
   sigmoidalen Einzelverläufen überein. 8.625 Originalaufrufe und
   14.415 identische weitere Anfragen. Die vierte Kontrolle läuft.
+
+## 2026-12-27 04:22 · 182 · iPhone · Abweichungen zwischen lokalem Trio und dem Archiv
+
+- Die Anzeige behält für die jeweilige Auswahl die ursprüngliche
+  Referenz. Auch bei mehrfacher Neuberechnung bleiben Zeitpunkte,
+  fehlende Messungen, Grenzübertritte, Rohfaktoren, Profiländerungen
+  und Rettungszahlen mit derselben Quelle vergleichbar. Die
+  archivierten Daten gelangen weiterhin nicht an einen Regler.
+- Fünf Swift-Tests zu Abweichungen und Lebenszyklus bestanden,
+  einschließlich verschobener Änderungen bei gleichen Summen und
+  gleicher Abdeckung mit verschobenen Lücken. Vor diesem Zusatz
+  147 gemeinsame Quellen und 41 Testdateien ohne Paketflag
+  typgeprüft. Neue SwiftUI-Ansicht und kompakter Renderingtest
+  geparst. Keine Ausführung gegen das Apple SDK auf diesem Host.
+- Origin direkt geprüft. Basis und main unverändert bei
+  3491b2b12894cabc5701f9b036be00e25c685485. 17 passende
+  Submodule. Als Nächstes eine getrennte Gegenprobe zur
+  Erforderlichkeit ausgelöster Profileingriffe festlegen.

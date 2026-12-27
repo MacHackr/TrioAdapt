@@ -181,6 +181,28 @@ ein Banner auf den experimentellen Modus hin und führt zum Prüfstand zurück.
    gesperrt. Kein automatischer Wiederanlauf. Die Ansichten der Treiber
    können eigene Befehle enthalten und liegen außerhalb der App-Sperre.
 
+### Lokale Referenz mit dem Archiv vergleichen
+
+Bei vorhandener Projektion bleibt der archivierte Vergleich für die
+aktuelle Auswahl im Arbeitsspeicher. **Trio lokal berechnen** ersetzt
+die sichtbare Referenz durch das Ergebnis des iPhones. Jeder weitere
+lokale Lauf bezieht sich weiterhin auf das ursprüngliche Archiv. Beim
+Wechsel der Auswahl wird die Gegenprobe verworfen.
+
+Unter **Abweichungen ansehen** sind verschobene Zeitpunkte von
+Profiländerungen, ein anderer Bezugsfaktor aus dem Einlauf, abweichende
+Rohfaktoren, Messwerte, fehlende Beobachtungen und die Rettungszahlen
+einzeln erkennbar. Für Schwellenunterschiede müssen beide Messungen am
+selben Zeitpunkt vorliegen. Eine neue Messlücke zählt deshalb niemals als
+Wechsel in den Niedrigbereich. Die erste abweichende Uhrzeit bezieht sich
+auf Werte mit Zeitstempel. Die Projektion enthält nur die Gesamtzahl der
+Rettungen und keinen Zeitpunkt einer Rettung.
+
+Eine Übereinstimmung erfasst nur die projizierten Zahlen. Sie belegt
+weder die vollständige Gleichheit aller internen Zustände noch die
+Gleichheit von Linux und Apple in anderen Fällen. Die Daten bleiben
+in der Anzeige und sind keine Eingabe des Reglers.
+
 ## Zwei Modellfamilien und vier Profilgruppen im selben Tab
 
 Die Modellauswahl beschränkt die Aufrufe auf die zur Gruppe passenden
