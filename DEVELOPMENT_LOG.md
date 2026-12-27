@@ -3749,3 +3749,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Quellstellen und Fallzahlen überprüft. Keine Teilvergleiche
   mit Trio. Nächster Schritt ist der unabhängige Prüfer für
   Ausschluss, Zeitgrenzen und die additiven Beiträge.
+
+## 2026-12-27 08:16 · 270 · TA-16 · Zeitmesser und Extremwertprüfung
+
+- Implementiert sind Einzelbelege, zwei Zeithorizonte, vier
+  paarweise Möglichkeiten und eine Zerlegung mit ganzzahligen
+  Zählern. Der zweite Prüfer benutzt den TA-01-Zeitmesser auf
+  konstanten Extremwerten und die gemeinsame Vorgeschichte aus
+  TA-13. Kein Eingang in die Regelung.
+- Beim Trockenlauf zunächst fälschlich das vollständige Ereignis
+  einschließlich Wechsel mit dem stabilen Fall gleichgesetzt.
+  Korrigiert auf Gleichheit innerhalb von Ereignis und Paar sowie
+  gemeinsamen Einlauf über die Szenarien. Die Störfälle haben
+  eine eigene Gruppenzuordnung. Keine Messdaten geändert.
+- Sieben Tests bestanden, darunter Grenzwerte und benachbarte
+  Gleitkommazahlen, Tabellenmanipulation, Nullnenner und beide
+  Startbedingungen. Trockenlauf über 3.536 gerichtete Fälle.
+  Nächster Schritt ist die unabhängige Bestätigung der Tabellen.
