@@ -4111,3 +4111,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die iPhone-Ansicht wird am Beispiel 006/4102 geprüft.
   Nach Abschluss jeder unveränderten Gruppe die symmetrische
   Terminwahl gegenüber Trio v1.1.0 ergänzen.
+
+## 2026-12-27 09:27 · 295 · TA-19 – Sensitivität gegenüber Profilgewichten
+
+- Ergänzende Prüfung auf den vier Gruppen mit je acht
+  Modellprofilen festgelegt. Die ursprünglichen Intervalle
+  erneut aus den Einzelfällen bestimmen und mit allen
+  16.777.216 geordneten Profilziehungen vergleichen.
+- Die 14 Bedingungen sollen bei jeder Ziehung dieselben
+  Profilgewichte erhalten. Zusätzlich jedes Profil einmal
+  weglassen. Die primäre Bewertung bleibt unberührt.
+- Kontrollen bereits bekannt. Hauptreferenz für 003–010
+  noch unvollständig. Erst das eigenständige Prüfprogramm
+  umsetzen und an kleinen vollständigen Mengen testen.

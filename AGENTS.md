@@ -318,3 +318,15 @@ If access fails, preserve the commit locally and report the failure.
   verify all 289 prefixes per day with failures among admissible
   futures, and never move the actual execution earlier.
   These synthetic opportunities are unrelated to device timing.
+
+## TA-19 profile weights
+
+- Read `Research/Study/PROFILE_WEIGHTS.md`. This is a separate
+  audit of the 14 common criteria on the four complete eight-profile
+  plans. Reconstruct the original draws and compare them with
+  the finite eight-profile distribution. Keep the same profile
+  weights for all fourteen endpoints. Preserve both point and
+  interval decisions from the original reports.
+- The fraction of reweightings meeting all criteria measures
+  sensitivity within this finite set. Do not present it as a
+  clinical probability, significance or an adjusted joint interval.
