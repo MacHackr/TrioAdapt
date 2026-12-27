@@ -727,6 +727,27 @@ muss dessen vollständiger Aufruf wiederholt werden. Er prüft
 alle Fälle und erstellt den neuen Fehlerbericht selbst. Mit
 einem Fehler im Protokoll ist kein Abschluss zulässig.
 
+Für den Rest einer Einzelserie können frei gewordene Prozesse vom
+anderen Ende der Liste aus arbeiten. Das betrifft ausschließlich
+`primary` mit der logarithmischen Option und die Originalreihen
+`model` und `cadence`. Ein Beispiel für einen Prozess mit höchstens
+zwei weiteren vollständigen Verläufen nach Ende der Vorabprozesse
+mit großem Abstand.
+
+```bash
+python3 Research/Study/tail_cases.py primary Research/.build/dynamic --reserve 4 --limit 2
+```
+
+Diese Helfer reservieren ihre Fälle untereinander exklusiv und
+nutzen denselben historischen Einzelaufruf wie `--retry`. Sie wählen
+allein anhand der feststehenden Reihenfolge und der Existenz von
+Dateien. Für die Vorwärtsverarbeitung bleiben mindestens vier offene
+Positionen frei. Solange `prefetch.py` mitläuft, den Abstand mit
+`--reserve` größer als dessen längsten Vorlauf wählen. Ein Überholen
+zwischen den Prozessen bleibt möglich. Bei Kollisionen prüft der
+Helfer wie oben die entpackten Bytes. Ausschließlich der normale
+Hauptlauf erstellt den Abschlussbericht und `checkpoint.py` prüft ihn.
+
 ### TA‑07 und TA‑08 nach der Auswahl
 
 `8042d9fb1` ist der Programmstand der vier prädiktiven Arme und der

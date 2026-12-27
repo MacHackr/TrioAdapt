@@ -5119,3 +5119,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die portable Release-Fassung mit dem App-Eingang und dem ursprünglichen Speicherfilter erneut ausgeführt. Alle 60 einstündigen Folgen und 780 virtuellen Takte einschließlich der Fehlerfälle bestanden.
 - Neue eigenständige Prüfung mit unveränderten App-Methoden für Speicherung, beide Bereitschaftsprüfungen, Statusabruf, Schleifenmeldung und APS-Einstieg. 48 vollständige Wege mit bis zu fünf Antworten und genau einem Modellschritt bestanden. Abbrüche, Quellenwechsel, ungültige Antworten und negative Treiberzustände ebenfalls geprüft.
 - 24 Supporttests bestanden. Zwei gleichnamige Signaturen in Protokoll und Implementierung erforderten eine exaktere Abgrenzung im Test. Nur lokale Warteschlangen, Modelle und Statusobjekte. Kein Gerät, Apple-Build oder Funkversuch.
+
+## 2026-12-27 13:59 · 414 · Reserve für die letzten direkten Einzelverläufe
+
+- Die verbleibenden festgelegten Reihen können freie Prozesse vom Listenende her nutzen. Das betrifft nur den logarithmischen Referenzarm, Modellvarianten und die Prüfung mit längeren Abständen. Keine Auswahl nach Messwerten, kein Eingriff in Hauptlauf oder Ergebnisdateien.
+- 15 Tests des historischen Einzelaufrufs und der Verteilung bestanden, darunter drei gleichzeitig gestartete Prozesse, Wiederanlauf nach Fehler und unveränderte vorhandene Dateien. Zeitüberschreitungen im Hauptlauf erfordern weiterhin eine vollständige Wiederaufnahme vor dem Export.
