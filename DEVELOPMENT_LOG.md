@@ -1792,3 +1792,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Pilotverläufe aller vier Gruppen bestanden den Vergleich von
   Messreihen, Modellregel, Terminen und vorhandenen Kontrollarmen.
   Hauptlauf gestartet, Ergebnisse erst pro vollständiger Gruppe.
+
+## 2026-12-27 01:59 · 130 · TA‑09b · 5.718.720 mögliche Vervollständigungen
+
+- Rechnerische Grenze anhand aller relevanten Zählstände und der
+  fünf Kategorien für bis zu drei unbekannte Eingaben einschließlich
+  Ausfällen geprüft. Die erreichbaren Richtungen stimmen in jedem
+  Fall überein. Fünf ergänzende Python-Tests erfolgreich, darunter
+  exakte Gleichheiten und die direkte Tagesprüfung an Beispielen.
+- Aus den unveränderten 185 und 204 Kalibrierungsgruppen
+  getrennte Grenzen nur für die frühe Planung erzeugt. Die spätere
+  Kontrollregel bleibt unabhängig von den erlernten Gewichten.
+  Als Nächstes Übertragung in die Swift-Simulation und Abgleich
+  mit der täglichen Reglergeschichte.

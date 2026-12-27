@@ -1,0 +1,91 @@
+{
+  "flags": {
+    "both": 3,
+    "down": 1,
+    "neither": 0,
+    "up": 2
+  },
+  "horizons_minutes": [
+    360,
+    60,
+    30,
+    15,
+    10,
+    5,
+    0
+  ],
+  "inputs": {
+    "NoticeRanks.swift": "d5d815a851c1aa54aa0fbfbb4c674e60cf9e471368ec0465caed8387157eff84",
+    "REVIEW_BOUND.md": "ffeb06ac893368f04999d8a515361418a13ade6da859fd1d6f2c477f7314cdaf",
+    "Scenario.swift": "82d569d5d3032f88fc466a44d8d0d866f0651dfa8a302a122896c81a0809ff3c",
+    "groups.csv": "738de48fd17208cf4eec3175b40cca7ca81fd9459f6d9f3aace83dda6d21e1dd",
+    "parity.json": "94edcd2a458e4d48955bcfa0efb6abfe03b7e150d01046afcf50c644bc61201c",
+    "ranking.json": "785fa260e66de2cd01e2ba2e21f881c47e68c9d50e5970310f453978398d447a",
+    "review_bound.py": "5e4384b3dfe9a030502b5705630d29955b4f690b4a2419b9823272a5a989b2cf"
+  },
+  "pooled": {
+    "down": {
+      "below": 9,
+      "index": 10,
+      "n": 204,
+      "threshold": -675523009
+    },
+    "up": {
+      "below": 8,
+      "index": 9,
+      "n": 185,
+      "threshold": -402398903
+    }
+  },
+  "proof": [
+    {
+      "combinations": 102120,
+      "endings": 1,
+      "possible": [
+        70046,
+        31228,
+        846,
+        0
+      ],
+      "prefixes": 102120,
+      "remaining": 0
+    },
+    {
+      "combinations": 510600,
+      "endings": 5,
+      "possible": [
+        45400,
+        55700,
+        850,
+        170
+      ],
+      "prefixes": 102120,
+      "remaining": 1
+    },
+    {
+      "combinations": 1531800,
+      "endings": 15,
+      "possible": [
+        23157,
+        77769,
+        597,
+        597
+      ],
+      "prefixes": 102120,
+      "remaining": 2
+    },
+    {
+      "combinations": 3574200,
+      "endings": 35,
+      "possible": [
+        3404,
+        97348,
+        0,
+        1368
+      ],
+      "prefixes": 102120,
+      "remaining": 3
+    }
+  ],
+  "source": "b99629aca14f01f164ccd804d9a816dc1079affa91eb914f68d6872c99a1c0a2"
+}
