@@ -3400,3 +3400,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   zwei ganzzahligen Abweichungen zwischen −45 und +45 Sekunden.
   Die Tests arbeiten mit lokalen Daten und virtueller Uhr.
   Ein Hardware- oder Funknachweis steht weiterhin aus.
+
+## 2026-12-27 07:03 · 244 · Lokale Beispiele für den Sensor- und Pumpentakt
+
+- In BenchDiagnostic bildet jede der 16 festen Folgen die Eintrittspunkte
+  des echten BenchLink mit eigener virtueller Uhr ab. Ergebnis und Schritte
+  enthalten weder Treiberreferenzen noch eine Verbindung zu BenchRuntime.
+- 3 Swift-Tests bestanden. Alle 16 Ergebnisse reproduzieren sich, davon
+  11 beabsichtigte Stopps. Alte Antworten nach Wiederholung oder Neustart
+  ändern den Zustand nicht. Drei Fristen trennen Annahme und Ablehnung
+  beim letzten erlaubten Zeitpunkt und eine Sekunde später.
+- Nur lokale Ereignisse. Als Nächstes sollen sie im Prüfstand inspizierbar
+  sein. Die Referenzen main und baseline/v1.1.0 stehen auf 3491b2b12.
