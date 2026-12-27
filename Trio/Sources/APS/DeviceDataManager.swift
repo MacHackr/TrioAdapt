@@ -82,6 +82,7 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
                 /// Since the pump manager has been successfully instantiated from its saved state,
                 /// copy its rawValue to rawPumpManager which will be saved to persistant storage.
                 processQueue.async {
+                    guard self.pumpManager === pumpManager else { return }
                     self.rawPumpManager = pumpManager.rawValue
                     UserDefaults.standard.clearLegacyPumpManagerRawValue()
                 }
@@ -180,10 +181,6 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
     }
 
     @PersistedProperty(key: "PumpManagerState") var rawPumpManager: PumpManager.RawValue?
-
-    /// The pump manager the user deleted, read and written on processQueue only. Its state updates
-    /// can still arrive after deletion, and saving one would bring the pump back at the next launch.
-    private weak var deletedPumpManager: AnyObject?
 
     var bluetoothManager: BluetoothStateManager { bluetoothProvider }
 
@@ -301,7 +298,8 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
         completion(TrioAdapt.BenchRestriction.noDelivery)
     }
 
-    func pumpManagerPumpWasReplaced(_: PumpManager) {
+    func pumpManagerPumpWasReplaced(_ manager: PumpManager) {
+        guard pumpManager === manager else { return }
         TrioAdapt.BenchRuntime.shared.stop(.changed)
         info(.pump, "Pump replaced")
     }
@@ -311,20 +309,17 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
         0
     }
 
-    func pumpManager(_: PumpManager, didAdjustPumpClockBy adjustment: TimeInterval) {
+    func pumpManager(_ manager: PumpManager, didAdjustPumpClockBy adjustment: TimeInterval) {
+        guard pumpManager === manager else { return }
         TrioAdapt.BenchRuntime.shared.stop(.clock)
-        info(.pump, "Pump clock adjusted by \(Int(adjustment)) s")
+        info(.pump, "Pump clock adjusted by \(adjustment) s")
     }
 
     func pumpManagerDidUpdateState(_ pumpManager: PumpManager) {
-        if let deletedPumpManager, deletedPumpManager === (pumpManager as AnyObject) {
-            debug(.pump, "Ignoring a state update from the deleted pump manager")
-            return
-        }
+        // Setup and restoration assign the manager before installing the delegate.
+        // A state callback must never select, restore or persist a different manager.
+        guard self.pumpManager === pumpManager else { return }
         rawPumpManager = pumpManager.rawValue
-        if self.pumpManager == nil, let newPumpManager = pumpManager as? PumpManagerUI {
-            self.pumpManager = newPumpManager
-        }
         pumpName.send(pumpManager.localizedTitle)
     }
 
@@ -380,6 +375,7 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
 
     func pumpManager(_ pumpManager: PumpManager, didUpdate status: PumpManagerStatus, oldStatus: PumpManagerStatus) {
         dispatchPrecondition(condition: .onQueue(processQueue))
+        guard self.pumpManager === pumpManager else { return }
         debug(
             .pump,
             "Pump status: bolusing \(status.bolusState != .noBolus), suspended \(status.basalDeliveryState?.isSuspended ?? false), battery \(status.pumpBatteryChargeRemaining.map { "\(Int($0 * 100))%" } ?? "n/a")"
@@ -480,9 +476,10 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
     }
 
     func pumpManagerWantsDeletion(_ deletedManager: PumpManager) async {
-        await withCheckedContinuation { continuation in
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
             processQueue.async {
-                self.deletedPumpManager = deletedManager as AnyObject
+                defer { continuation.resume() }
+                guard self.pumpManager === deletedManager else { return }
                 self.pumpManager = nil
                 // pumpManager's didSet keeps the saved state, so a manager that fails to decode at launch
                 // is not wiped. A deletion is the one case that must clear it, or the pump comes back
@@ -492,15 +489,15 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
                 self.broadcaster.notify(PumpDeactivatedObserver.self, on: self.processQueue) {
                     $0.pumpDeactivatedDidChange()
                 }
-                continuation.resume()
             }
         }
     }
 
     func pumpManager(_: PumpManager, didUpdatePumpRecordsBasalProfileStartEvents _: Bool) {}
 
-    func pumpManager(_: PumpManager, didError error: PumpManagerError) {
+    func pumpManager(_ manager: PumpManager, didError error: PumpManagerError) {
         dispatchPrecondition(condition: .onQueue(processQueue))
+        guard pumpManager === manager else { return }
         TrioAdapt.BenchRuntime.shared.stop(.pump)
         warning(.pump, "Pump error", description: error.failureReason, error: error)
         errorSubject.send(error)

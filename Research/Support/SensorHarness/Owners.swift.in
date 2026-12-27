@@ -1,0 +1,219 @@
+// Stand-alone, in-memory delegate fixture. No framework service, persistent storage, device or radio.
+import Dispatch
+import Foundation
+
+private enum Category { case pump, cgm }
+private func info(_: Category, _: String) {}
+private func debug(_: Category, _: String) {}
+private func warning(_: Category, _: String, description _: String?, error _: Error) {}
+
+private enum TrioAdapt {
+    enum Fault { case changed, clock, pump, sensor }
+    final class BenchRuntime {
+        static let shared = BenchRuntime()
+        var stops: [Fault] = []
+        func stop(_ fault: Fault) { stops.append(fault) }
+    }
+    enum BenchReadiness {
+        case ready, unavailable
+        func applying(_ status: CGMManagerStatus) -> Self { status.hasValidSensorSession ? .ready : .unavailable }
+        static func sensor(_ manager: CGMManager) -> Self { manager.healthy ? .ready : .unavailable }
+    }
+}
+
+private enum CGMType { case plugin, simulator }
+private protocol CGMManager: AnyObject {
+    var pluginIdentifier: String { get }
+    var shouldSyncToRemoteService: Bool { get }
+    var healthy: Bool { get }
+}
+private protocol CGMManagerUI: CGMManager {}
+private final class Sensor: CGMManagerUI {
+    let pluginIdentifier = "same plugin"
+    let shouldSyncToRemoteService: Bool
+    var healthy = true
+    init(_ value: Bool) { shouldSyncToRemoteService = value }
+}
+private struct CGMManagerStatus {
+    let hasValidSensorSession: Bool
+}
+private protocol GlucoseSource: AnyObject {}
+private final class FetchGlucoseManager {
+    struct Settings {
+        var cgm = CGMType.plugin
+        var cgmPluginIdentifier = "same plugin"
+        var uploadGlucose = false
+    }
+    final class Store { var settings = Settings() }
+    let settingsManager = Store()
+    var cgmManager: CGMManagerUI?
+    weak var glucoseSource: GlucoseSource?
+    var cgmGlucoseSourceType = CGMType.plugin
+    var cgmGlucosePluginId = "same plugin"
+    var deleted = 0
+    var updated = 0
+    @MainActor func deleteGlucoseSource() {
+        deleted += 1
+        cgmManager = nil
+        glucoseSource = nil
+    }
+    func updateGlucoseSource(cgmGlucoseSourceType _: CGMType, cgmGlucosePluginId _: String, newManager: CGMManagerUI?) {
+        updated += 1
+        cgmManager = newManager
+    }
+}
+
+private final class PluginSource: GlucoseSource {
+    let processQueue = DispatchQueue(label: "bench.test.source")
+    var cgmManager: CGMManagerUI?
+    var glucoseManager: FetchGlucoseManager?
+    var cgmHasValidSensorSession = true
+    var updates = 0
+    init(_ parent: FetchGlucoseManager, _ sensor: Sensor) {
+        glucoseManager = parent
+        cgmManager = sensor
+        parent.cgmManager = sensor
+        parent.glucoseSource = self
+    }
+    func publishCGMStatus() { updates += 1 }
+    // SENSOR_MEMBERS
+}
+
+private protocol PumpManager: AnyObject {
+    var rawValue: String { get }
+    var localizedTitle: String { get }
+}
+private protocol PumpManagerUI: PumpManager {}
+private final class Device: PumpManagerUI {
+    let rawValue: String
+    let localizedTitle = "same model"
+    init(_ state: String) { rawValue = state }
+}
+private struct PumpManagerError: Error { let failureReason: String? = nil }
+private class PumpDeactivatedObserver {
+    var deletions = 0
+    func pumpDeactivatedDidChange() { deletions += 1 }
+}
+private final class Broadcaster {
+    let observer = PumpDeactivatedObserver()
+    func notify(_: PumpDeactivatedObserver.Type, on _: DispatchQueue, _ action: (PumpDeactivatedObserver) -> Void) {
+        action(observer)
+    }
+}
+private final class Output<T> {
+    var values: [T] = []
+    func send(_ value: T) { values.append(value) }
+}
+private enum UserDefaults {
+    final class Local {
+        var cleared = 0
+        func clearLegacyPumpManagerRawValue() { cleared += 1 }
+    }
+    static let standard = Local()
+}
+private final class DeviceDataManager {
+    let processQueue = DispatchQueue(label: "bench.test.device")
+    var pumpManager: PumpManagerUI?
+    var rawPumpManager: String?
+    let pumpName = Output<String>()
+    let errorSubject = Output<PumpManagerError>()
+    let broadcaster = Broadcaster()
+    // PUMP_MEMBERS
+}
+
+@main private enum Verify {
+    @MainActor static func main() async {
+        var failed: [String] = []
+        func expect(_ success: Bool, _ description: String) {
+            if !success { failed.append(description) }
+        }
+        let runtime = TrioAdapt.BenchRuntime.shared
+        let registry = FetchGlucoseManager()
+        let stale = Sensor(true), active = Sensor(false)
+        let former = PluginSource(registry, stale)
+        // The driver was active when the state callback arrived, but not when the queue delivers it.
+        former.processQueue.suspend()
+        former.cgmManagerDidUpdateState(stale)
+        let chosen = PluginSource(registry, active)
+        former.processQueue.resume()
+        former.processQueue.sync {}
+        expect(registry.cgmManager === active && registry.updated == 0, "sensor: replaced by a late state")
+        expect(!registry.settingsManager.settings.uploadGlucose, "sensor: old remote setting")
+        registry.settingsManager.settings.uploadGlucose = false
+        registry.cgmManager = active
+        await former.cgmManagerWantsDeletion(stale)
+        expect(registry.cgmManager === active && registry.deleted == 0, "sensor: old removal cleared replacement")
+        registry.cgmManager = active
+        registry.glucoseSource = chosen
+        runtime.stops = []
+        former.cgmManager(stale, didUpdate: .init(hasValidSensorSession: false))
+        former.processQueue.sync {}
+        expect(runtime.stops.isEmpty && former.cgmHasValidSensorSession, "sensor: old status")
+        runtime.stops = []
+        // A different source with the same manager is still a different subscription.
+        let replacement = PluginSource(registry, active)
+        let count = registry.updated
+        chosen.cgmManagerDidUpdateState(active)
+        chosen.processQueue.sync {}
+        expect(registry.updated == count && chosen.updates == 0, "sensor: old subscription")
+        replacement.cgmManagerDidUpdateState(stale)
+        replacement.processQueue.sync {}
+        expect(registry.updated == count, "sensor: wrong sender")
+        registry.cgmManager = active
+        registry.settingsManager.settings.cgm = .simulator
+        replacement.cgmManagerDidUpdateState(active)
+        replacement.processQueue.sync {}
+        registry.settingsManager.settings.cgm = .plugin
+        registry.settingsManager.settings.cgmPluginIdentifier = "new source"
+        replacement.cgmManagerDidUpdateState(active)
+        replacement.processQueue.sync {}
+        expect(registry.updated == count, "sensor: late configuration changed a different selection")
+        registry.settingsManager.settings.cgmPluginIdentifier = registry.cgmGlucosePluginId
+        let before = registry.updated
+        replacement.cgmManagerDidUpdateState(active)
+        replacement.processQueue.sync {}
+        expect(registry.updated == before + 1 && registry.cgmManager === active, "sensor: lost active state")
+        replacement.cgmManager(active, didUpdate: .init(hasValidSensorSession: false))
+        replacement.processQueue.sync {}
+        expect(runtime.stops == [.sensor] && !replacement.cgmHasValidSensorSession, "sensor: lost current fault")
+        await replacement.cgmManagerWantsDeletion(active)
+        await replacement.cgmManagerWantsDeletion(active)
+        expect(registry.deleted == 1 && registry.cgmManager == nil, "sensor: lost current removal")
+
+        let store = DeviceDataManager()
+        let old = Device("old"), new = Device("new")
+        store.pumpManager = new
+        store.rawPumpManager = new.rawValue
+        runtime.stops = []
+        store.processQueue.sync {
+            store.pumpManagerDidUpdateState(old)
+            store.pumpManagerPumpWasReplaced(old)
+            store.pumpManager(old, didAdjustPumpClockBy: 120)
+            store.pumpManager(old, didError: PumpManagerError())
+        }
+        expect(store.rawPumpManager == "new" && store.pumpName.values.isEmpty, "pump: stale state persisted")
+        expect(runtime.stops.isEmpty && store.errorSubject.values.isEmpty, "pump: old callbacks stopped test")
+        await store.pumpManagerWantsDeletion(old)
+        expect(store.pumpManager === new && store.broadcaster.observer.deletions == 0 &&
+            UserDefaults.standard.cleared == 0, "pump: old removal cleared replacement")
+        store.pumpManager = new
+        store.rawPumpManager = nil
+        runtime.stops = []
+        store.processQueue.sync {
+            store.pumpManagerDidUpdateState(new)
+            store.pumpManagerPumpWasReplaced(new)
+            store.pumpManager(new, didAdjustPumpClockBy: 120)
+            store.pumpManager(new, didError: PumpManagerError())
+        }
+        expect(runtime.stops == [.changed, .clock, .pump] && store.rawPumpManager == "new", "pump: lost current callback")
+        await store.pumpManagerWantsDeletion(new)
+        await store.pumpManagerWantsDeletion(new)
+        expect(store.pumpManager == nil && store.broadcaster.observer.deletions == 1 &&
+            UserDefaults.standard.cleared == 1, "pump: repeated removal")
+        store.processQueue.sync { store.pumpManagerDidUpdateState(old) }
+        expect(store.pumpManager == nil && store.rawPumpManager == nil, "pump: resurrected older sender")
+        for issue in failed { print("FAIL", issue) }
+        if !failed.isEmpty { exit(1) }
+        print("Source, driver, queued state, deletion, clock, error and replacement checks passed.")
+    }
+}

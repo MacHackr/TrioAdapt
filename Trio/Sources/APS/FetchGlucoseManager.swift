@@ -9,7 +9,7 @@ import UIKit
 
 protocol FetchGlucoseManager: SourceInfoProvider {
     func updateGlucoseSource(cgmGlucoseSourceType: CGMType, cgmGlucosePluginId: String, newManager: CGMManagerUI?)
-    func deleteGlucoseSource() async
+    @MainActor func deleteGlucoseSource()
     func removeCalibrations()
     func newGlucoseFromCgmManager(newGlucose: [BloodGlucose])
     /// Notes to Nightscout a sensor state without reliable glucose, once per
@@ -229,7 +229,7 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
         sensorStateLock.perform { sensorStateLog.startSensor(startedAt: startedAt) }
     }
 
-    @MainActor func deleteGlucoseSource() async {
+    @MainActor func deleteGlucoseSource() {
         cgmManager = nil
         glucoseSource = nil
         settingsManager.settings.cgm = cgmDefaultModel.type

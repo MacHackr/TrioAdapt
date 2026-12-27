@@ -185,3 +185,37 @@ Die [Prüfung mit lokaler Paketattrappe](Support/test_identity.py)
 testet die Ablehnung fehlender, zusätzlicher und veränderter
 Dateien. Ein erfolgreicher Test der Attrappe liefert keinen
 Nachweis für ein tatsächlich von Xcode gebautes Produkt.
+
+### Rückrufe nach einem Gerätewechsel
+
+Eine Messung oder ein Lebenszyklusereignis kann noch in der
+Warteschlange liegen, wenn bereits ein anderer Treiber aktiv ist.
+Für den CGM zählen die Identität des Treiberobjekts und die seiner
+aktuellen Quelle. Ein weiterer Anschluss desselben Modells oder
+ein neues Abonnement desselben Objekts kann eigene Meldungen haben.
+Eine Löschanforderung wird auf dem Hauptaktor innerhalb desselben
+Schritts geprüft und ausgeführt. Eine Pumpenzustandsmeldung darf
+keinen Treiber auswählen oder nach einer Löschung wiederherstellen.
+Der bestehende Einstellungsweg setzt die Pumpe vor der Anmeldung
+der Rückrufe.
+
+```bash
+python3 Research/Support/check_driver_ownership.py
+```
+
+Dieser eigenständige Test übernimmt neun Methoden bzw. Hilfsmethoden
+aus der App. Die Treiber, die Benachrichtigungen, der Speicher
+und der Sitzungsstatus sind lokal nachgebildet. Der Test hält
+die Sensorwarteschlange an, wechselt die Quelle und stellt die
+alte Meldung erst danach zu. Zu den weiteren Fällen gehören ein
+falscher Absender bei gleichem Modellnamen, ein zweites Abonnement,
+eine veränderte Auswahl, eine doppelte Löschmeldung und die Rückkehr
+einer noch älteren Pumpe. Der aktuelle Treiber muss weiterhin
+Zustand, Austausch, Zeitkorrektur, Ausfall und Entfernung melden
+können.
+
+Vor der technischen Abnahme dieselben Wechsel im Apple-Simulator
+und auf getrennten Prüfgeräten prüfen. Der lokale Nachweis umfasst
+die bezeichneten Rückrufe bei bereits erfolgtem Wechsel. Er trifft
+keine Aussage über atomare Wechsel im Inneren fremder Treiber oder
+über bereits gestartete Speicher- und Funkvorgänge.

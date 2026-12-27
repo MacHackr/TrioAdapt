@@ -152,18 +152,27 @@ extension PluginSource: CGMManagerDelegate {
     /// Read on Apple Watch.
     func supportsWatchDirectRead(for _: CGMManager) -> Bool { true }
 
+    // Posted callbacks can outlive a manager, or even an earlier subscription to the same manager.
+    private func activeOwner(of manager: CGMManager) -> FetchGlucoseManager? {
+        guard let owner = glucoseManager, owner.cgmGlucoseSourceType == .plugin,
+              let activeSource = owner.glucoseSource as? PluginSource, activeSource === self,
+              cgmManager === manager, owner.cgmManager === manager
+        else { return nil }
+        return owner
+    }
+
     func cgmManagerWantsDeletion(_ manager: CGMManager) async {
-        info(.cgm, "CGM \(manager.pluginIdentifier) requested removal")
-        await glucoseManager?.deleteGlucoseSource()
+        await MainActor.run {
+            // Check after the actor hop and remove without another suspension.
+            guard let owner = self.activeOwner(of: manager) else { return }
+            info(.cgm, "CGM \(manager.pluginIdentifier) requested removal")
+            owner.deleteGlucoseSource()
+        }
     }
 
     func cgmManager(_ manager: CGMManager, hasNew readingResult: CGMReadingResult) {
         processQueue.async { [weak self] in
-            guard let self,
-                  let activeSource = self.glucoseManager?.glucoseSource as? PluginSource,
-                  activeSource === self,
-                  self.cgmManager === manager, self.glucoseManager?.cgmManager === manager
-            else { return }
+            guard let self, self.activeOwner(of: manager) != nil else { return }
             dispatchPrecondition(condition: .onQueue(self.processQueue))
 
             if TrioAdapt.BenchReadiness.sensor(manager) != .ready {
@@ -195,11 +204,7 @@ extension PluginSource: CGMManagerDelegate {
 
     func cgmManager(_ manager: LoopKit.CGMManager, hasNew events: [LoopKit.PersistedCgmEvent]) {
         processQueue.async { [weak self] in
-            guard let self,
-                  let activeSource = self.glucoseManager?.glucoseSource as? PluginSource,
-                  activeSource === self,
-                  self.cgmManager === manager, self.glucoseManager?.cgmManager === manager
-            else { return }
+            guard let self, self.activeOwner(of: manager) != nil else { return }
 
             dispatchPrecondition(condition: .onQueue(self.processQueue))
 
@@ -241,10 +246,10 @@ extension PluginSource: CGMManagerDelegate {
 
             dispatchPrecondition(condition: .onQueue(self.processQueue))
 
-            guard let fetchGlucoseManager = self.glucoseManager else {
-                debug(.cgm, "CGM state update ignored: no glucose manager")
-                return
-            }
+            guard let fetchGlucoseManager = self.activeOwner(of: cgmManager),
+                  fetchGlucoseManager.settingsManager.settings.cgm == .plugin,
+                  fetchGlucoseManager.settingsManager.settings.cgmPluginIdentifier == fetchGlucoseManager.cgmGlucosePluginId
+            else { return }
             // Adjust app-specific NS Upload setting value when CGM setting is changed
             fetchGlucoseManager.settingsManager.settings.uploadGlucose = cgmManager.shouldSyncToRemoteService
 
@@ -264,17 +269,17 @@ extension PluginSource: CGMManagerDelegate {
     }
 
     func cgmManager(_ manager: CGMManager, didUpdate status: CGMManagerStatus) {
-        guard cgmManager === manager else { return }
+        guard activeOwner(of: manager) != nil else { return }
         if TrioAdapt.BenchReadiness.ready.applying(status) != .ready {
             TrioAdapt.BenchRuntime.shared.stop(.sensor)
         }
         debug(.cgm, "CGM status: valid sensor session \(status.hasValidSensorSession)")
         processQueue.async { [weak self] in
-            guard let self = self else { return }
+            guard let self, self.activeOwner(of: manager) != nil else { return }
 
             dispatchPrecondition(condition: .onQueue(self.processQueue))
 
-            if self.cgmManager === manager, TrioAdapt.BenchReadiness.sensor(manager) != .ready {
+            if TrioAdapt.BenchReadiness.sensor(manager) != .ready {
                 TrioAdapt.BenchRuntime.shared.stop(.sensor)
             }
             if self.cgmHasValidSensorSession != status.hasValidSensorSession {
