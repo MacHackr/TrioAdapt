@@ -3035,3 +3035,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   des neuen Filters mit Gedächtnis gegen TA-07. Geteilte
   Profile und Messfehler als Einschränkung ausgewiesen.
   Nächste Auswertung betrifft die geänderten Profilprüfregeln.
+
+## 2026-12-27 05:53 · 218 · TA-10c Empfindlichkeit gegenüber zwei Profilprüfregeln
+
+- Die Prüfprotokolle der 192 Kurven und acht Ausgabedateien
+  sind bestätigt. Größter Unterschied in den nachgerechneten
+  Signalen unter 2,7 × 10⁻¹⁵.
+- Bei engerer wie weiterer Tagesregel und in beiden
+  Richtungen liegt die mittlere Zielzeit niedriger als bei
+  TA-04. Die Eingriffszahl sinkt in keiner dieser Paarungen.
+- Innerhalb des Filters ergibt die Gedächtnisvariante in
+  einer Paarung einen Eingriff weniger. Die Modellvarianten
+  und alle ursprünglichen Trio-Vergleiche folgen gesondert.

@@ -1,0 +1,5 @@
+plan,left_arm,right_arm,scenario,policy,option,n_pairs,n_subjects,window,scheduled,left_edits,left_rescues,right_edits,right_rescues,tir_worse,tbr70_worse,tbr54_worse,plasma_tir_worse,plasma_tbr70_worse,plasma_tbr54_worse,any_worse,listed
+settings,regime,combined,up,strict,nominal,16,8,full,80,8,0,5,0,6,2,0,5,1,0,7,003/6101 003/6102 007/6101 007/6102 008/6101 009/6101 009/6102
+settings,regime,combined,up,lenient,nominal,16,8,full,80,0,0,0,0,7,2,0,5,1,0,8,003/6101 003/6102 006/6101 007/6101 007/6102 008/6101 009/6101 009/6102
+settings,regime,combined,down,strict,nominal,16,8,full,80,6,13,6,10,5,3,0,5,2,0,5,003/6102 004/6101 006/6101 009/6101 009/6102
+settings,regime,combined,down,lenient,nominal,16,8,full,80,1,13,0,11,5,0,0,5,1,0,5,003/6102 004/6101 006/6101 009/6101 009/6102

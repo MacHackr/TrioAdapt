@@ -251,3 +251,33 @@ verringert das Gedächtnis diesen Anteil nur in drei Szenarien
 und lässt ihn in 13 unverändert.
 [Effekte mit Intervallen](../Comparisons/stress-regime-vs-combined.csv) ·
 [Verluste](../Comparisons/stress-regime-vs-combined-losses.csv).
+
+## simglucose · Empfindlichkeit gegenüber der Tagesprüfung
+
+[128 neue Verläufe](settings.csv) · [192 Prüfbelege](settings-verification.csv) ·
+[Herkunft](settings.json)
+
+Je 16 Fälle pro Bedarfsrichtung und Regel. Die engere
+Modellregel verschiebt die Schwellen für den Anteil unter 70
+und über 180 auf 2 und 20 %, die weitere auf 6 und 30 %.
+Alle übrigen Bestandteile der
+[synthetischen Tagesprüfung](../../../PROTOCOL.md) bleiben
+gleich. Die Tabelle vergleicht den Filter gegen TA‑04.
+
+| Bedarf | Prüfung | Δ TIR | Δ unter 70 | Δ unter 54 | Eingriffe neu / bisher | Rettungen neu / bisher |
+|---|---|---:|---:|---:|---:|---:|
+| höher | enger | −0,467 | +0,061 | 0 | 8 / 5 | 0 / 0 |
+| höher | weiter | −0,051 | +0,036 | 0 | 0 / 0 | 0 / 0 |
+| geringer | enger | −0,224 | +0,083 | 0 | 6 / 6 | 13 / 10 |
+| geringer | weiter | −0,090 | −0,047 | 0 | 1 / 0 | 13 / 11 |
+
+Der Wechselfilter senkt in keiner der vier Kombinationen die
+Eingriffszahl. Zugleich liegt die mittlere Zielzeit in allen
+vier Fällen niedriger. Innerhalb des Filters führt das
+Mahlzeitengedächtnis bei geringerem Bedarf und engerer Prüfung
+zu fünf statt sechs Eingriffen. Bei weiterer Prüfung bleibt es
+bei einem Eingriff, während die Rettungszahl von 13 auf acht
+fällt. Diese Fälle mit den Reizfolgen 6101 und 6102 sind eine
+eigenständige Sensitivitätsanalyse.
+[Filter gegen TA‑04](../Comparisons/settings-regime-vs-combined.csv) ·
+[Gedächtnis innerhalb des Filters](../Comparisons/settings-regimeMemory-vs-regime.csv).
