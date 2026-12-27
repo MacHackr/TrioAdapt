@@ -144,3 +144,22 @@ ausschließlich festem Profil gibt es kein Gesamturteil. Bei den
 regelmäßigen Lücken werden je Tag nur die tatsächlich beobachteten
 20 Stunden für die Sensorzeiten berücksichtigt. Die Plasmaauswertung
 umfasst weiterhin alle 24 Stunden.
+
+## Anzeige im iPhone-Projekt
+
+Im Verzeichnis des Repositorys prüft die folgende optimierte
+SwiftPM-Suite die [Anzeigedaten](../BENCH.md#lernende-prognosegrenzen)
+gegen alle veröffentlichten Mess-, Prüf- und Zellentabellen der
+drei ursprünglichen Gruppen. Sie läuft vollständig, sobald die
+Ergebnisse für `primary`, `transfer` und `stress` vorliegen.
+
+```sh
+TRIOADAPT_COMPLETE_BANDS=1 Research/swift.sh test -c release --filter BandArchiveTests
+```
+
+Der Schalter verlangt alle 1.472 virtuellen Verläufe. Ohne ihn
+überspringt der Test noch nicht veröffentlichte Gruppen vollständig.
+Das SwiftUI-Rendering wird auf dem Apple-Host separat geprüft. Der
+Test liest die Tabellen ausschließlich im Paket und packt sie nicht
+in den App-Bestand. Die zusätzlichen Reizfolgen `freshS` und
+`freshH` sind nur Teil der maschinellen Auswertung.

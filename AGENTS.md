@@ -378,3 +378,9 @@ If access fails, preserve the commit locally and report the failure.
 - Always run both fixed and updated limits and the original
   predictive design. Check all historical SHA-256 values and keep
   the two stimulus groups separate from the prior cohorts.
+- The iPhone comparison uses `BandComparison` and the shared
+  `ComparisonRun` worker over 736 synthetic selections. Keep the
+  issuance context separate from the time of resolution. Never
+  draw an ordered strip for crossed estimates. After all three
+  archive groups are available run the strict 1,472-trajectory
+  check in `Research/Study/BANDS_RUN.md`, then the Apple target.

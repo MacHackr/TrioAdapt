@@ -4993,3 +4993,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die letzten zehn Fälle 208 vervollständigen die Gruppe. 80/80 Originaltrajektorien im vorab gesicherten Release-Build `98ed19001`. Messdatei `b971d029fdb3d4de141d10e6d2ccf20d388cc016867babd89c8a56a1414e28ed`. Alle acht iPhone-Dateien gegen Rohdaten erneut geprüft.
 - Hauptvergleich Kombination gegen Trio 10/14, sieben Intervalle erfüllt. Zwei zusätzliche niedrige CGM-Werte bei 202 ohne niedrigen Plasmawert. Unveränderte Änderungszahl im Anstieg. Beim Rückgang zwei Änderungen weniger, aber weniger Zielzeit und mehr Rettungen unter täglicher Prüfung. Separat erster Entwurf 7/14 und spätere Verlaufserweiterung 11/14.
 - Vergleich der längeren Prüfintervalle läuft in eigener Referenzgruppe. Die neuen Aufschlüsselungen dieser 80 Fälle werden getrennt gesichert.
+
+## 2026-12-27 13:16 · 390 · TA‑22 · Interaktive Vorhersagen im bestehenden iPhone-Prüfstand
+
+- Im Einzelfall zwei eigene synthetische Regelkreise nach explizitem Start. 320 Ausgangsfälle, 160 Übertragungsfälle und 256 Störungen. Wahl zwischen festen Prognoseabständen, erstem Entwurf und vorhandener Trio-Referenz. Keine zusätzliche Geräteanbindung.
+- Die Zeitwahl für 60 und 150 Minuten rekonstruiert die zum Ausgabezeitpunkt tatsächlich vorliegenden Schätzungen und ihre späteren Messwerte. Auflösung, Meldungskontext, Verluste und verworfene Prognosen werden getrennt dargestellt. Bei ungeordneten Grenzen entfällt der Bereich. Gemeinsame abbrechbare Berechnung für TA‑21 und TA‑22.
+- 18 portable Tests in fünf Suiten in einem getrennten Swift-Runner bestanden, einschließlich Abbruch, Auswahlwechsel und asynchronem Sensorpfad. Apple-Quellen geparst, SwiftPM-Archivtest typgeprüft. Vollständiger Archivabgleich folgt nach Auswertung der drei Gruppen. Rendering und Gerätebetrieb auf Apple-Hardware bleiben offen.

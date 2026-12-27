@@ -167,6 +167,9 @@ struct TrioAdaptDashboard: View {
         if selection.supportsPool {
             AdaptPoolView(trial: selection, first: adaptive, reference: model.reference)
         }
+        if selection.supportsBands {
+            AdaptBandView(trial: selection, first: adaptive, reference: model.reference)
+        }
         if selection.undisturbed != nil {
             AdaptPairedView(model: model, comparator: comparator)
                 .id("\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.procedure.rawValue)")

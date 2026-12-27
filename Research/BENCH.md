@@ -1012,6 +1012,41 @@ Teilergebnisse zurück. Die Vergleichsrechnung läuft ausschließlich
 mit synthetischen Modellen. Ihr Ergebnis geht weder in ein Trio-Profil
 noch in einen Gerätepfad ein.
 
+### Lernende Prognosegrenzen
+
+Für dieselben 480 Fälle sowie für die 256 Belastungsfälle mit
+festem Profil gibt es im **Einzelfall** unter **Erster Entwurf**
+die Karte **Lernende Prognosegrenzen**. Mit **Beide Verläufe
+berechnen** starten zwei getrennte virtuelle Regelkreise. Eine
+Seite lernt aus den späteren Beobachtungen. Die andere hält
+die Abstände zur Grundprognose fest. Der Vergleich wird beim
+Schließen, Szenariowechsel oder Wechsel in den Hintergrund verworfen.
+
+1. Unter **Gegenprobe** die festen Grenzen, den ersten Entwurf
+   oder die Trio-Referenz wählen. Die Messgrößen und Tageskurven
+   betreffen die sechs Tage nach dem Einlauf. Eine fehlende
+   Referenz lässt sich unten lokal berechnen. Sie wird bis dahin
+   nicht durch eine Schätzung ersetzt.
+2. Unter **Eine Prognose überprüfen** 60 oder 150 Minuten wählen.
+   Der Schieber und die Pfeile gehen die später aufgelösten
+   Prognosen durch. Zuerst steht, wann die Prognose entstand,
+   darunter, wann der spätere Wert vorlag. Zeiten vor Beginn gehören
+   zum Einlauf. Die Gruppe mit Meldung enthält auch simulierte
+   Rettungskohlenhydrate. Der Kontext bezieht sich auf den
+   Ausgabezeitpunkt. Ungültig gewordene Vorhersagen über eine
+   Messlücke oder einen Profilwechsel bleiben ausgeschlossen.
+3. Die drei Marken beschreiben eine mögliche Verteilung künftiger
+   Sensorwerte. Sie sind keine individuellen Glukoseziele.
+   Sind die Grenzen vertauscht, entfällt die grafische Spanne.
+   Fehler unter bzw. über den Grenzen werden getrennt gezählt.
+   Der Vergleich des **Quantilverlusts** bezieht beide Verfahren
+   auf dieselben tatsächlichen Beobachtungen der lernenden Seite.
+   Die festen Grenzen im oberen Vergleich erzeugen dagegen einen
+   eigenen Verlauf. Die Zahl der Suchschritte unten umfasst auch
+   den Einlauf. Kein Vorschlag wird an ein Gerät weitergegeben.
+
+[Versuchsplan](Study/BANDS.md) · [Prüfung der Anzeigen](Study/BANDS_RUN.md)
+
 ## Gleich viel Vorlauf für beide Regler
 
 Nach dem Laden einer vollständigen **Gruppe** unter **Wie viele
