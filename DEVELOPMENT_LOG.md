@@ -2348,3 +2348,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Alle 30 technischen Kontrollen erneut verglichen. Das erste
   iPhone-Paket dieser Gruppe gegen Rohdaten und Tabelle geprüft.
   Zwischenstand 10/80, keine vorläufige Gruppenwertung.
+
+## 2026-12-27 03:45 · 172 · TA‑10c · Eingabegrenzen des Vergleichs auf den sieben Reihen
+
+- Der Paketbaustein für die späteren Vergleiche akzeptiert nur
+  die bisherigen Fallkombinationen. Alle Verläufe erhalten ihren
+  eigenen Reglerzustand und das zugehörige Profil. Für die
+  zwei ergänzenden Reihen ohne früheren Gedächtnislauf gibt es
+  keine künstlich hinzugefügte Vorgängerkurve.
+- Zwei Swift-Tests bestanden. Vollständige Fallzählung über
+  Szenarien, Prüfregeln und Optionen ergibt die festgelegten
+  sieben Gruppen. Trainingsprofile, falsche Startwerte und
+  Kombinationen werden abgelehnt. Noch keine neuen Auswertungen.
+- Die logarithmische Vergleichsserie erhält einen zweiten
+  Arbeitsprozess auf derselben archivierten Version. Die
+  Fallliste und sämtliche Referenzparameter bleiben erhalten.
