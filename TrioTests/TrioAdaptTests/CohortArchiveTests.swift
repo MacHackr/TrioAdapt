@@ -81,6 +81,36 @@
             #expect(seen.count == 54)
         }
 
+        func checkOverlap(_ group: Group, arm: String, plan: String, strict: Bool) throws {
+            let path = "Research/Results/TA15/Analysis/\(plan)-trio-directions.csv"
+            let url = root.appendingPathComponent(path)
+            if !strict, group.family != .primary, !FileManager.default.fileExists(atPath: url.path) { return }
+            let data = try String(contentsOf: url, encoding: .utf8)
+            try #require(!data.contains("\""))
+            let rows = data.split(whereSeparator: \.isNewline)
+            let first = try #require(rows.first)
+            let fields = first.split(separator: ",").map(String.init)
+            var seen = Set<String>()
+            for row in rows.dropFirst() {
+                let values = row.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
+                guard fields.count == values.count else { throw Group.Failure.incomplete }
+                let columns = Dictionary(uniqueKeysWithValues: zip(fields, values))
+                guard columns["group"] == plan, columns["method"] == arm, columns["reference"] == "trio" else { continue }
+                let label = try #require(columns["duration"])
+                guard ["sustained", "pulse"].contains(label), seen.insert(label).inserted else { throw Group.Failure.mismatched }
+                let entry = try #require(group.overlap(pulse: label == "pulse"))
+                let counts = [
+                    "n": entry.cases, "up_and_down": entry.both, "up_only": entry.upOnly,
+                    "down_only": entry.downOnly, "neither": entry.neither, "reference_active_both": entry.referenceBoth
+                ]
+                for (field, value) in counts where Int(columns[field] ?? "") != value {
+                    Issue.record("TA-15 mismatch at \(plan) \(label) for \(field)")
+                    return
+                }
+            }
+            #expect(seen.count == 2)
+        }
+
         func expected(_ measure: Measure, _ row: [String: String]) throws -> Int {
             func number(_ name: String) throws -> Double { try #require(Double(row[name] ?? "")) }
             switch measure {
@@ -165,6 +195,7 @@
                 #expect(comparisons == read * 54)
                 let plan = String(try #require(prefix.split(separator: "/").last))
                 try deadlines(group, arm: arm, plan: plan, strict: strict)
+                try checkOverlap(group, arm: arm, plan: plan, strict: strict)
                 verified += original.count
                 print("\(family.code) \(read) packs, \(original.count) pairs, \(comparisons) paired counts")
             }

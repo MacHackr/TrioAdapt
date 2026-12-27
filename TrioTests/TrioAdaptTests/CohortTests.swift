@@ -240,3 +240,33 @@ extension CohortTests {
         }
     }
 }
+
+extension CohortTests {
+    @Test("Benefits in different seeds never count as a joint success") func overlap() throws {
+        let baseline = try readout()
+        let changed = try readout(first: Array(repeating: 195, count: 80), edits: [TA.day])
+        let low = try readout(first: [53])
+        let rows = try rows(.transfer) { key in
+            guard key.subject == 101 else { return (baseline, baseline) }
+            if key.policy == .fixed {
+                let miss = (key.scenario == .up && key.seed == 8101) || (key.scenario == .down && key.seed == 8102)
+                return miss ? (low, baseline) : (baseline, baseline)
+            }
+            return (baseline, changed)
+        }
+        let group = try Group(.transfer, records: rows)
+        let persistent = try #require(group.overlap(pulse: false))
+        #expect(persistent.cases == 16 && persistent.both == 0 && persistent.neither == 14)
+        #expect(persistent.upOnly == 1 && persistent.downOnly == 1 && persistent.referenceBoth == 2)
+        let pulse = try #require(group.overlap(pulse: true, subject: 101))
+        #expect(pulse.cases == 2 && pulse.both == 2 && pulse.referenceBoth == 2)
+        #expect(pulse.upOnly == 0 && pulse.downOnly == 0 && pulse.neither == 0)
+        #expect(group.overlap(pulse: false, subject: 999) == nil)
+        let source = rows.filter { $0.key.scenario == .down || $0.key.scenario == .up }
+        #expect(Group.Overlap(Array(source.reversed()), pulse: false) == persistent)
+        #expect(Group.Overlap(Array(source.dropLast()), pulse: false) == nil)
+        #expect(Group.Overlap(Array(source.dropLast()) + [source[0]], pulse: false) == nil)
+        #expect(Group.Overlap(source, pulse: true) == nil)
+        #expect(Group.Overlap([], pulse: false) == nil)
+    }
+}

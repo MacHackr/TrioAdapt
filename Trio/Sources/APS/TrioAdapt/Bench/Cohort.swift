@@ -309,3 +309,63 @@ extension TrioAdapt.Cohort {
         return Deadline(subset, at: lead)
     }
 }
+
+extension TrioAdapt.Cohort {
+    /// TA-15. Pair exactly the same profile and seed in both directions. Counts are integers
+    /// because the denominator is identical across all four complete worlds per controller.
+    struct Overlap: Equatable, Sendable {
+        let cases: Int
+        let upOnly, downOnly, both, neither: Int
+        let referenceBoth: Int
+
+        init?(_ records: [Pair], pulse: Bool) {
+            let up: TrioAdapt.Scenario = pulse ? .pulseUp : .up
+            let down: TrioAdapt.Scenario = pulse ? .pulseDown : .down
+            let pairs = Dictionary(grouping: records) { $0.key }
+            guard !records.isEmpty, pairs.count == records.count else { return nil }
+            let starts = records.filter { $0.key.scenario == up && $0.key.policy == .fixed }
+            guard starts.count * 4 == records.count else { return nil }
+
+            func glucose(_ pair: Pair) -> Bool {
+                let x = pair.learned.summary
+                let y = pair.original.summary
+                return x.inRange >= y.inRange && x.below70 <= y.below70 && x.below54 <= y.below54
+            }
+
+            func fewer(_ pair: Pair) -> Bool {
+                pair.learned.summary.changes < pair.original.summary.changes
+            }
+
+            var rise = 0, fall = 0, shared = 0, active = 0
+            for origin in starts {
+                func record(_ scenario: TrioAdapt.Scenario, _ policy: TrioAdapt.ReviewPolicy) -> Pair? {
+                    let key = Key(subject: origin.key.subject, seed: origin.key.seed, scenario: scenario, policy: policy)
+                    return pairs[key]?.first
+                }
+                guard let upDaily = record(up, .standard), let downFixed = record(down, .fixed),
+                      let downDaily = record(down, .standard) else { return nil }
+
+                let a = glucose(origin) && glucose(upDaily) && fewer(upDaily)
+                let b = glucose(downFixed) && glucose(downDaily) && fewer(downDaily)
+                if a, b { shared += 1 }
+                else if a { rise += 1 }
+                else if b { fall += 1 }
+                if upDaily.original.summary.changes > 0, downDaily.original.summary.changes > 0 { active += 1 }
+            }
+            cases = starts.count
+            both = shared
+            upOnly = rise
+            downOnly = fall
+            neither = starts.count - shared - rise - fall
+            referenceBoth = active
+        }
+    }
+
+    func overlap(pulse: Bool, subject: Int? = nil) -> Overlap? {
+        let scenarios: [TrioAdapt.Scenario] = pulse ? [.pulseUp, .pulseDown] : [.up, .down]
+        let subset = records.filter { pair in
+            scenarios.contains(pair.key.scenario) && (subject == nil || subject == pair.key.subject)
+        }
+        return Overlap(subset, pulse: pulse)
+    }
+}

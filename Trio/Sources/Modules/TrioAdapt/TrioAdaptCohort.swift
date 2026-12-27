@@ -120,6 +120,7 @@ struct AdaptCohortResult: View {
             )
             .font(.footnote)
             .foregroundStyle(.secondary)
+            AdaptCohortOverlap(group: group, subject: subject)
             if subject != nil {
                 Text("Einzelprofil mit denselben Regeln. Die Aussage über die gesamte Gruppe bezieht sich auf alle Profile.")
                     .font(.footnote.weight(.medium))

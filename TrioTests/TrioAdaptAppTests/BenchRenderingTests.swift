@@ -32,6 +32,8 @@ import UIKit
         #expect(long.offers == 776 && long.referenceOffers == 776 && long.referenceEdits == 28)
         #expect(short.same == 160 && long.same == 160)
         #expect(short.both == 0 && long.both == 0)
+        let joint = try #require(group.overlap(pulse: false))
+        #expect(joint.neither == 32 && joint.both == 0 && joint.referenceBoth == 3)
         for width in [320, 393] {
             let view = VStack {
                 AdaptCohortResult(group: group, open: { _ in })

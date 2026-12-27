@@ -4918,3 +4918,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die statische Prüfung erkennt zusätzlich Verbindungen zwischen den rein synthetischen Modellen für Bedarfswechsel, Modellmischung oder Prognosegrenzen und den Geräteadaptern. Sie schlägt auch bei gemischten Quelldateien oder Verwendungen außerhalb des isolierten Modell- und Anzeigebereichs an. Der ausdrücklich vorgesehene TA‑01-Beobachter im isolierten Prüfstand bleibt getrennt davon.
 - Acht Python-Tests einschließlich eingeschleuster Aufrufe in beiden Richtungen bestanden. 985 Swift-Dateien einschließlich der in Arbeit befindlichen Anzeigen auf Befehlsgrenzen geprüft. Die Quellprüfung ist eine zusätzliche Kontrolle und ersetzt weder ein Treiberaudit noch einen Hardwareversuch.
+
+## 2026-12-27 12:38 · 377 · Gruppenbericht · Dieselben Fälle in beiden Richtungen
+
+- Die iPhone-Ansicht verknüpft vier Paare je Profil und Reizfolge. Dauerhafte und eintägige Änderungen sind getrennt wählbar. Sichtbar sind gemeinsame, einseitige und ausbleibende Erfolge sowie die Grenze durch bereits null Änderungen. Unvollständige und doppelte Schlüssel werden verworfen.
+- 22 Swift-Tests in vier Suiten bestanden, darunter getrennte Erfolge in verschiedenen Reizfolgen und ungültige Gruppen. Die erweiterte optimierte Archivprüfung wird mit den vollständigen TA‑15-Tabellen ausgeführt. Die Apple-Darstellungsprobe verwendet bewusst identische Referenzseiten. Ihre Ausführung auf iOS steht aus.

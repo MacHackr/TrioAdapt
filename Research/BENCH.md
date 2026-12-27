@@ -987,3 +987,28 @@ entstehen lokal aus den Tagesverläufen. Die Auswahl der Frist
 verschiebt keine frühere Entscheidung und plant weder Benachrichtigungen
 noch Geräteabfragen. Ein verbliebener Termin erfasst keine tatsächlich
 aufgewendete Arbeitszeit.
+
+### Gemeinsamer Erfolg in beiden Richtungen
+
+Im Gruppenbericht **Wie oft gelingt beides im selben Fall?** öffnen.
+Die Einheit ist genau ein virtuelles Profil mit einer Reizfolge.
+Für **Dauerhaft** oder **Ein Tag** werden zu diesem Schlüssel vier
+Paare verglichen. Anstieg und Abfall werden jeweils mit festem Profil
+und mit täglicher Nachprüfung durchgerechnet. Pro Richtung zählen
+sechs Glukosebedingungen und die strikte Einsparung mindestens einer
+Einstellungsänderung beim täglichen Termin. Die Berechnung verwendet
+ganze Fünf-Minuten-Schritte über sechs Auswertungstage. Doppelte
+Schlüssel oder fehlende Paare lassen keine Gesamtaussage zu.
+
+Im ersten Hauptvergleich erreicht der Gruppenmittelwert 12 von 14
+Punktkriterien. Die Einzelzählung ergibt vier Fälle nur beim Anstieg,
+drei nur beim Abfall und 25 in keiner Richtung. Keiner der 32 Fälle
+erfüllt alle 14 Bedingungen. Trio ändert bei nur drei von 32 Fällen
+das Profil in beiden Richtungen. In den übrigen 29 Fällen ist das
+strikte Einsparziel schon rechnerisch in mindestens einer Richtung
+unerreichbar. Bei den eintägigen Störungen bleibt ein Fall nur beim
+Anstieg. Die Aufschlüsselung nach Profil wirkt auch auf diese Karte.
+
+Die Archivprüfung vergleicht die Zählungen getrennt für beide
+Störungsdauern mit [TA‑15](Results/TA15/README.md). Dieser Test
+ist unabhängig von der Prüfung des Mittelwerts.
