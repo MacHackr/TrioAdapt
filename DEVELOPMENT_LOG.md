@@ -4770,3 +4770,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die eigenen Sechstagesziele könnten rückblickend mit je drei Änderungen statt sechs und acht erreicht werden. Unter den täglichen Anforderungen steigen die Minima auf sechs und sieben.
 - Bei gemeinsamen Sechstagesvorgaben gegenüber täglichem Trio drei sichere Vorteile beim Anstieg und fünf beim Abfall. Je drei Ziele sind mit keinem der 32 Pläne erreichbar. Unter der täglichen Forderung beim Abfall alle acht unerreichbar. Keine Vorabverfügbarkeit der günstigen Termine.
 - Falltabelle, Zusammenfassung und Eingangsbeleg unabhängig erneut erzeugt und geprüft.
+
+## 2026-12-27 11:28 · 348 · TA‑13 · Reaktion und Annäherung auf den Hovorka-Profilen 301–308
+
+- Die Originalmessungen und acht Tabellen für dieselben künstlichen Verläufe mit und ohne Störung geprüft. 80 komplette Referenzläufe. Bei dauerhafter Störung keine Annäherung binnen 24 Stunden in beiden Gruppen, obwohl beim Minderbedarf 7/8 interne Signale der Mahlzeitenregel reagiert haben.
+- Nach dem Ende des eintägigen Anstiegs 8 statt 4 Annäherungen binnen 24 Stunden, nach Ende des eintägigen Abfalls 7 statt 5. Durchschnittliche Abstände und Zeitanteile des jeweiligen ungestörten Vergleichs bleiben getrennt.

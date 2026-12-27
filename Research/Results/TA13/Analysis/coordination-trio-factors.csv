@@ -1,0 +1,13 @@
+cohort,arm,pairs,profiles,scenario,scale,event,responses,responses_and_return,horizon,observed,censored,restricted,first,last,median_observed,by6,by12,by24,by48,by72,by120,by144
+coordination,trio,8,8,up,prior,response,4,,1728,4,4,1231.5,276,1248,708.0,0,0,1,1,3,4,4
+coordination,trio,8,8,up,twin,response,8,,1728,8,0,723.75,72,1680,714.0,1,1,2,2,6,7,8
+coordination,trio,8,8,down,prior,response,8,,1728,8,0,437.25,84,1698,204.0,0,1,5,7,7,7,8
+coordination,trio,8,8,down,twin,response,8,,1728,8,0,705.0,156,1488,645.0,0,0,3,3,5,7,8
+coordination,trio,8,8,pulseUp,prior,response,1,,288,1,7,286.5,276,276,276,0,0,1,,,,
+coordination,trio,8,8,pulseUp,prior,return,1,1,1440,8,0,92.25,72,138,87.0,3,8,8,8,8,8,
+coordination,trio,8,8,pulseUp,twin,response,2,,288,2,6,259.5,72,276,174.0,1,1,2,,,,
+coordination,trio,8,8,pulseUp,twin,return,2,2,1440,8,0,108.75,72,246,78.0,2,6,8,8,8,8,
+coordination,trio,8,8,pulseDown,prior,response,5,,288,5,3,209.25,84,216,162,0,1,5,,,,
+coordination,trio,8,8,pulseDown,prior,return,5,5,1440,8,0,250.5,72,1254,72.0,5,5,7,7,7,8,
+coordination,trio,8,8,pulseDown,twin,response,3,,288,3,5,242.25,156,174,168,0,0,3,,,,
+coordination,trio,8,8,pulseDown,twin,return,3,3,1440,8,0,114.75,72,264,72.0,5,6,8,8,8,8,

@@ -206,3 +206,34 @@ Größe und welchen Abstand man verlangt.
 [TrioAdapt](Analysis/primary-controllers-distances.csv) ·
 [Gepaarte Differenzen](Analysis/primary-trio-effects.csv) ·
 [Verlaufsprüfung](Measurements/primary-trio.json)
+
+## Mahlzeitengedächtnis und Trio auf 301–308
+
+Das interne Signal reagiert bei festem Profil binnen 24 Stunden
+in 5 statt 1 von 8 Fällen beim Anstieg und in 7 statt 5 beim
+Abfall. **Kein** Verlauf erreicht innerhalb dieser Frist die oben
+definierte dauerhafte Annäherung an die jeweils eigene stabile
+Simulation. Über sechs Tage ist der mittlere absolute Abstand
+bei allen acht Paaren in beiden Richtungen geringer. Beim Anstieg
+liegt der Gruppenwert bei 7,97 statt 14,09 mg/dl, beim Abfall
+bei 11,29 statt 17,86 mg/dl. Trotzdem ist bei drei bzw. zwei
+Paaren mindestens einer der drei absoluten Sensoranteile ungünstiger.
+
+| Ereignis | Annäherung binnen 24 h | Bis zum Ende offen | Begrenztes Mittel in Stunden |
+|---|---:|---:|---:|
+| Dauerhafter Anstieg | 0 / 0 | 3 / 7 | 138,86 / 143,25 |
+| Dauerhafter Abfall | 0 / 0 | 5 / 7 | 140,24 / 143,75 |
+| Nach eintägigem Anstieg | 8 / 4 | 0 / 0 | 15,56 / 55,91 |
+| Nach eintägigem Abfall | 7 / 5 | 0 / 0 | 17,80 / 30,40 |
+
+Jeweils Gedächtnis / Trio, acht Verläufe pro Seite. Nach Ende
+des eintägigen Anstiegs beträgt die Differenz der begrenzten
+Mittelwerte −40,34 Stunden [−72,92 bis −6,77]. Nach dem kurzen
+Abfall sind es −12,59 Stunden [−34,09 bis +5,97]. Das zweite
+Modellintervall umfasst auch eine Verzögerung. Diese Erholungszeit
+ist von der Rückkehr des internen Signals zu unterscheiden.
+
+[Originalwerte](Analysis/coordination-trio-distances.csv) ·
+[TrioAdapt](Analysis/coordination-controllers-distances.csv) ·
+[Unterschiede](Analysis/coordination-trio-effects.csv) ·
+[Messnachweis](Measurements/coordination-trio.json)

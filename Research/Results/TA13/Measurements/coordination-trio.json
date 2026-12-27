@@ -1,0 +1,38 @@
+{
+  "arms": [
+    "trio"
+  ],
+  "histories": 80,
+  "inputs": {
+    "PAIRED_TIME.md": "58b2fc062e739f53566a8a0b03e29da20254168e06655f1a2d06b1ea7cc75568",
+    "cadence.py": "df33859354addfaa9a301a1e5492a84656f82b2e2d5ba62cae26a32ddbd069be",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "paired_time.py": "54b2c9d42f739e2b1e1385a495bc200b888b2e0f0219cc939b1cb01f92253dea",
+    "paired_trace.py": "2ff796d80be030cb4caebad5ead346e39a9ef22cc77cfd37260d7cc55bbf6371",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "outputs": {
+    "coordination-trio-blocks.csv": "3fa9152b75323174a8948cde466b46e2f59115aad90ae4d51f9ab6bf3f892721",
+    "coordination-trio-distances.csv": "986ac3b5257e948af96478facce095edd40cd6e7a20d767797142659a9b295cb",
+    "coordination-trio-factors.csv": "73f4ab86b229c822d5fe2352592ab60ea683eca5ce849033bf9dd15cb78f0be4",
+    "coordination-trio-forks.csv": "6013e2f5f2ed69a4e20d3b042b9d69a23b6e7f5475bded930e8d2a77988db2ec",
+    "coordination-trio-reviews.csv": "4a7972d10ec8cae7123ea9c3ceb11a8ea1a2a8756727cfc22063c1fa56b9d40f",
+    "coordination-trio-sources.csv": "fe2faedf97261688ffac641d8e0ad53b10eb065ba0c7c5219957b8b786455d10"
+  },
+  "plan": "coordination",
+  "raw_sha256": "403dd62d0dfc07745a791e43ae593373627f981ff8e697a394022fa1f0fdec8b",
+  "rows": {
+    "blocks": 768,
+    "distances": 192,
+    "factors": 32,
+    "forks": 32,
+    "reviews": 16,
+    "sources": 80
+  },
+  "scored_sha256": "bc7fabbd42ab1ac05fe1589ecc32dc0d09691124a87a7cb774bd39d48e19c89d",
+  "stage": "trio"
+}

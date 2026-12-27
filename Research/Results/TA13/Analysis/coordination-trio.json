@@ -1,0 +1,73 @@
+{
+  "arm_pairs": [
+    [
+      "combined",
+      "trio"
+    ],
+    [
+      "memory",
+      "trio"
+    ],
+    [
+      "regime",
+      "trio"
+    ],
+    [
+      "regimeMemory",
+      "trio"
+    ]
+  ],
+  "arms": [
+    "trio"
+  ],
+  "bootstrap": {
+    "generator": "numpy PCG64",
+    "interpolation": "linear",
+    "limits": [
+      0.025,
+      0.975
+    ],
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "inputs": {
+    "PAIRED_TIME.md": "58b2fc062e739f53566a8a0b03e29da20254168e06655f1a2d06b1ea7cc75568",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "paired_analysis.py": "90c52babc5e9ca8b8678bc2c4439a29e457070fa9256f9bfdd373e2e70dee664",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "paired_tables.py": "f5a55a3c9c6e31d7e1cc221c60398ed2b0c11d43e1690ce44b929f456e5f3f26",
+    "paired_time.py": "54b2c9d42f739e2b1e1385a495bc200b888b2e0f0219cc939b1cb01f92253dea",
+    "paired_trace.py": "2ff796d80be030cb4caebad5ead346e39a9ef22cc77cfd37260d7cc55bbf6371",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "7878317c6a8ac085e7960fbf97b66d7f9785e5454a386f8bbfce70717ad423f7",
+    "trio": "8d8cd685a35cc960425dbe32666954460d01841542a6e75ff34d09bc31919586"
+  },
+  "outputs": {
+    "coordination-trio-absolute.csv": "0c71bd6a609bb144581219a73c57d9aafc709e0174dd535aa3915ab6a20f3d81",
+    "coordination-trio-blocks.csv": "db6f2c710ddfb990591c283e7784ecc7ccf05b390c51b82aaa7d23f859c5fd5f",
+    "coordination-trio-distances.csv": "67ac91d8591a317833088c115261356de31a9af956d140f3e10c567684279ada",
+    "coordination-trio-effects.csv": "2890aee3972fb88a3bd1b1ba817c009576e3c3aed003a107de6aae4c7f906793",
+    "coordination-trio-factors.csv": "b1dcdf7943687e6eecee2cab9cc784eaca9a01afdfc5ce5134f8bfb3dc3c0681",
+    "coordination-trio-forks.csv": "9b528e727758a09c52ef2be20d40d314c2db3d02c091f76ec4fbf49e5f0bc371",
+    "coordination-trio-losses.csv": "119a9476b67655f19a09ad66cff1e6886097f2d4ab5a4d7d6232a69d0a1bcd3e",
+    "coordination-trio-reviews.csv": "91c6db05918dc88219020166e7caaae7a5f0f341d4bf264d776a4ae10d2e18ae"
+  },
+  "plan": "coordination",
+  "rows": {
+    "absolute": 12,
+    "blocks": 96,
+    "distances": 24,
+    "effects": 1080,
+    "factors": 12,
+    "forks": 28,
+    "losses": 32,
+    "reviews": 10
+  },
+  "stage": "trio"
+}
