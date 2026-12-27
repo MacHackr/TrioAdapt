@@ -78,6 +78,35 @@ Aus dem Repository-Stamm mit Node.js ausführen.
 node Research/Study/sustained_audit.cjs
 ```
 
-Dieser gesonderte Vergleich beantwortet nur die Zählfrage bei
-konstantem und dauerhaft geändertem Bedarf. Er enthält keine
-Bewertung der Sensorzeiten und keine Messung menschlicher Arbeit.
+Dieser Teil beantwortet ausschließlich die Zählfrage bei konstantem und
+dauerhaft geändertem Bedarf. Die Belastung realer Menschen wurde nicht
+gemessen.
+
+## Unabhängige Kontrolle aller 14 Hauptbedingungen
+
+Auch der Zielkonflikt bleibt bestehen. **Alle 81 Prüfregeln erreichen
+12 von 14 Kriterien.** Bei sinkendem Bedarf ist die Zeit im Zielbereich
+sowohl bei festem als auch bei täglich geprüftem Profil kürzer. Dies
+sind bei jeder Regel dieselben zwei verfehlten Kriterien.
+
+Die zweite Berechnung im Skript nutzt die Tagesanteile aus TA‑01. Jeder
+Anteil muss sich auf eine ganze Anzahl von Messungen zurückführen
+lassen. Für jede Regel muss ein vollständiger Verlauf aus eigener
+Rückkopplung zu allen fünf Entscheidungen passen. Stimmen mehrere
+überein, müssen die Änderungen und Glukosezeiten identisch sein. Vor
+der ersten abweichenden Änderung müssen auch die Tageszählungen
+übereinstimmen. Fehlende Daten oder ein unpassender Verlauf beenden die
+Prüfung. Bei den Zusatzkurven werden die Zeitbereiche direkt aus den
+Sensormessungen gezählt.
+
+| Dauerhafter Bedarf bei täglicher Prüfung | Minuten im Ziel | Minuten unter 70 | Minuten unter 54 | Änderungen |
+|---|---:|---:|---:|---:|
+| Anstieg | +82,19 bis +104,06 | −4,53 bis −3,44 | 0 | −3 bis −2 |
+| Rückgang | −13,91 bis −8,91 | −25,94 bis −23,13 | −2,34 bis −0,78 | −5 bis −3 |
+
+Alle Spannen umfassen die 81 Varianten. Zeitangaben sind mittlere
+Differenzen je Sechstageverlauf, Änderungen sind Differenzen der Summen
+aus 32 Verläufen. Gerechnet wird mit ganzen Fünf-Minuten-Schritten.
+Die Spannen sind keine Konfidenzintervalle. Die Profile und die
+Startwerte sind bei allen 81 Regeln dieselben. Für die kurzen Wechsel
+und das zweite Glukosesignal wird die getrennte Gesamtprüfung benötigt.

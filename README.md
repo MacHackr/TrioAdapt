@@ -61,8 +61,11 @@ Eine [Zusatzanalyse mit 81 leicht veränderten Tagesregeln](Research/Results/TA2
 prüft eine andere Unsicherheit. Bei denselben acht Profilen bleibt
 innerhalb jeder dieser Regeln mindestens eine Änderung pro dauerhafter
 Richtung eingespart. Beim eintägigen Anstieg bleibt mindestens eine
-zusätzliche Änderung. Für unbekannte weitere Glukoseverläufe nach einer
-abweichenden Entscheidung werden keine Zielzeiten geschätzt.
+zusätzliche Änderung. Die [Nachrechnung mit vollständigen Rückmeldungen](Research/Results/TA25c/README.md)
+zeigt für alle 81 Varianten dieselben beiden verfehlten Zeitbedingungen.
+Bei sinkendem Bedarf und täglicher Prüfung gehen je Sechstageverlauf
+im Mittel 8,91 bis 13,91 Minuten im Ziel verloren. Keine Tagesregel
+spart in beiden Richtungen mehr Änderungen ein als bei konstantem Bedarf.
 
 **Weniger Änderungen bedeuten nicht automatisch weniger Prüfungen.**
 Bei derselben [rechnerischen Vorprüfung](Research/Results/TA18/README.md)

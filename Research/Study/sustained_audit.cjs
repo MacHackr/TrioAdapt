@@ -29,6 +29,7 @@ function bounds(row, key, value) {
   need(integer(row[key+"_lower"]) <= value && value <= integer(row[key+"_upper"]), "Old bound violated");
 }
 const histories = new Map();
+const rawTicks = new Map();
 function load(key) {
   if (histories.has(key)) return histories.get(key);
   // One complete new action sequence per unresolved arm and scenario suffices here.
@@ -54,6 +55,7 @@ function load(key) {
       high: readings.filter(x => x>180).length
     });
   }
+  rawTicks.set(key,ticks);
   histories.set(key,days);
   return days;
 }
@@ -131,3 +133,140 @@ function audit() {
   return {resolved:unresolved,previouslyOpen:open,worlds:histories.size,fewer,additional,distribution};
 }
 console.log(JSON.stringify(audit()));
+
+// Separate reconstruction of all fourteen primary outcomes. Rebuild daily
+// glucose counts from the released primary tables before looking up edits.
+const primaryMetrics = ["tir","tbr70","tbr54"];
+const originalRule = "12_3_73_2";
+const events = ["up","down","stable"];
+function keyOf(row) {
+  return [row.arm,row.subject,row.seed,row.scenario].join("-");
+}
+function count(percent, denominator) {
+  const ticks=Number(percent)*denominator/100;
+  need(percent!=="" && ticks>=0 && ticks<=denominator && Math.abs(ticks-Math.round(ticks))<1e-8,
+       "Not a whole count");
+  return Math.round(ticks);
+}
+function recorded(row) {
+  need(row.option==="nominal" && Number(row.coverage)===100, "Incomplete sensor record");
+  const days=Array.from({length:6},(_,i)=>primaryMetrics.map(m=>count(row["d"+(i+1)+"_"+m],288)));
+  const total=primaryMetrics.map(m=>count(row[m],1728));
+  need(total.every((n,i)=>n===days.reduce((a,d)=>a+d[i],0)), "Days do not sum to six-day total");
+  return {days,total,edits:integer(row.edits)};
+}
+function actions(days,rule) {
+  const [lo,very,high,limit]=rule.split("_").map(integer);
+  let result="";
+  for (const [t,l,v] of days.slice(0,5)) {
+    need(v<=l && t+l<=288,"Inconsistent day");
+    // There are only five decision days and at most three actions with a
+    // two-day cooldown. Starting in the middle, no fourth action can occur.
+    result += /[UD]$/.test(result) ? "." : l>=lo || v>=very ? "D" : 288-t-l>=high && l<=limit ? "U" : ".";
+  }
+  return result;
+}
+function simulated(key) {
+  const daily=histories.get(key);
+  need(daily, "Missing a newly simulated path");
+  const ticks=rawTicks.get(key);
+  const days=Array.from({length:6},(_,i)=>{
+    const seq=ticks.slice(576+i*288,576+(i+1)*288).map(r=>integer(r.cgm));
+    need(seq.length===288 && seq.every(n=>n>0), "Sensor gap");
+    return [seq.filter(n=>n>=70 && n<=180).length,seq.filter(n=>n<70).length,seq.filter(n=>n<54).length];
+  });
+  const total=primaryMetrics.map((_,i)=>days.reduce((n,d)=>n+d[i],0));
+  const pattern=daily.map(d=>d.observed).join("");
+  return {days,total,pattern,edits:pattern.replaceAll(".","").length};
+}
+function primaryWorlds() {
+  const worlds=new Map(), samples=new Map();
+  for (const row of [...read("TA01/primary-trio.csv"),...read("TA01/primary-adapt-ablation.csv")]) {
+    if (row.arm==="ablation" || !events.includes(row.scenario)) continue;
+    need(["trio","adapt"].includes(row.arm) && ["fixed","standard"].includes(row.policy), "Unexpected arm");
+    const id=keyOf(row), twin=[row.subject,row.seed,row.scenario].join("/");
+    need(/^[0-9a-f]{64}$/.test(row.stimuli) && (!samples.has(twin)||samples.get(twin)===row.stimuli), "Changed stimulus");
+    samples.set(twin,row.stimuli);
+    if (!worlds.has(id)) worlds.set(id,{});
+    const options=worlds.get(id);
+    need(!options[row.policy],"Repeated row");
+    const rec=recorded(row);
+    rec.pattern=row.policy==="fixed" ? "....." : actions(rec.days,originalRule);
+    need(rec.edits===rec.pattern.replaceAll(".","").length,"Wrong edit count");
+    options[row.policy]=rec;
+  }
+  need(worlds.size===192 && samples.size===96,"Not all arms and profiles");
+  for (const [id,options] of worlds) {
+    need(options.standard && options.fixed,"Missing matched arm");
+    if (histories.has(id)) options.alternative=simulated(id);
+    const candidates=Object.values(options);
+    for (const a of candidates) for (const b of candidates) {
+      for (let d=0;d<6;++d) {
+        need(a.days[d].every((v,k)=>v===b.days[d][k]), "Changed glucose before an edit");
+        if (a.pattern[d]!==b.pattern[d]) break;
+      }
+    }
+  }
+  return worlds;
+}
+function auditTimes() {
+  const worlds=primaryWorlds();
+  const rules=read("TA25b/primary-trio-groups.csv").filter(r=>r.window==="sustained");
+  const previous=read("TA23/primary-trio-cases.csv").filter(r=>events.includes(r.scenario));
+  const report={};
+  for (const {rule} of rules) {
+    const sums={}, coverage=new Set();
+    for (const item of previous.filter(v=>v.rule===rule)) {
+      for (const side of ["left","right"]) {
+        const arm=side==="left"?"adapt":"trio";
+        const id=keyOf({...item,arm});
+        need(!coverage.has(id) && worlds.has(id), "Wrong sensor cohort");
+        coverage.add(id);
+        const candidates=worlds.get(id);
+        const matching=Object.values(candidates).filter(w=>actions(w.days,rule)===w.pattern);
+        const chosen=matching[0];
+        need(chosen && matching.every(w=>w.pattern===chosen.pattern && w.total.every((v,k)=>v===chosen.total[k])),
+             "No unique closed-loop history");
+        need(chosen.pattern.startsWith(item[side+"_actions"]), "Known daily action changed");
+        bounds(item, side, chosen.edits);
+        for (const [mode,world] of [["fixed",candidates.fixed],["daily",chosen]]) {
+          const label=mode+"_"+item.scenario;
+          const sign=side==="left"?1:-1;
+          const current = (sums[label] ??= [0,0,0,0]);
+          [...world.total,world.edits].forEach((value,k)=>current[k]+=sign*value);
+        }
+      }
+    }
+    need(coverage.size===192,"Wrong group size");
+    const tests={};
+    for (const direction of ["up","down"]) {
+      for (const mode of ["fixed","daily"]) {
+        const prefix=mode+"_"+direction;
+        const [target,low,very,edits]=sums[prefix];
+        tests[prefix+"_target_min"]=Number(target>=0);
+        tests[prefix+"_low70_min"]=Number(low<=0);
+        tests[prefix+"_low54_min"]=Number(very<=0);
+        if (mode==="daily") tests[prefix+"_edits"]=Number(edits<0);
+      }
+    }
+    const total=Object.values(tests).reduce((a,b)=>a+b,0);
+    report[rule]={total,tests,sums};
+  }
+  need(report[originalRule].total===12 && report[originalRule].sums.daily_down[0]===-82,"Changed main result");
+  return report;
+}
+const checks=auditTimes();
+const distribution={};
+for (const record of Object.values(checks)) distribution[record.total]=(distribution[record.total]||0)+1;
+console.log(JSON.stringify({rules:Object.keys(checks).length,conditions:distribution}));
+
+for (const key of ["fixed_up","fixed_down","daily_up","daily_down","daily_stable"]) {
+  const sums = Object.values(checks).map(row=>row.sums[key]);
+  const bounds = sums[0].map((_,i)=>{
+    const entries = sums.map(r=>r[i]);
+    return [Math.min(...entries),Math.max(...entries)];
+  });
+  // Each pair gives the smallest and largest aggregate change across the 81 rules.
+  console.log(JSON.stringify({key, targetTicks:bounds[0], lowTicks:bounds[1],
+                              veryLowTicks:bounds[2], edits:bounds[3]}));
+}
