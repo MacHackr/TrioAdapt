@@ -6125,3 +6125,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die offene Frage nach dem Gedächtnis des Schätzers auf einen einzelnen Eingriff begrenzt. Messzeitpunkte, Negativkontrolle, beide Familien und Auswertungsfenster vor der Zusatzrechnung festgelegt. Die Nachwirkung früherer Aktionen bleibt aktiv.
 - Diagnostische Kenntnis der Störungsdauer, keine Aufnahme in die Reglerauswahl, die App oder den primären Vergleich. Die weiter laufenden Originalrechnungen bleiben unverändert.
+
+## 2026-12-27 23:10 · 608 · TA‑02 · Sieben vollständige Profile mit sigmoider Dynamik
+
+- Die vier Startwerte für Profil 009 schließen den nächsten Block. 280/320 Fälle gegen das unveränderte Trio in der zweiten dynamischen Konfiguration nachgeprüft, Teilstand `9e4f17f6a489aa74d0847eefe3bf97a29bdb95f7b5d0d41e4365de13ac584eeb`.
+- Die gemeinsamen Anfangsverläufe dienen nur der Rechenzeitersparnis. Für 009/4104 liefen 13.497 unterschiedliche Aufrufe der Originalentscheidung. Der Abschnitt für 010 und die gesonderte Kontrolle der späten Verläufe bleiben offen.
