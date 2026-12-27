@@ -1,0 +1,74 @@
+{
+  "arms": [
+    "trio",
+    "adapt",
+    "combined",
+    "memory",
+    "regime",
+    "regimeMemory",
+    "pool",
+    "onlineBand"
+  ],
+  "assignments": 16777216,
+  "homogeneous": {
+    "adapt": 12,
+    "combined": 12,
+    "memory": 12,
+    "onlineBand": 12,
+    "pool": 12,
+    "regime": 10,
+    "regimeMemory": 10
+  },
+  "inputs": {
+    "Analysis/primary-combined-vs-trio.csv": "51e63e6d8fb4fee867b0b9ee797ca5791204efe82cbfca9a97c2e9208cec601e",
+    "Analysis/primary-combined-vs-trio.json": "23e29bd6e0d5e661e5831f65411f3e1e71c693a163280c6907830341c8b7b0a5",
+    "Analysis/primary-memory-vs-trio.csv": "288c8eb9e13c16492437b934babf94e94b7e1293db771785996c0ebd061db8c7",
+    "Analysis/primary-memory-vs-trio.json": "5ec01c0d375fa6d523ad63d5451c60257b03dcf9f1498b7c4352bdb23a2b5845",
+    "Analysis/primary-vs-trio.csv": "b34e1bb49ec1f015f7f7adab5d7a5963c7b806c2e876eb4ec6df7b2e5b96a54d",
+    "Analysis/primary-vs-trio.json": "663b5850ec78abdc18e830d6b64aa43b2881a0aed9f88d16bff2da180aaba4eb",
+    "TA01/primary-adapt-ablation.csv": "34beaa3096ebc0a64385e71ed0dd8cf9033c7ff9ade996d2c9f0a81e5cb1f4b1",
+    "TA01/primary-trio.csv": "eb6b46c9f21d0f102c2d5b676ca045a1b35ab09f5e618e35b89f17f2269ae8ee",
+    "TA04/primary-reversible-calibrated-combined.csv": "725b6285f3da4dfa2481d7140b65a8260ae0277577ebaa7b8a266cc1cb98146a",
+    "TA07/primary-combined-constant-current-memory.csv": "02e42d8832150f1f38b4bf9c134feb58607e9b0fb12f5b3b869ab71847d8dab1",
+    "TA10/Comparisons/primary-regime-vs-trio.csv": "bd7bca6730c321451a9ae71a9df2cb682a23e190b65dd70bce80a5747ac024dd",
+    "TA10/Comparisons/primary-regime-vs-trio.json": "679fe1f6c85d9f20649095d1a7907528f64c58a88f001fe0bbb41864fcb5ec8e",
+    "TA10/Comparisons/primary-regimeMemory-vs-trio.csv": "1418ac49e8e714f6c9a99f5de5f7f7d0ab424a8a5b9c64733e6ad2278c63db26",
+    "TA10/Comparisons/primary-regimeMemory-vs-trio.json": "aacedec3a6661f6b9bc5b93f9ebc1c31bc80b9b2136f355a80866d655a093edb",
+    "TA10/Reference/primary.csv": "90ffbf62bd126aaab485780a8efba7beb85da71533e071cceb32c5882aedaf4a",
+    "TA21/Analysis/primary-pool-vs-trio.csv": "b9ac1cc9f166d195f53de76cb39bbb3049991d19afc152621729148851d7d5c5",
+    "TA21/Analysis/primary-pool-vs-trio.json": "9913d0703bc7cf1630abeb3510cf23e8ee8292d0856afa37cce5865abf92367c",
+    "TA21/primary-measurements.csv": "c1063411525d54960de44d83855a8107a20b925700b22c7a11d0a48125eb2016",
+    "TA22/Analysis/primary-onlineBand-vs-trio.csv": "afdc5c366d50a0c054f40a6373551b1a5067c1b3a0144665eaf05ea926871213",
+    "TA22/Analysis/primary-onlineBand-vs-trio.json": "0bf68aa3cd520be29358d108427a380be9108a7a4fd2d77ec13d6b2060c75e7e",
+    "TA22/primary-measurements.csv": "e72cf1a90e175427aa4f0c9033e811bc883913cb9c5afa9dd4cb032a58f94dc0"
+  },
+  "outputs": {
+    "primary-counts.csv": "5f093459a6c215a54f40d8ce61430a2b526fdb29e175e91fe7b558a3b3bb8880",
+    "primary-folds.csv": "b96a25c46f7fd374bd1921cb2090e8937f2973dd9a00f8009015e6a7429b5358",
+    "primary-held.csv": "d6a7d531989632fd65caa72ee0ec3c0a22ffde31a4e50ea156f2553fdc8eb3da",
+    "primary-variation.csv": "779d8b9b488f81b6e262a90cfea7cb36b81b3f5daa25a2f110f10a50e1d67cae"
+  },
+  "plan": "primary",
+  "profiles": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "rows": {
+    "counts": 9,
+    "folds": 20,
+    "held": 128,
+    "variation": 32
+  },
+  "starts": [
+    4101,
+    4102,
+    4103,
+    4104
+  ]
+}

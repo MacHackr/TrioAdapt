@@ -5758,3 +5758,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Ausgabeschicht stellt die gewohnte Richtung der Rohdifferenzen wieder her. Eigene Tabellen pro Profilauswahl, Teilung, Auswertungsgruppe und rückblickend möglicher Anzahl eingesetzter Lernverfahren. Verknüpfung mit der Prüfung eines vollständigen Archivs.
 - 24 Tests der TA26-Programme und des Gesamtprüfers bestehen. Eine bewusste Umkehr zwischen Auswahl- und Testdaten bestätigt, dass die Bewertung ausschließlich die zurückgehaltenen Daten verwendet.
+
+## 2026-12-27 19:10 · 542 · TA26 · Kein durchgehender Ersatz für alle acht Profile
+
+- Alle 16.777.216 Zuordnungen der Hauptgruppe zweimal berechnet und bytegleich geprüft. Die 5.764.801 reinen Zuweisungen der sieben Lernvarianten verfehlen alle mindestens eine Zeitbedingung. Bei zugelassenem Original erfüllen 224.167 die 14 Punktbedingungen, 160 davon schützen die zwölf Zeitvergleiche in jedem Profil. Keine besteht zusätzlich den vereinbarten Rückkehrtest.
+- Vier Regeln mit jeweils einem ausgeblendeten Startwert erreichen über alle 32 Prüfpaare höchstens 13/14. Die Profilwahl mit möglichem Original scheitert am Gleichstand der Änderungszahl beim Anstieg. Keine behauptete Nutzervorhersage.
