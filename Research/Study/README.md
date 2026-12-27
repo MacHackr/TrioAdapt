@@ -593,3 +593,35 @@ Binärdatei. Bei einem Neubau jeweils einen eigenen Ordner für
 den neuen Ergebnisordner als `--root` und `--output` mitgeben.
 Mit `--cache-only` liest der Studienlauf alle fünf Verläufe aus
 dem lokalen Archiv und wiederholt die unabhängige Kontrolle.
+
+### TA‑09b zur Erreichbarkeit von Änderungen
+
+Die [Folgeuntersuchung](REVIEW_BOUND.md) verwendet die unveränderten
+Ränge aus TA‑09 für die frühe Planung und die algebraische
+Entscheidung an einem zweiten Kontrollpunkt. Der reine
+Zehnminutenarm erhält keine Ränge. `review_bound.py` überprüft
+die Berechnung einschließlich aller relevanten Restfenster bis
+15 Minuten und die kombinierte Rangliste der Kalibrierung.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+product=Research/.build/timing
+python3 Research/Study/review_bound.py
+python3 Research/Study/timing_runner.py --cache "$product" --binary "$product/trio-study" --pilot
+python3 Research/Study/timing_runner.py --cache "$product" --binary "$product/trio-study"
+python3 Research/Study/timing_report.py
+# Zusätzlich je vollständiger unveränderter Trio-Referenz
+python3 Research/Study/timing_report.py --plans coordination --trio
+```
+
+Der vollständige Verlauf wird mit den Tagesereignissen aus dem
+unabhängigen Beobachter geprüft. Wenn nur die fünf
+Ereigniskennzeichen auf den täglichen Wert gesetzt werden, muss
+der ganze Datenstrom exakt den früheren Hash aus TA‑07 ergeben.
+Das betrifft auch alle Reglerausgaben und Modellzustände im
+Export. Ein im täglichen Verlauf ausgeführter Eingriff darf
+niemals ausgelassen werden. Diese Eigenschaft erlaubt, die
+unveränderten Glukoseendpunkte und Zeitmaße der täglichen Reihe
+zu verwenden. Die Berichte setzen die vollständigen archivierten
+TA‑09-Vergleiche je Gruppe voraus. Für einen Neubau gelten die
+gleichen separaten Ausgabe- und Messordner wie bei TA‑09.

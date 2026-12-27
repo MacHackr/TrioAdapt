@@ -21,6 +21,19 @@
                 try FileHandle.standardOutput.write(contentsOf: encoder.encode(pair))
                 return
             }
+            if arguments.first == "timing-trial" {
+                guard arguments.count == 5, let controller = TrioAdapt.Coordination(rawValue: arguments[1]),
+                      let number = Int(arguments[2]), let seed = UInt64(arguments[3]),
+                      let scenario = TrioAdapt.Scenario(rawValue: arguments[4]) else { throw Usage.parameters }
+                let result = try TrioAdapt.TimingTrial.run(
+                    controller: controller, subject: number, seed: seed, scenario: scenario
+                )
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                try FileHandle.standardError.write(contentsOf: encoder.encode(result.evidence))
+                for trace in result.samples { try export(trace) }
+                return
+            }
             if arguments.first == "notice-trial" {
                 guard arguments.count == 5, let controller = TrioAdapt.Coordination(rawValue: arguments[1]),
                       let number = Int(arguments[2]), let seed = UInt64(arguments[3]),

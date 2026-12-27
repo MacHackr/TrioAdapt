@@ -1830,3 +1830,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Bei einer Messlücke pro Stunde bleibt die Lernaktualisierung
   nach der ersten Lücke aus. Der Abfall zeigt dann 173 verdeckte
   Modellwerte unter 70. Die Gruppe 201–208 läuft noch.
+
+## 2026-12-27 02:07 · 133 · TA‑09b · Getrennte frühe und kurzfristige Terminwahl
+
+- Zwei neue geschlossene Swift-Verläufe pro Quelldatensatz.
+  Die reine Zehnminutenprüfung greift niemals auf den erlernten
+  Rang zu. Der Hybrid entscheidet an zwei verschiedenen Takten.
+  Jede ausgelassene zulässige Änderung stoppt den Versuch.
+- Das Python-Audit rekonstruiert alle Zwischenentscheidungen und
+  sieben Zeitraster bis zur Tagesgrenze. Nach Rücksetzen nur der
+  fünf Prüfmarken muss der Originalhash des täglichen Verlaufs
+  erreicht sein. 16 Pilotverläufe aus vier Gruppen bestanden.
+  Release bb7060ef84307f66db848823922116ceb64675f7809ff9cfc20e704ba883978c.
+- Nach Korrektur eines Arrayausdrucks im Test sind vier Swift-Tests
+  und alle 151 Studienprüfungen in Python erfolgreich. Der
+  vollständige Vergleich läuft. Gepaarte Berichte setzen je Gruppe
+  zusätzlich die ursprünglichen TA‑09-Kontrollarme voraus.
