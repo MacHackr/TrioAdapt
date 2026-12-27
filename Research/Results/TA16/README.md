@@ -165,3 +165,26 @@ Verlauf vor der Störung ab.
 
 [Einzelbelege](offset-trio-signals.csv) ·
 [Vergleich](offset-trio-contrasts.csv) · [Gruppen](offset-trio-groups.csv)
+
+## Zweites Modell · Je drei Fälle an der Grenze
+
+Ohne Nachstellen liegt die für den Treffer nötige Veränderung
+in jeder Richtung bei drei von 16 Vorgeschichten außerhalb des
+Faktorbereichs von Trio. Beim Anstieg betrifft das 103/8102,
+105/8101 und 108/8102. Beim Rückgang sind es 104/8102 und beide
+Startwerte von 107. Diese Teilmenge ist je Richtung verschieden.
+
+| Anhaltender Bedarf | Stunde 24, alle | Stunde 24, erreichbar | Ende, erreichbar |
+|---|---:|---:|---:|
+| steigt | 12 / 7 von 16 | 10 / 7 von 13 | 13 / 13 von 13 |
+| sinkt | 15 / 6 von 16 | 12 / 6 von 13 | 13 / 11 von 13 |
+
+Jeweils erster Entwurf vor Trio. Bei Anstieg lässt sich die
+Differenz am Ende vollständig durch die drei strukturell
+unerreichbaren Treffer erklären. Bis Stunde 24 bleibt ein
+Vorsprung auch unter den rechnerisch erreichbaren Fällen.
+Das beschreibt ein internes Signal. Wie viel virtuell abgegeben
+wird, untersucht [TA‑17](../TA17/README.md).
+
+[Einzelbelege](transfer-trio-signals.csv) ·
+[Vergleich](transfer-trio-contrasts.csv) · [Gruppen](transfer-trio-groups.csv)

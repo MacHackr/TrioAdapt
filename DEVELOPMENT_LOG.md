@@ -5991,3 +5991,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Den gemeinsamen Erfolg für dieselben künstlichen Profile und Startwerte gemessen. Alle zugehörigen Tabellen und Eingaben der Referenz geprüft.
 - Bei Anstieg erreichen beide Fälle mit weniger Änderungen mindestens ein Zeitkriterium nicht. Bei Rückgang vereinen drei von 16 Fällen Ersparnis und alle sechs Zeitbedingungen. Keiner schafft es in beiden Richtungen.
+
+## 2026-12-27 22:20 · 582 · Zweites Modell · Je drei Fälle an der Grenze
+
+- Die 80 festen Kontrollverläufe gegen die erreichbaren Faktorgrenzen geprüft. Je Richtung bleiben 13 der 16 Vorgeschichten für den eingeschränkten Vergleich.
+- Bis Stunde 24 zeigt sich mit der Einschränkung ein Unterschied von drei bzw. sechs Treffern zugunsten des ersten Entwurfs. Am Ende sind es null bzw. zwei.
