@@ -294,3 +294,15 @@ If access fails, preserve the commit locally and report the failure.
   response is neither a success nor evidence of clinical failure.
   Keep the full contrast and its two additive components distinct
   from conditional rates among accessible cases.
+
+## TA-17 paired virtual receipts
+
+- Read `Research/Study/ACTUATION.md` before extracting receipts.
+  Fixed profile only. Use TA-13's exact uncompressed source hashes
+  and pairs. Keep the two 24-hour endpoints and the different
+  factor and glucose clocks apart. A magnitude threshold is a
+  descriptive measure only, never a set point.
+- Report dimensionless differences relative to each matched stable
+  day. Retain the three signed components with one denominator,
+  check lattice membership before conversion and reject zero
+  denominators. No exposure of device or dosing controls.

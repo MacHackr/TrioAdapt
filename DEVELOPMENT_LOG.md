@@ -3793,3 +3793,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Damit ist gemäß SENSITIVITY_EXECUTION nur die Reihe
   `settings` freigegeben. Getrennte Kontrolle am Reihenende
   weiter erforderlich. Die Störreihe hat eigene Kontrollen.
+
+## 2026-12-27 08:27 · 273 · Virtuelle Tagesreaktion als ergänzende Messung festgelegt
+
+- TA‑17 vergleicht bei festem Profil die Quittungen eines
+  virtuellen Tages mit denen der ungestörten Gegenwelt.
+  Tagesdifferenzen werden in die Beiträge aus Rate, Mikro-
+  und Mahlzeitenanteil zerlegt. Sechs ganze Tage mit einer
+  eigenen Zeitachse nach Pulsende. Identische 24 Stunden
+  bei Puls und Dauerwechsel werden explizit geprüft.
+- Vor der Gruppenrechnung in ACTUATION.md und AGENTS.md
+  festgehalten. Frühere TA‑13-Resultate bereits bekannt.
+  Die Höhe einer Reaktion bleibt eine Beschreibung, kein
+  Therapieziel und kein nachträgliches Erfolgskriterium.
+- Nächste Schritte sind Ausleser, separate Nachrechnung,
+  Grenztests und danach ausschließlich vollständige Gruppen.
