@@ -1,0 +1,5 @@
+plan,stage,arm,against,profiles,cases,point,intervals,exact_intervals,different_intervals,leave_all,leave_min,leave_max,ordered_all,ordered_draws,sampled_all,sampled_draws
+coordination,trio,combined,trio,8,8,12,6,6,0,0,11,13,47880,16777216,33,10000
+coordination,trio,memory,trio,8,8,13,9,9,0,1,12,14,3047976,16777216,1793,10000
+coordination,trio,regime,trio,8,8,12,7,7,0,0,10,13,1357748,16777216,839,10000
+coordination,trio,regimeMemory,trio,8,8,12,9,9,0,1,11,14,3444500,16777216,2051,10000

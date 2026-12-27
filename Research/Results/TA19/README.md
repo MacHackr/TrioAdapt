@@ -115,3 +115,30 @@ alle 70 einzelnen Intervallentscheidungen dieselbe Einordnung.
 [Einzelprofile](primary-trio-profiles.csv) ·
 [Einzelne Kriterien](primary-trio-conditions.csv) ·
 [Verteilung](primary-trio-distributions.csv)
+
+## Wie stabil sind die Befunde der acht Profile 301–308?
+
+Ein einzelnes Profil genügt, um das Urteil zu ändern. Ließe man
+308 weg, erfüllten das Gedächtnisverfahren und das Wechselmodell
+mit Gedächtnis alle 14 Mittelwertbedingungen. Bei den übrigen
+sieben Auslassungen gelingt das keinem der vier Verfahren.
+Das Profil gehört zur vorab festgelegten Auswertung und bleibt
+in allen maßgeblichen Vergleichen enthalten.
+
+| Verfahren gegenüber Trio | Punkte | Intervalle | Punkte bei Auslassen eines Profils | Neugewichtungen mit 14/14 |
+|---|---:|---:|---:|---:|
+| Kombination | 12 | 6 | 11–13 | 47.880 (0,29 %) |
+| Mahlzeitengedächtnis | 13 | 9 | 12–14 | 3.047.976 (18,17 %) |
+| Wechselmodell | 12 | 7 | 10–13 | 1.357.748 (8,09 %) |
+| Wechselmodell mit Gedächtnis | 12 | 9 | 11–14 | 3.444.500 (20,53 %) |
+
+Alle 56 Intervallentscheidungen stimmen zwischen der exakten
+Rechnung und den 10.000 ursprünglichen Ziehungen überein.
+Die letzte Spalte zählt wiederum nur mögliche Ziehungen derselben
+acht Profile. Sie dient weder als Erfolgswahrscheinlichkeit noch
+als nachträgliche Auswahlregel für eines der Verfahren.
+
+[Zusammenfassung](coordination-trio-summary.csv) ·
+[Einzelprofile](coordination-trio-profiles.csv) ·
+[Kriterien](coordination-trio-conditions.csv) ·
+[Verteilung](coordination-trio-distributions.csv)

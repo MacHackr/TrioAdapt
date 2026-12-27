@@ -4807,3 +4807,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Tagesregel über 57.800 Eingangsfolgen der 200 Referenztage überprüft. Bei 29 statt 38 Änderungen mit 15 Minuten Vorlauf trotzdem 174 statt 170 Termine. Bei zehn Minuten 36 statt 45.
 - In acht von 40 Fällen bei zehn Minuten weniger Termine und weniger Änderungen ohne Verschlechterung der drei Sensoranteile. Unter Einbezug von Plasma und Rettungen bleiben fünf. Keine Änderung der simulierten Entscheidungen durch die Vorprüfung.
+
+## 2026-12-27 11:33 · 355 · TA‑19 · Abhängigkeit der vier Vergleiche von Profil 308
+
+- Die Auslassung genau eines der acht Profile würde das Urteil des Mahlzeitengedächtnisses und des Wechselmodells mit Gedächtnis auf 14/14 ändern. Profil 308 bleibt in allen Auswertungen enthalten.
+- Mahlzeitengedächtnis 3.047.976 von 16.777.216 geordneten Neugewichtungen mit allen Punktzielen. Alle 56 Entscheidungen zu den Intervallen mit der exakten Zählung übereinstimmend. Die vier Auswertungen erneut verifiziert.

@@ -1,0 +1,34 @@
+{
+  "comparisons": 4,
+  "conditions": 56,
+  "inputs": {
+    "Analysis/coordination-combined-vs-trio.csv": "95f7525a275d79964de007591ba50d9493326b0ebd409ebf7c1931d6a4ca7512",
+    "Analysis/coordination-combined-vs-trio.json": "85a2b6da556b4663a83b21b1d36c5018f31911cb2825bf1f5a2bea7871531935",
+    "Analysis/coordination-memory-vs-trio.csv": "3d89225203b6c1107d4563927378b157a9cf45eccd4a2f07f31167b9b23e41c4",
+    "Analysis/coordination-memory-vs-trio.json": "d8f975af10ddc5a449361e9ded9b59a98a90a6bd6ad77a27c8a25b1b7111a219",
+    "TA07/coordination-combined-constant-current-memory.csv": "0162e9a625f5cf04ca36f8be9193e2f4425c0e1b97682df97ac0954b5484dade",
+    "TA07/coordination-trio.csv": "09bbfe879e3e5edeacdc01fd580cee53b47f123f1f91fe1f6febdb284074eedf",
+    "TA10/Comparisons/coordination-regime-vs-trio.csv": "6c3bfc2a18d0ad7a84747a0e30d39d412f3d1870362dc0084cf4468f8cf99a96",
+    "TA10/Comparisons/coordination-regime-vs-trio.json": "017a5b033d2951ce674475c60579491fcd2e4a73117ccda9d0a5349aa7e4bf9e",
+    "TA10/Comparisons/coordination-regimeMemory-vs-trio.csv": "75c5f41580100a3bbf2afd5b1ddf83ab0ebe0dbda2c7b5b9d62cf72bc04c1700",
+    "TA10/Comparisons/coordination-regimeMemory-vs-trio.json": "8f0b300fc29780e20fbdba36d3f68ffaf1711d2bbf2eed6563d358cbad326ab4",
+    "TA10/Reference/coordination.csv": "c0778e44b0b82d88cad02fa7ac0768e3bf3e3b0c7210c08a6bf933734bd33ac2"
+  },
+  "ordered": 16777216,
+  "outputs": {
+    "coordination-trio-conditions.csv": "eafbef545c059b3ee0ca741bbcf674c9ff1c81b2fe81b774e6dfbef65f0f6b53",
+    "coordination-trio-distributions.csv": "31aa269e3a1cf5f8dedf1989cc97fc8b886022ad5417c3aa8046bd6327460efe",
+    "coordination-trio-profiles.csv": "12b0419367b5e185c1080d052bd01dfd70811fb831595b39c1b8b01676fb9530",
+    "coordination-trio-summary.csv": "4ae5e2a2f268714864e47c2793f0478fe68638cec687119e961eb12c82b309a0"
+  },
+  "plan": "coordination",
+  "programs": {
+    "PROFILE_WEIGHTS.md": "340143484cddec4ef2e82fe57e456ef9c992eaebd4f09c878ec698b3b7a76f2e",
+    "profile_audit.py": "fb7d1028d55325fd0719f69ada42c992ceedf8003b9a632a6027036febb5cef4",
+    "profile_records.py": "bee477b6a2c32f9c867eda8be90914ff0ec593897218f9a49d6bcb0598330004",
+    "profile_sensitivity.py": "8a4b8c1d36fc93fb77d046b757c8d5a0c50662f5825352a08cb8d0b5a3a5b93d",
+    "profile_space.py": "c7ef7d60a103b3dba1bf5a3a0088dbfa84d85332b1a98a02d9c5e5ab50a2add7"
+  },
+  "stage": "trio",
+  "unique": 6435
+}
