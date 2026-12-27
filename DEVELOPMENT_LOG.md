@@ -2224,3 +2224,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Sämtliche absoluten Abweichungen liegen unter 7 × 10⁻¹⁵.
   Erst nach der Sicherung dieses Stands wird 10512–10575
   für die passive Prüfung erzeugt.
+
+## 2026-12-27 03:23 · 163 · TA‑10b · Rückkopplung mit vier parallelen Versuchsbedingungen
+
+- Der Swift-Prüfstand bewegt für jede Entwicklungsgeschichte zwei
+  Mahlzeitenregeln mit festem und täglich prüfbarem Profil.
+  Technische Versuche, Parametersuche und zurückgehaltene Fälle
+  bleiben getrennt. Nur virtuelle Aktoren sind angeschlossen.
+- Drei neue Swift-Tests und die 179 Studientests bestanden.
+  Release-Prüfsumme für die Versuche und den erneuten historischen
+  Abgleich ist `1c86b5af419c6266502c86a02e837329d00051acdadd46ffd0e108e77d8668b1`.
+  Unabhängige Nachrechnung einzelner Schritte und Wahl des Reglers
+  stehen noch aus.

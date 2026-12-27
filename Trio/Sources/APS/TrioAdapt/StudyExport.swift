@@ -12,6 +12,25 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "regime-feedback" || arguments.first == "regime-audit" {
+                let audit = arguments.first == "regime-audit"
+                guard arguments.count == (audit ? 5 : 3),
+                      let number = Int(arguments[1]), let seed = UInt64(arguments[2]) else { throw Usage.parameters }
+                let variant: TrioAdapt.RegimeFeedback.Variant?
+                if audit {
+                    guard let index = Int(arguments[4]) else { throw Usage.parameters }
+                    variant = try TrioAdapt.RegimeFeedback.Variant(arguments[3], index)
+                } else {
+                    variant = nil
+                }
+                let result = try TrioAdapt.RegimeFeedback.run(subject: number, seed: seed, single: variant)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                let channel = audit ? FileHandle.standardError : FileHandle.standardOutput
+                try channel.write(contentsOf: encoder.encode(result.evidence))
+                for trace in result.traces { try export(trace) }
+                return
+            }
             if arguments.first == "regime-training" {
                 guard arguments.count == 3, let number = Int(arguments[1]), let seed = UInt64(arguments[2])
                 else { throw Usage.parameters }
