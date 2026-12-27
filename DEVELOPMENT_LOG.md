@@ -4664,3 +4664,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   die sechs Entwicklungsprofile und getrennte Wiederholungen auf
   TA‑01 und TA‑03 einschließlich aller bisherigen Endpunkte
   festgehalten. Als Nächstes Implementierung und Gegenrechnung.
+
+## 2026-12-27 11:02 · 336 · TA‑21 · Sequentielle Gewichtung und quadratische Verlustgrenze
+
+- Die Swift-Mischung bewertet nur eine zuvor festgeschriebene
+  Prognose pro Stunde, nachträgliche Ersetzung und doppelte
+  Wertung werden abgewiesen. Gleichgewichtete Kontrolle ohne
+  Gewichtsaktualisierung. Fünf neue Swift-Prüfungen typgeprüft.
+- Separater optimierter Test des Rechenkerns gegen das gebaute
+  Trio-Modul. 10.201 Kombinationen aus Ziel und Gewicht,
+  größte numerische Abweichung zur Schranke 1,11 · 10⁻¹⁶.
+  Beim Richtungswechsel nach 96 von 192 Stunden geht das höchste
+  Gewicht vom ersten auf das zweite Modell über. Gesamtverlust
+  4,036736 unter der logarithmischen Grenze 5,173145 und dem
+  Pfadvergleich 5,379743. Das betrifft nur künstliche Zahlen.
+  Als Nächstes folgt die Kopplung an den virtuellen Regler.
