@@ -5927,3 +5927,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die fünf Fälle 206/9101 wurden aus den unabhängigen Originalverläufen neu bewertet. Mit 30 von 40 vollständigen Verläufen beträgt die SHA-256 der Teiltabelle `be8d403c874db5c857eb036eac145c0dccf3900e3233ea8199d31360b0a8608c`.
 - Die neue App-Projektion aus den Rohdaten und anschließend alle 30 Anzeigeverläufe gegen die Tabelle geprüft. Zwei Profile stehen aus.
+
+## 2026-12-27 22:14 · 569 · TA‑02 · Drei Viertel der sigmoidalen Option
+
+- Die vier Startwerte je Profil sind durchgehend bis 008 vorhanden. Alle Präfixkontrollen erneut ausgeführt und die Teiltabelle für 240 von 320 vollständigen Verläufen neu erzeugt. SHA-256 `ae89d5900274b99937e7a6458a955378ac0ec01f10b2cf1ec2ae62266fddfd23`.
+- Die abschließenden Profile 009 und 010 laufen in getrennten Gruppen. Keine Schätzung aus Teilgruppen.
