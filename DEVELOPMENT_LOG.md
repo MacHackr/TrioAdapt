@@ -4951,3 +4951,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Swift-Testing-Makros der neuen Wartephasen-Suite versuchten bei direkten mutierenden Methodenaufrufen auf eine unveränderliche Kopie zuzugreifen. Dies war ein Kompilierfehler der Testquelle nach erfolgreicher Ausführung der isolierten Rechenprobe. Ergebnisse der optionalen Aufrufe werden nun vorher gebunden und Boolesche Aufrufe explizit geprüft.
 - Erneute Typprüfung von BenchInflightTests und BenchDiagnosticTests gegen das SwiftPM-Modul ohne Warnung bestanden. Der vollständige Paketlauf ist zu wiederholen. Keine Änderung der Zustandslogik oder der geprüften Fristen.
+
+## 2026-12-27 12:56 · 383 · TA‑03 · Beide Reizfolgen für Profil 103
+
+- Die Serie mit gemeinsamem Anfang rekonstruiert für 103/8101 und 103/8102 jeweils 11.496 tatsächliche Originalaufrufe und 11.544 entfallene Wiederholungen in zehn getrennten Verläufen. Alle 40 technischen Kontrollen erneut bytegleich.
+- 60/160 bestätigte Fälle mit lückenloser Profilreihenfolge. SHA-256 f08c9832c8693ad276cbd91ddd43579a7106381cd549ce14a6fae453bb6d17d4. Die beiden neuen iPhone-Dateien wurden aus den Rohverläufen gelesen und zusammen mit allen sechs vorhandenen Paketen gegen die Tabelle geprüft. Keine Auswertung des Zwischenstands.
+- Die unabhängige Archivprüfung auf b28a65dcf umfasste 868 Dateien, 450 Ausgaben in 116 Manifesten und 20.402 Kennzahlen aus 36 Vergleichen. Die unvollständigen Reihen blieben ausgeschlossen.
