@@ -4423,3 +4423,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Zeitkriterien und die Zielzeit bleiben getrennte Ergebnisse.
 - Als Nächstes Rückmeldungen, Faktorgrenzen und die gemeinsamen
   Bedingungen mit Änderungen im selben Fall prüfen.
+
+## 2026-12-27 10:17 · 317 · TA‑16 obere Autosens-Grenze im Hauptvergleich
+
+- Die Originaltabellen wurden mit 1.280 Einzelnachweisen und
+  80 Vergleichen kontrolliert. Beim Anstieg ist die relative
+  Schwelle für Trio in 15 von 32 Fällen unerreichbar. Bei 17
+  beidseitig erreichbaren Fällen treffen bis 24 Stunden
+  15 statt 3. Beim Abfall steht die Grenze in keinem Fall
+  im Weg. Keine nachträgliche Umwertung der offenen Fälle.
+- Den Hinweis zur Vergleichbarkeit direkt zur Zeitmessung des
+  Hauptberichts hinzugefügt. Im iPhone-Gruppenvergleich auch
+  beidseitig erreichbare Fälle ausweisen.

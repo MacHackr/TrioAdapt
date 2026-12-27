@@ -41,8 +41,8 @@ diesen [Einzelfall](../TA07/coordination-combined-constant-current-memory.csv).
 
 ### Eine offene Grenze kann auch mit vielen verpassten Reaktionen einhergehen
 
-In der Hauptgruppe ist der verlangte Ausschlag bei festem Profil
-für alle 32 Fälle je Richtung und Verfahren auf der jeweiligen
+Für die **lernenden Verfahren** der Hauptgruppe ist der verlangte
+Ausschlag bei festem Profil für alle 32 Fälle je Richtung auf der jeweiligen
 Skala möglich. Ein Beispiel für einen 24-stündigen Anstieg
 zeigt [die Einzeltabelle](primary-controllers-signals.csv).
 Der erste Entwurf erreicht die Grenze innerhalb des Pulses
@@ -54,5 +54,34 @@ Signale des Wechselfilters hier nicht.
 Die Auswertung verändert keinen Messwert und schließt keine
 fehlende Reaktion aus dem Hauptvergleich aus. Die Tabellen mit
 `controllers` belegen ausschließlich die Eigenschaften der
-lernenden Verfahren. Kontraste mit Trio erfordern die vollständige
-jeweilige Originalserie.
+lernenden Verfahren.
+
+## Wie groß ist der Einfluss in TA‑01 gegenüber Trio?
+
+Bei dauerhaftem Mehrbedarf gilt für **15 von 32** Paaren bereits
+vor Beginn des Wechsels, dass der Autosens-Faktor im Original
+die geforderte relative Änderung nicht erreichen kann. Bei
+003/4101 beträgt der Median am Vortag etwa 1,14. Selbst mit
+dem konfigurierten Maximum 1,20 wäre der Quotient nur 1,053.
+Die Messung verlangt 1,125. Das schließt eine Anpassung der
+Glukose über andere Bestandteile des Verfahrens nicht aus.
+
+| Dauerhafter Wechsel, festes Profil | Alle Fälle TrioAdapt / Trio | Beide Seiten erreichbar | Treffer in diesen Paaren | Unterschied in Prozentpunkten über alle Fälle |
+|---|---:|---:|---:|---:|
+| Anstieg bis 24 h | 28 / 3 | 17 | 15 / 3 | 37,500 + 40,625 = 78,125 |
+| Anstieg bis 144 h | 32 / 13 | 17 | 17 / 13 | 12,500 + 46,875 = 59,375 |
+| Abfall bis 24 h | 29 / 18 | 32 | 29 / 18 | 34,375 + 0 = 34,375 |
+| Abfall bis 144 h | 32 / 30 | 32 | 32 / 30 | 6,250 + 0 = 6,250 |
+
+Der erste Summand bezieht sich auf Paare mit beidseitig
+erreichbarer Schwelle, der zweite auf alle übrigen Paare. Beide
+haben den Nenner 32. Von den 25 zusätzlichen Treffern am
+ersten Tag stammen 12 aus beidseitig erreichbaren Fällen und
+13 aus Fällen mit für Trio unerreichbarer Schwelle. Diese Zählung
+ist **keine kausale Zerlegung**. Sie beantwortet nicht, was Trio
+unter anderen Grenzen getan hätte. Kein Fall wird nachträglich
+aus der Hauptauswertung herausgenommen.
+
+[Einzelfälle](primary-trio-signals.csv) ·
+[Gruppen](primary-trio-groups.csv) ·
+[Gepaarte Beiträge](primary-trio-contrasts.csv)

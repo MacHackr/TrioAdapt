@@ -95,7 +95,14 @@ Abgabe noch die Glukosewirkung.
 
 Beim Abfall lag Trio nach zwölf Stunden deutlich vorne.
 Nach einem Tag hatte der lernende Regler in beiden Richtungen
-häufiger reagiert. Bei **konstantem Bedarf** gab es in 3 statt
+häufiger reagiert. Beim Anstieg konnte Autosens die verlangte
+Schwelle in 15 von 32 Fällen rechnerisch gar nicht erreichen.
+In den 17 für beide möglichen Fällen waren es am ersten Tag
+15 gegenüber 3 Treffer. Beim Abfall blieben alle 32 erreichbar.
+[Grenzen der Messung](../TA16/README.md) und [Annäherung der
+Glukosewerte](../TA13/README.md) müssen getrennt gelesen werden.
+
+Bei **konstantem Bedarf** gab es in 3 statt
 13 Verläufen eine Fehlreaktion nach demselben Kriterium.
 Bei festem Profil verlor TrioAdapt im stabilen Fall trotzdem
 0,845 Punkte Zielzeit gegenüber Trio.
