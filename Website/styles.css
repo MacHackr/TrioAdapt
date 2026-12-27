@@ -889,3 +889,40 @@ footer .brand svg { width: 32px; height: 31px }
   .forest-counts th:first-child { max-width: 9em }
   .model-context .seg button { padding-inline: 11px }
 }
+
+/* Retrospective return study in the paired history. */
+.return-probe summary { font-size: 18px; padding: 14px 0; font-weight: 590 }
+.probe-body { color: var(--muted); font-size: 16px; max-width: 860px; padding: 4px 0 24px }
+.probe-controls { margin: 20px 0 23px; display: flex; flex-wrap: wrap; gap: 12px }
+#probeReadings h4 { color: var(--ink); font-size: 18px; font-weight: 670; letter-spacing: -.025em }
+.probe-main { margin: 7px 0 19px }
+.probe-main b { color: var(--ink); font-weight: 670 }
+.probe-scale { padding: clamp(14px,2.1vw,24px); background: #edf4f1; color: var(--ink); border-radius: 14px; font-size: 14px; line-height: 1.4; font-weight: 560 }
+.probe-key { display: flex; flex-wrap: wrap; gap: 4px 17px; font-size: 13px; margin-bottom: 16px }
+.probe-key span { display: inline-flex; gap: 6px; align-items: center }
+.probe-key span:before { content:""; display:block; width: 10px; height: 10px; background: var(--zone); border-radius: 3px }
+.probe-scale .zone-0 { --zone: #087662 }
+.probe-scale .zone-1 { --zone: #be4542 }
+.probe-scale .zone-3 { --zone: #d58637 }
+.probe-bar { display: grid; grid-template-columns: 113px 1fr; align-items: center; margin-top: 11px }
+.probe-bar div { display:flex; height: 14px; overflow:hidden; border-radius: 4px }
+.probe-bar i { display:block; background: var(--zone) }
+.return-probe table { margin: 16px 0; table-layout: fixed }
+.return-probe caption { text-align: left; color: var(--muted); font-size: 14px; margin-bottom: 7px }
+.return-probe table :is(td,th) { text-align: right; padding: 9px 5px }
+.return-probe table th:first-child { text-align: left; width: 26% }
+.return-probe table td:nth-child(3) { font-weight: 700 }
+.probe-source { font-size: 14px; line-height: 1.55 }
+@media (max-width: 550px) {
+  .probe-body { font-size: 15px }
+  .probe-controls .seg { flex: 1 1 100%; justify-content: center }
+  .probe-controls .seg button { font-size: 13px; padding-inline: 8px; flex-grow: 1 }
+  .probe-bar { display: block }
+  .probe-bar div { margin-top: 4px }
+  .return-probe table :is(td,th) { font-size: 13px; padding: 8px 2px; white-space: normal; letter-spacing: -.025em; overflow-wrap: anywhere }
+  .return-probe table { min-width: 0 }
+}
+@media (max-width: 380px) {
+  .return-probe table :is(td,th) { font-size: 12px }
+  .probe-controls .seg button { padding-inline: 6px }
+}

@@ -364,6 +364,21 @@ def outputs(page):
     check(page.locator("#phoneView .mini-chain li").count() == 4 and
           "G7SensorKit" in content("#tourExplain"),"adapter timing")
     check(totals() == ["−235 min","−25 min","−30 min","+260 min"], "day after", totals())
+    page.locator("#rueckkehrtest summary").click()
+    def restore_row():
+        return page.locator("#probeReadings tbody tr").first.locator("td").all_text_contents()
+    check(restore_row() == ["1.050", "1.075", "1.285"], "estimator state, single case", restore_row())
+    page.locator("[data-scopeprobe=all]").click()
+    check("+33,59 min im Ziel" in content(".probe-main") and "+1,56 min unter 70" in content(".probe-main"),
+          "mean return response", content(".probe-main"))
+    page.locator("[data-windowprobe=all]").click()
+    check("+33,44 min im Ziel" in content(".probe-main"), "five-day return")
+    page.locator("[data-windowprobe=first]").click()
+    page.locator("[data-scopeprobe=one]").click()
+    page.locator("[data-view=model]").click()
+    check(restore_row() == ["1.110", "1.115", "1.290"], "model estimate", restore_row())
+    page.locator("[data-view=sensor]").click()
+    page.locator("#rueckkehrtest summary").click()
     slider = page.locator("#trialTick")
     slider.press("Home")
     check(slider.input_value() == "288","first reading")
@@ -378,6 +393,7 @@ def outputs(page):
     check(len(rows) == 576 and rows[0]["arm"] == "adapt" and rows[-1]["arm"] == "trio"
           and rows[0]["clock"] == "00:00" and rows[-1]["clock"] == "23:55","export")
     active(1)
+    check(page.locator("#rueckkehrtest").is_hidden(),"ineligible return comparison shown")
     check(totals()[1] == "−25 min" and "+130 min" in content(".disagreement"),"sensor-model reversal")
     page.locator("[data-view=model]").click()
     check(totals()[1] == "+130 min", "model total", totals())

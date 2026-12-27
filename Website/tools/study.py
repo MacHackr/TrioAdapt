@@ -110,6 +110,54 @@ def speed(plan="primary"):
     return responses
 
 
+def diagnostic():
+    """Two post-event windows. Every row is retrospective, never a candidate controller."""
+    data = {}
+    arms = ("control", "reset", "trio")
+    metrics = ("target", "low70", "low54", "high", "model_target", "model_low70", "model_low54", "model_high",
+               "rescues")
+    for plan, size in (("primary", 32), ("transfer", 16)):
+        folder = RESULTS/"TA28"
+        receipt = json.loads(read(folder/(plan+".json")))
+        def checked(label):
+            name = f"{plan}-{label}.csv"
+            require(sha(read(folder/name)) == receipt["outputs"][name], "Different diagnostic data")
+            return rows(folder/name)
+        grid = {}
+        for row in checked("branches"):
+            key = f'{int(row["subject"]):03}/{int(row["seed"])}'
+            event, window, slot = row["scenario"], int(row["days"]), arms.index(row["branch"])
+            require(row["plan"] == plan and window in (1, 5) and event in ("pulseDown", "pulseUp", "stable"),
+                    "Unplanned return")
+            values = [int(row[k]) for k in metrics]
+            for start in (0, 4):
+                target, low, deep, high = values[start:start+4]
+                require(min(values) >= 0 and deep <= low and target+low+high == window*1440
+                        and all(x % 5 == 0 for x in (target, low, deep, high)), "Wrong diagnostic minutes")
+            dest = grid.setdefault(key, {}).setdefault(event, [[None]*3, [None]*3])[window == 5]
+            require(dest[slot] is None, "Duplicate branch")
+            dest[slot] = values
+        require(len(grid) == size and all(len(g) == 3 and all(all(s) for w in g.values() for s in w)
+                                          for g in grid.values()), "Missing diagnostic group")
+        # Compare every output column and both references with the published mean and sign counts.
+        used = set()
+        for row in checked("groups"):
+            if row["versus"] == "adjusted" or row["metric"] == "distance":
+                continue
+            ref, event = arms.index(row["versus"]), row["scenario"]
+            duration, column = int(row["days"]) == 5, metrics.index(row["metric"])
+            signature = event, duration, ref, column
+            require(signature not in used and ref != 1 and int(row["n"]) == size, "Incomplete contrast")
+            used.add(signature)
+            diffs = [g[event][duration][1][column]-g[event][duration][ref][column] for g in grid.values()]
+            require(sum(diffs)/size == float(row["mean"]) and sum(v > 0 for v in diffs) == int(row["higher"])
+                    and sum(v < 0 for v in diffs) == int(row["lower"]) and diffs.count(0) == int(row["equal"]),
+                    "Different comparison")
+        require(len(used) == 108, "Expected 108 comparisons per family")
+        data[plan] = grid
+    return data
+
+
 def reviews():
     data = defaultdict(dict)
     for item in rows(RESULTS / "TA18/Analysis/primary-trio-comparisons.csv"):
@@ -158,7 +206,7 @@ def build():
             require(isclose((sum(m[2::4])-sum(m[8:12]))/86.4, study[key]["tir"]["difference"], abs_tol=1e-10),
                     "Time budget disagrees with primary outcome")
     return dict(results=study, clocks=times, responses=speed(), secondResponses=speed("transfer"),
-                edits=edits, reviews=offers,
+                edits=edits, reviews=offers, diagnostic=diagnostic(),
                 comparison=sha(read(ANALYSIS/"primary-vs-trio.csv")))
 
 

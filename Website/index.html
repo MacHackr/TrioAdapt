@@ -184,6 +184,24 @@
               <summary><span>Wann liegen beide im selben Bereich?</span><i aria-hidden="true"></i></summary>
               <div id="periodOverlap"></div>
             </details>
+            <details class="fold return-probe" id="rueckkehrtest" hidden>
+              <summary><span>Was erklärt das Gedächtnis des Schätzers?</span><i aria-hidden="true"></i></summary>
+              <div class="probe-body">
+                <p id="probeExplanation"></p>
+                <div class="probe-controls">
+                  <div class="seg" role="group" aria-label="Umfang der Gegenprobe">
+                    <button data-scopeprobe="one">Dieser Fall</button>
+                    <button data-scopeprobe="all">Gruppenmittel</button>
+                  </div>
+                  <div class="seg" role="group" aria-label="Zeitraum der Gegenprobe">
+                    <button data-windowprobe="first">Tag 2</button>
+                    <button data-windowprobe="all">Tag 2 bis 6</button>
+                  </div>
+                </div>
+                <div id="probeReadings" aria-live="polite" aria-atomic="true"></div>
+                <p class="probe-source">Eine rückblickende Modellrechnung mit bekanntem Zeitpunkt. Der Regler in der App erhält dieses Wissen nicht. Der CSV-Export unten enthält die beiden regulären Verläufe. <a data-doc="Results/TA28/README.md">Gegenprobe und Daten ↗</a></p>
+              </div>
+            </details>
             <div class="export-links">
               <button type="button" class="text-link" id="export"><svg class="ico" aria-hidden="true"><use href="#download"/></svg> Zeitraum als CSV</button>
               <button type="button" class="text-link" id="copyTrial"><svg class="ico" aria-hidden="true"><use href="#link"/></svg> Auswahl verlinken</button>
@@ -468,6 +486,7 @@
   <!-- EXPERIMENT_SCRIPTS -->
   <script src="scripts/pair.js"></script>
   <script src="scripts/plot.js"></script>
+  <script src="scripts/return.js"></script>
   <script src="scripts/browser.js"></script>
   <script src="data/recovery.js"></script>
   <script src="scripts/windows.js"></script>

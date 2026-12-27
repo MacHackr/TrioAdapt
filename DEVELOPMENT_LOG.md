@@ -6145,3 +6145,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Gegenprobe einschließlich des konstanten Verlaufs zweimal geprüft. 144 Fälle mit je drei Verläufen, 768 gepaarte Unterschiede. Nach kurzem Rückgang bringt die einmalige Rücknahme des Schätzers am Folgetag in der Hauptgruppe 33,59 Zielminuten gegenüber dem normalen Lernen zurück. Gegenüber Trio fehlen weiter 20 Minuten. Im Beispiel 009/4104 fehlen weiter 210 von 235 Minuten.
 - Der Preis gegenüber normalem Lernen ist im Mittel 1,56 Minuten mehr unter 70 mg/dl, im zweiten Modell 7,19 Minuten und drei zusätzliche simulierte Rettungen in der Gruppe. Nach einem Anstieg unterscheiden sich die Vorzeichen der Zielzeitänderung. Die Gegenprobe kennt den Rückkehrzeitpunkt und ist kein Vorschlag für den Betrieb. 1.705 lokale Verweise geprüft.
+
+## 2026-12-27 23:22 · 612 · Website · Gegenprobe im Einzelfall und im Gruppenmittel
+
+- Im Verlaufsvergleich für beide Familien bei festem Profil die drei Varianten von TA‑28 eingebunden. Für 144 Fälle lassen sich Sensor und Modell, der Folgetag oder alle fünf Tage ab Ende der Störung sowie Einzelfall und Gruppe betrachten. Der diagnostische Zweig ist deutlich als rückblickend gekennzeichnet.
+- 864 Zeilen und 216 Gruppenvergleiche vor der Darstellung abgeglichen. In einer getrennten Auswertung der Roh-CSV stimmen alle 5.760 erneut gezählten Größen der Lern- und Eingriffszweige. 580 Studientests und 52 Webtests bestanden. Seitenfassung und Einzeldatei in 16 Breiten mit Tastatur, Touch- und vier automatisierten Barriereprüfungen erfolgreich. HTML `7cd9f06d9e5d19a346e9da23bbc1a9df7b947c20662aa865db05178a7056dd55`.

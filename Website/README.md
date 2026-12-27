@@ -136,6 +136,19 @@ die Zukunft nicht. Die zweite Messung entsteht erst nach Abschluss
 des Modellverlaufs. Die Parameter `zeitmodell` und `zeitmass` erhalten
 die gewählte Ansicht beim Weitergeben des Links.
 
+Unter [Einzelverläufe](index.html#verlauf) öffnet „Was erklärt das
+Gedächtnis des Schätzers?“ die [Gegenprobe von TA‑28](../Research/Results/TA28/README.md).
+Sie steht für 144 Fälle mit festem Profil aus den ersten beiden Familien
+bei einem Tag Mehr- oder Minderbedarf und konstantem Bedarf zur Verfügung.
+Sie vergleicht den vorausgesetzten Zeitpunkt einer Rückkehr im Modell mit
+dem unveränderten Lernverfahren und mit Trio. Der Zeitraum der Gegenprobe
+ist unabhängig vom Diagramm wählbar. Die Modellansicht verwendet die
+Modellzeiten, die Sensor- und Faktoransicht die Sensorzeiten. Die Website
+erzeugt die drei Balken aus 864 archivierten Zeilen und prüft beim Aufbau
+216 Gruppenvergleiche einschließlich der Vorzeichen je Fall. Der
+Zeitverlauf und sein CSV-Export zeigen weiterhin die regulären beiden
+Verfahren.
+
 Die [kleinen Tabellen](tools/study.py) verwenden den Hauptvergleich,
 die Messung der Faktoren aus TA‑16, mögliche Prüftermine aus TA‑18,
 die gemeinsame Zeitaufteilung aus TA‑24 und die drei direkten

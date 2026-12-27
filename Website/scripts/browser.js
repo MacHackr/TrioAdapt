@@ -120,6 +120,7 @@
       factor:"Änderung gegenüber dem eigenen mittleren Faktor am letzten Einlauftag (Median). Die Werte beschreiben interne Schätzungen. Die Zeitanteile darunter beziehen sich auf den Sensor."
     }[view];
     showTotals();
+    returnProbe(plan,key,scenario,policy,view);
     draw();
   }
   function centerTick() {

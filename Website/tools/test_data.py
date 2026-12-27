@@ -58,6 +58,15 @@ class DataTests(TestCase):
                            for a in ("adapt", "trio"))
             self.assertEqual(counts, expected)
 
+    def test_diagnostic(self):
+        test = self.main["diagnostic"]
+        row = test["primary"]["009/4104"]["pulseDown"][0]
+        self.assertEqual([r[:4] for r in row],
+                         [[1050, 65, 0, 325], [1075, 70, 0, 295], [1285, 90, 30, 65]])
+        for plan, target, low, rescues in [("primary", 1075, 50, 0), ("transfer", 265, 115, 3)]:
+            samples = [v["pulseDown"][0] for v in test[plan].values()]
+            self.assertEqual([sum(a[1][k]-a[0][k] for a in samples) for k in (0, 1, 8)], [target, low, rescues])
+
     def test_deadlines_and_changes_are_distinct(self):
         self.assertEqual(self.main["reviews"][15]["all"], [782, 776, 20, 28])
         self.assertEqual(self.main["reviews"][10]["all"], [23, 36, 20, 28])
