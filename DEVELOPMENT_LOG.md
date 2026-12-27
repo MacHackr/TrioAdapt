@@ -6194,3 +6194,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 40 Paare, 560 Abschnitte und 70 Gruppen zunächst roh und dann ohne lokale Simulation geprüft. Bei Rückgang fehlen der Kombination 85 Zielminuten am Sensor und 89,375 Minuten im Modell, während die niedrige Zeit sinkt.
 - Die Zählung im vorigen Logeintrag hatte die noch unbelegten Modellprojektionen der laufenden Belastungsreihe vorweggenommen. Nachgezählt und berichtigt. 94 Sensorpakete, 80 Modellpakete, sechs vollständige Gruppen. Die Messdaten und die beiden direkten Vergleiche bleiben unverändert.
+
+## 2026-12-27 23:52 · 622 · Website · 40 Paarverläufe mit zwei Prüfterminen
+
+- Die vollständige Gruppe 201–208 ist in der Verlaufsauswahl mit dem Zweiterminkalender verfügbar. 760 Paare aus sechs Gruppen, 80 App-Pakete und 10.640 Tabellen über Sensor und Modell geprüft.
+- Der Browsertest stimmt für alle 10.368 Fünfminutenzeilen aus sechs Downloads mit den separaten Neuberechnungen des App-Codes überein. Beide Ausgabeformen mit den automatisierten Tests bestanden. Einzeldatei `fbfac07835c53accea42d461d203eafb2d672344e6abd6b2a5dfedb20217ab5d`.
