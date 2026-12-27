@@ -1995,3 +1995,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   bytegenau. Vier Gruppen mit insgesamt 40 Originalkontrollen
   befinden sich in Arbeit. Noch keine Messreihe des Originalarms
   für TA‑03 begonnen.
+
+## 2026-12-27 02:29 · 145 · TA‑01 · Fünf vollständige Referenzprofile
+
+- Die ersten 200 von 320 Primärfällen der unveränderten
+  Einzelberechnung nachgerechnet und mit den äußeren Reizen
+  der Kandidaten abgeglichen. Reihenfolge und frühere Daten
+  unverändert. SHA-256 des Zwischenstands
+  `6de0b4fb6c5816c9687185072b3e1a258986b3d033084a87fdda2c0cb81f177f`.
+- Vier neue iPhone-Datensätze für 007 aus den vollständigen
+  Rohdaten erzeugt und alle 20 Dateien an der Tabelle geprüft.
+  Die Teilmenge bleibt von der Vergleichsauswertung ausgeschlossen.
