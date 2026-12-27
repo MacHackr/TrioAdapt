@@ -171,3 +171,26 @@ Rückgang keinen Erfolg mehr.
 [Einzelfälle](Analysis/validation-trio-cases.csv) ·
 [Zusammenfassung](Analysis/validation-trio-summary.csv) ·
 [Beide Richtungen](Analysis/validation-trio-directions.csv)
+
+## Bei Startfehlern erreicht kein Paar beide Richtungen
+
+Beim dauerhaften Anstieg spart der Wechselfilter in drei von
+acht Fällen eine Änderung gegenüber Trio. Nur 402 und 403 mit
+dem niedrigeren Startprofil 9301 erreichen zugleich die sechs
+Sensorbedingungen. Beim höheren Startprofil 401/9302 gibt es
+zwei statt drei Änderungen und 270 zusätzliche Minuten im Ziel
+bei täglicher Prüfung. Gleichzeitig liegt der Sensor 65 Minuten
+länger unter 70 mg/dl.
+
+Beim dauerhaften Rückgang spart nur 402/9302 eine Änderung.
+Die Zeit unter 70 sinkt im täglichen Versuch um 30 Minuten,
+doch die Zielzeit sinkt um 85 Minuten. Beim festen Profil gehen
+ebenfalls 45 Zielminuten verloren. Für 401/9302 steigt die Zahl
+der Änderungen von zwei auf drei. Beide Bewegungen heben sich
+in der Summe auf. Über alle acht Fälle sind es zehn gegenüber
+zehn Änderungen. Kein Paar erfüllt das gemeinsame Ziel in
+beiden Richtungen. Dasselbe gilt für die kurzen Störungen.
+
+[Einzelfälle](Analysis/offset-trio-cases.csv) ·
+[Zusammenfassung](Analysis/offset-trio-summary.csv) ·
+[Beide Richtungen](Analysis/offset-trio-directions.csv)

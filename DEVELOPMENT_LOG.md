@@ -5551,3 +5551,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:36 · 498 · Strengere und großzügigere Tagesregel mit der Originalreferenz
 
 - Alle 16 Gruppen der zwei alternativen Tagesregeln abgeschlossen und neu bewertet. 64 Fälle, 147.456 Takte, 77.110 Aufrufe, vier direkte Vorkontrollen und eine unabhängige Gegenprobe für 010. SHA-256 `60bd702aeb97133a1cd9afd46d6bf735d906f25a179b102bd420490848b02fd5`. Gepaarte Vergleiche und die zusätzliche Grenzprüfung folgen.
+
+## 2026-12-27 17:37 · 499 · Bei Startfehlern erreicht kein Paar beide Richtungen
+
+- 240 Einzelfälle aus sechs Vergleichen zweimal geprüft. Beim Wechselfilter senken drei von acht Einheiten beim Anstieg die Änderungszahl, zwei erfüllen auch die sechs Sensorbedingungen. Beim Rückgang heben sich eine eingesparte und eine zusätzliche Änderung auf, die Einsparung verfehlt das Zielzeitkriterium.
