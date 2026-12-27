@@ -5139,3 +5139,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Prüfung des gebauten Produkts umfasst jetzt auch die separaten Bereichsdateien. Vollständige Dateimenge und Bytevergleich. Nach Veröffentlichung des Referenzindex sind alle 96 Paare erforderlich.
 - 25 Supporttests mit lokaler Paketattrappe bestanden. Sie decken vertauschte Identität, falsche Zuordnung sowie fehlende, zusätzliche und geänderte Dateien ab. Quellprüfung mit derzeit 106 Dateien. Kein Xcode-Lauf.
+
+## 2026-12-27 14:13 · 418 · Nachrechnung aus einem unveränderlichen Git-Archiv
+
+- Neuer gemeinsamer Prüfeinstieg für den späteren Abschluss. Neben beiden Bestandsverzeichnissen, Hauptberichten, Profilen, Tiefphasen und Modellbereichen sind zusätzliche Vergleiche zu Terminen, Zeitverläufen und Prognosen wählbar. Schreibende ältere Analyseprogramme erhalten eigene temporäre Ziele mit anschließendem Bytevergleich.
+- 16 Tests bestanden. In einem gesonderten Git-Auszug sechs Varianten von TA‑05 und TA‑09 identisch rekonstruiert, den internen TA‑11-Bericht und Stichproben der Auswertungen TA‑12 bis TA‑22 geprüft. Für TA‑16 fehlten anfangs zwei Originalquellen in der Kopie. Nach Ergänzung alle 320 Einzelnachweise und 80 Vergleiche der Gruppe 201–208 bestätigt. Der dokumentierte Befehl archiviert nun die gesamten App-Quellen.
+- Die strenge Schlussprüfung setzt das spätere vollständig versiegelte Archiv voraus. Keine Neuberechnung der Organmodelle durch dieses Werkzeug.

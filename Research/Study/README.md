@@ -104,6 +104,42 @@ Gesamtindex erstmals schreiben. Der Befehl führt vorher beide
 Nachrechnungen aus und überschreibt keinen abweichenden Stand.
 `--strict` verlangt diesen vollständigen Index.
 
+### Schlussprüfung aus einer frischen Kopie
+
+Nach Veröffentlichung beider Indizes prüft
+[`final_check.py`](final_check.py) zusätzlich die
+[niedrigen Abschnitte](EXPOSURE.md) und die 96 Paare aus
+Sensorarchiv und Modellbereichen. Ein vollständiger Lauf auf
+einem **festen Commit** braucht Python und NumPy, keinen Zugriff
+auf Apple-Dienste oder die Arbeitsordner der Simulationen.
+
+```bash
+set -eo pipefail
+snapshot=$(mktemp -d)
+git archive HEAD Research/Results Research/Study Research/Model Research/Support \
+    Trio/Sources Trio/Resources/TrioAdapt Trio/Resources/TrioAdaptPlasma \
+    | tar -xf - -C "$snapshot"
+cd "$snapshot"
+python3 -B Research/Study/final_check.py --scope all
+```
+
+| Umfang | Gegenprüfung |
+|---|---|
+| `quick` | Strenger Archivbestand, Referenzen, niedrige Abschnitte und Zeitüberschneidungen |
+| `standard` | Zusätzlich alle gepaarten Berichte aus `Results/Analysis` und die Profilgewichtung |
+| `pairs` | Zusätzlich zu `standard` die Vergleiche zu Prüfterminen aus TA‑05 und TA‑09, Auswertungen von TA‑11 bis TA‑18 und TA‑20 |
+| `learning` | Zusätzlich zu `standard` alle festgelegten Vergleiche und Prognoseprüfungen in TA‑21 und TA‑22 einschließlich beider technischer Pilotgruppen |
+| `all` | Alle vorgenannten Prüfungen gemeinsam |
+
+Der Lauf ohne Umfang wählt `standard`. Auswertungen, die selbst
+Dateien erzeugen, schreiben in temporäre Ordner. Der Prüfer
+vergleicht die Dateimengen und jedes Byte. Er kontrolliert die
+Ergebnisdateien und beide App-Verzeichnisse vor und nach dem Lauf
+auf Veränderungen. Die zusätzlichen Auswertungen verwenden veröffentlichte
+Zwischenergebnisse. Die minutengenaue Neuberechnung der Organmodelle,
+die Abfolge der Suchentscheidungen aus allen Rohwerten und ein
+Apple-Build sind gesonderte Prüfungen.
+
 ## Referenzgruppen und iPhone-Bestand offline prüfen
 
 ```bash
