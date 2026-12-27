@@ -3,8 +3,14 @@
 Das [Protokoll](../../PROTOCOL.md) legt die Entscheidung vor dem Vergleich
 fest. Die [Auswahl](../Search/README.md) ist durch Commit
 `40664087d1d816cb9a429cbafd20d9551df3af57` abgeschlossen.
-Alle vier Pläne nutzen dieselbe unveränderte Release-Datei (Linux, Swift
-6.2.3, SHA256 `8653b1136eb6d8e9b0a83db2b29af9f2c62b1903c94e3502f82aba2dc50664ad`).
+Für **beide prädiktiven Arme aller vier Pläne** sowie für die direkten
+Originalmessungen in `primary` und `model` gilt die historische
+Release-Datei aus diesem Stand (Linux, Swift 6.2.3, SHA-256
+`8653b1136eb6d8e9b0a83db2b29af9f2c62b1903c94e3502f82aba2dc50664ad`).
+Für **die Originalmessungen in `stress` und `settings`** gilt der vor
+Beginn dieser beiden Serien dokumentierte [technische Zusatz](../../Study/SENSITIVITY_EXECUTION.md).
+Die Kontrollfälle werden direkt mit der historischen Fassung und
+mit der gruppierten Rechnung aus `7c408bf46` ausgewertet.
 Jeder Versuch enthält 576 Einlauf- und 1 728 Auswertungsschritte.
 
 | Plan | Fälle je Arm | Gegenstand |
@@ -14,15 +20,48 @@ Jeder Versuch enthält 576 Einlauf- und 1 728 Auswertungsschritte.
 | settings | 64 | strengere und weniger strenge Eingriffsregel |
 | model | 96 | alternatives Ausgangsprofil oder keine Rettungen |
 
+## Rechnen und prüfen
+
+Für eine **Fortsetzung** nur den gerade fehlenden Schritt mit der
+aufbewahrten Binärdatei ausführen. Die historische Datei liegt lokal
+unter `Research/.build/pilot-v4/trio-study` und als Kopie im Ordner
+`confirm`. Pro Ordner nur eine Kampagne gleichzeitig starten.
+Datenordner und ausführbare Dateien sind nicht versioniert.
+
+Für einen **unabhängigen Nachbau** die Quellen des früheren Stands in
+einem leeren Verzeichnis auspacken und die Tabellen separat erzeugen.
+Das Beispiel verwendet die aktuelle Linux-Bauhilfe und verändert
+keinen Branch. Die Prüfsumme eines Neubaus kann etwa wegen anderer
+Pfade abweichen. Keine historischen Manifeste ändern.
+
 ```bash
-Research/swift.sh build -c release --product trio-study
+set -eu
+rev=40664087d1d816cb9a429cbafd20d9551df3af57
+mkdir -p Research/.build
+work=$(mktemp -d "$PWD/Research/.build/ta01-rebuild.XXXXXX")
+git archive "$rev" AlgorithmPackage Trio/Sources TrioTests GlucoseSmoothing | tar -xf - -C "$work"
+TRIO_PACKAGE="$work/AlgorithmPackage" Research/swift.sh build -c release --product trio-study
+binary="$work/AlgorithmPackage/.build/release/trio-study"
 for plan in primary stress settings model; do
-    python3 Research/Study/campaign.py "$plan" --arms adapt ablation --jobs 1 --output Research/.build/confirm
+    python3 Research/Study/campaign.py "$plan" --arms adapt ablation --jobs 1 \
+        --binary "$binary" --output "$work/confirm"
+    cmp "$work/confirm/$plan-adapt-ablation.csv" "Research/Results/TA01/$plan-adapt-ablation.csv"
 done
-for plan in primary stress settings model; do
-    python3 Research/Study/campaign.py "$plan" --arms trio --jobs 3 --output Research/.build/confirm
+for plan in primary model; do
+    python3 Research/Study/campaign.py "$plan" --arms trio --jobs 2 \
+        --binary "$binary" --output "$work/confirm"
+    if test -f "Research/Results/TA01/$plan-trio.csv"; then
+        cmp "$work/confirm/$plan-trio.csv" "Research/Results/TA01/$plan-trio.csv"
+    fi
 done
 ```
+
+Für die Originalarme der beiden anderen Pläne ausschließlich
+[Direktkontrollen, getrennter Ordner und Abschlussprüfung](../../Study/SENSITIVITY_RUN.md)
+verwenden. Der erste Abgleich mit den zehn direkten Verläufen steht in
+[`sensitivity-primary-control.json`](sensitivity-primary-control.json).
+Ein `*.partial.csv` dient der Datensicherung und darf nicht für eine
+Schlussfolgerung über die Gruppe verwendet werden.
 
 Jede CSV-Zeile entspricht einem vollständigen Acht-Tage-Lauf. Die Spalten
 und die Wiederaufnahme nach einem Abbruch beschreibt die

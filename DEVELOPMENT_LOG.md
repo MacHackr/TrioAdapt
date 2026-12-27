@@ -3676,3 +3676,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   bestanden. Die Apple-Tests für MockKit und CGMManagerStatus sind
   vorbereitet, die Hardwareprüfung bleibt offen. Als Nächstes den
   Übergang über die asynchrone Glukosespeicherung absichern.
+
+## 2026-12-27 08:01 · 265 · TA-01 · Direkte und gruppierte Nachrechnung eindeutig trennen
+
+- Im Ergebnisordner stand noch die frühere Anweisung, alle vier
+  Originalgruppen mit campaign.py in confirm zu berechnen.
+  Korrigiert auf die festgelegten zwei Einzelserien und zwei
+  separat kontrollierten Gruppen. Kein Fall oder Messwert geändert.
+- Getrenntes Archivbeispiel für einen Neubau ohne Branchwechsel.
+  Bash-Syntax, Existenz der historischen Paketdateien und beide
+  aufbewahrten Binärprüfsummen geprüft. Alle vier prädiktiven
+  Ergebnistabellen stimmen bytegenau mit confirm überein.
+- Die Zuordnung zu den alten Messungen muss auch ohne Zugriff auf
+  genau diese Binärdatei unabhängig überprüfbar bleiben. Als
+  Nächstes eine Nachrechnung kompletter Originaleinzelfälle
+  anhand der im Repository gespeicherten Signaturen ergänzen.
