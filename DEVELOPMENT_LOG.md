@@ -1419,3 +1419,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Verläufen einschließlich unabhängiger Kontrolle erfolgreich.
   Die Messung und die Wiederholung der früheren 5.720 prädiktiven
   Ergebnisse laufen.
+
+## 2026-12-27 00:55 · 104 · TA‑08 · Rekonstruktion des Lernkalenders und der Zielgrößen
+
+- `gaps.py` baut jede geplante Unterbrechung und jede
+  stündliche Aktualisierung getrennt aus dem Beobachtungsverlauf
+  auf. Überprüft auch Sensorqualität, Rücksetzungen, Abstände,
+  simulierte Rettungen, frühzeitige Abweichungen und alle Takte
+  der bisherigen Unterbrechung von TA‑06b. 52 Verläufe je Fall
+  werden über `gap_runner.py` nur gemeinsam übernommen.
+- `gap_report.py` prüft die Nenner und wertet die 48 vorab
+  definierten Bedingungen über die drei Profilgruppen getrennt
+  aus. Rückkehr insgesamt und unter erkannten Impulsen haben
+  verschiedene Nenner. Teilmengen bleiben ohne Endbewertung.
+- 110 Python-Tests erfolgreich, nach zusätzlicher Prüfung des
+  Spaltenschemas die drei Berichtstests erneut erfolgreich.
+  Laufender Aufruf mit `--binary Research/.build/gaps/trio-study`
+  und `--cache Research/.build/gaps` (Swift-Stand `b0a54909b`).
+  Auswertung pro Gruppe nach vollständiger Sicherung.
