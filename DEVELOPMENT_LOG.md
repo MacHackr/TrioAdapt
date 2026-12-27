@@ -1454,3 +1454,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Tabelle lässt sich mit `meal_results.reproduce` unabhängig
   aus allen Zählwerten nachrechnen. Die 672 separaten Kontrollen
   laufen mit dem ausgewählten Index. Profile 301–308 bleiben gesperrt.
+
+## 2026-12-27 00:58 · 106 · TA‑07 · Mittelwerte und gegenläufige Einzelverläufe
+
+- `meal_development.py` beschreibt die Kandidatin nach feststehender
+  Reihenfolge in 270 Zusammenfassungen. Alle Zählwerte aus den
+  Einzelgruppen exakt, Differenzen auf 10⁻¹² und Gesamtdifferenzen
+  gegenüber TA‑04 gegen die Rangtabelle geprüft.
+- Trotz günstigerer mittlerer Tiefzeit bei Hovorka 52/672
+  Entwicklungsverläufe mit mehr Zeit unter 70, 224 mit weniger
+  Zielzeit. Nach einem Tag mit niedrigerem Bedarf am Folgetag
+  im Mittel −0,535 Prozentpunkte Zielzeit. Details und Nenner in
+  `Research/Results/TA07/README.md`. Die separate Wiederholung der
+  Einzelentscheidungen läuft. Keine Anpassung des gewählten Index.
+- Die ersten zehn Kontrollen der Referenzbündelung (003/4101)
+  stimmten bytegenau mit den Einzelverläufen überein. 8.624 Aufrufe,
+  14.416 vermeidbare Wiederholungen. Weitere 20 Kontrollen stehen aus.
