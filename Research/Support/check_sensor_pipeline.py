@@ -64,13 +64,13 @@ def flags():
     ]
 
 
-def run(configuration):
+def run(configuration, render=fixture, additional=()):
     shared = ROOT / "AlgorithmPackage/.build" / configuration
     files = sorted((shared / "Trio.build").glob("*.swift.o"))
     imports, libraries = flags()
     if not files or any(not item.is_file() for item in libraries):
         raise FileNotFoundError(f"First run Research/swift.sh test -c {configuration} --filter BenchReadingTests")
-    for filename in ("BenchReading", "BenchLink", "BenchTiming", "BenchReadiness"):
+    for filename in ("BenchReading", "BenchLink", "BenchTiming", "BenchReadiness", *additional):
         source = APS / f"TrioAdapt/Bench/{filename}.swift"
         obj = shared / f"Trio.build/{filename}.swift.o"
         if obj not in files or obj.stat().st_mtime_ns < source.stat().st_mtime_ns:
@@ -78,7 +78,7 @@ def run(configuration):
     with tempfile.TemporaryDirectory(prefix="TrioAdapt-intake-") as folder:
         program = Path(folder) / "Intake.swift"
         binary = Path(folder) / "Intake"
-        program.write_text(fixture())
+        program.write_text(render())
         subprocess.run(["swiftc", "-parse-as-library", "-swift-version", "5", "-I", shared / "Modules",
                         *imports, program, *files, *libraries, "-o", binary], check=True)
         subprocess.run([binary], check=True)

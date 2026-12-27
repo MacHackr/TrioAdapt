@@ -400,3 +400,11 @@ If access fails, preserve the commit locally and report the failure.
   separate from the within-step minimum. Run the read-only `all`
   audit after all seven plans, plus `all --raw` on a full cache.
   A model state must never enter a controller or a hardware adapter.
+
+## App callback path
+
+- After editing sensor intake, readiness, pump refresh or the APS
+  callback, run the two stand-alone checks in `Research/BENCH.md`
+  against an up-to-date module. Their queues and devices are local
+  doubles. Keep extraction unambiguous. Never link the fixtures
+  into the app. Preserve the separation from native Apple tests.

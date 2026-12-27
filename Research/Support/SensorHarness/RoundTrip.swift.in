@@ -1,0 +1,386 @@
+// Deterministic service doubles in the stand-alone test executable only.
+struct PumpManagerStatus {
+    enum Bolus { case noBolus, inProgress }
+    enum Basal { case active, suspended, tempBasal, changing }
+    var deliveryIsUncertain = false
+    var bolusState = Bolus.noBolus
+    var basalDeliveryState: Basal? = .active
+}
+
+struct CGMManagerStatus {
+    var hasValidSensorSession = true
+    var inSensorWarmup = false
+    var isInoperable = false
+}
+
+enum LoopKit {
+    protocol DeviceManager: AnyObject {
+        var isOnboarded: Bool { get }
+        var inSignalLoss: Bool { get }
+        var isInoperable: Bool { get }
+    }
+
+    protocol CGMManager: DeviceManager {
+        var cgmManagerStatus: CGMManagerStatus { get }
+    }
+
+    protocol PumpManager: DeviceManager {
+        var status: PumpManagerStatus { get }
+        func ensureCurrentPumpData(completion: @escaping (Date?) -> Void)
+    }
+}
+
+class LocalManager: LoopKit.DeviceManager {
+    var isOnboarded = true
+    var inSignalLoss = false
+    var isInoperable = false
+}
+
+final class LocalCGM: LocalManager, LoopKit.CGMManager {
+    var cgmManagerStatus = CGMManagerStatus()
+}
+
+class LocalPump: LocalManager, LoopKit.PumpManager {
+    var flags = PumpManagerStatus()
+    var inCallback = false
+    var queries = 0
+    var reads = 0
+    var inline = false
+    var pending: ((Date?) -> Void)?
+    var status: PumpManagerStatus {
+        precondition(!inCallback, "Status read on the driver's response stack")
+        reads += 1
+        return flags
+    }
+
+    func ensureCurrentPumpData(completion: @escaping (Date?) -> Void) {
+        precondition(!inCallback)
+        queries += 1
+        pending = completion
+        if inline { respond(Date()) }
+    }
+
+    func respond(_ date: Date?) {
+        guard let pending else { preconditionFailure("Missing status request") }
+        precondition(!inCallback)
+        inCallback = true
+        pending(date)
+        inCallback = false
+    }
+}
+
+final class MockPumpManager: LocalPump {}
+final class GlucoseSimulatorSource {}
+final class PluginSource {
+    let cgmManager: LocalCGM
+    init(_ sensor: LocalCGM) { cgmManager = sensor }
+}
+
+// The gates advance only when the test explicitly drains one queued callback.
+// This models delivery order, not the implementation of Dispatch or Combine.
+final class Gate {
+    private var jobs: [() -> Void] = []
+    var count: Int { jobs.count }
+    func async(_ body: @escaping () -> Void) { jobs.append(body) }
+    func take() {
+        precondition(!jobs.isEmpty, "A required callback was not scheduled")
+        jobs.removeFirst()()
+    }
+    func drain() {
+        for _ in 0 ..< 20 where !jobs.isEmpty { take() }
+        precondition(jobs.isEmpty, "Unbounded scheduling")
+    }
+}
+
+final class Subject {
+    var queue: Gate?
+    var receiver: ((TrioAdapt.BenchLink.Probe) -> Void)?
+    var emitted: [TrioAdapt.BenchLink.Probe] = []
+
+    func receive(on target: Gate) -> Self {
+        queue = target
+        return self
+    }
+
+    func sink(_ callback: @escaping (TrioAdapt.BenchLink.Probe) -> Void) -> Self {
+        receiver = callback
+        return self
+    }
+
+    func store(in lifetime: inout [Subject]) { lifetime.append(self) }
+
+    func send(_ ticket: TrioAdapt.BenchLink.Probe) {
+        guard let queue, let receiver else { preconditionFailure("Subscription not installed") }
+        emitted.append(ticket)
+        queue.async { receiver(ticket) }
+    }
+}
+
+final class BaseDeviceDataManager {
+    var pumpManager: LocalPump? {
+        didSet {
+            if oldValue !== pumpManager { TrioAdapt.BenchRuntime.shared.stop(.changed) }
+        }
+    }
+
+    var loopInProgress = false
+    let processQueue = Gate()
+    let recommendsLoop = Subject()
+
+// INSERT_REFRESH
+
+// INSERT_ELIGIBLE
+}
+
+// INSERT_READINESS
+
+private final class Intake {
+    let glucoseStorage = Storage(sync: Date().addingTimeInterval(-3600))
+    let deviceDataManager: BaseDeviceDataManager
+    var settingsManager: Intake { self }
+    var settings: Intake { self }
+    var smoothGlucose = true
+    var background = 0
+    var backfillErrors = 0
+    var cgmManager: LocalCGM?
+    var glucoseSource: AnyObject?
+    var cgmGlucoseSourceType = Link.Source.plugin
+
+    init(_ manager: BaseDeviceDataManager, _ sensor: LocalCGM) {
+        deviceDataManager = manager
+        cgmManager = sensor
+        glucoseSource = PluginSource(sensor)
+    }
+
+// INSERT_SERVICES
+
+// INSERT_INTAKE
+
+// INSERT_SENSOR
+
+    func deliver(_ date: Date, token: Link.Intake?) async throws {
+        let sample = BloodGlucose(dateString: date, sgv: 111)
+        try await glucoseStoreAndHeartDecision(
+            syncDate: glucoseStorage.sync, glucose: [sample], benchIntake: token
+        )
+        precondition(background == 0 && !glucoseStorage.inProgress)
+    }
+}
+
+private final class VirtualAPS {
+    let processQueue = Gate()
+    var lifetime: [Subject] = []
+    let deviceDataManager: BaseDeviceDataManager
+
+    init(_ source: BaseDeviceDataManager) {
+        deviceDataManager = source
+        subscribe()
+    }
+
+    private func subscribe() {
+// INSERT_SUBSCRIBE
+    }
+
+// INSERT_LOOP
+}
+
+private final class World {
+    let data = BaseDeviceDataManager()
+    let sensor = LocalCGM()
+    let pump: LocalPump
+    let intake: Intake
+    let aps: VirtualAPS
+    let runtime = TrioAdapt.BenchRuntime.shared
+
+    init(mock: Bool = false) {
+        pump = mock ? MockPumpManager() : LocalPump()
+        data.pumpManager = pump
+        aps = VirtualAPS(data)
+        intake = Intake(data, sensor)
+        runtime.begin()
+    }
+
+    func measure(_ source: Link.Source = .plugin) async throws {
+        if source == .simulator {
+            intake.cgmGlucoseSourceType = .simulator
+            intake.glucoseSource = GlucoseSimulatorSource()
+        }
+        let token = runtime.intake(from: source)
+        try await intake.deliver(Date(), token: token)
+    }
+
+    func empty() {
+        precondition(data.recommendsLoop.emitted.isEmpty && aps.processQueue.count == 0)
+        precondition(runtime.status.ticks == 0)
+    }
+}
+
+@main private enum Verify {
+    static func main() async throws {
+        for mock in [false, true] {
+            for source in [Link.Source.plugin, .simulator] {
+                for inline in [false, true] {
+                    for suspended in [false, true] {
+                        for copies in [1, 2, 5] {
+                            try await roundTrip(mock: mock, source: source, inline: inline, suspended: suspended, copies: copies)
+                        }
+                    }
+                }
+            }
+        }
+        try await readiness()
+        try await stale()
+        try await interrupted()
+        try await stored()
+        TrioAdapt.BenchRuntime.shared.stop()
+        print("48 complete local sensor → status → APS routes, driver flags, duplicate callbacks and stale sessions passed.")
+        print("Only stand-alone doubles, the portable runtime and a virtual endpoint. No actual driver, iOS or radio test.")
+    }
+
+    static func roundTrip(mock: Bool, source: Link.Source, inline: Bool, suspended: Bool, copies: Int) async throws {
+        let current = World(mock: mock)
+        let data = current.data, pump = current.pump, runtime = current.runtime
+        pump.inline = inline
+        if suspended { pump.flags.basalDeliveryState = .suspended }
+        try await current.measure(source)
+        precondition(current.intake.glucoseStorage.history.count == 1)
+        precondition(data.processQueue.count == 1 && pump.queries == 0)
+        data.processQueue.take()
+        precondition(pump.queries == 1 && pump.reads == 1)
+        for _ in (inline ? 1 : 0) ..< copies { pump.respond(Date()) }
+        precondition(data.processQueue.count == copies)
+        current.empty()
+        data.processQueue.drain()
+        precondition(pump.reads == 2 && data.recommendsLoop.emitted.count == 1)
+        precondition(runtime.status.phase == .awaitingLoop && runtime.status.ticks == 0)
+        precondition(current.aps.processQueue.count == 1)
+        current.aps.processQueue.take()
+        let status = runtime.status
+        precondition(status.ticks == 1 && status.phase == .running && status.fault == nil)
+        precondition(status.sensor == source && status.pump == (mock ? .simulator : .device))
+        precondition(status.confirmation == .current)
+        pump.respond(Date())
+        let old = data.recommendsLoop.emitted[0]
+        data.refreshForBench(old)
+        data.processQueue.drain()
+        data.recommendsLoop.send(old)
+        current.aps.processQueue.drain()
+        precondition(pump.queries == 1 && runtime.status.ticks == 1)
+    }
+
+    static func readiness() async throws {
+        let changes: [(LocalPump) -> Void] = [
+            { $0.isOnboarded = false }, { $0.inSignalLoss = true }, { $0.isInoperable = true },
+            { $0.flags.deliveryIsUncertain = true }, { $0.flags.bolusState = .inProgress },
+            { $0.flags.basalDeliveryState = nil }, { $0.flags.basalDeliveryState = .tempBasal },
+            { $0.flags.basalDeliveryState = .changing }
+        ]
+        for change in changes {
+            for before in [false, true] {
+                let w = World()
+                try await w.measure()
+                if before { change(w.pump) }
+                w.data.processQueue.take()
+                if !before {
+                    change(w.pump)
+                    w.pump.respond(Date())
+                    w.data.processQueue.drain()
+                    precondition(w.runtime.status.confirmation == .uncertain && w.pump.queries == 1)
+                }
+                w.empty()
+                precondition(w.runtime.status.fault == (before ? .unavailable : .pump))
+                precondition(w.pump.queries == (before ? 0 : 1))
+            }
+        }
+        let w = World()
+        w.data.pumpManager = nil
+        w.runtime.begin()
+        try await w.measure()
+        w.data.processQueue.drain()
+        w.empty()
+        precondition(w.runtime.status.fault == .missingPump && w.pump.queries == 0)
+    }
+
+    static func stale() async throws {
+        let cases: [(Double?, Link.Confirmation)] = [
+            (nil, .missing), (-5, .cached), (-300, .tooOld), (300, .future)
+        ]
+        for (offset, expected) in cases {
+            let w = World()
+            try await w.measure()
+            w.data.processQueue.take()
+            let measured = w.intake.glucoseStorage.history[0]
+            w.pump.respond(offset.map { measured.addingTimeInterval($0) })
+            w.pump.respond(Date())
+            w.data.processQueue.drain()
+            precondition(w.runtime.status.confirmation == expected && w.runtime.status.fault == .pump)
+            w.empty()
+        }
+    }
+
+    static func interrupted() async throws {
+        for phase in 0 ... 3 {
+            for replacement in [false, true] {
+                let w = World()
+                try await w.measure()
+                if phase > 0 { w.data.processQueue.take() }
+                if phase > 1 { w.pump.respond(Date()) }
+                if phase > 2 { w.data.processQueue.take() }
+                if replacement {
+                    w.data.pumpManager = LocalPump()
+                    precondition(w.runtime.status.fault == .changed)
+                } else {
+                    w.runtime.stop(.interrupted)
+                }
+                let next = World()
+                try await next.measure()
+                if phase == 1 { w.pump.respond(Date()) }
+                w.data.processQueue.drain()
+                w.aps.processQueue.drain()
+                precondition(next.runtime.status.phase == .refresh && next.runtime.status.fault == nil)
+                next.empty()
+                next.data.processQueue.take()
+                next.pump.respond(Date())
+                next.data.processQueue.take()
+                next.aps.processQueue.take()
+                precondition(next.runtime.status.ticks == 1 && next.pump.queries == 1)
+                precondition(w.pump.queries == (phase > 0 ? 1 : 0))
+            }
+        }
+        let busy = World()
+        busy.data.loopInProgress = true
+        try await busy.measure()
+        busy.data.processQueue.drain()
+        busy.empty()
+        precondition(busy.pump.queries == 0)
+    }
+
+    static func stored() async throws {
+        let faults: [(World) -> Void] = [
+            { $0.sensor.isOnboarded = false }, { $0.sensor.inSignalLoss = true },
+            { $0.sensor.isInoperable = true }, { $0.sensor.cgmManagerStatus.hasValidSensorSession = false },
+            { $0.sensor.cgmManagerStatus.inSensorWarmup = true }, { $0.sensor.cgmManagerStatus.isInoperable = true },
+            { $0.intake.glucoseSource = PluginSource(LocalCGM()) },
+            { $0.intake.cgmManager = nil }, { $0.intake.cgmGlucoseSourceType = .simulator }
+        ]
+        for fault in faults {
+            let w = World()
+            w.intake.glucoseStorage.duringWrite = { [weak w] in if let w { fault(w) } }
+            try await w.measure()
+            w.empty()
+            precondition(w.runtime.status.fault == .sensor && w.data.processQueue.count == 0)
+        }
+        let idle = World()
+        try await idle.intake.deliver(Date(), token: nil)
+        precondition(idle.runtime.status.phase == .sensor && idle.data.processQueue.count == 0)
+        idle.empty()
+        let replaced = World()
+        replaced.intake.glucoseStorage.duringWrite = { [weak replaced] in
+            replaced?.runtime.stop(.changed)
+            replaced?.runtime.begin()
+        }
+        try await replaced.measure()
+        replaced.empty()
+        precondition(replaced.data.processQueue.count == 0 && replaced.runtime.status.phase == .sensor)
+    }
+}

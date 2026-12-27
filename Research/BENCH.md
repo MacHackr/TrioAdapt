@@ -1138,3 +1138,50 @@ Das Verfahren prüft die hier beschriebene Verzweigung und Reihenfolge.
 Die Implementierung der echten Datenbank, Kalibrierung, Glättung,
 Funkverbindung und Geräteabfrage sowie die Apple-Laufzeit gehören
 nicht zum Test. Der Prüfweg auf einem Apple-Host bleibt erforderlich.
+
+### Die Rückrufkette bis zum APS-Einstieg prüfen
+
+Mit demselben Paketbau lässt sich auch der Übergang vom
+gespeicherten Messwert über die Gerätestatusabfrage und die
+Schleifenmeldung bis zum virtuellen Endpunkt prüfen.
+
+```bash
+Research/swift.sh test -c release --filter 'BenchReadingTests|BenchInflightTests'
+python3 Research/Support/check_sensor_pipeline.py -c release
+python3 Research/Support/check_bench_pipeline.py -c release
+```
+
+Der [zweite Prüfweg](Support/check_bench_pipeline.py) übernimmt
+die Methoden zur Eingangsverarbeitung, Bereitschaftsprüfung
+beider Geräte, Anforderung einer Statusaktualisierung und den
+APS-Einstieg direkt aus den aktuellen App-Dateien. Auch die
+Anmeldung für die Meldung `recommendsLoop` und der Empfänger
+`BenchRuntime.shared.sample` bleiben im Quelltext unverändert.
+Eine eigenständige ausführbare Datei mit lokalem Speicher und
+einem eigenen flüchtigen Laufzeitobjekt verhindert jeden Bezug
+zu einer bestehenden App- oder Gerätesitzung.
+
+Die [Dienste im Test](Support/SensorHarness/RoundTrip.swift.in)
+besitzen nur die verwendeten Status- und Rückrufschnittstellen.
+Die lokalen Warteschlangen werden schrittweise freigegeben.
+48 vollständige Wege kombinieren zwei Arten der Sensorquelle,
+zwei Typen von Statusobjekt, sofortige oder nachgereichte
+Rückmeldung, aktiven oder pausierten Basalstatus sowie eine,
+zwei oder fünf Antworten. Jeder Weg muss genau eine Anfrage und
+einen virtuellen Takt ergeben. Die Statusprüfung nach der Antwort
+darf nicht direkt aus dem Aufrufstapel des Treibers erfolgen.
+
+- Vor und nach der Abfrage werden acht ungültige Pumpenzustände
+  durchgespielt. Ein unbrauchbarer erster Rückruf bleibt auch
+  bei einer späteren positiven Antwort abgewiesen.
+- Bei Unterbrechung und Austausch während vier Phasen darf kein
+  alter Auftrag die nächste Sitzung aktivieren oder beenden.
+- Neun Sensor- und Quellenfehler während der Speicherung, ein
+  fehlender Beleg und ein Neustart vor Speicherabschluss müssen
+  ohne Statusabruf enden.
+
+Der Versuch verwendet weder die Implementierung von Combine
+noch die von Dispatch-Warteschlangen, LoopKit, Bluetooth oder
+einer realen Pumpe. Er testet die App-Logik bei vorgegebenen
+Zustellreihenfolgen. Die [Geräteabnahme](DEVICE_MATRIX.md)
+bleibt ein eigener Schritt.

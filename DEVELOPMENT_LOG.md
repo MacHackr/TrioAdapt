@@ -5113,3 +5113,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 320 vollständige virtuelle Originalreferenzen für 003–010 mit den 32 unveränderten Sensorpaketen abgeglichen. Zusätzliche Bereichswechsel ohne Modellparameter. Die 640 Schwellenzeilen und 32 Projektdateien aus den Rohwerten sowie ohne Cache bestätigt.
 - Bei täglicher Prüfung und Rückgang 1.190 Minuten gleichzeitig unter 70, 970 nur im Sensor, 495 nur im Modellplasma. Drei isolierte Swift-Tests der Klassifizierung und Fallbindung bestanden.
+
+## 2026-12-27 13:50 · 413 · Isolierte Prüfung der vollständigen Sensor- und Statuskette
+
+- Die portable Release-Fassung mit dem App-Eingang und dem ursprünglichen Speicherfilter erneut ausgeführt. Alle 60 einstündigen Folgen und 780 virtuellen Takte einschließlich der Fehlerfälle bestanden.
+- Neue eigenständige Prüfung mit unveränderten App-Methoden für Speicherung, beide Bereitschaftsprüfungen, Statusabruf, Schleifenmeldung und APS-Einstieg. 48 vollständige Wege mit bis zu fünf Antworten und genau einem Modellschritt bestanden. Abbrüche, Quellenwechsel, ungültige Antworten und negative Treiberzustände ebenfalls geprüft.
+- 24 Supporttests bestanden. Zwei gleichnamige Signaturen in Protokoll und Implementierung erforderten eine exaktere Abgrenzung im Test. Nur lokale Warteschlangen, Modelle und Statusobjekte. Kein Gerät, Apple-Build oder Funkversuch.
