@@ -4837,3 +4837,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Zwölf vollständige Einzelverläufe mit Profil 003 und den Startwerten 7101/7102 in den beiden Zusatzvarianten Quest und ohne simulierte Rettung nachgerechnet. Reizfolgen und Messfelder stimmen mit der geplanten Vergleichsgruppe überein.
 - Teilprüfsumme e4bae8ebe11fc4a82527eca2caeae3b75f6d252b82afbc18689735e2be17d7aa. Die 96er-Reihe bleibt bis zur vollständigen Auswertung von den anderen Originalversuchen getrennt.
+
+## 2026-12-27 11:44 · 361 · iPhone · Getrennte Modellläufe und Zeitansicht für die fünf Gewichte
+
+- Im nativen Einzelvergleich des ersten Entwurfs stehen auf Anforderung zwei eigene Rückkopplungen für 480 Einstellungen bereit. Lernende Mischung gegenüber gleicher Gewichtung, erstem Entwurf oder Trio-Referenz. Tageskurven und Stundenregler unterscheiden Vorhersagezeit und spätere Auswertung. Abbruch, Auswahlwechsel und Wechsel in den Hintergrund löschen die Zusatzansicht.
+- Gemeinsame Rechenschicht typgeprüft, insgesamt 176 Dateien und 64 tragbare Testdateien ohne den paketexklusiven Schalter. Native SwiftUI-Dateien formatiert und geparst. Quellprüfung der Isolation für 978 Swift-Dateien sowie Prüfung der Build-Identität bestanden. Technische TA‑21-Kontrolle aus Rohcache wiederholt und mit den archivierten 7.632 Stunden verglichen.
+- Native Renderingtests und ein strenger Release-Gegenvergleich mit 960 lokalen Verläufen vorbereitet. Ausführung der Fallprüfung nach Veröffentlichung der beiden vollständigen Reihen. Die Darwin-Prüfung mit Xcode ist hier weiter offen.

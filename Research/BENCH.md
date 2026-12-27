@@ -919,3 +919,41 @@ zeitgleichem ungestörtem Faktor sind es 15 Stunden. Bei beiden
 Zeiten ist die Stabilisierung des Sensors noch offen. Die
 Grenzen gehören zur virtuellen Laborversion. Es werden keine
 Grenzwerte aus der Gerätekonfiguration ausgewertet.
+
+### Fünf Modelle im Vergleich
+
+Unter **Einzelfall** den **Ersten Entwurf** mit einem Profil
+003–010 oder 101–108, einem der fünf Kernfälle und fester oder
+täglicher Prüfregel wählen. Die zusätzlichen zwei Versuche beginnen
+erst nach **Fünf Modelle im Vergleich** → **Beide Verläufe berechnen**.
+Sie stehen bei 480 Kombinationen aus Profil, Startwert, Szenario
+und Prüfregel zur Verfügung.
+
+1. **Lernend** verknüpft fünf Vorhersagen. Die Gewichte ändern
+   sich erst nach einer vollständig beobachteten Stunde.
+   **Gleich gewichtet** berechnet eine eigene Rückkopplung mit
+   jeweils 20 %. Auch hier können die einzelnen Schätzer ihren
+   Zustand anpassen. Nur die Mischgewichte sind fest.
+2. Unter **Gegenprobe** zusätzlich den ersten Entwurf oder
+   die unveränderte Trio-Referenz auswählen. Letztere muss als
+   geprüftes Archiv oder abgeschlossene Lokalrechnung vorliegen.
+   Messgrößen und **Tageskurven** betreffen die sechs Tage nach
+   den beiden Einlauftagen. Die obere Einzelansicht bleibt beim
+   ursprünglich gewählten Regler.
+3. Der Schieberegler springt zwischen den vollständig beobachteten
+   Stunden der lernenden Mischung. Eine negative Zeit liegt im
+   Einlauf. Die fünf Balken gelten zum **Beginn** der ausgewählten
+   Stunde. Ihr Fehler wird erst eine Stunde später hinzugerechnet.
+   Bei einer Unterbrechung wird der Lernzustand zurückgesetzt.
+   Die Summen laufen über alle abgeschlossenen Abschnitte weiter.
+4. Die Fehlersumme für gleiche Gewichte unten bezieht sich auf
+   die **gleiche Beobachtungsfolge**. Im oberen Vergleich kann
+   die eigene Glukosekurve des gleich gewichteten Reglers dagegen
+   abweichen. Die rechnerische Obergrenze ist eine Aussage zum
+   [Hilfsziel](Study/POOLING.md), keine Zusicherung für die
+   Glukose oder die Zahl der nötigen Anpassungen.
+
+Beim Abbrechen oder Verlassen des Vergleichs bleiben keine
+Teilergebnisse zurück. Die Vergleichsrechnung läuft ausschließlich
+mit synthetischen Modellen. Ihr Ergebnis geht weder in ein Trio-Profil
+noch in einen Gerätepfad ein.

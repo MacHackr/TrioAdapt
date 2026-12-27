@@ -9,6 +9,7 @@ struct AdaptSummaryView: View {
     let comparisonArm: TrioAdapt.Arm
     private var frozen: Bool { comparisonArm == .ablation }
     var comparisonPolicy: TrioAdapt.ReviewPolicy?
+    var primaryTitle = "TrioAdapt"
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
@@ -18,7 +19,7 @@ struct AdaptSummaryView: View {
             if !textSize.isAccessibilitySize {
                 HStack(alignment: .bottom, spacing: 4) {
                     Text("mg/dl").foregroundStyle(.secondary).frame(maxWidth: .infinity, alignment: .leading)
-                    Text("TrioAdapt").foregroundStyle(AdaptPalette.adaptive).frame(maxWidth: .infinity, alignment: .trailing)
+                    Text(primaryTitle).foregroundStyle(AdaptPalette.adaptive).frame(maxWidth: .infinity, alignment: .trailing)
                     Text(title).foregroundStyle(AdaptPalette.reference).frame(maxWidth: .infinity, alignment: .trailing)
                 }
                 .font(.footnote.weight(.semibold))
@@ -134,7 +135,7 @@ struct AdaptSummaryView: View {
             if textSize.isAccessibilitySize {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(label).font(.headline)
-                    Text("TrioAdapt " + a).foregroundStyle(AdaptPalette.adaptive)
+                    Text(primaryTitle + " " + a).foregroundStyle(AdaptPalette.adaptive)
                     Text(title + " " + (b ?? "–")).foregroundStyle(AdaptPalette.reference)
                 }
             } else {
@@ -153,6 +154,6 @@ struct AdaptSummaryView: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(label + ". TrioAdapt " + a + ". " + title + " " + (b ?? "nicht verfügbar"))
+        .accessibilityLabel(label + ". " + primaryTitle + " " + a + ". " + title + " " + (b ?? "nicht verfügbar"))
     }
 }

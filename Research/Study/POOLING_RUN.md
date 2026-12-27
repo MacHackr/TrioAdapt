@@ -120,3 +120,20 @@ Verlust und zusätzlich weniger Änderungen ohne Einbußen bei
 allen drei Sensoranteilen. Diese Zahl kann bei festem Profil
 nur null sein. Die Zusatzspalten erläutern den Zusammenhang.
 Entscheidend bleiben die vorab festgelegten 14 Einzelbedingungen.
+
+## Gegenprobe des lokalen iPhone-Rechenwegs
+
+Sobald beide Wiederholungsserien vollständig vorliegen, lässt
+sich der bereitgestellte Swift-Code der [Einzelansicht](../BENCH.md#fünf-modelle-im-vergleich)
+gegen 960 veröffentlichte Verläufe prüfen.
+
+```bash
+TRIOADAPT_COMPLETE_POOLS=1 Research/swift.sh test -c release --filter PoolArchiveTests
+```
+
+Der Test prüft die drei ganzzahligen Sensorzähler, Profiländerungen,
+Rettungen, Reaktions- und Rückkehrzeiten sowie die abschließenden
+Fehlersummen der lernenden Mischung. Er verwendet die beiden
+eigenständigen Simulationen aus der geteilten Swift-Schicht.
+Eine bestandene Prüfung ersetzt keinen Xcode-Build und keine
+Kontrolle der Darstellung auf dem iPhone.

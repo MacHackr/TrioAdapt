@@ -7,6 +7,7 @@ struct AdaptTimeline: View {
     let otherName: String
     let scenario: TrioAdapt.Scenario
     var startMinute = 0
+    var primaryTitle = "TrioAdapt"
     @State private var selectedDay = 0
     @State private var showFactor = false
     @State private var cursor: Int?
@@ -50,7 +51,7 @@ struct AdaptTimeline: View {
                     .font(.subheadline.weight(.semibold))
                 Spacer()
                 VStack(alignment: .trailing, spacing: 5) {
-                    readout(primary, name: "TrioAdapt", color: AdaptPalette.adaptive, dashed: false)
+                    readout(primary, name: primaryTitle, color: AdaptPalette.adaptive, dashed: false)
                     if let comparison {
                         readout(comparison, name: otherName, color: AdaptPalette.reference, dashed: true)
                     }
@@ -69,7 +70,7 @@ struct AdaptTimeline: View {
             }
             if !showFactor {
                 Divider()
-                dayReport(primary, name: "TrioAdapt", color: AdaptPalette.adaptive)
+                dayReport(primary, name: primaryTitle, color: AdaptPalette.adaptive)
                 if let comparison { dayReport(comparison, name: otherName, color: AdaptPalette.reference) }
             }
             if scenario.isTemporary, selectedDay <= 1 {
@@ -82,7 +83,7 @@ struct AdaptTimeline: View {
                 .font(.footnote).foregroundStyle(.secondary)
             }
             if primary.edits.contains(start) {
-                Label("TrioAdapt · Profiländerung am Tagesanfang", systemImage: "slider.horizontal.3")
+                Label(primaryTitle + " · Profiländerung am Tagesanfang", systemImage: "slider.horizontal.3")
                     .font(.footnote)
             }
             if comparison?.edits.contains(start) == true {
@@ -158,7 +159,7 @@ struct AdaptTimeline: View {
                 )
                 .foregroundStyle(sample.main ? AdaptPalette.adaptive : AdaptPalette.reference)
                 .lineStyle(StrokeStyle(lineWidth: sample.main ? 2 : 1.6, dash: sample.main ? [] : [5, 3]))
-                .accessibilityLabel(sample.main ? "TrioAdapt" : otherName)
+                .accessibilityLabel(sample.main ? primaryTitle : otherName)
             }
             RuleMark(x: .value("Messzeit", minute))
                 .foregroundStyle(Color.secondary)

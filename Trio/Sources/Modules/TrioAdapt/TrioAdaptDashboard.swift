@@ -164,6 +164,9 @@ struct TrioAdaptDashboard: View {
         .id(
             "\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)-\(selection.procedure.rawValue)-\(selection.gapPattern.rawValue)-\(selection.noticeController.rawValue)-\(selection.deferralController.rawValue)"
         )
+        if selection.supportsPool {
+            AdaptPoolView(trial: selection, first: adaptive, reference: model.reference)
+        }
         if selection.undisturbed != nil {
             AdaptPairedView(model: model, comparator: comparator)
                 .id("\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.procedure.rawValue)")
