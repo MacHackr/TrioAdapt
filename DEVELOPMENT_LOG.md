@@ -3549,3 +3549,11 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Bei TA‑04 stammen die Erfolge für Anstieg und Abfall aus verschiedenen
   Profilen. Vollständige Tabellen, Nenner und Grenzen in TA15/README.md.
   Direkte Originalvergleiche folgen nach Abschluss der jeweiligen Gruppen.
+
+## 2026-12-27 07:27 · 256 · TA‑02 sigmoidale Vergleichsoption bis Profil 004
+
+- Acht vollständige Gruppen und 80 von 320 Verläufen nachgerechnet.
+  Die ersten 40 bleiben bytegleich. Neue Teilprüfsumme
+  d1a7e3385e8360f5a8edab36c26babba1f46b91277e98b8a334b745da99e804c.
+- Beide dynamischen Vergleichsoptionen laufen weiter getrennt.
+  Keine Auswertung der Teilgruppe und keine Vermischung mit Autosens.
