@@ -1,0 +1,15 @@
+{
+  "arm": "combined",
+  "groups": 5,
+  "inputs": {
+    "TA05/cadence-combined.csv": "c90a8533a950e8bf9b0d766fcdc86c7321d55d42ff48cd2825da6794b6f57baa",
+    "TA05/cadence-trio.csv": "e0fed1c64ef7c8ee02a3c02be6c6f6d6325074a68802ce35387048ab2eff9921"
+  },
+  "outputs": {
+    "cadence-trio-cases.csv": "79c67b63a8cb98203edcea605dbd25eec76cc70e7419f20cec427e82b4155bf3",
+    "cadence-trio-groups.csv": "70d20f738ec93b383ce783b1b4d324cbf0408c042e68de97f0cfe0010f8d5566"
+  },
+  "pairs": 40,
+  "plan": "cadence",
+  "reference": "trio"
+}

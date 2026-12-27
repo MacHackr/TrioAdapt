@@ -264,3 +264,29 @@ Unter 54 sind es 190 gemeinsame Minuten, 255 nur am Sensor und
 125 nur im Modell. Es handelt sich um einen Vergleich innerhalb
 von Trio. Die Angaben sind über die Fälle summiert.
 [Zeitgleiche Zuordnung](transfer-plasma.csv) · [Prüfsummen](transfer-plasma.json)
+
+## TA‑05 · Niedrige Bereiche bei identisch reduziertem Kalender
+
+Für die Profile 201–208 verwenden beide Verfahren zwei Prüfzeitpunkte.
+Bei anhaltendem Anstieg gibt es in keiner der beiden Gruppen eine
+niedrige Sensorminute. Bei anhaltendem Rückgang summiert sich die Zeit
+unter 70 auf 1.975 Minuten bei der Kombination und 2.315 bei Trio.
+Es sind 36 statt 43 Episoden unter 70, vier statt neun unter 54 und
+47 statt 54 modellierte Rettungen.
+
+In sechs von acht Fällen sinkt die Zeit unter 70. Bei drei dieser
+sechs Fälle verschlechtert sich gleichzeitig je eine Verlaufsgröße.
+
+- Bei Profil 203 steigt die Anzahl der Episoden von neun auf zehn.
+  Die niedrige Zeit im Modell steigt von 700 auf 755 Minuten.
+- Bei Profil 204 steigt die längste zusammenhängende Zeit von 70
+  auf 100 Minuten. Genau hier entfällt die einzige eingesparte
+  Profiländerung beim Rückgang.
+- Bei Profil 207 steigt die Anzahl der simulierten Rettungen von
+  sieben auf acht. Die niedrige Modellzeit steigt von 355 auf 395 Minuten.
+
+Das erklärt die Abweichung zwischen den Gruppensummen und gleichzeitigen
+Nachteilen in Einzelverläufen. Der [Kalendervergleich](../TA05/README.md)
+enthält den getrennten Kontrast mit fünf statt zwei Prüfzeitpunkten.
+
+[Gruppen](cadence-trio-groups.csv) · [Fälle](cadence-trio-cases.csv) · [Prüfbeleg](cadence-trio.json)
