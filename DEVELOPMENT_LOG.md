@@ -1200,3 +1200,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die zehn gekürzten virtuellen Verläufe für das iPhone-Prüfmodul als
   `TA04-201-9101.json` gegen Rohdaten und Tabelle geprüft. Kein
   vorweggenommener Gruppenvergleich. Die Referenzserie läuft weiter.
+
+## 2026-12-27 00:16 · 89 · Übertragung der empirischen Vergleiche nach Swift
+
+- Festgelegte Kosten aus den Zählwerten, kontrollierter Waldexport
+  und ganzzahlige Inferenz für das Swift-Modul implementiert. Die
+  Prüfung umfasst alle Schwellen, besuchten Blätter, sechs Werte je
+  Blatt und die Entscheidung für alle neun Gewichtspaare. Das reine
+  Zahlenformat prüft auch Erreichbarkeit, Wertebereiche und Baumtiefe.
+- Elf gezielte Swift- und 13 Python-Tests bestanden. Die unabhängige
+  Swift-Prüfroutine zusätzlich auf einer künstlichen Miniatur mit vier
+  Zeilen, 48 Summen und 72 Entscheidungen ausgeführt. 900 Swift-Dateien
+  statisch geprüft. Hier noch kein Fit auf den TA‑07-Daten.
+- Die Hälfte der Entwicklungsläufe ist abgeglichen. Der erste Fit und
+  die vollständige Übertragungsprüfung folgen auf die abgeschlossene
+  und geprüfte Tabelle.

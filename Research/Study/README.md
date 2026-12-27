@@ -358,3 +358,31 @@ verwendete späte Meldungen, verlustfrei verdichtete Merkmale und
 Ereigniszahlen sowie eine Prüfsumme über die **entpackte** Tabelle.
 Nur vollständige, über alle vier Kopien gepaarte Daten gehen in diese
 Tabelle ein. Die Rohverläufe bleiben wie bisher im lokalen Cache.
+
+### Fit und Übertragung nach Swift
+
+Erst nach vollständiger [Datenerzeugung](FORKS.md) und Festlegung
+der [Auswahl](FORK_SELECTION.md). Python 3.12.14, NumPy 2.3.5,
+scikit-learn 1.8.0. Der Prüfer liest die entpackte Zeilenfolge
+und alle Quellenbelege. Der erste Fit mit `--write` legt fehlende
+Dateien an und verweigert das Überschreiben anderer Ergebnisse.
+Ohne diesen Schalter werden die Modell- und Berichtdateien
+bytegenau gegen den neu berechneten Fit geprüft.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 Research/Study/meal_forest.py --write
+Research/Support/meal_parity.sh
+```
+
+Der zweite Befehl erzeugt die Zahlenvektoren in einem temporären
+Ordner und baut einen kleinen separaten Prüfer mit derselben
+Swift-Implementierung für die Baumauswertung. Dieser vergleicht zwölf
+ganzzahlige Vorhersagesummen und 18 Entscheidungen je Vorgeschichte.
+Er meldet nur Anzahlen oder einen Fehler. Die vollständige
+Reproduktion mit einem lokal neu gebauten Studienprogramm erfolgt
+jeweils in einem eigenen Ordner. Dafür bei `meal_forest.py`
+`--folder`, `--binary` und `--swift` gemeinsam auf die neuen
+Tabellen, die dabei verwendete Datei `trio-study` und eine neue
+Ausgabedatei setzen. Rechner- oder Paketunterschiede können auch
+bei gleichem Aufbau einen anderen Fit erzeugen.
