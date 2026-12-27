@@ -4067,3 +4067,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Ausführungsanleitung und Datenwörterbuch ergänzt. Die
   Messreihen werden zuerst mit den 2.080 internen Kurven
   vervollständigt. Noch kein Vergleich mit der Referenz.
+
+## 2026-12-27 09:21 · 292 · TA-14 – Wiederholung mit 003 bis 010
+
+- 480 Fälle mit je vier vollständigen Abläufen geprüft.
+  Die Zuordnung zu den früheren TA-12-Ergebnissen stimmt.
+  Nach dem Schreiben alle drei Analysetabellen reproduziert.
+- Die Zehn-Minuten-Regel belässt 60 von 2.400 Angeboten.
+  Bei 25 zusätzlichen Auslassungen bleiben 33 Angebote,
+  23 statt 50 Änderungen und weniger mittlere CGM-Zielzeit
+  bei allen drei Reglern. Keine der 22 Einsparungen pro
+  Fall erfüllt alle sechs Tage lang die Summenkriterien.
+- Das ist die Gegenprobe innerhalb der adaptiven Regler.
+  Wiederholungen für Hovorka und der separate Vergleich
+  mit der vollständigen Referenz folgen.

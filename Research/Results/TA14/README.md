@@ -189,3 +189,37 @@ spiegeln die auf mögliche Erhöhungen beschränkte Auswahl wider.
 Die Zahlen beschreiben den simulierten Prüfablauf. Die
 tatsächliche Aufmerksamkeit, das Vertrauen oder das Handeln
 eines Menschen wurden nicht erfasst.
+
+## Wiederholung auf 003–010
+
+Die [1.920 Wiederholungen](Measurements/primary.csv) auf den
+acht simglucose-Profilen lassen sich auf die entsprechenden
+[TA‑12-Terminpläne](../TA12/README.md) zurückführen. Drei
+Regler, 32 Kombinationen aus Profil und Startwert sowie fünf
+Szenarien ergeben 480 Fälle. Der [Vergleich](Analysis/primary-scheduling-summary.csv)
+bezieht sich auf den jeweiligen Regler mit identischen Reizen.
+
+| Regler | Angebote mit Schranke → mit Auslassung | Änderungen | Δ Zielzeit | Δ unter 70 | Δ unter 54 |
+|---|---:|---:|---:|---:|---:|
+| Erste Fassung | 23 → 10 | 20 → 9 | −0,173 | −0,026 | 0 |
+| Kombination | 19 → 12 | 14 → 6 | −0,047 | −0,007 | 0 |
+| Gedächtnis | 18 → 11 | 16 → 8 | −0,047 | −0,007 | 0 |
+
+Mittlere CGM-Zeit je Regler über alle 160 Fälle in
+Prozentpunkten, mit Auslassung minus reine Schranke.
+Alle drei verlieren auch im Modellplasma Zielzeit.
+
+Die reine Zehn-Minuten-Schranke reduziert 2.400 tägliche
+Angebote auf 60 und bewahrt alle 50 Änderungen. Mit der
+gelernten Regel bleiben 33 Angebote und 23 Änderungen. Alle
+25 geeigneten Termine werden ausgelassen, wie bei der einfachen
+Erstauslassung. Zwei waren leer. Alle 23 tatsächlich zunächst
+verhinderten Änderungen führen zu einer ungünstigen Einstufung,
+13 beim Anstieg und zehn beim Tagesanstieg. Die übrigen
+Szenarien ergeben keine geeigneten Auslassungen. In 22 der
+480 Fälle gibt es am Ende weniger Änderungen. Kein einziger
+erfüllt zugleich die vorab geforderten Glukose- und
+Rettungskriterien über die sechs Tage. Die
+[Fallpaare](Analysis/primary-scheduling-pairs.csv) und
+[Profilmittel](Analysis/primary-scheduling-profiles.csv) erlauben
+die Prüfung jedes einzelnen Unterschieds.
