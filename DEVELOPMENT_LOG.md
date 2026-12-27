@@ -5806,3 +5806,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Separate Datenprüfung für TA‑26. Für jede Zahl ersetzter Profile muss die Summe genau dem Binomialkoeffizienten mal sieben hoch Anzahl der Ersatzprofile entsprechen. Schnittmengen dürfen keine Obermenge übersteigen.
 - Geprüft sind auch die vier Prüfsummen, 14 Einzelgrenzen in ihren jeweiligen Einheiten und alle vier Regeln über die zunächst ausgeblendeten Startwerte. Fünf Tests mit absichtlich verfälschten Zählungen, Einheiten und Profilgrößen bestehen. Wiederholte Ausgabe identisch.
 - Der Prüfindex erkennt nach Wiederaufnahme 1.364 vollständige und veröffentlichte Originalverläufe sowie 840 App-Projektionen in 80 Sensorpaketen.
+
+## 2026-12-27 19:46 · 551 · Website · Profilwahl und rechnerische Grenzen
+
+- Im Abschnitt Varianten lassen sich null bis acht Profile mit Lernverfahren einstellen. Dieselben 16.777.216 Zuordnungen sind nach Umfang, beiden Einsparungen, zwölf Sensorbedingungen, gemeinsamer Erfüllung und der zusätzlichen Prüfung nach kurzen Wechseln aufgeschlüsselt. Auszählungen sind keine Wahrscheinlichkeiten.
+- Der Minutenvergleich zeigt die jeweils bestmöglichen Einzelgrenzen bei sinkendem Bedarf, getrennt für festes und täglich geprüftes Profil. Unterhalb folgen Ergebnisse der vier Auswahlregeln auf ausgeblendeten Startwerten.
+- 23 Daten- und Einbettungstests bestanden. In Chromium sind die Sonderfälle mit 0, 7 und 8 ersetzten Profilen, beide Grenzen und der 13-von-14-Fall geprüft. Alle 16 Layoutbreiten und beide automatischen Barrierefreiheitstests bestehen.

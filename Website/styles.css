@@ -572,3 +572,72 @@ footer .brand svg { width: 32px; height: 31px }
   .device-controls button { font-size: 13px }
   #phoneView { padding-inline: 12px }
 }
+
+/* Profile assignment study */
+.assignment { margin-top: 40px; padding-bottom: 0 }
+.assignment[open] { padding-bottom: 26px }
+.assignment h4 { font-size: clamp(24px,2.1vw,30px); letter-spacing: -.033em; line-height: 1.15; font-weight: 610; margin: 0 0 15px; text-wrap: balance }
+.assignment p { color: var(--muted); max-width: 77ch }
+.assignment p.source { max-width: 110ch }
+#assignGroups:not(:empty) { margin-top: 18px }
+.assign-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0,1.3fr); gap: 5%; align-items: center; padding: 31px 35px; margin-top: 27px; background: #e6eee6; border-radius: 20px; font-variant-numeric: tabular-nums }
+.assign-left label { font-weight: 560 }
+.assign-count { margin: 6px 0 14px; font-size: 24px; font-weight: 500; letter-spacing: -.04em }
+.assign-count b { font-size: 54px; letter-spacing: -.055em; font-weight: 625; line-height: 1 }
+.assign-ends { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin: -4px 0 21px }
+#assignMarks { display: grid; grid-template-columns: repeat(8,1fr); gap: 6px }
+#assignMarks i { height: 20px; border-radius: 5px; background: var(--trio) }
+#assignMarks i.learner { background: var(--teal) }
+#assignNumber { width: 100%; display: block; min-height: 44px; margin: 0; cursor: pointer; accent-color: var(--night) }
+.assign-total { color: var(--muted); font-size: 15px }
+.assign-total b { display: block; font-size: 25px; letter-spacing: -.03em; color: var(--ink); line-height: 1.22; font-weight: 620 }
+.assign-row + .assign-row { margin-top: 19px }
+.assign-row div { display: flex; gap: 14px; align-items: center; justify-content: space-between; line-height: 1.22 }
+.assign-row b { font-size: 19px; font-weight: 615 }
+.assign-meter { display: block; background: #ccdcd3; margin-top: 9px; border-radius: 5px; height: 7px; overflow: hidden }
+.assign-meter i { display: block; height: 100%; background: var(--teal); border-radius: 5px }
+.assign-row:nth-child(n+3) .assign-meter i { background: var(--night) }
+#assignConclusion { margin: 27px 0 }
+#assignConclusion b { display: block; margin-bottom: 5px; font-weight: 620; color: var(--ink); font-size: 19px }
+.assign-deep { border-block: 1px solid var(--thin); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6%; padding: 34px 0; align-items: center }
+#boundPolicies { margin: 20px 0 }
+#boundNet b { color: var(--ink) }
+#boundUnits { margin-bottom: 15px; font-size: 15px }
+.assign-bound { display: grid; grid-template-columns: 2em 1fr 3em; font-size: 15px; gap: 14px; align-items: center; font-variant-numeric: tabular-nums }
+.assign-bound b { text-align: right; font-weight: 610 }
+.assign-bound > div { height: 34px; position: relative; background: linear-gradient(90deg, transparent calc(50% - .5px), #859f96 calc(50% - .5px), #859f96 calc(50% + .5px), transparent calc(50% + .5px)) }
+.assign-bound i { position: absolute; top: 10px; height: 14px; background: currentColor }
+.assign-bound .loss { right: 50%; border-radius: 4px 0 0 4px }
+.assign-bound .gain { left: 50%; border-radius: 0 4px 4px 0 }
+.assign-held { padding-top: 32px }
+#assignHeld table { margin-top: 15px }
+#assignHeld th:not(:first-child), #assignHeld td { text-align: right }
+@media (max-width: 960px) {
+  .assign-grid { padding: 28px }
+  .assign-row { font-size: 15px }
+  .assign-deep { gap: 4% }
+  #boundPolicies button { padding-inline: 9px; font-size: 14px }
+}
+@media (max-width: 780px) {
+  .assign-grid, .assign-deep { grid-template-columns: minmax(0,1fr); gap: 28px }
+  .assign-grid { padding: 24px 20px }
+  .assign-count { margin: 6px 0 12px }
+  .assign-count b { font-size: 40px }
+  .assign-ends { margin-bottom: 13px }
+  .assign-row b { font-size: 16px }
+  .assign-meter { margin-top: 7px }
+  .assign-row + .assign-row { margin-top: 15px }
+}
+@media (max-width: 610px) {
+  #assignHeld table, #assignHeld tbody, #assignHeld tr, #assignHeld th { display: block; width: 100% }
+  #assignHeld thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #assignHeld tbody th { border: none; padding: 14px 0 6px }
+  #assignHeld td { display: flex; justify-content: space-between; font-size: 15px; padding: 3px 0; border: 0 }
+  #assignHeld td:before { content: attr(data-field); color: var(--muted) }
+  #assignHeld tr { padding-bottom: 9px; border-bottom: 1px solid var(--thin) }
+}
+@media (max-width: 370px) {
+  .assign-grid { padding-inline: 14px }
+  .assign-row div { gap: 7px }
+  #boundPolicies button { padding-inline: 7px; font-size: 13px }
+}

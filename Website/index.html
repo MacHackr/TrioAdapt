@@ -241,6 +241,42 @@
         <div id="methodFocus" aria-live="polite"></div>
         <p class="source">Zeitangaben sind Differenzen in Prozentpunkten über sechs Tage. Änderungen und Rettungsereignisse sind Anzahlen. Die 14 Bedingungen gelten stets für den Sensor, beide dauerhaften Richtungen und beide Profilweisen zusammen. Aus der Anzahl erfüllter Bedingungen folgt keine Rangfolge.</p>
       </div>
+      <details class="fold assignment" id="auswahl">
+        <summary><span><b>Für jedes Profil ein anderes Verfahren?</b><small>16.777.216 mögliche Zuordnungen</small></span><i aria-hidden="true"></i></summary>
+        <p>Wir haben im Rückblick jede Kombination aus sieben Lernverfahren und dem Original durchgezählt. Pro virtuellem Profil bleibt dasselbe Verfahren für alle Situationen und Startwerte aktiv. Mit dem Schieberegler wählst du, wie viele Profile eines der Lernverfahren nutzen.</p>
+        <div id="assignGroups"></div>
+        <div class="assign-grid">
+          <div class="assign-left">
+            <label for="assignNumber">Profile mit Lernverfahren</label>
+            <div class="assign-count"><b id="assignNumberText">8</b> von 8</div>
+            <div id="assignMarks" aria-hidden="true"></div>
+            <input id="assignNumber" type="range" min="0" max="8" value="8" step="1">
+            <div class="assign-ends"><span>Alle bei Trio</span><span>Alle wechseln</span></div>
+            <div class="assign-total" id="assignTotal"></div>
+          </div>
+          <div class="assign-right" aria-live="polite" aria-atomic="true" id="assignOut"></div>
+        </div>
+        <p class="source">Eine Zuordnung kann in den beiden ersten Zeilen vorkommen. Die dritte zählt die Schnittmenge. Die vierte fordert zusätzlich, dass die Sensorzeiten an Tag zwei und die Zahl der Änderungen über sechs Tage nach beiden kurzen Wechseln mindestens so gut ausfallen wie beim Original.</p>
+        <div id="assignConclusion"></div>
+        <div class="assign-deep">
+          <div>
+            <h4>Wie viel Zielzeit lässt sich höchstens gewinnen?</h4>
+            <p>Angenommen, für jedes Profil wäre vorab bekannt, welches der sieben Lernverfahren bei sinkendem Bedarf die meiste Zeit im Ziel erreicht. Wie viel bliebe gegenüber Trio 1.1.0 übrig?</p>
+            <div id="boundPolicies"></div>
+            <p id="boundNet" aria-live="polite"></p>
+          </div>
+          <div>
+            <p id="boundUnits"></p>
+            <div id="boundChart"></div>
+          </div>
+        </div>
+        <div class="assign-held">
+          <h4>Was gilt für ausgeblendete Startwerte?</h4>
+          <p id="assignHeldNote"></p>
+          <div id="assignHeld"></div>
+        </div>
+        <p class="source">Alle Kombinationen sind nachträgliche Modellrechnungen. Ihre Häufigkeit ist keine Erfolgswahrscheinlichkeit. Die Ergebnisse begrenzen diese Verfahren für diese Profile. Daraus lässt sich keine Auswahl für Menschen ableiten. <a data-doc="Results/TA26/README.md">Profilwahl und Rechenweg ↗</a></p>
+      </details>
       <p class="source">Der erste Entwurf stand vor der Hauptauswertung fest. Weitere Verfahren haben eigene Tests und Vergleichsgruppen. <a data-doc="ARCHITECTURE.md">Entwurf und Alternativen ↗</a></p>
     </section>
     <section class="dark bench" id="pruefstand">
@@ -300,6 +336,7 @@
   <script src="data/alternatives.js"></script>
   <script src="scripts/comparisons.js"></script>
   <script src="data/assignments.js"></script>
+  <script src="scripts/assignments.js"></script>
   <script src="scripts/tour.js"></script>
 </body>
 </html>
