@@ -3781,3 +3781,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Keine Auswertung gegen unvollständige Referenzen. In der
   iPhone-Anzeige als Nächstes unzugängliche Schwellen von
   ausbleibenden Treffern bei offener Skala unterscheiden.
+
+## 2026-12-27 08:25 · 272 · Alternative Prüfregeln gegen vier Einzelrechnungen bestätigt
+
+- Die vier Kontrollfälle 003/6101 für Anstieg und Abfall
+  mit strenger und lockerer Prüfung sind in allen 1.363.162
+  Bytes der ursprünglichen Zeitreihen identisch. 5.469 statt
+  9.216 Aufrufe durch 3.747 gemeinsam berechnete Schritte.
+- `sensitivity_batch.py settings --write` und zweite Prüfung
+  aus den Dateien ohne Schreibrecht auf das Ergebnis bestanden.
+  Damit ist gemäß SENSITIVITY_EXECUTION nur die Reihe
+  `settings` freigegeben. Getrennte Kontrolle am Reihenende
+  weiter erforderlich. Die Störreihe hat eigene Kontrollen.

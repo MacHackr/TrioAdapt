@@ -1,0 +1,85 @@
+{
+  "control": {
+    "calls": 5469,
+    "evidence_sha256": "15407dd3f7a9fc2e9dcc5ecb52b06075c3aff1d8f00acf6eaa4eee8e35c4d372",
+    "saved": 3747,
+    "seed": 6101,
+    "steps_by_width": [
+      579,
+      285,
+      1440,
+      0
+    ],
+    "subject": 3,
+    "traces": [
+      "e98e3564de200990cbdcbbeac6b775f59934120cd8f5dfec00acad1ec4e5b9ba",
+      "e98e3564de200990cbdcbbeac6b775f59934120cd8f5dfec00acad1ec4e5b9ba",
+      "f1c297c1e20bcd4be75602ffc1f454cdc225566ffb440d818f29436878ae63ca",
+      "c9b8801534d367fa77b446aea99e949d8ecbde566e930b94a2383390fc435feb"
+    ]
+  },
+  "late": [
+    {
+      "arm": "trio",
+      "option": "nominal",
+      "policy": "lenient",
+      "scenario": "down",
+      "seed": 6102,
+      "subject": 10
+    }
+  ],
+  "matched": [
+    {
+      "bytes_compared": 342286,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "strict",
+        "scenario": "up",
+        "seed": 6101,
+        "subject": 3
+      },
+      "sha256": "e98e3564de200990cbdcbbeac6b775f59934120cd8f5dfec00acad1ec4e5b9ba"
+    },
+    {
+      "bytes_compared": 342286,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "lenient",
+        "scenario": "up",
+        "seed": 6101,
+        "subject": 3
+      },
+      "sha256": "e98e3564de200990cbdcbbeac6b775f59934120cd8f5dfec00acad1ec4e5b9ba"
+    },
+    {
+      "bytes_compared": 341159,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "strict",
+        "scenario": "down",
+        "seed": 6101,
+        "subject": 3
+      },
+      "sha256": "f1c297c1e20bcd4be75602ffc1f454cdc225566ffb440d818f29436878ae63ca"
+    },
+    {
+      "bytes_compared": 337431,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "lenient",
+        "scenario": "down",
+        "seed": 6101,
+        "subject": 3
+      },
+      "sha256": "c9b8801534d367fa77b446aea99e949d8ecbde566e930b94a2383390fc435feb"
+    }
+  ],
+  "plan": "settings",
+  "previous_sha256": "7f1cf3df80d2e5e90f2a238b01c4fcde4cc07a574950a8958841965065332c1b",
+  "primary_sha256": "8ed5d16d54828b531612ed1c7f2e2eddacb9fb1501e84af742baa3dbbceea8dc",
+  "source_sha256": "5c61e1b99e4ab216c338d6e38bc7c3f47cc4669e882d00e7e017241f9244baf1"
+}
