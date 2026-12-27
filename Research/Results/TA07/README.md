@@ -110,7 +110,7 @@ bleibt der Index für alle späteren Prüfungen unverändert.
 ## Neue Modellprofile 301–308
 
 Die folgenden Zahlen vergleichen nur die vier prädiktiven Verfahren.
-Die ursprüngliche Referenz wird separat berechnet. Pro Profil ist
+Der [Originalvergleich](#hauptvergleich-mit-trio-110) folgt separat. Pro Profil ist
 genau eine künstliche Reizfolge je Situation und Prüfregel angesetzt.
 Je Arm gibt es insgesamt 80 Verläufe und 1.440 Meldungen während
 der sechs Auswertungstage. Das Modell mit Erinnerung hat bei 161
@@ -303,3 +303,71 @@ Zeitschritts stimmen mit denen aus der gesonderten Kontrolle
 in TA‑02 überein. Keine der Kontrollen gehört zu den neuen
 Profilen 301–308. Gezählt wird weiterhin jeder der 80
 eigenständigen Vergleichsverläufe.
+
+## Hauptvergleich mit Trio 1.1.0
+
+[80 Originalverläufe](coordination-trio.csv) ·
+[96.600 unterschiedliche Aufrufe](coordination-trio-history.json) ·
+[Zwei nachträgliche Einzelkontrollen](prefix-spots.json) ·
+[Gepaarte Kennzahlen](../Analysis/coordination-memory-vs-trio.csv) ·
+[Kriterien und Zeiten](../Analysis/coordination-memory-vs-trio.json)
+
+**13 von 14 Mittelwertbedingungen, 9 von 14 bei vollständiger
+Intervallforderung.** Bei täglicher Prüfung und steigendem Bedarf
+gab es sechs zusätzliche Fünf-Minuten-Intervalle unter 70 mg/dl.
+Damit ist das gemeinsame Ziel verfehlt. Die acht Profile 301–308
+waren [vorab reserviert](../../Study/FORKS.md). Je Situation und Regel
+gibt es nur eine Reizfolge pro Profil. Die acht Modelle stammen alle
+aus der Hovorka-Familie.
+
+Je Zelle links das vollständige Verfahren, rechts Trio 1.1.0.
+Zeitanteile in Prozent über sechs Tage, gemittelt über acht Paare.
+Letzte Spalte als Summe der modellierten Profiländerungen.
+In den täglichen Armen gab es jeweils 40 Prüftermine pro Richtung.
+
+| Bedarf | Prüfung | Zielzeit | Unter 70 | Unter 54 | Änderungen |
+| --- | --- | ---: | ---: | ---: | ---: |
+| +25 % | keine | 86,039 / 84,194 | 0 / 0 | 0 / 0 | – |
+| +25 % | täglich | 86,473 / 85,409 | 0,043 / 0 | 0 / 0 | 6 / 7 |
+| −25 % | keine | 88,759 / 86,343 | 1,808 / 5,707 | 0,101 / 1,280 | – |
+| −25 % | täglich | 88,267 / 88,223 | 2,025 / 3,472 | 0,123 / 0,586 | 8 / 12 |
+
+Bei sinkendem Bedarf ohne Profilprüfung kommen zur höheren Zielzeit
+(+2,416 Prozentpunkte, 95%-Modellintervall +0,188 bis +4,970)
+weniger Zeit unter 70 (−3,899 Punkte) und unter 54 (−1,179 Punkte).
+Auch die modellierten Rettungen fallen von 101 auf 26. Mit täglicher
+Prüfung bleibt vom Zielzeitvorteil nur eine halbe Stunde über alle
+acht Fälle zusammen (+0,043 Punkte, Intervall −1,375 bis +1,367).
+Bei vier Profilen geht die Zielzeit zurück. Die mittlere Zahl der
+Änderungen sinkt um 0,500 (−1,000 bis −0,125). Beim Anstieg sinkt sie
+um 0,125 (−0,375 bis 0). Dieselben täglichen Angebote bleiben bestehen.
+
+**Gegenbeispiel 308.** Die zusätzlichen 30 Minuten unter 70 beim
+Anstieg stammen vollständig aus diesem Profil. Beim Abfall unter
+täglicher Prüfung fehlen hier 340 Minuten im Zielbereich. Unter 70
+kommen 195 Minuten hinzu, darunter 25 Minuten unter 54. Beide Systeme
+ändern das Profil in diesem Fall zweimal. Diese ungünstige Entwicklung
+bleibt im Nenner und in jeder vollständigen Zusammenfassung enthalten.
+
+Bei festem Profil erreicht das interne Bedarfssignal nach 24 Stunden
+5/8 gegenüber 1/8 Treffer beim Anstieg und 7/8 gegenüber 5/8 beim
+Abfall. Nach 48 Stunden sind es 8/8 gegenüber 1/8 sowie 7/8 gegenüber
+7/8. Bei konstantem Bedarf haben beide Verfahren zwei Fehlsignale.
+Die Signalgrenzen und die Fähigkeit zur Glukoseregelung sind getrennt
+zu beurteilen. Bei eintägigem Anstieg sind nach weiteren 24 Stunden
+4 der 5 reagierenden Signale wieder im Rückkehrbereich, bei Trio
+1 von 1. Nach eintägigem Abfall gilt das für 7 von 7 und 4 von 5.
+Der Folgetag eines solchen Abfalls hat dennoch **weniger Zielzeit**
+(−1,042 Punkte bei festem Profil und −1,997 mit täglicher Prüfung).
+Über sechs Tage beträgt das jeweilige Plus +0,760 und +0,058 Punkte.
+Bei täglicher Prüfung bleiben nach dem kurzen Abfall sieben Änderungen
+auf beiden Seiten, nach dem kurzen Anstieg vier gegenüber sechs.
+
+Die [Kombination ohne Mahlzeitengedächtnis](../Analysis/coordination-combined-vs-trio.json)
+erreicht gegen Trio 12 von 14 Punktbedingungen und 6 mit Intervallen.
+Die zusätzlichen 30 niedrigen Minuten beim Anstieg treten bereits
+dort auf. Für die isolierte Wirkung des Bausteins zählt der
+[direkte Vergleich mit der Kombination](../Analysis/coordination-memory-vs-combined.csv).
+Die technische Gegenprüfung der 184.320 Originalschritte ergibt
+87.720 vermiedene Wiederholungen und 690.567 übereinstimmende Bytes
+in zwei gesondert berechneten neuen Einzelverläufen.

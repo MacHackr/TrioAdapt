@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "arm": "trio",
+      "option": "nominal",
+      "policy": "fixed",
+      "scenario": "pulseDown",
+      "seed": 9201,
+      "subject": 306
+    },
+    {
+      "arm": "trio",
+      "option": "nominal",
+      "policy": "standard",
+      "scenario": "up",
+      "seed": 9201,
+      "subject": 308
+    }
+  ],
+  "controls_sha256": "0b3be9ae8e099a7ad4a3b40cfa809bc35730ab863a9dfe5ab3160e095e647759",
+  "direct_sha256": "04b8a4a3d30182c15784c37188ec9251ba8a0ccb988f45f1261abe2a9f4e64b0",
+  "plan": "coordination",
+  "series_sha256": "09bbfe879e3e5edeacdc01fd580cee53b47f123f1f91fe1f6febdb284074eedf",
+  "shared_sha256": "04b8a4a3d30182c15784c37188ec9251ba8a0ccb988f45f1261abe2a9f4e64b0",
+  "source_sha256": "648a11d0a90b733433987fd13e90cabccca18ab653f281bb86e854daf71b6a3a",
+  "tz": "Europe/Berlin",
+  "verified": [
+    {
+      "bytes_compared": 341413,
+      "key": "trio-306-9201-pulseDown-fixed-2304-nominal",
+      "sha256": "8a0c560b8c1f715915ef18d7d5acc2c820a3858288098993c0374955c61bcbe0"
+    },
+    {
+      "bytes_compared": 349154,
+      "key": "trio-308-9201-up-standard-2304-nominal",
+      "sha256": "6d3b3ce8fb1fe4a2d60969cd1943986e6c6ff8579dd1d4e642ca51b22e45a909"
+    }
+  ]
+}

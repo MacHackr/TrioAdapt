@@ -4742,3 +4742,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Zwölf vollständige Gruppen und 120 von 320 nachgeprüften Originalverläufen mit der separaten dynamischen Option. Die bisher gespeicherten 80 Verläufe bleiben bytegleich. Teilprüfsumme ad5e23e6d2e4b4cf7c3023e13e1f6be749346ef81283295033bb68a75f1bd093.
 - Die Teilgruppe bleibt von der Ergebnisauswertung ausgeschlossen.
+
+## 2026-12-27 11:23 · 343 · TA‑07 · Hauptvergleich mit 80 Originalverläufen und acht iPhone-Paketen
+
+- Studienarme der vorab ausgeschlossenen Hovorka-Profile 301–308 vollständig. 184.320 Originalschritte, 96.600 individuelle Aufrufe, 87.720 identische Wiederholungen vermieden. Zwei weitere Einzelläufe aus der neuen Gruppe mit 690.567 Bytes ohne Differenz. SHA256 der Originaltabelle 09bbfe879e3e5edeacdc01fd580cee53b47f123f1f91fe1f6febdb284074eedf. Alle 80 iPhone-Verläufe aus den Rohdaten und gegen die Tabellen geprüft.
+- Vollständiges Verfahren gegen Trio 13/14 Punktkriterien, 9/14 Intervalle. Anstieg 6 gegenüber 7, Abfall 8 gegenüber 12 Änderungen. Bei Profil 308 während des Anstiegs 30 Minuten mehr unter 70 mg/dl, beim Abfall mit täglicher Prüfung zugleich weniger Zielzeit und mehr niedrige Zeit. Der Gesamtnachweis scheitert. Kombination ohne Baustein 12/14 und 6/14.
+- Beim eintägigen Abfall mit täglicher Prüfung je sieben Änderungen und 1,997 Prozentpunkte weniger Zielzeit am Folgetag trotz kleiner positiver Sechstagesdifferenz. Die 80 Läufe der Hauptgruppe TA‑07 und ihre Ergebnisse bleiben von TA‑01 getrennt.
