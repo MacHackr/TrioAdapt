@@ -58,7 +58,7 @@ def count_at(value: float, n: int) -> int:
     return k
 
 
-def check_row(raw):
+def check_row(raw, *, offered=None):
     if raw.keys() != FIELDS or any(x is None for x in raw.values()):
         raise ValueError("Malformed summary row")
     case = key(raw)
@@ -81,6 +81,15 @@ def check_row(raw):
         raise ValueError("Contradictory review counts")
     reviews = sum(value for name, value in values.items() if name.startswith("reviews_"))
     opportunities = {"fixed": 0, "standard": 5, "strict": 5, "lenient": 5, "spaced": 2}
+    if offered is not None:
+        # Only TA-09 has a separate, independently verified invitation log.
+        if (case.policy not in ("daily", "unlocked", "spaced", "notice", "late")
+                or type(offered) is not int or not 0 <= offered <= 5):
+            raise ValueError("Invalid external invitation count")
+        if ((case.policy == "daily" and offered != 5) or (case.policy == "spaced" and offered != 2)
+                or (case.policy in ("unlocked", "notice", "late") and values["reviews_blocked"] != 0)):
+            raise ValueError("Contradictory TA-09 invitations")
+        opportunities[case.policy] = offered
     if reviews != opportunities.get(case.policy) or values["edits"] > min(3, reviews):
         raise ValueError("Unexpected number of reviews")
     if case.policy == "spaced" and (values["reviews_blocked"] or values["reviews_limit"]):

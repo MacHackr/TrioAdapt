@@ -1708,3 +1708,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Abfall geringere Zielzeit. Vier Fehlverschiebungen bei stabilem
   Bedarf. Unter stündlichen Ausfällen trotz ausbleibender
   Schätzung einzelne scheinbare Treffer. Weitere Gruppen laufen.
+
+## 2026-12-27 01:46 · 124 · TA‑09 · fünf getrennte Terminverfahren in der Rückkopplung
+
+- Die aktive Welt erhält lediglich eine Freigabe am bestehenden
+  Prüfzeitpunkt. Die vorgelagerte Entscheidung kennt nur die
+  ersten 216 Messpunkte. Nur der getrennte Kurzfristarm wertet
+  für die Planung auch die letzten 72 Werte aus. Ausgelassene
+  Termine haben ausschließlich Wirkung in einer Prüfkopie.
+- Täglich und alle zwei Tage stimmen für beide Regler mit den
+  bisherigen Einzelläufen überein. Das Auslassen gesperrter
+  Termine verändert die physiologische Folge nicht. Die
+  unabhängige Python-Auswertung verlangt gleiche Verläufe bis
+  zum ersten tatsächlich ausgefallenen Eingriff.
+- Nach Korrektur der Kodierbarkeit war ein beabsichtigter negativer
+  Test ohne Änderungsanlass. Durch ein deterministisches Prüfsignal
+  ersetzt, das fünf ausgelassene Anlässe garantiert. Die
+  Studienpopulation bleibt unverändert. 12 Swift-Tests sowie
+  134 Python-Tests erfolgreich. Die Gewichte bleiben vorerst offen.

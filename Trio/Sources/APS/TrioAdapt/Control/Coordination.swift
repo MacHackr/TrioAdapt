@@ -29,8 +29,8 @@ extension TrioAdapt {
     }
 }
 
-private extension TrioAdapt.MealForest {
-    static let compiled: Result<TrioAdapt.MealForest, Error> = Result {
+extension TrioAdapt.MealForest {
+    static let compiled: Swift.Result<TrioAdapt.MealForest, Swift.Error> = Swift.Result {
         try TrioAdapt.MealForest(TrioAdapt.MealForest.archive)
     }
 }

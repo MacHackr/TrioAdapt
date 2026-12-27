@@ -137,11 +137,11 @@ extension TrioAdapt {
                 profile = world.profileAt(1)
             }
 
-            mutating func next<M: MealPolicy>(meals: inout M) throws -> Sample {
+            mutating func next<M: MealPolicy>(meals: inout M, allowReview: Bool = true) throws -> Sample {
                 try Task.checkCancellation()
                 guard step < limit else { throw Metabolism.Failure.invalidInput }
                 let event: ReviewEvent
-                if world.policy.available(at: step) {
+                if allowReview, world.policy.available(at: step) {
                     event = reviewer.review(world.policy, at: step, readings: readings)
                     profile = world.profileAt(reviewer.scale)
                 } else {
