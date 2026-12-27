@@ -1546,3 +1546,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   dem TA-02-Stand `4b94387c0`. Auch die gesonderte Neuberechnung
   mit der TA-08-Binärdatei bestätigte alle 5.720 gespeicherten
   prädiktiven Verläufe aus TA-01/03/04/05 bytegenau.
+
+## 2026-12-27 01:12 · 112 · TA‑07 · vier Verfahren auf acht zurückgehaltenen Profilen
+
+- Alle 320 Läufe der prädiktiven Arme und alle 5.760 Meldungen
+  im Auswertungsfenster verifiziert. Je drei Vergleiche mit
+  549 Schätzungen, 14 Bedingungen und zwölf Warnmerkmalen.
+- Bei sinkendem Bedarf ohne Prüfungen −2,561 Prozentpunkte Zeit
+  unter 70 gegenüber TA-04, bei einem Profil Zunahme. Bei
+  steigendem Bedarf −0,094 Punkte Zielzeit und gleich viele
+  Änderungen. Keine der drei Kontrollen erfüllt alle Bedingungen.
+- `app_data.py` prüft für den kommenden Trio-Export die Paarung
+  mit allen vier Armen. Zwei Projektionstests bestanden. Es liegen
+  noch keine Trio-Referenzen der neuen Gruppe vor. Als Nächstes
+  die Anzeige in der bestehenden App und die früheren Gruppen.

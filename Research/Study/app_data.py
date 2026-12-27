@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 from statistics import median
 
+from analyze import MEAL_ARMS
 from campaign import ROOT, BUILD, cases, write_atomic
 from checkpoint import FORECAST_RELEASE
 from inference import load
@@ -17,6 +18,7 @@ STUDY = ROOT / "Research/Results"
 FAMILIES = {
     "validation": ("TA04", FORECAST_RELEASE, BUILD / "validation"),
     "cadence": ("TA05", FORECAST_RELEASE, BUILD / "cadence"),
+    "coordination": ("TA07", "8042d9fb17a4b80fc10c981b3ceecfb6018e652d", BUILD / "coordination-reference"),
     "primary": ("TA01", "40664087d1d816cb9a429cbafd20d9551df3af57", BUILD / "confirm"),
     "transfer": ("TA03", "d83535dabcc7ca1ba9946d0220156a3fa3bdbb06", BUILD / "transfer"),
 }
@@ -24,7 +26,8 @@ FAMILIES = {
 
 def indexes(plan):
     folder = STUDY / FAMILIES[plan][0]
-    adapt = load(folder / f"{plan}-adapt-ablation.csv", cases(plan, ["adapt", "ablation"]))
+    predict = MEAL_ARMS if plan == "coordination" else ("adapt", "ablation")
+    adapt = load(folder / f"{plan}-{'-'.join(predict)}.csv", cases(plan, predict))
     final = folder / f"{plan}-trio.csv"
     partial = final.with_suffix(".partial.csv")
     wanted = cases(plan, ["trio"])
@@ -36,7 +39,7 @@ def indexes(plan):
         wanted = wanted[:line_count]
     trio = load(final if complete else partial, wanted)
     for case in wanted:
-        for arm in ("adapt", "ablation"):
+        for arm in predict:
             if trio[case]["stimuli"] != adapt[replace(case, arm=arm)]["stimuli"]:
                 raise ValueError(f"{case.key}: unpaired stimulus hash")
     return trio, complete

@@ -17,6 +17,10 @@ class ProjectionTests(TestCase):
         self.assertRaises(ValueError, block, "primary", 101, 8101)
         self.assertRaises(ValueError, block, "transfer", 3, 4101)
         self.assertEqual(len(block("transfer", 108, 8102)), 10)
+        self.assertEqual(len(block("coordination", 308, 9201)), 10)
+        self.assertRaises(ValueError, block, "coordination", 208, 9201)
+        self.assertRaises(ValueError, block, "coordination", 308, 9101)
+        self.assertRaises(ValueError, audit, self.data, "coordination", 301, 9201, self.results)
 
     def test_no_extra_fields_or_unnoticed_display_changes(self):
         for field, altered in (

@@ -106,3 +106,48 @@ auf das erlernte Verhalten ein.
 Die Auswertung der Entwicklungsunterschiede hat keinen Einfluss auf
 die Wahl. Nach abgeschlossener Kontrolle von 672 Einzelverläufen
 bleibt der Index für alle späteren Prüfungen unverändert.
+
+## Neue Modellprofile 301–308
+
+Die folgenden Zahlen vergleichen nur die vier prädiktiven Verfahren.
+Die ursprüngliche Referenz wird separat berechnet. Pro Profil ist
+genau eine künstliche Reizfolge je Situation und Prüfregel angesetzt.
+Je Arm gibt es insgesamt 80 Verläufe und 1.440 Meldungen während
+der sechs Auswertungstage. Das Modell mit Erinnerung hat bei 161
+Meldungen eine reduzierte Stufe gewählt, das ohne Erinnerung bei
+66. Diese Entscheidungen im Modell sind keine manuellen Änderungen.
+
+| Bedarfswechsel | Prüfregel | Zielzeit mit / ohne Baustein | Unter 70 mit / ohne | Unter 54 mit / ohne | Änderungen mit / ohne |
+| --- | --- | ---: | ---: | ---: | ---: |
+| +25 % | Keine | 86,04 / 86,13 | 0 / 0 | 0 / 0 | – |
+| +25 % | Täglich | 86,47 / 86,57 | 0,04 / 0,04 | 0 / 0 | 6 / 6 |
+| −25 % | Keine | 88,76 / 86,90 | 1,81 / 4,37 | 0,10 / 0,82 | – |
+| −25 % | Täglich | 88,27 / 87,30 | 2,03 / 3,36 | 0,12 / 0,45 | 8 / 11 |
+
+Zeitanteile in Prozent. Je Zelle sind acht Versuche gemittelt,
+Änderungszahlen über die acht Versuche summiert. „Ohne“ bezeichnet
+die Kombination von TA‑04 mit gewöhnlicher virtueller Mahlzeitenvorgabe.
+Auf den acht Profilen bei dauerhaft geringerem Bedarf und fester
+Vorgabe beträgt die Differenz unter 70 im Mittel −2,561 Prozentpunkte
+(deskriptives Profilintervall −4,232 bis −1,071). Bei einem Profil
+nimmt die Zeit unter 70 trotzdem zu. Bei zwei Profilen sinkt die
+Zielzeit. Die simulierten Rettungsereignisse gehen von 79 auf 26
+zurück. Auch 26 sind keine Entwarnung.
+
+| Kontrolle | Bedingungen nach Mittelwert | Auch im Profilintervall |
+| --- | ---: | ---: |
+| [Kombination TA‑04](../Analysis/coordination-memory-vs-combined.json) | 11 von 14 | 11 von 14 |
+| [Konstante Stufe](../Analysis/coordination-memory-vs-constant.json) | 10 von 14 | 5 von 14 |
+| [Ohne Erinnerung](../Analysis/coordination-memory-vs-current.json) | 13 von 14 | 10 von 14 |
+
+Keiner dieser vollständigen Vergleiche erfüllt die gemeinsame Forderung.
+Gegenüber TA‑04 verfehlt die Zielzeit bei dauerhaft steigendem Bedarf
+mit und ohne Prüftermine die Schwelle um 0,094 Prozentpunkte. Bei
+steigendem Bedarf bleiben die Änderungszahlen gleich. Gegenüber
+der festen Stufe nimmt bei täglicher Prüfung in beiden Richtungen die
+Zeit unter 70 zu. Auch bei den niedrigeren Mittelwerten unter 70
+nach einem Tagesimpuls ist die Bewertung der Folgetage nötig.
+
+[Messwerte](coordination-combined-constant-current-memory.csv) ·
+[Entscheidungen](coordination-choices.csv) ·
+[Gebundene Prüfquellen](coordination-manifest.json)
