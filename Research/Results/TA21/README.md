@@ -199,3 +199,53 @@ Hauptauswertung bleibt unverändert.
 [Prüfung](primary-audit.csv) · [Überschneidung](Analysis/primary-agreement.csv) ·
 [Gleiche Gewichte](Analysis/primary-pool-vs-equal.csv) ·
 [Erster Entwurf](Analysis/primary-pool-vs-adapt.csv) · [Quellen](primary.json)
+
+## Beide Mischungen gegenüber Trio 1.1.0 in der Hauptgruppe
+
+**Beide Mischungen verfehlen bei sinkendem Bedarf die Zielzeit
+in beiden Prüfregeln.** Für beide ergeben sich 12/14
+Punktbedingungen. Bei der lernenden Mischung stützen die
+Profilintervalle sieben, bei gleichen Gewichten vier Bedingungen.
+Das ist eine nachträgliche Gegenprobe auf denselben acht
+virtuellen Profilen wie beim ersten Entwurf.
+
+| Bedarf | Prüfung | Zielzeit Δ | unter 70 Δ | unter 54 Δ | Änderungen | Rettungen |
+|---|---|---:|---:|---:|---:|---:|
+| steigt | fest | +0,606 | −0,038 | 0 | – | 0 / 0 |
+| steigt | täglich | +0,615 | −0,009 | 0 | 5 / 8 | 1 / 1 |
+| sinkt | fest | −0,233 | −0,259 | −0,063 | – | 43 / 54 |
+| sinkt | täglich | −0,228 | −0,192 | −0,002 | 7 / 9 | 35 / 41 |
+
+Δ in Prozentpunkten, lernende Mischung minus Trio. Zählungen über
+32 Paare als Mischung / Trio. Beim Abfall stammen die insgesamt
+zwei eingesparten Änderungen aus einem einzigen Fall. Beim Anstieg
+entfallen in vier Fällen Änderungen, in einem Fall kommt eine
+hinzu. Beide Profilintervalle schließen Gleichstand ein. Beim
+Abfall mit täglicher Prüfung steigt die Zeit unter 54 im
+Modellplasma um 0,002 Punkte, während sie am Sensor um 0,002
+Punkte sinkt.
+
+Innerhalb von 24 Stunden trifft die lernende Mischung die
+Faktorschwelle beim Anstieg in 27 statt drei Fällen und beim
+Rückgang in 31 statt 18. Bei der ursprünglichen Referenz kann
+die Anstiegsschwelle bereits durch den zulässigen Faktorbereich
+unerreichbar sein. Siehe [TA‑16](../TA16/README.md). Bei
+konstantem Bedarf zählen vier statt 13 Fehlreaktionen.
+
+Beim kurzen Anstieg entstehen dagegen sieben statt vier
+Änderungen. Am Tag danach steigt die Zeit unter 70 um 0,022
+bzw. 0,033 Punkte. Nach dem kurzen Rückgang ist die Zielzeit
+am Folgetag um 1,194 bzw. 1,172 Punkte kürzer. Von den zuvor
+erkannten kurzen Rückgängen kehren bei festem Profil bis 24
+Stunden nach dem Ende 30/31 bzw. 15/18 Schätzungen zurück.
+Die unterschiedlichen Nenner ergeben sich aus der Erkennung.
+
+Mit **gleichen Gewichten** betragen die Änderungen 5/8 beim
+Anstieg und 8/9 beim Abfall. Die Verluste an Zielzeit beim
+Abfall betragen 0,150 bzw. 0,226 Punkte. Ein Vorteil der
+gesamten Mischung gegenüber Trio kann deshalb noch nicht
+dem Lernen der Gewichte zugeschrieben werden.
+
+[Lernend gegen Trio](Analysis/primary-pool-vs-trio.csv) ·
+[Gleiche Gewichte gegen Trio](Analysis/primary-equal-vs-trio.csv) ·
+[Prüfsummen](Analysis/primary-trio.json)
