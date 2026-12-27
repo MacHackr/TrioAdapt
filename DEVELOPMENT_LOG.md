@@ -4053,3 +4053,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Test ergänzt und geparst. Keine Ausführung im iOS-Simulator
   oder auf einem iPhone möglich. Für den Geräteversuch weiter
   strikt die Bedingungen in Research/BENCH.md beachten.
+
+## 2026-12-27 09:17 · 291 · TA-18 – Terminauswahl und Reglervergleich trennen
+
+- Bei neun Fristen dieselbe verlustfreie Terminwahl auf
+  beiden Seiten. Berichtet werden Termine, leere Prüfungen,
+  tatsächliche Änderungen und die Schnittmenge der Fälle mit
+  beiderlei Entlastung und erfüllten Glukosebedingungen.
+- Vier zusätzliche Tests zu exakter Zerlegung, Grenzfrist,
+  Paarung und einem einzelnen ungünstigen Fünfminutenwert
+  bestanden. Die Sperre kann einen scheinbaren Vorteil beim
+  Vergleich mit fünf festen Referenzterminen aufheben.
+- Ausführungsanleitung und Datenwörterbuch ergänzt. Die
+  Messreihen werden zuerst mit den 2.080 internen Kurven
+  vervollständigt. Noch kein Vergleich mit der Referenz.

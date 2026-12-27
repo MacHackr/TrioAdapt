@@ -9,6 +9,11 @@ gilt der [technische Zusatz](SENSITIVITY_EXECUTION.md)
 mit [gesonderten Befehlen](SENSITIVITY_RUN.md). Für
 TA‑14 siehe [Ablauf](DEFERRAL_RUN.md) und
 [Vergleichsregeln](DEFERRAL_EVALUATION.md).
+Die ergänzenden Auswertungen haben eigene Anleitungen zur
+[gemeinsamen Erfüllung](JOINT_CASES_RUN.md),
+[Grenze der Zeitmessung](FACTOR_RUN.md),
+[virtuellen Tagesmenge](ACTUATION_RUN.md) und zu
+[gleichen Vorlaufzeiten für alle Verfahren](CERTAINTY_RUN.md).
 
 ```bash
 Research/swift.sh build -c release --product trio-study
