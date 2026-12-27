@@ -121,6 +121,9 @@ struct TrioAdaptDashboard: View {
                 policy: selection.policy, otherPolicy: otherPolicy
             )
         }
+        if selection.procedure == .deferral, comparator == .bound, let other {
+            AdaptDeferralView(learned: adaptive, reachable: other)
+        }
         AdaptTimeline(
             primary: adaptive, comparison: other, otherName: name, scenario: selection.scenario,
             startMinute: selection.startMinute

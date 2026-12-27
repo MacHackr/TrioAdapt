@@ -7,6 +7,33 @@ import UIKit
 /// In-process SwiftUI rendering of the actual comparison views. No UI automation,
 /// paired hardware, app screenshots or settings taken from a user.
 @MainActor @Suite("TrioAdapt · iPhone presentation", .serialized) struct BenchRenderingTests {
+    @Test("The isolated pilot demonstrates a six-day cost despite one fewer change") func deferredReview() throws {
+        typealias TA = TrioAdapt
+        var trial = TA.Trial(subject: TA.VirtualAdult.all[0], seed: 10992, scenario: .up, policy: .standard)
+        trial.initialScale = 0.85
+        let score = try TA.DeferralScore(weights: [Int](repeating: 0, count: TA.DeferralScore.count), threshold: 0)
+        func read(_ rule: TA.DeferralRule) throws -> TA.Readout {
+            let result = try TA.DeferralLoop(controller: .combined, rule: rule).simulate(trial.world)
+            return try TA.Readout(samples: result.samples, appointments: .deferral(rule, result.reviews))
+        }
+        let learned = try read(.learned(score))
+        let reachable = try read(.reachable)
+        let report = try TA.DeferralEffect(learned: learned, reachable: reachable)
+        #expect(report.outcome == .skippedChange && report.overall.inRangeMinutes == -265)
+        for width in [320, 393, 430] {
+            let view = AdaptDeferralView(learned: learned, reachable: reachable)
+                .environment(\.dynamicTypeSize, width == 320 ? .accessibility2 : .large)
+                .environment(\.colorScheme, width == 393 ? .light : .dark)
+                .padding(.horizontal, 16)
+                .frame(width: CGFloat(width))
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            let image = try #require(renderer.uiImage)
+            #expect(image.size.width == CGFloat(width))
+            #expect(image.size.height > 300)
+        }
+    }
+
     @Test("Local device examples render at large text sizes without device managers") func signalExamples() throws {
         for result in TrioAdapt.BenchDiagnostic.run() {
             let view = AdaptCard {

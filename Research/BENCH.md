@@ -373,6 +373,31 @@ Deshalb sind Termine, ausgelassene Anlässe und tatsächlich vorgenommene
 Erinnerungen, Empfehlungen oder Änderungen an einem Therapieprofil.
 Details im [Protokoll](Study/DEFERRAL.md).
 
+Bei **Jede mögliche Änderung prüfen** erscheint zusätzlich die Karte
+**Was ändert der Aufschub?**. Sie kennzeichnet vier Fälle. Es gab
+keine geeignete Gelegenheit, die Regel behielt den Termin bei, die
+Regel ließ einen Termin ohne späteren Änderungsanlass aus oder eine
+konkrete Änderung entfiel zunächst. Die aufklappbare Rechenzahl ist
+der feste ganzzahlige Modellwert geteilt durch eine Million.
+
+Positive Differenzen bedeuten mehr Zeit oder mehr Ereignisse mit
+der erlernten Regel. Die Glukosezeiten lassen sich von sechs Tagen
+auf die 24 Stunden ab dem betrachteten Zeitpunkt umstellen. Die
+Zahlen für Prüfungen, Änderungen und simulierte Rettungen bleiben
+auf sechs Tage bezogen. Die Anzeige kontrolliert die Gleichheit
+aller projizierten Messungen, Faktoren und vorherigen Eingriffe bis
+zur ausgelassenen Änderung. Ohne ausgelassene Änderung müssen sie
+über den gesamten Zeitraum übereinstimmen. Die App hat keinen Zugriff
+auf die vollständigen Verlaufssignaturen der Serienauswertung.
+
+Ein verwendeter Softwareprüffall aus der Pilotreihe, Profil 001 mit
+Startwert 10992 und Kombination, bildet bewusst die Regel **erste
+Gelegenheit immer auslassen** nach. Eine Änderung entfällt. Im
+Vergleich zur Prüfung jeder noch möglichen Änderung fehlen 15 Minuten
+im Zielbereich am Folgetag und insgesamt 265 Minuten über sechs Tage.
+Das ist ein Test des Vorzeichens und beider Zeiträume, kein Resultat
+für die aus den späteren Trainingsdaten erlernte Regel.
+
 ## Was ohne Apple-SDK prüfbar ist
 
 ```bash

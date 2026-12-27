@@ -3477,3 +3477,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Tage dürfen im Vergleich nicht verloren gehen.
 - Deskriptiv, keine Änderung der Hauptentscheidung. Nächster Schritt
   ist ein numerischer Gegencheck mit konstruierten Grenzfällen.
+
+## 2026-12-27 07:17 · 250 · TA‑14 eine entfallene Änderung mit ihrem Folgetag vergleichen
+
+- Bei der Gegenprobe mit jeder möglichen Änderung unterscheidet die
+  App fehlende Gelegenheit, beibehaltenen Termin, Aufschub ohne Anlass
+  und tatsächlich ausgelassene Änderung. Die Anzeige verifiziert den
+  gemeinsamen Verlauf, einschließlich früherer Eingriffe, und trennt
+  die Glukosezeiten der folgenden 24 Stunden von der Gesamtbilanz.
+- Drei portable Swift-Tests bestanden. Der Pilot 001/10992 mit fester
+  Testentscheidung reproduziert eine Änderung weniger, 15 Minuten
+  weniger Zielzeit am Folgetag und insgesamt 265 Minuten weniger.
+  Kein Befund zur später ausgewählten Regel.
+- 956 Swift-Dateien und die SwiftUI-Syntax geprüft. Renderprüfung für
+  320, 393 und 430 Punkte ergänzt. iOS-Test weiter offen.
