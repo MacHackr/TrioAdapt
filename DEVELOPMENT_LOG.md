@@ -5642,3 +5642,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Letzten großen Arbeitsschritt begonnen. Die Projektseite soll ausschließlich abgeschlossene simulierte Vergleiche zeigen, mit getrennten Sensor- und Modellwerten und einer klaren Abgrenzung zur integrierten iPhone-App.
 - Unveränderte variable WOFF2-Dateien von DM Sans und Source Serif 4 lokal mit beiden OFL-Lizenzen aufgenommen. Gewichtsachsen und sämtliche deutschen Sonderzeichen im Font geprüft. Keine Laufzeitabhängigkeit von einem Schriftdienst.
 - App-Kontrolle aus der frischen Quellkopie bestätigt alle 27 Ansichtsdateien und beide erwarteten Negativdiagnosen. 60 Hilfstests bestanden.
+
+## 2026-12-27 18:14 · 519 · TA‑01 · Fünftes Profil der Modellvarianten vollständig
+
+- Die Originalkurven zu 007 sind nun in beiden Modellvarianten bis zum Ende geprüft. 60/96 Fälle, 138.240 Schritte, SHA-256 der Teiltabelle be8b8229fb34bfb419619502af296d149e16ba97842a2f734e5db1d59dc96d87.
+- Einzelne bereits gerechnete Fälle des folgenden Profils bleiben außerhalb der Teiltabelle. Regulärer Abschluss weiterhin erst nach allen acht Profilen.
