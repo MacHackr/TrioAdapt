@@ -86,3 +86,26 @@ If access fails, preserve the commit locally and report the failure.
   decision to the device timing path, saved profiles or therapy APIs.
   TA-07 changes the simulated meal policy, so keep its system comparison
   distinct from the original common-meal comparisons.
+
+## Frozen coordination policy and missing-data experiments
+
+- TA-07 now has an immutable selection. `meal_freeze.py` reproduces
+  the ranking across 20,160 development cases and checks the audit
+  of 672 standalone trajectories. The selected memory index is 5.
+  Also use 5 for the comparison without memory. The original TA-04
+  combination remains 477. Neither selected method may be replaced
+  with a parameter set chosen on the later results.
+- Only after this freeze may `Research/Model/meal_design.py` generate
+  the new 301–308 cohort. The name of this study is `coordination`.
+  Preserve the 14 common criteria and the 12 additional warnings.
+  Keep previous cohorts separate when repeating those experiments.
+- TA-08 is an exploratory clock experiment on earlier cohorts.
+  The original policy is `restart`, the prespecified candidate is
+  `partial`, with `whole` and `join` as additional controls.
+  `Research/Study/GAPS.md` defines the rows and tests. The default
+  clock in TA-04 and TA-07 stays unchanged.
+- `Research/Study/PREFIX.md` governs a study-only reuse of identical
+  reference histories. All 30 byte comparisons are required before
+  starting each new series. Existing single-case campaigns keep the
+  original binary and cache. No controller state crosses an iPhone
+  experiment, a device boundary or a simulation subject.

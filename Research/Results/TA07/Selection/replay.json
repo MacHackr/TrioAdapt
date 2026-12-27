@@ -1,0 +1,18 @@
+{
+  "announcements": 15840,
+  "assessed": 11808,
+  "cases": 672,
+  "inputs": {
+    "forecast_audit.py": "9cc22f099fecad1b321ab4ebfd8762c16a8095fe93e5050b9d04b714e88493d8",
+    "meal_audit.py": "db29b36ed602510173e9bcd4984bb44dc0df25f2114a7a02bdfb227934db79d1",
+    "meal_decisions.py": "81459329227732d056fe84cb1286e5bf9ca6970c1c7a4a78ab88bd1cf4953582",
+    "meal_memory.py": "8a834070532c684039133430a47af87e8fab26aa0a089c579a94d76833f68883",
+    "meal_results.py": "02a869c3935847caabcf00e15e47ccb161f11bc0efa2e427e303ccc3fafb1d24",
+    "selection": "7ca4a7d5de680cdf713e2c04df13d65694abc1d9863da348e3a7ff3065f0c260",
+    "sensor_runner.py": "4508ca3b7066a0db5c7f6d5ecd851f0f7e7ff0fdc3d8a66535abbbcbde867f6b",
+    "trio-study": "a01765ee936c127e512022d5515cd5781b70b323235040a993c039e3adfd22ff"
+  },
+  "seed": 9061,
+  "sha256": "b98b07016e4ae63179a884b2301e1561a39002bd9d9be37a823c47abcf0ca0ed",
+  "tz": "Europe/Berlin"
+}

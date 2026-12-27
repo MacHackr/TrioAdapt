@@ -1501,3 +1501,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Auswertung aus 16 bereits gesicherten Entwicklungskurven erfolgreich.
   Die Messung erfolgt erst nach der Freigabe und Implementierung des
   gemeinsamen iPhone- und Studienpfades.
+
+## 2026-12-27 01:03 · 109 · TA‑07 · Index 5 nach 672 Wiederholungen festgeschrieben
+
+- Vollständige Wiederholung von vier Verfahren für Startwert 9061,
+  sechs Profile, 14 Szenarien und beide Prüfregeln. Alle 15.840
+  Meldungen, davon 11.808 nach dem Einlauf, einschließlich der
+  virtuellen Vorgabe und Entscheidung unabhängig nachgerechnet.
+  Alle Zählwerte und Reizfolgen stimmen mit den Selektionsläufen
+  überein. Verzeichnis und Prüfsummen in `TA07/Selection/replay.*`.
+- `meal_freeze.py --write` hat die 20.160 Zählwertzeilen und die
+  Rangfolge reproduziert. P = 0, S = 30,079415461. Der festgehaltene
+  Index 5 gilt in beiden Vergleichen mit den Entscheidungsbäumen.
+  Vorgaben für die Weiterarbeit in `AGENTS.md` ergänzt.
+- Bis zu diesem Commit keine Erzeugung der acht neuen künstlichen
+  Prüfprofile. Erst im folgenden Schritt `meal_design.py --write`
+  aufrufen. Keine neue Auswahl anhand dieser Ergebnisse.
