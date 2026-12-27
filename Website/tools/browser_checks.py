@@ -1,0 +1,268 @@
+"""Headless local regression tests. No cloud preview, public listener or third-party site."""
+from __future__ import annotations
+
+import argparse
+from contextlib import contextmanager
+import csv
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import io
+import json
+from pathlib import Path
+import shutil
+import threading
+from urllib.parse import urlsplit
+
+from playwright.sync_api import sync_playwright
+
+SITE = Path(__file__).resolve().parents[1]
+TIMEOUT = 180_000
+VIEWPORTS = [320, 375, 390, 580, 600, 768, 900, 1024, 1101, 1280, 1440, 1920]
+
+
+def check(value, *details):
+    if not value:
+        raise AssertionError(str(details))
+
+
+class Local(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@contextmanager
+def serve():
+    each = partial(Local, directory=str(SITE))
+    with ThreadingHTTPServer(("127.0.0.1", 0), each) as server:
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}/index.html"
+        finally:
+            server.shutdown()
+            worker.join()
+
+
+def rendered(page):
+    page.wait_for_selector("#traceLab[aria-busy=false] #traceOutput:not([hidden])")
+    page.evaluate("""async () => {
+        await document.fonts.ready;
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }""")
+    check(page.evaluate("""()=>document.fonts.check("700 30px DM")
+        && document.fonts.check("italic 400 70px Source")
+        && [...document.fonts].filter(f=>f.status==="loaded").length>=2"""), "Fonts")
+
+
+def layouts(page):
+    page.evaluate("document.querySelectorAll('details').forEach(e=>e.open=true)")
+    for width in VIEWPORTS:
+        page.set_viewport_size(dict(width=width, height=847))
+        rendered(page)
+        value = page.evaluate("""() => {
+            const d = document.documentElement;
+            const crop = [...document.querySelectorAll("main,header,footer,.hero, .lab, .metric, .areas > div, .legend, .seg, table, .fold")]
+              .filter(e=>e.scrollWidth > e.clientWidth+2 && e.clientWidth)
+              .map(e=>[e.id || e.className || e.tagName,e.scrollWidth,e.clientWidth]);
+            const graphs = ["#speedGraph","#trialGraph"].map(q=>{
+              const svg = document.querySelector(q);
+              return Math.abs(svg.getBoundingClientRect().width - svg.viewBox.baseVal.width)<1.1;
+            });
+            return [d.scrollWidth,d.clientWidth,crop,graphs];
+        }""")
+        print(width, value, flush=True)
+        check(value == [width, width, [], [True, True]], "layout", width, value)
+    page.evaluate("document.querySelectorAll('details').forEach(e=>e.open=false)")
+
+
+def anchors(page):
+    links = page.evaluate("""() => [
+       [...document.querySelectorAll('[data-doc]')].map(e=>e.dataset.doc),
+       [...document.querySelectorAll('a[href^="#"],use[href^="#"]')].map(e=>e.getAttribute("href").slice(1))
+         .filter(id=>!document.getElementById(id)),
+       document.querySelectorAll("[id]").length, new Set([...document.querySelectorAll("[id]")].map(e=>e.id)).size,
+       [...document.links].filter(e=>!e.getAttribute("href")).length]""")
+    check(not links[1] and links[2] == links[3] and not links[4], "anchors", links[1:])
+    for dest in links[0]:
+        check((SITE.parent / "Research" / dest).is_file(), "missing document", dest)
+    print("Document and local links", len(links[0]), flush=True)
+
+
+def outputs(page):
+    def content(selector):
+        return page.locator(selector).inner_text().strip()
+
+    def figures():
+        return page.locator("#speedValues strong").all_text_contents()
+
+    def active(preset):
+        page.locator(f"[data-preset='{preset}']").click()
+        rendered(page)
+
+    def totals():
+        return [s.strip() for s in page.locator(".areas dd:first-of-type").all_text_contents()]
+
+    check(figures() == ["28", "3"], "response", figures())
+    page.locator("#common").check()
+    check(figures() == ["15", "3"] and "von 17" in content("#speedValues"), "common")
+    page.locator("[data-dir=down]").click()
+    check(figures() == ["29", "18"], "down", figures())
+    hour = page.locator("#hour")
+    hour.press("Home")
+    check(figures() == ["0","0"], "initial")
+    hour.press("End")
+    check(hour.input_value() == "72", "last hour")
+    page.locator("#speedToggle").click()
+    check(page.locator("#speedExplanation").is_visible(), "explanation")
+    check(page.locator("#criterionTable tbody tr").count() == 14, "criteria")
+    for policy in ("fixed","standard"):
+        page.locator(f"[data-policy={policy}]").click()
+        for choice, edits in zip(("up","down","pulseUp","pulseDown","stable"),
+                               ((5,8),(6,9),(7,4),(2,4),(0,3)),strict=True):
+            page.locator(f"[data-scenario={choice}]").click()
+            found = page.locator(".metric:first-child .two > *").all_text_contents()
+            check(found == (["–","–"] if policy == "fixed" else list(map(str, edits))), choice, found)
+    check(totals() == ["−235 min","−25 min","−30 min","+260 min"], "day after", totals())
+    slider = page.locator("#trialTick")
+    slider.press("Home")
+    check(slider.input_value() == "288","first reading")
+    slider.press("ArrowRight")
+    check(slider.input_value() == "289" and "00:05" in content("#tickClock"),"keyboard")
+    slider.press("End")
+    check(slider.input_value() == "575","last reading")
+    with page.expect_download() as downloaded:
+        page.locator("#export").click()
+    item = downloaded.value
+    rows = list(csv.DictReader(io.StringIO(item.path().read_text())))
+    check(len(rows) == 576 and rows[0]["arm"] == "adapt" and rows[-1]["arm"] == "trio"
+          and rows[0]["clock"] == "00:00" and rows[-1]["clock"] == "23:55","export")
+    active(1)
+    check(totals()[1] == "−25 min" and "+130 min" in content(".disagreement"),"sensor-model reversal")
+    page.locator("[data-view=model]").click()
+    check(totals()[1] == "+130 min", "model total", totals())
+    page.locator(".overlap summary").click()
+    check(page.locator("#periodOverlap tbody tr").nth(1).locator("td").all_text_contents() ==
+          ["125","150","20"],"same-clock overlap")
+    page.locator("[data-view=factor]").click()
+    check("%" in content("#leftValue") and totals()[1] == "−25 min", "factor baseline")
+    active(2)
+    check(totals()[:3] == ["−340 min","+195 min","+25 min"], "meal", totals())
+    active(3)
+    check(totals()[1] == "+320 min", "offset", totals())
+    if page.locator("[data-preset='4']").count():
+        active(4)
+        check("240 min" in content("#periodTotals") and
+              page.locator('#trialGraph rect[fill="url(#hole)"]').count() == 1, "missing data")
+    # Change groups faster than the asynchronous decompression can finish.
+    page.evaluate("""() => {
+      const presets=[...document.querySelectorAll("[data-preset]")];
+      [0,1,3,2,1,0].forEach(i=>presets[i].click());
+    }""")
+    rendered(page)
+    check(totals()[0] == "−235 min" and page.locator("#caseChoice").input_value() == "009/4104","stale result")
+    page.locator("#studyChoice").select_option("validation")
+    rendered(page)
+    page.locator("#caseChoice").select_option("202/9101")
+    rendered(page)
+    page.locator("#eventChoice").select_option("down")
+    rendered(page)
+    page.locator("#actionChoice").select_option("standard")
+    rendered(page)
+    page.locator("[data-day='0']").click()
+    check(totals()[1] == "−25 min", "manual selection")
+    slider.press("ArrowRight")
+    current = slider.input_value()
+    page.locator("#copyTrial").click()
+    page.wait_for_function("document.querySelector('#copyStatus').textContent.length > 0")
+    if page.url.startswith("http:"):
+        page.reload()
+        rendered(page)
+        check(totals()[1] == "−25 min" and slider.input_value() == current, "deep link")
+        check(page.locator('[data-scenario="stable"]').get_attribute("aria-pressed") == "true", "independent selections")
+    print("Interactive controls, timing, intervals, CSV and race checks passed", flush=True)
+
+
+def mobile(page):
+    page.locator("#navBtn").tap()
+    check(page.locator("#nav").is_visible(), "touch menu")
+    page.keyboard.press("Escape")
+    check(not page.locator("#nav").is_visible(), "dismiss menu")
+    page.locator("#navBtn").tap()
+    page.locator('nav a[href="#verlauf"]').tap()
+    check(not page.locator("#nav").is_visible(), "menu link")
+    page.locator('[data-preset="1"]').tap()
+    rendered(page)
+    page.locator('[data-view="model"]').tap()
+    check("+130 min" in page.locator(".areas").inner_text(),"mobile model switch")
+    page.locator('[data-day="2"]').tap()
+    box = page.locator("#trialTick").bounding_box()
+    page.touchscreen.tap(box["x"]+box["width"]*.26, box["y"]+box["height"]*.6)
+    tick = int(page.locator("#trialTick").input_value())
+    check(330 < tick < 390, "touch time", tick)
+    print("Touch navigation and chart", tick, flush=True)
+
+
+def audit(page, script):
+    page.evaluate("document.querySelectorAll('details').forEach(e=>e.open=true)")
+    page.add_script_tag(path=str(script))
+    problems = page.evaluate("""async () => {
+        const {violations} = await axe.run(document,{runOnly:{type:"tag",
+            values:["wcag2a","wcag2aa","wcag21a","wcag21aa","wcag22aa"]}});
+        return violations.map(v=>[v.id,v.nodes.length,
+            v.nodes.slice(0,8).map(n=>[n.target,n.failureSummary])]);
+    }""")
+    print("axe", json.dumps(problems, ensure_ascii=False),flush=True)
+    check(not problems, "accessibility findings")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline",type=Path,help="Load a standalone HTML string under network isolation")
+    parser.add_argument("--axe",type=Path,help="Path to a local axe.min.js for additional checks")
+    parser.add_argument("--only", choices=["layouts","outputs","mobile","audit"])
+    parser.add_argument("--browser",default=shutil.which("chromium"))
+    args = parser.parse_args()
+    if args.only == "audit" and not args.axe:
+        parser.error("--only audit needs --axe")
+    with serve() as url, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=args.browser,headless=True,
+              args=["--disable-dev-shm-usage","--disable-gpu","--disable-background-networking"])
+        errors = []
+        def block_remote(route):
+            uri = urlsplit(route.request.url)
+            if uri.scheme in ("blob","data") or (not args.offline and uri.netloc == urlsplit(url).netloc):
+                route.continue_()
+            else:
+                errors.append(("unexpected request",uri.netloc))
+                route.abort()
+        for touch in (False,True):
+            if (touch and args.only not in (None,"mobile","audit")) or (not touch and args.only == "mobile"):
+                continue
+            page = browser.new_page(viewport={"width":375 if touch else 1366,"height":864},has_touch=touch,
+                                    is_mobile=touch,reduced_motion="reduce",accept_downloads=True)
+            page.set_default_timeout(TIMEOUT)
+            page.on("pageerror",lambda e: errors.append(str(e)))
+            page.route("**/*",block_remote)
+            if args.offline:
+                page.set_content(args.offline.read_text(),wait_until="load")
+            else:
+                page.goto(url,wait_until="load")
+            rendered(page)
+            anchors(page)
+            if touch and args.only in (None,"mobile"):
+                mobile(page)
+            elif not touch:
+                if args.only in (None,"layouts"):
+                    layouts(page)
+                if args.only in (None,"outputs"):
+                    outputs(page)
+            if args.axe and args.only in (None,"audit"):
+                audit(page,args.axe)
+            check(not errors,errors)
+            page.close()
+        browser.close()
+        print("Browser checks passed",flush=True)
+
+
+if __name__ == "__main__":
+    main()

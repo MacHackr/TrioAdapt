@@ -5708,3 +5708,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die vier vollständigen Reihen sind je Profil, Startwert, Szenario, Prüfweise und Tag wählbar. Original und Lernverfahren erscheinen in derselben Versuchsuhr. Anzeige von Glukose, Modellklasse oder internem Faktor relativ zum Median vor dem Wechsel, dazu Einzelfall-CSV und lokale Verweise. Bei gegenläufiger Zeit unter 70 mg/dl werden beide Messgrößen ausdrücklich gegenübergestellt.
 - Lokale Browseraufnahmen bei 320, 390, 1.100, 1.366 und 1.400 Pixeln geprüft. Die 320-Pixel-Ansicht kürzte die Bezeichnung der täglichen Prüfung ab, deshalb die Profilpflege im Auswahlfeld vereinfacht. Haupttabelle und Einzelfall besitzen getrennte URL-Parameter. Skriptsyntax geprüft.
+
+## 2026-12-27 18:51 · 532 · Website · Automatische Bedienprüfung
+
+- Die lokale Browserprüfung hält Zugriffe auf andere Hosts an. Nach Korrektur des um sechs Pixel versetzten Informationsknopfs passen alle geprüften Inhalte in zwölf Breiten von 320 bis 1.920 Pixeln. Geöffnete Tabellen, Schriften, Sprungmarken und zehn Dokumentverweise geprüft.
+- Tastatur, simulierte Berührung, Direktlink, CSV und schneller Fallwechsel bestehen. Die Zusatzprüfung mit lokalem axe-core 4.14.1 findet in den beiden geprüften Ansichten keine automatisiert erkannten Verstöße. Die Werkzeuge belegen keine vollständige Barrierefreiheit.
