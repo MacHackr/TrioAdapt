@@ -2060,3 +2060,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   ganzzahligen Eingaben identisch. Keine dieser Geschichten
   wird zum Lernen benutzt. Nächster Schritt ist der Abgleich
   der Release-Fassung vor Erzeugung der Lerngruppe.
+
+## 2026-12-27 02:47 · 150 · TA‑10 · Vorabwahl der Lernmethode und Genauigkeitsprüfung
+
+- Vor Nutzung der Lerndaten das Training, zwei Kontrollen,
+  die Gewichtung beider Modellfamilien und die ganzzahlige
+  Übertragung festgelegt. Die Auswahl erfolgt ausschließlich
+  über die vorher reservierten Startwerte für den Trainingsstopp.
+- Eine Veränderung der mittleren Kreuzentropie durch Rundung um
+  mehr als 0,001 in ungünstiger Richtung oder ein einziger
+  unterschiedlicher ganzzahliger Netzausgang sperrt die Nutzung
+  bis zur technischen Klärung. Der neue Release-Build ist
+  abgeschlossen. Erste Prüfung weiter nur auf dem Pilotbereich.
