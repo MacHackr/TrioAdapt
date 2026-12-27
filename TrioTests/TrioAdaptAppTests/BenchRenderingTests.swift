@@ -112,7 +112,7 @@ import UIKit
         320,
         393,
         430
-    ])  func timing(width: Int) throws {
+    ]) func timing(width: Int) throws {
         var choice = TrioAdapt.Replay(scenario: .down)
         choice.procedureChoice = .notice
         choice.subject = 308
@@ -142,6 +142,41 @@ import UIKit
         let rendered = try #require(renderer.uiImage)
         #expect(rendered.size.width == CGFloat(width))
         #expect(rendered.size.height > 600)
+    }
+
+    @Test("Hourly model explanation follows a shifted clock at large text sizes", arguments: [
+        320,
+        393,
+        430
+    ])  func regime(width: Int) throws {
+        let day = TrioAdapt.DisplayDay(2, startMinute: 65)
+        let point = TrioAdapt.RegimeHistory.Point(
+            step: day.start + 4 * TrioAdapt.hour,
+            estimate: .init(
+                bias: 0,
+                change: 0,
+                spread: 0.1,
+                down: 0.2,
+                neutral: 0.7,
+                up: 0.1,
+                brief: 0.2,
+                sustained: 0.1
+            ),
+            observations: 11, phase: .edited, factor: 1
+        )
+        #expect(point.valid)
+        let view = AdaptCard {
+            AdaptRegimeDetail(point: point, day: day)
+        }
+        .environment(\.dynamicTypeSize, width == 320 ? .accessibility2 : .large)
+        .environment(\.colorScheme, width == 393 ? .light : .dark)
+        .padding(.horizontal, 16)
+        .frame(width: CGFloat(width))
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        let image = try #require(renderer.uiImage)
+        #expect(image.size.width == CGFloat(width))
+        #expect(image.size.height > 200)
     }
 
     @Test("All supported bench scenarios have a unique visible label") func scenarios() {

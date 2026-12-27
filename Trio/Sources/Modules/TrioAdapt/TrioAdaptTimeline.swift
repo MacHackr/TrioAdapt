@@ -63,6 +63,10 @@ struct AdaptTimeline: View {
             ), in: 0 ... 1435, step: 5)
                 .accessibilityLabel("Messzeit")
                 .accessibilityValue(day.clock(at: cursor) + " Uhr")
+            if let point = primary.history?.point(at: index) {
+                Divider()
+                AdaptRegimeDetail(point: point, day: day)
+            }
             if !showFactor {
                 Divider()
                 dayReport(primary, name: "TrioAdapt", color: AdaptPalette.adaptive)

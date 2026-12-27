@@ -157,6 +157,7 @@ extension TrioAdapt {
         let edits: [Int]
         let rescueCount: Int
         private(set) var appointments: ReviewSchedule?
+        private(set) var history: RegimeHistory?
 
         /// A phone reference file can supply display data only. Synthetic appointments are local and ephemeral.
         enum CodingKeys: String, CodingKey {
@@ -183,7 +184,7 @@ extension TrioAdapt {
             var coverage: Double { 100 * Double(measured) / Double(Readout.count) }
         }
 
-        init(samples: [Trial.Sample], appointments: ReviewSchedule? = nil) throws {
+        init(samples: [Trial.Sample], appointments: ReviewSchedule? = nil, history: RegimeHistory? = nil) throws {
             guard samples.count == length else { throw Replay.Failure.incomplete }
             let prior = samples[(warmup - day) ..< warmup].map(\.decision.factor).sorted()
             let observed = samples.dropFirst(warmup)
@@ -193,12 +194,15 @@ extension TrioAdapt {
             edits = observed.compactMap { $0.review == .up || $0.review == .down ? $0.step - warmup : nil }
             rescueCount = observed.filter { $0.rescue > 0 }.count
             self.appointments = appointments
+            self.history = history
             try validate()
         }
 
         /// Also check app-bundled, synthetic reference traces before plotting.
         func validate() throws {
             guard cgm.count == Self.count, factors.count == Self.count else { throw Replay.Failure.incomplete }
+            guard appointments == nil || history == nil else { throw Replay.Failure.invalidSample }
+            try history?.validate(factors: factors, edits: edits)
             guard preFactor.isFinite, preFactor > 0, cgm.contains(where: { $0 != nil }),
                   cgm.compactMap({ $0 }).allSatisfy({ (39 ... 400).contains($0) }),
                   factors.allSatisfy({ $0.isFinite && $0 > 0 }),

@@ -2320,3 +2320,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Referenzanalyse sind ausschließlich vollständige Messreihen
   zulässig. Zweite technische TA‑03-Probe auf 201/9101 abgeglichen.
   Alle zehn vollständigen Referenzverläufe identisch.
+
+## 2026-12-27 03:42 · 170 · iPhone · Stundenansicht mit Ursachen und Unsicherheit vorbereiten
+
+- Der vorhandene Verlaufsregler kann in virtuellen TA‑10-Läufen
+  die zuletzt abgeschlossene Stunde zeigen. Richtung und Dauer
+  werden getrennt dargestellt, ebenso fehlende Beobachtungen
+  und der Neustart nach einer künstlichen Profiländerung.
+  Die Angaben bleiben flüchtig und können nicht aus einer
+  Referenzdatei oder einer Gerätesitzung stammen. Der Menüeintrag
+  folgt erst mit der festgeschriebenen Auswahl.
+- Mit und ohne Aufzeichnung identische 2.304 Schritte in zwei
+  technischen Welten, einmal mit und einmal ohne Gedächtnis.
+  Fehlende Stunden, verschobene Werte, nicht normierte Angaben,
+  Randzeiten und fremde Felder getestet. 144 gemeinsame Dateien
+  und 40 portable Testdateien ohne Paketflag typgeprüft.
+  933 Swift-Dateien auf Isolation geprüft. Neue SwiftUI-Ansicht
+  und Apple-Bildtests bei 320, 393 und 430 Punkten geparst.
+  Ein iOS-Build und die Darstellung im Simulator stehen aus.
