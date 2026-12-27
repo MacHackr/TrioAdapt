@@ -1,0 +1,226 @@
+{
+  "bootstrap": {
+    "method": "paired percentile linear",
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "gate": null,
+  "left": "regimeMemory",
+  "plan": "model",
+  "right": "regime",
+  "timing": [
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "quest",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "up",
+      "time": {
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 14,
+            "by24": 5,
+            "by48": 12,
+            "by6": 0,
+            "by72": 13,
+            "censored": 2,
+            "events": 14,
+            "horizon_h": 144,
+            "median_responders": 27.833333333333332,
+            "restricted_mean": 46.16666666666667
+          }
+        },
+        "regimeMemory": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 14,
+            "by24": 5,
+            "by48": 12,
+            "by6": 0,
+            "by72": 13,
+            "censored": 2,
+            "events": 14,
+            "horizon_h": 144,
+            "median_responders": 27.833333333333332,
+            "restricted_mean": 46.16666666666667
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "noRescue",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "up",
+      "time": {
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 14,
+            "by24": 2,
+            "by48": 9,
+            "by6": 0,
+            "by72": 11,
+            "censored": 2,
+            "events": 14,
+            "horizon_h": 144,
+            "median_responders": 36.833333333333336,
+            "restricted_mean": 60.729166666666664
+          }
+        },
+        "regimeMemory": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 14,
+            "by24": 2,
+            "by48": 9,
+            "by6": 0,
+            "by72": 11,
+            "censored": 2,
+            "events": 14,
+            "horizon_h": 144,
+            "median_responders": 36.833333333333336,
+            "restricted_mean": 60.729166666666664
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "quest",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "down",
+      "time": {
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 4,
+            "by144": 16,
+            "by24": 14,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 18.333333333333332,
+            "restricted_mean": 17.458333333333332
+          }
+        },
+        "regimeMemory": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 4,
+            "by144": 16,
+            "by24": 14,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 18.333333333333332,
+            "restricted_mean": 17.458333333333332
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "noRescue",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "down",
+      "time": {
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 2,
+            "by144": 16,
+            "by24": 14,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 20.833333333333332,
+            "restricted_mean": 20.083333333333332
+          }
+        },
+        "regimeMemory": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 2,
+            "by144": 16,
+            "by24": 14,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 20.833333333333332,
+            "restricted_mean": 20.083333333333332
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "quest",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "stable",
+      "time": {
+        "regime": {
+          "false_shifts": 3
+        },
+        "regimeMemory": {
+          "false_shifts": 3
+        }
+      }
+    },
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "noRescue",
+      "plan": "model",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "stable",
+      "time": {
+        "regime": {
+          "false_shifts": 2
+        },
+        "regimeMemory": {
+          "false_shifts": 2
+        }
+      }
+    }
+  ]
+}

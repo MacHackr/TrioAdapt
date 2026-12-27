@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "model.json": "ea3e8d46e9ff1f7f91b86870ef9e59b8895cfbf99afb502e12cd8a0090b9c9d6",
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394"
+  },
+  "outputs": {
+    "model-regime-vs-combined-losses.csv": "88dde95e4acc204c3a458b02707f8a9bff3a4114214026d2c3afda40f1f30167",
+    "model-regime-vs-combined.csv": "9105366d5c4b230288b06db510b6d04c2ab6dad16bba82de5b81a38c65c30837",
+    "model-regime-vs-combined.json": "cc7f3f81a309157f86afbd1b3aa5ffe96b3fcb595401a9355190acfbabae7d1e",
+    "model-regimeMemory-vs-regime-losses.csv": "6494412828ce271e9dc5f56665ab2e8f3699b6543524f56cf2db3be2cad33614",
+    "model-regimeMemory-vs-regime.csv": "238ce241260e22df1c53ec841dcdd782fb5966819a879e1c2137fa2bb11b46e9",
+    "model-regimeMemory-vs-regime.json": "be654759080773de44f804bf8d09fd89c6ab095c57114485af521dda478286b7"
+  },
+  "plan": "model",
+  "scope": "controllers",
+  "source_sha256": "445cfb3dd84701e49a3864eb47744f838f015bd0a25e9cd551f88d62a137e8bc"
+}

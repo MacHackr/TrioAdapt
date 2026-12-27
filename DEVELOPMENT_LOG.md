@@ -3078,3 +3078,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Keine Interpretation einer rückblickend ausgewählten Regel
   als real umsetzbare Terminplanung. Vier Gruppen und die
   gezielten direkten Zusatzkontrollen folgen noch.
+
+## 2026-12-27 05:58 · 221 · TA-10c Abschluss aller sieben prädiktiven Wiederholungen
+
+- Die letzten 288 Kurven und acht zugehörigen Tabellen und
+  Belege geprüft. Größter Unterschied in den nachgerechneten
+  Signalen unter 2,6 × 10⁻¹⁵. Insgesamt 4.064 Kurven.
+- Unter alternativer Anfangsempfindlichkeit bei höherem
+  Bedarf mehr Zielzeit und geringere Zeit unter 70 als bei
+  TA-04, aber weniger Faktortreffer nach einem Tag. Ohne
+  Rettungsregel in allen drei Szenarien höhere mittlere
+  CGM-Anteile unter 70 und 54.
+- Ergebnisse nach Modellannahme und Vergleichsregel getrennt.
+  Für die ursprünglichen Trio-Reihen gilt die bestehende
+  Bedingung vollständiger Daten weiterhin.

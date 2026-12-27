@@ -281,3 +281,40 @@ fällt. Diese Fälle mit den Reizfolgen 6101 und 6102 sind eine
 eigenständige Sensitivitätsanalyse.
 [Filter gegen TA‑04](../Comparisons/settings-regime-vs-combined.csv) ·
 [Gedächtnis innerhalb des Filters](../Comparisons/settings-regimeMemory-vs-regime.csv).
+
+## simglucose · Alternative Modellannahmen
+
+[192 neue Verläufe](model.csv) · [288 Prüfbelege](model-verification.csv) ·
+[Herkunft](model.json)
+
+Bei festem Profil vergleichen wir getrennt die alternative
+Anfangsempfindlichkeit aus der Quest-Tabelle und ein Modell
+ohne zusätzliche Rettungskohlenhydrate. Jeder Vergleich umfasst
+16 gepaarte Fälle. Alle Abweichungen beziehen sich auf TA‑04
+unter derselben geänderten Annahme.
+
+| Variante | Bedarf | Δ TIR | Δ unter 70 | Δ unter 54 | Treffer nach 24 h neu / bisher |
+|---|---|---:|---:|---:|---:|
+| Quest | höher | +0,680 | −0,058 | 0 | 5 / 7 |
+| Quest | geringer | −0,018 | +0,054 | +0,022 | 14 / 16 |
+| Quest | gleich | +0,268 | −0,022 | −0,004 | entfällt |
+| ohne Rettungen | höher | −0,307 | +0,054 | +0,004 | 2 / 7 |
+| ohne Rettungen | geringer | −0,246 | +0,206 | +0,061 | 14 / 16 |
+| ohne Rettungen | gleich | +0,188 | +0,130 | +0,080 | entfällt |
+
+Mit der alternativen Anfangsempfindlichkeit und höherem Bedarf
+verbessern sich die mittleren Glukosezeiten, obwohl der
+Faktor nach einem Tag in zwei Fällen weniger reagiert. Bei
+geringerem Bedarf gibt es 18 statt 16 Rettungen. Ohne die
+virtuelle Rettungsregel liegt der Anteil unter 70 und unter 54
+in allen drei Bedingungen höher als unter TA‑04. Das betrifft
+auch den konstanten Bedarf. Innerhalb des Filters verringert
+das Mahlzeitengedächtnis bei geringerem Bedarf ohne Rettungen
+die Zeit unter 70 um 0,264 und unter 54 um 0,022 Punkte.
+[Filter gegen TA‑04](../Comparisons/model-regime-vs-combined.csv) ·
+[Gedächtnis innerhalb des Filters](../Comparisons/model-regimeMemory-vs-regime.csv).
+
+Damit sind alle sieben Wiederholungen mit den prädiktiven
+Verfahren abgeschlossen. Das Archiv umfasst **4.064 Verläufe**.
+Die Gegenüberstellungen mit der Originalreferenz werden für
+jede Gruppe nach deren vollständiger Prüfung separat erzeugt.
