@@ -65,6 +65,7 @@ der komprimierten Kurven mit den versionierten Dateien verglichen.
 
 ```bash
 python3 -B Website/tools/study.py
+python3 -B Website/tools/assignments.py
 python3 -B Website/tools/alternatives.py
 python3 -B Website/tools/curves.py primary validation coordination offset
 python3 -B -m unittest discover -s Website/tools -p 'test_*.py'
@@ -82,7 +83,11 @@ Störungsbeginn, die lokale Uhr folgt der Rotation der App.
 Die [kleinen Tabellen](tools/study.py) verwenden den Hauptvergleich,
 die Messung der Faktoren aus TA‑16, mögliche Prüftermine aus TA‑18,
 die gemeinsame Zeitaufteilung aus TA‑24 und die drei direkten
-Vergleiche aus TA‑25. Die Seite rechnet mit ungerundeten Daten.
+Vergleiche aus TA‑25. Der [Profilvergleich](tools/assignments.py) prüft
+die ursprünglichen Prüfsummen aus TA‑26, die Größen der neun
+Teilgruppen, alle 14 Einzelgrenzen und die Summen der vier
+Auswahlregeln über zurückgehaltene Startwerte.
+Die Seite rechnet mit ungerundeten Daten.
 `Website/data/*.js` sind erzeugte Dateien. Bei absichtlich
 aktualisierten Ausgangsdaten den jeweiligen Generator mit
 `--write` aufrufen und die Kontrolle ohne diesen Schalter wiederholen.
