@@ -6046,3 +6046,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Für 16 zusammengehörige Vorgeschichten, 162 Richtungspaare und 1.296 Profilpaare die direkten und bereinigten Grenzen zweimal geprüft. Beim ursprünglichen Kalender bleibt in der jeweils ungünstigeren Richtung ein Mehrbedarf von drei Änderungen.
 - Alle 81 benachbarten Regeln schließen eine direkte und eine zusätzliche Ersparnis in beiden Richtungen aus. Das gilt für die anhaltenden wie für die kurzen Störungen.
+
+## 2026-12-27 22:23 · 593 · Zweites Modell · Eine unvermeidbare Zunahme niedriger Werte ohne Original
+
+- Alle 16.777.216 Zuordnungen in der zweiten Modellfamilie, 64 zurückgehaltene Profilentscheidungen, zwölf Zusammenfassungen und 14 unabhängig errechnete Einzelgrenzen zweimal verifiziert.
+- 67.163 Zuordnungen einschließlich des Originals erreichen alle 14 Hauptbedingungen. Keine besteht zusätzlich den ergänzenden Test auf Modellglukose und Rettungen. Bei Wahl ausschließlich unter den sieben neuen Verfahren liegen die günstigsten Grenzen bei Anstieg 135 bzw. 115 Minuten über der Referenzzeit unter 70, summiert über 16 Fälle.
+- Mit Zurückhalten je eines Startwerts erzielt keine der vier Auswahlregeln mehr als 12 von 14 Punkten. Die Ergebnisse ergänzen die Website und den Gesamtbericht.

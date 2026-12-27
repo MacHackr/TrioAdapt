@@ -104,3 +104,54 @@ Ein Regler mit einer anderen Rückkopplung ist damit nicht widerlegt.
 
 [Alle 14 Einzelgrenzen](primary-limits.csv) ·
 [Separate Berechnung](../../Study/assignment_bounds.py)
+
+## Zweites Modell · Eine unvermeidbare Zunahme niedriger Werte ohne Original
+
+In der zweiten Modellfamilie erreicht bei steigendem Bedarf
+**keine** der 5.764.801 festen Zuordnungen ausschließlich neuer
+Regler die geforderte Zeit unter 70. Hier liegt das Hindernis an
+einer anderen Stelle als in der Hauptgruppe. Wieder werden beide
+Startwerte je Profil vor der Wahl zusammengefasst.
+
+| Niedrige Fünfminutenwerte gegenüber Trio | 101 | 102 | 103 | 104 | 105 | 106 | 107 | 108 | Günstigstes Ergebnis |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Ohne Nachstellen | 0 | 0 | 0 | 0 | 0 | 0 | +27 | 0 | **+27** |
+| Tägliche Prüfung | 0 | +7 | 0 | −25 | 0 | 0 | +41 | 0 | **+23** |
+
+Selbst wenn für dieses einzelne Ziel je Profil die günstigste
+Variante gewählt werden darf, bleiben 135 bzw. 115 zusätzliche
+niedrige Minuten über alle 16 Verläufe. Das entspricht mindestens
+8,44 bzw. 7,19 Minuten je Fall. Bei fester Einstellung ist das
+Original in allen 16 Anstiegen ohne niedrige Sensorminute. Damit
+muss Profil 107 bei jeder erfolgreichen Zuordnung das Original
+behalten. Das ist eine Grenze für die untersuchten Verfahren.
+
+### Mit dem Original als achter Möglichkeit
+
+Von 16.777.216 Zuordnungen erfüllen 125.601 die zwölf Sensorkriterien,
+9.846.784 sparen in beiden Richtungen Änderungen. Die Schnittmenge
+enthält 67.163 Zuordnungen. Keine dieser 67.163 erhält zugleich
+alle Sensorkriterien in jedem Profil. Auch jede der zusätzlichen
+Prüfungen auf Modellglukose und Rettungen, Ersparnis gegenüber
+konstantem Bedarf oder Erholung nach den kurzen Störungen lässt
+einzeln keine dieser Lösungen übrig.
+
+### Auswahl mit zurückgehaltenem Startwert
+
+| Auswahlregel | Erfüllte Punkte | Änderungen bei Anstieg gegenüber Trio | Bei Rückgang |
+|---|---:|---:|---:|
+| Je Profil, nur neue Regler | 9 / 14 | −2 | −5 |
+| Je Profil mit Original | 12 / 14 | 0 | −5 |
+| Einheitlich, nur neue Regler | 9 / 14 | −1 | −10 |
+| Einheitlich mit Original | 12 / 14 | 0 | 0 |
+
+Jeder der beiden Startwerte wird einmal zum Prüfen zurückgehalten.
+Die Angaben fassen 16 Vorhersagen je Regel zusammen. Die einheitliche
+Auswahl mit zugelassenem Original verwendet immer Trio. Die
+profilspezifische Regel mit Original verwendet es neunmal. Die
+Regeln wurden an bekannten Profilen mit anderen Störungen geprüft.
+Das ist kein Nachweis der Übertragbarkeit auf neue Personen.
+
+[Auszählung](transfer-counts.csv) · [Einzelgrenzen](transfer-limits.csv) ·
+[Zurückgehaltene Fälle](transfer-held.csv) · [Aufteilungen](transfer-folds.csv) ·
+[Wechsel der Wahl](transfer-variation.csv) · [Prüfsummen](transfer.json)

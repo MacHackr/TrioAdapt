@@ -1,0 +1,72 @@
+{
+  "arms": [
+    "trio",
+    "adapt",
+    "combined",
+    "memory",
+    "regime",
+    "regimeMemory",
+    "pool",
+    "onlineBand"
+  ],
+  "assignments": 16777216,
+  "homogeneous": {
+    "adapt": 4,
+    "combined": 10,
+    "memory": 11,
+    "onlineBand": 4,
+    "pool": 6,
+    "regime": 7,
+    "regimeMemory": 11
+  },
+  "inputs": {
+    "Analysis/transfer-combined-vs-trio.csv": "fbb035a74f30fe08c45326e6dfcc5476b2c95a52cbb5d896de656ced6e46cd0e",
+    "Analysis/transfer-combined-vs-trio.json": "da7ad16634d07f917d686d802173875c2e104eced24c59d4ed1cbc814ff09959",
+    "Analysis/transfer-memory-vs-trio.csv": "4c6a0eaaeefd6fb6a8cbb5de02844200e748374362fe2222d8c2994d859e03c6",
+    "Analysis/transfer-memory-vs-trio.json": "142b24e6791245d6361ad274e84e6305a0ba1f2bf61e96d657271c98d141a969",
+    "Analysis/transfer-vs-trio.csv": "255f790182844b3782f0240bee7d3b54d3112c07b374ae418c0e44e73104e6b8",
+    "Analysis/transfer-vs-trio.json": "71dafac07f7daf54ff4bc08b94a0c7a4f6e7abc7e8edd77fe99b69e0acc2d63f",
+    "TA03/transfer-adapt-ablation.csv": "16eeed42aa20305f391479b6e7a44b7ae7af356f36cc8483385b295d25da92ca",
+    "TA03/transfer-trio.csv": "837ab2740fe11efd5de4982e0ea3bb1fcb9a9133a8b5f60076a0c6b6d4ecd66f",
+    "TA04/transfer-reversible-calibrated-combined.csv": "8e3e372498e666db67ada77a174e5c31ce11d762aa7945b763ed265b08ea0507",
+    "TA07/transfer-combined-constant-current-memory.csv": "2dd5e3538cd352a7af6efdd9851e8d546aa7616443bf19c4b85197b618502825",
+    "TA10/Comparisons/transfer-regime-vs-trio.csv": "8ab07dea9fb43f50b7062259a627dc69175909a1d20057e371e7da778bb211c3",
+    "TA10/Comparisons/transfer-regime-vs-trio.json": "5ba55c56c70410e78a56021c7be97dd83eef01e68f342c7727e60b08d9ca2a05",
+    "TA10/Comparisons/transfer-regimeMemory-vs-trio.csv": "ea57b88d11dd754a23c8a154a132f527f9ef865eff8e622685f245d4920d6f41",
+    "TA10/Comparisons/transfer-regimeMemory-vs-trio.json": "6b581ee7fc89d43de850d8d2c0cfe4b62ee249e3a0f0d4f2778c9071db0531d1",
+    "TA10/Reference/transfer.csv": "965cf6592e001ec285af4e33fdf0f663e1deb5e29ed88f4aa8d94d34c9ca7e20",
+    "TA21/Analysis/transfer-pool-vs-trio.csv": "e3655bcba7418c71ea8eb1bc5b84d2a7038efc2beeeeaf7290b812dd51064beb",
+    "TA21/Analysis/transfer-pool-vs-trio.json": "aee85aedcf21d7a24e552a6e9f2419ae96d33e6c30351a6a4bd76afd3dae78cd",
+    "TA21/transfer-measurements.csv": "7a5169d2b7939050be006245f858e9000fa358014bf8065a3c5ccc4c7e45da21",
+    "TA22/Analysis/transfer-onlineBand-vs-trio.csv": "367afea61883aad1a5710cc677f391144305214ffc19889705d0425e7c91ff1d",
+    "TA22/Analysis/transfer-onlineBand-vs-trio.json": "b3c9c94dbb831dd7679692df2a991267f6471187da5520b00836ce1dc4b4dd6a",
+    "TA22/transfer-measurements.csv": "d966205d633b9592c397e44c58b740913e39dea8b168bc150a9b24f53315b5c2"
+  },
+  "outputs": {
+    "transfer-counts.csv": "1f85d2d933f3969b56a4071987ce55c6f7db3e975daa777dc5af3e736bb74bb8",
+    "transfer-folds.csv": "efdabd36487b676acc905dc436e8a0fc9c62594a23b3c254506aafef5dc2c66a",
+    "transfer-held.csv": "ad7a2e260af95d851fcf959680a2c2ebaccd7785083c7c0ba8a628274f2259fe",
+    "transfer-variation.csv": "cf5196baf5bc11d0257e41e16ec2f4d7f5333f1422f91a209fd86b435192d476"
+  },
+  "plan": "transfer",
+  "profiles": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "rows": {
+    "counts": 9,
+    "folds": 12,
+    "held": 64,
+    "variation": 32
+  },
+  "starts": [
+    8101,
+    8102
+  ]
+}
