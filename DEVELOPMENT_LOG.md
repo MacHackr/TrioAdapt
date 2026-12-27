@@ -2308,3 +2308,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   904/9997 mit je einer Art von Puls geprüft. Beide erzeugten
   vollständige Rückkehrberichte. 191 Studientests bestanden.
   Die Eingänge der Parametersuche bleiben unverändert.
+
+## 2026-12-27 03:41 · 169 · TA‑10c · Geplanter Vergleich mit Vorgängern und Trio
+
+- Vor Wahl der Reaktionsparameter die Bedingungen für die
+  Übertragung auf die sieben bereits untersuchten Aufgaben
+  festgehalten. Kein Training oder erneute Auswahl auf diesen
+  Fällen. Die Kontrollen je Gruppe bleiben unabhängig voneinander.
+- Direkt aus den Fallmatrizen 2.112 neue Verläufe und 1.952
+  vollständige Kontrollwiederholungen gezählt. Für die spätere
+  Referenzanalyse sind ausschließlich vollständige Messreihen
+  zulässig. Zweite technische TA‑03-Probe auf 201/9101 abgeglichen.
+  Alle zehn vollständigen Referenzverläufe identisch.
