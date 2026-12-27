@@ -42,6 +42,15 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   höchstens 60 Sekunden seit Eingang und 120 Sekunden seit der
   Sensormessung vergangen sein. Ein alter
   Rückruf kann die nächste Sitzung nicht bestätigen.
+- Das App-Modul fordert keine dauerhaften BLE-Wecksignale von der
+  Pumpe an. Für einen aktiven Statusabruf benötigt es einen noch
+  ungenutzten Beleg zu einer vorher angenommenen Messung. Es prüft
+  die Zuordnung zum Pumpenmanager und den stabilen Zustand vor
+  und nach dem Aufruf. Nur die erste gültige Antwort darf an die
+  APS-Warteschlange melden. Eine bereits gestartete Treiberoperation
+  kann nach Sitzungsende noch abschließen. Ihr Ergebnis bleibt ohne
+  Wirkung. Gerätemenüs, Treiber und der sensorinterne Funkverkehr
+  sind nicht Teil dieser App-Sperre.
 - Die seit dem Start verstrichene Zeit wird zusätzlich mit
   `ContinuousClock` gemessen. Weicht die Geräteuhr seit dem Start um
   mehr als zwei Sekunden ab, wird die Sitzung verworfen. Diese Grenze
@@ -117,7 +126,9 @@ Research/swift.sh test --filter BenchLinkTests
 ```
 
 Der erste Check dient als Warnsystem für bekannte Befehlsformen,
-Anwendungskennungen und neue Abhängigkeiten. Er kann indirekte oder neu
+Anwendungskennungen und neue Abhängigkeiten. Er kontrolliert zusätzlich
+die Reihenfolge der Freigaben vor dem einzelnen aktiven Statusabruf
+und dem nachfolgenden APS-Signal. Er kann indirekte oder neu
 benannte Aufrufe übersehen. Die Treiber-Submodule sind **außerhalb** seines
 Geltungsbereichs. `TrioTests/TrioAdaptAppTests` erfordert den iOS-Testhost.
 Die unmodifizierte Basis einschließlich kompletter App-Logik steht im

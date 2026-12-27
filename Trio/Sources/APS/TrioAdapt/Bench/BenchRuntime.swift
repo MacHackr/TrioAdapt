@@ -17,7 +17,7 @@ extension TrioAdapt {
 
             func consistent(wall now: Date, steady tick: ContinuousClock.Instant) -> Bool {
                 let elapsed = steady.duration(to: tick).components
-                let seconds = Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
+                let seconds = Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1E18
                 return tick >= steady && now >= wall && abs(now.timeIntervalSince(wall) - seconds) <= 2
             }
         }
@@ -73,10 +73,30 @@ extension TrioAdapt {
             update { $0.request(at: $1) }
         }
 
-        func confirm(
+        func awaiting(_ probe: BenchLink.Probe) -> Bool {
+            update { session, now in
+                session.expire(at: now)
+                return session.awaiting(probe)
+            }
+        }
+
+        /// A failed preflight must not terminate a newer session.
+        func reject(_ probe: BenchLink.Probe, reason: BenchLink.Fault) {
+            update { session, now in
+                session.expire(at: now)
+                if session.awaiting(probe) { session.stop(reason) }
+            }
+        }
+
+        /// A single fresh reply can request a loop. A duplicate cannot reissue that request.
+        @discardableResult func confirm(
             _ probe: BenchLink.Probe, endpoint: BenchLink.Endpoint, synchronized: Date?, reliable: Bool
-        ) {
-            update { $0.confirm(probe, endpoint: endpoint, synchronized: synchronized, reliable: reliable, now: $1) }
+        ) -> Bool {
+            update { session, now in
+                guard session.awaiting(probe) else { return false }
+                session.confirm(probe, endpoint: endpoint, synchronized: synchronized, reliable: reliable, now: now)
+                return session.status.phase == .awaitingLoop
+            }
         }
 
         func advance() {

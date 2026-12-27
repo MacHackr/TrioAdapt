@@ -3572,3 +3572,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   reproduzieren die Zahlen von TA‑15. Ein Auswahlwechsel verwirft
   einen laufenden Auftrag. SwiftUI-Syntax und Grenze über 958 Dateien
   geprüft. Renderprüfung hinzugefügt, Apple-Ausführung offen.
+
+## 2026-12-27 07:36 · 258 · Aktive Pumpenabfrage an genau einen Messbeleg binden
+
+- Bei der Gegenprüfung fiel auf, dass übernommene Heartbeat-Pfade
+  auch ohne lokale Prüfsitzung einen Statusabruf und eine
+  Schleifenmeldung auslösen konnten. Die App fordert keine dauernden
+  BLE-Wecksignale mehr an. Nur eine angenommene lokale Messung
+  ermöglicht einen Abruf. Vor und nach der Abfrage werden Manager,
+  Beleg und Eignung geprüft. Eine gültige Antwort darf genau einmal
+  an die APS-Warteschlange melden.
+- 20 portable Swift-Tests in vier Suiten bestanden, einschließlich
+  100 konkurrierender Rückrufe, Ablehnung nach Sitzungswechsel und
+  aller 8.281 Zeitversätze. 958 Dateien im Quellcheck, zehn
+  Python-Tests und Swift-Syntax bestanden. Messvorgaben in BENCH.md
+  und DEVICE_MATRIX.md aktualisiert.
+- Keine vollständige Funkisolation behauptet. Bereits ausgelöste
+  Operationen und interne Treiberabläufe bleiben außerhalb der
+  App-Sperre. Apple-System und Hardware weiterhin ungeprüft.

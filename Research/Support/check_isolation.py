@@ -8,6 +8,7 @@ SOURCES = ROOT / "Trio/Sources"
 TARGETS = ("Trio", "Model", "Trio Watch App", "Trio Watch App Extension", "Trio Watch Complication", "LiveActivity")
 ENDPOINTS = (
     r"\.\s*(?:enactTempBasal|syncDeliveryLimits|syncBasalRateSchedule|suspendDelivery|resumeDelivery)\b",
+    r"\.\s*setBLEHeartbeatRequest\b",
     r"\.\s*enactBolus\s*\(\s*(?!\s*amount\s*:)[^\s]",
     r"\.\s*cancelBolus\s*(?:\{|\(\s*completion\s*:)",
     r"\b(?:pump|pumpManager)\??\s*\.\s*(?:cancelBolus|enactBolus)\b",
@@ -20,6 +21,8 @@ BOUNDARY = (
 MEAL_STATE = re.compile(r"\b(?:MealPolicy|MealLevel|MealMemory|MealCoordinator|MealForest|ProfileMeals)\b")
 DEVICE_SIDE = {"BenchLink.swift", "BenchRuntime.swift", "BenchDiagnostic.swift"}
 LOCAL_ONLY = {"BenchDiagnostic.swift", "TrioAdaptDiagnostic.swift"}
+MANAGER = SOURCES / "APS/DeviceDataManager.swift"
+ACTIVE_READ = re.compile(r"\.\s*ensureCurrentPumpData\b")
 DEVICE_ACCESS = re.compile(
     r"\b(?:shared|resolver|BenchRuntime|PumpManager|DeviceDataManager|FetchGlucoseManager|"
     r"NotificationCenter|URLSession|CoreBluetooth|LoopKit|MockKit|Swinject)\b"
@@ -28,6 +31,33 @@ DEVICE_ACCESS = re.compile(
 
 def code(text):
     return re.sub(r"//[^\n]*|/\*.*?\*/", "", text, flags=re.DOTALL)
+
+
+def scoped_status_read(text):
+    """Source tripwire. One explicit preflight in the heartbeat, one confirmation before dispatch."""
+    normalized = " ".join(code(text).split())
+    before, found, rest = normalized.partition("func heartbeat(date _: Date) {")
+    body, end, after = rest.partition("static func eligibleForBench(")
+    if not found or not end or ACTIVE_READ.search(before + after) or len(ACTIVE_READ.findall(body)) != 1:
+        return False
+    clauses = (
+        "let runtime = TrioAdapt.BenchRuntime.shared",
+        "guard let ticket = runtime.request() else { return }",
+        "guard let pumpManager = self.pumpManager else { runtime.reject(ticket, reason: .missingPump)",
+        "guard Self.eligibleForBench(pumpManager.status) else { runtime.reject(ticket, reason: .unavailable)",
+        "guard self.pumpManager === pumpManager, runtime.awaiting(ticket) else { return }",
+        "pumpManager.ensureCurrentPumpData",
+        "self?.processQueue.async { [weak self, weak pumpManager] in",
+        "guard let self, let pumpManager, self.pumpManager === pumpManager, runtime.awaiting(ticket) else { return }",
+        "let ready = runtime.confirm(",
+        "synchronized: lastSync, reliable: Self.eligibleForBench(pumpManager.status)",
+        "if ready { self.recommendsLoop.send() }",
+    )
+    for clause in clauses:
+        _, found, body = body.partition(clause)
+        if not found:
+            return False
+    return normalized.count("recommendsLoop.send(") == 1
 
 
 def check():
@@ -39,6 +69,8 @@ def check():
             text = code(path.read_text())
             if path.name in LOCAL_ONLY and DEVICE_ACCESS.search(text):
                 failures.append(f"{path}: local signal exercise accesses shared infrastructure")
+            if path != MANAGER and ACTIVE_READ.search(text):
+                failures.append(f"{path}: status poll outside the session gate")
             for pattern in ENDPOINTS:
                 if match := re.search(pattern, text):
                     failures.append(f"{path}: review pump command at offset {match.start()}")
@@ -52,13 +84,12 @@ def check():
                         failures.append(f"{path}: unexpected {word}")
             elif re.search(r"\bBenchDecision\b", text) or MEAL_STATE.search(text):
                 failures.append(f"{path}: virtual output escapes the isolated module")
+    if not scoped_status_read(MANAGER.read_text()):
+        failures.append("Expected one session-gated status query before the APS notification")
     required = {
         "APS/DeviceDataManager.swift": ["var automaticDosingEnabled: Bool { false }",
                                         "completion(TrioAdapt.BenchRestriction.noDelivery)",
-                                        "TrioAdapt.BenchRuntime.shared.request()",
-                                        "self?.processQueue.async { [weak self, weak pumpManager] in",
-                                        "self.pumpManager === pumpManager",
-                                        "synchronized: lastSync, reliable: Self.eligibleForBench(pumpManager.status)"],
+                                        "func pumpManagerMustProvideBLEHeartbeat(_: PumpManager) -> Bool { false }"],
         "APS/FetchGlucoseManager.swift": ["TrioAdapt.BenchRuntime.shared.sample(",
                                          "intake(from: .simulator)", "intake(from: .plugin)"],
         "APS/CGM/PluginSource.swift": ["activeSource === self", "self.glucoseManager?.cgmManager === manager",

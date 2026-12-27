@@ -1,6 +1,6 @@
 # Gerätepfade und Abnahme am isolierten Prüfstand
 
-**Status am 26. Dezember 2026** · Quellcode der im Repository festgelegten
+**Status am 27. Dezember 2026** · Quellcode der im Repository festgelegten
 Treiberstände untersucht. Kein Apple-Build, keine Geräte- oder Funkprüfung
 durch diese Untersuchung. Kein Einsatz am Menschen, kein Insulin, keine
 Infusionsverbindung oder benutzte Therapiehardware. Nur geeignete dedizierte
@@ -25,12 +25,29 @@ Ein echter Gerätetest bleibt bei **jeder** Zeile offen.
 | DanaKit · DanaKitPumpManager | Bei höchstens vier Minuten Alter oder in bestimmten Gerätephasen wird direkt das Datum des letzten Status zurückgegeben. | Auch eine synchrone Rückgabe kann für das aktuelle Signal zu alt sein. |
 | TandemKit · TandemPumpManager | Unter 4,5 Minuten bei bestehender Verbindung kann die letzte Abstimmung übernommen werden. Laufende Abfragen können denselben Rückrufwert teilen. | Mehrere Antworten erzeugen keine zusätzlichen Takte. |
 
-TrioAdapt plant keine zusätzlichen Funkabfragen ein. Nach dem Rückruf
+TrioAdapt plant keine dauerhaft wiederkehrenden Pumpenabfragen ein.
+Ein gewöhnlicher App-Start, die Rückkehr in den Vordergrund oder der
+Empfang eines zusätzlichen Sensorwertes reicht für `ensureCurrentPumpData`
+nicht aus. Der zeitlich begrenzte Beleg einer akzeptierten lokalen
+Messung kann nur einmal angefordert werden. Die App fordert keine
+dauerhaften BLE-Wecksignale des Pumpenmanagers an. Ein Treiber kann
+selbstständig kommunizieren. Angefangene Funkvorgänge können nach
+Testende auslaufen.
+
+Nach dem Rückruf
 erfolgt die Prüfung von Manageridentität und stabilem Status asynchron auf
 der vorhandenen Gerätewarteschlange. So führt die Rückgabe des Treibers
 keine verschachtelte Statusabfrage im selben Aufrufstapel aus. Ein vor
 dem Start oder für einen alten Messpunkt ausgegebener Prüfbeleg ist ungültig.
 Der Zeitstempel der Abfrage wird niemals durch die Systemzeit ersetzt.
+
+Vor einem Hardwaretest ist zusätzlich mit Simulatoren zu kontrollieren,
+dass ein alter Beleg keine neue Sitzung stoppen kann, eine doppelte
+Treiberantwort keinen zweiten APS-Aufruf anfordert und ein gemeldeter
+Statuswechsel die Freigabe zurückzieht. Dazu gehören die portablen
+[Tests der Belegvergabe](../TrioTests/TrioAdaptTests/BenchQueryTests.swift).
+Die Prüfung im iOS-Testhost und eine unabhängige Beobachtung der
+Funkaktivität am isolierten Prüfstand stehen weiterhin aus.
 
 Die Anzeige trennt fehlende, ungültige, zukünftige, wiederholte, überalterte,
 vor dem Messpunkt liegende und nicht eindeutige Rückmeldungen. Die

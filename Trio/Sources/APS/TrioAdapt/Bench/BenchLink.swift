@@ -180,12 +180,16 @@ extension TrioAdapt {
             return probe
         }
 
+        func awaiting(_ probe: Probe) -> Bool {
+            pending == probe && status.phase == .refresh
+        }
+
         /// A successful callback alone does not establish freshness. The driver's sync
         /// time must be new, recent and associated with this reading.
         mutating func confirm(
             _ probe: Probe, endpoint: Endpoint, synchronized: Date?, reliable: Bool, now: Date
         ) {
-            guard pending == probe, status.phase == .refresh else { return }
+            guard awaiting(probe) else { return }
             expire(at: now)
             guard status.active, let frame else { return }
             guard status.pump == nil || status.pump == endpoint else { return stop(.changed) }

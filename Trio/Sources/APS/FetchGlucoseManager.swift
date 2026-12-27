@@ -307,10 +307,6 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
                 )
             }
         }
-
-        // Only an active plugin CGM with its own BLE connection can wake the app; otherwise the pump must heartbeat
-        let cgmProvidesHeartbeat = cgmGlucoseSourceType == .plugin && (cgmManager?.providesBLEHeartbeat ?? false)
-        deviceDataManager.updateCGMHeartbeatCapability(providesBLEHeartbeat: cgmProvidesHeartbeat)
     }
 
     /// Upload cgmManager from raw value
@@ -385,15 +381,8 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
            let latest = filtered.max(by: { $0.dateString < $1.dateString }), let value = latest.sgv
         {
             TrioAdapt.BenchRuntime.shared.sample(benchIntake, value: value, measured: latest.dateString)
+            deviceDataManager.heartbeat(date: Date())
         }
-
-        // Push the fresh reading schedule so the pump can align its BLE heartbeat
-        deviceDataManager.updatePumpBLEHeartbeat(
-            lastCGMReadingDate: filtered.map(\.dateString).max(),
-            expectedCGMReadingInterval: cgmManager?.expectedGlucoseSampleInterval
-        )
-
-        deviceDataManager.heartbeat(date: Date())
 
         endBackgroundTaskSafely(&backgroundTaskID, taskName: "Glucose Store and Heartbeat Decision")
     }

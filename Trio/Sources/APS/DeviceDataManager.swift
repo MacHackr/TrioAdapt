@@ -29,8 +29,6 @@ protocol DeviceDataManager {
     var pumpActivatedAtDate: CurrentValueSubject<Date?, Never> { get }
 
     func heartbeat(date: Date)
-    func updatePumpBLEHeartbeat(lastCGMReadingDate: Date?, expectedCGMReadingInterval: TimeInterval?)
-    func updateCGMHeartbeatCapability(providesBLEHeartbeat: Bool)
     func createBolusProgressReporter() -> DoseProgressReporter?
     var alertHistoryStorage: AlertHistoryStorage! { get }
 }
@@ -45,7 +43,6 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
     @Injected() var alertHistoryStorage: AlertHistoryStorage!
     @Injected() private var storage: FileStorage!
     @Injected() private var broadcaster: Broadcaster!
-    @Injected() private var glucoseStorage: GlucoseStorage!
     @Injected() private var settingsManager: SettingsManager!
     @Injected() private var bluetoothProvider: BluetoothStateManager!
     @Injected() private var trioAlertManager: TrioAlertManager!
@@ -57,8 +54,6 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
 
     @Persisted(key: "BaseDeviceDataManager.lastEventDate") var lastEventDate: Date? = nil
     @SyncAccess(lock: accessLock) private var lastPumpEventQueryStart: Date? = nil
-    @SyncAccess(lock: accessLock) @Persisted(key: "BaseDeviceDataManager.lastHeartBeatTime") var lastHeartBeatTime: Date =
-        .distantPast
 
     let recommendsLoop = PassthroughSubject<Void, Never>()
     let bolusTrigger = CurrentValueSubject<BolusStatus, Never>(.noBolus)
@@ -67,8 +62,6 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
     let manualTempBasal = PassthroughSubject<Bool, Never>()
     let suspended = PassthroughSubject<Bool, Never>()
 
-    @SyncAccess private var pumpUpdateCancellable: AnyCancellable?
-    private var pumpUpdatePromise: Future<Bool, Never>.Promise?
     @SyncAccess var loopInProgress: Bool = false
 
     var pumpManager: PumpManagerUI? {
@@ -82,11 +75,6 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
                 // Queue before delegate, so no delegate call lands on the default main queue
                 pumpManager.delegateQueue = processQueue
                 pumpManager.pumpManagerDelegate = self
-
-                // Re-apply the latest CGM-aligned heartbeat request to a freshly set pump
-                if let heartbeatRequest = lastPumpHeartbeatRequest {
-                    pumpManager.setBLEHeartbeatRequest(heartbeatRequest)
-                }
 
                 trioAlertManager?.register(responder: pumpManager, for: pumpManager.pluginIdentifier)
                 trioAlertManager?.register(soundVendor: pumpManager, for: pumpManager.pluginIdentifier)
@@ -197,15 +185,7 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
     /// can still arrive after deletion, and saving one would bring the pump back at the next launch.
     private weak var deletedPumpManager: AnyObject?
 
-    @SyncAccess private var lastPumpHeartbeatRequest: PumpHeartbeatRequest?
-    @SyncAccess private var cgmProvidesBLEHeartbeat = false
-    private var appActiveCancellable: AnyCancellable?
-
     var bluetoothManager: BluetoothStateManager { bluetoothProvider }
-
-    var hasBLEHeartbeat: Bool {
-        (pumpManager as? MockPumpManager) == nil
-    }
 
     let pumpDisplayState = CurrentValueSubject<PumpDisplayState?, Never>(nil)
     let pumpExpiresAtDate = CurrentValueSubject<Date?, Never>(nil)
@@ -218,17 +198,6 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
         removeLegacyReservoirFile()
         setupPumpManager()
         UIDevice.current.isBatteryMonitoringEnabled = true
-
-        // Refresh the pump's heartbeat schedule on foreground, matching Loop's didBecomeActive
-        appActiveCancellable = Foundation.NotificationCenter.default
-            .publisher(for: UIApplication.didBecomeActiveNotification)
-            .sink { [weak self] _ in
-                guard let self = self else { return }
-                self.updatePumpBLEHeartbeat(
-                    lastCGMReadingDate: self.glucoseStorage.lastGlucoseDate(),
-                    expectedCGMReadingInterval: self.lastPumpHeartbeatRequest?.expectedCGMReadingInterval
-                )
-            }
     }
 
     private func removeLegacyReservoirFile() { // FIXME: this can be removed in later releases
@@ -247,46 +216,36 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
         pumpManager?.createBolusProgressReporter(reportingOn: processQueue)
     }
 
-    func updateCGMHeartbeatCapability(providesBLEHeartbeat: Bool) {
-        cgmProvidesBLEHeartbeat = providesBLEHeartbeat
-        // A CGM with its own heartbeat relieves the pump; retract any standing request
-        if providesBLEHeartbeat {
-            lastPumpHeartbeatRequest = nil
-            pumpManager?.setBLEHeartbeatRequest(nil)
-        }
-    }
-
-    func updatePumpBLEHeartbeat(lastCGMReadingDate: Date?, expectedCGMReadingInterval: TimeInterval?) {
-        guard !cgmProvidesBLEHeartbeat else {
-            lastPumpHeartbeatRequest = nil
-            pumpManager?.setBLEHeartbeatRequest(nil)
-            return
-        }
-        // Tell the pump when the next CGM reading is due so it can align its BLE heartbeat (LoopKit#599)
-        let request = PumpHeartbeatRequest(
-            lastCGMReadingDate: lastCGMReadingDate,
-            expectedCGMReadingInterval: expectedCGMReadingInterval ?? .minutes(5)
-        )
-        lastPumpHeartbeatRequest = request
-        pumpManager?.setBLEHeartbeatRequest(request)
-    }
-
-    func heartbeat(date: Date) {
-        guard pumpUpdateCancellable == nil else {
-            debug(.pump, "Pump update skipped: one is already running")
-            return
-        }
-
-        guard !loopInProgress else {
-            debug(.pump, "Pump update skipped: loop is running")
-            return
-        }
-
-        func update(_: Future<Bool, Never>.Promise?) {}
-
-        processQueue.safeSync {
-            lastHeartBeatTime = date
-            updatePumpData()
+    /// Only a new frame from the explicitly started, foreground timing experiment
+    /// can claim a status read. The driver owns all its internal communication.
+    func heartbeat(date _: Date) {
+        processQueue.async { [weak self] in
+            guard let self, !self.loopInProgress else { return }
+            let runtime = TrioAdapt.BenchRuntime.shared
+            guard let ticket = runtime.request() else { return }
+            guard let pumpManager = self.pumpManager else {
+                runtime.reject(ticket, reason: .missingPump)
+                return
+            }
+            guard Self.eligibleForBench(pumpManager.status) else {
+                runtime.reject(ticket, reason: .unavailable)
+                return
+            }
+            guard self.pumpManager === pumpManager, runtime.awaiting(ticket) else { return }
+            pumpManager.ensureCurrentPumpData { [weak self, weak pumpManager] lastSync in
+                // A cached result can arrive inline. Other drivers finish on their own
+                // serial queue. Never synchronously ask the driver for status on that stack.
+                self?.processQueue.async { [weak self, weak pumpManager] in
+                    guard let self, let pumpManager, self.pumpManager === pumpManager,
+                          runtime.awaiting(ticket)
+                    else { return }
+                    let ready = runtime.confirm(
+                        ticket, endpoint: pumpManager is MockPumpManager ? .simulator : .device,
+                        synchronized: lastSync, reliable: Self.eligibleForBench(pumpManager.status)
+                    )
+                    if ready { self.recommendsLoop.send() }
+                }
+            }
         }
     }
 
@@ -299,43 +258,6 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
         case .active, .suspended: return true
         default: return false
         }
-    }
-
-    private func updatePumpData() {
-        guard let pumpManager = pumpManager else {
-            TrioAdapt.BenchRuntime.shared.stop(.missingPump)
-            debug(.pump, "Pump update skipped: no pump configured")
-            updateUpdateFinished(false)
-            return
-        }
-
-        debug(.pump, "Updating pump data")
-        processQueue.safeSync {
-            let ticket = TrioAdapt.BenchRuntime.shared.request()
-            pumpManager.ensureCurrentPumpData { [weak self, weak pumpManager] lastSync in
-                // A cached result can arrive inline. Other drivers finish on their own
-                // serial queue. Never synchronously ask the driver for status on that stack.
-                self?.processQueue.async { [weak self, weak pumpManager] in
-                    guard let self, let pumpManager, self.pumpManager === pumpManager else { return }
-                    if let ticket {
-                        TrioAdapt.BenchRuntime.shared.confirm(
-                            ticket, endpoint: pumpManager is MockPumpManager ? .simulator : .device,
-                            synchronized: lastSync, reliable: Self.eligibleForBench(pumpManager.status)
-                        )
-                    }
-                    self.updateUpdateFinished(true)
-                }
-            }
-        }
-    }
-
-    private func updateUpdateFinished(_ recommendsLoop: Bool) {
-        pumpUpdateCancellable = nil
-        pumpUpdatePromise = nil
-        if !recommendsLoop {
-            debug(.loop, "Requesting loop without fresh pump data")
-        }
-        self.recommendsLoop.send()
     }
 
     public func pumpManagerTypeByIdentifier(_ identifier: String) -> PumpManagerUI.Type? {
@@ -411,9 +333,8 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
         debug(.pump, "Pump BLE heartbeat fired")
     }
 
-    func pumpManagerMustProvideBLEHeartbeat(_: PumpManager) -> Bool {
-        !cgmProvidesBLEHeartbeat
-    }
+    /// The timing bench is intentionally foreground-only and never requests a standing wake-up.
+    func pumpManagerMustProvideBLEHeartbeat(_: PumpManager) -> Bool { false }
 
     /// Persists the pump's battery level for the home-screen battery pill.
     ///
@@ -654,12 +575,8 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
 
     func pumpManagerRecommendsLoop(_: PumpManager) {
         dispatchPrecondition(condition: .onQueue(processQueue))
-        debug(.pump, "Pump recommends loop")
-        guard let promise = pumpUpdatePromise else {
-            debug(.pump, "Loop recommendation ignored: no pump update pending")
-            return
-        }
-        promise(.success(true))
+        // A driver hint is not a response to a particular test frame.
+        debug(.pump, "Ignoring an unsolicited loop recommendation in the timing bench")
     }
 
     func startDateToFilterNewPumpEvents(for _: PumpManager) -> Date {
