@@ -202,3 +202,33 @@ Die [zweite Modellfamilie](../TA03/README.md) ergibt ein Gegenbeispiel
 bei anhaltendem Mehrbedarf. Trotz schneller Erkennung und höherer TIR
 steigt unter festem Profil die Zeit unter 70 um 0,430 Punkte. Auch mit
 der täglichen Prüfregel nehmen beide niedrigen Bereiche zu.
+
+## Zwei andere Regeln zum täglichen Nachstellen
+
+Die Schwellen der **simulierten Prüfung** beeinflussen die
+mögliche Einsparung. Bei großzügigerer Auslegung und dauerhaftem
+Anstieg ändert selbst Trio kein einziges Profil. Unter dieser
+Annahme kann der erste Entwurf keine Änderung einsparen.
+
+| Änderung | Tagesregel | Änderungen erster Entwurf / Trio | Δ Zielzeit | Δ unter 70 | Δ unter 54 |
+|---|---|---:|---:|---:|---:|
+| Anstieg | strenger | 4 / 7 | +0,966 | −0,033 | 0 |
+| Rückgang | strenger | 6 / 9 | −0,148 | −0,326 | −0,007 |
+| Anstieg | großzügiger | 0 / 0 | +1,002 | −0,036 | 0 |
+| Rückgang | großzügiger | 0 / 4 | −0,123 | −0,470 | −0,025 |
+
+Differenzen in Prozentpunkten über je 16 Paare aus denselben
+acht Profilen mit zwei eigenen Reizfolgen. Die Intervalle der
+Änderungsdifferenzen schließen überall Gleichstand ein. Beim
+Rückgang unter der großzügigeren Regel stammen die vier
+eingesparten Änderungen aus den zwei Durchläufen **desselben**
+Profils. Zugleich sinkt die Zielzeit beim Rückgang in beiden
+Regeln. Dies bestätigt die Einschränkung der Hauptgruppe unter
+anderen Prüfbedingungen. Auch die spätere Kombination verfehlt
+beim Rückgang das Zielzeitkriterium mit −0,311 bzw. −0,409 Punkten.
+
+Nur die externe Tagesregel wurde geändert. Die beiden Startwerte
+6101 und 6102 sind nicht die vier Startwerte der Hauptgruppe.
+[Erster Entwurf](settings-vs-trio.csv) ·
+[Kombination](settings-combined-vs-trio.csv) ·
+[Versuchsreihen](../TA01/README.md)

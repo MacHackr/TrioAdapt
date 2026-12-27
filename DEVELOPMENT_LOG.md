@@ -5559,3 +5559,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:37 · 500 · Bei 401–404 verschwindet der Unterschied am Ende im gemeinsam erreichbaren Bereich
 
 - 64 Originalsignale in den vorgesehenen 480 Verläufen der verschiedenen Regler geprüft. Zwei Anstiegsfälle und ein Abfall sind relativ zur Vortagslage für Trio ausgeschlossen. Auf der gemeinsamen Teilmenge sind es nach sechs Tagen 5/5 und 7/7 Treffer.
+
+## 2026-12-27 17:38 · 501 · Zwei andere Regeln zum täglichen Nachstellen
+
+- 212 gepaarte Kennzahlen je Verfahren. Bei strenger Regel zählt der erste Entwurf 4/7 und 6/9, bei großzügiger 0/0 und 0/4. Die letztere Ersparnis betrifft nur ein Profil. In beiden Richtungen der Tagesregel sinkt bei dauerhaftem Minderbedarf die Zielzeit für beide untersuchten Entwürfe. Keine Änderung der Hauptkriterien.
