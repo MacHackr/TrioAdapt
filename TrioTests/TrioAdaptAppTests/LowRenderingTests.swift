@@ -8,12 +8,21 @@ import UIKit
         let trial = TrioAdapt.Replay(subject: 3, seed: 5101, scenario: .gap)
         let result = try trial.run(.adapt)
         let model = try #require(result.modelZones)
+        let other = try trial.run(.ablation)
+        let agreement = try #require(TrioAdapt.ClockAgreement(result, other, signal: .sensor, area: .target))
+        #expect(agreement.minutes(.missing) == 1440)
+        #expect(agreement.observed == 7200)
         let index = try #require(result.cgm.firstIndex(where: { $0 == nil }))
         for level in TrioAdapt.LowSpans.Threshold.allCases {
             let comparison = try #require(TrioAdapt.ZoneOverlap(cgm: result.cgm, model: model, threshold: level))
             #expect(comparison.missingMinutes == 1440)
             for width in [320, 393] {
                 let view = AdaptCard {
+                    AdaptClockDetail(
+                        report: agreement, primaryTitle: "TrioAdapt", otherName: "Ohne Lernen",
+                        index: index, startMinute: trial.startMinute,
+                        jump: { _ in Issue.record("Rendering cannot navigate to another period") }
+                    )
                     AdaptOverlap(
                         name: "TrioAdapt", report: comparison, index: index, startMinute: trial.startMinute,
                         jump: { _ in Issue.record("Rendering cannot change the active time") }

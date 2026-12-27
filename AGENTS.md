@@ -497,3 +497,11 @@ If access fails, preserve the commit locally and report the failure.
   Before replaying alternatives, verify both original control runs.
   Complete all 81 rules including temporary and stable demand. Keep
   a record of every extra full simulation and the original bounds.
+
+## App checks for the time overlap
+
+- The optimized LowArchiveTests recompute the selected experiment.
+  After all TA-24 archives have been committed, use
+  `TRIOADAPT_COMPLETE_LOWS=1` for all 1,016 paired comparisons,
+  spanning two signals, seven windows and three areas. Keep
+  post-trial model plasma separate from the live pathway.

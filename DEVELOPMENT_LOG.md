@@ -5412,3 +5412,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Auswertung vergleicht Sensor oder Modellplasma zweier fertiger Verläufe in drei Bereichen je Tag und über sechs Tage. Die Einteilung unterscheidet beide, nur einen, keinen und gemeinsame Ausfälle. Einseitige Lücken und ungültige Auswahl werden abgewiesen. Sprünge bleiben im gewählten Zeitraum.
 - Vier Swift-Tests im separaten Linux-Aufbau bestanden, einschließlich chronologischer Grenzen und des sechstägigen Beispiels mit Messlücke. Archivprüfer gegen das portable Modul typgeprüft. Er berechnet die experimentelle Seite neu und vergleicht bis zu 42 Einteilungen je Versuch mit den TA‑24-Tabellen. Vollständiger optimierter Lauf folgt nach den noch offenen Referenzgruppen.
 - Die Quellprüfung untersagt den Zugriff der Gerätestrecke auf diese Auswertung und die neue Gegenrechnung bei konstantem Bedarf.
+
+## 2026-12-27 16:32 · 470 · iPhone · Gleichzeitige Bereiche im Zeitdiagramm
+
+- Die bestehende Detailansicht unter dem Zeitdiagramm kann per Bereich, Sensor oder Modellplasma und aktuellem Tag umgeschaltet werden. Pfeile setzen den gemeinsamen Zeitzeiger auf den nächsten Abschnitt. Die Anleitung beschreibt den nachrechenbaren Wechsel von −25 auf +130 Minuten unter 70 mg/dl bei 202/9101.
+- Apple-Darstellungstest um den Vergleich und Sprung erweitert. Swift-Syntaxprüfung der neuen Ansicht und 48 Unterstützungstests unter Linux bestanden. Kein Xcode- oder Gerätelauf. Die Darstellung auf kleinen Bildschirmen bleibt am Apple-Ziel zu prüfen.

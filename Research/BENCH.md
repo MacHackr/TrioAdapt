@@ -545,6 +545,37 @@ darauf hin. Eine falsche Zuordnung verwirft den Archivvergleich.
 Das Gerätelabor und der Regler erhalten keinen Zugriff auf diese
 Auswertung. [Projektion und Gegenprüfung](Study/EXPOSURE.md).
 
+### Zur selben Zeit im Bereich?
+
+Im Beispiel **Sensor und Modellplasma** lässt sich auch der
+[Zeitvergleich zwischen den beiden Reglern](Study/CLOCK_OVERLAP.md)
+öffnen. **Niedrige Werte · 6 Tage** vergleicht Sensor und Modell
+innerhalb eines Verfahrens. **Zur selben Zeit im Bereich?** vergleicht
+die beiden Verfahren anhand einer gemeinsamen Messgröße.
+
+1. **Nur Tag …** ausgeschaltet lassen. **Sensor** und **Unter 70**
+   zeigen 145 gemeinsame Minuten. Weitere 70 Minuten liegen nur
+   bei der Kombination und 95 nur bei Trio unter 70 mg/dl. Das
+   ergibt 165 Minuten Unterschied im zeitlichen Verlauf und
+   insgesamt 25 niedrige Minuten weniger bei der Kombination.
+2. Auf **Modellplasma** umschalten. Jetzt sind es 125 gemeinsame
+   Minuten, 150 nur bei der Kombination und 20 nur bei Trio. Die
+   Differenz beträgt damit **+130 Minuten**. Die beiden parallelen
+   Simulationen besitzen je einen eigenen Modellzustand.
+3. Mit dem Pfeil neben der Zeile zum nächsten Beginn dieses
+   Zustands springen. **Nur Tag …** begrenzt Zähler und Sprünge
+   auf den gerade angezeigten Modelltag. Im Zielbereich zählen
+   beide Randwerte mit. Für die zwei unteren Grenzen zählen nur
+   Werte strikt darunter. Eine gemeinsame Lücke bleibt als
+   fehlende Zeit ausgewiesen. Für Zeitreihen mit verschiedenen
+   Ausfällen wird keine Differenz geschätzt.
+
+Der Archivtest rechnet die experimentelle Seite mit der in der
+Gruppe festgelegten Methode neu. Pro Versuch vergleicht er zwei
+Signale in drei Bereichen über sieben Zeitfenster mit den
+[unabhängig erzeugten Minutenwerten](Results/TA24/README.md).
+Die App benötigt dafür auf dem Gerät keine Forschungstabellen.
+
 ## Zwei Modellfamilien und fünf Profilgruppen im selben Tab
 
 Die Modellauswahl beschränkt die Aufrufe auf die zur Gruppe passenden
