@@ -20,9 +20,13 @@ const labelFor = {
 };
 const scenarios = ["up", "down", "pulseUp", "pulseDown", "stable"];
 const pageState = new URLSearchParams(location.search);
+const hasPageAddress = ["http:","https:","file:"].includes(location.protocol);
 const choose = (key, valid, fallback) => valid.includes(pageState.get(key)) ? pageState.get(key) : fallback;
 function storeState(values) {
   Object.entries(values).forEach(([key, value]) => pageState.set(key, value));
+  // Embedded HTML can have a fixed base URI. Changing its search component
+  // would turn an in-page link into a navigation away from the document.
+  if (!hasPageAddress) return;
   const next = new URL(location.href);
   next.search = pageState.toString();
   try { history.replaceState(null, "", next); } catch { /* Local previews can disable the history API. */ }

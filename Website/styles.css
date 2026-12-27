@@ -641,3 +641,31 @@ footer .brand svg { width: 32px; height: 31px }
   .assign-row div { gap: 7px }
   #boundPolicies button { padding-inline: 7px; font-size: 13px }
 }
+
+/* Reading position and navigation on long screens */
+@media (min-height: 351px) {
+  html { scroll-padding-top: 64px }
+}
+.chapters { position: fixed; inset: 0 0 auto; z-index: 8; background: var(--night); color: white; box-shadow: 0 5px 15px #04282214 }
+.chapters .frame { display: flex; align-items: center; justify-content: space-between; gap: 25px; height: 56px }
+.chapters .brand { font-size: 19px; gap: 9px }
+.chapters .brand svg { width: 28px; height: 24px }
+.chapters > i { display: block; position: absolute; inset: auto 0 0; height: 2px; background: var(--mint); transform-origin: left center }
+#chapterLinks { display: flex; align-items: center; gap: clamp(18px,2.1vw,36px); font-size: 15px; line-height: 1.15; font-weight: 525 }
+#chapterLinks a { display: flex; align-items: center; min-height: 44px }
+#chapterLinks a[aria-current] { color: var(--mint); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px }
+.chapter-up { margin-right: -10px; width: 44px; height: 44px; display: grid; place-items: center }
+.chapter-up .ico { transform: rotate(180deg); width: 22px; height: 22px }
+#chapterChoice { display: none; min-height: 44px; border: 0; background-color: var(--night); color: var(--mint); padding: 3px 4px; font-size: 16px; font-weight: 570; border-radius: 0 }
+#chapterChoice option { color: white }
+@media (max-width: 930px) {
+  #chapterLinks { display: none }
+  #chapterChoice { display: block; margin-left: auto }
+  .chapters .frame { gap: 18px; height: 52px }
+}
+@media (max-width: 380px) {
+  .chapters .frame { gap: 7px }
+  .chapters .brand { font-size: 16px; gap: 6px }
+  .chapters .brand svg { width: 22px }
+  #chapterChoice { padding-inline: 1px }
+}

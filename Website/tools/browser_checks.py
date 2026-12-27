@@ -235,6 +235,22 @@ def outputs(page):
         rendered(page)
         check(totals()[1] == "−25 min" and slider.input_value() == current, "deep link")
         check(page.locator('[data-scenario="stable"]').get_attribute("aria-pressed") == "true", "independent selections")
+    else:
+        check(page.url == "about:blank" and "keine eigene Adresse" in content("#copyStatus"),
+              "embedded content cannot create a usable URL", page.url)
+    page.evaluate("document.querySelector('#befund').scrollIntoView()")
+    rendered(page)
+    for section in ("befund","aufwand","verlauf","varianten","pruefstand","kontrolle","lernen"):
+        page.locator('#chapterLinks a[href="#' + section + '"]').click()
+        rendered(page)
+        active = page.locator('#chapterLinks [aria-current="location"]').get_attribute("href")
+        y = page.locator("#" + section).bounding_box()["y"]
+        expected = page.locator("#" + section).evaluate("""e =>
+            parseFloat(getComputedStyle(e).scrollMarginTop) +
+            parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)""")
+        bar = page.locator("#chapters").bounding_box()
+        check(active == "#" + section and bar and bar["height"] <= y and abs(y-expected) < 1,
+              "chapter", section, active, y, expected)
     print("Interactive controls, timing, intervals, CSV and race checks passed", flush=True)
 
 
@@ -244,7 +260,7 @@ def mobile(page):
     page.keyboard.press("Escape")
     check(not page.locator("#nav").is_visible(), "dismiss menu")
     page.locator("#navBtn").tap()
-    page.locator('nav a[href="#verlauf"]').tap()
+    page.locator('#nav a[href="#verlauf"]').tap()
     check(not page.locator("#nav").is_visible(), "menu link")
     page.locator('[data-preset="1"]').tap()
     rendered(page)
@@ -255,6 +271,16 @@ def mobile(page):
     page.touchscreen.tap(box["x"]+box["width"]*.26, box["y"]+box["height"]*.6)
     tick = int(page.locator("#trialTick").input_value())
     check(330 < tick < 390, "touch time", tick)
+    for width in (320,375,910):
+        page.set_viewport_size(dict(width=width,height=864))
+        page.locator("#chapterChoice").select_option("#varianten")
+        rendered(page)
+        check(page.locator("#chapterChoice").input_value() == "#varianten" and
+              page.locator("#varianten").bounding_box()["y"] >= 52, "select section", width)
+        check(page.evaluate("document.documentElement.scrollWidth === innerWidth"), "compact navigation", width)
+        page.locator("#chapterChoice").select_option("#verlauf")
+        rendered(page)
+    page.set_viewport_size(dict(width=375,height=864))
     print("Touch navigation and chart", tick, flush=True)
 
 

@@ -22,11 +22,16 @@ python3 -B Website/tools/standalone.py --verify
 
 Die Ausgabe liegt unter `Research/.build/website/TrioAdapt.html`. Ein
 eigener Zielpfad außerhalb von `Website` ist über `--output` möglich.
-Das Archiv selbst bleibt versioniert im Entwicklungszweig. Der
+Die [öffnungsfähige Ausgabe](../TrioAdapt.html) im Stamm des
+Entwicklungszweigs wird mit `--output TrioAdapt.html` erzeugt und
+mit `--output TrioAdapt.html --verify` geprüft. Der
 [Generator](tools/standalone.py) kontrolliert, dass die Seite alle
 lokalen Skripte und Schriften einbettet. Internet wird erst beim
 bewussten Öffnen einer verlinkten GitHub-Quelle benötigt. Eine bei
 lokaler Nutzung kopierte Adresse bezieht sich auf den lokalen Dateipfad.
+In einem eingebetteten Dokument ohne eigene Adresse bleibt die Auswahl
+nur für die laufende Sitzung gespeichert. Seine Abschnittslinks und
+sein CSV-Export funktionieren auch dann.
 
 ## Verbindliche Zuordnung
 

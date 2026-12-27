@@ -5859,3 +5859,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - In AGENTS.md und dem Studienhandbuch auf die neue Wiederaufnahmeanleitung verwiesen. Historischer 24-Stunden-Stand mit 1.369/1.856 veröffentlichten Verläufen, 81 Sensorpaketen und 845 App-Projektionen anhand des gesicherten Commitstands überprüft. Die aktuellen Zähler werden weiterhin aus den Dateien gelesen.
 - Die Anleitung unterscheidet laufende Sitzungen, fortsetzbare Messordner und Neuaufbau aus einer reinen Arbeitskopie. Direkte Originalrechnungen, gemeinsame Anfangsverläufe und fertige Einzelarchive haben unterschiedliche Prüfwege.
 - Alle 60 Unterstützungstests bestehen. Geprüft wurden außerdem die Befehlsgrenzen der App, die Produkttrennung und 1.481 interne Verweise.
+
+## 2026-12-27 20:27 · 557 · Website · Abschnittswechsel und eingebettete Einzeldatei
+
+- Für sieben Abschnitte gibt es auf langen Berichtsseiten eine kompakte Navigation mit Lesefortschritt. Auf schmalen Geräten ersetzt eine Auswahlliste die sieben nebeneinander liegenden Links. Direkte Ziele bleiben sichtbar und werden nicht von der Leiste verdeckt.
+- Die Prüfung des eingebetteten HTML-Dokuments zeigte einen Verlust der ganzen Seite, wenn sich zuvor der Suchteil seiner internen Adresse geändert hatte. Reproduziert und behoben. Eingebettete Ansichten ohne eigene Adresse ändern die URL nicht mehr und melden die Einschränkung beim Kopieren.
+- 28 Daten- und Einbettungstests bestanden. In Chromium sind mobile Navigation bis 320 Pixel, alle sieben Abschnittswechsel, Kontrollen, URL-Wiederherstellung über HTTP und die isolierte Einzeldatei einschließlich beider automatischer Barrierefreiheitstests geprüft. HTML im Stamm bytegenau neu erzeugt.

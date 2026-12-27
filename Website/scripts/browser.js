@@ -192,6 +192,10 @@
   $("#copyTrial").addEventListener("click",async () => {
     if (!loaded) return;
     save();
+    if (!hasPageAddress) {
+      $("#copyStatus").textContent = "Diese Ansicht hat keine eigene Adresse. Der CSV-Export bleibt verfügbar.";
+      return;
+    }
     const url = new URL(location.href);
     url.hash = "verlauf";
     url.search = pageState.toString();

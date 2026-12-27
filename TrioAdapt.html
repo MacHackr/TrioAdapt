@@ -652,6 +652,34 @@ footer .brand svg { width: 32px; height: 31px }
   #boundPolicies button { padding-inline: 7px; font-size: 13px }
 }
 
+/* Reading position and navigation on long screens */
+@media (min-height: 351px) {
+  html { scroll-padding-top: 64px }
+}
+.chapters { position: fixed; inset: 0 0 auto; z-index: 8; background: var(--night); color: white; box-shadow: 0 5px 15px #04282214 }
+.chapters .frame { display: flex; align-items: center; justify-content: space-between; gap: 25px; height: 56px }
+.chapters .brand { font-size: 19px; gap: 9px }
+.chapters .brand svg { width: 28px; height: 24px }
+.chapters > i { display: block; position: absolute; inset: auto 0 0; height: 2px; background: var(--mint); transform-origin: left center }
+#chapterLinks { display: flex; align-items: center; gap: clamp(18px,2.1vw,36px); font-size: 15px; line-height: 1.15; font-weight: 525 }
+#chapterLinks a { display: flex; align-items: center; min-height: 44px }
+#chapterLinks a[aria-current] { color: var(--mint); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px }
+.chapter-up { margin-right: -10px; width: 44px; height: 44px; display: grid; place-items: center }
+.chapter-up .ico { transform: rotate(180deg); width: 22px; height: 22px }
+#chapterChoice { display: none; min-height: 44px; border: 0; background-color: var(--night); color: var(--mint); padding: 3px 4px; font-size: 16px; font-weight: 570; border-radius: 0 }
+#chapterChoice option { color: white }
+@media (max-width: 930px) {
+  #chapterLinks { display: none }
+  #chapterChoice { display: block; margin-left: auto }
+  .chapters .frame { gap: 18px; height: 52px }
+}
+@media (max-width: 380px) {
+  .chapters .frame { gap: 7px }
+  .chapters .brand { font-size: 16px; gap: 6px }
+  .chapters .brand svg { width: 22px }
+  #chapterChoice { padding-inline: 1px }
+}
+
 </style>
 </head>
 <body>
@@ -717,6 +745,23 @@ footer .brand svg { width: 32px; height: 31px }
     </section>
     <aside class="frame status"><span><svg class="ico" aria-hidden="true"><use href="#info"/></svg> Ausschließlich Simulation · keine klinische Validierung</span><span>Trio v1.1.0 als Referenz</span></aside>
   </div>
+  <nav class="chapters" id="chapters" aria-label="Abschnitte der Studie" hidden>
+    <div class="frame">
+      <a class="brand" href="#start" aria-label="TrioAdapt – Seitenanfang"><svg aria-hidden="true"><use href="#crest"></use></svg>TrioAdapt</a>
+      <div id="chapterLinks">
+        <a href="#befund">Ergebnis</a>
+        <a href="#verlauf">Verläufe</a>
+        <a href="#lernen">Lernen</a>
+        <a href="#kontrolle">Kontrolle</a>
+        <a href="#aufwand">Aufwand</a>
+        <a href="#varianten">Varianten</a>
+        <a href="#pruefstand">Prüfstand</a>
+      </div>
+      <select id="chapterChoice" aria-label="Zum Abschnitt"></select>
+      <a href="#start" class="chapter-up" aria-label="Zum Seitenanfang"><svg class="ico" aria-hidden="true"><use href="#down"></use></svg></a>
+    </div>
+    <i aria-hidden="true"></i>
+  </nav>
   <main id="content">
     <noscript><p class="frame">Für die interaktiven Vergleiche wird JavaScript benötigt. Die Hauptfrage blieb offen. Weniger Änderungen gingen bei sinkendem Bedarf mit weniger Zeit im Ziel einher. <a href="https://github.com/MacHackr/TrioAdapt/blob/experimental/development/Research/Results/Analysis/README.md">Vollständiger Bericht</a></p></noscript>
     <section class="frame section" id="befund" aria-labelledby="resultHeading">
@@ -993,9 +1038,13 @@ const labelFor = {
 };
 const scenarios = ["up", "down", "pulseUp", "pulseDown", "stable"];
 const pageState = new URLSearchParams(location.search);
+const hasPageAddress = ["http:","https:","file:"].includes(location.protocol);
 const choose = (key, valid, fallback) => valid.includes(pageState.get(key)) ? pageState.get(key) : fallback;
 function storeState(values) {
   Object.entries(values).forEach(([key, value]) => pageState.set(key, value));
+  // Embedded HTML can have a fixed base URI. Changing its search component
+  // would turn an in-page link into a navigation away from the document.
+  if (!hasPageAddress) return;
   const next = new URL(location.href);
   next.search = pageState.toString();
   try { history.replaceState(null, "", next); } catch { /* Local previews can disable the history API. */ }
@@ -1611,6 +1660,10 @@ function trialPlot(pair, day, view, minute, learner, tick) {
   $("#copyTrial").addEventListener("click",async () => {
     if (!loaded) return;
     save();
+    if (!hasPageAddress) {
+      $("#copyStatus").textContent = "Diese Ansicht hat keine eigene Adresse. Der CSV-Export bleibt verfügbar.";
+      return;
+    }
     const url = new URL(location.href);
     url.hash = "verlauf";
     url.search = pageState.toString();
@@ -2014,6 +2067,61 @@ window.profileAssignments = {"primary":{"bounds":{"down-fixed":[225,-710,35,25,-
   }
   selectGroup($("#phoneControls"),"panel",name,next=>{ render(next); storeState({bereich:next}); });
   render(name);
+})();
+
+</script>
+  <script data-source="scripts/chapters.js">
+"use strict";
+
+(function chapters() {
+  const bar = $("#chapters");
+  const links = $$("#chapterLinks a");
+  const picker = $("#chapterChoice");
+  const sections = links.map(link => $(link.hash));
+  const progress = $("#chapters > i");
+  const root = document.documentElement;
+  for (const link of links) picker.add(new Option(link.textContent, link.hash));
+  let pending = false;
+  function refresh() {
+    pending = false;
+    const top = sections[0].getBoundingClientRect().top;
+    const visible = top <= 68 && window.innerHeight > 350;
+    bar.hidden = !visible;
+    if (!visible) return;
+    const end = Math.max(1,root.scrollHeight - window.innerHeight);
+    const start = scrollY + top - 68;
+    const fraction = Math.min(1,Math.max(0,(scrollY-start)/Math.max(1,end-start)));
+    progress.style.transform = "scaleX(" + fraction + ")";
+    let index = 0;
+    for (let i=1; i<sections.length; ++i) {
+      if (sections[i].getBoundingClientRect().top <= 114) index = i;
+    }
+    if (end-scrollY < 2) index = sections.length-1;
+    links.forEach((link,i) => {
+      if (i === index) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
+    if (picker.value !== links[index].hash) picker.value = links[index].hash;
+  }
+  function schedule() {
+    if (!pending) {
+      pending = true;
+      requestAnimationFrame(refresh);
+    }
+  }
+  picker.addEventListener("change", () => {
+    const target = sections[links.findIndex(link => link.hash === picker.value)];
+    if (target) {
+      if (location.hash === picker.value) target.scrollIntoView();
+      else location.hash = picker.value;
+    }
+  });
+  window.addEventListener("scroll", schedule, {passive:true});
+  window.addEventListener("resize",schedule);
+  const observer = new ResizeObserver(schedule);
+  observer.observe($("#content"));
+  observer.observe($("#start"));
+  refresh();
 })();
 
 </script>

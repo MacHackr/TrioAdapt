@@ -72,6 +72,23 @@
     </section>
     <aside class="frame status"><span><svg class="ico" aria-hidden="true"><use href="#info"/></svg> Ausschließlich Simulation · keine klinische Validierung</span><span>Trio v1.1.0 als Referenz</span></aside>
   </div>
+  <nav class="chapters" id="chapters" aria-label="Abschnitte der Studie" hidden>
+    <div class="frame">
+      <a class="brand" href="#start" aria-label="TrioAdapt – Seitenanfang"><svg aria-hidden="true"><use href="#crest"></use></svg>TrioAdapt</a>
+      <div id="chapterLinks">
+        <a href="#befund">Ergebnis</a>
+        <a href="#verlauf">Verläufe</a>
+        <a href="#lernen">Lernen</a>
+        <a href="#kontrolle">Kontrolle</a>
+        <a href="#aufwand">Aufwand</a>
+        <a href="#varianten">Varianten</a>
+        <a href="#pruefstand">Prüfstand</a>
+      </div>
+      <select id="chapterChoice" aria-label="Zum Abschnitt"></select>
+      <a href="#start" class="chapter-up" aria-label="Zum Seitenanfang"><svg class="ico" aria-hidden="true"><use href="#down"></use></svg></a>
+    </div>
+    <i aria-hidden="true"></i>
+  </nav>
   <main id="content">
     <noscript><p class="frame">Für die interaktiven Vergleiche wird JavaScript benötigt. Die Hauptfrage blieb offen. Weniger Änderungen gingen bei sinkendem Bedarf mit weniger Zeit im Ziel einher. <a href="https://github.com/MacHackr/TrioAdapt/blob/experimental/development/Research/Results/Analysis/README.md">Vollständiger Bericht</a></p></noscript>
     <section class="frame section" id="befund" aria-labelledby="resultHeading">
@@ -338,5 +355,6 @@
   <script src="data/assignments.js"></script>
   <script src="scripts/assignments.js"></script>
   <script src="scripts/tour.js"></script>
+  <script src="scripts/chapters.js"></script>
 </body>
 </html>
