@@ -4858,3 +4858,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Je Horizont ein Ringspeicher, je Kontext getrennte Zähler und drei ganzzahlige Verschiebungen. Jeder abgeschlossene Eintrag prüft Rekursion und Schranke. Überkreuzte Prognosen gehen in die Verluste ein. Bei Unterbrechungen bleiben die Summen und die Anzahl offener, verworfener und gewerteter Prognosen erhalten.
 - Fünf neue Swift-Prüfungen typgeprüft. Ein optimierter separater Lauf der Rechenschicht prüfte 479.580 verzögerte Bewertungen mit wechselnden Extremwerten. Höchste beobachtete Beträge 1.912 und 2.074 bei Grenzen 1.922 und 2.084. Weitere 256 synthetische Signalfolgen mit Lücken und Neustarts umfassten insgesamt 964.360 ausgegebene Prognosen. Vollständiger Paketlauf folgt mit der virtuellen Regel.
+
+## 2026-12-27 12:04 · 365 · TA‑22 · Begrenzte virtuelle Suche hinter der gesperrten Grundplanung
+
+- Die beiden Varianten verwenden je eine eigene unveränderte Grundplanung, denselben Verzögerungsspeicher für bereits eingegangene Quittungen und dieselben Suchgrenzen. Schutz, Wartezustand, fehlende oder ausgesetzte Aktion, zu kurze Vorgeschichte und ungeordnete Grenzen bleiben unangetastet. Unstetige Studienuhr oder fehlende Quittung brechen den Versuch ab.
+- Vier Swift-Prüfungen typgeprüft. Ein optimierter separater Test mit vorgeschriebenen Sinusfolgen, Unterbrechungen und Profilwechseln verglich 46.080 Entscheidungen mit einem separat laufenden Grundregler bei denselben Eingängen. Alle Zustände, Faktoren und Unsicherheiten blieben unverändert, alle 21.656 veränderten virtuellen Vorschläge innerhalb der vorab festgelegten Grenzen. Keine Prüfung von Wirksamkeit oder realer Hardware.
