@@ -59,3 +59,51 @@ Die Prüfung bezieht sich nur auf die gespeicherten Ansichten. Der
 bleibt eine eigene Prüfung. Weder iOS-Integration und Laufzeit auf
 einem iPhone noch gleiches Verhalten auf anderen Plattformen lassen
 sich damit belegen.
+
+## Die Neuberechnung ausführen
+
+Benötigt werden die vollständige Git-Historie mit den beiden genannten
+Ständen, ein geeigneter Swift-6.2-Werkzeugsatz und Python 3.12. Aus dem
+Projektstamm mit einem frischen, nicht eingecheckten Arbeitsverzeichnis
+beginnen. Ein alter Arbeitsstand wird nicht überschrieben.
+
+```bash
+python3 Research/Support/build_phone_module.py
+python3 Research/Support/build_phone_module.py --check
+python3 Research/Support/phone_replay.py link
+python3 Research/Support/phone_replay.py produce
+python3 Research/Support/phone_replay.py audit
+```
+
+Der [Modulbau](Support/build_phone_module.py) entpackt die beiden
+festgelegten Git-Stände temporär, prüft die ursprünglichen 73
+Quellen und benutzt dieselbe Swift-Konfiguration wie die unabhängige
+[Typprüfung](Support/check_shared_target.py), zusätzlich mit `-O`.
+Die Ausgaben stehen in `Research/.build/phone-replay`. Mit
+`--work` kann bei allen Befehlen derselbe andere Ordner angegeben
+werden. `link` verbindet die Objektdateien mit einem kleinen
+[Swift-Einstieg](Support/ReplayHarness/Reference.swift.in).
+
+Der Schritt `produce` kann mit `--plans validation` auf die lokale
+Neuberechnung eines Falls beschränkt werden. Ein erneuter Aufruf ohne
+Auswahl vervollständigt denselben Bestand. Das Programm des jeweiligen
+Einzellaufs startet in einem leeren Arbeitsordner. Der äußere
+[Prüfer](Support/phone_replay.py) sichert seine Ausgabe im Unterordner
+`fresh`, **bevor** er die Sensorprojektion öffnet. Ein Fehler bleibt
+sichtbar. Ein Wechsel der ausführbaren Datei erfordert eine neue
+Messreihe. Die reine Rechenzeit kann die Länge einer interaktiven
+Sitzung deutlich übersteigen.
+
+Der Schritt `audit` benötigt alle sieben lokalen Ausgaben und die
+zugehörigen Sensor- und Plasmapakete. Er prüft die Zahlen unabhängig
+mit Python und mit der Swift-Ansicht `ReferenceDisplay`. Nur für die
+erstmalige Veröffentlichung ist `audit --publish` vorgesehen.
+Existierende abweichende Belege werden abgewiesen. Das betrifft
+auch die Prüfsumme einer auf einer anderen Maschine neu gebauten
+ausführbaren Datei. Für eigene Prüfungen genügt `audit` ohne
+Veröffentlichung.
+
+Nach Veröffentlichung prüft
+`python3 Research/Support/phone_replay.py check` die gespeicherten
+Fälle und ihren Abgleich mit den App-Ressourcen allein mit Python.
+Dieser Schritt wiederholt keine Swift-Berechnung.

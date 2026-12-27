@@ -82,6 +82,8 @@ Für den Vergleich mit einem komplett neu berechneten Original im
 Einzelfall **Trio lokal berechnen** auswählen. Die App während
 der Berechnung im Vordergrund lassen. Den Vergleich abbrechen,
 wenn ein Ergebnis oder eine Archivprüfung abweicht. Die
+[sieben Neuberechnungen aus dem App-Code](PHONE_REPLAY.md)
+zeigen, wie sich dieser Vergleich separat prüfen lässt. Die
 [Abnahmestufen für isolierte Geräte](DEVICE_MATRIX.md#abnahmefolge-ohne-abgabebefehle)
 folgen erst nach den lokalen Kontrollen.
 

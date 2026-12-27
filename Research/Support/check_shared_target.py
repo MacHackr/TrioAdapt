@@ -19,16 +19,16 @@ def command(*args):
     subprocess.run([str(x) for x in args], cwd=ROOT, check=True)
 
 
-def check(directory, route=False):
+def compile_module(directory, *, emit_objects, optimized=False, root=ROOT):
     objects = []
 
     def build(name):
-        if not route:
+        if not emit_objects:
             return []
         objects.append(directory / f"{name}.o")
         return ["-emit-object", "-o", objects[-1]]
 
-    shared = sources(ROOT / "AlgorithmPackage")
+    shared = sources(root / "AlgorithmPackage")
     logger_path = shared.pop("APS/OpenAPSSwift/AlgorithmLoggingShim.swift")
     logger = logger_path.read_text()
     if logger.count("#if TRIO_ALGORITHM_PACKAGE") != 1 or logger.count("#endif") != 1:
@@ -38,19 +38,26 @@ def check(directory, route=False):
     shim = directory / "Logger.swift"
     shim.write_text(logger.replace("#if TRIO_ALGORITHM_PACKAGE", "").replace("#endif", ""))
     args = ["swiftc", "-swift-version", "5", "-I", directory, "-parse-as-library", "-whole-module-optimization"]
+    if optimized:
+        args.append("-O")
     if platform.system() == "Linux":
         for name in ("CoreGraphics", "LinuxLocalization"):
             command("swiftc", "-parse-as-library", "-emit-module", *build(name), "-module-name", name,
-                    "-emit-module-path", directory / f"{name}.swiftmodule", SUPPORT / f"{name}.swift")
+                    "-emit-module-path", directory / f"{name}.swiftmodule", root / "Research/Support" / f"{name}.swift")
         args += ["-Xfrontend", "-import-module", "-Xfrontend", "LinuxLocalization"]
     elif platform.system() == "Darwin":
         arch = platform.machine()
         args += ["-target", f"{arch}-apple-macosx14.0"]
     else:
         raise ValueError("This check supports only Linux and macOS")
-    tests = sorted((ROOT / "TrioTests/TrioAdaptTests").rglob("*.swift"))
     command(*args, "-emit-module", *build("Trio"), "-enable-testing", "-module-name", "Trio",
             "-emit-module-path", directory / "Trio.swiftmodule", shim, *shared.values())
+    return args, objects, len(shared)
+
+
+def check(directory, route=False):
+    args, objects, count = compile_module(directory, emit_objects=route)
+    tests = sorted((ROOT / "TrioTests/TrioAdaptTests").rglob("*.swift"))
     if route:
         from check_bench_pipeline import fixture
         path = directory / "Route.swift"
@@ -58,7 +65,7 @@ def check(directory, route=False):
         command(*args, path, *objects, "-o", directory / "route")
         command(directory / "route")
     command(*args, "-typecheck", "-module-name", "TrioAdaptTests", *tests)
-    print(f"Type-checked {len(shared)} shared files and {len(tests)} portable test files without the package-only flag.")
+    print(f"Type-checked {count} shared files and {len(tests)} portable test files without the package-only flag.")
     print("Logging shim in use. This check is not an iOS SDK build.")
 
 

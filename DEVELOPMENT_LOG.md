@@ -5494,3 +5494,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die sieben Einzelfälle und ihre Prüfziele stehen vor Implementierung und Ausführung der Gegenprobe fest. Alle gewählten Sensorpakete und Fallschlüssel wurden im Repository gefunden. Ein Abgleich umfasst auch die fest zugehörigen Modellbereiche, sobald deren Gruppen freigegeben sind.
 - Der lokale Prozess erhält nur die Fallauswahl. Er muss die 192 Stundenfortschritte und einen neu berechneten Ausgang liefern. Separater Vergleich der Darstellung mit und ohne Swift. Keine Hochrechnung auf neue Profile oder die iPhone-Plattform.
+
+## 2026-12-27 17:23 · 486 · Lokale App-Ausgaben aus getrenntem Neubau nachrechnen und doppelt prüfen
+
+- Die Abfolge aus 484 besteht im unabhängigen Neubau ohne Paketschalter. Alle zehn Zustellfolgen einschließlich der fünf früher fehlgeschlagenen Fälle sowie die 48 durchgängigen lokalen Wege und ergänzenden Fehlerfälle bestanden. Weiterhin ausschließlich Ersatzobjekte.
+- Der optimierte Vergleich entpackt den gemeinsamen Quellstand 350f580a2 und die Basis getrennt. 73 Originalquellen stimmen überein. Das Swift-Programm ruft den existierenden AsyncThrowingStream auf. Ein frischer Einzelprozess erhält die festgelegte Auswahl. Die Ausgabe wird gesichert, bevor das Sensorarchiv geöffnet wird. Der spätere Abgleich prüft zusätzlich die Modellbereiche in Swift und Python.
+- Swift-Typprüfung des separaten Programmeinstiegs und 56 Unterstützungstests einschließlich sechs neuer Fälle, 1.347 Dokumentenverweise, Isolation und Projektkennung bestanden. Das optimierte Modul baut. Noch keine neuen Studienergebnisse oder iOS-Ausführung.

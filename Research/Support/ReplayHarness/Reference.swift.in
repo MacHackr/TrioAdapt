@@ -1,0 +1,88 @@
+// Stand-alone entry into the portable app event stream. No UIKit, stores, account, radio or pump.
+import Foundation
+@testable import Trio
+
+@main private enum VerifyReplay {
+    typealias TA = TrioAdapt
+    enum Failure: Error { case arguments, stream, projection, archive }
+
+    // Only the retrospective numbers represented in ReferenceDisplay.
+    struct Projection: Codable {
+        let series: String
+        let key: String
+        let steps: [Int]
+        let cgm: [Int?]
+        let preFactor: Double
+        let factors: [Double]
+        let edits: [Int]
+        let rescueCount: Int
+        let changes: [[Int]]
+    }
+
+    static func main() async throws {
+        let args = Array(CommandLine.arguments.dropFirst())
+        guard args.count == 6 || args.count == 9,
+              let subject = Int(args[1]), let seed = UInt64(args[2]),
+              let scenario = TA.Scenario(rawValue: args[3]), let policy = TA.ReviewPolicy(rawValue: args[4])
+        else { throw Failure.arguments }
+        var trial = TA.Replay(subject: subject, seed: seed, scenario: scenario, policy: policy)
+        trial.procedure = trial.family.cohortProcedure
+        let choice = trial.referenceChoice
+        let key = scenario.rawValue + "-" + policy.rawValue
+        let expected = Array(stride(from: 12, through: 2304, by: 12))
+        guard choice.resourceName == args[5], choice.policy == policy,
+              choice.archivedKeys.contains(key) else { throw Failure.arguments }
+
+        if args[0] == "produce", args.count == 6 {
+            var steps: [Int] = []
+            var selected: TA.Readout?
+            for try await event in trial.events(recomputeReference: true) {
+                guard selected == nil else { throw Failure.stream }
+                switch event {
+                case let .progress(arm, tick):
+                    guard arm == .trio else { throw Failure.stream }
+                    steps.append(tick)
+                case let .result(arm, trace, archived):
+                    guard arm == .trio, !archived, steps == expected else { throw Failure.stream }
+                    selected = trace
+                }
+            }
+            guard let item = selected, let zones = item.modelZones else { throw Failure.stream }
+            try item.validate()
+            var changes: [[Int]] = []
+            for (index, point) in zones.points.enumerated() where changes.last?.last != point.rawValue {
+                changes.append([index, point.rawValue])
+            }
+            guard try TA.PlasmaZones(changes: changes) == zones else { throw Failure.projection }
+            let proof = Projection(
+                series: choice.resourceName, key: key, steps: steps, cgm: item.cgm, preFactor: item.preFactor,
+                factors: item.factors, edits: item.edits, rescueCount: item.rescueCount, changes: changes
+            )
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+            FileHandle.standardOutput.write(try encoder.encode(proof))
+        } else if args[0] == "audit", args.count == 9 {
+            let decoder = JSONDecoder()
+            let data = try Data(contentsOf: URL(fileURLWithPath: args[6]))
+            let proof = try decoder.decode(Projection.self, from: data)
+            guard proof.steps == expected, proof.series == choice.resourceName, proof.key == key else {
+                throw Failure.projection
+            }
+            var local = try decoder.decode(TA.Readout.self, from: data)
+            try local.validate()
+            local.modelZones = try TA.PlasmaZones(changes: proof.changes)
+            let signal = try Data(contentsOf: URL(fileURLWithPath: args[7]))
+            let model = try Data(contentsOf: URL(fileURLWithPath: args[8]))
+            guard let archived = try choice.readPack(signal, plasma: model) else { throw Failure.archive }
+            var display = TA.ReferenceDisplay()
+            display.receive(archived, archived: true)
+            guard display.visible == archived, display.fromArchive, display.audit == nil else { throw Failure.archive }
+            display.receive(local, archived: false)
+            guard let report = display.audit, report.comparedModel, report.matches,
+                  display.visible == local, !display.fromArchive, local == archived else { throw Failure.archive }
+            print("Matched \(choice.resourceName) \(key) \(local.cgm.count) \(proof.steps.count)")
+        } else {
+            throw Failure.arguments
+        }
+    }
+}
