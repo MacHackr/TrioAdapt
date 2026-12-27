@@ -5718,3 +5718,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Drei Schemata erklären Wirkungsgeschichte, Tagesvergleich und Vorhersage. Der Umschalter berechnet die Abstände der Änderungen mit und ohne Nachlernen sowie den Abstand zum unveränderten Trio abzüglich des konstanten Bedarfs. Die Terminprüfung macht den Wechsel von zehn auf 15 Minuten Vorlauf und die unveränderten Änderungen erlebbar.
 - Alle fünf Varianten, zehn Paarungen der Hauptstudie und die Terminwerte bei 0, 10 und 15 Minuten im Browser geprüft. Breitenprüfung auf 16 Größen erweitert. Beide automatischen Barrierefreiheitsdurchgänge ohne Treffer. Anschließend die Achsenbeschriftung des Vorlaufs an den Regler angepasst. Keine Übertragung der simulierten Termine auf Menschen.
+
+## 2026-12-27 18:56 · 534 · TA07 · Frische Originalfahrt für Profil 308
+
+- Fall 308/9201 mit dauerhaftem Rückgang und täglicher Profilprüfung im separaten, optimierten Swift-Modul berechnet. Die gemeinsame App-Anzeige und der unabhängige Python-Vergleich bestätigen 1.728 vollständige Sensorwerte samt Modellklassen. Zwei Änderungen und drei virtuelle Rettungen im Original.
+- Damit sind die ersten drei der sieben vorab benannten Vergleichsfahrten belegt. Weiterhin kein Nachweis eines Builds auf Apple-Hardware.
