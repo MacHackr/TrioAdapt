@@ -2640,3 +2640,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Die Erhebung läuft mit Profil 004 weiter. Logarithmische
   und sigmoidale Verläufe bleiben getrennt von der
   Hauptreferenz und bis zur Vollständigkeit ungemittelt.
+
+## 2026-12-27 04:40 · 192 · TA‑12 · Fallbindung und nachweisbare Eingriffsgrenzen
+
+- Für fünf Gruppen 2.080 prädiktive Ausgangsfälle mit 66.560
+  möglichen Terminplänen und 384 vorgeschaltete Einzelkontrollen
+  festgelegt. Die Archivprüfung bindet jede wirksame Klasse an
+  den Programmstand, die Reizfolge und die bisherigen Endpunkte.
+- Die tabellarische Auswertung trennt eigene von gemeinsamen
+  Vorgaben. Bei unbekannter Erreichbarkeit bleiben Summen leer.
+  Vergleiche mit der Referenz unterscheiden gesicherte
+  Einsparungen, Mehraufwand, Gleichstand, überlappende Grenzen
+  sowie offene und unerreichbare Ziele.
+- Alle 242 Studientests und vier Swift-Tests bestanden. Die
+  Falllisten der vier früheren Modellgruppen einschließlich
+  der zwei Termine von TA‑05 stimmen mit den bisherigen
+  Datensätzen überein. Noch keine neuen Studienprofile geöffnet.
+  Freischaltung der Kommandozeile nach erfolgreichem TA‑10b-Audit.
