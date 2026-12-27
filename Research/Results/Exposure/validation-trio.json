@@ -1,0 +1,15 @@
+{
+  "arm": "combined",
+  "groups": 10,
+  "inputs": {
+    "TA04/validation-reversible-calibrated-combined.csv": "616a46923840caa8d6e0703804d57ce6175bfb7f08bc3bfbff570448e0e602b8",
+    "TA04/validation-trio.csv": "b971d029fdb3d4de141d10e6d2ccf20d388cc016867babd89c8a56a1414e28ed"
+  },
+  "outputs": {
+    "validation-trio-cases.csv": "cb99c578166d512d0b71f1a40c68e5556add949351b906cab7a152097240b561",
+    "validation-trio-groups.csv": "267754550e8e8d3afce7228af61ee4f9a7cb8d97839c246e4b01e4e995135d31"
+  },
+  "pairs": 80,
+  "plan": "validation",
+  "reference": "trio"
+}

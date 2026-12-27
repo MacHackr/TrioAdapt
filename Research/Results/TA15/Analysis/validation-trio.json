@@ -1,0 +1,62 @@
+{
+  "comparisons": [
+    [
+      "adapt",
+      "trio"
+    ],
+    [
+      "ablation",
+      "trio"
+    ],
+    [
+      "combined",
+      "trio"
+    ],
+    [
+      "memory",
+      "trio"
+    ],
+    [
+      "regime",
+      "trio"
+    ],
+    [
+      "regimeMemory",
+      "trio"
+    ]
+  ],
+  "histories": 560,
+  "inputs": {
+    "JOINT_CASES.md": "adcf3406d46f1b7165f8dbe877b669547ab2e0caa6eefb14233a36b32634c191",
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "joint_analysis.py": "5d6ff043abfcdeee91085e7db701bff328ed52ca7f6d274795a08c7f54d8d562",
+    "joint_cases.py": "8a9fb15c91a0843177a21860c4397087c98784a23e4085fc00bdd704eaa72bea",
+    "joint_tables.py": "59e62757120cc720088c0d49af92eb342ff852900e914dbb0ceb7266f9735f0f",
+    "joint_verify.py": "ad5da56b5127c615a50e8324482f93e14d697f1f87fcc71ebf64b549660246eb",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "necessity.py": "cec9cfb763ca1d8c5718e9afc876f03d55ea52c4b0344fa60a3eb21619157b99",
+    "offset_runner.py": "4552b93a3526f53c9b6a928cec5e8e50a1f5c570e892b9c0fdccc0a400c1bc35",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "outputs": {
+    "validation-trio-cases.csv": "5fbd39fa4f0cac0b939db7f11f0a5b5bb5d0bd7cdda6c46700665021bd64859e",
+    "validation-trio-directions.csv": "90d05a50b5141560b4278fbeb896191cad7246bbaf4dd87a78074304613ddac6",
+    "validation-trio-profiles.csv": "05490b0eda38a6c751d0c6f921c19b9db3d5afc43e52bf440e7d4865c108a0a1",
+    "validation-trio-summary.csv": "1d4e3a9863d4d64da988ba4972f89a43e22f412145b12dfa9cad8b53ebfd880e"
+  },
+  "plan": "validation",
+  "profiles": 8,
+  "rows": {
+    "cases": 240,
+    "directions": 12,
+    "profiles": 240,
+    "summary": 30
+  },
+  "scored_sha256": "c111559967fb81df8fc2b96984c852692863adb7093f1c5a3f5bccf2504391a9",
+  "stage": "trio",
+  "units": 8
+}

@@ -5050,3 +5050,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die erneute Berechnung ohne Schreibzugriff bestätigt alle 320 Vergleiche. Bei täglicher Prüfung und dauerhaftem Rückgang 1.365 statt 2.160 Minuten unter 70, 26 statt 41 Abschnitte ab 15 Minuten, 25 statt 41 Rettungen.
 - 009/4103 spart eine Änderung bei günstigeren Sensoranteilen und dennoch mehr einzelnen niedrigen Abschnitten. 009/4101 bei konstantem Bedarf hat weniger niedrige Minuten und mehr simulierte Rettungen.
 - Typprüfung der inzwischen gesicherten 183 gemeinsamen Swift-Dateien mit 72 portablen Testdateien ohne Paketflag bestanden. Keine Gleichsetzung mit einem Xcode-Build.
+
+## 2026-12-27 13:32 · 401 · TA‑15 · Einzelfall mit günstigeren Sensoranteilen und längerer niedriger Modellplasmazeit
+
+- Die Kombination auf 201–208 erfüllt beim dauerhaften Abfall für ein Profil die Einsparung und alle sechs Sensorbedingungen. Kein Erfolg für beide Richtungen. Unter zusätzlichen Bedingungen an Modellplasma und Rettungen bleibt kein Erfolg im Abfall.
+- Profil 202/9101 bei täglicher Prüfung hat 25 Minuten weniger unter 70 am Sensor und 130 Minuten mehr im Modellplasma. Vier auf sieben Sensorabschnitte ab 15 Minuten, fünf auf sieben Rettungen. Beide Rohdateien getrennt nachgerechnet. 165 bzw. 115 Minuten gleichzeitig unter 70 an beiden Messorten.
+- 240 Einzelfälle in sechs TA‑15-Vergleichen und 80 deskriptive Paare samt Quellen und Summen erneut geprüft. Alle negativen Verläufe bleiben erhalten.

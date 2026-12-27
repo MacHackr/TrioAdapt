@@ -144,3 +144,30 @@ und Rettungen bleibt auch hier keines.
 [Einzelfälle](Analysis/coordination-trio-cases.csv) ·
 [Zusammenfassung](Analysis/coordination-trio-summary.csv) ·
 [Beide Richtungen](Analysis/coordination-trio-directions.csv)
+
+## Kombination und Trio auf 201–208
+
+Beim dauerhaften Anstieg bleiben in sieben der acht Fälle
+beide Profile unverändert. Im achten ändern beide Systeme das
+Profil gleich oft. Beim dauerhaften Rückgang bleiben drei
+Paare ohne Änderung, drei weitere haben dieselbe positive
+Zahl, zwei haben weniger Änderungen mit der Kombination.
+Nur bei **202** erfüllen die sechs Sensorzeiten gleichzeitig
+die Vorgaben. Bei **204** gehen 105 bzw. 220 Minuten Zielzeit
+verloren, unter täglicher Prüfung kommen zehn Minuten unter 70
+hinzu. Nur bei einem Profil ändert Trio in beiden dauerhaften
+Richtungen überhaupt etwas. Keines erfüllt die gemeinsame
+Vorgabe in beiden Richtungen. Auch bei den beiden kurzen
+Änderungen gibt es keinen Fall mit Einsparung in beiden
+Richtungen.
+
+Beim erfolgreichen Paar 202 unter täglicher Prüfung nimmt
+die Zeit unter 70 im Modellplasma um 130 Minuten zu, die Anzahl
+simulierter Rettungen um zwei. Siehe die
+[Aufschlüsselung nach Sensor, Plasma und Abschnitten](../Exposure/README.md#kombination-auf-den-profilen-201208).
+Mit den erweiterten Anforderungen gibt es auch beim dauerhaften
+Rückgang keinen Erfolg mehr.
+
+[Einzelfälle](Analysis/validation-trio-cases.csv) ·
+[Zusammenfassung](Analysis/validation-trio-summary.csv) ·
+[Beide Richtungen](Analysis/validation-trio-directions.csv)

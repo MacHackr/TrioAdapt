@@ -1,0 +1,13 @@
+plan,method,reference,group,duration,n,profiles,up_and_down,up_only,down_only,neither,reference_active_both,reverse_both,guarded_both,daily_both,signal_both,signal_and_goal_both,reference_signal_both,mean_profiles,all_profiles,cohort
+validation,adapt,trio,validation,sustained,8,8,0,0,0,8,1,0,0,0,8,0,2,0,0,0
+validation,adapt,trio,validation,pulse,8,8,0,0,0,8,2,0,0,0,8,0,2,0,0,0
+validation,ablation,trio,validation,sustained,8,8,0,0,0,8,1,0,0,0,0,0,2,0,0,0
+validation,ablation,trio,validation,pulse,8,8,0,0,0,8,2,2,0,0,0,0,2,0,0,0
+validation,combined,trio,validation,sustained,8,8,0,0,1,7,1,0,0,0,7,0,2,0,0,0
+validation,combined,trio,validation,pulse,8,8,0,0,0,8,2,0,0,0,7,0,2,0,0,0
+validation,memory,trio,validation,sustained,8,8,0,0,2,6,1,0,0,0,7,0,2,0,0,0
+validation,memory,trio,validation,pulse,8,8,0,0,1,7,2,0,0,0,7,0,2,0,0,0
+validation,regime,trio,validation,sustained,8,8,0,0,0,8,1,0,0,0,2,0,2,0,0,0
+validation,regime,trio,validation,pulse,8,8,0,0,0,8,2,0,0,0,1,0,2,0,0,0
+validation,regimeMemory,trio,validation,sustained,8,8,0,0,1,7,1,0,0,0,3,0,2,0,0,0
+validation,regimeMemory,trio,validation,pulse,8,8,0,0,0,8,2,0,0,0,1,0,2,0,0,0

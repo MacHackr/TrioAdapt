@@ -64,3 +64,39 @@ in demselben Paar ohne Verschlechterung der drei Sensoranteile.
 einer der drei genannten Zunahmen oder mehr Abschnitten unter 54.
 Alle Flaggen sind als 0 oder 1 je Paar gespeichert. Für das
 Modellplasma werden die vollständigen 8.640 Minuten berücksichtigt.
+
+## Kombination auf den Profilen 201–208
+
+Bei dauerhaftem Rückgang und täglicher Kontrolle ergeben sich
+über acht Verläufe 1.755 statt 1.830 Minuten unter 70.
+Die Anzahl von Abschnitten ab 15 Minuten sinkt leicht auf
+34 statt 35. Die simulierten Rettungen nehmen auf 44 statt
+40 zu. Vier der acht Paare zeigen eine kürzere niedrige
+Sensorzeit. In zwei davon nimmt die niedrige Plasmazeit zu.
+
+Das einzige Paar beim dauerhaften Rückgang mit gemeinsamem
+Erfolg in [TA‑15](../TA15/README.md) ist **202/9101**.
+Hier wächst bei täglicher Prüfung die Zielzeit des Sensors
+von 6.895 auf 7.000 Minuten. Die folgende Tabelle trennt die
+beiden Messgrößen.
+
+| 202/9101, tägliche Prüfung | Kombination | Trio |
+|---|---:|---:|
+| Änderungen | 1 | 2 |
+| Sensorminuten unter 70 | 215 | 240 |
+| Sensorminuten unter 54 | 30 | 40 |
+| Sensorabschnitte ab 15 Minuten unter 70 | 7 | 4 |
+| Längster Abschnitt unter 70 in Minuten | 65 | 75 |
+| Simulierte Rettungen | 7 | 5 |
+| Minuten im Modellplasma unter 70 | 275 | 145 |
+
+Der Abgleich der Rohwerte von Takt 576 bis 2.303 zeigt,
+wie sich die Zeit unter 70 zusammensetzt. Bei der Kombination
+sind 165 Minuten auf beiden Seiten niedrig, 50 nur im Sensor
+und 110 nur im Modellplasma. Bei Trio sind es 115, 125 und
+30 Minuten. Das Modellplasma ist ein berechneter Zustand.
+Es handelt sich um keine real gemessenen Blutwerte.
+
+[Alle 80 Paare](validation-trio-cases.csv) ·
+[Zehn Gruppen](validation-trio-groups.csv) ·
+[Prüfsummen](validation-trio.json)
