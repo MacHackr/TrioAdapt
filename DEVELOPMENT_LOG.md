@@ -4731,3 +4731,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Zweiter Prüfer rekonstruiert aus dem Messstrom alle gültigen Stunden und prüft Profilwechsel, fehlende Werte, Sprünge, fortlaufende Modelleingaben, Label, Gewicht, Schranke und begrenztes Signal. Er akzeptiert keine nachträglich ersetzten Einzelwerte, auch wenn sie dasselbe Mittel haben.
 - Das kompakte Format hält die nötigen Eingänge für die unabhängige Verlust- und Pfadrechnung fest. Für den Abgleich mit Sensor, Faktoren und Folgewerten sind zusätzlich die vollständigen lokalen Messdateien nötig.
 - Zehn Python-Tests für Mathematik und Archiv bestanden. Darunter ein getrennter Kontrollarm und ein künstlicher Verlauf mit vier Abschnitten. Keine Änderung der eingefrorenen Swift-Implementierung.
+
+## 2026-12-27 11:19 · 341 · TA‑21 · Messprogramm mit getrennter Roh- und Archivprüfung
+
+- Die Matrix umfasst 20 technische Kontrollen, 480 neue Reizfolgen und 480 Wiederholungen mit je drei geschlossenen Modellläufen. Unabhängige Wiederholung der Verlustrechnung auch ohne Swift und lokalen Cache möglich.
+- Skripte und Vorabplan werden pro Serie gebunden. Unterbrochene Läufe schreiben nur vollständige, geprüfte Einträge. Vier weitere Tests einschließlich Reihenfolge, Messfingerabdruck und Zuordnung der Arme bestanden. Insgesamt 14 Python-Tests für TA‑21.
+- Noch keine Auswertung der drei neuen Arme. Der Release-Build aus dem festgelegten Quellstand läuft. Bei einer unabhängigen Vorberechnung der logarithmischen TA‑02-Option wurde ein Lauf nach 1.200 Sekunden verworfen. Dieselbe Vorberechnung speichert anschließend weiterhin ausschließlich vollständige Läufe.
