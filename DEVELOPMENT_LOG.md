@@ -2072,3 +2072,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   unterschiedlicher ganzzahliger Netzausgang sperrt die Nutzung
   bis zur technischen Klärung. Der neue Release-Build ist
   abgeschlossen. Erste Prüfung weiter nur auf dem Pilotbereich.
+
+## 2026-12-27 02:48 · 151 · TA‑07 · Alle dreißig Originalkontrollen stimmen überein
+
+- Die eigene TA‑07-Fassung stimmt auf 30 vorab festgelegten
+  Originalfällen mit den getrennten früheren Programmen überein.
+  Alle 10.561.022 Bytes und alle Zuordnungen der Vorgeschichten
+  geprüft. Unveränderte Kontrollzahlen gegenüber TA‑02.
+- Den Originalarm für 301–308 mit dieser Fassung nach Bestehen
+  der Bedingungen gestartet. Weiterhin eigenständige Welten,
+  getrennte Prüfdaten und gesonderte Referenzserie. Ergebnisse
+  erst bei vollständiger Reihe gegenüberstellen.

@@ -289,3 +289,17 @@ unter 70 im modellierten Plasma minimal an (+0,004 Punkte).
 Beim Abfall um 40 % sinkt sie um 0,304 Punkte. Trotz des dort
 günstigeren Mittelwerts ist in drei von 16 Paaren mindestens einer
 der drei Sensoranteile ungünstiger.
+
+## Kontrolle der Originalberechnung
+
+Für den [vorab beschriebenen Ausführungsweg](../../Study/PREFIX.md)
+mit gleichen Vorgeschichten wurden die [30 Einzelkontrollen](prefix-controls.json)
+auf dem eigenen Studienstand `8042d9fb17a4b80fc10c981b3ceecfb6018e652d`
+erneut berechnet. Alle 10.561.022 CSV-Bytes stimmen mit den
+historischen Einzelläufen überein. Aus den Beobachtungen
+lassen sich 25.873 unterschiedliche Aufrufe und 43.247 vermiedene
+Wiederholungen rekonstruieren. Auch die Zuordnungen jedes
+Zeitschritts stimmen mit denen aus der gesonderten Kontrolle
+in TA‑02 überein. Keine der Kontrollen gehört zu den neuen
+Profilen 301–308. Gezählt wird weiterhin jeder der 80
+eigenständigen Vergleichsverläufe.
