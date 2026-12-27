@@ -1,0 +1,9 @@
+plan,method,reference,group,duration,n,profiles,up_and_down,up_only,down_only,neither,reference_active_both,reverse_both,guarded_both,daily_both,signal_both,signal_and_goal_both,reference_signal_both,mean_profiles,all_profiles,cohort
+coordination,combined,trio,coordination,sustained,8,8,0,1,0,7,2,0,0,0,4,0,1,0,0,0
+coordination,combined,trio,coordination,pulse,8,8,0,1,0,7,4,0,0,0,4,0,1,0,0,0
+coordination,memory,trio,coordination,sustained,8,8,0,1,2,5,2,0,0,0,4,0,1,0,0,0
+coordination,memory,trio,coordination,pulse,8,8,1,1,0,6,4,0,0,0,4,1,1,1,1,0
+coordination,regime,trio,coordination,sustained,8,8,0,1,0,7,2,0,0,0,2,0,1,0,0,0
+coordination,regime,trio,coordination,pulse,8,8,0,1,0,7,4,0,0,0,1,0,1,0,0,0
+coordination,regimeMemory,trio,coordination,sustained,8,8,0,1,3,4,2,0,0,0,3,0,1,0,0,0
+coordination,regimeMemory,trio,coordination,pulse,8,8,0,2,0,6,4,0,0,0,2,0,1,0,0,0

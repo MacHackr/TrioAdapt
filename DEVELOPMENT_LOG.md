@@ -4781,3 +4781,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Gegen tägliches Trio 19 statt 38 Änderungen beim Modell mit Gedächtnis und Aufschub. Im Mittel über fünf Situationen +0,239 Prozentpunkte Zielzeit und weniger Zeit in beiden niedrigen Bereichen.
 - Alle vier Bedarfswechsel einzeln verfehlen mindestens eine Anforderung. Beim dauerhaften Abfall entspricht der Verlust an Zielzeit über acht Paare einem einzigen Fünf-Minuten-Schritt. 17/40 mit weniger Änderungen, 8/40 erfüllen auch die zusätzlichen Verlaufsanforderungen.
 - 80 Paare gegen das vorab festgelegte Programm geprüft, zwölf Zusammenfassungen und 96 Profilzeilen erneut berechnet.
+
+## 2026-12-27 11:30 · 350 · TA‑15 · Kein gleichzeitiger Vorteil in beiden dauerhaften Richtungen bei 301–308
+
+- Die Mittelwertbetrachtung der Mahlzeitenregel auf Einzelfälle aufgeschlüsselt. Trotz geringerer Zahl modellierter Änderungen erfüllt ein Profil beim Anstieg und zwei beim Abfall die sechs Glukoseziele und die Einsparung. Kein Profil erfüllt beides zugleich. Nur zwei von acht haben dafür bei Trio überhaupt positive Änderungszahlen in beiden Richtungen.
+- Bei den kurzen Störungen ein Profil in beiden Richtungen, mit den zusätzlichen Plasma- und Rettungskriterien keines. Vollständige Tabellen nochmals berechnet.

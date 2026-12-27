@@ -115,3 +115,32 @@ eine andere Frage.
 [Zusammenfassung](Analysis/primary-trio-summary.csv) ·
 [Beide Richtungen](Analysis/primary-trio-directions.csv) ·
 [Profile](Analysis/primary-trio-profiles.csv)
+
+## Mahlzeitengedächtnis auf den acht Profilen 301–308
+
+**0 von 8** erfüllen alle Bedingungen in beiden dauerhaften
+Richtungen. In nur zwei Profilen hat das tägliche Trio überhaupt
+in beiden Richtungen eine positive Zahl von Änderungen. Auf
+diesen beiden Profilen wäre eine gleichzeitige Einsparung somit
+rechnerisch möglich. Sie tritt nicht gemeinsam mit den sechs
+Glukosebedingungen je Richtung ein.
+
+| Verlauf | Beide ohne Änderung | Gleich viele positive Änderungen | Mehr Änderungen | Weniger, aber Glukoseziel verfehlt | Weniger und alle sechs |
+|---|---:|---:|---:|---:|---:|
+| Dauerhafter Anstieg | 5 | 2 | 0 | 0 | 1 |
+| Dauerhafter Abfall | 1 | 4 | 0 | 1 | 2 |
+| Anstieg für 24 h | 3 | 1 | 1 | 1 | 2 |
+| Abfall für 24 h | 1 | 4 | 1 | 1 | 1 |
+| Stabil | 3 | 1 | 1 | 0 | 3 |
+
+Bei den dauerhaften Änderungen bleibt unter Einbezug von
+Modellplasma und Rettungen die Zahl der erfolgreichen Fälle
+je Richtung gleich. Bei zusätzlicher Forderung an jeden
+einzelnen Tag bleiben in beiden Richtungen null.
+Bei den kurzen Störungen erreicht ein Profil die gemeinsame
+Vorgabe in beiden Richtungen. Unter Einschluss von Plasma
+und Rettungen bleibt auch hier keines.
+
+[Einzelfälle](Analysis/coordination-trio-cases.csv) ·
+[Zusammenfassung](Analysis/coordination-trio-summary.csv) ·
+[Beide Richtungen](Analysis/coordination-trio-directions.csv)
