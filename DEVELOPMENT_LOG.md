@@ -4898,3 +4898,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die vorab festgelegten Vergleiche bleiben nach Modellfamilie und ursprünglichen Reizen getrennt. Die Studie verwendet die historische Paarung, exakte Ganzzahlanteile und das gemeinsame Ziehen ganzer Profile. Für alle 16 Störungen gilt nur die feste Regel. Die Tageszeiten berücksichtigen die tatsächliche Messabdeckung. Die Überschneidung zwischen geringerer Verlustsumme und schlechteren Glukosezeiten ist rein beschreibend.
 - Fünf weitere Tests mit bereits veröffentlichten Ersatzreihen bestanden, darunter der identische Hauptgruppenbericht beider Auswerter, alle Störfälle, die Beschränkung auf zwei Profile trotz acht Startwerten und eine absichtlich gegenläufige Prognoseverbesserung. Noch keine Messreihe des neuen Verfahrens geöffnet.
+
+## 2026-12-27 12:20 · 373 · TA‑21 · Neue Reizfolgen für vier Hovorka-Profile
+
+- 960 geschlossene Verläufe und 121.994 Auswertungsstunden geprüft. Gegenüber festen Gewichten 12/14 Punkte und 7/14 Intervallbedingungen, gegenüber dem ersten Entwurf 9/14 Punkte. Eine bzw. 34 Zielmessungen weniger über alle 32 Fälle je Richtung bei täglicher Prüfung. Keine Ausweitung der Toleranz im Nachhinein.
+- Die Mischung vermeidet fünf Änderungen bei dauerhaftem Wechsel und reagiert häufiger bis Stunde 24. Bei konstantem Bedarf meldet sie 15 statt null falsche Wechsel. Von 270 Verläufen mit geringerem Vorhersageverlust haben 150 schlechtere Glukosezeiten in mindestens einem Maß. Keine zusätzliche Trio-Gruppe.

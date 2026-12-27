@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "measurements": "5f383fc1564a37862684514f71b28bd881f6a10eb8ace7f1d2a0de6fe8ee5048",
+    "pool_analysis.py": "c0bd00c030b3244aa76814e3400cf0dc3df65c90fd740b069c8430f24c77c598",
+    "pool_runner.py": "e4d799c512a0e2899c6bfd33177e5818699fb66abeb9899fd1ee8ea9e57d35b7"
+  },
+  "outputs": {
+    "freshH-agreement.csv": "1fa5f7c34e092cf072b2fd18ec7d7eedb28b1aa731b9ed6f77593801e4ac1c58",
+    "freshH-pool-vs-adapt.csv": "9fd07950203e231f75de82bfea8498bd07ee3334b21a4066c113d26fc3662d5f",
+    "freshH-pool-vs-adapt.json": "b60e66ddd99160abfa860c55bfd65419134aa54b952cf06f33bee85cb3f791c5",
+    "freshH-pool-vs-equal.csv": "30dfbd01b390246135361f1495789bb681e36a338ed183dd05f18b1d68370787",
+    "freshH-pool-vs-equal.json": "a21ee6b5056171a7e0aa3ee11fcb0b3b78bfd8c84af8f3cdb41db4687cb10ce3"
+  },
+  "plan": "freshH"
+}

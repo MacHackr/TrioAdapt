@@ -87,3 +87,59 @@ keinen zusätzlichen Vergleich mit Trio dar.
 [Prüfung](freshS-audit.csv) · [Überschneidung](Analysis/freshS-agreement.csv) ·
 [Gleiche Gewichte](Analysis/freshS-pool-vs-equal.csv) ·
 [Erster Entwurf](Analysis/freshS-pool-vs-adapt.csv) · [Quellen](freshS.json)
+
+## Neue Reizfolgen für vier Hovorka-Profile
+
+**Die Mischung vermeidet fünf Änderungen und verkürzt die niedrigen
+Zeiten in beiden Richtungen. Bei täglicher Prüfung verfehlt sie die
+Zielzeit in beiden Richtungen knapp.** 12/14 Punktbedingungen und
+7/14 Intervallbedingungen gegenüber der Gleichgewichtung. Je 32
+Verläufe, aber nur vier Profile. Die Eingriffe sind
+simulierte Profiländerungen bei täglicher Prüfung.
+
+| Bedarf | Prüfung | Zielzeit Δ | unter 70 Δ | unter 54 Δ | Änderungen | Rettungen |
+|---|---|---:|---:|---:|---:|---:|
+| steigt | fest | +0,004 | −0,139 | −0,002 | – | 11 / 18 |
+| steigt | täglich | −0,002 | −0,038 | −0,007 | 18 / 19 | 19 / 21 |
+| sinkt | fest | +0,273 | −0,680 | −0,141 | – | 284 / 343 |
+| sinkt | täglich | −0,061 | −0,250 | −0,009 | 41 / 45 | 227 / 245 |
+
+Δ in Prozentpunkten, lernend minus gleich gewichtet. Paare jeweils
+lernend / gleich. Die beiden Einbußen entsprechen über alle 32
+Verläufe insgesamt einer bzw. 34 Messungen zu fünf Minuten.
+Beim Anstieg verlieren 19 Einzelverläufe Zielzeit und 12 gewinnen
+hinzu. Das fast ausgeglichene Mittel verbirgt also gegenläufige
+Veränderungen. Die Profilintervalle reichen von −0,250 bis +0,335
+bzw. von −0,224 bis +0,114. Keine nachträgliche Toleranzschwelle.
+Anhand des simulierten Plasmas steigt die Zielzeit in allen vier
+Vergleichen. Die vielen virtuellen Rettungen, besonders beim Abfall,
+bleiben trotz der Verbesserung ein Warnsignal.
+
+Bei festem Profil erkennt die Mischung bis Stunde 24 den Anstieg
+31- statt 29-mal und den Abfall 32- statt 27-mal. Bis Stunde 48
+erreichen beide jeweils 32/32. Bei konstantem Bedarf entstehen
+dagegen 15 Fehlsignale statt null. Am Tag nach dem kurzen Anstieg
+ändert sich die Zielzeit um +0,098 bzw. −0,087 Punkte, nach dem
+kurzen Rückgang um −0,119 bzw. +0,130 Punkte. Bis 24 Stunden
+nach dessen Ende kehren nur 28 statt 31 Schätzungen zurück.
+Nach dem kurzen Anstieg kehren beide 32-mal zurück.
+
+Für 61.002 vollständige Prognosestunden der lernenden Mischung
+ergibt sich ein Verlust von 4.558,240 gegenüber 4.699,765 auf
+derselben Folge mit gleichen Gewichten. In 270 von 320 Verläufen
+ist der Verlust geringer. In 150 davon verschlechtert sich
+mindestens eine Glukosezeit. Fünf Verläufe vereinen geringeren
+Verlust, weniger Änderungen und keine Verschlechterung dieser
+drei Zeiten. Die beiden geschlossenen Varianten umfassen zusammen
+121.994 überprüfte Stunden.
+
+Gegenüber dem ersten Entwurf sind 9/14 Punktbedingungen erfüllt.
+Bei täglicher Prüfung steigt die Zahl der Änderungen beim Anstieg
+von 17 auf 18. Beim Abfall fällt sie von 47 auf 41, während die
+Zielzeit um 0,532 Punkte zunimmt und beide niedrigen Zeiten
+abnehmen. Für diese neue Reizfolge gibt es keinen Trio-Arm.
+
+[Messwerte](freshH-measurements.csv) · [Stunden](freshH-hours.csv.gz) ·
+[Prüfung](freshH-audit.csv) · [Überschneidung](Analysis/freshH-agreement.csv) ·
+[Gleiche Gewichte](Analysis/freshH-pool-vs-equal.csv) ·
+[Erster Entwurf](Analysis/freshH-pool-vs-adapt.csv) · [Quellen](freshH.json)
