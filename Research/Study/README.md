@@ -763,3 +763,68 @@ historischen Regler des jeweiligen Ausgangsverlaufs. Abweichungen
 seiner Schätzgröße gegenüber der virtuellen Wahrheit sind keine
 TIR-Differenzen. Für die spätere Anwendung ist ein eigener
 Versuch mit Rückkopplung erforderlich.
+
+## TA‑10b · Geschlossene Rückkopplung
+
+[Versuchsplan](REGIME_FEEDBACK.md). Die vier Bedingungen bilden
+je zwei eigene Welten mit gleicher Mahlzeitenregel und unterschiedlicher
+Profilprüfung. Ein Eingriff gilt nur ab seinem Zeitpunkt. Die
+Zeitreihen dürfen sich zwischen Prüfregeln frühestens am ersten
+Termin unterscheiden. Bei gleicher Ausgangsgeschichte werden
+exogene Eingaben und Messlücken byteweise bzw. nach identischer
+numerischer Darstellung abgeglichen. Der Zeitraum der Kennzahlen
+beginnt bereits nach 20 Stunden.
+
+Das eigentliche Swift-Programm stammt aus
+`d9e63abd882d609e5599e371fd776ad22dc353a2` und hat hier die
+SHA-256 `1c86b5af419c6266502c86a02e837329d00051acdadd46ffd0e108e77d8668b1`.
+Wie bei den übrigen eingefrorenen Studien wird der Originalstand
+für das Programm und der spätere Stand für die Auswertung genutzt.
+Neue Binärdateien und ihre Metadaten niemals in einen bereits
+begonnenen Lauf mischen. Die Prüfsumme kann sich bei einer anderen
+Übersetzung unterscheiden. Für eine unabhängige Neuerzeugung
+`--binary`, `--cache` und `--output` in einem eigenen Arbeitsbereich
+angeben und `regime_freeze.py` mit `--binary`, `--folder` und `--swift`
+aufrufen. Beim späteren Test muss die festgeschriebene Swift-Datei
+dieses Durchgangs im erwarteten Pfad des eigenen Arbeitsbereichs liegen.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 Research/Study/regime_scan.py pilot
+python3 Research/Study/regime_verify.py pilot
+python3 Research/Study/regime_scan.py search --write
+python3 Research/Study/regime_verify.py search --write
+python3 Research/Study/regime_freeze.py --write
+```
+
+Der technische Vorlauf prüft zwei gesonderte Startwerte. Geschrieben
+werden nur lokale Cachedateien in `Research/.build/regime-feedback/campaign`.
+Die Suche umfasst 384 Datensätze mit jeweils 148 Zusammenfassungen.
+`regime_selection.py` rechnet die Reihenfolge aus den Zählern mit
+exakten Brüchen nach. Die unabhängige Prüfung ruft für die erste
+Wahl und die bisherigen Verfahren jeweils vollständige Historien
+ab. `regime_check.py` enthält den Nachbau von Profilprüfung,
+virtuellen Quittungen, Lernsignalen und Kennzahlen.
+`regime_verify.py` sortiert die Paare und bricht bei unvollständigen
+oder abweichenden Daten ab. Bei einer Unterbrechung denselben
+Befehl mit demselben Programm wiederholen. `--cache-only` erzwingt
+bei Suche und Prüfung das erneute Lesen sämtlicher lokalen Daten
+ohne neue Läufe. Der Rohdatencache wird nicht versioniert.
+
+Erst nach Prüfung und Sicherung von `choice.json` und
+`Generated/RegimeChoice.swift` die neuen Startwerte öffnen.
+Für die archivierte Auswahl genügt zur Nachprüfung der erste
+Befehl allein. Der zweite Befehl erzeugt bei Bedarf die
+6.144 zurückgehaltenen Verläufe.
+
+```sh
+python3 Research/Study/regime_freeze.py
+python3 Research/Study/regime_verify.py test --write
+```
+
+Die getrennten Auswertungen erfassen kurzfristige Reaktionen und
+den Zeitraum nach der ersten Störung. Ausschließlich feste Profile
+tragen zur Reaktionszeit des automatischen Signals bei. Bei zwei
+getrennten Störungen endet die Auswertung des ersten Rückwegs
+spätestens am Beginn der nächsten. Der erste Folgetag ist
+entsprechend kürzer und wird gesondert behandelt.

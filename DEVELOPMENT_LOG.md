@@ -2270,3 +2270,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Vor der Wahl bleiben die Einzelprüfungen für alle Kontrollen
   und die vorläufige Wahl vorgeschrieben. Der neue Testbereich
   wird erst nach der festgeschriebenen Auswahl geöffnet.
+
+## 2026-12-27 03:30 · 166 · TA‑10b · Reproduzierbare Freigabe und Wiederaufnahme
+
+- Vor Ende der Suche die Voraussetzung für den Swift-Export
+  festgehalten. Sämtliche 3.072 Kontroll- und Kandidatenkurven
+  müssen in ihrer vorgesehenen Reihenfolge geprüft sein. Die
+  archivierte Auswahl lässt sich anhand der Eingangsprüfsummen
+  auch ohne lokale Binärdatei nachprüfen.
+- 187 Studientests bestanden. Gegenproben umfassen abgeschnittene
+  und überzählige Reihen, falsche Wahl, falsche Prüfsummenform,
+  unterschiedliche äußere Aufgaben, zeitliche Vorwegnahme und
+  unzulässige oder nicht endliche Rechenabweichungen.
+  Vorgehen zur Wiederaufnahme im Studienindex ergänzt.
