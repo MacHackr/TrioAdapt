@@ -2992,3 +2992,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   abhängige Startwerte und Originalstufen bestanden. Probelauf
   der Auswertung für die Haupt- und Profilfehlergruppe erfolgreich.
   Noch ausstehend sind 301–308 und die Originalreihen.
+
+## 2026-12-27 05:45 · 215 · TA-13 Alle fünf prädiktiven Serien auf gemeinsamer Zeitachse
+
+- Die letzten 320 Verläufe und alle 40 Auswertungstabellen
+  der fünf Gruppen archiviert. Zweite Berechnung aus den
+  vorhandenen Messungen vollständig identisch.
+- 4.160 Kurven, bei 1.664 von 1.664 Pulspaaren dieselbe
+  Entscheidung am Rückkehrzeitpunkt. Die erste abweichende
+  CGM-Messung liegt fünf bis 85 Minuten danach.
+- Hauptgruppe, TA-01 gegen ausgeschaltetes Lernen. Bei
+  dauerhaftem Mehrbedarf trifft der Faktor 28 von 32 Fällen
+  binnen 24 Stunden, die dauerhafte Annäherung erst fünf.
+  Bei Minderbedarf sind es 29 und null. Absolute Zielzeiten,
+  Tiefs und Rettungen sowie alle Vergleichsmaßstäbe mitberichtet.
+- Auch die drei Hovorka-Prüfgruppen und TA-11 separat eingeordnet.
+  Die Vergleiche mit Trio warten jeweils auf die vollständige
+  frühere Serie. Die 32 Terminpläne je Prüffall laufen.

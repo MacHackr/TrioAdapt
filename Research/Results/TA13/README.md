@@ -1,0 +1,164 @@
+# TA‑13 · Wann verschwindet die Spur einer Bedarfsänderung?
+
+Für jeden Regler gibt es eine zweite Simulation mit denselben
+Mahlzeiten, Meldungen und Messfehlern. In der zweiten Simulation
+bleibt der Bedarf konstant. Der Abstand der beiden Glukosekurven
+zeigt, wie stark die Störung nachwirkt. Der Regler kennt diesen
+Vergleich zu keinem Zeitpunkt.
+
+[Versuchsplan](../../Study/PAIRED_TIME.md) ·
+[Rechenweg, Zeitmaß und Tabellen](../../Study/PAIRED_TIME_RUN.md) ·
+[Messreihen](Measurements) · [Vergleiche](Analysis)
+
+**Explorative Simulation.** Das interne Signal, der Abstand und
+die Zeit in den Glukosebereichen beantworten drei verschiedene
+Fragen. Auch zwei übereinstimmende Kurven können durchgehend
+zu niedrig sein. Die Zusatzmaße entscheiden daher keines der
+14 ursprünglichen Kriterien. Alle Angaben gelten allein für
+den technischen Modellversuch.
+
+## Zeitmaß
+
+Jedes vollständige Sechsstundenfenster muss in mindestens 58
+von 72 Fünf-Minuten-Schritten höchstens 10 mg/dl Abstand haben.
+Die rückblickende Annäherungszeit endet beim ersten gültigen
+Fenster nach der letzten Verletzung. Wenn alle Fenster gültig
+sind, beträgt sie null. Ein ungültiges Schlussfenster zählt
+als **offen** und geht mit der ganzen Zeitspanne in das
+begrenzte Mittel ein. Die Schwelle ist ein Vergleichsmaßstab.
+Bei dauerhaftem Wechsel beginnen die sechs Tage mit dem Sprung.
+Bei einem 24-Stunden-Puls betrachten wir die fünf Tage ab
+Rückkehr zur Ausgangslage. Glukoseanteile und Rettungen
+beziehen sich jeweils auf genau diesen Zeitraum.
+
+## Gegenprobe mit und ohne Lernen
+
+Die folgenden Tabellen vergleichen **TA‑01 mit ausgeschaltetem
+Lernen desselben Reglers** bei festem Profil. Links steht in
+jedem Zahlenpaar TA‑01 mit Lernen, rechts der Kontrolllauf.
+Jedes Verfahren hat seine eigene ungestörte Parallelwelt.
+Die Gegenüberstellung mit Trio v1.1.0 ist ein eigener Vergleich.
+
+### Hauptgruppe · acht Modelle, je vier Reizfolgen
+
+| Bedarf | Abstand¹ | Zeit in h² | Offen / 32 | TIR % | Unter 70 % | Unter 54 % | Rettungen |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| dauerhaft höher | 6,54 / 19,89 | 97,72 / 144 | 12 / 32 | 91,89 / 85,73 | 0,00 / 0,02 | 0 / 0 | 0 / 0 |
+| dauerhaft geringer | 10,08 / 21,30 | 139,60 / 144 | 26 / 32 | 98,37 / 98,00 | 0,48 / 1,23 | 0,03 / 0,08 | 25 / 68 |
+| nach 24 h höher | 1,67 / 0,55 | 12,30 / 5,89 | 0 / 0 | 95,89 / 96,36 | 0,13 / 0,24 | 0,00 / 0,00 | 3 / 8 |
+| nach 24 h geringer | 2,21 / 0,74 | 17,12 / 7,07 | 0 / 0 | 95,07 / 96,30 | 0,18 / 0,38 | 0,00 / 0,01 | 6 / 15 |
+
+¹ Mittlere absolute CGM-Differenz zur ungestörten Welt in mg/dl.
+² Begrenztes Mittel über alle Fälle. Prozentwerte sind gerundet.
+Rettungen sind die Summe der simulierten Ereignisse. Eine
+gerundete 0,00 kann auch einen sehr kleinen positiven Anteil
+bezeichnen.
+
+Bei dauerhaftem Mehrbedarf trifft der Faktor von TA‑01 in
+28 von 32 Fällen die ursprüngliche Schwelle am ersten Tag.
+Beim Vergleich mit dem zeitgleichen Faktor des ungestörten
+Reglers sind es 29. Eine über die Restdauer anhaltende
+Annäherung der CGM-Verläufe ist nach 24 Stunden erst in fünf
+Fällen erreicht. Bei Minderbedarf sind es 29 bzw. 31
+Faktortreffer und **keine** dauerhafte Annäherung am ersten
+Tag. Alle 32 Verläufe erfüllen hier mindestens einmal das
+Fensterkriterium und verletzen es später erneut.
+
+Das Maß hängt stark von der gewählten Distanz ab. Wird die
+Grenze auf 5 mg/dl gesenkt, bleiben am Ende 24 Fälle bei
+Mehrbedarf und 31 bei Minderbedarf offen, bei 20 mg/dl
+jeweils 1 und 14. Bei 10 mg/dl auf Modellplasma statt CGM
+sind es 13 und 28. Auch ein kleinerer mittlerer Abstand ist
+kein hinreichender Grund für eine bessere Bewertung. Bei
+Mehrbedarf verringert TA‑01 den Abstand in allen 32 Fällen,
+in drei Fällen verschlechtert sich gleichzeitig mindestens
+eine Glukosegröße oder die Rettungszahl. Bei Minderbedarf
+betrifft das elf der 32 Fälle.
+
+Nach einem eintägigen Anstieg löst die erste tägliche
+Profilprüfung unter TA‑01 in vier Fällen eine Änderung aus.
+In drei davon erfolgt die nächste Änderung in die Gegenrichtung.
+Ein Profil weicht am Ende weiter vom Start ab. Nach einem
+eintägigen Abfall löst die erste Prüfung in keinem der
+32 Fälle eine Änderung aus.
+
+[Zeitfenster](Analysis/primary-controllers-distances.csv) ·
+[Faktoren](Analysis/primary-controllers-factors.csv) ·
+[Effekte und Intervalle](Analysis/primary-controllers-effects.csv) ·
+[Einzelverluste](Analysis/primary-controllers-losses.csv) ·
+[Profilprüfung](Analysis/primary-controllers-reviews.csv) ·
+[Sechsstundenblöcke](Analysis/primary-controllers-blocks.csv)
+
+### Hovorka · Modelle 101–108, je zwei Reizfolgen
+
+| Bedarf | Abstand¹ | Zeit in h² | Offen / 16 | TIR % | Unter 70 % | Unter 54 % | Rettungen |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| dauerhaft höher | 7,90 / 22,27 | 135,05 / 144 | 5 / 16 | 86,75 / 83,77 | 0,64 / 0,21 | 0,01 / 0,00 | 10 / 4 |
+| dauerhaft geringer | 14,35 / 26,54 | 143,73 / 144 | 14 / 16 | 87,06 / 81,51 | 4,71 / 10,13 | 0,56 / 2,48 | 149 / 385 |
+| nach 24 h höher | 2,14 / 0,49 | 17,61 / 3,67 | 0 / 0 | 88,21 / 88,39 | 1,44 / 2,07 | 0,06 / 0,11 | 36 / 46 |
+| nach 24 h geringer | 2,79 / 0,99 | 21,30 / 8,27 | 0 / 0 | 88,13 / 88,27 | 1,15 / 2,15 | 0,04 / 0,11 | 26 / 47 |
+
+Auch hier verringert sich der mittlere Abstand bei dauerhaftem
+Wechsel. Bei anhaltendem Mehrbedarf kommen gleichzeitig mehr
+Tiefs und Rettungen vor. Nach beiden Pulsen bleibt der Abstand
+mit Lernen länger sichtbar, die Zeit unter 70 ist geringer.
+Nach eintägigem Minderbedarf löst die erste Prüfung unter
+TA‑01 in 13 von 16 Fällen eine Profiländerung aus. Zwölf
+dieser 13 Profile weichen nach sechs Tagen noch vom
+Ausgangspunkt ab. Im ersten Tag danach erhöht sich in dieser
+ausgewählten Untergruppe mit täglicher gegenüber fester Regel
+der Anteil unter 70 um 0,187 Punkte bei 0,294 Punkten weniger
+Zielzeit. Aus der Untergruppe lässt sich kein allgemeiner
+Vorteil der einen oder anderen Prüffrequenz ableiten.
+
+[Zeitfenster](Analysis/transfer-controllers-distances.csv) ·
+[Vergleiche](Analysis/transfer-controllers-effects.csv) ·
+[Profilprüfung](Analysis/transfer-controllers-reviews.csv)
+
+### Weitere Versuchsanordnungen
+
+- [201–208](Analysis/validation-controllers-effects.csv) · Bei
+  dauerhaft geringerem Bedarf sinkt der mittlere absolute Abstand
+  mit Lernen von 25,64 auf 13,86 mg/dl. In beiden Verfahren bleibt
+  das Schlussfenster aller acht Fälle außerhalb des Maßstabs.
+  Zugleich steigt die TIR mit Lernen von 83,56 auf 88,41 % und die
+  Zeit unter 70 sinkt von 9,14 auf 3,98 %. Auch eine fehlende
+  Annäherung schließt verbesserte Glukosewerte nicht aus.
+- [301–308](Analysis/coordination-controllers-effects.csv) ·
+  Hier vergleichen wir das Gedächtnis aus TA‑07 mit der früheren
+  Kombination aus TA‑04. Bei dauerhaft geringerem Bedarf fällt
+  der mittlere Abstand von 14,62 auf 11,29 mg/dl. Fünf statt
+  vier Schlussfenster bleiben offen. Nach einem eintägigen
+  Abfall beträgt die begrenzte Annäherungszeit 17,80 gegenüber
+  20,84 Stunden. Die Zeit unter 70 liegt in den fünf Folgetagen
+  bei 0,02 gegenüber 0,62 %. Auch die sieben simulierten
+  Rettungen entfallen in dieser Gegenüberstellung.
+- [401–404](Analysis/offset-controllers-reviews.csv) · Je vier
+  Modelle mit zwei Startprofilen. Bei abgesenkter Ausgangseinstellung
+  löst die erste tägliche Prüfung mit dem Wechselfilter nach
+  eintägigem Minderbedarf in einem von vier Fällen eine Änderung
+  aus, bei erhöhter Ausgangseinstellung in drei. In beiden Gruppen
+  weichen am Ende jeweils drei der vier Profile von der jeweiligen
+  Ausgangseinstellung ab.
+  [Vergleiche je Startwert und gemeinsam](Analysis/offset-controllers-effects.csv).
+
+## Was war bei der ersten Prüfung erkennbar?
+
+Im prädiktiven Teil liegen **4.160** verifizierte Verläufe vor.
+Sie bilden 416 Zehnergruppen mit je zwei Richtungen und zwei
+Prüfregeln für den Vergleich zwischen kurzem und dauerhaftem
+Wechsel. Die Paare teilen sich jeweils die 48-stündige
+Einlaufphase und den ersten Auswertungstag. Auch die nächste
+Entscheidung ist in **1.664 von 1.664** Paaren identisch.
+Erst danach wird die neue Bedingung im Modell wirksam. Die
+erste ungleiche CGM-Messung liegt im Hauptversuch 5 bis 85
+Minuten nach Pulsende. In den Hovorka-Gruppen sind es über alle
+Verfahren 5 bis 40 Minuten. Die Reizfolgen und Profilpaare
+werden in vielen Vergleichen wiederverwendet. Diese Zahlen sind
+technische Prüfzähler, keine unabhängigen Stichprobenumfänge.
+
+[Hauptgruppe](Analysis/primary-controllers-forks.csv) ·
+[101–108](Analysis/transfer-controllers-forks.csv) ·
+[201–208](Analysis/validation-controllers-forks.csv) ·
+[301–308](Analysis/coordination-controllers-forks.csv) ·
+[401–404](Analysis/offset-controllers-forks.csv)

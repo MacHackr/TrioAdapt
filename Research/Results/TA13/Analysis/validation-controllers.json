@@ -1,0 +1,85 @@
+{
+  "arm_pairs": [
+    [
+      "adapt",
+      "ablation"
+    ],
+    [
+      "combined",
+      "adapt"
+    ],
+    [
+      "memory",
+      "combined"
+    ],
+    [
+      "regime",
+      "combined"
+    ],
+    [
+      "regimeMemory",
+      "regime"
+    ],
+    [
+      "regimeMemory",
+      "memory"
+    ]
+  ],
+  "arms": [
+    "adapt",
+    "ablation",
+    "combined",
+    "memory",
+    "regime",
+    "regimeMemory"
+  ],
+  "bootstrap": {
+    "generator": "numpy PCG64",
+    "interpolation": "linear",
+    "limits": [
+      0.025,
+      0.975
+    ],
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "inputs": {
+    "PAIRED_TIME.md": "58b2fc062e739f53566a8a0b03e29da20254168e06655f1a2d06b1ea7cc75568",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "paired_analysis.py": "90c52babc5e9ca8b8678bc2c4439a29e457070fa9256f9bfdd373e2e70dee664",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "paired_tables.py": "f5a55a3c9c6e31d7e1cc221c60398ed2b0c11d43e1690ce44b929f456e5f3f26",
+    "paired_time.py": "54b2c9d42f739e2b1e1385a495bc200b888b2e0f0219cc939b1cb01f92253dea",
+    "paired_trace.py": "2ff796d80be030cb4caebad5ead346e39a9ef22cc77cfd37260d7cc55bbf6371",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "e78273a99e417f8c8f55f2d42211ebab2488b15262bdff6c30cbd1b4bcd08839"
+  },
+  "outputs": {
+    "validation-controllers-absolute.csv": "0e8a3c466c3f8830ba8268aa7b9ce33e6f6c9fe5faa95337f941c7983907fcb4",
+    "validation-controllers-blocks.csv": "aa958a30e8d01a1ec7b7cbfc9b3c5dd6bf6ddf9a7e3eb4ed27742c9ab16158dc",
+    "validation-controllers-distances.csv": "208556d29ad71aba8f95340b323ba04dc040481056fd38663ddd0e79e76d2431",
+    "validation-controllers-effects.csv": "e07b52267916a46825231469d9b68bc8d84b9c04c8008d6bdf5e3fd91f9bd6c7",
+    "validation-controllers-factors.csv": "b07d1ce21b0e8c616a0d9059c634455e4920355cc0b540c48199850c19acaccc",
+    "validation-controllers-forks.csv": "00a8fa76cce0c34de423c318dbeb5b584d10f5cbe4a3d58d57440eda0e9b6b2e",
+    "validation-controllers-losses.csv": "35f55ca939b89455cb487b9730880689da15fa700ebcc23a92b7c3e45db8bda0",
+    "validation-controllers-reviews.csv": "d0f7b62b832eeb5850505ea5292ed36ca7f4d66a8efe86638f6b5ccbf7884895"
+  },
+  "plan": "validation",
+  "rows": {
+    "absolute": 72,
+    "blocks": 576,
+    "distances": 144,
+    "effects": 1620,
+    "factors": 72,
+    "forks": 168,
+    "losses": 48,
+    "reviews": 60
+  },
+  "stage": "controllers"
+}
