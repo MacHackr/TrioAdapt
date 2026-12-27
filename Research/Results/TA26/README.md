@@ -70,3 +70,37 @@ zusätzliche Einsparung an Änderungen gegenüber Trio. Keine der
 vier Regeln erreicht in einer einzelnen Aufteilung alle 14 Bedingungen.
 Eine gemeinsame Wahl mit erlaubtem Original wählt durchgehend Trio.
 Die verschiedenen Aufteilungen sind voneinander abhängig.
+
+### Kurzer unabhängiger Nachweis für die Hauptgruppe
+
+Nach der Auszählung wurde für jedes Profil unabhängig festgestellt,
+wie viele Zielschritte die Variante mit der jeweils **besten**
+Zielzeit bei Rückgang gegenüber dem Original gewinnen oder verlieren
+kann. Die Auswahl kennt in diesem Gedankenexperiment sogar die
+Richtung und die Profilweise. Nur die sieben Lernvarianten sind
+zugelassen. Die vier Startwerte jedes Profils wurden vorher summiert.
+
+| Profil | Fest | Täglich geprüft |
+|---|---:|---:|
+| 003 | +45 | +45 |
+| 004 | −142 | −142 |
+| 005 | +7 | +7 |
+| 006 | +5 | +5 |
+| 007 | −1 | −1 |
+| 008 | 0 | 0 |
+| 009 | +74 | +138 |
+| 010 | −61 | −61 |
+| Beste mögliche Summe in Fünf-Minuten-Schritten | **−73** | **−9** |
+
+Die Summe der jeweiligen Maxima ist eine Obergrenze für jede
+feste Wahl pro Profil. Schon diese Grenze ist negativ. Auch ein
+zufälliges Mischen je Profil kann sie im Mittel nicht übertreffen.
+Das sind 365 bzw. 45 Minuten Verlust **über 32 Fälle**, also
+mindestens 11,41 bzw. 1,41 Minuten je Sechstageverlauf im Mittel.
+Es geht um ein striktes rechnerisches Ziel. Daraus lässt sich
+keine klinische Relevanz der Größenordnung ableiten. Die Grenze
+betrifft diese sieben Varianten und die beschriebene Auswahl.
+Ein Regler mit einer anderen Rückkopplung ist damit nicht widerlegt.
+
+[Alle 14 Einzelgrenzen](primary-limits.csv) ·
+[Separate Berechnung](../../Study/assignment_bounds.py)

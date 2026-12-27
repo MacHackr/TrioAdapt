@@ -5763,3 +5763,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Alle 16.777.216 Zuordnungen der Hauptgruppe zweimal berechnet und bytegleich geprüft. Die 5.764.801 reinen Zuweisungen der sieben Lernvarianten verfehlen alle mindestens eine Zeitbedingung. Bei zugelassenem Original erfüllen 224.167 die 14 Punktbedingungen, 160 davon schützen die zwölf Zeitvergleiche in jedem Profil. Keine besteht zusätzlich den vereinbarten Rückkehrtest.
 - Vier Regeln mit jeweils einem ausgeblendeten Startwert erreichen über alle 32 Prüfpaare höchstens 13/14. Die Profilwahl mit möglichem Original scheitert am Gleichstand der Änderungszahl beim Anstieg. Keine behauptete Nutzervorhersage.
+
+## 2026-12-27 19:12 · 543 · TA26 · Additive Obergrenze unabhängig von der Aufzählung
+
+- Nach Sichtung der Zählung alle 14 Einzelgrenzen separat mit Dezimalarithmetik aus den Ausgangstabellen bestimmt. Selbst die jeweils günstigste Wahl für jedes Profil erreicht bei Rückgang über die 32 Fälle höchstens −73 Schritte mit festem und −9 mit täglich geprüftem Profil. Somit fehlen selbst im günstigsten Fall 365 bzw. 45 Minuten in der Summe.
+- Die zweite Berechnung reproduziert das Archiv. Die Schranken betreffen ausschließlich die sieben Verfahren mit einer festen Wahl pro Profil. 28 Tests einschließlich getrennter Auswertung aller Startwerte, Gleichstand und unabhängiger Ganzzahlprobe bestehen. Verzeichnis und Gesamtprüfung erweitert.

@@ -1,0 +1,15 @@
+scenario,policy,metric,unit,003,004,005,006,007,008,009,010,total,feasible
+up,fixed,tir,ticks,88,94,22,537,128,16,256,109,1250,True
+up,fixed,tbr70,ticks,0,0,0,0,0,0,-30,0,-30,True
+up,fixed,tbr54,ticks,0,0,0,0,0,0,0,0,0,True
+up,standard,tir,ticks,88,94,22,375,128,16,431,109,1263,True
+up,standard,tbr70,ticks,0,0,0,0,0,0,-22,0,-22,True
+up,standard,tbr54,ticks,0,0,0,0,0,0,0,0,0,True
+down,fixed,tir,ticks,45,-142,7,5,-1,0,74,-61,-73,False
+down,fixed,tbr70,ticks,-52,-1,-7,-3,-1,0,-185,-15,-264,True
+down,fixed,tbr54,ticks,0,0,0,0,0,0,-52,0,-52,True
+down,standard,tir,ticks,45,-142,7,5,-1,0,138,-61,-9,False
+down,standard,tbr70,ticks,-52,-1,-7,-3,-1,0,-125,-15,-204,True
+down,standard,tbr54,ticks,0,0,0,0,0,0,-12,0,-12,True
+up,standard,edits,edits,0,0,0,-3,0,0,-1,0,-4,True
+down,standard,edits,edits,0,0,0,0,0,0,-5,0,-5,True

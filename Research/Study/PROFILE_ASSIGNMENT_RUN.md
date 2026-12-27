@@ -70,3 +70,27 @@ verlangt beide vollständigen Gruppen.
   einen Wechsel.
 - `*.json` nennt die Eingaben, die 14er-Ergebnisse der sieben
   Einzelverfahren, die Größe der Aufzählung und die Ausgabeprüfsummen.
+
+## Zusätzliche Rechnung nach Sichtung der Auszählung
+
+`assignment_bounds.py` liest die acht Verfahrensreihen für dauerhafte
+Veränderungen separat mit Dezimalarithmetik. Es übernimmt keine
+Aufteilungs- oder Auswahlfunktion aus der Aufzählung. Der Abgleich
+gegen die gespeicherten Dateiprüfsummen bindet die Eingaben an den
+ursprünglichen Vergleich.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 Research/Study/assignment_bounds.py primary
+OPENBLAS_NUM_THREADS=1 python3 Research/Study/assignment_bounds.py transfer
+```
+
+`*-limits.csv` gibt für jede **einzelne** Hauptbedingung die beste
+mit ausschließlich den sieben neuen Verfahren erreichbare Differenz
+pro Profil und über alle Profile an. Bei der Zielzeit wird das größte,
+bei den Tiefzeiten und den Änderungen das kleinste Ergebnis genommen.
+Immer zuerst alle Startwerte eines Profils summieren, danach eine
+Variante auswählen. Diese 14 Optima müssen nicht mit derselben Wahl
+erreichbar sein. Ein verfehltes Einzeloptimum schließt eine gemeinsame
+Lösung aus. Das Erreichen aller Einzeloptima beweist keine gemeinsame
+Lösung. Die Berechnung wird nach der Aufzählung mit `--write` erstellt
+und im Gesamtprüfer **ohne** Schreiboption wiederholt.

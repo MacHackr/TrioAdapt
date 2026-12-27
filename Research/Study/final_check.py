@@ -97,6 +97,7 @@ def paired_reports():
     check("stable_report", "all")
     check("rule_report")
     check("assignment_report", "all")
+    check("assignment_bounds", "all")
 
 
 def learning_reports():

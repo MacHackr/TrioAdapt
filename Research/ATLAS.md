@@ -90,6 +90,7 @@ wiederverwendete Verläufe werden nicht zusammengezählt.
 | TA‑25 | [Lernen bei konstantem und verändertem Bedarf](Study/LEARNING_CONTRAST.md) | [Was der Wechsel zusätzlich verändert](Results/TA25/README.md) |
 | TA‑25b | [Derselbe konstante Vergleich bei allen Tagesregeln](Study/STABLE_BOUNDS.md) | [Grenzen des zusätzlichen Abstands](Results/TA25b/README.md) |
 | TA‑25c | [Abweichende Rückkopplung neu simulieren](Study/RULE_COMPLETION.md) | [Vollständige Tagesregeln in der Hauptgruppe](Results/TA25c/README.md) |
+| TA‑26 | [Eine Wahl je Profil](Study/PROFILE_ASSIGNMENT.md) | [Vollständige Aufzählung und Wahl ohne den Prüfstart](Results/TA26/README.md) |
 
 ## Wie schnell ist die Anpassung?
 
@@ -150,6 +151,8 @@ haben. Deshalb werden verschiedene Fragen getrennt geprüft.
 | Hilft die laufende Umgewichtung des Schätzers? | TA‑21, Steuerung aus TA‑01 |
 | Was lernt ein Regler aus dem späteren Fehler seiner vorhergesagten Grenzen? | TA‑22, gesonderte Prüfung von Vorhersage und Zusatzsuche |
 | Ändert schon ein Messpunkt mehr oder weniger an der Tagesgrenze die Aussage? | TA‑23, alle 81 gemeinsamen Regeln und derselbe Glukoseverlauf nur bis zur abweichenden Änderung |
+| Entsteht der Vorteil erst beim Wechsel? | TA‑25 bis TA‑25c, gleiches Profil mit konstantem Bedarf als zusätzlicher Bezug |
+| Könnte für verschiedene Profile ein anderer Entwurf genügen? | TA‑26, alle Zuordnungen und davon getrennt vier Regeln für ausgeblendete Startwerte |
 
 Keine dieser Größen beobachtet Menschen, Bildschirmzeit oder die
 subjektive Belastung. Auch eine unveränderte TIR schließt zusätzliche
