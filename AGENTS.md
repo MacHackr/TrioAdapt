@@ -123,3 +123,16 @@ If access fails, preserve the commit locally and report the failure.
 - Profiles 301–308 were used in TA-07. Report TA-09 on these and
   the earlier cohorts as exploratory. The original controller
   comparisons, including TA-05's missed events, stay unchanged.
+
+## TA-09 timing follow-up
+
+- Keep the original ranking and both missing cutoffs at `b876e0ef4`.
+  The first procedure reduces to excluding locked dates. Do not
+  present this as benefit from prediction. `notice_lock.py` checks
+  the archival integer transfer before any later comparison.
+- TA-09b, defined in `Research/Study/REVIEW_BOUND.md`, is a separate
+  exploratory procedure. Early planning uses ranked groups only
+  from the frozen calibration. The late check is a reachability
+  statement about the artificial daily reviewer. It has no meaning
+  as a medical deadline. Confirm identical daily trajectories except
+  the reviews, and count short-notice requests separately.

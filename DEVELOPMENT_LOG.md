@@ -1765,3 +1765,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   erfolgreich. 1.108.800 Merkmale, 50.400 Ränge und 25.200
   Einladungen in Swift unabhängig aus den Messungen bestätigt.
   Noch keine Messung der fünf Terminpläne im Vergleich.
+
+## 2026-12-27 01:56 · 128 · TA‑09b · Grenze des zeitlichen Vorlaufs
+
+- Vorabplan für eine eigenständige Folgeuntersuchung gespeichert.
+  Drei unbekannte Messungen können das Einprozentkriterium
+  überschreiten. Eine selektive Entscheidung über die offene
+  Tagesprüfung wird deshalb erst bei zwei Restmessungen ohne
+  weitere Annahmen möglich. Herleitung und Geltungsbereich in
+  REVIEW_BOUND.md. Die ursprüngliche Rangregel bleibt unberührt.
+- Die frühe Priorisierung wird nur mit späterer Prüfung der noch
+  möglichen Änderungen eingesetzt. Keine Ergebnisse vorweggenommen.
+  Nächste Schritte sind die Überprüfung der Schranke, die
+  getrennte Rückkopplung und die Zeitmessung beider Varianten.
