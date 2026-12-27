@@ -6160,3 +6160,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Browserprüfung wählt pro vorhandener Gruppe den vorab bestimmten App-Fall in den sichtbaren Feldern aus. 8.640 Originalzeilen in fünf CSV-Downloads stimmen mit den separat neu berechneten Swift-Projektionen überein, einschließlich Glukose, Modellbereich, Faktor, Median und Änderungstakt. Die angezeigten Rettungszahlen stimmen ebenfalls. Zwei Gruppen kommen mit ihren vollständigen Archiven hinzu.
 - Xcode-Projektgraph gegen die Basis, 18 Arbeitsbereichseinträge, 30 lokale Framework-Ziele, 22 Namensvarianten, Trennung der App-Aufrufe und die ursprüngliche Reglerauswahl erneut geprüft. Bei GitHub Actions sind weiterhin null Läufe sichtbar. Kein iOS-Build. Der unabhängige Zwischenindex bestätigt 1.635 veröffentlichte Referenzfälle und 979 Sensorprojektionen in 93 Paketen.
+
+## 2026-12-27 23:30 · 615 · TA‑01 · Alternativer Korrekturfaktor und fehlende Rettung bis Profil 009
+
+- Die Originalrechnung mit dem virtuellen Quest-Ausgangswert bzw. ohne simulierte Rettung ist für weitere zwölf Verläufe vollständig. Beide Varianten betreffen getrennte Modellannahmen bei festem Profil. Die Vergleichsbasis und die primären Vorgaben bleiben unverändert.
+- 84/96 nachgeprüfte Originalverläufe, Teilstand `c9ed7fafa5be6776c780eda7a36f066e4b9ac175bcce986009456ff83b12922c`. Das letzte Profil ist in Arbeit. Die Website übernimmt nur vollständige Gegenproben.
