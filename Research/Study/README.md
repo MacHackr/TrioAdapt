@@ -697,3 +697,34 @@ Eingabevektor gelangen.
 Die späteren Gruppen `calibration` und `test` erst nach der
 jeweils im Plan festgelegten Auswahl öffnen. Die Studienprogramme
 verarbeiten hier nur die erlaubten künstlichen Profile und Startwerte.
+
+### TA‑10 · Verteilung über Zustände aus einer Stunde
+
+[Algorithmus, Optimierung und Übertragung](REGIME_FIT.md) sind
+getrennt festgelegt. Die Nachrechnung benötigt Python 3.12,
+NumPy 2.3.5 und pandas 2.2.3 sowie für die Vergleichsprüfung
+Swift. Für eine exakte Wiederholung dieselben BLAS-Bibliotheken
+und dieselbe Zielarchitektur verwenden. Die 25 zulässigen
+Eingabefelder sind in `regime_audit.FIELDS` festgeschrieben.
+Die unveränderten Lerndateien einer archivierten Ausführung
+reichen für die folgenden Schritte aus.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 Research/Study/regime_table.py fit
+python3 Research/Study/regime_table.py stopping
+python3 Research/Study/regime_fit.py --write
+python3 Research/Study/regime_parity.py --write
+```
+
+Ohne `--write` gegen die archivierten Dateien rechnen.
+`regime_fit.py` schreibt bei der Ersterzeugung alle 72
+Verlustwerte, beide gewählten Epochen, die auf die Gitterpunkte
+verteilte Trainingsmasse, die nach Gruppe und Verfahren
+aufgeteilten Fehler sowie die portable Funktion in Python-
+und Swift-Darstellung. Eine geänderte Tabelle darf nicht mit
+einer älteren Schätzung vermischt werden. `regime_parity.py`
+kompiliert nur die ganzzahlige Klassifikation, die generierten
+Parameter und den separaten Prüfer. Dieser sieht ausschließlich
+die Eingabematrix mit den zu erwartenden elf Werten je Zeile.
+Kein Regler, keine simulierte oder physische Pumpe.

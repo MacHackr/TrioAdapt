@@ -2083,3 +2083,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   der Bedingungen gestartet. Weiterhin eigenständige Welten,
   getrennte Prüfdaten und gesonderte Referenzserie. Ergebnisse
   erst bei vollständiger Reihe gegenüberstellen.
+
+## 2026-12-27 02:53 · 152 · TA‑10 · Kleine Klassifikation und ganzzahliger Ausführungsweg
+
+- Die Release-Fassung des Datenerzeugers zu `68046dfe7` hat
+  SHA-256 `a0675fddac951bf1989f476bbbb101559b093f06c022d3eecbb70dae09d698f9`.
+  Alle 48 Pilotgeschichten bestanden erneut. Erzeugung der
+  vollständig getrennten Lerngeschichten begonnen.
+- Implementiert sind Datenprüfung, lineares und nichtlineares
+  Lernen, numerische Gradientenprüfungen, Übertragung und
+  unabhängiger Swift-Abgleich. 166 Python-Prüfungen und zwei
+  neue Swift-Prüfungen erfolgreich. Bei untrainierten Gewichten
+  stimmen alle 210.782 Ausgaben für 9.162 Pilotstunden und 10.000
+  künstliche Grenzvektoren überein. Das ist allein ein Test des
+  Rechenwegs. Wiederholung nach Auswahl mit sämtlichen zulässigen
+  Stunden beider Gruppen erforderlich.
