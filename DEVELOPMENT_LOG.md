@@ -1369,3 +1369,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   versteckte Lücken in einer Fallserie und Wiederaufnahme mit
   veränderten Nachweisen. Für die spätere TA‑07-Serie fehlen noch
   die freizugebenden Profile und die neue Planoption in `campaign.py`.
+
+## 2026-12-27 00:43 · 101 · TA‑08 · Protokoll zum Lernen bei kurzen Messausfällen
+
+- Vor der Implementierung Fragestellung, Zeitbehandlung, 13
+  Ausfallmuster und 16.640 Versuche in `Research/Study/GAPS.md`
+  festgehalten. Kein Nachtrainieren an den betroffenen Gruppen.
+- Verglichen werden die unveränderte TA‑04-Kombination, ein einfaches
+  Aneinanderreihen nutzbarer Stunden, vollständige Stunden mit
+  Zeitausrichtung und zeitlich ausgerichtete Teilstunden.
+  Hauptvergleich und acht Kriterien pro dauerhafter Richtung stehen
+  fest. Ausbleibendes Lernen und ausbleibende sichtbare Änderungen
+  werden getrennt erfasst.
+- Kontrollanforderung vor der Interpretation ist insbesondere die
+  exakte Wiederholung der früheren Befunde aus TA‑04 und TA‑06b.
+  TA‑07 läuft unabhängig davon mit der gesicherten Binärdatei weiter.
