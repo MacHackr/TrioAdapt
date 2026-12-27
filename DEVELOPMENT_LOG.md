@@ -5124,3 +5124,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die verbleibenden festgelegten Reihen können freie Prozesse vom Listenende her nutzen. Das betrifft nur den logarithmischen Referenzarm, Modellvarianten und die Prüfung mit längeren Abständen. Keine Auswahl nach Messwerten, kein Eingriff in Hauptlauf oder Ergebnisdateien.
 - 15 Tests des historischen Einzelaufrufs und der Verteilung bestanden, darunter drei gleichzeitig gestartete Prozesse, Wiederanlauf nach Fehler und unveränderte vorhandene Dateien. Zeitüberschreitungen im Hauptlauf erfordern weiterhin eine vollständige Wiederaufnahme vor dem Export.
+
+## 2026-12-27 14:07 · 415 · TA‑22 · Hauptgruppe 003–010 mit fester und gelernter Prognosespanne
+
+- 960 Verläufe, 1.474.560 Takte der Zusatzsuche und 2.917.886 ausgewertete Prognosen. Alle Vergleiche aus dem Archiv erneut berechnet. In 86 von 320 Verläufen bessere Prognose auf derselben Messfolge, davon 42 mit mindestens einer schlechteren Sensorzeit gegenüber festen Grenzen im separaten Regelkreis.
+- Je sechs von 14 Punktbedingungen gegenüber festen Grenzen und erstem Entwurf. Beide Varianten gegen Trio 12/14. Täglich bei Rückgang mit Lernen sechs statt neun Änderungen, aber 0,307 Prozentpunkte weniger Zielzeit. Nach einem eintägigen Rückgang am Folgetag 2,799 Punkte weniger. Bekannte Hauptgruppe, keine neue Auswahl.

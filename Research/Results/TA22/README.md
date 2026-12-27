@@ -218,3 +218,79 @@ neuen Reize wurde kein Trio-Arm geplant.
 [Gemeinsame Fälle](Analysis/freshH-agreement.csv) ·
 [Feste Grenzen](Analysis/freshH-onlineBand-vs-staticBand.csv) ·
 [Erster Entwurf](Analysis/freshH-onlineBand-vs-adapt.csv)
+
+## Hauptgruppe 003–010 mit fester und gelernter Prognosespanne
+
+Die 320 Szenarien je Arm umfassen insgesamt 960 Verläufe.
+Alle 320 Referenzläufe des ersten Entwurfs stimmen mit dem
+früheren Versuch überein. Für die beiden zusätzlichen Varianten
+wurden 1.474.560 Takte und 2.917.886 aufgelöste Prognosen geprüft.
+Die Hauptgruppe ist aus früheren Untersuchungen bekannt.
+
+### Was gewinnt das Lernen gegenüber festen Grenzen?
+
+Auf den jeweils gleichen Daten des lernenden Arms sank der
+Verlust für die drei Quantile nur in **86 von 320** Verläufen.
+Im Mittel stieg er von 7,336 auf 7,438. Nach einem gemeldeten
+Ereignis verbesserte sich die 150-Minuten-Prognose von 11,100
+auf 8,546. Ohne solches Ereignis verschlechterte sie sich von
+8,411 auf 9,199. Das erklärt, warum sich ein Erfolg nach einer
+Meldung nicht auf den gesamten Verlauf übertragen lässt.
+
+Bei **42 der 86** günstigeren Prognosen verschlechterte sich
+in den getrennten Regelkreisen mindestens eine der drei
+Sensorzeiten gegenüber der Variante mit festen Grenzen.
+Zwei der 320 Verläufe benötigten weniger Profiländerungen.
+In keinem Fall kamen eine bessere Prognose, weniger Änderungen
+und mindestens gleich gute Glukosezeiten zusammen. Bei festem
+Profil sind Änderungen ausgeschlossen. Für eine Einsparung
+kommen daher nur die 160 täglich geprüften Fälle infrage.
+
+Gegen feste Grenzen erreicht der lernende Arm **6/14**
+Punktbedingungen. Bei dauerhaftem Anstieg verliert er 0,749
+bzw. 0,613 Prozentpunkte Zielzeit mit festem bzw. täglich
+geprüftem Profil. Bei täglicher Prüfung fallen fünf statt
+drei Änderungen an. Beim Rückgang bleibt die Zahl bei sechs,
+die Zeit unter 54 steigt geringfügig um 0,009 bzw. 0,002 Punkte.
+Gegen den ersten Entwurf ohne Zusatzsuche sind es ebenfalls
+**6/14**. Hier bleibt die Zahl der Änderungen in beiden
+Richtungen gleich.
+
+### Was ändert sich gegenüber Trio 1.1.0?
+
+Je 32 Paare pro Zeile. Differenzen der Sensorzeiten in
+Prozentpunkten, jeweils Zusatzsuche minus Trio. Die beiden
+Zeitangaben beziehen sich auf feste und täglich geprüfte
+Einstellungen in dieser Reihenfolge. Änderungen sind Summen
+bei täglicher Prüfung.
+
+| Grenzen und Bedarf | Änderungen | Δ Zielzeit | Δ unter 70 | Δ unter 54 |
+|---|---:|---:|---:|---:|
+| Gelernt, Anstieg | 5 / 8 | +1,260 / +1,260 | −0,033 / −0,013 | 0 / 0 |
+| Gelernt, Rückgang | 6 / 9 | −0,423 / −0,307 | −0,425 / −0,307 | −0,065 / −0,009 |
+| Fest, Anstieg | 3 / 8 | +2,009 / +1,874 | −0,024 / −0,018 | 0 / 0 |
+| Fest, Rückgang | 6 / 9 | −0,378 / −0,316 | −0,403 / −0,246 | −0,074 / −0,011 |
+
+Beide Varianten erfüllen **12/14** Punktbedingungen. Beide
+verfehlen die Zielzeit beim Rückgang in beiden Prüfregeln.
+Die Intervalle stützen zehn bzw. acht Bedingungen, schließen
+bei allen vier Änderungsvergleichen Gleichstand ein.
+Bei festem Profil reagiert der Faktor der lernenden Variante
+bis Stunde 24 bei Anstieg in 29 und bei Rückgang in 30 der
+32 Fälle. Die [unterschiedlichen Faktorgrenzen](../TA16/README.md)
+sind bei der Einordnung zu beachten.
+
+Bei nur einem Tag Mehrbedarf führen beide Varianten zu sechs
+statt vier Änderungen. Beim eintägigen Minderbedarf entfällt
+je eine Änderung. Am Folgetag geht mit täglicher Prüfung
+trotzdem Zielzeit verloren. Die mittlere Differenz beträgt
+−2,799 Punkte bei gelernten und −2,821 bei festen Grenzen.
+
+[Messwerte](primary-measurements.csv) · [Prüfung](primary.json) ·
+[Kontexte](Analysis/primary-forecast.csv) ·
+[Suche](Analysis/primary-search.csv) ·
+[Gemeinsame Fälle](Analysis/primary-agreement.csv) ·
+[Feste Grenzen](Analysis/primary-onlineBand-vs-staticBand.csv) ·
+[Erster Entwurf](Analysis/primary-onlineBand-vs-adapt.csv) ·
+[Gelernt gegen Trio](Analysis/primary-onlineBand-vs-trio.csv) ·
+[Fest gegen Trio](Analysis/primary-staticBand-vs-trio.csv)

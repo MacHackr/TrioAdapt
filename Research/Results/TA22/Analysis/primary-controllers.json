@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "band_analysis.py": "08fd7a88d40f1d301fffe62f98ed23988395f674ef0987dbc7b74169836b0e46",
+    "band_runner.py": "069f4eb03497aea56be162047842b8d682b4c929065e45f95bf1b62759104bbf",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "measurements": "36b6e89966a7d58c498108153393839527915a7a9093ff79d5585da4a5cc39a6",
+    "pool_analysis.py": "c0bd00c030b3244aa76814e3400cf0dc3df65c90fd740b069c8430f24c77c598"
+  },
+  "outputs": {
+    "primary-agreement.csv": "5abebe454f610bcc298cc5790625dae09784b4e8c7567a0ef6bff49d4256d090",
+    "primary-forecast.csv": "1b116982d6045a7cf3618e5394bbfe46916e8056f9abe70a424514a645d40ee2",
+    "primary-onlineBand-vs-adapt.csv": "640f5b0c07c0306e2ac44a0613857b2c92f219fcebf70cc4b20863d77527aed2",
+    "primary-onlineBand-vs-adapt.json": "43cb7bf65f9c9dbaf6e7d529f2211571a04fd0f2fa05dd22036fdd788632532c",
+    "primary-onlineBand-vs-staticBand.csv": "04a738825c33a0308543108c4d347bed3d94ceaa592a9dd6fe781aa46ab5bd88",
+    "primary-onlineBand-vs-staticBand.json": "bfc07b081230429827f8601802947bb3f0ba9f0acfaaa0515e0b38bbe3ad45d8",
+    "primary-search.csv": "031b0b7ec865bb0c87a98bf7d804f2c7acbed3c3f456c08ba760a409b3f396c2"
+  },
+  "plan": "primary"
+}
