@@ -226,3 +226,24 @@ If access fails, preserve the commit locally and report the failure.
 - Keep absolute glucose outcomes alongside all distances. Two identical
   adverse curves are a counterexample to interpreting proximity as
   good control. Retain the original TA-01 analysis and criterion.
+
+## TA-14 one prospective deferral
+
+- Read `Research/Study/DEFERRAL.md`. This is a separate synthetic
+  decision experiment on TA-01, TA-04 and TA-07. Never use a
+  future outcome, a patient's data, a device, the true model
+  change or the identity of the controller to make this decision.
+  Do not convert an experimental omission into a reminder policy
+  or a change to real settings.
+- Fit the specified ridge score only on seeds 11000–11127 of
+  development profiles 001, 002, 901–904. Select a threshold on
+  11128–11191. Keep 11192–11287 closed until this choice, its
+  evidence and implementation are fixed and pushed. Program
+  checks use 10992–10999. The five earlier TA-12 groups are
+  exploratory repeats only, after the freeze.
+- A reachable downward change, an incomplete prefix, a prior
+  low in the prefix, or day five precludes a learned deferral.
+  The first eligible opportunity consumes the single choice.
+  Require the real closed-loop test trajectory to match its
+  prespecified branch. Never report a deferred opportunity as
+  a reduction without counting all later changes.

@@ -3118,3 +3118,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Eingaben geprüft. Die direkten Zusatzprüfungen folgen
   nach Abschluss aller fünf Gruppentabellen. Bis zur
   vollständigen Originalreferenz kein Schlussvergleich.
+
+## 2026-12-27 06:07 · 224 · TA-14 Vorabfestlegung einer einmaligen Aufschubentscheidung
+
+- Die Terminwahl soll aus zwei unabhängig fortgesetzten
+  virtuellen Verläufen lernen, ob eine mögliche Änderung in
+  der Tagesregel bis zur nächsten Gelegenheit warten konnte.
+  Nur die erste geeignete Gelegenheit in vier Tagen. Eine
+  mögliche Absenkung schließt den erlernten Aufschub aus.
+- Eingänge, Score, Regressionsgewichte als Rechenvorschrift,
+  Verlustfunktion, Grenzwahl und getrennte Entwicklungsbereiche
+  vor dem ersten Versuch dokumentiert. Keine Änderung der
+  eingefrorenen Verfahren oder früheren Kriterien.
+- Die 1.040 Wiederholungen auf den früheren Modellreihen sind
+  eine getrennte Exploration nach der Auswahl. Nächster Schritt
+  ist die Umsetzung der kausalen Messgrenze und der beiden
+  Gegenläufe in Swift.
