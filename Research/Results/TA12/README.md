@@ -33,6 +33,7 @@ Glukosekontrolle noch eine Entlastung im Vergleich mit Trio.
 | [201–208](Schedules/validation.json) | 240 | 7.680 | 538 | 148 | 13 | [600](Schedules/validation-links.csv) |
 | [301–308](Schedules/coordination.json) | 160 | 5.120 | 464 | 79 | 13 | [320](Schedules/coordination-links.csv) |
 | [401–404](Schedules/offset.json) | 240 | 7.680 | 764 | 124 | 13 | [480](Schedules/offset-links.csv) |
+| **Gesamt** | **2.080** | **66.560** | **4.341** | **1.455** | **13** | **5.000** |
 
 Bei 104 der 960 Aufgaben der Hauptgruppe entstehen unterschiedliche
 Profilverläufe je nach Terminplan. Das umfasst auch die beiden
@@ -45,5 +46,18 @@ zuvor untersuchten Fällen kommt der Zwei-Termin-Plan hinzu.
 Die [ersten 384 direkten Vergleichsläufe](Schedules/controls.json)
 stimmen bytegenau mit der Rekonstruktion überein. Alle zwölf
 Kontrollaufgaben gehören zu den Fällen mit nur einer Klasse.
-Die getrennte zusätzliche Prüfung der stärker verzweigten
-Verläufe ist daher für die Interpretation wichtig.
+Die [896 zusätzlichen Einzelläufe](Schedules/branches.json)
+prüfen deshalb je Verfahren und Gruppe die stärker verzweigten
+Verläufe. Alle 28 ausgewählten Aufgaben hatten mehrere Klassen,
+zwischen vier und dreizehn je Aufgabe, insgesamt 308. Alle 32
+Pläne jeder Aufgabe stimmten Schritt für Schritt mit der
+Rekonstruktion überein, insgesamt 353.493.598 verglichene Bytes.
+Die Auswahl beruhte ausschließlich auf der Verzweigung und dem
+vorher festgelegten Verfahren zur Auflösung von Gleichständen.
+
+Bei 625 von 2.080 Aufgaben verändert die Terminfolge den
+Profilverlauf. Die übrigen 1.455 mit einer einzigen Klasse
+dürfen nicht als eingesparte Eingriffe gezählt werden. Im
+simulierten Alltag mit täglicher Prüfung hätte es dort bereits
+keinen Eingriff gegeben. Die Zahl der Aufgaben ist keine Zahl
+unabhängiger Personen. Ein Profil kommt mehrfach vor.

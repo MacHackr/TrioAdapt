@@ -3179,3 +3179,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Eingaben geprüft. Die direkten Zusatzprüfungen folgen
   nach Abschluss aller fünf Gruppentabellen. Bis zur
   vollständigen Originalreferenz kein Schlussvergleich.
+
+## 2026-12-27 06:24 · 229 · TA-12 Direkte Prüfung der verzweigten Verläufe
+
+- Alle 896 vorab festgelegten Einzellaufproben stimmen über je
+  2.304 Takte bytegenau mit den Terminplänen überein. Alle 28
+  Aufgaben verzweigen tatsächlich, vier bis 13 Klassen je Aufgabe.
+  Zusatzvergleich über insgesamt 353.493.598 Bytes.
+- Vollständige Terminmatrix mit 66.560 Plänen, 4.341 verschiedenen
+  Verläufen je Aufgabe aufsummiert, 5.000 früheren Endpunkten.
+  Bei 1.455 der 2.080 Aufgaben bleibt jeder mögliche Terminplan
+  ohne tatsächliche Profiländerung. Das ist keine zusätzliche Ersparnis.
+- Reproduktion aus dem Repository und erneute Rohdatenprüfung
+  gestartet. Der Abgleich mit den getrennten Originalreferenzen
+  erfolgt nach deren jeweiligem Abschluss.
