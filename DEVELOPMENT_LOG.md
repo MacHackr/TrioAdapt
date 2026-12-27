@@ -5688,3 +5688,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Deutsche, statische Projektseite mit lokalem Liniendiagramm aus den Einzelzeiten. Richtungswechsel, gemeinsame Erreichbarkeit, Regler bis 72 Stunden und erklärter Faktorbegriff. Fünf Bedarfsverläufe mal zwei Prüfweisen mit Änderungen, Zeitanteilen, Minuten und Einzelintervallen für die 14 Hauptbedingungen.
 - Grundgerüst für die Einzelfälle, Lernkontrolle und App-Nachweise angelegt. Syntax beider Dateien geprüft. Mit lokalem Chromium bei 375, 390, 1.366 und 1.400 Pixeln gerendert, keine horizontale Seitenüberbreite. Keine externe Veröffentlichung.
+
+## 2026-12-27 18:41 · 528 · Website · Messzeitpunkte unabhängig im Browser auswerten
+
+- Die lokale Berechnung entpackt nur ein Paar, trennt Sensorlücken von den vier beobachteten Modellklassen und vergleicht dieselben Fünf-Minuten-Schritte beider Regler. Export als CSV mit Modellklasse, internem Faktor und Quellhash.
+- `node Website/tools/test_pair.cjs primary validation coordination offset` prüft 560 Paare und alle 7.840 Tabellen der beiden Signale, je sechs Tage und Gesamtlauf. Alle Einträge, gemeinsame, getrennte und fehlende Minuten stimmen mit TA24 überein. Grenzwerte, ungültige Daten und Export separat geprüft.
