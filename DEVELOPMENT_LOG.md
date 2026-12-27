@@ -2977,3 +2977,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Faktoränderung und Rückkehr. Geänderte Teilgruppen werden mit
   ihren eigenen Nennern beschrieben. Vier zusätzliche Tests
   bestanden. Die drei Hovorka-Gruppen laufen getrennt weiter.
+
+## 2026-12-27 05:43 · 214 · TA-13 Paarvergleiche und 1.440 weitere Kurven
+
+- Die Hovorka-Profile 101–108 und 201–208 liefern 144
+  vollständige Zehnergruppen mit 576 gleichen Vorgeschichten
+  bis zur Entscheidung am Pulsende. Die jeweils erste
+  abweichende Messung lag fünf bis 40 Minuten danach.
+- Paarung auf identischen äußeren Reizen, 10.000
+  Wiederholungen mit Resampling vollständiger Profile. Neben
+  Zeiten und Glukosewerten auch nachteilige Einzelfälle bei
+  früherer Annäherung. Keine neue Reglerauswahl.
+- Fünf neue Tests für Paarung, Zeitbegrenzung, Abweichungen,
+  abhängige Startwerte und Originalstufen bestanden. Probelauf
+  der Auswertung für die Haupt- und Profilfehlergruppe erfolgreich.
+  Noch ausstehend sind 301–308 und die Originalreihen.

@@ -99,3 +99,54 @@ drei Tagen. Die Zeilen für geänderte, unveränderte und nach
 Richtung aufgeteilte Fälle enthalten nebeneinander die gesamte
 Zahl `pairs` und die jeweilige Untergruppe `cases`. In leeren
 Untergruppen werden keine Ergebniswerte berechnet.
+
+## Vollständige Tabellen ohne lokale Rohdaten prüfen
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 Research/Study/paired_analysis.py primary transfer validation coordination offset
+python3 Research/Study/paired_analysis.py primary transfer validation coordination offset --stage trio
+python3 Research/Study/paired_analysis.py primary --stage dynamic
+```
+
+Jede Zeile prüft nur vollständige Stufen. Bis zum Abschluss aller
+Gruppen den jeweiligen Einzelversuch angeben. Mit
+`--write --output PFAD` lassen sich die Dateien in einen neuen
+Ordner schreiben. Die Eingaben wählt `--source PFAD` aus.
+
+Die Vergleiche unter `Analysis` setzen die in
+[PAIRED_TIME.md](PAIRED_TIME.md) bestimmten Maßstäbe um. Die
+ursprüngliche Fragestellung bleibt die Gegenüberstellung von
+TA‑01 mit Trio. Dazu kommen die vorab bestimmten Ergänzungen.
+Die Vergleiche der prädiktiven Regeln untereinander sind
+explorativ und dienen zum Verständnis der Einzelkomponenten.
+Bei `trio` werden alle verfügbaren Verfahren direkt mit dem
+Original verglichen. Die separate Stufe `dynamic` enthält TA‑01
+gegen die beiden dynamischen Varianten.
+
+- In `*-effects.csv` ist die Differenz immer links minus rechts.
+  Die 10.000 Ziehungen mit Zurücklegen erfolgen gemeinsam für
+  alle Startwerte eines Profils. 2,5. und 97,5. Perzentil der
+  Differenzmittelwerte sind beschreibend. Keine Korrektur für
+  Mehrfachvergleiche und keine klinische Verallgemeinerung.
+- Die Messgröße `restricted_h` verwendet Stunden. Ereignisse
+  wie `censored` sind Anteile von 0 bis 1. `violation_pct` ist
+  der Prozentanteil verletzter Fenster. Bei Glukosezonen ist
+  die Einheit Prozent bzw. Prozentpunkte. Für Rettungen und
+  Profiländerungen verwenden die Vergleiche **Mittel pro Fall**.
+  Die Einzeltabellen enthalten weiterhin Summen.
+- Bei `daily / first_post_vs_fixed` wird für jedes Verfahren
+  zuerst die Differenz zwischen täglicher und fester Regel nach
+  Pulsende gebildet. Verglichen werden diese Differenzen über
+  **alle** Fälle. Die Untergruppe mit tatsächlich geänderter
+  Einstellung kann je Verfahren anders zusammengesetzt sein.
+- `*-losses.csv` zeigt, wie häufig eine frühere dauerhafte
+  Annäherung an die jeweils ungestörte Kurve mit weniger
+  Zielzeit, mehr Tiefs oder mehr Rettungen als beim anderen
+  Verfahren einhergeht. `earlier` vergleicht streng die beiden
+  **begrenzten** Zeiten. `smaller` vergleicht den mittleren
+  absoluten Abstand. `resolved` zählt alle erreichten Endfenster
+  einschließlich nie verletzter Reihen. Für alle drei gelten
+  dieselben Einzelfälle, bei denen ein schlechterer Messwert
+  genügt. Die Zeitfenster entsprechen bei dauerhaftem Wechsel
+  sechs Tagen und bei Pulsen den fünf Tagen nach Rückkehr.

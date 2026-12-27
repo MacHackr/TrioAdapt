@@ -1,0 +1,43 @@
+{
+  "arms": [
+    "adapt",
+    "ablation",
+    "combined",
+    "memory",
+    "regime",
+    "regimeMemory"
+  ],
+  "histories": 480,
+  "inputs": {
+    "PAIRED_TIME.md": "58b2fc062e739f53566a8a0b03e29da20254168e06655f1a2d06b1ea7cc75568",
+    "cadence.py": "df33859354addfaa9a301a1e5492a84656f82b2e2d5ba62cae26a32ddbd069be",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "paired_time.py": "54b2c9d42f739e2b1e1385a495bc200b888b2e0f0219cc939b1cb01f92253dea",
+    "paired_trace.py": "2ff796d80be030cb4caebad5ead346e39a9ef22cc77cfd37260d7cc55bbf6371",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "outputs": {
+    "validation-controllers-blocks.csv": "496eb6f85de9f2daf668bc85a6fbae50121308a17357b7aad0e48bf22afbfe12",
+    "validation-controllers-distances.csv": "8260110c74403591adf893611b90b3febd91fd591cb7120b73c25a075934d56d",
+    "validation-controllers-factors.csv": "6e9c102b7eec7bffca38a1015563d9684019c5b061305006a288ca05d869745e",
+    "validation-controllers-forks.csv": "db4deaeaf35a9b977d56f469753637f82349ced786c1b53fa0f5fe08a6b752d4",
+    "validation-controllers-reviews.csv": "9629637a7ec0d341dcb2f9783ea1ff03ae307a1ee574968e8384a218119c930e",
+    "validation-controllers-sources.csv": "cb1464d8bc2658505d77d1457e100102665f091dfd2de0463e2a043acfb2f586"
+  },
+  "plan": "validation",
+  "raw_sha256": "89b0508bbd733c6c25736d94327ba67a97e366d4592e4fe803e4a5b3c5e8607b",
+  "rows": {
+    "blocks": 4608,
+    "distances": 1152,
+    "factors": 192,
+    "forks": 192,
+    "reviews": 96,
+    "sources": 480
+  },
+  "scored_sha256": "ccc53622ec5edec1b7db56df470f0e0186531beb79d7042d8a30f74e6893cd16",
+  "stage": "controllers"
+}

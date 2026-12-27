@@ -1,0 +1,43 @@
+{
+  "arms": [
+    "adapt",
+    "ablation",
+    "combined",
+    "memory",
+    "regime",
+    "regimeMemory"
+  ],
+  "histories": 960,
+  "inputs": {
+    "PAIRED_TIME.md": "58b2fc062e739f53566a8a0b03e29da20254168e06655f1a2d06b1ea7cc75568",
+    "cadence.py": "df33859354addfaa9a301a1e5492a84656f82b2e2d5ba62cae26a32ddbd069be",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "paired_time.py": "54b2c9d42f739e2b1e1385a495bc200b888b2e0f0219cc939b1cb01f92253dea",
+    "paired_trace.py": "2ff796d80be030cb4caebad5ead346e39a9ef22cc77cfd37260d7cc55bbf6371",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "outputs": {
+    "transfer-controllers-blocks.csv": "a921531fb157c64ff138e804b16acb682738f7f150cbb3b765edaba69b06d5c9",
+    "transfer-controllers-distances.csv": "ce8c22ab19af4d3cf9ba6d5ece41020fb328acecf0f51bea2012af86fb1fea69",
+    "transfer-controllers-factors.csv": "80e045688b0216807fdecf48ce3d9d23f1e0c9da4bc24f2ba39a29b62fc8799f",
+    "transfer-controllers-forks.csv": "c68cdc5660d02e95b21da385dfdfbd87865f88a93dee5881e0d8239470f3c0e6",
+    "transfer-controllers-reviews.csv": "9d25266887f75966c4de5918a1c6e788a15b0fc6176dd7fbc84d8e144150b3f0",
+    "transfer-controllers-sources.csv": "a8184c8febd6f551153f6427f2dcdab15ab3e973047dedd3a8409939f5978b39"
+  },
+  "plan": "transfer",
+  "raw_sha256": "065cf186b3a1b4f7d138bde12eb26ab79b673e2ae017ad3b42941c6110d15e2e",
+  "rows": {
+    "blocks": 9216,
+    "distances": 2304,
+    "factors": 384,
+    "forks": 384,
+    "reviews": 192,
+    "sources": 960
+  },
+  "scored_sha256": "44646c2a9b6821ac4125e28298d40d9057688ad382609fdf1cdd490531a97953",
+  "stage": "controllers"
+}
