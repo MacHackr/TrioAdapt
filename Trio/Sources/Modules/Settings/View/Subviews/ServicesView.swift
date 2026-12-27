@@ -5,7 +5,6 @@
 //  Created by Deniz Cengiz on 26.07.24.
 //
 import Foundation
-import HealthKit
 import SwiftUI
 import Swinject
 
@@ -24,9 +23,6 @@ struct ServicesView: BaseView {
                 content: {
                     Text("Nightscout").navigationLink(to: .nighscoutConfig, from: self)
                     Text("Tidepool").navigationLink(to: .tidepoolConfig, from: self)
-                    if HKHealthStore.isHealthDataAvailable() {
-                        Text("Apple Health").navigationLink(to: .healthkit, from: self)
-                    }
                 }
             )
             .listRowBackground(Color.chart)

@@ -122,7 +122,7 @@ extension Screen {
                 bluetoothManager: resolver.resolve(BluetoothStateManager.self)!
             )
         case .healthkit:
-            AppleHealthKit.RootView(resolver: resolver)
+            Text("Apple Health ist in TrioAdapt deaktiviert.")
         case .glucoseAlerts:
             GlucoseAlerts.RootView(resolver: resolver)
         case .deviceAlarms:

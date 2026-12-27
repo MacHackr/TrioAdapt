@@ -25,7 +25,7 @@ SYNTHETIC_ONLY = re.compile(
     r"\b(?:ForecastPool|PoolObserver|PoolController|PoolStudy|PoolComparison|"
     r"ForecastBands|BandController|BandStudy|BandComparison|"
     r"TrioAdaptPoolRun|TrioAdaptBandRun|TrioAdaptComparisonRun|TrioAdaptSupplement|RegimeController|RegimeTracker|"
-    r"RegimePosterior|RegimeEvidence|VirtualWorld)\b"
+    r"RegimePosterior|RegimeEvidence|ReviewSensitivity|VirtualWorld)\b"
 )
 DEVICE_LINKS = re.compile(
     r"\b(?:BenchLink|BenchRuntime|BenchReadiness|BenchDiagnostic|BenchDeviceReadiness|BenchReading|"
@@ -46,10 +46,31 @@ def code(text):
 
 
 TELEMETRY = SOURCES / "Services/Telemetry/TelemetryClient.swift"
+SERVICES = SOURCES / "Assemblies/ServiceAssembly.swift"
+LEGACY_HEALTH = SOURCES / "Services/HealthKit/HealthKitManager.swift"
 BLOCKED_REPORTING = re.compile(
     r"\b(?:registerForRemoteNotifications|FirebaseApp|Crashlytics|FirebaseCrashlytics|FirebaseCore)\b"
     r"|\bTelemetryClient\s*\.\s*shared\b"
 )
+
+
+def health_leak(path, text):
+    """Keep the original store implementation dormant and its UI unreachable."""
+    if path == LEGACY_HEALTH:
+        return "HKHealthStore(" in text or text.count("BaseHealthKitManager") != 1
+    if re.search(r"\b(?:HKHealthStore|BaseHealthKitManager)\b|\bAppleHealthKit\s*\.\s*RootView\b", text):
+        return True
+    registrations = re.findall(r"\bregister\s*\(\s*HealthKitManager\s*\.\s*self\b", text)
+    if path != SERVICES:
+        return bool(registrations)
+    if len(registrations) != 1 or "container.register(HealthKitManager.self) { _ in BenchHealthService() }" not in text:
+        return True
+    service = text.partition("final class BenchHealthService: HealthKitManager {")[2].partition("\n}")[0]
+    lines = [line.strip() for line in service.splitlines() if line.strip()]
+    # No stored properties apart from the denial flag, and no effectful bodies.
+    return (len(lines) != 10 or lines[0] != "let hasGrantedFullWritePermissions = false" or
+            any(not re.fullmatch(r"func \w+\([^(){}]*\)(?: async)?(?: throws)? (?:-> Bool \{ false \}|\{\})",
+                                 line) for line in lines[1:]))
 
 
 def reporting_leak(path, text):
@@ -164,6 +185,8 @@ def check():
             text = code(path.read_text())
             if reporting_leak(path, text):
                 failures.append(f"{path}: unexpected remote registration or diagnostic reporting path")
+            if health_leak(path, text):
+                failures.append(f"{path}: unexpected Health store registration, UI or implementation")
             if simulation_leak(path, text):
                 failures.append(f"{path}: synthetic-only model outside its display or mixed with device inputs")
             if path.name in LOCAL_ONLY and DEVICE_ACCESS.search(text):

@@ -151,6 +151,26 @@ ausgeschlossen. Der Simulator bleibt die reproduzierbare Alternative.
   keine Konten, externen Datenquellen oder persönlichen Gesundheitsdaten
   eingerichtet sein. Das Plugin-Etikett ist kein Netzwerknachweis.
 
+## Trennung von Apple Health
+
+Ein synthetischer Sensorwert auf einem Testtelefon darf weder ein
+Gesundheitskonto verändern noch eine Berechtigungsabfrage dafür auslösen.
+Der [Dienst im iPhone-Target](../Trio/Sources/Assemblies/ServiceAssembly.swift)
+beantwortet alle vier Berechtigungsfragen mit `false`. Die sechs
+bestehenden Aufrufe für Upload und Löschung bleiben ohne Wirkung. Das
+gilt auch bei alten Einstellungen oder einem Rückruf aus dem Verlauf.
+Der ursprüngliche Dienst ist im Quellbaum erhalten, wird jedoch nicht
+registriert. Weder der Dienst noch ein `HKHealthStore` wird am App-Start
+dafür erzeugt. Suche und Dienste-Menü bieten keine Freigabe an.
+
+Die drei HealthKit-Berechtigungen sind aus den Projektvorgaben entfernt.
+Framework und Typen werden weiterhin für Geräte- und Einheitenmodelle
+gebraucht. Die Prüfungen umfassen Quelltext und Dienstregistrierung.
+Die signierten Berechtigungen müssen am fertigen Paket separat geprüft
+werden. Weitere Dienste und die internen Funktionen fremder Treiber
+sind davon unabhängig. Keine Konten konfigurieren, keine privaten
+Geräte verwenden und die Netzverbindung gesondert absichern.
+
 ## Abnahmefolge ohne Abgabebefehle
 
 Vor dem ersten Gerätetest den [Apple-Test](BENCH.md#prüfung-auf-einem-apple-rechner)

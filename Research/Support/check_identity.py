@@ -83,6 +83,8 @@ def check_sources():
     require(all(info[k] == "$(APP_DISPLAY_NAME)" for k in (*NAMES, "CBBundleDisplayName")), "Inconsistent name")
     require(info["AppGroupID"] == "$(APP_GROUP_ID)", "Wrong app group metadata")
     require("aps-environment" not in entitlements, "Remote notification entitlement found")
+    require(not any(k.startswith("com.apple.developer.healthkit") for k in entitlements),
+            "Health store entitlement found")
     require("remote-notification" not in info["UIBackgroundModes"], "Remote background notification enabled")
     require("bluetooth-central" in info["UIBackgroundModes"], "Bluetooth support missing")
     require(entitlements["com.apple.security.application-groups"] == ["$(APP_GROUP_ID)"], "Shared group override")

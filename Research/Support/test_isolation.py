@@ -4,10 +4,21 @@ import unittest
 
 from check_isolation import (ACTIVE_READ, DEVICE_ACCESS, DEVICE_SIDE, DEVICE_VIEWS, ENDPOINTS, FETCHER,
                              MANAGER, MEAL_STATE, SOURCES, code, scoped_aps, scoped_sensor_input,
-                             scoped_status_read, simulation_leak, TELEMETRY, reporting_leak)
+                             scoped_status_read, simulation_leak, TELEMETRY, reporting_leak, SERVICES, health_leak)
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_health_is_unavailable_even_after_registration_changes(self):
+        service = code(SERVICES.read_text())
+        self.assertFalse(health_leak(SERVICES, service))
+        for old, new in (("BenchHealthService()", "OtherService()"), ("async {}", "async { send() }"),
+                         ("{ false }", "{ true }"), ("let hasGrantedFullWritePermissions = false",
+                                                    "let hasGrantedFullWritePermissions = true")):
+            self.assertTrue(health_leak(SERVICES, service.replace(old, new, 1)))
+        for line in ("HKHealthStore()", "BaseHealthKitManager (resolver: r)", "AppleHealthKit.RootView()",
+                     "services.register(HealthKitManager.self) { _ in OtherService() }"):
+            self.assertTrue(health_leak(SOURCES / "Application/TrioApp.swift", line))
+
     def test_registration_and_every_reporting_entry(self):
         client = code(TELEMETRY.read_text())
         self.assertFalse(reporting_leak(TELEMETRY, client))
@@ -27,7 +38,7 @@ class BoundaryTests(unittest.TestCase):
         interface = SOURCES / "Modules/TrioAdapt"
         for name in ("ForecastPool", "PoolController", "PoolStudy", "PoolObserver", "PoolComparison",
                      "ForecastBands", "BandController", "BandStudy", "BandComparison", "RegimeController",
-                     "RegimeTracker", "RegimePosterior", "RegimeEvidence", "VirtualWorld",
+                     "RegimeTracker", "RegimePosterior", "RegimeEvidence", "ReviewSensitivity", "VirtualWorld",
                      "TrioAdaptComparisonRun", "TrioAdaptSupplement"):
             reference = f"let sample = TrioAdapt.{name}"
             with self.subTest(name=name):

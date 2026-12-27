@@ -2,13 +2,27 @@ import Foundation
 import HealthKit
 import Swinject
 
+/// No Health store is constructed. Old preferences and existing history callbacks
+/// cannot authorize, write or remove data in a test phone's Health account.
+final class BenchHealthService: HealthKitManager {
+    let hasGrantedFullWritePermissions = false
+    func hasGlucoseWritePermission() -> Bool { false }
+    func requestPermission() async throws -> Bool { false }
+    func checkWriteToHealthPermissions(objectTypeToHealthStore _: HKObjectType) -> Bool { false }
+    func uploadGlucose() async {}
+    func uploadCarbs() async {}
+    func uploadInsulin() async {}
+    func deleteGlucose(syncID _: String) async {}
+    func deleteMealData(byID _: String, sampleType _: HKSampleType) async {}
+    func deleteInsulin(syncID _: String) async {}
+}
+
 final class ServiceAssembly: Assembly {
     func assemble(container: Container) {
         container.register(NotificationCenter.self) { _ in Foundation.NotificationCenter.default }
         container.register(Broadcaster.self) { _ in BaseBroadcaster() }
         container.register(CalendarManager.self) { r in BaseCalendarManager(resolver: r) }
-        container.register(HKHealthStore.self) { _ in HKHealthStore() }
-        container.register(HealthKitManager.self) { r in BaseHealthKitManager(resolver: r) }
+        container.register(HealthKitManager.self) { _ in BenchHealthService() }
         container.register(TrioAlertManager.self) { r in BaseTrioAlertManager(resolver: r) }
             .inObjectScope(.container)
         container.register(GlucoseAlertCoordinator.self) { r in GlucoseAlertCoordinator(resolver: r) }

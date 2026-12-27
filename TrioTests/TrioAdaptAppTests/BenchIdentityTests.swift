@@ -1,4 +1,6 @@
 import Foundation
+import HealthKit
+import Swinject
 import Testing
 import UIKit
 @testable import Trio
@@ -6,6 +8,19 @@ import UIKit
 /// Verify the installed test host, including localization and the main asset catalog.
 @MainActor @Suite("TrioAdapt · iPhone application identity")
 struct BenchIdentityTests {
+    @Test("The host resolves an inert Health service even for existing callbacks")
+    func localHealth() async throws {
+        let container = Container()
+        ServiceAssembly().assemble(container: container)
+        let service = try #require(container.resolve(HealthKitManager.self) as? BenchHealthService)
+        #expect(!service.hasGrantedFullWritePermissions)
+        #expect(!service.hasGlucoseWritePermission())
+        let sample = try #require(HKObjectType.quantityType(forIdentifier: .bloodGlucose))
+        #expect(!service.checkWriteToHealthPermissions(objectTypeToHealthStore: sample))
+        let granted = try await service.requestPermission()
+        #expect(!granted)
+    }
+
     @Test("The development bundle does not use the treatment app identity")
     func installed() throws {
         let host = Bundle.main

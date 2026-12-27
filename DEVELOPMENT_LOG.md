@@ -5254,3 +5254,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die zuletzt dokumentierte Mindestzahl von 313 enthielt eine nur unter SwiftPM verfügbare Methode aus SelectionTests. Für den Stand 437 sind auf dem iPhone 312 Deklarationen zu erwarten. Die Testauswahl selbst bleibt gleich.
 - Der Zähler wertet beide Paketbedingungen und verschachtelte Zweige aus. Offene, unbekannte oder widersprüchliche Bedingungen brechen die Auswertung ab. Fünf Prüfungen in test_apple_results bestanden einschließlich der Regression am echten Quelltext. Diese Prüfung bewertet die Auswahllogik und liefert keinen Apple-Buildnachweis.
+
+## 2026-12-27 15:28 · 439 · Zugriff der Prüf-App auf das Gesundheitskonto ausschließen
+
+- Die übernommene Registrierung konnte Apple Health nach Freigabe auch bei künstlichen Signalen erreichen. Berechtigungen, HKHealthStore-Registrierung und Zugänge über Dienste, Suche und Router entfernt. Der Ersatzdienst verweigert alle vier Berechtigungsabfragen, die sechs Upload- und Löschaufrufe tun nichts. Datentypen für Treiber bleiben verfügbar. Zusätzlicher Apple-Test der echten Swinject-Registrierung.
+- Unter Linux die unveränderte Protokolldeklaration und Dienstklasse separat mit zwei leeren Typen statt HealthKit kompiliert und alle zehn Zugänge aufgerufen. Alle Verweigerungen bestätigt. Native Dateien geparst. 39 Hilfsprüfungen erfolgreich, einschließlich Mutationen am Dienst und der zusätzlichen Trennung von ReviewSensitivity vom Geräteeingang.
+- Die Quellprüfung ersetzt weder Signaturprüfung noch iOS-Test oder physische Trennung. Nächster Schritt ist der Abgleich der tatsächlich signierten Berechtigungen eines lokalen Entwicklungsprodukts.
