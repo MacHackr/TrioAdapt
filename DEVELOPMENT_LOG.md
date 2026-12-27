@@ -5951,3 +5951,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Beide Vergleiche der ausgedünnten Termine mit täglichem Trio vollständig berechnet. Die Kombination benötigt bei anhaltenden Änderungen 5 statt 12 und 11 statt 20 Änderungen. In beiden Richtungen steigt die Zeit unter 70.
 - 80 feste Referenzverläufe mit 138.240 Messungen nach Abstand zur Mahlzeit ausgewertet. Das Fenster 185 bis 300 Minuten enthält rund ein Viertel aller Messzeiten und knapp drei Viertel der niedrigen Werte. Der Befund betrifft auch die unveränderte Referenz.
+
+## 2026-12-27 22:17 · 574 · Prüfaufwand in der zweiten Modellfamilie
+
+- Die Vorprüfung mit langem Vorlauf ergibt 352 bzw. 362 Meldungen für 400 mögliche Termine. Beim Hybrid sind es 190 bzw. 189, davon zwei bzw. keine kurzfristig ergänzt. Beide Berichte für 880 bzw. 1.200 Verläufe und je 270 gepaarte Kennzahlen erzeugt.
+- Die unveränderte Referenz erhält hier jeden Prüftermin. Die Verfahren ändern die Zahl der nötigen Meldungen, erhalten aber die gleichen verbliebenen Zielkonflikte. TA‑18 vergleicht daher die Einladung mit gleicher Frist auf beiden Seiten.

@@ -242,3 +242,15 @@ trennt die Wirkung der Vorprüfung vom Reglerunterschied.
 
 [Schätzungen](validation-trio.csv) ·
 [Prüfergebnis](validation-trio.json)
+
+## Zweites Modell mit dem früheren Termin und der späten Ergänzung
+
+Für 101–108 meldet der Hybrid 190 Termine für die Kombination,
+davon zwei kurzfristig, und 189 für das Gedächtnis, alle mit Vorlauf.
+Die unveränderte Referenz wird an allen 400 Terminen geprüft.
+Die Zahl der tatsächlichen Änderungen bleibt mit 63 bzw. 48 gegenüber
+67 dieselbe wie bei der früheren Vorprüfung. Ein Teil des scheinbaren
+Gewinns an freien Terminen ergibt sich aus der unterschiedlichen
+Behandlung der Referenz. Die [gemeinsame Frist](../../TA18/README.md)
+prüft diesen Einwand direkt.
+[Paare](transfer-trio.csv) · [Kriterien](transfer-trio.json)

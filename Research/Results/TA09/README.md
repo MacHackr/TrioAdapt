@@ -192,3 +192,15 @@ der beiden Entwürfe alle Anforderungen.
 [Gepaarte Daten](validation-trio.csv) ·
 [Bedingungen](validation-trio.json) ·
 [Symmetrische Vorprüfung](../TA18/README.md)
+
+## Prüfaufwand in der zweiten Modellfamilie
+
+Über alle fünf Szenarien werden 352 Termine für die Kombination
+und 362 für das Gedächtnis gemeldet. Auf Seiten von Trio werden alle
+400 möglichen Termine gezählt. An 63 bzw. 48 Terminen wird eine
+Änderung vorgenommen, gegenüber 67 bei Trio. Bei Rückgang erspart
+das Gedächtnis zehn Änderungen, verfehlt das strikte Zielzeitkriterium
+aber um einen einzelnen Messpunkt über 16 Fälle. Bei Anstieg nehmen
+die niedrigen Werte zu. Die Anforderungen sind für beide Entwürfe
+verfehlt. [Vergleich](transfer-trio.csv) · [Kriterien](transfer-trio.json) ·
+[Vorprüfung mit später Ergänzung](Timing/README.md)

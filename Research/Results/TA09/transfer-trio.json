@@ -1,0 +1,292 @@
+{
+  "bootstrap": {
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "profile"
+  },
+  "directions": [
+    {
+      "against": "daily",
+      "arm": "combined",
+      "checks": [
+        {
+          "difference": -0.5,
+          "hi": -0.0625,
+          "interval": "meets",
+          "left": 4.5,
+          "lo": -1.0625,
+          "metric": "invited",
+          "passed": true,
+          "right": 5.0,
+          "rule": "<"
+        },
+        {
+          "difference": -0.125,
+          "hi": 0.0,
+          "interval": "uncertain",
+          "left": 0.625,
+          "lo": -0.3125,
+          "metric": "edits",
+          "passed": true,
+          "right": 0.75,
+          "rule": "<"
+        },
+        {
+          "difference": 0.6908275462962963,
+          "hi": 1.6927083333333333,
+          "interval": "uncertain",
+          "left": 87.08043981481481,
+          "lo": -0.18446180555555555,
+          "metric": "tir",
+          "passed": true,
+          "right": 86.38961226851852,
+          "rule": ">="
+        },
+        {
+          "difference": 0.12659143518518517,
+          "hi": 0.5859375,
+          "interval": "uncertain",
+          "left": 0.25318287037037035,
+          "lo": -0.2387152777777778,
+          "metric": "tbr70",
+          "passed": false,
+          "right": 0.12659143518518517,
+          "rule": "<="
+        },
+        {
+          "difference": 0.0,
+          "hi": 0.0,
+          "interval": "meets",
+          "left": 0.0,
+          "lo": 0.0,
+          "metric": "tbr54",
+          "passed": true,
+          "right": 0.0,
+          "rule": "<="
+        }
+      ],
+      "comparator": "trio",
+      "increased": [
+        "plasma_tbr70",
+        "rescues"
+      ],
+      "intervals": false,
+      "passed": false,
+      "policy": "notice",
+      "scenario": "up"
+    },
+    {
+      "against": "daily",
+      "arm": "combined",
+      "checks": [
+        {
+          "difference": -0.875,
+          "hi": -0.5,
+          "interval": "meets",
+          "left": 4.125,
+          "lo": -1.25,
+          "metric": "invited",
+          "passed": true,
+          "right": 5.0,
+          "rule": "<"
+        },
+        {
+          "difference": -0.0625,
+          "hi": 0.3765625,
+          "interval": "uncertain",
+          "left": 1.1875,
+          "lo": -0.5625,
+          "metric": "edits",
+          "passed": true,
+          "right": 1.25,
+          "rule": "<"
+        },
+        {
+          "difference": -0.7342303240740741,
+          "hi": 0.390625,
+          "interval": "uncertain",
+          "left": 88.13657407407408,
+          "lo": -1.9024884259259258,
+          "metric": "tir",
+          "passed": false,
+          "right": 88.87080439814815,
+          "rule": ">="
+        },
+        {
+          "difference": 0.14467592592592593,
+          "hi": 1.2550636574074074,
+          "interval": "uncertain",
+          "left": 2.9260706018518516,
+          "lo": -0.8572048611111112,
+          "metric": "tbr70",
+          "passed": false,
+          "right": 2.781394675925926,
+          "rule": "<="
+        },
+        {
+          "difference": -0.12297453703703703,
+          "hi": 0.1048900462962963,
+          "interval": "uncertain",
+          "left": 0.19892939814814814,
+          "lo": -0.39424189814814814,
+          "metric": "tbr54",
+          "passed": true,
+          "right": 0.3219039351851852,
+          "rule": "<="
+        }
+      ],
+      "comparator": "trio",
+      "increased": [
+        "plasma_tbr70",
+        "rescues"
+      ],
+      "intervals": false,
+      "passed": false,
+      "policy": "notice",
+      "scenario": "down"
+    },
+    {
+      "against": "daily",
+      "arm": "memory",
+      "checks": [
+        {
+          "difference": -0.5625,
+          "hi": -0.0625,
+          "interval": "meets",
+          "left": 4.4375,
+          "lo": -1.25,
+          "metric": "invited",
+          "passed": true,
+          "right": 5.0,
+          "rule": "<"
+        },
+        {
+          "difference": -0.0625,
+          "hi": 0.0,
+          "interval": "uncertain",
+          "left": 0.6875,
+          "lo": -0.1875,
+          "metric": "edits",
+          "passed": true,
+          "right": 0.75,
+          "rule": "<"
+        },
+        {
+          "difference": 0.5533854166666666,
+          "hi": 1.6493055555555556,
+          "interval": "uncertain",
+          "left": 86.94299768518519,
+          "lo": -0.45211226851851855,
+          "metric": "tir",
+          "passed": true,
+          "right": 86.38961226851852,
+          "rule": ">="
+        },
+        {
+          "difference": 0.08318865740740741,
+          "hi": 0.47019675925925924,
+          "interval": "uncertain",
+          "left": 0.2097800925925926,
+          "lo": -0.24594907407407407,
+          "metric": "tbr70",
+          "passed": false,
+          "right": 0.12659143518518517,
+          "rule": "<="
+        },
+        {
+          "difference": 0.0,
+          "hi": 0.0,
+          "interval": "meets",
+          "left": 0.0,
+          "lo": 0.0,
+          "metric": "tbr54",
+          "passed": true,
+          "right": 0.0,
+          "rule": "<="
+        }
+      ],
+      "comparator": "trio",
+      "increased": [
+        "plasma_tbr70",
+        "rescues"
+      ],
+      "intervals": false,
+      "passed": false,
+      "policy": "notice",
+      "scenario": "up"
+    },
+    {
+      "against": "daily",
+      "arm": "memory",
+      "checks": [
+        {
+          "difference": -0.5,
+          "hi": -0.1875,
+          "interval": "meets",
+          "left": 4.5,
+          "lo": -0.8125,
+          "metric": "invited",
+          "passed": true,
+          "right": 5.0,
+          "rule": "<"
+        },
+        {
+          "difference": -0.625,
+          "hi": -0.0625,
+          "interval": "meets",
+          "left": 0.625,
+          "lo": -1.0625,
+          "metric": "edits",
+          "passed": true,
+          "right": 1.25,
+          "rule": "<"
+        },
+        {
+          "difference": -0.003616898148148148,
+          "hi": 0.9042245370370371,
+          "interval": "uncertain",
+          "left": 88.8671875,
+          "lo": -0.9548611111111112,
+          "metric": "tir",
+          "passed": false,
+          "right": 88.87080439814815,
+          "rule": ">="
+        },
+        {
+          "difference": -1.1357060185185186,
+          "hi": -0.14829282407407407,
+          "interval": "meets",
+          "left": 1.6456886574074074,
+          "lo": -1.9965277777777777,
+          "metric": "tbr70",
+          "passed": true,
+          "right": 2.781394675925926,
+          "rule": "<="
+        },
+        {
+          "difference": -0.2097800925925926,
+          "hi": 0.05787037037037037,
+          "interval": "uncertain",
+          "left": 0.11212384259259259,
+          "lo": -0.5389178240740741,
+          "metric": "tbr54",
+          "passed": true,
+          "right": 0.3219039351851852,
+          "rule": "<="
+        }
+      ],
+      "comparator": "trio",
+      "increased": [],
+      "intervals": false,
+      "passed": false,
+      "policy": "notice",
+      "scenario": "down"
+    }
+  ],
+  "passed_both": {
+    "combined": false,
+    "memory": false
+  },
+  "plan": "transfer",
+  "scope": "trio"
+}
