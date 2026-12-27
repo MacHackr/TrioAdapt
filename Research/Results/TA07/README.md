@@ -256,3 +256,36 @@ Entscheidung 12 von 14 erfüllt. Bei einem 24-Stunden-Abfall unter
 festem Profil gibt es in keinem der acht Paare über sechs Tage eine
 Verschlechterung der drei Sensoranteile gegenüber der Kombination.
 Am Folgetag allein sind zwei solche Verschlechterungen zu sehen.
+
+## 16 Belastungsfälle, nur simglucose
+
+[1.024 Läufe](stress-combined-constant-current-memory.csv) ·
+[Entscheidungen](stress-choices.csv) · [Tage](stress-days.csv) ·
+[Messprogramm](stress-manifest.json) ·
+[895 gepaarte Kennzahlen je Vergleich](../Analysis/stress-memory-vs-combined.csv)
+
+Je 16 Paare mit festem Profil. Über sechs Tage war der
+Mahlzeitenbaustein in **12 von 16 Situationen vollständig inaktiv**.
+Das betrifft auch den Ausfall der Mittagsmeldung, vierstündige
+Messlücken, Druckartefakte, den zweitägigen positiven Messfehler
+und beide sechsstündigen Impulse. Alle entsprechenden Rohkurven
+sind identisch mit der Kombination. Ein identisches Ergebnis hier
+zeigt keinen zusätzlichen Schutz.
+
+Die übrigen vier Situationen erklären alle 62 veränderten Entscheidungen
+unter 4.512 Meldungen. Bei der fehlenden Mittagsmeldung gab es nur
+zwölf statt 18 Möglichkeiten je Fall. Differenzen in Prozentpunkten
+zur Kombination, Rettungen als mittlere Zahl je Verlauf.
+
+| Situation | Meldungen reduziert | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Δ Rettungen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Langsamer Abfall | 12 | −0,014 | −0,069 | +0,004 | −0,188 |
+| Richtungswechsel | 6 | −0,007 | −0,004 | 0 | 0 |
+| Abfall um 12 % | 5 | −0,043 | −0,033 | 0 | 0 |
+| Abfall um 40 % | 39 | +0,119 | −0,271 | −0,040 | −0,563 |
+
+Bei langsamem Abfall und beim Abfall um 12 % steigt die Zeit
+unter 70 im modellierten Plasma minimal an (+0,004 Punkte).
+Beim Abfall um 40 % sinkt sie um 0,304 Punkte. Trotz des dort
+günstigeren Mittelwerts ist in drei von 16 Paaren mindestens einer
+der drei Sensoranteile ungünstiger.

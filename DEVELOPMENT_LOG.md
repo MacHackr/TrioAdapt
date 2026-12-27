@@ -1683,3 +1683,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Nächster Schritt ist der Abgleich der 25.200 Gelegenheiten und
   der gelernten Rangwerte vor der geschlossenen Auswertung.
 - Reproduktionsbefehle für TA-07 bis TA-09 ergänzt.
+
+## 2026-12-27 01:45 · 122 · TA‑07 · Abschluss aller vier prädiktiven Arme
+
+- Die letzten 1.024 Belastungsversuche vervollständigen 3.584
+  prädiktive Rückkopplungen. 448 zusätzliche Tages- und
+  Gesamtgruppen sowie 895 Kennzahlen pro Paarung. Alle 816
+  früheren Kombinationsverläufe exakt bestätigt.
+- Keine Zusatzwirkung in zwölf der 16 Belastungsfälle, darunter
+  beide kurzen Impulse, die Lücke und die ausgelassene Meldung.
+  Nur 62 veränderte Entscheidungen unter 4.512 Gelegenheiten.
+  Der starke Abfall verbessert sich im Mittel, drei Paare zeigen
+  mindestens einen ungünstigeren Sensoranteil. Direkte Original-
+  referenzen bleiben eigene, laufende Vergleiche.

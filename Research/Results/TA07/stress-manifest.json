@@ -1,0 +1,27 @@
+{
+  "design_sha256": "249f148aaa9e530738dbd7f19580e327bb33467f65e3cd4f9fa67470c91738e3",
+  "events_sha256": "f220192152a8402afcea4aa7db03b5b7add63c52cfae79b86df382074a752cc4",
+  "inputs": {
+    "FORKS.md": "cfcbdc730fb30744cb35dbbb4e0dab65a6fc4188e1963907f513b3e91c4d2842",
+    "FORK_SELECTION.md": "6f5bb07a2b796a8b8ef26d40eb9adaea1850db074625f3e53950fbe3e2efdd41",
+    "ForecastSelection.swift": "f19c0e6b9c5069a45241d6f11970ac6491d4eabc999eab876f003e05a18df5d3",
+    "MealProfiles.swift": "7e0c859cb7d7100e9f245dc12fa73538917f337b9ef22f0c4fac5e0c5aacbcb9",
+    "MealSelection.swift": "063d72fe22b52277fa3d303d6c50a5476dca2e8705c862976390740af2312164",
+    "MealTrees.swift": "acf2a0feb26100626d56790c75b162b29275df125d8b94296d30819a639bff00",
+    "coordination_runner.py": "2f9ae65dc698e9136aa1e1ac18ebb13f113a76e6e5b24aa9334d0cfc5a06707b",
+    "manifest.json": "7ca4a7d5de680cdf713e2c04df13d65694abc1d9863da348e3a7ff3065f0c260",
+    "meal_decisions.py": "81459329227732d056fe84cb1286e5bf9ca6970c1c7a4a78ab88bd1cf4953582",
+    "meal_design.py": "4129a4b774739ab50c47cda1f023acb25ada6f6b10913a9916ca005797ea29a0",
+    "meal_forks.py": "3caf043907fa5940a3a1e136e3321f30bcad7ee20085af4747ab6b5b74a4ab2c",
+    "meal_memory.py": "8a834070532c684039133430a47af87e8fab26aa0a089c579a94d76833f68883",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "replay.json": "5e60ad3a9ded2ce6a412b1b3f2ffe1064a710b22fb7949684f7c2785823759c4",
+    "trio-study": "04b8a4a3d30182c15784c37188ec9251ba8a0ccb988f45f1261abe2a9f4e64b0"
+  },
+  "plan": "stress",
+  "selected": 5,
+  "sha256": "ab31044bf5bf7421cd9816ba0ca735a9e709794a7feb4bc6e2998274db350039",
+  "trials": 1024,
+  "tz": "Europe/Berlin"
+}
