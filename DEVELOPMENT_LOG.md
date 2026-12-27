@@ -5458,3 +5458,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die kurze Einstiegshilfe verbindet das vorhandene Workspace-Schema, Simulatorprüfung, generischen Gerätebau und die separate Prüfung eines signierten Entwicklungsprodukts. Drei lokale Kontrollen enthalten überprüfbare Vergleichswerte und den Weg in die Gerätematrix. Keine Signierung oder Installation aus dieser Umgebung vorgenommen.
 - Beschriftungen mit den Swift-Quellen und die lokale Ausnahme für ConfigOverride.xcconfig mit Git abgeglichen. Die Dokumentationsprüfung erfasst 1.311 Links in 116 Markdown-Dateien. Der tatsächliche Apple-Build, die Installation und der Funkversuch bleiben offen.
+
+## 2026-12-27 16:47 · 479 · TA‑02 · Hälfte der vollständigen Sigmoidgruppen
+
+- Die vier Startwerte für Profil 006 ergänzen den gesicherten Teilstand auf 160 von 320 Originalverläufen mit der sigmoidalen Option. SHA‑256 `7c154ebed943c623d48ff915beddf30063798b1056f21005ba69136d87334865`. Erneute Kontrollen der gemeinsamen Präfixe vor Aufnahme bestanden.
+- Die übrigen Profile und die logarithmische Vergleichsoption laufen weiter. Kein Vergleich mit unvollständiger Profilzusammensetzung.
