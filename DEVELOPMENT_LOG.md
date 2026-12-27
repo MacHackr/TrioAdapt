@@ -5518,3 +5518,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:32 · 490 · TA‑11 · Modellbereiche in beiden Ausgangslagen
 
 - Die 80 Originalkurven zweimal geprüft, zuerst gegen die Rohverläufe und dann anhand der archivierten Sensor- und Plasmapakete. Bei Rückgang und täglicher Prüfung für Trio 375 / 545 Minuten unter 70 ausschließlich im Sensor / Modellplasma. Unter 54 sind es 115 / 35 Minuten.
+
+## 2026-12-27 17:33 · 491 · TA‑11 · Eine günstige Sechstagebilanz kann einzelne Tage verdecken
+
+- Für den vorab bestimmten Wechselfilter alle 32 Kalender je Fall im Vergleich mit den täglichen Originalzielen geprüft. Bei Rückgang sind sechs von acht über die Gesamtzeit und acht von acht bei separaten Tagesbedingungen unerreichbar. Für das eigene Sensorziel steigt das rückblickende Minimum von fünf auf zehn Änderungen, sobald die Tage einzeln gelten. Erzeugung und zweite Prüfung abgeschlossen.

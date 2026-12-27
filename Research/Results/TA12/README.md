@@ -182,3 +182,28 @@ Bedarf an manueller Nachjustierung.
 [Gruppen](Comparisons/validation-groups.csv) ·
 [Fälle](Comparisons/validation-cases.csv) ·
 [Nachweis](Comparisons/validation.json)
+
+## TA‑11 · Eine günstige Sechstagebilanz kann einzelne Tage verdecken
+
+Beim Wechselfilter auf 401–404 reichen für seinen **eigenen**
+täglich geprüften Sensorvergleich nachträglich vier der fünf
+Änderungen beim Anstieg. Beim Rückgang reichen fünf von zehn.
+Wenn alle drei Bedingungen an jedem Tag einzeln erfüllt sein
+müssen, werden wieder alle fünf bzw. zehn Änderungen benötigt.
+
+Für das gemeinsame Ziel des täglich geprüften **Trio** erreicht
+der Filter beim Anstieg in drei von acht Fällen ein kleineres
+Minimum, in drei ein gleiches. Zwei Fälle verfehlen mindestens
+eins der drei Sensorziele mit jedem der 32 Terminpläne.
+Beim Rückgang ist das in sechs Fällen so. Ein Minimum bleibt
+gleich und in einem Fall überschneiden sich die Grenzen. Kein
+Fall benötigt nachweisbar weniger Änderungen. Werden die
+Sensorziele an jedem einzelnen Tag verlangt, genügen beim
+Rückgang in **keinem der acht Fälle** die verfügbaren Terminpläne.
+Diese Sensitivitätsanalyse umfasst vier Profile mit zwei
+Startabweichungen. Der Regler hatte keinen Zugriff auf die
+späteren Beobachtungen.
+
+[Gruppen](Comparisons/offset-groups.csv) ·
+[Fälle](Comparisons/offset-cases.csv) ·
+[Nachweis](Comparisons/offset.json)

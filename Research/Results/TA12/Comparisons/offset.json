@@ -1,0 +1,22 @@
+{
+  "comparisons": 1560,
+  "controls_sha256": "89529490d48d0c16e1d80c3c6a68f0f910878879f838d068338ecd522a58e868",
+  "groups": 585,
+  "inputs": {
+    "NECESSITY.md": "c52aafaab4ca4ac4d412867836ecd9ad11729256a1efccbdb1f476512328bc1d",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "necessity.py": "cec9cfb763ca1d8c5718e9afc876f03d55ea52c4b0344fa60a3eb21619157b99",
+    "offset.json": "f6b2fe231fe6754b2ec8bee66bbe978e8cdeef4e73d200d5816e91bf655b2e89",
+    "schedule_analysis.py": "ca4c96da0e2b5add9133e21b3d33dd2d7874d5d26c0ba7f1b4a25717ec74c0b2",
+    "schedule_bounds.py": "59982d24d1f816e90b133294003723751a8849c73f1ad6d1cebe5813d56f5866",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "outputs": {
+    "offset-cases.csv": "7f35d6a5c54a718621379205068ae2e8a5c6ed88afe06f390f9781069ccd1098",
+    "offset-groups.csv": "82095f649e939946999e235e9c8359abce67a266ff12d6a285482e83de6e0221"
+  },
+  "plan": "offset",
+  "scope": "main"
+}
