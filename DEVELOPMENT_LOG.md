@@ -4507,3 +4507,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   CGM-Kriterien im täglichen Verlauf bei zehn Minuten. Elf mit
   zusätzlichen Schutzkriterien. Kein Maß für reale Beanspruchung.
   Ergebnis im Einstieg ergänzt. 863 lokale Verweise geprüft.
+
+## 2026-12-27 10:29 · 323 · TA‑17 · Virtuelle Tagesmenge und Faktor bei Trio
+
+- Die Originalkurven der Hauptgruppe mit festem Profil jeweils mit
+  dem eigenen zeitgleichen stabilen Verlauf verglichen. Auch die
+  unabhängige Neuberechnung aus den Rohdaten ist bestanden.
+- Anstieg binnen eines Tages mit Faktortreffer in 29/7, passender
+  Tagesmenge in 30/26 Fällen für ersten Entwurf / Trio. Nur 5/0
+  erreichen die dauerhafte CGM-Nähe. Bei Minderbedarf 31/16,
+  31/29 und 0/0. Alle Nenner 32. Die ursprüngliche Uhr in TA‑01
+  mit eigenem Vorwert bleibt unverändert.

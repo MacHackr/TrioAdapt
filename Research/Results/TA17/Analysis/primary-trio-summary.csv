@@ -1,0 +1,5 @@
+cohort,arm,scenario,phase,profiles,n,initial_factor,initial_amount,factor,amount,cgm,unresolved,relapse,by1,by2,by3,first_n,first_median_complete,permanent_n,permanent_median_complete,initial_f0a0,f0a0g0,f0a0g1,initial_f0a1,f0a1g0,f0a1g1,initial_f1a0,f1a0g0,f1a0g1,initial_f1a1,f1a1g0,f1a1g1,after_hit_amount,after_hit_unresolved,after_hit_relapse
+primary,trio,up,change,8,32,7,26,7,26,0,5,12,20,20,20,32,1.0,27,1.0,6,6,0,19,19,0,0,0,0,7,7,0,,,
+primary,trio,down,change,8,32,16,29,16,29,0,3,4,27,27,27,31,1.0,29,1.0,2,2,0,14,14,0,1,1,0,15,15,0,,,
+primary,trio,pulseUp,return,8,32,7,26,31,32,30,0,0,32,32,32,32,1.0,32,1.0,6,0,0,19,0,1,0,0,0,7,2,29,26,0,0
+primary,trio,pulseDown,return,8,32,16,29,32,32,31,0,0,32,32,32,32,1.0,32,1.0,2,0,0,14,0,0,1,0,0,15,1,31,29,0,0

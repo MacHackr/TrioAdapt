@@ -137,3 +137,32 @@ einer einzelnen Komponente auf die Glukose.
 gesichert. Die unabhängige Berechnung aus den Rohwerten und
 den gekürzten Differenzen ist in
 [ACTUATION_RUN.md](../../Study/ACTUATION_RUN.md) beschrieben.
+
+## Vergleich mit dem unveränderten Trio 1.1.0
+
+**Trio reagiert auf Mehrbedarf auch ohne großen Ausschlag im
+internen Faktor.** In 19 von 32 Fällen verändert sich die
+Tagesmenge in die erwartete Richtung um mindestens 12,5 %,
+während der Faktor die oben beschriebene Bedingung verfehlt.
+Beim ersten Entwurf kommt das in zwei Fällen vor.
+
+| Erste 24 Stunden · je 32 | Faktor | Tagesmenge | Beides | CGM-Abstand | Mittlere Tagesdifferenz |
+|---|---:|---:|---:|---:|---:|
+| Anstieg · Trio | 7 | 26 | 7 | 0 | +16,54 % |
+| Anstieg · erster Entwurf | 29 | 30 | 28 | 5 | +18,47 % |
+| Abfall · Trio | 16 | 29 | 15 | 0 | −18,56 % |
+| Abfall · erster Entwurf | 31 | 31 | 31 | 0 | −19,05 % |
+
+Die Differenz zwischen den Reglern schrumpft beim Anstieg von
+22 Fällen für den Faktor auf vier für die Tagesmenge. Beim
+Abfall sind es 15 und zwei. Der Effekt auf die modellierte
+Abgabe relativ zum jeweils eigenen stabilen Verlauf sagt wenig
+darüber aus, wie rasch die Sensorkurven wieder zusammenkommen.
+Bei Abfall erreicht kein Fall eines der beiden Regler innerhalb
+eines Tages das Dauerkriterium für den CGM-Abstand.
+
+Die [ursprüngliche Auswertung](../TA01/README.md) mit dem eigenen
+Vortagswert bleibt bestehen. Sie beantwortet eine andere Frage.
+[Zeitgleiche Paarmessungen](Measurements/primary-trio.csv) ·
+[Zusammenfassung](Analysis/primary-trio-summary.csv) ·
+[Beitragszerlegung](Analysis/primary-trio-contributions.csv)
