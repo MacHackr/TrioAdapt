@@ -2517,3 +2517,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   3491b2b12894cabc5701f9b036be00e25c685485. 17 passende
   Submodule. Als Nächstes eine getrennte Gegenprobe zur
   Erforderlichkeit ausgelöster Profileingriffe festlegen.
+
+## 2026-12-27 04:23 · 183 · TA‑07 · Zweites vollständiges Referenzprofil
+
+- Die 30 Kontrollen erneut geprüft. Für 302/9201 sind 8.911
+  Berechnungen und 14.129 Wiederholungen in 23.040 Zeitschritten
+  vollständig rekonstruiert. Beide iPhone-Dateien anhand der
+  gespeicherten Tabellen kontrolliert, neue Datei auch gegen
+  die Originalverläufe.
+- 20 von 80 Fällen gesichert. Prüfsumme der Teiltabelle
+  528559295be586d7f805a037270c7ed8ecabf5e5ccf66b106f5eb28e6457c0ae.
+  Weiter mit Profil 303. Keine vorzeitige Kohortenwertung.
