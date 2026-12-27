@@ -207,3 +207,28 @@ späteren Beobachtungen.
 [Gruppen](Comparisons/offset-groups.csv) ·
 [Fälle](Comparisons/offset-cases.csv) ·
 [Nachweis](Comparisons/offset.json)
+
+## Zweites Modell · Warum ein anderer Kalender allein nicht genügt
+
+Für jeden Verlauf des ersten Entwurfs stehen rückblickend alle 32
+Kombinationen der fünf Prüfzeitpunkte zur Auswahl. Wie oft verfehlt
+jede dieser Kombinationen mindestens eines der drei Sensorziele
+des täglich geprüften Trio?
+
+| Ziel gilt für | Anstieg | Rückgang | Ein Tag Anstieg | Ein Tag Rückgang |
+|---|---:|---:|---:|---:|
+| Sechs Tage zusammen | 8 / 16 | 10 / 16 | 16 / 16 | 13 / 16 |
+| Jeden Tag einzeln | 15 / 16 | 14 / 16 | 16 / 16 | 15 / 16 |
+
+Schon beim eintägigen Anstieg erreicht kein Fall das gemeinsame Ziel.
+Bei anhaltendem Anstieg und Rückgang lässt sich für keinen Fall ein
+strikt kleineres Minimum an Änderungen gegenüber den Grenzen des
+Originals nachweisen.
+
+Das Ziel **der eigenen täglichen Prüfung** ist leichter erreichbar.
+Bei Rückgang würden 15 statt 23 Änderungen für die sechs Tage zusammen
+genügen. Mit zusätzlichen Anforderungen an Modellglukose und Rettungen
+sind es 20. Für jedes einzelne Tagesziel sind es 22. Diese Grenzen
+verwenden die spätere Entwicklung und waren dem Regler nicht bekannt.
+[Gruppen](Comparisons/transfer-groups.csv) ·
+[Fälle](Comparisons/transfer-cases.csv) · [Prüfsummen](Comparisons/transfer.json)

@@ -5971,3 +5971,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Referenzpakete für die Profile 101–108 um 160 Modellverläufe ergänzt. Alle 16 Dateien sowohl mit den Rohdaten als auch im eigenständigen Abgleich geprüft.
 - Bei Rückgang unter täglicher Prüfung treten 750 der 3.160 simulierten Minuten unter 70 nur im Modell auf. Für die Gleichzeitigkeit zwischen beiden Reglern folgt die gesonderte Auswertung in TA‑24.
+
+## 2026-12-27 22:18 · 578 · Zweites Modell · Warum ein anderer Kalender allein nicht genügt
+
+- Vollständige Terminpläne der Profile 101–108 gegen die tägliche Referenz ausgewertet und unabhängig neu geprüft. Bei anhaltendem Anstieg und Rückgang ist das gemeinsame Sechstageziel des Originals in acht bzw. zehn von 16 Fällen unmöglich. Beim eintägigen Anstieg gilt das für alle 16.
+- Für das eigene Ziel bei Rückgang genügen mit Rückschau je nach Endpunkt 15, 20 oder 22 der 23 Änderungen. Die Ergebnisse begrenzen den möglichen Kalendergewinn. Sie liefern keine vorausschauende Auswahlregel.
