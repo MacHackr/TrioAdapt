@@ -5865,3 +5865,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Für sieben Abschnitte gibt es auf langen Berichtsseiten eine kompakte Navigation mit Lesefortschritt. Auf schmalen Geräten ersetzt eine Auswahlliste die sieben nebeneinander liegenden Links. Direkte Ziele bleiben sichtbar und werden nicht von der Leiste verdeckt.
 - Die Prüfung des eingebetteten HTML-Dokuments zeigte einen Verlust der ganzen Seite, wenn sich zuvor der Suchteil seiner internen Adresse geändert hatte. Reproduziert und behoben. Eingebettete Ansichten ohne eigene Adresse ändern die URL nicht mehr und melden die Einschränkung beim Kopieren.
 - 28 Daten- und Einbettungstests bestanden. In Chromium sind mobile Navigation bis 320 Pixel, alle sieben Abschnittswechsel, Kontrollen, URL-Wiederherstellung über HTTP und die isolierte Einzeldatei einschließlich beider automatischer Barrierefreiheitstests geprüft. HTML im Stamm bytegenau neu erzeugt.
+
+## 2026-12-27 20:35 · 558 · iPhone · Seltenere Prüfungen aus dem App-Code nachgerechnet
+
+- Die sechste der sieben festgelegten Neuberechnungen reproduziert für 201/9101 den Sensorverlauf bei vorübergehendem Mehrbedarf und größeren Abständen zwischen den Prüfungen. Die Prüfung umfasst 1.728 Messzeitpunkte ohne Lücke.
+- Archiviert ist der unabhängige Swift-Export für den späteren Vergleich beider Kanäle. Der Swift-Code läuft hier ohne Paketbedingungen unter Linux. Eine Messung auf iOS steht weiterhin aus.
