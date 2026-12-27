@@ -2098,3 +2098,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   künstliche Grenzvektoren überein. Das ist allein ein Test des
   Rechenwegs. Wiederholung nach Auswahl mit sämtlichen zulässigen
   Stunden beider Gruppen erforderlich.
+
+## 2026-12-27 02:55 · 153 · TA‑10a · Festlegung der sequentiellen Schätzprüfung
+
+- Vor Erzeugung der Abstimmungsgruppe 120 Übergangs- und
+  Gewichtungsvarianten festgelegt. Die größere Abweichung
+  der zwei Modellfamilien entscheidet vor dem Mittelwert.
+  Zusätzliche Kontrollen entfernen die Kurzzeitannahme,
+  die Ausgangsunsicherheit oder die Erinnerung.
+- Eigene Zeitmessung für variable Wechselpunkte, Rückkehr mit
+  und ohne vorherige Erkennung und Gegenrichtung festgelegt.
+  Die Hauptmessung im geschlossenen Kreis bleibt unverändert.
+  Die Hälfte der Lerngeschichten ist geprüft, keine Ergebnisse
+  aus den beiden späteren Gruppen wurden erzeugt.
