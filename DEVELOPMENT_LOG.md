@@ -1296,3 +1296,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Bestätigt die Übertragung des Modells. Ob dabei die geschlossene
   Regelung besser wird, muss die getrennte Erprobung zeigen.
   Nächster Schritt ist die Auswahl auf den Startwerten 9061–9066.
+
+## 2026-12-27 00:30 · 96 · TA‑01 · Hälfte der Hauptreferenz und vier weitere iPhone-Pakete
+
+- Referenz in der bisherigen Einzelverarbeitung mit 160/320 Läufen
+  für Profile 003–006 nachgerechnet und gegen die Reize der Lernarme
+  geprüft. SHA‑256 der Teiltabelle
+  `375242cbe8c7e0a3855dd700db4dc5687faf3e64463b16bcc44607b25ded4deb`.
+- Vier neue Prüfstandspakete direkt aus den 40 Originalverläufen
+  von 006 rekonstruiert. Alle 16 Hauptpakete mit 160 Ergebnissen
+  gegen die gesicherte Tabelle geprüft. Die iPhone-Ansicht vergleicht
+  nur vorhandene Kombinationen. Keine Hochrechnung für 007–010.
