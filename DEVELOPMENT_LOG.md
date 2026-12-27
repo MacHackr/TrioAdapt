@@ -4679,3 +4679,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   4,036736 unter der logarithmischen Grenze 5,173145 und dem
   Pfadvergleich 5,379743. Das betrifft nur künstliche Zahlen.
   Als Nächstes folgt die Kopplung an den virtuellen Regler.
+
+## 2026-12-27 11:04 · 337 · TA‑21 · Kausale Weitergabe an den virtuellen Planer
+
+- Die fünf Schätzer sehen nur dieselben vollständig beobachteten
+  Stunden. Das Verfahren bündelt ihre Vorschläge vor der Bewertung,
+  unterbricht bei einer Datenlücke und gibt nur den begrenzten
+  Schätzwert an den unveränderten virtuellen TA‑01-Planer weiter.
+  Alle Balanceterme stehen im nachgelagerten Prüfnachweis.
+- Drei neue Swift-Tests typgeprüft. Separater optimierter Prüflauf
+  gegen das vorhandene Trio-Modul. Keine Wirkung der aktuellen
+  Beobachtung auf die vorher ausgestellte Prognose. Unterbrechung
+  bei Lücke, Profilwechsel, fehlender Quittung oder Zeitsprung.
+  Für beide Varianten je 240 Takte mit verschobenen Zeitstempeln
+  entscheidungsgleich, je 19 abgeschlossene Stunden. Noch kein
+  Gruppenvergleich. Als Nächstes eigener Ausgabepfad und Pilot.
