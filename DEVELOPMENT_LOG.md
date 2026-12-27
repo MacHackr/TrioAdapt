@@ -5961,3 +5961,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden Vergleiche mit der gemeinsamen Referenz erneut erzeugt, alle sieben Prüfsummen der Vergleiche und die drei der zugehörigen Eingaben verifiziert. Sieben bzw. elf von 14 Punktkriterien sind erfüllt.
 - Beide Filter treffen den Faktor bei Rückgang bis Stunde 24 in allen 16 Fällen. Der Filter mit Gedächtnis spart unter täglicher Prüfung sechs Änderungen, verliert aber 0,242 Punkte Zielzeit. Bei Anstieg nehmen die niedrigen Werte zu.
+
+## 2026-12-27 22:18 · 576 · Zweites Modell · Dauer und Häufigkeit niedriger Werte
+
+- 160 Paarverläufe in zehn Gruppen neu aus der Referenz und dem ersten Entwurf bewertet und erneut verifiziert. Bei sinkendem Bedarf unter täglicher Prüfung liegen acht Paare kürzer unter 70. Im Mittel verschlechtert sich die Zeit dennoch.
+- 108 statt 71 mindestens 15 Minuten lange Abschnitte unter 70, 16 statt zehn unter 54 und 125 statt 85 simulierte Rettungen in diesem Feld.

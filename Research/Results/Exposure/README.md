@@ -231,3 +231,24 @@ strengerer Prüfung. Hier sinkt die Zeit unter 70 von 395 auf
 85 Minuten.** Die Zahl der Profiländerungen bleibt bei drei.
 
 [Gruppen](settings-trio-groups.csv) · [Fälle](settings-trio-cases.csv) · [Prüfbeleg](settings-trio.json)
+
+## Zweites Modell · Dauer und Häufigkeit niedriger Werte
+
+Bei sinkendem Bedarf unter täglicher Prüfung hat der erste Entwurf
+in acht der 16 Paare weniger Minuten unter 70 als Trio. Über alle
+Fälle steigen jedoch die niedrigen Minuten um 1.565. Die Zahl der
+mindestens 15 Minuten langen Abschnitte steigt um 37. Alle Angaben
+sind Summen über 16 synthetische Fälle und je sechs Tage.
+
+| Bedarf und Prüfung | Minuten unter 70 | Abschnitte unter 70 | Abschnitte unter 54 | Rettungen |
+|---|---:|---:|---:|---:|
+| Anstieg, keine | 890 / 0 | 23 / 0 | 1 / 0 | 10 / 0 |
+| Anstieg, täglich | 655 / 175 | 15 / 5 | 1 / 0 | 10 / 0 |
+| Rückgang, keine | 6.515 / 6.415 | 137 / 109 | 21 / 17 | 149 / 155 |
+| Rückgang, täglich | 5.410 / 3.845 | 108 / 71 | 16 / 10 | 125 / 85 |
+
+Zuerst steht der erste Entwurf, dann die Referenz. Bei Rückgang
+ohne Nachstellen nimmt die Zahl der Rettungen trotz häufigerer
+und insgesamt längerer niedriger Abschnitte ab.
+
+[Gruppen](transfer-trio-groups.csv) · [Fälle](transfer-trio-cases.csv) · [Prüfbeleg](transfer-trio.json)
