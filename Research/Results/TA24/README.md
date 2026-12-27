@@ -168,3 +168,22 @@ Beim Anstieg gewinnt der erste Entwurf netto 45 Zielminuten.
 Gleichzeitig kommen 30 Minuten unter 70 hinzu. Der Vergleich
 zählt Zeitpunkte zweier Simulationen mit gleichen äußeren Reizen.
 Er zeigt keine kausale Zuordnung einzelner Folgen zu Eingriffen.
+
+## Gleicher Kalender für die Profile 201 bis 208
+
+[Gruppen](cadence-groups.csv) · [Paare](cadence-pairs.csv) ·
+[Lernkurven](cadence-learner.json.gz) · [Prüfsummen](cadence.json)
+
+Beide Verfahren haben zwei Prüftermine. Im dauerhaften Anstieg liegt
+die Kombination je Verlauf im Mittel für 232,5 Minuten allein im
+Sensorziel und Trio für 50 Minuten allein im Ziel. Im Saldo sind das
+182,5 zusätzliche Zielminuten. Im Modell beträgt der Saldo 178,125 Minuten.
+
+Nach einem dauerhaften Rückgang kehrt sich das Verhältnis um. In
+230,625 Minuten erreicht nur Trio das Sensorziel, in 145,625 Minuten
+nur die Kombination. Damit fehlen der Kombination **85 Minuten**.
+Gleichzeitig verbringt sie 42,5 Minuten weniger unter 70 mg/dl.
+In 99,375 Minuten ist nur Trio unter 70, in 56,875 Minuten nur die
+Kombination. Fünf der acht Paare weisen beide Arten der Abweichung
+auf. Die Modellwerte ergeben 89,375 Zielminuten weniger und 43,125
+Minuten weniger unter 70. Angaben je Fall über sechs Tage.

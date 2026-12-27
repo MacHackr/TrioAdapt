@@ -6188,4 +6188,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 23:48 · 620 · TA‑05 · Sensor und Modell im Original mit zwei Terminen
 
 - Acht archivierte Bereichsfolgen für die 40 Fälle des unveränderten Trio im Zweiterminkalender erzeugt und ohne Rohcache geprüft. Im Rückgang unterscheiden sich die Summen um 55 Minuten, während 1.405 Minuten auf nur einer Seite unter 70 liegen.
-- Alle 94 vorhandenen Sensorpakete haben eine entsprechende Modellprojektion. Die letzten zwei Belastungspakete fehlen noch.
+- Stand nach Korrektur in 621. Von 94 Sensorpaketen haben 80 eine entsprechende Modellprojektion. Die 14 vorhandenen Belastungspakete erhalten ihre Projektionen gemeinsam mit den letzten zwei nach Abschluss der Reihe.
+
+## 2026-12-27 23:49 · 621 · TA‑24 · Gleicher Kalender für die Profile 201 bis 208
+
+- 40 Paare, 560 Abschnitte und 70 Gruppen zunächst roh und dann ohne lokale Simulation geprüft. Bei Rückgang fehlen der Kombination 85 Zielminuten am Sensor und 89,375 Minuten im Modell, während die niedrige Zeit sinkt.
+- Die Zählung im vorigen Logeintrag hatte die noch unbelegten Modellprojektionen der laufenden Belastungsreihe vorweggenommen. Nachgezählt und berichtigt. 94 Sensorpakete, 80 Modellpakete, sechs vollständige Gruppen. Die Messdaten und die beiden direkten Vergleiche bleiben unverändert.
