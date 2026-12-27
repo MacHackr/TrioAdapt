@@ -92,3 +92,35 @@ unter `Research/.build` gehören nicht ins Repository.
   prüft aus dem Repository erneut Vollständigkeit, Zuordnung,
   verfügbare Merkmale, Verzweigungen und Zähler. Nur mit den
   lokalen Rohdaten lassen sich die Einzelpunkte wieder abgleichen.
+
+## Gewichte und Auslöseschwelle
+
+```sh
+python3 Research/Study/deferral_fit.py --write
+python3 Research/Study/deferral_fit.py
+```
+
+Der erste Aufruf darf nur nach beiden vollständigen Messreihen
+erfolgen. Der zweite vergleicht nach erneuter Berechnung alle
+Ergebnisse und die erzeugte Quelldatei. Die Routine liest weder
+Pilotdaten noch reservierte Testdaten oder frühere Ergebnisgruppen
+ein. Die strikte Bestandsprüfung wäre auch dann erforderlich,
+wenn alle Gewichte null wären.
+
+`Selection/fit-labels.csv` und `select-labels.csv` führen jede
+Aufgabe auf. Ein fehlendes Ziel bedeutet keine Gelegenheit.
+`coefficients.csv` enthält die exakten Brüche und die gerundeten
+Gewichte. `domains.csv` zerlegt jede Kandidatenregel und beide
+Kontrollen in sechs Gruppen. In den Spalten mit Endung `_pp`
+sind Zunahmen von Zeiten außerhalb oder unterhalb der Grenzwerte
+positiv. `candidates.csv` enthält die Zählungen der tatsächlich
+aufgeschobenen Änderungen je Modellfamilie und die fünf
+Vergleichswerte. `choice.json` enthält zusätzlich die ganzzahligen
+Normalgleichungen, die rationale Lösung und die exakten Brüche
+der Auswahlrechnung. Die Auswahl erfolgt vor der Dezimalanzeige.
+
+Nur die ganzzahligen Gewichte und die eine Grenzprüfung gehen
+in die Entscheidung ein. Positionsnummer und ausreichende
+Stützung kennzeichnen die Auswahl. Daten und erzeugten Quelltext
+gemeinsam sichern, **vor** dem Erstellen der Testversion und
+dem Öffnen der reservierten Messung.

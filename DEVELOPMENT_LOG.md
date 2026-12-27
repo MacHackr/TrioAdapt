@@ -3287,3 +3287,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   jede Gruppe. Die eigentliche Referenzprüfung der ersten zehn
   Hauptverläufe folgt nach dem Releasebau. Diese Programmtests
   zählen nicht zum Vergleich. Keine gesperrte Datenserie genutzt.
+
+## 2026-12-27 06:42 · 236 · TA-14 Exakte Auswahlrechnung vor Abschluss der Lernläufe
+
+- Bruchrechnung der regulierten Normalgleichungen und
+  Rückeinsetzen. Ganzzahlige Berechnung aller sechs
+  Schwellenpositionen mit gleicher Behandlung von Bindungen.
+  Getrennte Kontrollen für nie und immer bei Gelegenheit.
+- Auswahl nach der schlechtesten Modell- und Reglergruppe,
+  Rettungen, Eingriffen und nachteiligen Fällen. Alle
+  Aufgaben einer Gruppe gehen in den Nenner ein.
+- Acht Tests bestanden, einschließlich zu geringer Stützung
+  einer Modellfamilie, Gleichständen, Nichtverwendung von
+  Programmproben und der ganzzahligen Swift-Ausgabe. Weder
+  Gewicht noch Schwelle sind bisher gewählt. Die laufende
+  Datenerzeugung bleibt vom Auswahlprogramm unabhängig.
