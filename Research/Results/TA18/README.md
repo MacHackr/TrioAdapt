@@ -151,3 +151,47 @@ ist die Schnittmenge der beiden strikten Entlastungen wie
 hergeleitet leer. Diese Zeilen enthalten verschiedene Fristen,
 Regler und wiederholt betrachtete Fälle. Daraus folgt keine
 statistische Absicherung außerhalb der Regel.
+
+## Wie viele Termine entfallen tatsächlich gegenüber Trio 1.1.0?
+
+**Mit 15 Minuten Vorlauf gibt es sechs Angebote mehr, mit zehn
+Minuten Vorlauf 13 weniger.** Beide Seiten erhalten dieselbe
+Gelegenheit, Termine abzusagen, wenn eine Änderung nach der
+täglichen Modellregel bereits unmöglich ist. Die Glukoseverläufe
+und die ausgeführten Änderungen bleiben daher jeweils genau die
+der ursprünglichen täglichen Prüfung.
+
+Alle fünf Szenarien der Hauptgruppe zusammen umfassen 160
+Fallpaare mit je fünf möglichen Prüfungen pro Seite. Das sind
+800 Termine ohne Vorprüfung. Die Tabelle zeigt Angebote im
+ersten Entwurf und in Trio. Die Änderungen bleiben bei 20 bzw.
+28 über diese 160 Verläufe. Das ist eine Ergänzung der
+getrennten Auswertung der dauerhaften Richtungen.
+
+| Vorlauf | Anstieg TrioAdapt / Trio | Abfall TrioAdapt / Trio | Alle Szenarien TrioAdapt / Trio |
+|---|---:|---:|---:|
+| 15 Minuten | 155 / 153 | 155 / 154 | 782 / 776 |
+| 10 Minuten | 7 / 8 | 6 / 12 | 23 / 36 |
+| 5 Minuten | 6 / 8 | 6 / 11 | 21 / 33 |
+| Zur Tagesgrenze | 5 / 8 | 6 / 9 | 20 / 28 |
+
+Von 800 bis auf 36 Angebote kommt bereits die Anwendung der
+Terminregel auf Trio allein. Erst der Unterschied von 36 auf 23
+bei zehn Minuten Vorlauf ist ein Vergleich der Regler mit
+gleicher Vorprüfung. In 13 von 160 Fällen gibt es dann sowohl
+weniger Angebote als auch weniger Änderungen und mindestens
+erhaltene Sensorzeitanteile im **täglich geprüften** Verlauf.
+Mit den zusätzlichen Kriterien für Modellplasma und Rettungen
+sind es elf. [TA‑15](../TA15/README.md) stellt darüber hinaus
+Anforderungen an den Verlauf mit festem Profil.
+
+Die Berechnung kennt alle 289 möglichen Zeitpunkte je Tag, aber
+jeweils nur die schon vorliegenden Werte. Sie prüft die verbleibenden
+Möglichkeiten der **programmierten** Tagesregel. Eine kurze
+Entscheidungsfrist ist weder eine Empfehlung, wie oft eine App
+kontrolliert werden sollte, noch ein Nachweis einer Zeitersparnis
+im Alltag.
+
+[Vergleiche](Analysis/primary-trio-comparisons.csv) ·
+[Fälle bei zehn Minuten](Analysis/primary-trio-pairs.csv) ·
+[Tagesbelege](Measurements/primary-trio-days.csv)

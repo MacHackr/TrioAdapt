@@ -4494,3 +4494,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   990e2cbf0e68dd9e1e98329a2e567c4f1704a9873c080462fac03505d0a5d187.
 - Das siebte iPhone-Paket wurde erzeugt. Alle sieben Pakete stimmen
   mit den gemessenen Tabellen überein. 208 bleibt offen.
+
+## 2026-12-27 10:28 · 322 · TA‑18 · Gleiche Vorprüfung gegenüber Trio
+
+- Alle 800 Tage mit täglich geprüftem Original der TA‑01-Gruppe
+  bis zu jeder der 289 Zeitgrenzen ausgewertet, mit den Reglern
+  gepaart und die Dateien nochmals geprüft. Für den ersten Entwurf
+  20/28 Änderungen. Bei je 15 Minuten Vorlauf bleiben 782/776
+  Termine, bei zehn Minuten 23/36. Die übrige Differenz zu 800
+  ist überwiegend schon mit der Vorprüfung bei Trio erreichbar.
+- 13/160 Fälle mit beiden strikten Reduktionen und erhaltenen
+  CGM-Kriterien im täglichen Verlauf bei zehn Minuten. Elf mit
+  zusätzlichen Schutzkriterien. Kein Maß für reale Beanspruchung.
+  Ergebnis im Einstieg ergänzt. 863 lokale Verweise geprüft.

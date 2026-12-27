@@ -35,6 +35,13 @@ oder sank. Für die eingesparten Änderungen schließen beide
 95%-Modellintervalle Gleichstand ein. Eine Entlastung realer Nutzer
 lässt sich daraus nicht ableiten.
 
+**Weniger Änderungen bedeuten nicht automatisch weniger Prüfungen.**
+Bei derselben [rechnerischen Vorprüfung](Research/Results/TA18/README.md)
+auf beiden Seiten bleiben über alle fünf Szenarien mit 15 Minuten
+Vorlauf 782 statt 776 mögliche Prüftermine, mit zehn Minuten 23
+statt 36. Dieser starke Unterschied entsteht durch die programmierte
+Tagesregel. Er misst keinen Aufwand im Alltag.
+
 **Bei nur einem Tag Mehrbedarf** führte der lernende Regler über
 sechs Tage zu sieben statt vier Änderungen. **Am Tag nach einem
 eintägigen Minderbedarf** betrug der Verlust an Zielzeit bei festem

@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "comparisons": 324,
+    "deadlines": 54,
+    "pairs": 960,
+    "times": 53
+  },
+  "inputs": {
+    "certainty_analysis.py": "fd3a23a953d21680c6fbb15e3563fc7b2133372e01b1fd21e2ac425fcf8f9947",
+    "certainty_tables.py": "782fbdc570ba6a412917f40a7efc4456ef166ee57b9f480ae1b67e82a025ac15",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "1fafe45ce9c990e474fcdb647df6a93ba9a6f2f172544a27ac841fd1365a62d0",
+    "trio": "310acd8f9b72647705d36f8093c2587a35b1ce955142fa8e57fc0833887a6b42"
+  },
+  "outputs": {
+    "primary-trio-comparisons.csv": "41a7400d910bdbd7107b37aa8912a1e84c3e120ce1d334821f5c10a71dadcff3",
+    "primary-trio-deadlines.csv": "49d799eb0955c26ace7eb2eef1ffdffbca0baf92352a42aaea4fd77142dbf1b7",
+    "primary-trio-pairs.csv": "3faf520f4ebf7a0fe6d1a639fe7a784845290411bdf7cbc8adaf5cd7a601a672",
+    "primary-trio-times.csv": "0a284ede739820ae1ab1210c41984be95e20cc42e7a405317eb54169342eb438"
+  },
+  "plan": "primary",
+  "stage": "trio"
+}
