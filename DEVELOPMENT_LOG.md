@@ -5683,3 +5683,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die durchgehende Teiltabelle umfasst 100 von 160 Fällen. Die Kontrollen für die gemeinsame Vorgeschichte bestehen erneut mit 40 vollständig identischen Einzelexporten. SHA-256 der Teiltabelle `e53d2ad721276c5e39c8ddbbf96d24bc646ed924d953831547f41d72ceb5637f`.
 - Beide App-Pakete für 105 aus dem Rohbestand erzeugt, danach alle zehn Pakete gegen die Tabelle geprüft. Keine Auswertung der unvollständigen Serie.
+
+## 2026-12-27 18:39 · 527 · Website · Reaktionszeit und Hauptbefund
+
+- Deutsche, statische Projektseite mit lokalem Liniendiagramm aus den Einzelzeiten. Richtungswechsel, gemeinsame Erreichbarkeit, Regler bis 72 Stunden und erklärter Faktorbegriff. Fünf Bedarfsverläufe mal zwei Prüfweisen mit Änderungen, Zeitanteilen, Minuten und Einzelintervallen für die 14 Hauptbedingungen.
+- Grundgerüst für die Einzelfälle, Lernkontrolle und App-Nachweise angelegt. Syntax beider Dateien geprüft. Mit lokalem Chromium bei 375, 390, 1.366 und 1.400 Pixeln gerendert, keine horizontale Seitenüberbreite. Keine externe Veröffentlichung.

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
+  <title>TrioAdapt</title>
+  <rect width="64" height="64" rx="16" fill="#062833"/>
+  <g stroke-width="5.1" stroke-linecap="round">
+    <path d="M11 24C29 39 32 4 53 18" stroke="#78f1cc"/>
+    <path d="M11 35C29 50 32 15 53 29" stroke="#fcfffa"/>
+    <path d="M11 46C29 61 32 26 53 40" stroke="#39b3ac"/>
+  </g>
+</svg>

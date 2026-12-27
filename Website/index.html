@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#062833">
+  <meta name="description" content="Wie schnell passt sich TrioAdapt an einen veränderten Insulinbedarf an? Die Ergebnisse von 32 simulierten Paaren je Hauptszenario mit Trio 1.1.0 vergleichen.">
+  <title>TrioAdapt · Lernende Insulinregelung im Experiment</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#befund">Zum Ergebnis springen</a>
+  <svg class="symbols" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+      <symbol id="link" viewBox="0 0 24 24"><path d="M9 15l6-6m-5-3 2-2a5.65 5.65 0 0 1 8 8l-2 2m-4 4-2 2a5.65 5.65 0 0 1-8-8l2-2"/></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+      <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></symbol>
+      <symbol id="crest" viewBox="0 0 46 38">
+        <path d="M3 11C20 25 23-6 43 5" stroke="#82f3d0"/>
+        <path d="M3 21C20 35 23 4 43 15" stroke="#fff"/>
+        <path d="M3 31C20 45 23 14 43 25" stroke="#47b7ad"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="dark opener" id="start">
+    <header class="frame mast">
+      <a class="brand" href="#start" aria-label="TrioAdapt – Start"><svg aria-hidden="true"><use href="#crest"/></svg>TrioAdapt</a>
+      <button id="navBtn" class="nav-btn" aria-expanded="false" aria-controls="nav"><span>Menü</span><i></i></button>
+      <nav id="nav" aria-label="Hauptnavigation">
+        <a href="#befund">Ergebnisse</a>
+        <a href="#verlauf">Verläufe</a>
+        <a href="#lernen">Lernverfahren</a>
+        <a href="#pruefstand">Prüfstand</a>
+        <a href="https://github.com/MacHackr/TrioAdapt/tree/experimental/development" class="code-link">Quellcode <svg class="ico" aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+    </header>
+    <section class="frame hero" id="ueberblick" aria-labelledby="headline">
+      <div class="intro">
+        <div class="eyebrow research"><span class="pulse-dot"></span> Simulation · Automatisierte Insulinabgabe</div>
+        <h1 id="headline">Lernt Trio<br><em>schnell genug?</em></h1>
+        <p>Der Insulinbedarf kann sich in wenigen Tagen ändern. Kann ein lernender Regler in Trio das Nachstellen reduzieren und die Zeit im Glukosezielbereich erhalten?</p>
+        <a class="button" href="#befund">Die Ergebnisse <svg class="ico" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+      <figure class="speed-figure" aria-labelledby="speedTitle">
+        <div class="speed-heading">
+          <h2 id="speedTitle">Reaktion auf veränderten Bedarf</h2>
+          <div class="seg inverse" role="group" aria-label="Dauerhafte Änderung">
+            <button data-dir="up" aria-pressed="true" aria-label="25 Prozent mehr Bedarf">+25 %</button>
+            <button data-dir="down" aria-pressed="false" aria-label="25 Prozent weniger Bedarf">−25 %</button>
+          </div>
+        </div>
+        <div class="speed-values" aria-live="polite" aria-atomic="true" id="speedValues">
+          <div class="a"><span>TrioAdapt</span><strong>28</strong> <small>von 32</small></div>
+          <div class="b"><span>Trio 1.1.0</span><strong>3</strong> <small>von 32</small></div>
+        </div>
+        <div class="speed-plot" id="speedPlot">
+          <svg id="speedGraph" role="img" aria-labelledby="speedTitle speedDesc"></svg>
+          <input type="range" min="0" max="72" value="24" id="hour" aria-label="Stunden seit der Änderung" step="1">
+        </div>
+        <div class="axis-caption"><span>Stunden seit der Änderung</span><span id="speedTime">Nach 24 h</span></div>
+        <div class="speed-controls">
+          <label><input id="common" type="checkbox"><span>Nur Fälle mit beidseitig erreichbarer Schwelle</span></label>
+          <button class="hint" id="speedToggle" aria-expanded="false" aria-controls="speedExplanation" aria-label="Wie ist eine Reaktion definiert?"><svg class="ico" aria-hidden="true"><use href="#info"/></svg></button>
+        </div>
+        <figcaption id="speedDesc">Gezählt wird die erste stabile Reaktion des internen Faktors bei festem Profil. 15-mal konnte Trio die Schwelle rechnerisch nicht erreichen.</figcaption>
+        <div id="speedExplanation" hidden>In einem Fenster von sechs Stunden müssen mindestens 58 der 72 Faktorwerte die halbe Bedarfsänderung gegenüber dem Vortag erreichen. Das misst die interne Schätzung. Die Glukose kann anders reagieren. <a data-doc="Results/TA16/README.md">Messgrenzen nachlesen ↗</a></div>
+      </figure>
+    </section>
+    <aside class="frame status"><span><svg class="ico" aria-hidden="true"><use href="#info"/></svg> Ausschließlich Simulation · keine klinische Validierung</span><span>Trio v1.1.0 als Referenz</span></aside>
+  </div>
+  <main id="content">
+    <noscript><p class="frame">Für die interaktiven Vergleiche wird JavaScript benötigt. Die Hauptfrage blieb offen. Weniger Änderungen gingen bei sinkendem Bedarf mit weniger Zeit im Ziel einher. <a href="https://github.com/MacHackr/TrioAdapt/blob/experimental/development/Research/Results/Analysis/README.md">Vollständiger Bericht</a></p></noscript>
+    <section class="frame section" id="befund" aria-labelledby="resultHeading">
+      <div class="kicker"><span>01</span> Die Hauptstudie</div>
+      <div class="section-top">
+        <h2 id="resultHeading">Weniger nachgestellt.<br><em>Ein Ziel verfehlt.</em></h2>
+        <p>Bei dauerhaft verändertem Bedarf gab es in beiden Richtungen weniger Profiländerungen. Bei sinkendem Bedarf ging aber auch die Zeit im Zielbereich zurück. Das gemeinsame Ziel wurde verfehlt.</p>
+      </div>
+      <div class="experiments" id="results"></div>
+      <details class="fold" id="criteria">
+        <summary><span class="summary-label"><b>12 von 14 Kriterien</b> erfüllt <small>7 von 14 auch mit Einzelintervall</small></span><i aria-hidden="true"></i></summary>
+        <div class="fold-body">
+          <p>Für einen Erfolg mussten <strong>alle 14 Bedingungen</strong> gelten. Die Zielzeit durfte bei beiden Profilregeln in keiner Richtung abnehmen, die beiden niedrigen Zeitanteile durften nicht steigen. Bei täglicher Prüfung waren zudem jeweils strikt weniger Änderungen nötig.</p>
+          <div id="criterionTable"></div>
+          <p>Δ bedeutet erster Entwurf minus Trio. Zeiten in Prozentpunkten, Änderungen pro Sechstageverlauf. Die 95-%-Intervalle beruhen auf 10.000 gepaarten Ziehungen der acht virtuellen Profile. Sie gelten für jede Bedingung einzeln und erlauben keine Aussage zur klinischen Gleichwertigkeit.</p>
+          <a class="text-link" data-doc="PROTOCOL.md">Vorab festgelegtes Protokoll ↗</a>
+        </div>
+      </details>
+      <p class="source" id="resultSource">Acht virtuelle Profile mit je vier Startwerten. Zwei Tage Einlauf, sechs Tage Auswertung. <a data-doc="Results/Analysis/README.md">Vergleichstabelle und Methode ↗</a></p>
+    </section>
+    <section class="scenes" id="verlauf" aria-labelledby="tracesHeading">
+      <div class="frame section">
+        <div class="kicker"><span>02</span> Die einzelnen Verläufe</div>
+        <div class="section-top">
+          <h2 id="tracesHeading">Gleicher Start.<br><em>Anderer Verlauf.</em></h2>
+          <p>Was passiert, wenn der Bedarf nur einen Tag lang sinkt? Bei Profil 009 und Startwert 4104 verlor TrioAdapt am nächsten Tag 235 Minuten im Zielbereich. In dieser Zeit war der Wert häufiger zu hoch.</p>
+        </div>
+        <!-- DAY_BROWSER -->
+        <p class="source">Einzelfälle zeigen, wo ein Mittelwert täuschen kann. <a data-doc="Results/TA24/README.md">Minutengenauer Vergleich der Messzeitpunkte ↗</a></p>
+      </div>
+    </section>
+    <section class="frame section" id="lernen" aria-labelledby="learningHeading">
+      <div class="kicker"><span>03</span> Die Lernverfahren</div>
+      <div class="section-top">
+        <h2 id="learningHeading">Was leistet<br><em>das Lernen?</em></h2>
+        <p>Der erste Entwurf prüft viele mögliche Verläufe, bevor er sich für den nächsten virtuellen Schritt entscheidet. Eine Kontrollversion verwendet dieselbe Entscheidungslogik, hält Bedarfsschätzung und Unsicherheit auf ihrem Startwert.</p>
+      </div>
+      <!-- LEARNING -->
+      <p class="source">Der erste Entwurf stand vor der Hauptauswertung fest. Weitere Verfahren haben eigene Tests und Vergleichsgruppen. <a data-doc="ARCHITECTURE.md">Entwurf und Alternativen ↗</a></p>
+    </section>
+    <section class="dark bench" id="pruefstand">
+      <div class="frame section">
+        <div class="kicker"><span>04</span> Technischer Prüfstand</div>
+        <div class="section-top">
+          <h2>Im bestehenden Trio.<br><em>Nur fürs Labor.</em></h2>
+          <p>TrioAdapt ist ein experimenteller Zweig der iPhone-App. Alle Entscheidungen des Lernverfahrens gehen ausschließlich an eine virtuelle Pumpe. Keine Erprobung am Menschen, mit Insulin oder mit Infusionsverbindung.</p>
+        </div>
+        <!-- BENCH_FLOW -->
+        <p class="bench-state">Die gemeinsame Rechenlogik läuft in den automatisierten Tests unter Linux. Der Build mit dem Apple-SDK und der Betrieb auf einem echten iPhone mit Funkgeräten stehen aus.</p>
+        <div class="bench-links"><a class="button" data-doc="IPHONE.md">iPhone-Prüfplan <svg class="ico" aria-hidden="true"><use href="#external"/></svg></a><a class="text-link" data-doc="DEVICE_MATRIX.md">Gerätetreiber und Grenzen ↗</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="dark">
+    <div class="frame">
+      <a class="brand" href="#start"><svg aria-hidden="true"><use href="#crest"/></svg>TrioAdapt</a>
+      <nav aria-label="Nachweise"><a data-doc="ATLAS.md">Studienverzeichnis ↗</a><a data-doc="RELATED_WORK.md">Literatur ↗</a><a data-doc="Study/README.md">Reproduktion ↗</a><a href="#start">Nach oben ↑</a></nav>
+    </div>
+  </footer>
+  <script src="data/study.js"></script>
+  <script src="scripts/base.js"></script>
+  <script src="scripts/report.js"></script>
+  <!-- EXPERIMENT_SCRIPTS -->
+</body>
+</html>
