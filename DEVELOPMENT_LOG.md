@@ -5698,3 +5698,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Alle 200 Originalfälle für Profile 003–007 erneut aus den Rohdaten bewertet und mit den jeweiligen Störgrößen der Lernversuche abgeglichen. Der Teilstand hat SHA-256 `10e7a695753df0a8a93e59ee1e958d5e6884b4c11ced15ebba74dda3169effe9`.
 - Die erste Kampagnenprüfung ist wegen der früher wiederholten drei Zeitüberschreitungen noch nicht der abschließende Nachweis. Die letzten drei Profile sind weiter in Arbeit.
+
+## 2026-12-27 18:44 · 530 · TA25c · Weitere Rückkopplung für 009 bei sinkendem Bedarf
+
+- Die Schwellenkombination `11_2_72_1` führt beim Original für 009/4104 und sinkenden Bedarf zu einer zusätzlichen vollständigen Rückkopplungsfolge mit drei Änderungen. Den geprüften komprimierten Einzelexport für den Wiederanlauf gesichert.
+- Das Ergebnis des gesamten Regelgitters bleibt offen. Der Lauf füllt weitere fehlende Verläufe.
