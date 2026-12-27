@@ -1,0 +1,13 @@
+role,file,rule,arm,subject,seed,scenario,actions,rules_reusing_this_path,sha256
+extra,extra-adapt-9-4101-pulseUp-standard-2304-nominal-13_2_72_1.csv.gz,13_2_72_1,adapt,9,4101,pulseUp,U....,27,fb68c05b010fca3b0e743b65b4bf98e1eac4f01cac82ce8c3adf7214bfe1b465
+extra,extra-adapt-10-4101-up-standard-2304-nominal-11_2_72_1.csv.gz,11_2_72_1,adapt,10,4101,up,.U...,27,ec7e1777a771641e5a20a8b557c1f3679f46af43ef76449774cc21be32e655ce
+extra,extra-trio-9-4102-up-standard-2304-nominal-11_2_72_1.csv.gz,11_2_72_1,trio,9,4102,up,.U...,27,5962c9fb1a9fb29c3e0d022d5be750f28dcf18dea73034e506651aba7be19658
+extra,extra-trio-9-4102-down-standard-2304-nominal-11_2_72_1.csv.gz,11_2_72_1,trio,9,4102,down,D.D..,27,0d740941bc4c84afb17d6c41f8af6c51b2a9e32c871501b17908cf9a342814af
+extra,extra-trio-9-4102-pulseDown-standard-2304-nominal-11_2_72_1.csv.gz,11_2_72_1,trio,9,4102,pulseDown,D.D..,27,7c2cb701a09346961d51277ebdefc6b5a30e2c319423a98c0cfd4c93c8ecfad6
+extra,extra-trio-9-4104-up-standard-2304-nominal-13_2_72_1.csv.gz,13_2_72_1,trio,9,4104,up,.U...,27,9a66e158d2e2872ed472213f53741015163c0cc59743dc186f171a5a455fa875
+extra,extra-trio-9-4104-down-standard-2304-nominal-11_2_72_1.csv.gz,11_2_72_1,trio,9,4104,down,D.D.D,27,413d0dd1a27190aeac3728ec0b08bc75a1307ad2ab25ee2f7091ba1efcb18c04
+extra,extra-trio-9-4104-pulseUp-standard-2304-nominal-11_2_72_1.csv.gz,11_2_72_1,trio,9,4104,pulseUp,D.D..,27,a9a862622c5383006bd07633cde6028eb7c98148379affe6fe81c366df33a85d
+extra,extra-trio-9-4104-pulseUp-standard-2304-nominal-13_2_72_1.csv.gz,13_2_72_1,trio,9,4104,pulseUp,..D..,27,083a629f6a01f74a5d4ddc3bbc22554a4d7e8e4cc206fa989aa6f01869ba6ed6
+extra,extra-trio-9-4104-pulseDown-standard-2304-nominal-11_2_72_1.csv.gz,11_2_72_1,trio,9,4104,pulseDown,D.D..,27,256b68e462e0f89e67ab85d04f7435f8d7dd6fe520919a49d25ac32b44223283
+spot,spot-adapt-10-4101-up-standard-2304-nominal-13_4_72_3.csv.gz,13_4_72_3,adapt,10,4101,up,.U...,0,ec7e1777a771641e5a20a8b557c1f3679f46af43ef76449774cc21be32e655ce
+spot,spot-trio-9-4102-up-standard-2304-nominal-13_4_72_3.csv.gz,13_4_72_3,trio,9,4102,up,.U...,0,5962c9fb1a9fb29c3e0d022d5be750f28dcf18dea73034e506651aba7be19658

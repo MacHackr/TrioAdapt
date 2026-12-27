@@ -1,0 +1,16 @@
+{
+  "outputs": {
+    "extra-adapt-10-4101-up-standard-2304-nominal-11_2_72_1.csv.gz": "9f2d96b06715596408bcee91cd96aed73f39369167b885cb83097bdc1d557d22",
+    "extra-adapt-9-4101-pulseUp-standard-2304-nominal-13_2_72_1.csv.gz": "1bdc481703b39e37bb8459e93c2cbea2d25a98ce80323b0672295f0fc361eda4",
+    "extra-trio-9-4102-down-standard-2304-nominal-11_2_72_1.csv.gz": "5721e2b2a57b6740feeb795a61899a768065f5d55f2f9da5b8183813ef7d9906",
+    "extra-trio-9-4102-pulseDown-standard-2304-nominal-11_2_72_1.csv.gz": "89331d4b299461f50559205aa66ee74ccd382087dae80e729ad12153b07b65b9",
+    "extra-trio-9-4102-up-standard-2304-nominal-11_2_72_1.csv.gz": "4369ec6fac4245506ce6500d6e178f8037fa3b13c0527f68d531889b51674a1d",
+    "extra-trio-9-4104-down-standard-2304-nominal-11_2_72_1.csv.gz": "18fd006456ae4b19b7cca22c8c7c8d2e2efecd72536a25219ed285734b3edf76",
+    "extra-trio-9-4104-pulseDown-standard-2304-nominal-11_2_72_1.csv.gz": "773fc4b57e989ae1db45da17bd1b41340bfcc972be5a050fffe3e4686399e3cd",
+    "extra-trio-9-4104-pulseUp-standard-2304-nominal-11_2_72_1.csv.gz": "1f5b23bc010965e071afb42550b4625f2a177691f4735112089fa2b4e2612006",
+    "extra-trio-9-4104-pulseUp-standard-2304-nominal-13_2_72_1.csv.gz": "53eee69b2664dfd7f2f3f21a17dd1353f3ddc7e85549eb1ba5c5e11eb273d8ca",
+    "extra-trio-9-4104-up-standard-2304-nominal-13_2_72_1.csv.gz": "2a11f54ff1c0467614d156480196d5a1bda60aacdf4e36afd4ce2315f6a0f175",
+    "spot-adapt-10-4101-up-standard-2304-nominal-13_4_72_3.csv.gz": "9f2d96b06715596408bcee91cd96aed73f39369167b885cb83097bdc1d557d22",
+    "spot-trio-9-4102-up-standard-2304-nominal-13_4_72_3.csv.gz": "4369ec6fac4245506ce6500d6e178f8037fa3b13c0527f68d531889b51674a1d"
+  }
+}

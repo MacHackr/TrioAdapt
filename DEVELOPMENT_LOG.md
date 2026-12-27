@@ -5847,3 +5847,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Alle 25.920 täglichen Regelverläufe lassen sich nun aus den ursprünglichen und ergänzten vollständigen Welten auflösen. Zwei weitere direkt berechnete Gegenproben stimmen einschließlich der Tagesentscheidungen, Ereignisse und Abschnittsprüfsummen überein. Kein Fall muss anhand einer nach der Änderung eingefrorenen Kurve fortgeschrieben werden.
 - Die rechnerische Zusammenfassung und ihr unabhängiger Nachbau aus dem versionierten Material folgen getrennt.
 - Nach Wiederverbindung enthält die Arbeitskopie alle drei über GitHub gesicherten Zwischenstände. Ein isolierter Export von eb2254e6e reproduziert die HTML-Einzeldatei über das Python-Programm bytegenau, SHA-256 `d073cd31a8df40b287563d0238453282eaf95ac62caab7e15a2017ea4a05fa23`. Die neue Gegenprobe unter Node.js bestätigt die 81 Zählungen und alle 14 Bedingungen.
+
+## 2026-12-27 20:23 · 555 · TA25c · Alle 81 Tagesregeln mit vollständiger Rückkopplung
+
+- Die frühere Gesamtprüfung klärt sich in beiden Richtungen. Keine der 81 Regeln übertrifft bei beiden dauerhaften Wechseln den Abstand bei konstantem Bedarf. Nach einem Tag Mehrbedarf entstehen bei jeder Regel zwei bis drei zusätzliche Änderungen in 32 Verläufen.
+- Über sechs Tage jeweils weniger Sensorzeit im Ziel, sowohl bei kurzem Mehrbedarf (−11,88 bis −1,41 Minuten) als auch bei kurzem Minderbedarf (−59,53 bis −36,56 Minuten). Beim kurzen Anstieg hängt die Richtung der Änderung im Glukosemodell von der Tagesregel ab.
+- Die Python-Prüfung mit und ohne Rechenordner besteht. Die ergänzende Node-Prüfung gegen den vollständigen Bericht bestätigt alle 1.134 Einzelbedingungen und 1.944 Differenzen für Anstieg, Rückgang und die unveränderte Kontrolle. Nächster Schritt ist die Darstellung der Regelspannen auf der Website.

@@ -270,3 +270,32 @@ for (const key of ["fixed_up","fixed_down","daily_up","daily_down","daily_stable
   console.log(JSON.stringify({key, targetTicks:bounds[0], lowTicks:bounds[1],
                               veryLowTicks:bounds[2], edits:bounds[3]}));
 }
+
+if (process.argv.includes("--compare")) {
+  const criteria=read("TA25c/criteria.csv");
+  const groups=read("TA25c/groups.csv");
+  need(criteria.length===81 && groups.length===410, "Expected complete published report");
+  const rows=new Map(groups.map(r=>[r.rule+"/"+r.scenario,r]));
+  need(rows.size===410 && new Set(criteria.map(r=>r.rule)).size===81, "Duplicate summary");
+  let comparisons=0, gates=0;
+  for (const criterion of criteria) {
+    const row=checks[criterion.rule];
+    need(row && row.total===integer(criterion.total),"Wrong total");
+    for (const [label, expected] of Object.entries(row.tests)) {
+      need(integer(criterion[label])===expected, "Wrong individual criterion");
+      ++gates;
+    }
+    for (const [label,sums] of Object.entries(row.sums)) {
+      const [mode,scenario]=label.split("_");
+      const source=rows.get((mode==="fixed" ? "fixed" : criterion.rule)+"/"+scenario);
+      need(source && source.n==="32", "Missing scenario total");
+      const quantities=["target_min","low70_min","low54_min","edits"];
+      sums.forEach((value,i)=>{
+        need(integer(source["delta_"+quantities[i]])===value*(i===3 ? 1 : 5), "Wrong group difference");
+        ++comparisons;
+      });
+    }
+  }
+  need(gates===1134 && comparisons===1944, "Incomplete cross-check");
+  console.log(JSON.stringify({gates,comparisons}));
+}

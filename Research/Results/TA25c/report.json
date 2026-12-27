@@ -1,0 +1,28 @@
+{
+  "daily_worlds": 25920,
+  "export_index": "913618c60480439c22e9bd524a754ad1415113097da792df1156c8fa32dfaa0d",
+  "extra": 10,
+  "independent_checks": 2,
+  "inputs": {
+    "TA01/primary-adapt-ablation.csv": "34beaa3096ebc0a64385e71ed0dd8cf9033c7ff9ade996d2c9f0a81e5cb1f4b1",
+    "TA01/primary-trio.csv": "eb6b46c9f21d0f102c2d5b676ca045a1b35ab09f5e618e35b89f17f2269ae8ee",
+    "TA23/primary-trio-cases.csv": "8a235a8d8b4eccfbd491d1c8517c8f04eaeb28f41d357487800ab2b5d5a0181f",
+    "TA25b/primary-trio-groups.csv": "e1e5c6499357f5fae8d4e19e604b3e36e46be3863be007624b25430bfadc6730"
+  },
+  "original_histories": 640,
+  "outputs": {
+    "assignments.csv.gz": "fa03ad78339022e38fd5cd9167540c5ae07c92e9ba1721c8ae7b1c1880897d09",
+    "comparisons.csv": "d4a56cda4e026f0039b15b2f4f80231c4233e934fb11222341dcb8d82c9d4b99",
+    "controls.json": "4f0330f306e74fea44a83fd00cdef9e37e77a00188557d197880ebabc6684667",
+    "criteria.csv": "bdc796486d8ee539007e42fc0c5de8bcab20c46d55d2e07dd7840651d139142f",
+    "days.json.gz": "0d511e219e7a3b6d1f6edb958c528346dbc85301ecd50f9276d0c4223286022b",
+    "groups.csv": "94f591938b0bc7cb60300c29c2662218bbc0a31eac46194b12c492ea8f246ecc",
+    "launches.csv": "768d0a9384f3b23add24af317842071f5ad352624abbeb203c2ed468c141d6d0"
+  },
+  "rows": {
+    "assignments": 12960,
+    "comparisons": 162,
+    "criteria": 81,
+    "groups": 410
+  }
+}

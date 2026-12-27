@@ -110,3 +110,64 @@ aus 32 Verläufen. Gerechnet wird mit ganzen Fünf-Minuten-Schritten.
 Die Spannen sind keine Konfidenzintervalle. Die Profile und die
 Startwerte sind bei allen 81 Regeln dieselben. Für die kurzen Wechsel
 und das zweite Glukosesignal wird die getrennte Gesamtprüfung benötigt.
+
+## Vollständige Rückkopplung einschließlich kurzer Wechsel
+
+[Regelzuordnung je Fall](assignments.csv.gz) · [Gruppensummen](groups.csv) ·
+[Änderungen](comparisons.csv) · [14 Bedingungen](criteria.csv) ·
+[Zusatzkurven](launches.csv) · [Prüfsummen](report.json)
+
+**Der eintägige Anstieg führt bei jeder der 81 Regeln zu mehr
+Profiländerungen.** Bei einem vorübergehenden Rückgang fallen weniger
+Änderungen an. In beiden Richtungen verliert der erste Entwurf im
+Mittel Sensorzeit im Ziel. Auch die niedrigen Zeiten nehmen ab oder
+bleiben gleich. Die Zielzeitverluste sind beim eintägigen Rückgang
+größer als beim dauerhaften Rückgang.
+
+| Verlauf | Minuten im Ziel | Minuten unter 70 | Minuten unter 54 | Änderungen |
+|---|---:|---:|---:|---:|
+| Ein Tag höherer Bedarf | −11,88 bis −1,41 | −2,81 bis −0,16 | −0,63 bis 0 | +2 bis +3 |
+| Ein Tag niedrigerer Bedarf | −59,53 bis −36,56 | −16,41 bis −14,38 | −2,50 bis −1,88 | −4 bis −2 |
+| Konstant | −53,44 | −17,34 | −1,09 | −3 |
+
+Die Zeitangaben betreffen **alle sechs Tage** mit täglicher Prüfung,
+einschließlich des Wechseltags. Sie sagen nichts über die Verteilung
+der Minuten am jeweiligen Folgetag. Dafür zeigt der
+[Zeitvergleich der ursprünglichen Tagesregel](../TA24/README.md)
+die Tagesfenster und die zeitliche Überlappung.
+
+### Modellglukose und Rettungsereignisse
+
+Die separat ausgewertete Zielzeit im Glukosemodell sinkt bei einem
+Tag Minderbedarf um 47,66 bis 77,19 Minuten je Verlauf. Bei einem
+Tag Mehrbedarf reicht die Spanne von −12,03 bis +5,63 Minuten.
+Damit bleibt bei diesem kurzen Wechsel das Vorzeichen der
+Modellzeit im Ziel von der Prüfregel abhängig, während die
+Sensorzeit im Ziel bei jeder Variante verliert. Simulierte
+Rettungsereignisse verändern sich bei kurzem Mehrbedarf um
+−3 bis −1, bei kurzem Minderbedarf um −12 bis −10 pro 32 Verläufe.
+Sie beeinflussen die weitere Glukoseentwicklung. Aus diesen
+Zeitverschiebungen folgt keine klinische Sicherheitsbewertung.
+
+### Prüfweg
+
+Für 320 tägliche Ausgangsfälle beider Regler und alle 81 Regeln
+wurden 25.920 Rückkopplungsfolgen aufgelöst. Die Zuordnung zu
+vollständigen Simulationen kann Kurven mit denselben ausgeführten
+Änderungen wiederverwenden. 270 Zuordnungen benötigen zehn
+ergänzende Simulationskurven. Zwei zusätzliche Kontrollläufe
+stimmen mit dem aus den übrigen Daten bestimmten Verlauf überein.
+Die 12.960 Paare sind folglich keine unabhängigen neuen Probanden.
+
+```bash
+python3 -B Research/Study/rule_report.py
+node Research/Study/sustained_audit.cjs --compare
+```
+
+Der Python-Bericht wurde aus dem Rechenordner erstellt, dort erneut
+geprüft und allein aus den veröffentlichten Daten bytegenau bestätigt.
+Die unabhängige Node-Prüfung bestätigt alle 1.134 Einzelbedingungen
+und 1.944 Vergleiche der Gruppensummen für die dauerhaften Änderungen
+und konstanten Bedarf. Die Summen bei festem Profil sind dabei
+in allen 81 Vergleichen identisch. Für die Zählungen der kurzen
+Wechsel ist der Python-Bericht maßgeblich.
