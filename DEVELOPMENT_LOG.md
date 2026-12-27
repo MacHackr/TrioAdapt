@@ -2046,3 +2046,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Alle sieben neuen Tests bestanden. Darunter zwei vollständige
   Acht-Tage-Vergleiche mit und ohne Aufzeichnung. Weiter mit
   unabhängiger Stundenprüfung und 48 technischen Vorversuchen.
+
+## 2026-12-27 02:45 · 149 · TA‑10 · Unabhängige Kontrolle aller Stundenmerkmale
+
+- Die Gegenrechnung erzeugt Zuteilungen, Störungsverlauf und
+  Ausfallfolge erneut. Aus früheren Quittungen, Meldungen und
+  Messungen berechnet sie die Verzögerungsketten, die Regression
+  mit Lücken und das vollständige Eingabefeld. Studienordner und
+  Programme sind an Hashwerte gebunden.
+- 161 Python-Prüfungen erfolgreich. Nach Behebung eines doppelten
+  Spaltennamens alle 48 technischen Fälle mit der Debug-Fassung
+  verglichen. 9.168 Stunden, davon 9.162 verwertbar, alle
+  ganzzahligen Eingaben identisch. Keine dieser Geschichten
+  wird zum Lernen benutzt. Nächster Schritt ist der Abgleich
+  der Release-Fassung vor Erzeugung der Lerngruppe.

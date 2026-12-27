@@ -668,3 +668,32 @@ unveränderten Glukoseendpunkte und Zeitmaße der täglichen Reihe
 zu verwenden. Die Berichte setzen die vollständigen archivierten
 TA‑09-Vergleiche je Gruppe voraus. Für einen Neubau gelten die
 gleichen separaten Ausgabe- und Messordner wie bei TA‑09.
+
+## Zustandsmodell TA‑10
+
+[Plan und Datentrennung](REGIMES.md) · [Definition der 25 Eingaben](../Model/REGIME_INPUT.md)
+
+Die synthetischen Geschichten für die Beobachtungsschätzung erzeugt
+der Swift-Stand `68046dfe74cbfd69cd7b18d8c9803f33813b4df6`. Ein
+Release-Exemplar unter `Research/.build/regime-data/trio-study` für
+alle Gruppen verwenden. Für einen neuen Build ein eigenes
+Cache-Verzeichnis und Ergebnisziel wählen. Der Pilot benutzt einen
+eigenen Unterordner im temporären Arbeitsbereich.
+
+```sh
+python3 Research/Study/regime_runner.py pilot --write
+python3 Research/Study/regime_runner.py fit --write
+python3 Research/Study/regime_runner.py stopping --write
+```
+
+Der jeweilige Aufruf mit `--cache-only` und ohne `--write` prüft
+jede einzelne vollständige Rohdatei neu gegen den veröffentlichten
+Stand. Der Hash der Stundentabelle bezieht sich auf die entpackten
+Bytes. Eine unterbrochene Erzeugung kann unter derselben Identität
+fortgesetzt werden. Leere Eingabefelder bleiben fehlend. Die Spalten
+`target`, `last_log` und `previous_factor` dürfen niemals in den
+Eingabevektor gelangen.
+
+Die späteren Gruppen `calibration` und `test` erst nach der
+jeweils im Plan festgelegten Auswahl öffnen. Die Studienprogramme
+verarbeiten hier nur die erlaubten künstlichen Profile und Startwerte.
