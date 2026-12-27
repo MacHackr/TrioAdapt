@@ -4586,3 +4586,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Remotevergleich um 10:40 UTC. Hauptzweig und Referenz bleiben
   auf 3491b2b12894cabc5701f9b036be00e25c685485. GitHub meldet
   für das Repository weiterhin keinen Actions-Lauf.
+
+## 2026-12-27 10:46 · 330 · TA‑20 · Ausführbare Prüfung der zwei Welten
+
+- Die Berechnung ermittelt pro Welt die zulässigen Terminpläne
+  und ihre ganzzahligen Eingriffszahlen. Getrennte Minima, je
+  ein gemeinsamer erster Beschluss und vollständig gemeinsame
+  Kalender nutzen dieselben unveränderten Verläufe.
+- Sieben Tests bestehen. Die getrennte Minimierung und die
+  vollständige Aufzählung aller geordneten Planpaare stimmen
+  unter anderem auf 120 reproduzierbaren Kostenpaaren überein.
+  Unerreichbar bleibt von null Eingriffen unterscheidbar.
+  Als Nächstes folgt der Abgleich der Nachweise aus TA‑12
+  und TA‑13 vor der Verbindung mit den Ergebnissen.
