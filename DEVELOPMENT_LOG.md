@@ -4369,3 +4369,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Varianten ohne Neuauswahl ebenfalls 12/14 Punktkriterien.
 - 831 lokale Dokumentationsverweise geprüft. Die iPhone-Pakete
   und die vorher festgelegten Zusatzprüfungen folgen getrennt.
+
+## 2026-12-27 10:14 · 313 · TA‑01 vollständige 32 iPhone-Pakete
+
+- Die vier Pakete für Profil 010 vervollständigen die
+  Hauptgruppe. Alle 32 Pakete mit 320 Referenzprojektionen
+  aus den gesicherten Originalkurven erzeugt und vollständig
+  gegen Rohverläufe, Prüfsummen und Tabelle geprüft.
+- Die Dateien enthalten ausschließlich synthetische Ergebnisse.
+  Die Gruppenansicht wird getrennt weiter getestet. Die
+  320 Originalverläufe für die unabhängige zeitliche Prüfung
+  aus TA-13 sind ebenfalls ausgelesen.
