@@ -1,4 +1,4 @@
-"""Add one worker to an unchanged single-run campaign, without editing its manifest, summary or binary."""
+"""Assist an unchanged single-run campaign, without editing its manifest, summary or binary."""
 from __future__ import annotations
 
 import argparse
@@ -46,14 +46,21 @@ def prepare(work, plan, arm):
     return verified(work, plan, arm, study)
 
 
-def assist(work, plan, arm, lead, limit):
+def position(lead, slot):
+    if slot not in (0, 1, 2) or lead < 4 or (slot and lead != 8):
+        raise ValueError("Additional workers use fixed positions after 24 and 40 outstanding cases")
+    return lead + slot*16, ("" if slot == 0 else f"-{slot}")
+
+
+def assist(work, plan, arm, lead, limit, slot=0):
     if limit is not None and limit <= 0:
         raise ValueError("Use a positive number of cases")
+    lead, suffix = position(lead, slot)
     planned = prepare(work, plan, arm)
     traces = work / "traces"
     if not traces.is_dir():
         raise ValueError("Start the regular campaign first")
-    with (work / f".assist-{plan}-{arm}.lock").open("a") as lock:
+    with (work / f".assist-{plan}-{arm}{suffix}.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         start = monotonic()
         trials = 0
@@ -80,7 +87,9 @@ if __name__ == "__main__":
     parser.add_argument("arm", choices=("trio", "logarithmic"))
     parser.add_argument("work", type=Path)
     parser.add_argument("--lead", type=int, default=8, help="Leave at least this many outstanding cases in front")
+    parser.add_argument("--slot", type=int, choices=(0, 1, 2), default=0,
+                        help="Use 0 for normal assistance, 1 or 2 for additional workers with longer leads")
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
-    count = assist(args.work, args.plan, args.arm, args.lead, args.limit)
+    count = assist(args.work, args.plan, args.arm, args.lead, args.limit, args.slot)
     print(f"{count} independent single histories. Finalize only with the original campaign and checkpoint.py.")

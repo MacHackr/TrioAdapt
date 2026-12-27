@@ -1,13 +1,15 @@
 from contextlib import redirect_stdout
+from concurrent.futures import ThreadPoolExecutor
 import gzip
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Barrier
 from unittest import TestCase
 from unittest.mock import patch
 
 from campaign import cases
-from prefetch import assist, install, pending, prepare
+from prefetch import assist, install, pending, position, prepare
 
 
 class PrefetchTests(TestCase):
@@ -21,6 +23,35 @@ class PrefetchTests(TestCase):
 
     def path(self, case):
         return self.folder / (case.key + ".csv.gz")
+
+    def test_independent_locks_and_leads(self):
+        planned = cases("primary", ["logarithmic"])
+        self.assertEqual(position(8, 0), (8, ""))
+        self.assertEqual(position(8, 1), (24, "-1"))
+        self.assertEqual(position(8, 2), (40, "-2"))
+        self.assertRaises(ValueError, position, 4, 1)
+        self.assertRaises(ValueError, position, 8, 3)
+        for i in [3, 5, 6, 9, 23, 24, 42, 43]:
+            self.path(planned[i]).touch()
+        targets = [pending(self.folder, planned, position(8, i)[0]) for i in range(3)]
+        self.assertEqual(targets, [planned[12], planned[30], planned[48]])
+        self.assertIsNone(pending(self.folder, planned[:48], 40))
+
+    def test_three_simultaneous_workers_keep_the_archived_executable(self):
+        planned = cases("primary", ["logarithmic"])[:60]
+        gate = Barrier(3, timeout=20)
+        def run(binary, output, case):
+            self.assertEqual(binary, self.work / "trio-study")
+            self.assertNotEqual(output, self.folder)
+            gate.wait()
+            (output/(case.key + ".csv.gz")).write_bytes(gzip.compress(case.key.encode(), mtime=0))
+            return {}, False
+        with patch("prefetch.prepare", return_value=planned), patch("prefetch.run_one", side_effect=run), \
+                redirect_stdout(StringIO()), ThreadPoolExecutor(max_workers=3) as pool:
+            results = [pool.submit(assist, self.work, "primary", "logarithmic", 8, 1, i) for i in range(3)]
+            self.assertEqual([r.result() for r in results], [1, 1, 1])
+        self.assertEqual(set(self.folder.iterdir()), {self.path(planned[k]) for k in (8, 24, 40)})
+        self.assertFalse(any(self.work.glob("*.json")))
 
     def test_leave_a_runway_skip_finished_cases_and_stop_at_end(self):
         self.assertRaises(ValueError, pending, self.folder, self.cases, 3)

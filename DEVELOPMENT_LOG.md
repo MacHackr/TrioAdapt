@@ -2393,3 +2393,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   aus den ursprünglichen Kurven bestimmt. 200 Studientests
   bestanden. Ergebnisveröffentlichung nur für vollständige
   Vergleichsgruppen nach der späteren Auswahl.
+
+## 2026-12-27 03:52 · 175 · Chronologische Einzelläufe bei frei werdender Rechenzeit ergänzen
+
+- Für noch nicht berechnete Fälle dürfen zusätzliche Prozesse
+  auf derselben Binärdatei weiter vorn in der festgelegten
+  Reihenfolge rechnen. Der Hauptlauf und seine Zugangskontrollen
+  bleiben unverändert. Drei getrennte Sperrpositionen und
+  exklusive Ablage fertiger vollständiger Rohkurven erhalten.
+- Die frühere Hilfsposition bei acht Fällen ist unverändert.
+  Neue Positionen lassen mindestens 24 oder 40 Fälle frei.
+  Kollisionsprüfung, gleichzeitige Ausführung mit Testdaten und
+  vollständiger Schutz von Manifesten und Kurven geprüft.
+  202 Studientests bestanden. Keine Umstellung der laufenden
+  Programme oder der bereits gesicherten Vergleiche.

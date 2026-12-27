@@ -533,7 +533,15 @@ Der zweite Prozess bestätigt vor und nach jedem Fall Binärdatei,
 Zeitzone und vollständigen Plan gegen die historischen Kennungen.
 Er lässt mindestens vier offene Fälle für die bestehende
 Vorwärtsverarbeitung frei. Das Standardpolster beträgt acht.
-Die Sperrdatei erlaubt nur einen Zusatzprozess pro Reihe.
+Die Sperrdatei erlaubt nur einen Zusatzprozess pro Position.
+Wenn andere Reihen enden, können weitere freie Kapazitäten an
+dieselbe Einzelserie gehen. Dafür mit dem Standardabstand und
+zusätzlich `--slot 1` bzw. `--slot 2` starten. Diese Prozesse
+lassen 24 bzw. 40 noch offene Fälle vor sich und hören früher auf.
+Die erste Position und ihr bestehender Sperrdateiname bleiben
+unverändert. Der Abstand allein ist kein Schutz vor Doppelarbeit.
+Die abschließende Prüfung bei einer Kollision gilt für alle.
+Jeder Helfer berechnet vollständige unabhängige Einzelfälle.
 Er veröffentlicht eine fertig bewertete Rohdatei exklusiv über
 einen weiteren Verzeichniseintrag auf demselben Dateisystem.
 Bei gleichzeitiger Fertigstellung müssen die entpackten Bytes
