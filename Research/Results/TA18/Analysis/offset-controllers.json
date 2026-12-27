@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "comparisons": 810,
+    "deadlines": 972,
+    "pairs": 200,
+    "times": 717
+  },
+  "inputs": {
+    "certainty_analysis.py": "fd3a23a953d21680c6fbb15e3563fc7b2133372e01b1fd21e2ac425fcf8f9947",
+    "certainty_tables.py": "782fbdc570ba6a412917f40a7efc4456ef166ee57b9f480ae1b67e82a025ac15",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "7892510e84fa5ad8a69bd6758921fec3a5c8d21f57a1f60689a4259eb6ea29ef"
+  },
+  "outputs": {
+    "offset-controllers-comparisons.csv": "f38c15b99bf745266df0208cb2db176bc6a8876995ef7728bb0c40bcf840d111",
+    "offset-controllers-deadlines.csv": "c93a7ef39e14bb5dd9c69a4897b1058fe1b75a9ee9b09d5748dad3ecee8b5e22",
+    "offset-controllers-pairs.csv": "be754098f1bff5279b62ce7eee2cd792fb9912d9c756a45de18f106a5a572880",
+    "offset-controllers-times.csv": "6ca9009fedd83fd00235d49b20f4c98eadced1aede0a53db6deb5bb7ccbcf39f"
+  },
+  "plan": "offset",
+  "stage": "controllers"
+}

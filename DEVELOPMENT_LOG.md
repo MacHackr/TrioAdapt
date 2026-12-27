@@ -4097,3 +4097,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   und über alle 53 möglichen Paare geprüft. Ab 15 Minuten
   schließen die Modellregeln weniger Angebote zusammen mit
   weniger Änderungen aus. Weitere Gruppen getrennt prüfen.
+
+## 2026-12-27 09:25 · 294 · TA-18 – alle internen Uhren im Gegenvergleich
+
+- Die vier Hovorka-Gruppen aus den vollständigen Rohkurven
+  abgeleitet und die Auswertung zweimal aus dem archivierten
+  Stand reproduziert. Zusammen mit 003–010 nun 3.005.600
+  übereinstimmende Präfixe und 6.400 Kontrollen gegen TA-09b.
+- Von 1.000 ausgeführten Änderungen stehen zehn Minuten
+  vorher 963 fest. Bei mindestens 15 Minuten Vorlauf in allen
+  1.188 Vergleichszeilen keine gleichzeitige Einsparung von
+  Angeboten und Änderungen. Gleiche Versuche mehrfach geprüft.
+- Die iPhone-Ansicht wird am Beispiel 006/4102 geprüft.
+  Nach Abschluss jeder unveränderten Gruppe die symmetrische
+  Terminwahl gegenüber Trio v1.1.0 ergänzen.

@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "comparisons": 162,
+    "deadlines": 216,
+    "pairs": 120,
+    "times": 208
+  },
+  "inputs": {
+    "certainty_analysis.py": "fd3a23a953d21680c6fbb15e3563fc7b2133372e01b1fd21e2ac425fcf8f9947",
+    "certainty_tables.py": "782fbdc570ba6a412917f40a7efc4456ef166ee57b9f480ae1b67e82a025ac15",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "ba1aae4f10b6b3494bdced7e5c2d0b424c25f47c142a572fa99c9dd567b15412"
+  },
+  "outputs": {
+    "coordination-controllers-comparisons.csv": "6d63e361694c4c292f8de68da414d0d5ddd17909723533273f5eb8393d9eab83",
+    "coordination-controllers-deadlines.csv": "f272b934d3dbe013b237498d4640c88fd9bebcd871c52937b3373e263bc985d3",
+    "coordination-controllers-pairs.csv": "3835915db313d8ac83fd64cb2e72fd7ee2c5bad0787b6043fe0fc57c2efdfdfe",
+    "coordination-controllers-times.csv": "79741f0096057c83a9092d07ba0ac255b4f92482444000bde08b87105d9ec7a8"
+  },
+  "plan": "coordination",
+  "stage": "controllers"
+}

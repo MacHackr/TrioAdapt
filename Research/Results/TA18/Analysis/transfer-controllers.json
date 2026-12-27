@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "comparisons": 270,
+    "deadlines": 324,
+    "pairs": 400,
+    "times": 602
+  },
+  "inputs": {
+    "certainty_analysis.py": "fd3a23a953d21680c6fbb15e3563fc7b2133372e01b1fd21e2ac425fcf8f9947",
+    "certainty_tables.py": "782fbdc570ba6a412917f40a7efc4456ef166ee57b9f480ae1b67e82a025ac15",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "24811ad7498170d93a2b682c037a6910bd98870158c20faf455d94b60c501e27"
+  },
+  "outputs": {
+    "transfer-controllers-comparisons.csv": "8995ed7d2375decdc904aa9e667194fa270442b4cdc7bd8489727541b2aa67bb",
+    "transfer-controllers-deadlines.csv": "7d738ffaebc4f928a4f40361894517349551e026143c4227cf4ed6a3b50a7ced",
+    "transfer-controllers-pairs.csv": "76d15433e30d6f219d4fc8c6d0db6f32af1dcbfcca4ddb42a2f07d1be5926d63",
+    "transfer-controllers-times.csv": "bbfbe8bf536ca0fde9093d2ca278163278442063c44c17a8f57e41c8ef272b3b"
+  },
+  "plan": "transfer",
+  "stage": "controllers"
+}

@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "comparisons": 270,
+    "deadlines": 324,
+    "pairs": 200,
+    "times": 311
+  },
+  "inputs": {
+    "certainty_analysis.py": "fd3a23a953d21680c6fbb15e3563fc7b2133372e01b1fd21e2ac425fcf8f9947",
+    "certainty_tables.py": "782fbdc570ba6a412917f40a7efc4456ef166ee57b9f480ae1b67e82a025ac15",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "f51a0a61b1eec3b0146e95a18a19308a52e3c9f0548f7a632dbc93b7d511d508"
+  },
+  "outputs": {
+    "validation-controllers-comparisons.csv": "6275a7b1f444b251341b30a67ac3f2e29581d49f5edf4dc9814cfa7859f5b752",
+    "validation-controllers-deadlines.csv": "47a08090659e80ee5a207031718dd7c08bf64d2ffbb72030e71420680d5d158e",
+    "validation-controllers-pairs.csv": "2c7ba72d85ded6ee77c87fda6e0495baef517e099843f4dfe2f86192fbdf4577",
+    "validation-controllers-times.csv": "2d692e964b4c0634a3acf9173025529aeeadd66d8d617e0a396e57aebdcf09a7"
+  },
+  "plan": "validation",
+  "stage": "controllers"
+}

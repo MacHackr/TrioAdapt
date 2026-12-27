@@ -94,3 +94,60 @@ keine menschliche Zeitersparnis.
 [Fallpaare bei zehn Minuten](Analysis/primary-controllers-pairs.csv).
 Die getrennten Gruppen der unveränderten Referenz bleiben
 für die Beurteilung gegenüber Trio v1.1.0 maßgeblich.
+
+## Vier Hovorka-Gruppen
+
+Je Zeile alle fünf Szenarien einschließlich eines Tags mit
+Wechsel und der stabilen Kontrolle. Zehn Minuten Vorlauf gelten
+für beide Regler. Der Pfeil führt vom Vergleich zum links
+genannten Lernverfahren. Die letzte Spalte zählt die
+Schnittmenge aus strikt weniger Terminen, strikt weniger
+Änderungen und erfüllten Glukose- und Rettungsbedingungen.
+
+| Profile und Verfahren | Vergleich | Fälle | Angebote | Änderungen | Beides seltener | Dazu Glukose und Rettungen |
+|---|---|---:|---:|---:|---:|---:|
+| [101–108, erste Fassung](Analysis/transfer-controllers-comparisons.csv) | Ohne Lernen | 80 | 90 → 83 | 81 → 74 | 8 | 7 |
+| [201–208, Kombination](Analysis/validation-controllers-comparisons.csv) | Ohne Lernen | 40 | 43 → 22 | 41 → 18 | 14 | 13 |
+| [301–308, Gedächtnis](Analysis/coordination-controllers-comparisons.csv) | Kombination | 40 | 39 → 36 | 36 → 29 | 6 | 5 |
+| [401–404, Wechselfilter](Analysis/offset-controllers-comparisons.csv) | Ohne Lernen | 40 | 51 → 35 | 49 → 33 | 12 | 11 |
+
+Anstieg und Abfall können unterschiedliche Ergebnisse liefern.
+Auf 101–108 steigt bei dauerhaftem Mehrbedarf die Zahl der
+Angebote von zehn auf elf und die Zahl der Änderungen von acht
+auf zehn. Bei geringerem Bedarf sinken die Angebote von 33 auf
+26 und die Änderungen von 30 auf 23. Auf 301–308 bleiben beim
+Rückgang insgesamt elf Angebote trotz acht statt elf Änderungen.
+Im Vergleich von 401–404 gehen beide Startabweichungen derselben
+vier Modellprofile ein.
+
+Bei 15 Minuten Vorlauf steigt in diesen vier Vergleichen die
+Zahl der Angebote von 333 auf 339, 167 auf 184, 170 auf 174 und
+163 auf 177. Das illustriert die oben hergeleitete Folge der
+Sperre. Es bedeutet keine Verschlechterung der jeweiligen
+Glukosezeiten durch die Uhr.
+
+### Wie früh steht eine Änderung fest?
+
+Nur die tatsächlich erfolgten Änderungen der vier oben genannten
+Verfahren. 140 Minuten ist der weiteste Vorlauf, mit dem bei
+erreichbarer Deckung eine Änderung bereits erzwungen sein kann.
+Alle zu diesem Zeitpunkt sicheren Änderungen sind Senkungen.
+
+| Gruppe | Änderungen | Bereits 140 min vorher sicher | Bereits 10 min vorher sicher |
+|---|---:|---:|---:|
+| [101–108](Analysis/transfer-controllers-deadlines.csv) | 74 | 56 | 71 |
+| [201–208](Analysis/validation-controllers-deadlines.csv) | 18 | 14 | 18 |
+| [301–308](Analysis/coordination-controllers-deadlines.csv) | 29 | 11 | 28 |
+| [401–404](Analysis/offset-controllers-deadlines.csv) | 33 | 12 | 32 |
+
+Alle fünf Gruppen mit allen internen Reglern einschließlich
+der Kontrollen umfassen **2.080 tägliche Verläufe** mit 10.400
+Prüftagen. Von 1.000 simulierten Änderungen standen 963 bereits
+zehn Minuten vorher fest. Der Vorwärtslauf und die Rechnung über
+die möglichen Endzählstände stimmen an 3.005.600 Zeitpunkten
+überein. Alle 6.400 überlappenden Prüfungen aus TA‑09b passen.
+In allen 1.188 Gruppenzeilen mit mindestens 15 Minuten Vorlauf
+ist die Schnittmenge der beiden strikten Entlastungen wie
+hergeleitet leer. Diese Zeilen enthalten verschiedene Fristen,
+Regler und wiederholt betrachtete Fälle. Daraus folgt keine
+statistische Absicherung außerhalb der Regel.
