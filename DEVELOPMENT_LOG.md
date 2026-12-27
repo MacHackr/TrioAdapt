@@ -3491,3 +3491,13 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Kein Befund zur später ausgewählten Regel.
 - 956 Swift-Dateien und die SwiftUI-Syntax geprüft. Renderprüfung für
   320, 393 und 430 Punkte ergänzt. iOS-Test weiter offen.
+
+## 2026-12-27 07:18 · 251 · TA‑07 Originalgruppe bis Profil 305 sichern
+
+- Für die Profile 301–305 stehen nun 50 von 80 ursprünglichen
+  Trio-Verläufen vollständig zur Verfügung. Zwischenstand der
+  nachgerechneten Tabelle mit Prüfsumme
+  74048915a9a002168302dccfe01535aa5418c8ee681371f6e4d29c4426718e11.
+- Neues iPhone-Archiv 305/9201 und alle fünf gespeicherten
+  Projektionen geprüft. Drei weitere Gruppen und die endgültige
+  Gegenprobe fehlen. Keine Interpretation der Teilmessung.
