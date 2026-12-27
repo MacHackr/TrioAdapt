@@ -6130,3 +6130,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die vier Startwerte für Profil 009 schließen den nächsten Block. 280/320 Fälle gegen das unveränderte Trio in der zweiten dynamischen Konfiguration nachgeprüft, Teilstand `9e4f17f6a489aa74d0847eefe3bf97a29bdb95f7b5d0d41e4365de13ac584eeb`.
 - Die gemeinsamen Anfangsverläufe dienen nur der Rechenzeitersparnis. Für 009/4104 liefen 13.497 unterschiedliche Aufrufe der Originalentscheidung. Der Abschnitt für 010 und die gesonderte Kontrolle der späten Verläufe bleiben offen.
+
+## 2026-12-27 23:11 · 609 · TA‑28 · Isolierter Zustandsvergleich mit dem archivierten Swift-Code
+
+- Die Rechenprobe baut aus dem unveränderten Stand `350f580a2` eine lokale Kopie des Reglers mit genau einer Speicherung und einer bedingten Rücknahme des Schätzerzustands. Den Quelltext von Controller und CSV-Ausgabe per SHA‑256 gebunden. An der App, am Paket und an den ursprünglichen Entscheidungen ändert sich nichts.
+- Für den ersten Fall aus jeder Familie reproduziert die Kontrollrechnung den vollständigen ursprünglichen Verlauf bytegenau. Alle Schritte bis vor der Gegenprobe, die Messung am Abzweig und die äußeren Einflüsse bleiben identisch. Faktor und Unsicherheit stammen am Abzweig aus dem gesicherten Zustand. Sieben Tests erfolgreich, einschließlich veränderter Vorgeschichte, verändertem Messwert und falscher Unsicherheit. Die restliche Prüfung läuft.

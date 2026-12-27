@@ -1,0 +1,39 @@
+// Diagnostic executable only. This file is never part of a Trio target.
+// The compiler receives this code with a hash-checked copy of the first controller and CSV writer.
+@main
+private enum ReturnProbe {
+    typealias TA = TrioAdapt
+    enum Failure: Error { case arguments, clocks, history, reset }
+
+    static func main() throws {
+        let args = Array(CommandLine.arguments.dropFirst())
+        guard args.count == 3, let subject = Int(args[0]), let seed = UInt64(args[1]),
+              let scenario = TA.Scenario(rawValue: args[2]), [.pulseUp, .pulseDown, .stable].contains(scenario),
+              TA.warmup == 576, TA.day == 288, TA.length == 2304
+        else { throw Failure.arguments }
+        func simulate(_ restore: Bool) throws -> [TA.Trial.Sample] {
+            var diagnostic = TA.ReturnDiagnostic(learning: true)
+            diagnostic.restore = restore
+            if (3 ... 10).contains(subject), (4101 ... 4104).contains(seed) {
+                let trial = TA.Trial(subject: TA.VirtualAdult.all[subject - 1], seed: seed, scenario: scenario, policy: .fixed)
+                return try trial.run(diagnostic)
+            }
+            guard (101 ... 108).contains(subject), TA.TransferTrial.seeds.contains(seed),
+                  let profile = TA.Hovorka.Parameters.all.first(where: { $0.number == subject })
+            else { throw Failure.arguments }
+            let trial = TA.TransferTrial(subject: profile, seed: seed, scenario: scenario, policy: .fixed)
+            return try trial.world().run(diagnostic)
+        }
+        let unchanged = try simulate(false)
+        let diagnostic = try simulate(true)
+        guard unchanged.count == TA.length, diagnostic.count == TA.length else { throw Failure.clocks }
+        let begin = TA.warmup, end = TA.warmup + TA.day
+        guard diagnostic[end].decision.factor == unchanged[begin].decision.factor,
+              diagnostic[end].decision.uncertainty == unchanged[begin].decision.uncertainty
+        else { throw Failure.reset }
+        try export(unchanged)
+        try export(diagnostic)
+    }
+
+    // INSERT_ARCHIVED_WRITER
+}
