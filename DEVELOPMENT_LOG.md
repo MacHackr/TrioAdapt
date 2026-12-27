@@ -2561,3 +2561,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   stimmen alle Ergebnisgrößen des festen und des täglichen
   Laufs überein. Das Ereignisprotokoll selbst unterscheidet
   sich erwartungsgemäß. Noch keine gemeinsame Zielwertung.
+
+## 2026-12-27 04:28 · 186 · TA‑04 · Vier von acht Referenzprofilen
+
+- Die ersten 40 von 80 ungeänderten Vergleichsläufen aus der
+  getrennten Prognoseprüfung mit den gespeicherten Reizfolgen
+  abgeglichen. Der letzte Kontrollstand schließt 204/9101
+  vollständig ein. Alle vier App-Datensätze gegen die Tabellen
+  überprüft und den neuen Datensatz aus den vollständigen
+  Rohverläufen erstellt.
+- 8e7e85fb944823c28b725cd898e79cb7b5c3ba4af5bda08d6ff15ed4c1757f2b.
+  Keine Auswertung bis zum Abschluss der übrigen 40 Fälle.
