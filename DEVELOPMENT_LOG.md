@@ -4599,3 +4599,13 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Unerreichbar bleibt von null Eingriffen unterscheidbar.
   Als Nächstes folgt der Abgleich der Nachweise aus TA‑12
   und TA‑13 vor der Verbindung mit den Ergebnissen.
+
+## 2026-12-27 10:48 · 331 · TA‑01 · Dritte Gruppe für zwei abweichende Tagesregeln
+
+- Die vier historischen Kontrollen sind vor und nach der
+  Rekonstruktion bytegenau bestätigt. Zu 003 und 004 kommen
+  beide Startwerte von Profil 005 hinzu. 24/64 vollständige
+  Szenarienläufe mit paarweise gemeinsamen Eingangsdaten.
+- SHA-256 der Zwischentabelle
+  1195e5e7615c14389a2ec47c1a36c30d3788de5d48a294a35d0eee27d19aab4e.
+  Kein vorzeitiger Gruppenvergleich. Es folgen 006–010.
