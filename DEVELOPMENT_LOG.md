@@ -5870,3 +5870,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die sechste der sieben festgelegten Neuberechnungen reproduziert für 201/9101 den Sensorverlauf bei vorübergehendem Mehrbedarf und größeren Abständen zwischen den Prüfungen. Die Prüfung umfasst 1.728 Messzeitpunkte ohne Lücke.
 - Archiviert ist der unabhängige Swift-Export für den späteren Vergleich beider Kanäle. Der Swift-Code läuft hier ohne Paketbedingungen unter Linux. Eine Messung auf iOS steht weiterhin aus.
+
+## 2026-12-27 20:35 · 559 · TA‑01 · Sechstes vollständiges Profil der Modellvarianten
+
+- Die unveränderte Referenz ist für 003 bis 008 mit 72 von 96 Modellfällen und 165.888 Fünfminutenschritten im versionierten Zwischenstand gesichert. SHA-256 der Teiltabelle 8fea8c95cee7465a0e37e94033150d0112a175dd3b2e275233d2af5d97a6113b.
+- Die beiden übrigen Profile sind weiter in Arbeit. Kein vorgezogener Gesamtvergleich.
