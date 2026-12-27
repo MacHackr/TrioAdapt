@@ -6,7 +6,10 @@ comparison is `baseline/v1.1.0`, commit
 Do not change any other branch, upstream, tag, or submodule. Do not force push.
 Check the working tree and the remote before resuming. Preserve others' work.
 
-Read `DEVELOPMENT_LOG.md` before making changes. Each checkpoint should record
+Read `DEVELOPMENT_LOG.md` before making changes. After an interruption,
+use [the recovery guide](Research/CONTINUITY.md) and the live reference
+inventory to distinguish completed profiles from a still-active cache.
+Each checkpoint should record
 what changed, what was tested, limitations and the next step. Include the log
 in the commit. Push each meaningful commit immediately using
 `git push origin HEAD:refs/heads/experimental/development`. Check the result.

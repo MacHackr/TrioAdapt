@@ -5853,3 +5853,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die frühere Gesamtprüfung klärt sich in beiden Richtungen. Keine der 81 Regeln übertrifft bei beiden dauerhaften Wechseln den Abstand bei konstantem Bedarf. Nach einem Tag Mehrbedarf entstehen bei jeder Regel zwei bis drei zusätzliche Änderungen in 32 Verläufen.
 - Über sechs Tage jeweils weniger Sensorzeit im Ziel, sowohl bei kurzem Mehrbedarf (−11,88 bis −1,41 Minuten) als auch bei kurzem Minderbedarf (−59,53 bis −36,56 Minuten). Beim kurzen Anstieg hängt die Richtung der Änderung im Glukosemodell von der Tagesregel ab.
 - Die Python-Prüfung mit und ohne Rechenordner besteht. Die ergänzende Node-Prüfung gegen den vollständigen Bericht bestätigt alle 1.134 Einzelbedingungen und 1.944 Differenzen für Anstieg, Rückgang und die unveränderte Kontrolle. Nächster Schritt ist die Darstellung der Regelspannen auf der Website.
+
+## 2026-12-27 20:26 · 556 · Wiederaufnahme · Orientierung nach einem unterbrochenen Lauf
+
+- In AGENTS.md und dem Studienhandbuch auf die neue Wiederaufnahmeanleitung verwiesen. Historischer 24-Stunden-Stand mit 1.369/1.856 veröffentlichten Verläufen, 81 Sensorpaketen und 845 App-Projektionen anhand des gesicherten Commitstands überprüft. Die aktuellen Zähler werden weiterhin aus den Dateien gelesen.
+- Die Anleitung unterscheidet laufende Sitzungen, fortsetzbare Messordner und Neuaufbau aus einer reinen Arbeitskopie. Direkte Originalrechnungen, gemeinsame Anfangsverläufe und fertige Einzelarchive haben unterschiedliche Prüfwege.
+- Alle 60 Unterstützungstests bestehen. Geprüft wurden außerdem die Befehlsgrenzen der App, die Produkttrennung und 1.481 interne Verweise.

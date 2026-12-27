@@ -116,7 +116,7 @@ Der zweite Aufruf ergänzt zwei unabhängige Prüfschritte.
   und müssen sie Byte für Byte bestätigen. Enthalten sind auch
   Zeitverläufe, Extremfälle, Warnungen und weitere Kenngrößen.
 
-Die ergänzenden Verzeichnisse TA‑03 bis TA‑25c haben eigene
+Die ergänzenden Verzeichnisse TA‑03 bis TA‑26 haben eigene
 Nachprüfungen, unter anderem die [Kontrolle der ersten Prüfung](FIRST_REVIEW_RUN.md),
 die [Stundenrechnung für die Modellmischung](POOLING_RUN.md),
 die [Rekonstruktion der Prognosegrenzen](BANDS_RUN.md)
@@ -372,8 +372,10 @@ stehen. Für einen Neuaufbau auf einer anderen Maschine ist kein gleicher
 Binär-Hash zu erwarten. Dort mit `campaign.py` in einen eigenen Ordner
 schreiben und die vollständigen CSV-Dateien vergleichen. Ein gesicherter
 Zwischenstand im Repository enthält komprimierte Kennzahlen. Für eine
-vollständige Rekonstruktion der Einzelverläufe ohne lokalen Cache ist ein
-erneuter Lauf erforderlich.
+vollständige Rekonstruktion noch nicht archivierter Einzelverläufe ohne
+lokalen Cache ist ein erneuter Lauf erforderlich. Fertige Originale lassen
+sich aus den [Profilarchiven](../Results/Originals/README.md) auslesen.
+Die [Wiederaufnahme](../CONTINUITY.md) unterscheidet beide Fälle.
 
 ## Regressionsprüfung vollständiger Verläufe
 
