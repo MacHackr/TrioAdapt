@@ -250,7 +250,30 @@
           <h2>Im bestehenden Trio.<br><em>Nur fürs Labor.</em></h2>
           <p>TrioAdapt ist ein experimenteller Zweig der iPhone-App. Alle Entscheidungen des Lernverfahrens gehen ausschließlich an eine virtuelle Pumpe. Keine Erprobung am Menschen, mit Insulin oder mit Infusionsverbindung.</p>
         </div>
-        <!-- BENCH_FLOW -->
+        <div class="bench-tour" id="app">
+          <div class="schematic">
+            <div class="handset" aria-label="Schematische Ansicht des Prüfstands" role="group">
+              <div class="earpiece" aria-hidden="true"></div>
+              <div class="device-head">
+                <svg aria-hidden="true"><use href="#crest"/></svg>
+                <div><strong>TrioAdapt</strong><small>Prüfstand · Keine Insulinabgabe</small></div>
+              </div>
+              <div class="device-controls" id="phoneControls" role="group" aria-label="Prüfbereich des Schemas">
+                <button data-panel="case" type="button" aria-controls="phoneView tourExplain">Einzelfall</button>
+                <button data-panel="group" type="button" aria-controls="phoneView tourExplain">Gruppe</button>
+                <button data-panel="devices" type="button" aria-controls="phoneView tourExplain">Geräte</button>
+              </div>
+              <div id="phoneView"></div>
+              <span class="bottom-rule" aria-hidden="true"></span>
+            </div>
+            <p>Interaktives Schema · kein iPhone-Screenshot</p>
+          </div>
+          <div>
+            <div id="tourExplain" aria-live="polite"></div>
+            <p class="safety"><strong>Physisch getrennt testen.</strong> Bereits die Einrichtung und die Treibermenüs können mit Hardware kommunizieren. Ausschließlich dafür vorgesehene Laborgeräte verwenden. Keine Personen, kein Insulin und keine Infusionsverbindung am Prüfstand.</p>
+            <p><a class="text-link" data-doc="BENCH.md">Signalweg, Abbruchbedingungen und Grenzen ↗</a></p>
+          </div>
+        </div>
         <p class="bench-state">Die gemeinsame Rechenlogik läuft in den automatisierten Tests unter Linux. Der Build mit dem Apple-SDK und der Betrieb auf einem echten iPhone mit Funkgeräten stehen aus.</p>
         <div class="bench-links"><a class="button" data-doc="IPHONE.md">iPhone-Prüfplan <svg class="ico" aria-hidden="true"><use href="#external"/></svg></a><a class="text-link" data-doc="DEVICE_MATRIX.md">Gerätetreiber und Grenzen ↗</a></div>
       </div>
@@ -276,5 +299,6 @@
   <script src="scripts/learning.js"></script>
   <script src="data/alternatives.js"></script>
   <script src="scripts/comparisons.js"></script>
+  <script src="scripts/tour.js"></script>
 </body>
 </html>

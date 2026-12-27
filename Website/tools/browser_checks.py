@@ -61,7 +61,7 @@ def layouts(page):
         rendered(page)
         value = page.evaluate("""() => {
             const d = document.documentElement;
-            const crop = [...document.querySelectorAll("main,header,footer,.hero, .lab, .metric, .areas > div, .legend, .seg, table, .fold, .quick-notice, .comparison-bar, .method, .notice")]
+            const crop = [...document.querySelectorAll("main,header,footer,.hero, .lab, .metric, .areas > div, .legend, .seg, table, .fold, .quick-notice, .comparison-bar, .method, .notice, .handset, .device-controls, .bench-tour")]
               .filter(e=>e.scrollWidth > e.clientWidth+2 && e.clientWidth)
               .map(e=>[e.id || e.className || e.tagName,e.scrollWidth,e.clientWidth]);
             const graphs = ["#speedGraph","#trialGraph"].map(q=>{
@@ -154,6 +154,14 @@ def outputs(page):
     page.locator("#otherChecks").select_option("fixed")
     page.locator("#otherSignal").select_option("model")
     check(page.locator("#methodLines tr.chosen td").last.inner_text() == "–","fixed profile")
+    check(page.locator("#phoneView .mini-flow b").all_text_contents() ==
+          ["215 min","240 min","275 min","145 min"], "device walk-through")
+    page.locator("[data-panel=group]").click()
+    check(page.locator("#phoneView .mini-flow b").all_text_contents() ==
+          ["5","8","6","9"], "group example")
+    page.locator("[data-panel=devices]").click()
+    check(page.locator("#phoneView .mini-chain li").count() == 4 and
+          "G7SensorKit" in content("#tourExplain"),"adapter timing")
     check(totals() == ["−235 min","−25 min","−30 min","+260 min"], "day after", totals())
     slider = page.locator("#trialTick")
     slider.press("Home")

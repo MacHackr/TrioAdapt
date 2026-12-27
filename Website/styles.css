@@ -507,3 +507,68 @@ footer .brand svg { width: 32px; height: 31px }
   #methodLines tbody td { font-size: 14px; padding-inline: 2px }
   .method-facts dl > div { font-size: 14px }
 }
+
+/* Native tab walkthrough based on the three examples in IPHONE.md. */
+.bench-tour { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; padding: 18px 0 52px }
+.schematic { position: relative; background: radial-gradient(ellipse at 50% 42%,#175658 0%,transparent 70%) }
+.schematic > p { text-align: center; color: var(--muted); font-size: 13px; margin-top: 21px }
+.handset {
+  --adapt: #00745c;
+  --trio: #aa481f;
+  --muted: #45646a;
+  color: var(--ink);
+  background: #f3f5f4;
+  width: min(100%,341px);
+  margin: 0 auto;
+  border: 7px solid #071a21;
+  border-radius: 44px;
+  padding: 11px 15px 9px;
+  box-shadow: 0 0 0 2px #709391,0 12px 45px #03191e70
+}
+.earpiece, .bottom-rule { display: block; margin-inline: auto; border-radius: 44px; background: #071a21 }
+.earpiece { width: 80px; height: 18px; margin-bottom: 15px }
+.bottom-rule { width: 99px; height: 4px; margin-top: 17px }
+.device-head { display: flex; padding: 15px 12px; align-items: center; gap: 12px; background: var(--night); color: white; border-radius: 16px }
+.device-head svg { width: 35px; height: 32px; flex-shrink: 0; fill: none; stroke-width: 4.1; stroke-linecap: round }
+.device-head small, .device-head strong { display: block }
+.device-head small { font-size: 12px; line-height: 1.35; color: var(--mint); font-weight: 545 }
+.device-head strong { font-weight: 680; font-size: 20px; letter-spacing: -.026em; line-height: 1.3 }
+.device-controls { background: #dde4e3; display: flex; padding: 3px; border-radius: 10px; align-items: center; margin: 15px 0 }
+.device-controls button { border-radius: 8px; flex: 1; font-size: 14px; padding: 8px 0; font-weight: 580 }
+.device-controls button[aria-pressed=true] { background: #fff; box-shadow: 0 1px 3px #07273014 }
+.device-controls button:focus-visible { outline-color: #0351b9 }
+#phoneView { background: white; border-radius: 16px; padding: 16px; min-height: 309px }
+#phoneView > span, #phoneView > p { font-size: 13px; font-weight: 500; color: var(--muted) }
+#phoneView h4 { font-size: 20px; letter-spacing: -.035em; font-weight: 660 }
+.mini-key { display: flex; gap: 17px; font-size: 12px; font-weight: 650; margin-top: 8px; flex-wrap: wrap }
+.mini-key span:before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; background: currentColor }
+.mini-pair { margin-top: 16px; font-size: 14px; font-variant-numeric: tabular-nums }
+.mini-pair strong { font-weight: 600 }
+.mini-flow { display: flex; gap: 7px; align-items: center; justify-content: space-between; margin-block: 4px; line-height: 1.4 }
+.mini-flow div { width: 100%; background: #eff2ed; border-radius: 9px }
+.mini-flow i { display: block; background: currentColor; height: 9px; border-radius: inherit }
+.mini-flow b { flex-shrink: 0; min-width: 59px; text-align: right; font-weight: 655 }
+.mini-chain { margin: 12px 0 17px; padding-left: 23px; font-size: 15px; font-weight: 565 }
+.mini-chain li { padding: 8px 0 }
+.mini-chain li::marker { color: var(--teal) }
+#tourExplain h3 { font-size: clamp(29px,3vw,44px); font-weight: 615; line-height: 1.13; letter-spacing: -.04em }
+#tourExplain p, .bench-tour .safety { color: #c4dad9; font-size: clamp(17px,1.3vw,20px); max-width: 54ch; line-height: 1.56; margin: 19px 0 0 }
+.bench-tour .safety { border-top: 1px solid var(--thin); padding-top: 21px; margin: 24px 0 21px; font-size: 16px }
+.bench-tour .safety strong { color: white }
+.bench-tour .text-link { font-size: 16px }
+.bench .bench-state { border-top: 1px solid var(--thin); padding-top: 28px; max-width: 90ch }
+@media (max-width: 980px) {
+  .bench-tour { grid-template-columns: .9fr 1fr; gap: 5% }
+}
+@media (max-width: 785px) {
+  .bench-tour { grid-template-columns: minmax(0,1fr); gap: 38px; padding-block: 5px 35px }
+  #tourExplain p, .bench-tour .safety { max-width: none }
+}
+@media (max-width: 370px) {
+  .handset { border-radius: 35px; padding-inline: 9px }
+  .device-head { gap: 8px; padding-inline: 9px }
+  .device-head svg { width: 26px }
+  .device-head small { font-size: 11px }
+  .device-controls button { font-size: 13px }
+  #phoneView { padding-inline: 12px }
+}

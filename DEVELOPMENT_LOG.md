@@ -5778,3 +5778,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die vierte vorab benannte Originalfahrt läuft im gemeinsam genutzten Swift-Modul ohne Paketbedingungen. Fall 401/9302, dauerhaft höherer Bedarf bei festem Profil. Alle 1.728 Messungen, Modellklassen und Originalfelder stimmen mit Swift- und Python-Prüfung überein, keine Änderung und keine simulierte Rettung.
 - Der erneute optimierte Linux-Bau ist abgeschlossen. Die 35 Tests aus sechs Gruppen für die Gerätezeitmessung, einschließlich der Rückmeldungen während eines laufenden Abrufs, bestehen.
+
+## 2026-12-27 19:18 · 546 · Website · Einzelfall, Gruppe und Geräte im Prüfstand
+
+- Die drei Bereiche des nativen Tabs sind als ausdrücklich schematischer Rundgang zugänglich. Der Einzelfall zeigt die gemessenen Sensor- und Modellzeiten von 202/9101, die Gruppe die Änderungszahlen der Hauptstudie. Im Gerätebereich werden die Schritte bis zum virtuellen Takt erklärt. Keine Treiberverbindung oder persönliche Eingabe im Browser.
+- Chromium prüft alle drei Ansichten, beide Messkanäle, 16 Breiten und lokale Dokumentverweise. Die beiden automatischen Barrierefreiheitsprüfungen bestehen. Die 22 Eingaben der nativen Darstellungstests bestehen auch mit dem neu gebauten optimierten Swift-Modul. Das ist weiterhin kein Apple-Build.
