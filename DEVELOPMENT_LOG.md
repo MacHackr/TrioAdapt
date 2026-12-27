@@ -1860,3 +1860,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   zwölf zusätzliche Termine. Das Intervall für weniger kurzfristige
   Anlässe berührt beim Anstieg null. Übertragung und Vergleich
   mit der täglichen Trio-Referenz stehen separat an.
+
+## 2026-12-27 02:11 · 135 · TA‑02 · Gleichheit aller 30 Kontrollen vor der sigmoidalen Serie
+
+- Zehn neue Einzelverläufe mit der ursprünglichen dynamischen
+  Binärdatei abgeschlossen. Die zehn sigmoidalen und 20
+  gewöhnlichen Referenzen stimmen über alle 69.120 Takte
+  einschließlich aller Dezimalzeichen mit dem Stapel überein.
+  Jede Verzweigung aus den Eingabegeschichten erneut überprüft.
+- Die 25.873 tatsächlich ausgeführten und 43.247 vermiedenen
+  Aufrufe betreffen nur die Kontrolle. Die vollständige
+  sigmoidale Erhebung ist jetzt freigegeben, beginnend mit
+  den Profilen 003–007. Die logarithmische Serie bleibt in
+  ihrer ursprünglichen Einzelausführung.

@@ -1,0 +1,35 @@
+# TA‑02 · Dynamische Verfahren des unveränderten Trio
+
+Dieser [zusätzliche Vergleich](../../Study/DYNAMIC.md) verwendet
+je 320 Fälle aus TA‑01. Beide dynamischen Formeln stammen aus
+Trio 1.1.0. Die Historie beginnt mit zehn synthetischen
+Tagesmengen und wird fortlaufend durch die eigenen virtuellen
+Abgaben ersetzt. Das ist eine Versuchsannahme. Die iOS-Datenbank
+und unvollständige Pumpenprotokolle sind hier nicht nachgebildet.
+
+## Überprüfung der Berechnung
+
+Die logarithmische Variante wird mit eigenständigen Einzelläufen
+gerechnet. Für die sigmoidale Serie sind [identische
+Vorgeschichten](../../Study/PREFIX.md) zusammengefasst. Die Welten
+bleiben separat. Eine gemeinsame Entscheidung ist nur bei exakt
+gleichen bisherigen Eingaben einschließlich aller Zeitpunkte,
+Beobachtungen und Quittungen zulässig. Keine Zusammenführung nach
+einer Abweichung.
+
+Die [30 Kontrollen](prefix-controls.json) umfassen je zehn direkte
+Einzelläufe von Trio für 003/4101 und 201/9101 sowie zehn mit der
+sigmoidalen Formel für 003/4101. Sämtliche 69.120 Takte einschließlich
+aller Dezimalstellen entsprechen den früheren Programmen bytegenau.
+Die tatsächlich benötigten 25.873 Aufrufe und 43.247 Wiederholungen
+wurden unabhängig aus jeder einzelnen Eingabegeschichte rekonstruiert.
+Diese Zahlen gelten für die Kontrollfälle. Aus ihnen ergibt sich
+keine allgemeine Geschwindigkeitsaussage und kein Glukoseergebnis.
+
+- Binärdatei der Einzellaufserie und der zehn direkten sigmoidalen
+  Kontrollen aus `4b94387c0` mit SHA-256 `55880fd0…`.
+- Binärdatei für gemeinsame Vorgeschichten aus `83dc60fd4` mit
+  SHA-256 `43b7b4ed…`. Nach vollständiger Prüfung startet die
+  Erhebung der festgelegten 32 Gruppen zu je zehn Fällen.
+- Eine Datei mit der Endung `.partial.csv` dient der Sicherung.
+  Sie bleibt aus allen endgültigen Vergleichen ausgeschlossen.

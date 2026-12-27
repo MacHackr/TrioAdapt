@@ -1,0 +1,112 @@
+{
+  "audit_sha256": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+  "binary_sha256": "43b7b4edab54638258419bf88db4950cf2048ba50a46fceb49209d102523bdfb",
+  "calls": 25873,
+  "controls": [
+    {
+      "arm": "trio",
+      "bytes_compared": 3422450,
+      "calls": 8624,
+      "direct_binary": "8653b1136eb6d8e9b0a83db2b29af9f2c62b1903c94e3502f82aba2dc50664ad",
+      "evidence_sha256": "87e997a3f4192e2cc0524b6331378ade5ab455ab4f0add871cc3cde9fd2d0b0b",
+      "saved": 14416,
+      "seed": 4101,
+      "steps_by_width": [
+        580,
+        1,
+        285,
+        3,
+        1435,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "subject": 3,
+      "traces": [
+        "e79904386d0f3115ac552f518d694b99d964bde6565fb3a9c15af877b8c8cb3d",
+        "ba765ce7304a37bfef7ee4109b89407ceaa2295293978fb3c97ec11a61b14834",
+        "1f6483ce00e86d9963eff27f072671f257272d2def7968b4c8975f119260392b",
+        "57cd70b12847ab5bac000d2919e73633d11009e9bb581915053494357c8a53fd",
+        "457fb83f019ad0f1086301ed4b01552c9d52105edbd73d0556b6a6c7c7aaa87c",
+        "01957c1bfc69ea2e86e13677186daa0de5156364130c773f767ec6bb4e4d626d",
+        "6203bee9f4943cff050084f0ac267347d4b9f9e72bc0e3b90aa48ebcd1da6abd",
+        "7249f13bc2372ab3aafc3c787f60198de2f75d49d8d23eb11fe336e42f15797c",
+        "2b41a190298a4dd2b9e9c550078f3addae69fb5c435da1ff57b1eec653d7eca2",
+        "ed93e3e83f8dc0b40df87ffb90ac37a0559d140bae3888f7490177169b8b7ab3"
+      ]
+    },
+    {
+      "arm": "trio",
+      "bytes_compared": 3434046,
+      "calls": 8624,
+      "direct_binary": "9caf4850bfe25d3b3e7d3e62aaf8f5c59e846bbc6077d89de5c461d8019065fe",
+      "evidence_sha256": "31dd273b837487f9d5879b71d9b0b7c28aefbe30abc753286c9aea42008e4ffd",
+      "saved": 14416,
+      "seed": 9101,
+      "steps_by_width": [
+        579,
+        1,
+        288,
+        1,
+        1435,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "subject": 201,
+      "traces": [
+        "7d0717649f6614bd5cd62edb2654a503d1816817680b58503e38b8045fa5f1a4",
+        "9dc764a956db650d5d6ee34f65fcffc4a9a1383145a7b82f6f9e542dcd242f99",
+        "19dc6cc58c23c875e9da9a9de0815e16b38177942945259debfcb6df4e87e678",
+        "20f8f6b20e33d1ec827561a3848abeb077782426ef2dda144d1a26ee0e9403f5",
+        "414a73137940d2b8e60ca3e0c02b34504c4ff15344682833806936cf1496903d",
+        "217ceda0c5e321107cf9a09d4d34f058c4105122014e2eec9db2d51c8913827d",
+        "4c1e44c6cc3b126e0ba64d4affbb22e5037a0e42fa2f511091638bd3185a01d4",
+        "d0cd20a4567e774b6fb076b5a11cf8e070a1fedd6eb3c6215c9a45f9fe5adda0",
+        "342a692acee98c240498d4b43472ea1a604a7104877194d3cc5f5c6d97d98eec",
+        "9f4f7afe02e9f2e0fa6f6589044c4248bc5e38f3f6280a713dd31dab89a58851"
+      ]
+    },
+    {
+      "arm": "sigmoid",
+      "bytes_compared": 3704526,
+      "calls": 8625,
+      "direct_binary": "55880fd08abe563671c96da880f467df3b30e08aa8d82c3a1948d1b616f86da9",
+      "evidence_sha256": "15f63588662be38f637c962a48dfea3b7db0d0972521a839ae382aa57c1cf9db",
+      "saved": 14415,
+      "seed": 4101,
+      "steps_by_width": [
+        579,
+        2,
+        286,
+        1,
+        1436,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "subject": 3,
+      "traces": [
+        "5af157c61709fe9ad56b70c630811707b5079c1e392bd92adf4ebe99dd1fca32",
+        "41ad7e40193c8a32f5c704c5ee210bcfa768c5f39628712e5ff929cce7b1662e",
+        "c4dd7bb9d79895922ab45cee03c48c6bad345a290b2fb91230eee89f48e08b50",
+        "85e8bf2d26a999d2a3bfb2d4be38ea4c5a04bdfa4be4b0db1da1c8cca8935bae",
+        "7b02ce1b9107692713cda2f64e558bfcd15d82f94b88ef50e4a17b4083c202cc",
+        "a0fb7446a243f9bc8a96048fe9da585cfae20d6c5abf9c85f0f7045e0be48b05",
+        "31bad9c4793b4dd8b153bd429e41255999f5bc82b2aeea82415e429dd58f2741",
+        "19726d82a174ebb796ce99cbd5fcf38ae968ca1a2578f57f5d2eeac0e0ab2a9f",
+        "0d492387365eea5faaaca6911753741c5b2d6b6e0264c85b3e8c9fc939ef4e16",
+        "b9f4294d699a73c20c2b6e624b854b3e475e8350c7126f34bd43effc097e0a72"
+      ]
+    }
+  ],
+  "controls_sha256": "b889681e97544b76614c1de699e9b79e191894569a0828948ab72812e315903e",
+  "saved": 43247,
+  "tz": "Europe/Berlin"
+}
