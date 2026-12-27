@@ -396,8 +396,8 @@ footer .brand svg { width: 32px; height: 31px }
 .notice-edit, .notice-result { min-width: 0 }
 .notice label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; font-weight: 580; justify-content: space-between }
 .notice output { font-weight: 665; font-size: 24px; letter-spacing: -.025em; color: var(--teal); font-variant-numeric: tabular-nums }
-.notice input { width: 100%; min-height: 35px; margin: 8px 0 0; padding: 0; cursor: ew-resize }
-.quick-notice { display: grid; grid-template-columns: repeat(9,1fr); align-items: center; justify-items: center; margin-inline: calc(9px - 6.25%) }
+.notice input { width: calc(100%*8/9 + 16px); min-height: 35px; margin: 8px calc(100%/18 - 8px) 0; padding: 0; cursor: ew-resize }
+.quick-notice { display: grid; grid-template-columns: repeat(9,1fr); align-items: center; justify-items: center }
 .quick-notice button { border-radius: 22px; min-height: 36px; font-weight: 565; font-size: 14px; min-width: 30px; padding: 4px 4px; font-variant-numeric: tabular-nums }
 .quick-notice button:hover { background: #d3e2d8 }
 .quick-notice button[aria-pressed=true] { color: white; background: var(--teal) }
@@ -444,4 +444,66 @@ footer .brand svg { width: 32px; height: 31px }
   .notice-result th { padding-right: 1px }
   .notice-result thead th { font-size: 13px }
   .quick-notice button { font-size: 13px; padding-inline: 3px; min-width: 26px }
+}
+
+/* Follow-up cohorts are never pooled. */
+.alternatives { grid-template-columns: 1.29fr 1fr 1fr .83fr }
+#methodLines table { margin: 20px 0 0 }
+#methodLines th, #methodLines td { vertical-align: middle; text-align: right; padding: 11px 16px; font-weight: 565 }
+#methodLines th:first-child { text-align: left; width: 35% }
+#methodLines tbody tr { cursor: pointer }
+#methodLines tbody tr:hover { background: #e8eee8 }
+#methodLines tbody tr.chosen { background: #dceddf }
+#methodLines tbody tr.chosen th { box-shadow: inset 3px 0 var(--teal) }
+#methodLines button { text-align: left; padding-block: 4px; font-weight: 625 }
+#methodLines button[aria-pressed=true]:after { content: " ↓"; color: var(--teal) }
+.method-facts { display: grid; grid-template-columns: 1.3fr 1fr; gap: 7%; padding: 30px 0; align-items: start }
+.method-facts h4 { font-size: clamp(20px,1.9vw,26px); line-height: 1.22; letter-spacing: -.025em; font-weight: 625 }
+.method-facts p { color: var(--muted); line-height: 1.48; margin-top: 12px }
+.method-facts dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 11px; font-size: 15px; color: var(--muted); padding-block: 6px }
+.method-facts dl > div + div { border-top: 1px solid var(--thin) }
+.method-facts dd { font-variant-numeric: tabular-nums; color: var(--ink); font-size: 18px; font-weight: 640; white-space: nowrap }
+.estimates summary { font-size: 18px; font-weight: 570; padding: 14px 0 }
+.estimates p { font-size: 15px; color: var(--muted); margin: 14px 0 22px; max-width: 77ch }
+.estimates a { display: inline-block; font-weight: 605; color: var(--teal); margin: 0 23px 10px 0 }
+.estimates table { margin-top: 6px }
+.estimates th, .estimates td { font-variant-numeric: tabular-nums }
+#kontrolle, #varianten, #aufwand, #traceLab { scroll-margin-top: 22px }
+@media (max-width: 1100px) {
+  .alternatives { grid-template-columns: 1fr 1fr }
+  #methodLines th, #methodLines td { padding-inline: 9px }
+  #methodLines th:first-child { width: auto }
+}
+@media (max-width: 850px) {
+  .method-facts { grid-template-columns: 1fr; grid-gap: 16px; padding-block: 23px }
+  #methodLines th, #methodLines td { padding-inline: 5px }
+  #methodLines th:first-child { padding-left: 9px }
+  #methodLines tbody { font-size: 15px }
+}
+@media (max-width: 700px) {
+  #methodLines thead { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden }
+  #methodLines table, #methodLines tbody { display: block }
+  #methodLines tbody tr { display: grid; grid-template-columns: .9fr .98fr .98fr 1.1fr; padding: 10px 8px; border-bottom: 1px solid var(--thin) }
+  #methodLines tbody tr.chosen th { box-shadow: none }
+  #methodLines tbody tr.chosen { box-shadow: inset 3px 0 var(--teal) }
+  #methodLines tbody th:first-child { grid-column: 1 / -1; padding: 1px 5px 3px; border: 0 }
+  #methodLines tbody td { border: 0; text-align: left; padding: 4px 5px; font-size: 15px }
+  #methodLines td:before { display: block; color: var(--muted); font-weight: 485; font-size: 12px; margin-bottom: 3px }
+  #methodLines td:nth-child(2):before { content: "Δ Ziel" }
+  #methodLines td:nth-child(3):before { content: "Δ <70" }
+  #methodLines td:nth-child(4):before { content: "Δ <54" }
+  #methodLines td:nth-child(5):before { content: "Geändert" }
+  .estimates th, .estimates td { font-size: 14px }
+}
+@media (max-width: 580px) {
+  .alternatives label:nth-child(4) { grid-row: 3; grid-column: 2 }
+  .alternatives label:nth-child(3) { grid-column: 1 / -1 }
+  .estimates table { table-layout: fixed }
+  .estimates th, .estimates td { font-size: 13px; padding: 9px 5px 9px 0 }
+  .estimates th:first-child { width: 24% }
+  .method-facts dl > div { padding: 7px 0; align-items: center }
+}
+@media (max-width: 360px) {
+  #methodLines tbody td { font-size: 14px; padding-inline: 2px }
+  .method-facts dl > div { font-size: 14px }
 }

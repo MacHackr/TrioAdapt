@@ -5728,3 +5728,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Datenerzeugung erfasst ausschließlich vollständige Paare mit identischem Studiennamen, Referenzarm, Regler, Profilzahl und Versuchsgröße. Vier Gruppen mit 21 Vergleichen, je fünf Szenarien mal zwei Profilweisen. Je Vergleich alle 14 Bedingungen samt strikten und nichtstrikten Intervallgrenzen unabhängig geprüft.
 - 13 Tests bestehen, darunter umgekehrte Grenzen, falsche Fallzahl und fehlende oder doppelte Zeilen. Die ursprüngliche Haupttabelle bleibt bytegleich. Die Zweiterzeugung von alternatives.js bestätigt SHA-256 `485cc6c757936d474eb8fd97665835d6f96135f3bff767c500fe06f7e7f89cc2`.
+
+## 2026-12-27 19:01 · 536 · Website · Gemeinsames Muster der sieben Verfahren
+
+- Die auswählbare Tabelle zeigt 21 Vergleiche, je zehn Situationen und zwei Glukosequellen. Die Zeilenauswahl erklärt die Verfahren und nennt Kriterien, simulierte Rettungen, Intervalle und Quelldatei. Alle sieben gezeigten Verfahren sparen in der Hauptgruppe bei beiden dauerhaften Wechseln Änderungen ein. Beim Rückgang fehlen bei allen sieben Zielminuten, zugleich sinken beide Tiefanteile, bei fester und täglicher Profilpflege.
+- Das Muster ist beschreibend und war für die späteren Verfahren teilweise bekannt. 14 Website-Datentests bestehen. Einschließlich der erweiterten Tabelle besteht die Browserprüfung mit 16 Breiten, Tastatur, Berührung und automatischer Barrierefreiheitsprüfung. Einen Überstand des Vorlaufreglers bei 768 Pixeln korrigiert.

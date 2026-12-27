@@ -227,7 +227,20 @@
       </div>
       <p class="source">Die Terminzählung verändert die Regelung nicht. Sie beschreibt mögliche Prüfungen unter einer Modellannahme. Wie viel Arbeit Menschen tatsächlich sparen, ist unbekannt. <a data-doc="Results/TA18/README.md">Belege für den Vorlaufeffekt ↗</a></p>
       <!-- RULE_GRID -->
-      <!-- FURTHER -->
+      <div class="experiment" id="varianten">
+        <h3>Andere Wege zur Anpassung</h3>
+        <p>In der Hauptgruppe sparten alle sieben Verfahren bei dauerhaft höherem und niedrigerem Bedarf Änderungen ein. Bei sinkendem Bedarf hatten alle sieben auch weniger Zeit im Ziel und weniger Zeit unter 70 mg/dl. Die späteren Entwürfe wurden in Kenntnis der ersten Ergebnisse entwickelt.</p>
+        <div class="selectors alternatives">
+          <label for="otherPlan">Versuchsgruppe<select id="otherPlan"></select></label>
+          <label for="otherEvent">Bedarf<select id="otherEvent"></select></label>
+          <label for="otherChecks">Profilpflege<select id="otherChecks"></select></label>
+          <label for="otherSignal">Glukose<select id="otherSignal"></select></label>
+        </div>
+        <p class="source" id="otherNote"></p>
+        <div id="methodLines"></div>
+        <div id="methodFocus" aria-live="polite"></div>
+        <p class="source">Zeitangaben sind Differenzen in Prozentpunkten über sechs Tage. Änderungen und Rettungsereignisse sind Anzahlen. Die 14 Bedingungen gelten stets für den Sensor, beide dauerhaften Richtungen und beide Profilweisen zusammen. Aus der Anzahl erfüllter Bedingungen folgt keine Rangfolge.</p>
+      </div>
       <p class="source">Der erste Entwurf stand vor der Hauptauswertung fest. Weitere Verfahren haben eigene Tests und Vergleichsgruppen. <a data-doc="ARCHITECTURE.md">Entwurf und Alternativen ↗</a></p>
     </section>
     <section class="dark bench" id="pruefstand">
@@ -261,5 +274,7 @@
   <script src="scripts/plot.js"></script>
   <script src="scripts/browser.js"></script>
   <script src="scripts/learning.js"></script>
+  <script src="data/alternatives.js"></script>
+  <script src="scripts/comparisons.js"></script>
 </body>
 </html>

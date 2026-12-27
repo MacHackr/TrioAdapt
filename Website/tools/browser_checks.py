@@ -140,6 +140,20 @@ def outputs(page):
     page.locator("#noticeMinutes").press("ArrowLeft")
     check(page.locator("#noticeContent tbody td").all_text_contents()[:4] ==
           ["7","5","8","8"], "up at 10 min")
+    check(page.locator("#methodLines tbody tr").count() == 7, "primary alternatives")
+    check(page.locator("#methodLines tr.chosen td").all_text_contents() ==
+          ["−0,148","−0,288","−0,013","6 / 9"],"primary alternative row")
+    for group, method, count in (("primary","adapt",12), ("validation","combined",10),
+                                 ("coordination","memory",13), ("offset","regime",8)):
+        page.locator("#otherPlan").select_option(group)
+        check(page.locator("#methodLines tr.chosen button").get_attribute("data-method") == method,
+              "preselected method",group)
+        check(page.locator("#methodFocus dd").first.inner_text() == str(count)+" / 14", "gate",group)
+    page.locator("[data-method=memory]").click()
+    check(page.locator("#methodFocus dd").first.inner_text() == "13 / 14", "switch alternative")
+    page.locator("#otherChecks").select_option("fixed")
+    page.locator("#otherSignal").select_option("model")
+    check(page.locator("#methodLines tr.chosen td").last.inner_text() == "–","fixed profile")
     check(totals() == ["−235 min","−25 min","−30 min","+260 min"], "day after", totals())
     slider = page.locator("#trialTick")
     slider.press("Home")

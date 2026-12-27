@@ -44,6 +44,17 @@ class AlternativeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             compute([cells[0],*cells])
 
+    def test_common_pattern_in_main_sample(self):
+        # This sentence is shown next to the exploratory table, never to the other cohorts.
+        self.assertEqual(len(alternatives.ARMS["primary"]),7)
+        for arm in alternatives.ARMS["primary"]:
+            result = alternatives.alternative("primary",arm)
+            for s in ("up","down"):
+                self.assertLess(result["data"][s+"-standard"]["edits"][2],0)
+            for p in ("fixed","standard"):
+                for m in ("tir","tbr70","tbr54"):
+                    self.assertLess(result["data"]["down-"+p][m][2],0)
+
     def test_published_results(self):
         for plan,arm,expected in [("primary","adapt",[12,7]),("validation","combined",[10,7]),
                                   ("coordination","memory",[13,9]),("offset","regime",[8,5])]:
