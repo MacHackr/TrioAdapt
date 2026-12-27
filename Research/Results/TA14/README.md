@@ -426,3 +426,32 @@ asymmetrische Vorprüfung. Siehe auch [TA‑18](../TA18/README.md).
 [Paare](Analysis/validation-trio-pairs.csv) ·
 [Mittelwerte](Analysis/validation-trio-summary.csv) ·
 [Profile](Analysis/validation-trio-profiles.csv)
+
+## TA‑11 · Das gemeinsame Mittel erfüllt Bedingungen, die in jeder Startlage scheitern
+
+Bei 401–404 verbindet die Zusatzprüfung die gelernte Auswahl der
+Prüftermine mit drei früheren Reglern. Die ungefilterte Referenz
+hat 200 mögliche Termine und 34 Änderungen über 40 Modellfälle.
+Mit dem Mahlzeitengedächtnis bleiben **27 Termine und 26 Änderungen**.
+Die Zielzeit steigt im Mittel um 1,163 Prozentpunkte, die Zeit
+unter 70 fällt um 0,0014 und die Zeit unter 54 um 0,148 Punkte.
+
+Diese Mittelwerte überdecken zwei unterschiedliche Befunde.
+Bei zu niedrigem Startprofil steigen die Zeit unter 70 und die
+Zahl simulierter Rettungen. Bei zu hohem Startprofil sinkt
+die Zielzeit im Modellplasma. Keine der beiden Startlagen
+erfüllt die gesamten Mittelwertbedingungen. Auch getrennt
+nach den fünf Ereignissen verfehlt jede Gruppe mindestens eine
+Bedingung. In 21 von 40 Einzelfällen verschlechtert sich
+mindestens ein Verlaufsmaß. Sechs erfüllen alle Anforderungen
+einschließlich der Ersparnis.
+
+Beim dauerhaften Anstieg stehen vier gegenüber acht Änderungen,
+aber +0,043 Punkte unter 70. Bei Rückgang sind es sieben
+gegenüber zehn bei −0,3255 Punkten Zielzeit. Die geringere
+Zahl der Angebote enthält die Vorprüfung, die nur für den neuen
+Regler gilt. [TA‑18](../TA18/README.md) prüft beide Seiten gleich.
+
+[Paare](Analysis/offset-trio-pairs.csv) ·
+[Gruppenergebnisse](Analysis/offset-trio-summary.csv) ·
+[Profile](Analysis/offset-trio-profiles.csv)

@@ -5543,3 +5543,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:35 · 496 · TA‑24 · Einzelfall 401 mit hohem Startprofil und sinkendem Bedarf
 
 - 80 Paare mit 1.120 Zeitfenstern und 280 gruppierten Zeilen aus den Rohdaten und unabhängig mit den archivierten Sensor- und Plasmakurven bestätigt. Bei 401/9302 fallen in der täglichen Rückgangsprüfung 355 Sensorminuten und 610 Modellminuten ausschließlich mit dem Wechselfilter unter 70.
+
+## 2026-12-27 17:36 · 497 · TA‑11 · Das gemeinsame Mittel erfüllt Bedingungen, die in jeder Startlage scheitern
+
+- 120 Paarungen, 54 Gruppen und 216 Profilzeilen bestätigt. Mit Gedächtnis erfüllt der Mittelwert über 40 Fälle die Vorgaben, aber keine der beiden Startlagen oder der fünf Szenariogruppen. 21 Einzelfälle mit mindestens einer schlechteren Verlaufsgröße.

@@ -1,0 +1,29 @@
+{
+  "binary_sha256": "df48d171028e482e56420ad98c72473291b3a247e96fbc346b3ab174b8012576",
+  "comparisons": 120,
+  "group": "offset",
+  "inputs": {
+    "Research/Results/TA11/offset-trio.csv": "ad1ecc406fcb089ae7a4d351ce90b7896679f598a2d110fce2ce7243de5ec93a",
+    "Research/Results/TA12/Schedules/offset.json": "f6b2fe231fe6754b2ec8bee66bbe978e8cdeef4e73d200d5816e91bf655b2e89",
+    "Research/Results/TA14/Measurements/offset.json": "4e084d21691f517dec72a11927a3fed510e823835835aa82d660159643e311b9",
+    "Research/Results/TA14/Selection/choice.json": "90aa93df719686a98e0c5b601e480d0542a02c7762de2e7646241ad0eda0de88",
+    "Research/Results/TA14/Selection/verification.json": "b38aab342af0bfbee717e021943fb1ee558a9d1d679a653c31fd9fbd34b28a2e",
+    "Research/Study/DEFERRAL.md": "6835954598f9322af325df5df2938b684cfb7ae7a4b13e12291eb304da9a175f",
+    "Research/Study/DEFERRAL_EVALUATION.md": "517b8732e483a04c9987ad94c43a1dd22eb094508b0d8cf8d2372e6776ecfe79",
+    "Research/Study/deferral.py": "9cb86c2a33a10ed8518d399b5a320d43917f1f05f5723e0c14f5374a3c785e86",
+    "Research/Study/deferral_analysis.py": "1b49111dd0d5ccea68be6248228505c252a8c93c748580b0d5736032ae22a020",
+    "Research/Study/deferral_archive.py": "b3e7e95e5b1c3fb7843e1d6875343a0f57ac03d365a2b1353b064bbc9a07aff9",
+    "Research/Study/deferral_effects.py": "44b315a5b4322e83c103dede26c69d0d7ca5b5156015d11b0c618c4090edf8c1",
+    "Research/Study/deferral_fit.py": "c3b54c60dab3fee12e8887d70d5ab9bbf35cdd022f3621db8e6fd4e633132f04",
+    "Research/Study/deferral_verify.py": "de55e7fcd0442585aa49a04f33fc70e11ce44f93179b1c844089bb2eb69d9723"
+  },
+  "outputs": {
+    "offset-trio-pairs.csv": "3243a1aab3293d209eed41c2d36196ae12557fe206fab762e78bc512c97e1508",
+    "offset-trio-profiles.csv": "3f81e2bec2fe3f002fba047c087e84c8a63d6e11a0aaaef5e7bb33c2f42f2648",
+    "offset-trio-summary.csv": "d72467943d97fe381efb1123762772edeeaec2535de4c17ccb85bf3f1f3e309e"
+  },
+  "pairs": 120,
+  "profiles": 216,
+  "summaries": 54,
+  "trio": true
+}
