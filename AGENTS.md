@@ -306,3 +306,15 @@ If access fails, preserve the commit locally and report the failure.
   day. Retain the three signed components with one denominator,
   check lattice membership before conversion and reject zero
   denominators. No exposure of device or dosing controls.
+
+## TA-18 appointment timing
+
+- Read `Research/Study/CERTAINTY.md`. This descriptive supplement
+  must apply the **same** lossless timing rule to both sides,
+  including the original Trio trajectories. Do not compare only
+  invitations under adaptation with five daily reference checks.
+- Use only the standard daily rule in the five TA-13 groups.
+  Keep a guaranteed action distinct from a possible direction,
+  verify all 289 prefixes per day with failures among admissible
+  futures, and never move the actual execution earlier.
+  These synthetic opportunities are unrelated to device timing.

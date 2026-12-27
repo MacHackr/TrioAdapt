@@ -3998,3 +3998,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Fällen mit strenger und großzügiger Tagesregel gesichert.
 - Die Serie wird fortgesetzt. Kein Vergleich vor dem Abschluss
   der acht Profile und dem Abgleich der späteren Kontrollen.
+
+## 2026-12-27 09:09 · 287 · TA-18 – gleiche Gelegenheit für beide Seiten
+
+- Ergänzungsplan vor der neuen Messung festgelegt. Eine
+  Terminregel kann auch bei Trio v1.1.0 Arbeit vermeiden.
+  Identische Vorlaufbedingungen sollen diesen Anteil vom
+  Reglerunterschied trennen.
+- Für die künstliche normale Tagesregel die Bedingungen für
+  eine unumgängliche Änderung einschließlich Ausfallrisiko
+  hergeleitet. Technische Zusage nur über diese Modellregel.
+- Als Nächstes getrennte Berechnungen und Überprüfung aller
+  Tagespräfixe. Keine neue Wirksamkeits- oder Sicherheitsgrenze.
