@@ -1,0 +1,261 @@
+{
+  "control": {
+    "calls": 27946,
+    "evidence_sha256": "3b48ea41cc3eaa9ef00eb10d55c4b5757f5ae9920698700dd18d972cc125e51b",
+    "saved": 8918,
+    "seed": 5101,
+    "steps_by_width": [
+      576,
+      3,
+      1,
+      0,
+      2,
+      0,
+      1,
+      2,
+      0,
+      2,
+      13,
+      5,
+      1,
+      30,
+      16,
+      1652
+    ],
+    "subject": 3,
+    "traces": [
+      "a173b564724caf90aa1fee9d93009b4476a65f2bb0d58f8763e05a50d72ee0b9",
+      "80081ea2c53e95ee4f3a821c8ee3f154f483bcd1b75aefeacc861ad971e7d4df",
+      "5931c5e2201285350394cadf357c277d8faeeb5cd880a6f3b8754c54d7d53640",
+      "ee7ef186535736f7128185fd384ef597fa21d7bcab133a48b6508965ed34a0e4",
+      "304c193a8448c09dc82fe89c85cd276ca2d319d726be20e087b6d2827dde10d5",
+      "f042d19e6c1f5fc8c203597502771cc5d2eb5e3c62a3864f951bba5b2fa90ffc",
+      "9a9cbd5b68f5a4bcdadaa2c7f9c5d5334a170cc90e8a3baf307d131901cfff5a",
+      "5d0c1e8dbeaf756c8701da069cd6c3582e5bbb77ebbe9e1ca219bd030d11eb78",
+      "e083d0be62963654a90cf597d0f4499332d4c6bd7bf4b42b4f1d245dfa5644a8",
+      "591b598398cb6768bdb53b94c37127b38c4625c19b955169d597e3717df5f98f",
+      "d08531886790463e8b7053bbbee70a0eb18bb5857465ad6fa3e54a4f893b68c2",
+      "47cdc8cd55d777836f21653b3695f13f568bae3427105ebd60033b7e3cd684f5",
+      "4c473695612526621e2075a55c75ff4cce6169d6face50ef460f1ed1953cfb3c",
+      "7a0ee10c1b2077a1da75f4458147da5e1b178b535bb1a33b30d7a94bf1153b2b",
+      "33cf2f8c8537db90947f186401e3f09b042bef5887ff60e8ad575a820cf194bf",
+      "f1b7005943af9c4910cc9a80dabd2447595d737b648bda3570ad337351b451b2"
+    ]
+  },
+  "late": [
+    {
+      "arm": "trio",
+      "option": "nominal",
+      "policy": "fixed",
+      "scenario": "gap",
+      "seed": 5102,
+      "subject": 10
+    },
+    {
+      "arm": "trio",
+      "option": "nominal",
+      "policy": "fixed",
+      "scenario": "compression",
+      "seed": 5102,
+      "subject": 10
+    }
+  ],
+  "matched": [
+    {
+      "bytes_compared": 367929,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "rampUp",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "a173b564724caf90aa1fee9d93009b4476a65f2bb0d58f8763e05a50d72ee0b9"
+    },
+    {
+      "bytes_compared": 366716,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "rampDown",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "80081ea2c53e95ee4f3a821c8ee3f154f483bcd1b75aefeacc861ad971e7d4df"
+    },
+    {
+      "bytes_compared": 342617,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "briefUp",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "5931c5e2201285350394cadf357c277d8faeeb5cd880a6f3b8754c54d7d53640"
+    },
+    {
+      "bytes_compared": 343146,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "briefDown",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "ee7ef186535736f7128185fd384ef597fa21d7bcab133a48b6508965ed34a0e4"
+    },
+    {
+      "bytes_compared": 343369,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "reverse",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "304c193a8448c09dc82fe89c85cd276ca2d319d726be20e087b6d2827dde10d5"
+    },
+    {
+      "bytes_compared": 343716,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "gap",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "f042d19e6c1f5fc8c203597502771cc5d2eb5e3c62a3864f951bba5b2fa90ffc"
+    },
+    {
+      "bytes_compared": 341832,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "bias",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "9a9cbd5b68f5a4bcdadaa2c7f9c5d5334a170cc90e8a3baf307d131901cfff5a"
+    },
+    {
+      "bytes_compared": 342167,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "compression",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "5d0c1e8dbeaf756c8701da069cd6c3582e5bbb77ebbe9e1ca219bd030d11eb78"
+    },
+    {
+      "bytes_compared": 344166,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "peripheral",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "e083d0be62963654a90cf597d0f4499332d4c6bd7bf4b42b4f1d245dfa5644a8"
+    },
+    {
+      "bytes_compared": 344807,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "hepatic",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "591b598398cb6768bdb53b94c37127b38c4625c19b955169d597e3717df5f98f"
+    },
+    {
+      "bytes_compared": 343654,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "slowAbsorption",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "d08531886790463e8b7053bbbee70a0eb18bb5857465ad6fa3e54a4f893b68c2"
+    },
+    {
+      "bytes_compared": 342840,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "unannounced",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "47cdc8cd55d777836f21653b3695f13f568bae3427105ebd60033b7e3cd684f5"
+    },
+    {
+      "bytes_compared": 345866,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "mildUp",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "4c473695612526621e2075a55c75ff4cce6169d6face50ef460f1ed1953cfb3c"
+    },
+    {
+      "bytes_compared": 341831,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "mildDown",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "7a0ee10c1b2077a1da75f4458147da5e1b178b535bb1a33b30d7a94bf1153b2b"
+    },
+    {
+      "bytes_compared": 340449,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "strongUp",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "33cf2f8c8537db90947f186401e3f09b042bef5887ff60e8ad575a820cf194bf"
+    },
+    {
+      "bytes_compared": 339467,
+      "case": {
+        "arm": "trio",
+        "option": "nominal",
+        "policy": "fixed",
+        "scenario": "strongDown",
+        "seed": 5101,
+        "subject": 3
+      },
+      "sha256": "f1b7005943af9c4910cc9a80dabd2447595d737b648bda3570ad337351b451b2"
+    }
+  ],
+  "plan": "stress",
+  "previous_sha256": "fac44fca6f33834ae3d18f6fc8220edd1eec58b912d7c4923e577fcc6eba61c0",
+  "primary_sha256": "8ed5d16d54828b531612ed1c7f2e2eddacb9fb1501e84af742baa3dbbceea8dc",
+  "source_sha256": "035dd227b8fe03a9a7dde0f1453faa232656d2c2a41a5d20fa7ed3c5d65cf83e"
+}

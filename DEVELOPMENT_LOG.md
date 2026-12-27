@@ -4637,3 +4637,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   kostet in dieser Gruppe keine erreichbare Lösung. Die übrigen
   Paare verfehlen mindestens ein Ziel schon bei freier Terminwahl.
   Für die anderen Modellgruppen bleibt die Prüfung offen.
+
+## 2026-12-27 10:55 · 334 · TA‑01 · Alle 16 direkten Störkontrollen identisch
+
+- Die Berechnung mit zusammengefassten identischen Vorgeschichten
+  reproduziert für 003/5101 jeden der 16 vollständigen historischen
+  Einzelläufe exakt. 5.534.572 verglichene Bytes. 27.946 getrennte
+  Aufrufe und 8.918 vollständig identische Vorgeschichten.
+- Nachweis einmal geschrieben und erneut bestätigt. SHA-256
+  c8e1758fb790306e2af73161b436a7dd633621df43003ec94e78979879723c2d.
+  Jetzt die übrigen 15 Gruppen mit derselben Fassung rechnen.
+  Die beiden späten Kontrollen für 010/5102 stehen noch aus.
