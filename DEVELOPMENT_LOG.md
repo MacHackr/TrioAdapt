@@ -2185,3 +2185,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   5.643.781 ganzzahligen Ausgaben der übertragenen Swift-Funktion
   sind identisch. Auswahl und Parameter jetzt unverändert
   lassen. Die nächste getrennte Gruppe stimmt die Erinnerung ab.
+
+## 2026-12-27 03:13 · 160 · TA‑10b · Getrennte Schätzung am bestehenden virtuellen Planer
+
+- Die neue Zustandsschätzung kann den virtuellen Planer mit
+  der eingefrorenen Prognose aus TA‑04 nutzen. Der bisherige
+  Eingang bleibt der Standard für frühere Versuche. Kein
+  Anschluss an Einstellungen, Bestimmungen oder physische
+  Ausgaben. Die bisherigen beiden Mahlzeitenpfade bleiben
+  getrennt verfügbar.
+- Drei neue Swift-Prüfungen erfolgreich. Sie erfassen die
+  Neutralisierung nach Profilwechseln, den Neustart nach
+  sechs ungestützten Stunden, den Umgang mit niedrigen
+  Stundenwerten und die Beschränkungen aller 36 Varianten.
+  Vollständige Wiederholung der früheren Kurven ist vor
+  Freigabe der nächsten Studienfassung noch ausstehend.

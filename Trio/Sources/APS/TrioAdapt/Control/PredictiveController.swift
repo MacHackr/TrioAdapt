@@ -33,6 +33,10 @@ extension TrioAdapt {
         }
 
         mutating func decide(_ input: Observation) throws -> BenchDecision {
+            try decide(input, inferred: nil)
+        }
+
+        mutating func decide(_ input: Observation, inferred: RegimeSignal?) throws -> BenchDecision {
             let profile = input.profile
             let previousLevel = signal.level
             let previousValid = signal.valid >= 3
@@ -75,7 +79,7 @@ extension TrioAdapt {
             }
             if observed < 85 || input.rescueGrams > 0 { recentLow = hour }
             if recentLow > 0 { recentLow -= 1 }
-            if previousValid, let impact {
+            if inferred == nil, previousValid, let impact {
                 if extensionState?.reversible == nil {
                     estimator.observe(from: previousLevel, to: signal.level, impact: impact, profile: profile)
                 } else {
@@ -87,8 +91,8 @@ extension TrioAdapt {
             } else {
                 extensionState?.reversible?.finishRecovery()
             }
-            let factor = extensionState?.reversible?.factor ?? estimator.factor
-            let uncertainty = extensionState?.reversible?.uncertainty ?? estimator.uncertainty
+            let factor = inferred?.factor ?? extensionState?.reversible?.factor ?? estimator.factor
+            let uncertainty = inferred?.uncertainty ?? extensionState?.reversible?.uncertainty ?? estimator.uncertainty
             let effective = 1 + estimator.parameters.influence * (factor - 1)
             guard let model else { return hold(input) }
             let projected = extensionState?.project(
