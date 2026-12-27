@@ -98,6 +98,7 @@ python3 -B Website/tools/challenges.py
 python3 -B Website/tools/rule_grid.py
 python3 -B Website/tools/recovery.py
 python3 -B Website/tools/alternatives.py
+python3 -B Website/tools/outcomes.py
 python3 -B Website/tools/curves.py primary validation coordination offset
 python3 -B -m unittest discover -s Website/tools -p 'test_*.py'
 ```
@@ -110,6 +111,13 @@ Glukosebereichen und die fehlenden Minuten mit der Falltabelle
 abgeglichen. Die Abschnitte einer unveränderten Schätzung werden
 verlustfrei zusammengefasst. Die Zeit bezieht sich auf den
 Störungsbeginn, die lokale Uhr folgt der Rotation der App.
+
+Die [Vergleichsübersicht](../Research/Results/README.md) entsteht mit
+[demselben Verfahren](tools/outcomes.py) aus den vollständig geprüften
+Gruppen der interaktiven Ansicht. Nach der Ergänzung einer Gruppe
+auch `python3 -B Website/tools/outcomes.py --write` ausführen. Die
+Gesamtprüfung überwacht den Inhalt dieser Lesefassung zusammen mit
+den Dateien der Website.
 
 Die [kleinen Tabellen](tools/study.py) verwenden den Hauptvergleich,
 die Messung der Faktoren aus TA‑16, mögliche Prüftermine aus TA‑18,

@@ -84,6 +84,7 @@ reicht als Erfolgsmaß nicht aus.
 
 | Ziel | Pfad |
 |---|---|
+| Die Regler und alle 14 Bedingungen vergleichen | [Tabellen nach Versuch und Bedarfsrichtung](Research/Results/README.md) |
 | Alle Schritte eines Originalverlaufs prüfen | [Synthetische Rohdaten und Prüfbefehle](Research/Results/Originals/README.md) |
 | Die Untersuchungen einordnen | [Wegweiser zu Methoden, Daten und Code](Research/ATLAS.md) |
 | TrioAdapt auf einem leeren Test-iPhone prüfen | [Vom Xcode-Build zu drei Kontrollen ohne Funkgerät](Research/IPHONE.md) |

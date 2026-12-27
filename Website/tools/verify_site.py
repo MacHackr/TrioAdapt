@@ -11,12 +11,13 @@ from assignments import COHORTS, AVAILABLE as ASSIGNMENTS
 from challenges import PLANS, AVAILABLE as CHALLENGES
 from curves import FAMILIES
 from files import DEST, ROOT, SITE, read, require, sha
+from outcomes import DESTINATION as LEDGER
 from standalone import SCRIPTS
 
 HERE = SITE/"tools"
 PAGE = ROOT/"TrioAdapt.html"
 KNOWN = ("study", "assignments", "challenges", "grid", "recovery", "alternatives")
-STEPS = ("study", "assignments", "challenges", "rule_grid", "recovery", "alternatives")
+STEPS = ("study", "assignments", "challenges", "rule_grid", "recovery", "alternatives", "outcomes")
 
 
 def inventory(groups, complete):
@@ -52,7 +53,7 @@ def plan(data, scripts, complete=False):
 
 
 def fingerprints():
-    paths = [PAGE, *(p for p in SITE.rglob("*") if p.is_file() and "__pycache__" not in p.parts)]
+    paths = [PAGE, LEDGER, *(p for p in SITE.rglob("*") if p.is_file() and "__pycache__" not in p.parts)]
     return {p.relative_to(ROOT):sha(read(p)) for p in paths}
 
 
