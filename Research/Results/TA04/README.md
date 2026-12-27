@@ -16,12 +16,60 @@ Rohdaten, Kennzahlen und Übereinstimmung der äußeren Einflüsse.
 |---|---:|---|
 | [Regler aus TA‑01 und ausgeschaltetes Lernen](validation-adapt-ablation.csv) | 160 | Historische Parameter in der neuen Gruppe |
 | [Drei zusätzliche Varianten](validation-reversible-calibrated-combined.csv) | 240 | Rückkehrschätzung, Prognosekorrektur, Kombination |
+| [Unverändertes Trio v1.1.0](validation-trio.csv) | 80 | Referenz, dieselben acht Profile und äußeren Einflüsse |
 
 Ein Fall umfasst 48 Stunden Einlauf und 144 Stunden Auswertung.
-Variante und Prüfregel werden getrennt simuliert. Der Vergleich mit
-dem unveränderten Trio erfordert weitere 80 vollständig abgeschlossene
-Fälle des Arms `trio`. Die Variante ohne Lernen gehört zur neuen
-Reglerarchitektur. Sie ist keine Trio-Referenz.
+Variante und Prüfregel werden getrennt simuliert. Die Variante ohne
+Lernen gehört zur neuen Reglerarchitektur. Maßstab im folgenden
+Vergleich ist ausschließlich der Arm `trio`.
+
+## Wie schneidet die Kombination gegen Trio 1.1.0 ab?
+
+Je acht Paare, Differenz Kombination minus Trio in Prozentpunkten
+über sechs Tage. Änderungen und simulierte Rettungen sind Summen
+über alle acht Fälle pro Zeile. Beide Verfahren sehen dieselbe
+Prüfregel. Bei festem Profil sind Änderungen ausgeschlossen.
+
+| Dauerhafter Bedarf | Profil | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Änderungen | Rettungen |
+|---|---|---:|---:|---:|---:|---:|
+| Anstieg | fest | +2,112 | 0 | 0 | – | 0 / 0 |
+| Anstieg | täglich | +1,794 | +0,014 | 0 | 2 / 2 | 0 / 0 |
+| Rückgang | fest | −0,159 | −1,121 | −0,340 | – | 56 / 72 |
+| Rückgang | täglich | −0,803 | −0,109 | −0,145 | 7 / 9 | 44 / 40 |
+
+Damit gelten [10 von 14 Punktbedingungen](../Analysis/validation-combined-vs-trio.json).
+Sieben werden vom jeweiligen Profilintervall gestützt. Der
+Anstieg bringt in keinem Paar weniger Änderungen. Die zusätzliche
+Zeit unter 70 stammt aus zwei direkt aufeinanderfolgenden Werten
+im Profil 202, zusammen zehn Minuten bei einem CGM-Minimum von 69.
+Im Modellplasma desselben Verlaufs gibt es keine Minute unter 70.
+Beim Rückgang liegt das Intervall für die tägliche Differenz der
+Zielzeit bei −1,794 bis +0,174 Punkten, das für die Differenz der
+Änderungen bei −0,625 bis 0 je Verlauf. Die Zahl der Rettungen kann
+auch dann steigen, wenn die Zeit im niedrigen Bereich sinkt.
+
+Bei festem Profil erreicht die Faktorschätzung die vorab definierte
+Reaktion binnen 24 Stunden in 7/8 gegenüber 4/8 Anstiegen und in
+8/8 gegenüber 5/8 Rückgängen. Der Vergleich hängt auch vom
+[erreichbaren Faktorbereich](../TA16/README.md) ab. Bei stabilem
+Bedarf gibt es eine statt zwei Fehlreaktionen, bei täglicher Prüfung
+zwei statt einer Änderung. Nach einem kurzen Anstieg gewinnt die
+Kombination am Folgetag 1,649 bzw. 1,693 Punkte Zielzeit (fest bzw.
+täglich). Nach einem kurzen Abfall verliert sie 4,036 bzw. 1,997
+Punkte, obwohl bei festem Profil alle acht reagierenden Schätzungen
+binnen 24 Stunden nach Ende zurückkehren (Trio 4/5).
+
+Die älteren bzw. später entwickelten Entwürfe auf denselben Fällen
+liefern ergänzende Vergleiche. Der [erste Entwurf](../Analysis/validation-vs-trio.csv)
+erfüllt 7/14 Bedingungen und benötigt beim Anstieg drei statt zwei
+Änderungen. Mit [Verlaufsgedächtnis](../Analysis/validation-memory-vs-trio.csv)
+gelten 11/14. Beim Rückgang mit täglicher Prüfung sinken die
+Änderungen von neun auf fünf und die Zeit unter 70 um 0,709 Punkte.
+Auch dort sinkt die Zielzeit um 0,282 Punkte. Dieser nachträgliche
+Vergleich ersetzt nicht die [Prüfung auf 301–308](../TA07/README.md).
+
+[Alle Messgrößen der Kombination](../Analysis/validation-combined-vs-trio.csv) ·
+[Daten für das iPhone](../../../Trio/Resources/TrioAdapt)
 
 ## Was ändern die beiden Erweiterungen?
 

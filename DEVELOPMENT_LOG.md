@@ -4987,3 +4987,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 480 Läufe, 60.992 ausgewertete Expertenstunden. Alle 160 Kontrollverläufe gegen TA‑03 identisch. Manifest `c57ec6eeaca9ab3619b077460e3217be019ff3f68e3c784c328232aa834ea058`. Auswertung nach dem Schreiben erneut geprüft.
 - 10/14 gegen gleiche Gewichte, 12/14 gegen TA‑01. Von 117 besseren Vorhersageverlusten nur zwei mit weniger Änderungen ohne schlechtere Glukosezeit. Abgleich mit Trio folgt getrennt.
+
+## 2026-12-27 13:15 · 389 · TA‑04 · Direkter Vergleich der Kombination und 80 Referenzkurven
+
+- Die letzten zehn Fälle 208 vervollständigen die Gruppe. 80/80 Originaltrajektorien im vorab gesicherten Release-Build `98ed19001`. Messdatei `b971d029fdb3d4de141d10e6d2ccf20d388cc016867babd89c8a56a1414e28ed`. Alle acht iPhone-Dateien gegen Rohdaten erneut geprüft.
+- Hauptvergleich Kombination gegen Trio 10/14, sieben Intervalle erfüllt. Zwei zusätzliche niedrige CGM-Werte bei 202 ohne niedrigen Plasmawert. Unveränderte Änderungszahl im Anstieg. Beim Rückgang zwei Änderungen weniger, aber weniger Zielzeit und mehr Rettungen unter täglicher Prüfung. Separat erster Entwurf 7/14 und spätere Verlaufserweiterung 11/14.
+- Vergleich der längeren Prüfintervalle läuft in eigener Referenzgruppe. Die neuen Aufschlüsselungen dieser 80 Fälle werden getrennt gesichert.
