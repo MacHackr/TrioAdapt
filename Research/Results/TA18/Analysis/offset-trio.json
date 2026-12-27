@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "comparisons": 972,
+    "deadlines": 162,
+    "pairs": 240,
+    "times": 108
+  },
+  "inputs": {
+    "certainty_analysis.py": "fd3a23a953d21680c6fbb15e3563fc7b2133372e01b1fd21e2ac425fcf8f9947",
+    "certainty_tables.py": "782fbdc570ba6a412917f40a7efc4456ef166ee57b9f480ae1b67e82a025ac15",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "7892510e84fa5ad8a69bd6758921fec3a5c8d21f57a1f60689a4259eb6ea29ef",
+    "trio": "7427b79061a0d63b047b47a4df9defa0dde492ccb611fef1c3c20b9484881797"
+  },
+  "outputs": {
+    "offset-trio-comparisons.csv": "6a6aabce97f9cf3e04fdb573af7eae7db026357dddceaa4900427779daa230f2",
+    "offset-trio-deadlines.csv": "74f5af17eb7063f21a739422b3780859374d724f030022367f7c5f8bf9020538",
+    "offset-trio-pairs.csv": "d60b8c48f193c12f963bdb3295d31c0e6c1a3dfabfa4f1588fee418f931372b7",
+    "offset-trio-times.csv": "9acdb5179c76dc5ed29a82c429f17c7590327fa2e40dd6193a47b63e9c355ac0"
+  },
+  "plan": "offset",
+  "stage": "trio"
+}

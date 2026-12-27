@@ -253,3 +253,30 @@ Rettungen. Null Minuten ist eine rechnerische Grenzbetrachtung.
 [Vergleiche](Analysis/validation-trio-comparisons.csv) ·
 [Fälle](Analysis/validation-trio-pairs.csv) ·
 [Tagesbelege](Measurements/validation-trio-days.csv)
+
+## TA‑11 · Eine Änderung weniger und vier mögliche Prüfungen mehr
+
+Bei derselben Vorprüfung auf beiden Seiten bleiben über alle 40
+Fälle **33 statt 34 Änderungen**. Wie viele Termine tatsächlich
+eine Prüfung erfordern könnten, hängt davon ab, wann die
+Entscheidung über das Auslassen eines Termins fallen muss.
+
+| Vorlauf | Mögliche Prüfungen Wechselfilter / Trio | Beide Zahlen kleiner | Dazu alle sechs Sensorbedingungen | Dazu Modellplasma und Rettungen |
+|---|---:|---:|---:|---:|
+| 15 min | 177 / 173 | 0 | 0 | 0 |
+| 10 min | 35 / 39 | 4 | 3 | 3 |
+| 5 min | 34 / 35 | 5 | 3 | 3 |
+| 0 min | 33 / 34 | 6 | 3 | 3 |
+
+Bei Anstieg ergeben sich mit 15 Minuten Vorlauf 37 gegenüber
+34 Termine und mit zehn Minuten 5 gegenüber 9. Beim Rückgang
+dreht sich die Richtung um, mit 32 gegenüber 33 bzw. 11 gegenüber
+10 Terminen. Bei gleicher Änderungszahl im Rückgang erfüllt
+bei keiner der vier Fristen ein Einzelfall auch die sechs
+Sensorbedingungen und beide Einsparungen. Null Minuten ist
+eine rechnerische Grenzbetrachtung. Kein Wert misst die Dauer
+einer menschlichen Prüfung.
+
+[Fristen](Analysis/offset-trio-deadlines.csv) ·
+[Vergleiche](Analysis/offset-trio-comparisons.csv) ·
+[Einzelfälle](Analysis/offset-trio-pairs.csv)
