@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "comparisons": 216,
+    "deadlines": 54,
+    "pairs": 160,
+    "times": 61
+  },
+  "inputs": {
+    "certainty_analysis.py": "fd3a23a953d21680c6fbb15e3563fc7b2133372e01b1fd21e2ac425fcf8f9947",
+    "certainty_tables.py": "782fbdc570ba6a412917f40a7efc4456ef166ee57b9f480ae1b67e82a025ac15",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "ba1aae4f10b6b3494bdced7e5c2d0b424c25f47c142a572fa99c9dd567b15412",
+    "trio": "2ac7944d531d6dbb340b0421461de8e0c956f6a3e7dacd47d4049eb84659fd45"
+  },
+  "outputs": {
+    "coordination-trio-comparisons.csv": "26f902765972a22e569f418d7a9504b61e50d7610f562157b6e02d505862ef30",
+    "coordination-trio-deadlines.csv": "0817d8dc82a80a8ecb3abf7e238e68fae65c3d1687fc888f469a2c17de8b643a",
+    "coordination-trio-pairs.csv": "b49f902c2227a8017938822c864c3abcff0f9b2fc3e43b85a680706f652059c8",
+    "coordination-trio-times.csv": "966dcacdc1364e099acd7dea10bac1bdb6044326f8ab8b93d159e9e55d9eb179"
+  },
+  "plan": "coordination",
+  "stage": "trio"
+}

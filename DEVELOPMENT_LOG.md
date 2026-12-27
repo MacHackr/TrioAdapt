@@ -4802,3 +4802,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 40 vollständige Kurven und 192 gepaarte Tage mit der Roh- und Archivprüfung verifiziert. Bei Anstieg erreichen beide Regler achtmal die Schwelle der virtuellen Tagesmenge, der zeitgleiche Faktor 8 bzw. 2 Mal. Beim Abfall für die Tagesmenge 8 gegenüber 4.
 - In beiden Richtungen keine dauerhafte CGM-Annäherung am ersten Tag. Die zeitgleichen Vergleiche bleiben von der ursprünglichen Vortagsmessung getrennt.
+
+## 2026-12-27 11:33 · 354 · TA‑18 · Identische Absagefrist für Mahlzeitenregel und Trio
+
+- Die Tagesregel über 57.800 Eingangsfolgen der 200 Referenztage überprüft. Bei 29 statt 38 Änderungen mit 15 Minuten Vorlauf trotzdem 174 statt 170 Termine. Bei zehn Minuten 36 statt 45.
+- In acht von 40 Fällen bei zehn Minuten weniger Termine und weniger Änderungen ohne Verschlechterung der drei Sensoranteile. Unter Einbezug von Plasma und Rettungen bleiben fünf. Keine Änderung der simulierten Entscheidungen durch die Vorprüfung.

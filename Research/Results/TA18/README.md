@@ -195,3 +195,31 @@ im Alltag.
 [Vergleiche](Analysis/primary-trio-comparisons.csv) ·
 [Fälle bei zehn Minuten](Analysis/primary-trio-pairs.csv) ·
 [Tagesbelege](Measurements/primary-trio-days.csv)
+
+## Gleiche Frist für das Mahlzeitengedächtnis und Trio auf 301–308
+
+Über die fünf Situationen mit je acht Profilen hat die
+Mahlzeitenregel 29 Änderungen und Trio 38. Beide erhalten dieselben
+200 ursprünglichen Prüftermine und dürfen mit denselben Regeln
+einen wirkungslosen Termin absagen. Alle 57.800 Zeitpunkte der
+200 Originaltage wurden geprüft.
+
+| Vorlauf | Angebote mit Gedächtnis / Trio | Beide Zahlen kleiner | Zusätzlich drei Sensorziele | Zusätzlich Plasma und Rettungen |
+|---|---:|---:|---:|---:|
+| 15 min | 174 / 170 | 0 | 0 | 0 |
+| 10 min | 36 / 45 | 8 | 8 | 5 |
+| 5 min | 34 / 40 | 9 | 9 | 6 |
+| 0 min | 29 / 38 | 12 | 10 | 7 |
+
+Die letzten drei Spalten zählen Fälle von 40. „Beide Zahlen“
+bezeichnet weniger Termine und weniger ausgeführte Änderungen
+beim selben Profil und Ereignis. Die zusätzliche Glukoseprüfung
+gilt für die täglich geprüften Verläufe. Bei zehn Minuten und
+dauerhaftem Anstieg erfüllt ein Fall alle diese Bedingungen,
+bei dauerhaftem Abfall sind es zwei. Die Zählung mit Vorlauf null
+ist nur ein rechnerischer Grenzfall. Die Zahl der wirklich
+durchgeführten Änderungen ändert sich in keiner Zeile.
+
+[Vergleiche](Analysis/coordination-trio-comparisons.csv) ·
+[Fälle](Analysis/coordination-trio-pairs.csv) ·
+[Tagesbelege](Measurements/coordination-trio-days.csv)
