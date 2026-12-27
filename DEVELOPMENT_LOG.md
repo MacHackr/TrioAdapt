@@ -5401,3 +5401,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die 18 offenen Regeln der Hauptgruppe betreffen fünf verschiedene Verläufe. Vor der ersten Neuberechnung ist die vollständige Ergänzung des Gitters festgelegt. Sie umfasst auch Fälle mit bekannter Anzahl bei unbekanntem Verlauf sowie beide vorübergehenden Änderungen.
 - Zwei ursprüngliche Läufe müssen bytegenau passen, zwei weitere Kontrollen prüfen die Wiederverwendung. Die zusätzliche Rechnung verlangt die ursprünglichen Glukosekriterien und einen Nachweis je abweichendem Entscheidungsweg. Die bekannten konservativen Grenzen und die ursprüngliche Hauptprüfung bleiben unverändert.
+
+## 2026-12-27 16:30 · 468 · TA‑25c · Technische Trennung der alternativen Tagesregel
+
+- Der Bauablauf extrahiert die festgeschriebene TA‑01-Fassung und den festen Trio-Stand in zwei neue Verzeichnisse. Eine einzelne, durch Prüfsumme und exakten Text gebundene Ersetzung betrifft die vier Vergleichsgrenzen des synthetischen Beobachters. Die Regler und die Projektdateien der App bleiben unberührt.
+- SwiftPM meldet 73 unveränderte Originalquellen neben 14 zusätzlichen TA‑01-Dateien. Drei Tests bestanden, darunter sämtliche ganzzahligen Tagesanzahlen für die ursprünglichen Prozentschwellen und die Priorität der Entscheidungen in allen 81 Varianten. Der Bau der optimierten Fassung läuft. Vor Einsatz müssen die historischen Kontrollläufe stimmen.
