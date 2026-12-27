@@ -2122,3 +2122,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   reine Anzeigedaten exportiert, drei App-Pakete geprüft.
 - Kein vorgezogener Gruppenvergleich. Die historische
   Einzelberechnung wird auf 204–208 fortgesetzt.
+
+## 2026-12-27 03:03 · 155 · TA‑10a · Zustandsmodell mit getrennten Kontrollen
+
+- Die vektorisierte Schätzung, die unabhängige Swift-Fassung,
+  die Auswahl und die Auswertung neuer Startwerte sind
+  implementiert. Die erste Beobachtung trägt bei gleicher Stärke
+  für beide Dauern dieselbe Information. Nur Übergänge können
+  zwischen ihnen unterscheiden.
+- 175 Python-Studienprüfungen und vier neue Swift-Prüfungen
+  bestanden. Bei zufälligen Prüfeingaben 794.560 gemeinsame
+  Zellen verglichen. Größte absolute Abweichung unter 2 × 10⁻¹⁵.
+  Die eigentliche Abstimmungsgruppe ist weiterhin ungeöffnet.
+  Der Vergleich wird mit den ausgewählten Werten und beiden
+  vollständigen Gruppen wiederholt.

@@ -728,3 +728,38 @@ kompiliert nur die ganzzahlige Klassifikation, die generierten
 Parameter und den separaten Prüfer. Dieser sieht ausschließlich
 die Eingabematrix mit den zu erwartenden elf Werten je Zeile.
 Kein Regler, keine simulierte oder physische Pumpe.
+
+### TA‑10a · Getrennte Prüfung der Erinnerung
+
+[Suchraum und sechs festgelegte Verfahren](REGIME_TRACKING.md).
+Die Abstimmung folgt auf das eingefrorene Beobachtungsmodell und
+dessen vollständigen Swift-Abgleich. Gleiche Python-Umgebung und
+gleiche beiden Threadbegrenzungen wie beim Anlernen.
+
+```sh
+python3 Research/Study/regime_runner.py calibration --write
+python3 Research/Study/regime_select.py --write
+python3 Research/Study/regime_state_parity.py calibration --write
+```
+
+Suchergebnisse und Swift-Auswahl sichern, **dann erst** die
+getrennten Testgeschichten erzeugen. Das System zur Klassifikation
+einzelner Stunden bleibt beim bisherigen Stand. Die beiden
+Ausführungen des Zustandsmodells verarbeiten dieselben ganzzahligen
+Netzausgänge. Der separate Prüfer gleicht alle Zellen und acht
+abgeleitete Größen in jedem Schritt ab. Ein vierter technischer
+Durchgang ergänzt vorgegebene Profilwechsel und Lücken. Er wird
+nicht als Glukoseexperiment gewertet.
+
+```sh
+python3 Research/Study/regime_runner.py test --write
+python3 Research/Study/regime_state_parity.py test --write
+python3 Research/Study/regime_tracking.py --write
+```
+
+Der zweite Satz Verläufe hat neue Startwerte in den bekannten
+Entwicklungsprofilen. `previous` bezeichnet den tatsächlichen
+historischen Regler des jeweiligen Ausgangsverlaufs. Abweichungen
+seiner Schätzgröße gegenüber der virtuellen Wahrheit sind keine
+TIR-Differenzen. Für die spätere Anwendung ist ein eigener
+Versuch mit Rückkopplung erforderlich.
