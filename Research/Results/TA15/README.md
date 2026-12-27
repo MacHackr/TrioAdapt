@@ -194,3 +194,23 @@ beiden Richtungen. Dasselbe gilt für die kurzen Störungen.
 [Einzelfälle](Analysis/offset-trio-cases.csv) ·
 [Zusammenfassung](Analysis/offset-trio-summary.csv) ·
 [Beide Richtungen](Analysis/offset-trio-directions.csv)
+
+## Zweites Modell · Wo fallen Ersparnis und stabile Glukosezeiten zusammen?
+
+Über die 16 Fälle mit anhaltendem Anstieg spart der erste Entwurf
+insgesamt zwei Änderungen. **In beiden Fällen mit einer Ersparnis
+verschlechtert sich jedoch mindestens eine der sechs Glukosezeiten.**
+In elf Fällen gibt es auf beiden Seiten keine Änderung. In drei
+Fällen bleibt eine positive Zahl gleich.
+
+Bei Rückgang sparen fünf Fälle Änderungen. Drei davon bestehen alle
+sechs Zeitkriterien, zwei auch die zusätzlichen Schutzkriterien.
+In sechs anderen Fällen nimmt die Zahl der Änderungen zu. Vier
+Fälle hätten bei Trio überhaupt in beiden Richtungen eine Änderung
+einsparen können. Keiner erfüllt die gemeinsamen Anforderungen
+in beiden Richtungen. Auch bei den eintägigen Störungen gelingt es
+in keiner Richtung, Zielzeiten und Ersparnis im selben Fall zu verbinden.
+
+[Einzelfälle](Analysis/transfer-trio-cases.csv) ·
+[Zusammenfassung](Analysis/transfer-trio-summary.csv) ·
+[Beide Richtungen](Analysis/transfer-trio-directions.csv)

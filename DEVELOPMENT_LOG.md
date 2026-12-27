@@ -5986,3 +5986,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die 240 festgelegten Vergleiche der Aufschubregel mit täglichem Trio geprüft. Über alle 80 Fälle pro Regler geht die mittlere Zielzeit bei jedem neuen Regler zurück.
 - Die Variante mit Gedächtnis erreicht 33 statt 67 Änderungen, aber in nur 13 Fällen alle Anforderungen. Die für die Vorprüfung asymmetrischen Prüftermine sind getrennt ausgewiesen.
+
+## 2026-12-27 22:20 · 581 · TA‑15 · Ersparnis und stabile Glukosezeiten im selben Fall
+
+- Den gemeinsamen Erfolg für dieselben künstlichen Profile und Startwerte gemessen. Alle zugehörigen Tabellen und Eingaben der Referenz geprüft.
+- Bei Anstieg erreichen beide Fälle mit weniger Änderungen mindestens ein Zeitkriterium nicht. Bei Rückgang vereinen drei von 16 Fällen Ersparnis und alle sechs Zeitbedingungen. Keiner schafft es in beiden Richtungen.
