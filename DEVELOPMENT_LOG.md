@@ -5077,3 +5077,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - 40 Referenzkurven, 192 gepaarte Tage und fünf Auswertungstabellen geprüft. Innerhalb des ersten Tages bei Anstieg acht von acht Reaktionen der Tagesmenge auf beiden Seiten, aber vier von acht Faktorreaktionen bei Trio relativ zur stabilen Gegenprobe.
 - Beim Abfall sechs bzw. sieben Mengenreaktionen, darunter fünf ohne gleichzeitigen Faktortreffer bei Trio. Die Glukosebedingung gelingt im ersten Tag keiner Variante. Getrennte Auswertung beider Folgetage nach kurzen Störungen.
 - Wiederholung aus einem isolierten Git-Archiv von Stand 400 bestätigt 509 Ausgaben mit 129 Manifesten in 952 Dateien, 39 Vergleiche mit 22.049 Kennzahlen und 58 Projektpakete. Seither hinzugekommene Daten werden erneut geprüft.
+
+## 2026-12-27 13:35 · 406 · TA‑18 · Symmetrische Vorprüfung von Kombination und Trio bei 201 bis 208
+
+- 57.800 Teilverläufe über 200 mögliche Tagesprüfungen, 54 Fristgruppen, 324 Vergleiche und 240 Paare. Nachrechnung vollständig, keine Verletzung der erreichbaren Änderungen.
+- 15 Minuten Vorlauf 184 gegen 184 Termine, zehn Minuten 22 gegen 29. Dabei 18 gegen 19 Änderungen. Bei zehn Minuten ein gemeinsamer Einzelfall mit günstigeren Arbeits- und Sensorgrößen, keiner mit zusätzlicher Forderung an Plasma und Rettungen.

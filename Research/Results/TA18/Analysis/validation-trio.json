@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "comparisons": 324,
+    "deadlines": 54,
+    "pairs": 240,
+    "times": 50
+  },
+  "inputs": {
+    "certainty_analysis.py": "fd3a23a953d21680c6fbb15e3563fc7b2133372e01b1fd21e2ac425fcf8f9947",
+    "certainty_tables.py": "782fbdc570ba6a412917f40a7efc4456ef166ee57b9f480ae1b67e82a025ac15",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "f51a0a61b1eec3b0146e95a18a19308a52e3c9f0548f7a632dbc93b7d511d508",
+    "trio": "0b10547e5972ad2d6262da01c9e070b6cdf3e8602a46d009e5544285f6c45e2b"
+  },
+  "outputs": {
+    "validation-trio-comparisons.csv": "0adf7d5b6e789bf9e3dea0b1b95c67d9091fe17b400827bebc2ce7e8354662c3",
+    "validation-trio-deadlines.csv": "07ce16eb9b205fb96f5cdb1b9c7e5d51987a05a9a0267fa79aee4ada32163f5e",
+    "validation-trio-pairs.csv": "5837bc62e70eb440c3c6e7aff8616f6d1b8bd7bb38c7bb38187c1c2601a8a49a",
+    "validation-trio-times.csv": "e293c6884e8ac8c213600dbc29f655dc76079d378957a36b3749d8602a2936d2"
+  },
+  "plan": "validation",
+  "stage": "trio"
+}

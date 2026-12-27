@@ -223,3 +223,33 @@ durchgeführten Änderungen ändert sich in keiner Zeile.
 [Vergleiche](Analysis/coordination-trio-comparisons.csv) ·
 [Fälle](Analysis/coordination-trio-pairs.csv) ·
 [Tagesbelege](Measurements/coordination-trio-days.csv)
+
+## Gleiche Frist für Kombination und Trio auf 201–208
+
+Je 40 täglich geprüfte Verläufe mit zusammen 200 möglichen
+Terminen. Die Kombination führt 18 Änderungen aus, Trio 19.
+Die simulierte Vorprüfung verbraucht hierfür keine zukünftige
+Beobachtung. Beide Verfahren behalten bei allen Fristen ihre
+bisherigen Änderungen.
+
+| Vorlauf | Angebote Kombination / Trio | Beide Zahlen kleiner | Zusätzlich drei Sensorziele | Zusätzlich Plasma und Rettungen |
+|---|---:|---:|---:|---:|
+| 15 min | 184 / 184 | 0 | 0 | 0 |
+| 10 min | 22 / 29 | 1 | 1 | 0 |
+| 5 min | 19 / 22 | 2 | 1 | 0 |
+| 0 min | 18 / 19 | 2 | 1 | 0 |
+
+Mit 15 Minuten Vorlauf verschwinden durch **dieselbe** Vorprüfung
+auf beiden Seiten 16 Termine. Beim dauerhaften Anstieg sind es
+je 38 von 40 verbleibenden Terminen, beim Rückgang 35 gegenüber
+34. Der Vergleich mit allen 200 Angeboten des ungefilterten Trio
+überschätzt also die Wirkung der Regelung. Bei zehn Minuten und
+Rückgang bleiben neun gegenüber elf Terminen und sieben gegenüber
+neun Änderungen. Nur bei einem Profil sinken beide Zahlen
+zugleich und bleiben die Sensoranteile günstig oder gleich.
+Dieser Fall verfehlt die zusätzliche Bedingung für Plasma und
+Rettungen. Null Minuten ist eine rechnerische Grenzbetrachtung.
+
+[Vergleiche](Analysis/validation-trio-comparisons.csv) ·
+[Fälle](Analysis/validation-trio-pairs.csv) ·
+[Tagesbelege](Measurements/validation-trio-days.csv)
