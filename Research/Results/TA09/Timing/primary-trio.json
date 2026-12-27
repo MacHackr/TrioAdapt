@@ -1,0 +1,271 @@
+{
+  "bootstrap": {
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "profile"
+  },
+  "directions": [
+    {
+      "arm": "combined",
+      "checks": [
+        {
+          "difference": -1.34375,
+          "hi": -0.875,
+          "interval": "meets",
+          "left": 3.65625,
+          "lo": -1.8125,
+          "metric": "invited",
+          "passed": true,
+          "right": 5.0,
+          "rule": "<"
+        },
+        {
+          "difference": -0.125,
+          "hi": 0.0,
+          "interval": "uncertain",
+          "left": 0.125,
+          "lo": -0.3125,
+          "metric": "edits",
+          "passed": true,
+          "right": 0.25,
+          "rule": "<"
+        },
+        {
+          "difference": 1.123046875,
+          "hi": 1.9838686342592593,
+          "interval": "meets",
+          "left": 92.34483506944444,
+          "lo": 0.38700810185185186,
+          "metric": "tir",
+          "passed": true,
+          "right": 91.22178819444444,
+          "rule": ">="
+        },
+        {
+          "difference": -0.03074363425925926,
+          "hi": 0.010850694444444444,
+          "interval": "uncertain",
+          "left": 0.027126736111111112,
+          "lo": -0.10308159722222222,
+          "metric": "tbr70",
+          "passed": true,
+          "right": 0.05787037037037037,
+          "rule": "<="
+        },
+        {
+          "difference": 0.0,
+          "hi": 0.0,
+          "interval": "meets",
+          "left": 0.0,
+          "lo": 0.0,
+          "metric": "tbr54",
+          "passed": true,
+          "right": 0.0,
+          "rule": "<="
+        }
+      ],
+      "increased": [],
+      "intervals": false,
+      "passed": true,
+      "scenario": "up"
+    },
+    {
+      "arm": "combined",
+      "checks": [
+        {
+          "difference": -2.1875,
+          "hi": -1.625,
+          "interval": "meets",
+          "left": 2.8125,
+          "lo": -2.84375,
+          "metric": "invited",
+          "passed": true,
+          "right": 5.0,
+          "rule": "<"
+        },
+        {
+          "difference": -0.15625,
+          "hi": 0.0,
+          "interval": "uncertain",
+          "left": 0.125,
+          "lo": -0.46875,
+          "metric": "edits",
+          "passed": true,
+          "right": 0.28125,
+          "rule": "<"
+        },
+        {
+          "difference": -0.4322193287037037,
+          "hi": 0.14829282407407407,
+          "interval": "uncertain",
+          "left": 98.14272280092592,
+          "lo": -1.1501736111111112,
+          "metric": "tir",
+          "passed": false,
+          "right": 98.57494212962963,
+          "rule": ">="
+        },
+        {
+          "difference": -0.34541377314814814,
+          "hi": -0.03797743055555555,
+          "interval": "meets",
+          "left": 0.43583622685185186,
+          "lo": -0.7902922453703703,
+          "metric": "tbr70",
+          "passed": true,
+          "right": 0.78125,
+          "rule": "<="
+        },
+        {
+          "difference": -0.014467592592592593,
+          "hi": 0.0,
+          "interval": "meets",
+          "left": 0.02350983796296296,
+          "lo": -0.043402777777777776,
+          "metric": "tbr54",
+          "passed": true,
+          "right": 0.03797743055555555,
+          "rule": "<="
+        }
+      ],
+      "increased": [],
+      "intervals": false,
+      "passed": false,
+      "scenario": "down"
+    },
+    {
+      "arm": "memory",
+      "checks": [
+        {
+          "difference": -1.34375,
+          "hi": -0.875,
+          "interval": "meets",
+          "left": 3.65625,
+          "lo": -1.8125,
+          "metric": "invited",
+          "passed": true,
+          "right": 5.0,
+          "rule": "<"
+        },
+        {
+          "difference": -0.125,
+          "hi": 0.0,
+          "interval": "uncertain",
+          "left": 0.125,
+          "lo": -0.3125,
+          "metric": "edits",
+          "passed": true,
+          "right": 0.25,
+          "rule": "<"
+        },
+        {
+          "difference": 1.123046875,
+          "hi": 1.9838686342592593,
+          "interval": "meets",
+          "left": 92.34483506944444,
+          "lo": 0.38700810185185186,
+          "metric": "tir",
+          "passed": true,
+          "right": 91.22178819444444,
+          "rule": ">="
+        },
+        {
+          "difference": -0.03074363425925926,
+          "hi": 0.010850694444444444,
+          "interval": "uncertain",
+          "left": 0.027126736111111112,
+          "lo": -0.10308159722222222,
+          "metric": "tbr70",
+          "passed": true,
+          "right": 0.05787037037037037,
+          "rule": "<="
+        },
+        {
+          "difference": 0.0,
+          "hi": 0.0,
+          "interval": "meets",
+          "left": 0.0,
+          "lo": 0.0,
+          "metric": "tbr54",
+          "passed": true,
+          "right": 0.0,
+          "rule": "<="
+        }
+      ],
+      "increased": [],
+      "intervals": false,
+      "passed": true,
+      "scenario": "up"
+    },
+    {
+      "arm": "memory",
+      "checks": [
+        {
+          "difference": -2.21875,
+          "hi": -1.71875,
+          "interval": "meets",
+          "left": 2.78125,
+          "lo": -2.84375,
+          "metric": "invited",
+          "passed": true,
+          "right": 5.0,
+          "rule": "<"
+        },
+        {
+          "difference": -0.09375,
+          "hi": 0.0,
+          "interval": "uncertain",
+          "left": 0.1875,
+          "lo": -0.28125,
+          "metric": "edits",
+          "passed": true,
+          "right": 0.28125,
+          "rule": "<"
+        },
+        {
+          "difference": -0.7197627314814815,
+          "hi": -0.01265914351851852,
+          "interval": "contradicts",
+          "left": 97.85517939814815,
+          "lo": -1.5064380787037037,
+          "metric": "tir",
+          "passed": false,
+          "right": 98.57494212962963,
+          "rule": ">="
+        },
+        {
+          "difference": -0.3526475694444444,
+          "hi": -0.03797743055555555,
+          "interval": "meets",
+          "left": 0.4286024305555556,
+          "lo": -0.8138020833333334,
+          "metric": "tbr70",
+          "passed": true,
+          "right": 0.78125,
+          "rule": "<="
+        },
+        {
+          "difference": -0.021701388888888888,
+          "hi": 0.0,
+          "interval": "meets",
+          "left": 0.016276041666666668,
+          "lo": -0.06510416666666667,
+          "metric": "tbr54",
+          "passed": true,
+          "right": 0.03797743055555555,
+          "rule": "<="
+        }
+      ],
+      "increased": [],
+      "intervals": false,
+      "passed": false,
+      "scenario": "down"
+    }
+  ],
+  "passed_both": {
+    "combined": false,
+    "memory": false
+  },
+  "plan": "primary",
+  "scope": "trio"
+}

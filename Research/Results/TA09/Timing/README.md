@@ -195,3 +195,20 @@ sind. Die reine Schranke benötigt hier 23 Termine bei dauerhaftem
 Abfall. Aus den eingesparten Terminen gegenüber einer täglichen
 Prüfung lässt sich kein Rückgang der tatsächlichen Änderungen
 durch die Zeitplanung ableiten.
+
+### Originalvergleich auf 003–010
+
+Der hybride Zeitplan verwendet beim Anstieg 117 und beim
+Abfall 90 Termine für die Kombination. Mit Gedächtnis sind es
+117 und 89. In diesen vier Gruppen wird kein kurzfristiger
+Zusatztermin benötigt. Das tägliche Trio bietet jeweils 160
+Termine an. Die Änderungen und Verläufe der beiden getesteten
+Regler bleiben gegenüber ihrer täglichen Prüfung erhalten.
+
+Beide Regler bestehen die Punktbedingungen gegenüber Trio
+nur beim dauerhaften Anstieg. Beim Abfall verfehlen sie die
+Zielzeit um 0,432 bzw. 0,720 Prozentpunkte. Für die
+[gleiche Frist bei beiden Reglern](../../TA18/README.md)
+muss auch Trio dieselbe Gelegenheit zur Absage erhalten.
+[Schätzungen](primary-trio.csv) ·
+[Bedingungen](primary-trio.json)

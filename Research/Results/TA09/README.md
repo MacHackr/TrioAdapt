@@ -143,3 +143,20 @@ eintägigen Wechsel und den stabilen Verlauf. Alle vier bisher
 untersuchten Gruppen sprechen gegen einen zusätzlichen Nutzen
 der ursprünglichen Vorlaufregel. Eine spätere, exakt berechenbare
 Ergänzung wird [getrennt ausgewertet](Timing/README.md).
+
+### Originalvergleich auf 003–010
+
+Mit der ursprünglichen Vorlaufregel bietet der kombinierte
+Regler bei dauerhaftem Anstieg wie Abfall jeweils 156 von 160
+täglichen Terminen an. Mit Gedächtnis sind es 156 und 154.
+Die Zahl der tatsächlichen Änderungen sinkt gegenüber Trio
+von acht auf vier beim Anstieg und von neun auf vier bzw.
+sechs beim Abfall. Beide Varianten verfehlen bei Abfall die
+Zielzeit (−0,432 bzw. −0,720 Prozentpunkte).
+
+Die zeitlich frühere Vorhersage und die einfache Sperre liefern
+auf diesen Fällen dieselben Termine. Die Differenz gegenüber
+täglichem Trio erklärt also keinen eigenständigen Nutzen der
+Vorhersage. [Schätzungen](primary-trio.csv) ·
+[Bedingungen](primary-trio.json) ·
+[Gleiche Vorprüfung auf beiden Seiten](../TA18/README.md)

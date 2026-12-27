@@ -4548,3 +4548,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   unter 54 und 104/114 modellierte Rettungen.
 - Ereigniszahl und Zahl aufeinanderfolgender niedriger Messungen
   sind zu unterscheiden. Die Zeitlage belegt keine Ursache.
+
+## 2026-12-27 10:31 · 327 · TA‑09 und TA‑09b · Vollständige Trio-Gegenprobe
+
+- Die Vorlaufregel und die hybride Planung separat gegen die
+  tägliche Originalrechnung im ersten Modell verglichen.
+  Zwei Regler, je 270 Schätzungen pro Planung. Beim hybriden
+  Plan 117/160 Angebote bei Anstieg und 90 bzw. 89/160 bei
+  Abfall ohne kurzfristige Ergänzung.
+- Beide Planungen verfehlen bei Abfall die Zielzeit. Die
+  symmetrische Gegenprobe bleibt TA‑18 vorbehalten. 880 lokale
+  Verweise geprüft.
