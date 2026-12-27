@@ -2597,3 +2597,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   erzeugt und alle 24 Datensätze gegen die Tabellen geprüft.
   Die Serie wird mit 009 und 010 fortgesetzt. Auswertung
   und sämtliche Gruppenvergleiche erst nach Vollständigkeit.
+
+## 2026-12-27 04:31 · 189 · TA‑12 · Terminmengen in der virtuellen Welt ausführen
+
+- Ausschließlich im Studienpaket. Jeder Lauf erhält einen
+  frischen Modell-, Mahlzeiten- und Reglerzustand und eine
+  feste Liste zugelassener Termine. Alle sechs prädiktiven
+  Verfahren werden unterstützt. Die hypothetische Prüfung
+  arbeitet auf einer separaten Kopie. Kein Ändern der
+  Beobachtungen, der Eingriffsregel oder des Lernverfahrens.
+- Drei Swift-Tests bestanden. Alle Samples der drei früheren
+  Ausführungen ohne, mit fünf und mit zwei Prüfterminen
+  stimmen im Testfall einschließlich virtueller Quittungen
+  und physiologischer Zustände mit den Masken 0, 31 und 10
+  überein. Alle 13 Muster und unzulässige Kombinationen geprüft.
+- Als Nächstes jede Maskenklasse unabhängig rekonstruieren
+  und die vollständigen Einzelläufe aus beiden Modellfamilien
+  als technische Vorbedingung prüfen.
