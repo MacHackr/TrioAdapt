@@ -4711,3 +4711,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Swift-Modul typgeprüft. Der Messdatenexport stimmt Quelltext
   für Quelltext mit TA‑01 überein. Jetzt aus diesem Git-Archiv
   optimiert bauen und die getrennte Pilotgruppe kontrollieren.
+
+## 2026-12-27 11:09 · 339 · TA‑21 · Unabhängige Verlust- und Zeitprüfung
+
+- Die zweite Implementierung verwendet vollständige
+  Übergangsmatrizen und ermittelt den günstigsten Modellpfad
+  einschließlich Wechselkosten mit dynamischer Programmierung.
+  Die Sensorvorverarbeitung rekonstruiert aus den Zeitreihen
+  auch die Abschnitte und die auswertbaren Stunden.
+- Fünf Tests bestanden. Für die ersten vier Schritte den Wert
+  sämtlicher 4 · 5⁴ Modellpfade explizit geprüft. Der beste
+  Pfad und die normalisierte Mischung stimmen mit den beiden
+  Rekursionen überein. Dazu Symmetrie, Eingangsgrenzen,
+  unveränderliche Kontrolle und zeitliche Unterbrechungen.
+  Als Nächstes auf die von Swift protokollierten Reihen anwenden.
