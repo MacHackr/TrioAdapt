@@ -150,3 +150,46 @@ bleiben 5 von 14. Bei geringerem Bedarf mit täglicher Prüfung
 sind es sechs statt fünf Eingriffe und 24 statt 28 Rettungen.
 [Einzelne Maße](../Comparisons/validation-regime-vs-combined.csv) ·
 [Verluste](../Comparisons/validation-regime-vs-combined-losses.csv).
+
+## Hovorka · Prüfgruppe 301–308
+
+[160 neue Verläufe](coordination.csv) · [320 Prüfbelege](coordination-verification.csv) ·
+[Nachfenster](coordination-recovery.csv) · [Herkunft](coordination.json)
+
+Bei dauerhaftem Mehrbedarf erreichen unter dem Wechselfilter
+zwei von acht Modellen die Schwelle nach 24 Stunden, sieben
+nach 48 Stunden. Im Modell 301 bleibt die Reaktion auch bis
+Stunde 144 aus. Unter TA‑04 sind es fünf nach 24 und alle
+acht nach 48 Stunden. Bei geringerem Bedarf trifft der Filter
+in allen acht Modellen binnen eines Tages die Schwelle,
+TA‑04 in sieben. Der achte Fall fehlt unter TA‑04 bis zum Ende.
+Die begrenzten mittleren Zeiten sind 39,85 gegenüber 20,63
+Stunden bei höherem und 16,46 gegenüber 31,88 Stunden bei
+geringerem Bedarf. Bei konstanten Bedingungen gibt es mit
+beiden Verfahren zwei Fehlalarme.
+
+| Dauerhafter Bedarf | Profil | Δ TIR | Δ unter 70 | Δ unter 54 | Eingriffe neu / bisher | Rettungen neu / bisher |
+|---|---|---:|---:|---:|---:|---:|
+| höher | fest | +0,832 | 0 | 0 | 0 / 0 | 0 / 0 |
+| höher | täglich geprüft | +0,781 | −0,029 | 0 | 6 / 6 | 0 / 0 |
+| niedriger | fest | −0,477 | +0,159 | 0 | 0 / 0 | 82 / 79 |
+| niedriger | täglich geprüft | +0,203 | −0,275 | −0,043 | 11 / 11 | 51 / 56 |
+
+Nach nur einem Tag Minderbedarf erreichen die Modelle **303
+und 305** die Reaktionsschwelle. Anschließend fehlt in beiden
+Fällen ein vollständiges Rückkehrfenster in den 120 beobachteten
+Stunden. Das begrenzte Mittel liegt dadurch bei 45,38 gegenüber
+11,88 Stunden. Am ersten Tag nach Rückkehr sinkt die Zielzeit
+um 1,172 Punkte. Nach dem Gegenpuls mit Mehrbedarf erreicht der
+Filter im Mittel nach 12,21 Stunden das Rückkehrfenster, obwohl
+nur zwei Modelle zuvor die Reaktionsschwelle erreicht haben.
+
+Der [Filter gegen TA‑04](../Comparisons/coordination-regime-vs-combined.json)
+erreicht 10 von 14 Kriterien. [Mit Gedächtnis gegenüber dem Filter allein](../Comparisons/coordination-regimeMemory-vs-regime.json)
+sind es 11 von 14. Bei anhaltendem Minderbedarf und festem Profil
+sinken die Rettungen von 82 auf 30. Das [Gedächtnis aus TA‑07](../Comparisons/coordination-regimeMemory-vs-memory.json)
+kam mit 26 aus. Bei täglicher Prüfung und Minderbedarf sind unter
+dem Filter mit Gedächtnis neun Eingriffe nötig, gegenüber acht
+unter TA‑07. Diese Paarung erreicht 7 von 14 Kriterien.
+[Effekte](../Comparisons/coordination-regime-vs-combined.csv) ·
+[Einzelverluste](../Comparisons/coordination-regime-vs-combined-losses.csv).

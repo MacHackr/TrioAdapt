@@ -1,0 +1,40 @@
+{
+  "arms": [
+    "combined",
+    "memory",
+    "regime",
+    "regimeMemory"
+  ],
+  "binary_sha256": "233c921b07a042ec4fdd4e98dc393da6299c0a4d2aa3160e207606f64700b2ff",
+  "cases_sha256": "ef25466c8446e940d8d9877957f36e674a60747506172f1f787cc6110d5e6565",
+  "earlier": 160,
+  "filter": 31,
+  "histories": 80,
+  "inputs": {
+    "ForecastSelection.swift": "f19c0e6b9c5069a45241d6f11970ac6491d4eabc999eab876f003e05a18df5d3",
+    "MealSelection.swift": "063d72fe22b52277fa3d303d6c50a5476dca2e8705c862976390740af2312164",
+    "MealTrees.swift": "acf2a0feb26100626d56790c75b162b29275df125d8b94296d30819a639bff00",
+    "REGIME_REFERENCE.md": "745cae99cc0361ea1b0b200fc25c467cb7d14370d9348ea52591d62cfae73bdb",
+    "RegimeChoice.swift": "be23a36d5eb945b6976f9fedcac6f0145f6ef75676dc3accf65497609d09f586",
+    "RegimeEvaluation.swift": "260d6d98eb9b5aef311ef24c0d1916c5b6f360f55e5fb4ff12f13aaacd335d43",
+    "RegimeLoop.swift": "4bb83431727e4d1aca3e6957112cb39877cbd7a0da92a7290f814bc1d2dfe127",
+    "RegimeSelection.swift": "238303b3f653df12de16d2e51f2b4f8e100d340e98f8d2df07ba2b4f08ee56e9",
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "choice.json": "a3f8203cbc80981a1450d9e63da1d5dfd57d25f14600b24365446c1767685826",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "regime_check.py": "fc02367737c48f96b66da44588218762a85cc5cb8f606180f1fa7a9758109bf3",
+    "regime_reference.py": "b65cd1c8d06b84f7c842ebe1f086a4852666b0c2b9e3a2180b05fe351f49a093"
+  },
+  "outputs": {
+    "coordination-recovery.csv": "dc9e114ba199d5bf789c7c181aac273146fc09ca97153ed341f3fac5e6b853a3",
+    "coordination-verification.csv": "4a877e373fa243d7fb165647c61ef32f8055c37fc51593e885338d01ba0c201f",
+    "coordination.csv": "c0778e44b0b82d88cad02fa7ac0768e3bf3e3b0c7210c08a6bf933734bd33ac2"
+  },
+  "plan": "coordination",
+  "response": 1,
+  "signal_error": 4.85722573273506e-15,
+  "trajectories": 320,
+  "tz": "Europe/Berlin"
+}

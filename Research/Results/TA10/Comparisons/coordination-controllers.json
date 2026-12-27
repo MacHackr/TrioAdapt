@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "coordination.json": "dcca4ef51be482f949252eb852bd810926ae679e0e7e99d220717f9824832f10",
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394"
+  },
+  "outputs": {
+    "coordination-regime-vs-combined-losses.csv": "fbff6ef8be7992af597352915ec33f86d163ad32217aa1aa4c3a362318f20260",
+    "coordination-regime-vs-combined.csv": "611937862813e4217d1a8ce1821d7317a21e46aef591f692cc5c801a6ab6243d",
+    "coordination-regime-vs-combined.json": "d7ceab7a9541ec813c80ba93da846ae697abfc442cd882b70a271dc2ea98e881",
+    "coordination-regimeMemory-vs-memory-losses.csv": "703823029413a34197f5a08f68c4681a738931b2382d4fe448a326f46fefe613",
+    "coordination-regimeMemory-vs-memory.csv": "346fc52846d0a8afaf92647322a91b8996c5b1f2cbc367250e1859bdb3736f1d",
+    "coordination-regimeMemory-vs-memory.json": "1e1d66d1c849d6cc695d54b2ed79564176e4f3122881639f7275d2387ebe7f38",
+    "coordination-regimeMemory-vs-regime-losses.csv": "ff67e2d9e8b831d749437ad0e9fedc70c17ed1ebd355fb0f08e9935e2c6c5ee5",
+    "coordination-regimeMemory-vs-regime.csv": "33e8b0909fa45c7c71573fcc6d65464024edeaa5edab2c4b4fee90953520bc09",
+    "coordination-regimeMemory-vs-regime.json": "a07945d0272079a6016228997433d0f4cdb87fff07856099f6d43b363360752d"
+  },
+  "plan": "coordination",
+  "scope": "controllers",
+  "source_sha256": "3eb13e23cb7c084773e6ab43d55c0bd58c20824f298147fe409b7ae8e676a52f"
+}

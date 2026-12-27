@@ -2939,3 +2939,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Alle drei Verfahrensvergleiche und Pulsfolgen archiviert.
   Der Vergleich mit dem ursprünglichen Trio bleibt offen.
   Nächste Gruppe sind die Profile 301–308.
+
+## 2026-12-27 05:37 · 211 · TA-10c Zwei ausbleibende Rückkehrfenster nach Minderbedarf
+
+- 320 Verläufe, alle Signale und zwölf Dateien geprüft.
+  Größte Abweichung im nachgerechneten Signal unter 4,9 × 10⁻¹⁵.
+- Bei dauerhaftem Anstieg fehlt die Reaktion im Modell 301.
+  Nach eintägigem Abfall fehlt die Rückkehr bis zum Ende
+  in den Modellen 303 und 305, obwohl beide zunächst reagieren.
+- Trotz 10 von 14 Punkten gegenüber TA-04 bleibt die Zahl der
+  modellierten Profiländerungen für beide Richtungen gleich.
+  Die Belastungsfälle laufen weiter.
