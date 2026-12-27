@@ -5,6 +5,8 @@ do {
     let arguments = Array(CommandLine.arguments.dropFirst())
     if arguments.first == "defer" {
         try TrioAdaptDeferralStudy.writeRun(arguments: Array(arguments.dropFirst()))
+    } else if arguments.first == "sensitivity" {
+        try TrioAdaptSensitivityStudy.writeRun(arguments: Array(arguments.dropFirst()))
     } else {
         try TrioAdaptStudy.writeRun(arguments: arguments)
     }

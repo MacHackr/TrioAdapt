@@ -3271,3 +3271,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Nächste Schritte sind die 768 Lern- und 384 Auswahlaufgaben.
   Ihre Berechnungen verwenden die alte Definition ohne Gewichte.
   Das neue Verfahren bleibt auf den virtuellen Prüfstand begrenzt.
+
+## 2026-12-27 06:39 · 235 · TA-01 Exakte Vorgeschichten für 16 Störungen und vier Prüfvarianten
+
+- Zwei geschlossene Befehle im Paket für die noch ungeöffneten
+  Referenzserien. Gemeinsame Historien nur bei vollständiger
+  Eingabegleichheit, eigene Welten und Ausgaben pro Fall.
+  Reine Programmtests auf allen 20 Zellen mit einfachem
+  zustandsbehaftetem Testregler über je 2.304 Zeitschritte.
+- Beide Swift-Tests und fünf Python-Tests bestanden. Expliziter
+  Quellabgleich der nominalen Referenzanbindung nach Einsetzen
+  der Nichtverwendung optionaler Variablen rekonstruiert den
+  historischen Stand von 40664087d vollständig.
+- Separate Prüf- und Veröffentlichungswege mit Belegen für
+  jede Gruppe. Die eigentliche Referenzprüfung der ersten zehn
+  Hauptverläufe folgt nach dem Releasebau. Diese Programmtests
+  zählen nicht zum Vergleich. Keine gesperrte Datenserie genutzt.
