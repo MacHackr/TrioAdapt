@@ -232,3 +232,27 @@ steigt die Zielzeit um 0,101 Punkte und die Zeit unter 70 fällt um
 Die 14 Bedingungen sind gegen die Kombination in 10 Fällen, gegen die
 konstante Stufe und die aktuelle Entscheidung in jeweils 9 Fällen
 nach Mittelwert erfüllt.
+
+### Hovorka 201–208
+
+[320 Läufe](validation-combined-constant-current-memory.csv) ·
+[Entscheidungen](validation-choices.csv) · [Tage](validation-days.csv) ·
+[Messprogramm](validation-manifest.json) ·
+[gepaarte Schätzungen](../Analysis/validation-memory-vs-combined.csv)
+
+Auf acht früheren Profilen derselben Modellfamilie wählt das
+Gedächtnis bei 106 von 1.440 Meldungen eine reduzierte Stufe. Bei
+dauerhaftem Abfall unter festem Profil beträgt die Sensordifferenz
+zur Kombination +1,049 Punkte im Ziel und −1,714 unter 70.
+Bei täglicher Prüfung sinkt die Zahl der Profileingriffe von sieben
+auf fünf. Der Vergleich mit der festen Stufe zeigt aber **mehr**
+gemessene Tiefs und Eingriffe bei sinkendem Bedarf unter täglicher
+Prüfung. Bei steigendem Bedarf liegt die Zielzeit unter der der
+Kombination. Die Eingriffszahl bleibt mit zwei gleich.
+
+Gegenüber der Kombination und der konstanten Stufe sind 11 von 14
+Bedingungen anhand der Mittelwerte, gegenüber der aktuellen
+Entscheidung 12 von 14 erfüllt. Bei einem 24-Stunden-Abfall unter
+festem Profil gibt es in keinem der acht Paare über sechs Tage eine
+Verschlechterung der drei Sensoranteile gegenüber der Kombination.
+Am Folgetag allein sind zwei solche Verschlechterungen zu sehen.

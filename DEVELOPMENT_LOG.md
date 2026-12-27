@@ -1639,3 +1639,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Abfall am Folgetag Verlust an Zielzeit und mehr Zeit unter 70,
   obwohl die sechs Tage günstiger aussehen. Keine Neuauswahl.
   Nächste Gruppe 201–208.
+
+## 2026-12-27 01:33 · 119 · TA‑07 · früherer Vergleichssatz 201–208
+
+- Die vier prädiktiven Arme und alle 80 vorausgehenden
+  Kombinationsverläufe bestätigt. 320 Läufe und 280 Tages- und
+  Gesamtgruppen. 106 von 1.440 Meldungen mit anderer Stufe.
+- Bei dauerhaftem Abfall unter fester Einstellung gegenüber der
+  Kombination −1,714 Punkte unter 70. Bei täglicher Prüfung 5
+  statt 7 Änderungen. Gegenüber konstanter Stufe ungünstiger.
+  Über den ganzen Impulsversuch lässt sich eine Verschlechterung
+  am Folgetag übersehen. Belastungsserie noch in Bearbeitung.
+- Getrennte Prüfung der neuen TA-02-Gruppenausführung für Profil
+  201 bestand auch im zweiten Zehnerblock. Noch keine Freigabe
+  bis zum Abschluss der sigmoidalen Direktkontrolle.
