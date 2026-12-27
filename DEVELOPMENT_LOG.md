@@ -2657,3 +2657,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   der zwei Termine von TA‑05 stimmen mit den bisherigen
   Datensätzen überein. Noch keine neuen Studienprofile geöffnet.
   Freischaltung der Kommandozeile nach erfolgreichem TA‑10b-Audit.
+
+## 2026-12-27 04:42 · 193 · TA‑12 · Reproduzierbare Gruppenberichte
+
+- Die Auswertung rekonstruiert aus dem Archiv alle Klassen
+  und prüft feste, tägliche und frühere zweitägige Endpunkte
+  gegen ihre Prüfsummen und Ganzzahlzähler. Der Vergleich mit
+  dynamischen Varianten bleibt eine gesonderte Ausführung.
+  Befehle und Feldbedeutungen in NECESSITY_RUN.md.
+- 244 Studientests bestanden. In einem konstanten Prüffall die
+  gesamte Struktur der beiden Startabweichungen mit 1.560
+  Einzelvergleichen und 585 Gruppenzeilen erprobt. Die
+  kombinierte Auswertung zählt weiterhin vier Profile.
+- Noch keine neuen Ergebnisse der Modellsuche. Als Nächstes
+  die laufende Verifikation von TA‑10b abschließen und den
+  gesicherten Quellstand für alle drei Studienprogramme nutzen.

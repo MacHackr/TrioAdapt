@@ -910,3 +910,15 @@ Die Referenz umfasst 80 Verläufe. Der neutrale Zusatzeingang
 ist nur für die acht prädiktiven Arme definiert. Mehrere
 Anfangsbedingungen desselben virtuellen Modells müssen in der
 Unsicherheitsrechnung zusammenbleiben.
+
+## TA‑12 · Erforderlichkeit im Modell
+
+[Fragestellung, Beweis und Grenzen](NECESSITY.md) ·
+[Ausführung und Datenschema](NECESSITY_RUN.md)
+
+Teil A grenzt die benötigten Änderungen aus den beobachteten
+Verläufen ein. Teil B bestimmt für prädiktive Verfahren eine
+retrospektive Untergrenze unter allen 32 Terminmengen. Das
+ursprüngliche Trio behält seine eigenen gesicherten Grenzen.
+Die Auswahl eines Plans anhand künftiger Ergebnisse bleibt
+außerhalb der App.
