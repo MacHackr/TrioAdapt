@@ -4775,3 +4775,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Originalmessungen und acht Tabellen für dieselben künstlichen Verläufe mit und ohne Störung geprüft. 80 komplette Referenzläufe. Bei dauerhafter Störung keine Annäherung binnen 24 Stunden in beiden Gruppen, obwohl beim Minderbedarf 7/8 interne Signale der Mahlzeitenregel reagiert haben.
 - Nach dem Ende des eintägigen Anstiegs 8 statt 4 Annäherungen binnen 24 Stunden, nach Ende des eintägigen Abfalls 7 statt 5. Durchschnittliche Abstände und Zeitanteile des jeweiligen ungestörten Vergleichs bleiben getrennt.
+
+## 2026-12-27 11:29 · 349 · TA‑14 · Verdeckter Zielkonflikt bei zusammengefassten Ergebnissen
+
+- Gegen tägliches Trio 19 statt 38 Änderungen beim Modell mit Gedächtnis und Aufschub. Im Mittel über fünf Situationen +0,239 Prozentpunkte Zielzeit und weniger Zeit in beiden niedrigen Bereichen.
+- Alle vier Bedarfswechsel einzeln verfehlen mindestens eine Anforderung. Beim dauerhaften Abfall entspricht der Verlust an Zielzeit über acht Paare einem einzigen Fünf-Minuten-Schritt. 17/40 mit weniger Änderungen, 8/40 erfüllen auch die zusätzlichen Verlaufsanforderungen.
+- 80 Paare gegen das vorab festgelegte Programm geprüft, zwölf Zusammenfassungen und 96 Profilzeilen erneut berechnet.

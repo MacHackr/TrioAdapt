@@ -1,0 +1,29 @@
+{
+  "binary_sha256": "df48d171028e482e56420ad98c72473291b3a247e96fbc346b3ab174b8012576",
+  "comparisons": 80,
+  "group": "coordination",
+  "inputs": {
+    "Research/Results/TA07/coordination-trio.csv": "09bbfe879e3e5edeacdc01fd580cee53b47f123f1f91fe1f6febdb284074eedf",
+    "Research/Results/TA12/Schedules/coordination.json": "c5979839531335f2b7471512b4d67313cba74e0dd0ecb19f2179bf4198ead125",
+    "Research/Results/TA14/Measurements/coordination.json": "2e1e310a94691b1ee543a7ecdb8677d1d5593ff4fc4046ddaa612a809c025c5b",
+    "Research/Results/TA14/Selection/choice.json": "90aa93df719686a98e0c5b601e480d0542a02c7762de2e7646241ad0eda0de88",
+    "Research/Results/TA14/Selection/verification.json": "b38aab342af0bfbee717e021943fb1ee558a9d1d679a653c31fd9fbd34b28a2e",
+    "Research/Study/DEFERRAL.md": "6835954598f9322af325df5df2938b684cfb7ae7a4b13e12291eb304da9a175f",
+    "Research/Study/DEFERRAL_EVALUATION.md": "517b8732e483a04c9987ad94c43a1dd22eb094508b0d8cf8d2372e6776ecfe79",
+    "Research/Study/deferral.py": "9cb86c2a33a10ed8518d399b5a320d43917f1f05f5723e0c14f5374a3c785e86",
+    "Research/Study/deferral_analysis.py": "1b49111dd0d5ccea68be6248228505c252a8c93c748580b0d5736032ae22a020",
+    "Research/Study/deferral_archive.py": "b3e7e95e5b1c3fb7843e1d6875343a0f57ac03d365a2b1353b064bbc9a07aff9",
+    "Research/Study/deferral_effects.py": "44b315a5b4322e83c103dede26c69d0d7ca5b5156015d11b0c618c4090edf8c1",
+    "Research/Study/deferral_fit.py": "c3b54c60dab3fee12e8887d70d5ab9bbf35cdd022f3621db8e6fd4e633132f04",
+    "Research/Study/deferral_verify.py": "de55e7fcd0442585aa49a04f33fc70e11ce44f93179b1c844089bb2eb69d9723"
+  },
+  "outputs": {
+    "coordination-trio-pairs.csv": "4a8ca3c665bd2b772f91b0d3433d8223810ab3b7400c559c453b1c57272a983b",
+    "coordination-trio-profiles.csv": "c6c21db5640d7dbedc716b8af7facb02d548f0dca457225ae71599a781ceb94c",
+    "coordination-trio-summary.csv": "4e546c13e972939c870898b317f80e16191c5211c8b2a3f516a557ceaf18f4b5"
+  },
+  "pairs": 80,
+  "profiles": 96,
+  "summaries": 12,
+  "trio": true
+}

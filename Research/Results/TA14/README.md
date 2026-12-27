@@ -365,3 +365,34 @@ Zielzeit im Modellplasma sinkt.
 [Paare](Analysis/primary-trio-pairs.csv) ·
 [Mittelwerte](Analysis/primary-trio-summary.csv) ·
 [Profile](Analysis/primary-trio-profiles.csv)
+
+## Gegen Trio auf 301–308 · Die Gesamtsicht verdeckt vier Fehlschläge
+
+Die Mahlzeitenregel mit möglichem Aufschub hat 19 statt 38
+Änderungen in 40 Versuchen. Über alle fünf Situationen gemittelt
+steigt die Zielzeit um 0,239 Prozentpunkte, die Zeiten unter 70
+und unter 54 sinken um 0,592 bzw. 0,161 Punkte. Diese zusammengefasste
+Sicht erfüllt die Mittelwertforderung. Die einzeln betrachteten
+Störungen verfehlen sie jedoch **alle vier**.
+
+| Je acht Fälle | Änderungen mit Aufschub / Trio | Δ TIR | Δ unter 70 | Δ unter 54 |
+|---|---:|---:|---:|---:|
+| Dauerhafter Anstieg | 3 / 7 | +0,825 | +0,043 | 0 |
+| Dauerhafter Abfall | 8 / 12 | −0,007 | −1,432 | −0,441 |
+| Eintägiger Anstieg | 1 / 6 | −0,029 | −0,470 | −0,029 |
+| Eintägiger Abfall | 5 / 7 | −0,014 | −0,760 | −0,304 |
+| Stabil | 2 / 6 | +0,420 | −0,340 | −0,029 |
+
+Nur die stabile Situation erfüllt alle Anforderungen im Mittel.
+Beim dauerhaften Abfall entspricht der kleine Zielzeitverlust
+insgesamt einem einzigen Fünf-Minuten-Schritt. Für das Urteil
+zählen die exakten Zähler. In 17 von 40 Einzelfällen sinkt die
+Änderungszahl, acht von ihnen erfüllen die übrigen Anforderungen.
+In 22 von 40 Fällen verschlechtert sich wenigstens eine
+Verlaufsgröße. Bei der Kombination ohne Mahlzeitengedächtnis
+bleiben 26 Änderungen und ein mittlerer Verlust von 0,00145
+Prozentpunkten Zielzeit. Das Resultat bleibt explorativ.
+
+[Paare](Analysis/coordination-trio-pairs.csv) ·
+[Mittelwerte](Analysis/coordination-trio-summary.csv) ·
+[Profile](Analysis/coordination-trio-profiles.csv)
