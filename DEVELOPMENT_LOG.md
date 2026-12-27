@@ -6140,3 +6140,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Gesamtprüfung umfasst nun den Vergleich zum unveränderten Lernen, zu Trio und zur gleichzeitigen Wiederherstellung bei konstantem Bedarf. Gemeinsame Zeitachse und vollständige Gruppe für jedes Fenster. Die Bewertung trennt nicht verschlechterte Sensorzeiten, Modellzeiten und Rettungen von der reinen Faktorannäherung.
 - Die 144 Kontrollrechnungen sind vollständig bytegleich zu ihren ursprünglich archivierten Lernläufen. Alle Gegenproben haben die identische Vorgeschichte. 24 Tests zum Wiederaufbau, zur Auswertung und zur Einbindung in die Gesamtprüfung erfolgreich. Die gespeicherten Tabellen werden zusätzlich ohne lokale Rechendateien geprüft.
+
+## 2026-12-27 23:15 · 611 · TA‑28 · Ein Teil der fehlenden Zielzeit kehrt zurück
+
+- Die Gegenprobe einschließlich des konstanten Verlaufs zweimal geprüft. 144 Fälle mit je drei Verläufen, 768 gepaarte Unterschiede. Nach kurzem Rückgang bringt die einmalige Rücknahme des Schätzers am Folgetag in der Hauptgruppe 33,59 Zielminuten gegenüber dem normalen Lernen zurück. Gegenüber Trio fehlen weiter 20 Minuten. Im Beispiel 009/4104 fehlen weiter 210 von 235 Minuten.
+- Der Preis gegenüber normalem Lernen ist im Mittel 1,56 Minuten mehr unter 70 mg/dl, im zweiten Modell 7,19 Minuten und drei zusätzliche simulierte Rettungen in der Gruppe. Nach einem Anstieg unterscheiden sich die Vorzeichen der Zielzeitänderung. Die Gegenprobe kennt den Rückkehrzeitpunkt und ist kein Vorschlag für den Betrieb. 1.705 lokale Verweise geprüft.

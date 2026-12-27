@@ -608,3 +608,7 @@ If access fails, preserve the commit locally and report the failure.
   interval before the diagnostic event byte-identical to the archived
   reference for the first learned method. Keep the constant-control
   intervention, fixed profiles, both model families and every seed.
+- Verify `python3 Research/Study/return_report.py all`. Rebuilding
+  the isolated diagnostic executable additionally requires the original
+  Git objects and portable Swift module. See `RETURN_STATE.md` before
+  changing the replay or projection format.

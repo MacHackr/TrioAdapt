@@ -1,0 +1,17 @@
+plan,scenario,days,versus,n,sensor,plasma,rescue,all_ok,all_equal,better
+transfer,pulseDown,1,adjusted,16,11,12,13,11,2,9
+transfer,pulseDown,1,control,16,12,12,13,12,2,10
+transfer,pulseDown,1,trio,16,9,9,13,9,5,4
+transfer,pulseDown,5,adjusted,16,11,12,13,11,2,9
+transfer,pulseDown,5,control,16,12,12,13,12,2,10
+transfer,pulseDown,5,trio,16,2,4,11,2,1,1
+transfer,pulseUp,1,adjusted,16,13,12,16,12,6,6
+transfer,pulseUp,1,control,16,13,15,16,13,6,7
+transfer,pulseUp,1,trio,16,9,7,13,7,6,1
+transfer,pulseUp,5,adjusted,16,14,12,16,12,5,7
+transfer,pulseUp,5,control,16,14,12,16,12,5,7
+transfer,pulseUp,5,trio,16,1,4,11,1,1,0
+transfer,stable,1,control,16,15,12,16,12,6,6
+transfer,stable,1,trio,16,9,9,13,8,8,0
+transfer,stable,5,control,16,13,13,16,12,6,6
+transfer,stable,5,trio,16,1,4,11,1,1,0

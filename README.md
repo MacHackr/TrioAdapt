@@ -112,8 +112,12 @@ Tagesregel. Er misst keinen Aufwand im Alltag.
 **Bei nur einem Tag Mehrbedarf** führte der lernende Regler über
 sechs Tage zu sieben statt vier Änderungen. **Am Tag nach einem
 eintägigen Minderbedarf** betrug der Verlust an Zielzeit bei festem
-Profil 3,722 Prozentpunkte. Ein schnell reagierender Faktor allein
-reicht als Erfolgsmaß nicht aus.
+Profil 3,722 Prozentpunkte. Eine [diagnostische Rechnung mit Kenntnis
+des Störungsendes](Research/Results/TA28/README.md) gab dem Schätzer
+einmalig seinen früheren Zustand zurück. Dadurch sank der mittlere
+Verlust von 53,6 auf 20 Zielminuten. Gegenüber dem unveränderten
+Lernverfahren stieg die niedrige Zeit um 1,6 Minuten, im zweiten Modell
+um 7,2 Minuten. Die App hat kein solches Vorwissen.
 
 ## Einstieg
 

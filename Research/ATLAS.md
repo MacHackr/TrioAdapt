@@ -92,6 +92,7 @@ wiederverwendete Verläufe werden nicht zusammengezählt.
 | TA‑25c | [Abweichende Rückkopplung neu simulieren](Study/RULE_COMPLETION.md) | [Vollständige Tagesregeln in der Hauptgruppe](Results/TA25c/README.md) |
 | TA‑26 | [Eine Wahl je Profil](Study/PROFILE_ASSIGNMENT.md) | [Vollständige Aufzählung und Wahl ohne den Prüfstart](Results/TA26/README.md) |
 | TA‑27 | [Erster Treffer und späterer Rückfall](Study/SIGNAL_PERSISTENCE.md) | [Halten in beiden Richtungen und Rückkehr nach Impulsen](Results/TA27/README.md) |
+| TA‑28 | [Schätzer am bekannten Ende zurücksetzen](Study/RETURN_STATE.md) | [Welcher Verlust trotz Kenntnis des Endes bleibt](Results/TA28/README.md) |
 
 ## Wie schnell ist die Anpassung?
 
@@ -166,7 +167,7 @@ Tiefs oder zusätzliche simulierte Rettungen nicht aus.
 
 ## Welche Annahme lohnt sich als Nächstes?
 
-**Vorschlag für eine weitere, getrennte Modellstudie.** Der wichtigste
+**Vom Vorschlag zur Gegenprobe.** Der wichtigste
 offene Fall ist die Zeit unmittelbar nach dem Ende eines kurzen
 Minderbedarfs. Schon in der Hauptgruppe fehlen am Folgetag bei festem
 Profil im Mittel [3,722 Prozentpunkte Zielzeit](Results/Analysis/README.md).
@@ -182,13 +183,13 @@ Sie begründen keine Änderung an einer Therapie.
 | Prognosegüte und Regelwirkung | Bei 42 von 86 verbesserten Prognosen verschlechterte sich im getrennten Regelkreis mindestens eine der drei Sensorzeiten gegenüber den festen Prognosegrenzen. [TA‑22](Results/TA22/README.md) | Den neuen Schätzer zuerst auf identischen Beobachtungen mit festen Grenzen vergleichen. Danach dieselben Varianten mit eigener Rückkopplung, auch ohne Nachlernen, über alle Tage prüfen. |
 | Vermiedener Termin und vermiedene Arbeit | Bei 277 simulierten Auslassungen blieben nach Prüfung des Folgetags 46 günstige, 56 neutrale und 175 ungünstige Verläufe. [TA‑14](Results/TA14/README.md) | Für beide Regler dieselbe Terminregel anwenden. Termine, Änderungen, spätere Ersatztermine und Auswirkungen auf Glukose und Rettungen getrennt zählen. |
 
-Der zweite Test hätte Vorrang. Verschwindet der Verlust selbst mit
-Kenntnis des Endes kaum, erklärt eine zu lange angenommene Fortdauer
-das Problem nur unzureichend. Dann sind die bereits vor dem Ende
-getroffenen Entscheidungen der nächste Untersuchungsgegenstand.
-Verbessert sich die Zeit deutlich, wäre eine Schätzung des Endes aus
-den bis dahin verfügbaren Beobachtungen einen neuen Versuch wert.
-Die Gegenprobe selbst liefert keine umsetzbare Regel.
+Den zweiten Test haben wir in [TA‑28](Results/TA28/README.md)
+durchgeführt. In der Hauptgruppe sinkt der mittlere Verlust nach
+Minderbedarf von 53,59 auf 20 Zielminuten. Im Beispiel 009/4104
+bleiben 210 von 235 Minuten Verlust. Zudem nimmt in beiden Familien
+die niedrige Zeit gegenüber dem unveränderten Lernverfahren zu.
+Für weitere Versuche ist damit auch der Verlauf vor Störungsende
+relevant. Die Gegenprobe selbst liefert keine umsetzbare Regel.
 
 Für eine spätere Bestätigung neue Profile, Startwerte und bisher
 unbekannte Störungsdauern reservieren. Hypothese, Auswertung und
