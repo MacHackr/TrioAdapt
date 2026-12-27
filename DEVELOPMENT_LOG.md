@@ -3245,3 +3245,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   beginnen. Zwei zusätzliche Gegenproben mit separatem
   Einzelprogramm folgen nach der ersten Gruppe und vor dem
   Abschluss. Die beiden Startbedingungen bleiben verbunden.
+
+## 2026-12-27 06:30 · 233 · TA-01 Unabhängige Einzelfälle mit dem historischen Programm
+
+- Geschlossener Einzelprüfer für 16 Störungen und vier
+  Prüfungskombinationen sowie die drei festgelegten späteren
+  Stichproben. Eigene Rohdatenordner und getrennte Manifeste.
+- Alle 256 bzw. 64 Eingaben mit den zwei früheren Armen
+  abgeglichen. Gruppengröße und Erreichbarkeit der späten
+  Stichproben geprüft. Der vorzeitige Spätaufruf wurde abgelehnt.
+- Frühkontrollen mit der historischen Binärdatei gestartet.
+  Die vollständigen Referenzserien sind noch gesperrt. Die
+  TA-11-Messung 401/9301 läuft nach beiden Kontrollgruppen.
