@@ -4863,3 +4863,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden Varianten verwenden je eine eigene unveränderte Grundplanung, denselben Verzögerungsspeicher für bereits eingegangene Quittungen und dieselben Suchgrenzen. Schutz, Wartezustand, fehlende oder ausgesetzte Aktion, zu kurze Vorgeschichte und ungeordnete Grenzen bleiben unangetastet. Unstetige Studienuhr oder fehlende Quittung brechen den Versuch ab.
 - Vier Swift-Prüfungen typgeprüft. Ein optimierter separater Test mit vorgeschriebenen Sinusfolgen, Unterbrechungen und Profilwechseln verglich 46.080 Entscheidungen mit einem separat laufenden Grundregler bei denselben Eingängen. Alle Zustände, Faktoren und Unsicherheiten blieben unverändert, alle 21.656 veränderten virtuellen Vorschläge innerhalb der vorab festgelegten Grenzen. Keine Prüfung von Wirksamkeit oder realer Hardware.
+
+## 2026-12-27 12:05 · 366 · TA‑22 · Versuchsversion für sechs vorab definierte Fallreihen
+
+- Die Swift-Studie erzeugt aus derselben virtuellen Welt drei voneinander getrennte Verläufe. Das neue Kommando trio-bands lässt nur den technischen Pilot, die neuen Folgegruppen 14101 bis 14108 sowie die früheren Haupt-, Übertragungs- und Störversuche zu. Das historische Exportformat bleibt unverändert.
+- Die iPhone-Rechenschicht akzeptiert genau 736 frühere Fälle für den paarigen Vergleich. Die Studienversion enthält zusätzlich die ursprüngliche virtuelle Rasterposition für die unabhängige Gegenrechnung. In der App gibt es diesen Prüfvektor nicht. Programm, Versuche und zwei neue Testfunktionen gegen das bestehende Modul typgeprüft. Nächster Schritt ist der isolierte Release-Build aus diesem Git-Stand.

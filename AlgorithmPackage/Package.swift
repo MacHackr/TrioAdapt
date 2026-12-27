@@ -57,7 +57,8 @@ let package = Package(
     products: [
         .library(name: "Trio", targets: ["Trio"]),
         .executable(name: "trio-study", targets: ["TrioStudy"]),
-        .executable(name: "trio-pool", targets: ["TrioPooling"])
+        .executable(name: "trio-pool", targets: ["TrioPooling"]),
+        .executable(name: "trio-bands", targets: ["TrioBands"])
     ],
     targets: [
         .target(
@@ -85,6 +86,11 @@ let package = Package(
             name: "TrioPooling",
             dependencies: ["Trio"],
             path: "Pooling"
+        ),
+        .executableTarget(
+            name: "TrioBands",
+            dependencies: ["Trio"],
+            path: "Bands"
         ),
         // Same upstream scenario builders in an independent differential test target.
         .testTarget(
