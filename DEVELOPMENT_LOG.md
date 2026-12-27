@@ -5473,3 +5473,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Architekturbeschreibung verknüpft die zwei unabhängigen Rückkopplungen mit dem Originaladapter, den verzögerten Wirkungen, dem zeitgleichen Vortagsvergleich und der wiederholten Suche. Sie benennt ausdrücklich die mit der Lernkontrolle eingefrorene Unsicherheit und die unterschiedlichen Rollen der späteren Varianten.
 - Aussagen gegen Trial, BenchSignals, Reference, DelayModel, NeedEstimator, DailyEstimate und PredictiveController geprüft. Die nachträgliche Auswertung und die Grenze der Gerätesignale sind getrennt. 1.336 interne Verweise in 117 Markdown-Dateien bestanden die Dokumentationsprüfung. Der TA‑25b-Hauptvergleich ist in der kleineren Python-Umgebung reproduziert.
+
+## 2026-12-27 17:03 · 482 · Dritte vollständige Vergleichsgruppe mit seltenerer Prüfung
+
+- Die unveränderte Berechnung von Trio v1.1.0 liegt für TA‑05 bei 15 von 40. Profil 203 ergänzt die fünf vorgegebenen Ereignisse und das überprüfte App-Paket. SHA-256 der Teiltabelle `0f03917dd01868649ce1bccf5cebf5d09a1eb3924cc86972ec40ab3350b224cc`. Die erste App-Prüfung begann vor dem Schreiben der Teiltabelle, lehnte den noch fehlenden Eintrag ab und bestand nach dem vollständigen Schreiben für alle drei Profile.
+- In den sauberen Python-Umgebungen bestanden im Forschungspaket 517 Studientests und der bytegenaue Generatorabgleich mit simglucose 0.2.11. Die kleinere Prüfumgebung reproduzierte am Git-Archiv 10146cc08 sämtliche 22.049 Kennzahlen der 39 bis dahin vollständigen Paarberichte. Am Archiv 14e271909 blieben 73 Originalquellen identisch, 175 native und 90 Testdateien bestanden die Syntaxprüfung mit swiftc. Kein Apple-Build.
