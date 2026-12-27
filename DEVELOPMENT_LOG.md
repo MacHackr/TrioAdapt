@@ -1604,3 +1604,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   bereits verwendeten Gruppen ist explorativ. Kein automatischer
   menschlicher Kontakt oder Zugriff auf Geräte. Zuerst Erzeugung
   und Prüfung der Entwicklungsfälle, dann Festschreibung.
+
+## 2026-12-27 01:24 · 116 · TA‑07 · eingeschränkte Übertragbarkeit auf simglucose
+
+- Die vier prädiktiven Arme sind für 003–010 mit 1.280 Verläufen
+  vollständig. Alle 320 alten Kombinationsläufe stimmen bis zur
+  SHA-256 der Rohdaten überein. Drei gepaarte Analysen gesichert.
+- Bei sinkendem Bedarf mit täglichen Prüfungen −0,288 Punkte TIR
+  und sechs statt vier Änderungen gegenüber der Kombination.
+  Die Sensorzeit unter 70 sinkt minimal, die Zeit im Plasma steigt.
+  Daher keine Übertragung des Vorteils aus der Gruppe 301–308.
+  Weitere Modellgruppen und unveränderte Trio-Läufe in Arbeit.

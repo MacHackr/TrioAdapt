@@ -151,3 +151,29 @@ nach einem Tagesimpuls ist die Bewertung der Folgetage nötig.
 [Messwerte](coordination-combined-constant-current-memory.csv) ·
 [Entscheidungen](coordination-choices.csv) ·
 [Gebundene Prüfquellen](coordination-manifest.json)
+
+## Explorative Übertragung
+
+### simglucose 003–010
+
+[1.280 Läufe](primary-combined-constant-current-memory.csv) ·
+[aktive Entscheidungen](primary-choices.csv) ·
+[Programm und Integrität](primary-manifest.json)
+
+Nur 124 von 5.760 Meldungen während der Auswertung haben beim
+Mahlzeitengedächtnis eine reduzierte Stufe. Die vier Startwerte pro
+Profil bleiben bei den Intervallen zusammen. Es gibt acht Profile.
+
+Gegenüber der [Kombination](../Analysis/primary-memory-vs-combined.csv)
+bleiben bei steigendem Bedarf die Zeitanteile und Änderungen gleich.
+Bei dauerhaft fallendem Bedarf sinkt die Sensorzeit unter 70 bei festem
+Profil um 0,071 Punkte. Gleichzeitig fällt die Zielzeit um 0,219 Punkte.
+Bei täglicher Prüfung fällt die Zielzeit um 0,288 Punkte
+(Intervall −0,519 bis −0,083), es gibt **sechs statt vier**
+Profiländerungen in 32 Versuchen. Trotz 0,007 Punkten weniger gemessener
+Zeit unter 70 steigt die entsprechende Zeit im Plasma um 0,009 Punkte.
+
+Der Vorteil aus 301–308 bei sinkendem Bedarf ist somit nicht allgemein
+übertragbar. Von 14 Mittelwertbedingungen gelten 10 gegenüber der
+Kombination, 7 gegenüber der [festen Stufe](../Analysis/primary-memory-vs-constant.json)
+und 6 gegenüber der [Entscheidung ohne Gedächtnis](../Analysis/primary-memory-vs-current.json).
