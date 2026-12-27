@@ -4320,3 +4320,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Rasterkombinationen. Identität, Isolation und 14 Hilfstests
   bestanden. Geänderte SwiftUI- und Rendertestdateien geparst,
   unter Linux kein iOS-SDK. Zusätzliche Typprüfung läuft.
+
+## 2026-12-27 10:02 · 310 · TA‑01 zweite vollständige Gruppe für veränderte Prüfkriterien
+
+- Die vier historischen Kontrollen sind bytegenau bestätigt.
+  16 von 64 Fällen mit beiden Tagesregeln einschließlich 004/6102
+  sichern. SHA-256 der Zwischentabelle
+  e7eab36f780c23dec08fc23acd8991dac3b1be61be3b820a1c75bdb58c3a9459.
+  Weiterhin keine Auswertung der Teilgruppe.
+- Zur Geräteansicht aus Stand 309 wurden 169 gemeinsame Quellen
+  und 58 portable Tests auch ohne Paketflag typgeprüft. Kein
+  Apple-SDK. Für die App entsteht jetzt ein Gruppenvergleich,
+  der nur vollständige Referenzgruppen ausgeben darf.
