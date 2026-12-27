@@ -150,3 +150,94 @@ Für acht abgeleitete Größen liegt das Maximum bei 6,47 × 10⁻¹⁵.
 Die vierte Kontrolle verändert gedanklich die Profile und
 Messausfälle in der Schätzung. Das ist eine Funktionsprüfung
 ohne neue Glukoseverläufe.
+
+## Neue Startwerte für den passiven Test
+
+[384 Geschichten](Training/test-sources.csv) auf den bereits
+bekannten sechs Entwicklungsprofilen mit den Startwerten 10512–10575.
+Von 73.344 Stunden waren 73.294 auswertbar. Die 50 übrigen zählen
+mit der jeweiligen Vorhersage ohne neue Beobachtung. Die größte
+absolute Abweichung im [zweiten Swift-Abgleich](Tracking/test-parity.json)
+lag unter 7,2 × 10⁻¹⁵. Der [vollständige Bericht](Tracking/test-tracking.csv)
+enthält die beiden Modellfamilien getrennt. Der [Einzelfall](Tracking/test-cases.csv)
+bleibt die Einheit der jeweiligen Zusammenfassung.
+
+**Das gemeinsame Modell hat den kleinsten mittleren Fehler der
+Bedarfsänderung. Es erkennt weniger erste Wechsel als der Filter
+ohne Kurzzeitzustände.** Der reine Stundenschätzer reagiert häufig
+früher, reagiert aber auch in 24 von 48 stabilen Geschichten.
+Das gemeinsame Modell tut dies in 8 von 48. Ein kleinerer Fehler
+bedeutet damit weder eine schnellere Reaktion noch zwangsläufig
+ein besseres Glukoseergebnis.
+
+| Modell | Schätzer | RPS ↓ | MAE des Wechsels ↓ | MAE insgesamt ↓ | erste Treffer (bis 24 h) | Median h bei Treffern | Fehlreaktion stabil |
+|---|---|---:|---:|---:|---:|---:|---:|
+| simglucose | gemeinsam | 0,06873 | 0,08247 | 0,08973 | 71/96 (43) | 19,1 | 6/16 |
+| | ohne kurze Zustände | 0,07458 | 0,08799 | 0,09041 | 73/96 (46) | 18,8 | 6/16 |
+| | ohne Anfangsabweichung | 0,08544 | 0,09470 | 0,08969 | 72/96 (46) | 18,3 | 6/16 |
+| | letzte Stunde | 0,08987 | 0,10545 | 0,10670 | 72/96 (52) | 14,7 | 11/16 |
+| | früherer Reglerausgang | 0,13234 | 0,11490 | 0,13489 | 35/96 (27) | 15,5 | 8/16 |
+| Hovorka | gemeinsam | 0,05114 | 0,06472 | 0,07811 | 151/192 (101) | 19,8 | 2/32 |
+| | ohne kurze Zustände | 0,05781 | 0,07179 | 0,07995 | 156/192 (109) | 17,7 | 6/32 |
+| | ohne Anfangsabweichung | 0,07880 | 0,08613 | 0,07910 | 150/192 (98) | 18,4 | 7/32 |
+| | letzte Stunde | 0,08180 | 0,09683 | 0,09371 | 157/192 (121) | 13,4 | 13/32 |
+| | früherer Reglerausgang | 0,11669 | 0,10095 | 0,12286 | 81/192 (59) | 15,9 | 9/32 |
+
+RPS bewertet den Fehler der kumulierten Klassenverteilung,
+MAE den mittleren absoluten Abstand in logarithmischen Einheiten.
+Der Gesamtfehler schließt eine von Beginn an falsche
+Profileinstellung mit ein. Der mittlere gerichtete Fehler des
+gemeinsamen Modells für den Wechsel beträgt −0,0230 und −0,0031.
+Der unveränderte Neutralwert allein hätte einen MAE des Wechsels
+von 0,10803 und 0,10199. Der Ausgang der vier früheren
+Erzeugungsverfahren ist teils absichtlich konstant oder begrenzt.
+Auf Verläufen mit der tatsächlichen Schätzung aus TA‑04 bleiben
+bei gemeinsamer Mahlzeitenvorgabe 19 zu 11 Treffer auf 24
+und 35 zu 27 auf 48. Mit Mahlzeitengedächtnis sind es 19 zu 11
+und 39 zu 31. Das sind Vergleiche der Signale **auf derselben
+Geschichte**, kein Vergleich mit dem ursprünglichen Trio.
+
+### Richtung und Dauer
+
+Eine Reaktion erfordert fünf von sechs Stunden oberhalb der
+halben Änderung in der richtigen Richtung. Die [Definition](../../Study/REGIME_TRACKING.md)
+berücksichtigt den Start auch außerhalb ganzer Stunden.
+
+- Aufwärts erfasste der gemeinsame Filter 33/53 und 78/97,
+  abwärts 38/43 und 73/95. Bei einem dauerhaften Sprung waren
+  es 15/16 und 32/32 mit Median 18,5 bzw. 21,0 Stunden. Ein
+  allmählicher Wechsel benötigte unter den Treffern 46,0 bzw.
+  33,0 Stunden. Die zweite Änderung nach Umkehr oder weiterer
+  Stufe traf der Filter in 30/32 bzw. 57/64 Fällen.
+- Bei einzelnen Pulsen erfüllten 8/16 und 14/32 zuerst das
+  Reaktionskriterium. Alle davon erreichten danach wieder die
+  Ausgangsnähe. Bei getrennten Pulsen gelang das nur in 3/6
+  und 7/14 Fällen vor der nächsten Störung. Die reine Zahl
+  der Rückkehrtreffer wäre irreführend. Selbst die konstante
+  Schätzung erreicht 32/32 und 64/64 ohne einen einzigen
+  ursprünglichen Treffer.
+
+### Wie oft täuscht sich ein scheinbar sicheres Modell?
+
+Bei mindestens 80 % Masse für eine Änderungsrichtung lagen
+687 von 5.018 und 628 von 10.650 Stunden falsch. Davon war die
+Richtung tatsächlich entgegengesetzt in 196 und 173 Stunden,
+der tatsächliche Wechsel null in 491 und 455 Stunden. Die
+zentralen 90%-Klassenbereiche deckten 22.619/24.448 und
+47.011/48.896 Stunden ab. Beides sind zeitlich abhängige Werte.
+
+| Signal | simglucose falsch / bestimmt | Hovorka falsch / bestimmt |
+|---|---:|---:|
+| regulär | 91/972 | 41/1.870 |
+| Drift | 231/1.131 | 159/1.791 |
+| lückenhafte Meldungen | 250/1.080 | 106/1.985 |
+| Druckartefakt | 70/1.064 | 233/1.826 |
+| periodische Lücke | 10/367 | 69/1.637 |
+| verstreute Ausfälle | 35/404 | 20/1.541 |
+
+Alle vier stabilen simglucose-Verläufe mit lückenhaften
+Mahlzeitenmeldungen lösten eine Fehlreaktion aus. Die kleinen
+Untergruppen unterscheiden sich auch in den eingestreuten
+Veränderungen. Ein ursächlicher Effekt einzelner Störungen
+lässt sich daraus nicht ableiten. Die Unsicherheit bleibt
+eine Eigenschaft des synthetischen Modells.

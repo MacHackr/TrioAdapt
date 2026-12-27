@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "cell_count": 4767360,
+      "estimates": 586752,
+      "hours": 73344,
+      "input_sha256": "efe27398cf4263b51403ee00163cccd29deae48a477070d5cfe55ed2419cf40e",
+      "largest_cell_error": 1.8318679906315083e-15,
+      "largest_summary_error": 4.614364446098307e-15,
+      "method": "joint"
+    },
+    {
+      "cell_count": 4767360,
+      "estimates": 586752,
+      "hours": 73344,
+      "input_sha256": "efe27398cf4263b51403ee00163cccd29deae48a477070d5cfe55ed2419cf40e",
+      "largest_cell_error": 1.5543122344752192e-15,
+      "largest_summary_error": 3.12944115066216e-15,
+      "method": "long"
+    },
+    {
+      "cell_count": 4767360,
+      "estimates": 586752,
+      "hours": 73344,
+      "input_sha256": "efe27398cf4263b51403ee00163cccd29deae48a477070d5cfe55ed2419cf40e",
+      "largest_cell_error": 1.1102230246251565e-15,
+      "largest_summary_error": 2.3939183968479938e-15,
+      "method": "zero"
+    },
+    {
+      "cell_count": 4767360,
+      "estimates": 586752,
+      "hours": 73344,
+      "input_sha256": "c9b88b97b693b27056148b6af0f9c00d51996896cc5956d1f9a2730bb7af4be4",
+      "largest_cell_error": 1.5543122344752192e-15,
+      "largest_summary_error": 7.174816296640074e-15,
+      "method": "joint-edits-missing"
+    }
+  ],
+  "group": "test",
+  "inputs": {
+    "RegimePosterior.swift": "07ff4f386a243aec6503d1d87647130df406de1672d8350d358915a0728e7a82",
+    "RegimeSelection.swift": "238303b3f653df12de16d2e51f2b4f8e100d340e98f8d2df07ba2b4f08ee56e9",
+    "RegimeStateParity.swift": "3068107daa32ffeff065722af03c09f439f5633955be17684a24650cb9231074",
+    "parameters.json": "a164a1fadb41f4eaad48c5845eb56b74778bd673f7e8f2fec9c40b6cfbc0a33f",
+    "regime_state_parity.py": "38069b16e747c7e5b68332d7651873af53e609b71a72877ece0e772093a3245c",
+    "test-manifest.json": "b2a29b13b9d489cd144a5d921d3f2e0282340eb3d9f0b64f6cf7690e8a058eaf"
+  },
+  "tolerance": 1e-09
+}

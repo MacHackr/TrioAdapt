@@ -1,0 +1,10 @@
+{
+  "checks": {
+    "calibration": "0b62da8c59d56162dc9e0364a54130f08cb65fe609a8cfc98157e4a951088133",
+    "test": "647aaf1f6a0dd4649d03a36801996d01e4f7e85d356b40f04b8398a4c2a9c4ef"
+  },
+  "parameters": 31,
+  "per_history_sha256": "3aa9eff6c11b086dd8d291c0d3becbc937ed62e7c40391e177233b777ce3db1d",
+  "source_sha256": "290c2b4ef095f053a52e28935d63a7fa2442117ab9637e7e90d26f6682a548f8",
+  "summary_sha256": "8264583cda59a93149cb830231b327a045adf529c41341a751ef3da795aa54f6"
+}

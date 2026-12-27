@@ -2236,3 +2236,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Abgleich ist `1c86b5af419c6266502c86a02e837329d00051acdadd46ffd0e108e77d8668b1`.
   Unabhängige Nachrechnung einzelner Schritte und Wahl des Reglers
   stehen noch aus.
+
+## 2026-12-27 03:25 · 164 · TA‑10a · Getrennte Prüfung der 384 neuen Verläufe
+
+- Modell 31 nach der Wahl ohne Nachjustierung auf 10512–10575
+  ausgewertet. Für die vier Swift-Abgleiche über je 4.767.360
+  Zustandsgewichte liegen die Abweichungen aller Ausgänge unter
+  7,2 × 10⁻¹⁵. Die 50 nicht hinreichend gestützten Stunden
+  blieben mit ihren Vorhersagen in der Auswertung.
+- 71/96 und 151/192 erste Reaktionen, davon 43 und 101 binnen
+  24 Stunden. Geringster Verteilungsfehler der verglichenen
+  Schätzer, weniger Erkennungen als ohne kurze Zustände.
+  6/16 und 2/32 Fehlreaktionen bei stabilem Bedarf. Alle Fälle
+  mit gestörten Meldungen oder Signalfehlern mitgeführt.
+- Die geschlossene Versuchsreihe auf anderen Startwerten
+  mit der Fassung `d9e63abd8` ist nach 296 technischen Versuchen
+  und einem Probelauf mit 32 vollständigen Kurven angelaufen.
+  Der Vergleich passiver Signale ist kein Glukoseergebnis.
