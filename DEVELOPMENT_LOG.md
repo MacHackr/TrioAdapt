@@ -3193,3 +3193,25 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Reproduktion aus dem Repository und erneute Rohdatenprüfung
   gestartet. Der Abgleich mit den getrennten Originalreferenzen
   erfolgt nach deren jeweiligem Abschluss.
+
+## 2026-12-27 06:27 · 230 · TA-14 Vorausschauende Terminwahl im virtuellen Regelkreis
+
+- In Swift geteilter Entscheidungsbaustein für 286 bereits
+  vorliegende Messfelder und die erste zulässige Gelegenheit.
+  Ganzzahlige Merkmale, Fortschrittsanzeige, Abbruch und
+  Rückkopplung mit TA-01, TA-04 und TA-07 im bestehenden Simulator.
+  Keine Geräteverbindung und keine reale Benachrichtigung.
+- Nur im Paket zugängliche geschlossene Aufgabenliste und
+  Studienexport. Der bisherige Export bleibt unverändert.
+  Die Gewichtsdefinition ist noch leer. Der neue Programmeinstieg
+  öffnet weder die reservierte Testserie noch die Wiederholungen.
+- Erste Prüfung erkannte bei abweichender Startskala einen falschen
+  Vergleich der relativen Tagesänderung mit der absoluten Skala.
+  Die Kontrollrechnung verwendet jetzt das zugehörige Ausgangsprofil.
+  Alle fünf geteilten Swift-Tests einschließlich vollem Rücklauf
+  bei 0,85 und 1 bestanden. Drei reine Pakettests ins eigene
+  Prüfziel verschoben und gestartet. Der erste bedingte Einbau
+  in die geteilten Tests hatte diese drei Tests nicht ausgeführt.
+- TA-12-Nachweis mit 896 Verläufen zusätzlich aus dem Repository
+  bestätigt. Neuerlicher vollständiger Rohvergleich noch in Arbeit.
+  Nächster Schritt ist die unabhängige Prüfung der TA-14-Paare.
