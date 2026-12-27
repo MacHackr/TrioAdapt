@@ -24,7 +24,7 @@ import Testing
         )
     }
 
-    @Test("Equal current inputs cannot merge previously separated histories")  func histories() throws {
+    @Test("Equal current inputs cannot merge previously separated histories") func histories() throws {
         for order in [[0, 1, 2], [2, 1, 0], [1, 0, 2]] {
             let pool = try TA.PrefixPool(Control(), width: 3)
             var worlds = order.map { _ in pool.cursor() }
@@ -40,7 +40,7 @@ import Testing
         }
     }
 
-    @Test("Each field in an observation and missing data can split a prefix")  func input() throws {
+    @Test("Each field in an observation and missing data can split a prefix") func input() throws {
         let pool = try TA.PrefixPool(Control(), width: 10)
         var cursors = (0 ..< 10).map { _ in pool.cursor() }
         for i in cursors.indices {
@@ -50,7 +50,7 @@ import Testing
         #expect(classes == [0, 1, 2, 3, 4, 5, 6, 7, 8, 0])
     }
 
-    @Test("Premature, missing and repeated cursors cannot advance the group")  func incomplete() throws {
+    @Test("Premature, missing and repeated cursors cannot advance the group") func incomplete() throws {
         typealias Pool = TA.PrefixPool<Control>
         #expect(throws: Pool.Failure.self) { try Pool(Control(), width: 0) }
         let pool = try Pool(Control(), width: 2)
@@ -65,7 +65,7 @@ import Testing
         #expect(throws: Pool.Failure.self) { try late.decide(sample(120)) }
     }
 
-    @Test("Ten separate model worlds agree with ordinary step-by-step simulation")  func independent() throws {
+    @Test("Ten separate model worlds agree with ordinary step-by-step simulation") func independent() throws {
         let worlds = TA.ReferenceBatch.cells.map { scenario, policy in
             TA.Trial(subject: TA.VirtualAdult.all[0], seed: 777, scenario: scenario, policy: policy).world
         }
@@ -78,6 +78,35 @@ import Testing
             let direct = try world.run(control, steps: duration)
             let identical = paths.traces[i] == direct
             #expect(identical)
+        }
+        #expect(paths.evidence.classes.count == duration)
+        #expect(paths.evidence.classes.prefix(TA.warmup).allSatisfy { Set($0).count == 1 })
+        #expect(paths.evidence.calls < duration * worlds.count)
+        #expect(paths.evidence.calls > duration)
+    }
+
+    @Test("The TA-03 path accepts only its original arm and two clock offsets per profile")  func transfer() throws {
+        for (arm, subject, seed) in [
+            ("trio", 101, 4101), ("trio", 108, 8103), ("trio", 109, 8102),
+            ("sigmoid", 101, 8101), ("adapt", 108, 8102)
+        ] {
+            #expect(throws: TA.Metabolism.Failure.self) {
+                try TA.ReferenceBatch.run(arm: arm, subject: subject, seed: UInt64(seed))
+            }
+        }
+        let subject = try #require(TA.Hovorka.Parameters.all.first { $0.number == 104 })
+        let worlds = try TA.ReferenceBatch.cells.map { scenario, policy in
+            try TA.TransferTrial(subject: subject, seed: 8102, scenario: scenario, policy: policy).world()
+        }
+        let duration = TA.warmup + TA.day + TA.hour
+        let paths = try TA.ReferenceBatch.simulate(
+            worlds, controller: Control(), arm: "test", subject: 104, seed: 8102, steps: duration
+        )
+        for (i, world) in worlds.enumerated() {
+            #expect(world.startTime.timeIntervalSince(TA.VirtualClock.baseline) == 21 * 3600)
+            let single = try world.run(Control(), steps: duration)
+            let same = paths.traces[i] == single
+            #expect(same)
         }
         #expect(paths.evidence.classes.count == duration)
         #expect(paths.evidence.classes.prefix(TA.warmup).allSatisfy { Set($0).count == 1 })

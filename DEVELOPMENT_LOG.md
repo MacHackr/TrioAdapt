@@ -1980,3 +1980,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   bleiben gleich. Beim Abfall ohne Gedächtnis war eine kurzfristige
   Ergänzung nötig. Die Vergleiche mit dem Original folgen
   gruppenweise nach dessen vollständigen Reihen.
+
+## 2026-12-27 02:28 · 144 · TA‑03 · Getrennte Kontrollen und zweite Ausführung
+
+- Im Studienprogramm die ursprüngliche TA‑03-Modellwelt für
+  die gemeinsame Vorgeschichte angeschlossen. Nur der Originalarm
+  ist dafür freigeschaltet. Getrenntes Skript für zehn historische
+  Einzelkontrollen und zwei spätere Stichproben, ohne Zugriff
+  auf die Ergebnisreihen als Quelle.
+- Fünf Swift-Prüfungen zur gemeinsamen Vorgeschichte bestanden,
+  73 ursprüngliche Quellen am Archiv geprüft. Die Binärdatei
+  `251f6161831362591715d17f35293e90204503690ee7cba80990a6022826991a`
+  wiederholt alle 320 bereits archivierten adaptiven Verläufe
+  bytegenau. Vier Gruppen mit insgesamt 40 Originalkontrollen
+  befinden sich in Arbeit. Noch keine Messreihe des Originalarms
+  für TA‑03 begonnen.

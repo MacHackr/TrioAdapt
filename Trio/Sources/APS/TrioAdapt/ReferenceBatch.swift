@@ -112,6 +112,12 @@
                         return try simulate(worlds, controller: Reference(), arm: arm, subject: subject, seed: seed)
                     }
                 }
+                if arm == "trio", let profile = Hovorka.Parameters.all.first(where: { $0.number == subject }) {
+                    let worlds = try cells.map { scenario, policy in
+                        try TransferTrial(subject: profile, seed: seed, scenario: scenario, policy: policy).world()
+                    }
+                    return try simulate(worlds, controller: Reference(), arm: arm, subject: subject, seed: seed)
+                }
                 if arm == "trio", (201 ... 208).contains(subject) {
                     let worlds = try cells.map { scenario, policy in
                         try ForecastTrial(number: subject, seed: seed, scenario: scenario, policy: policy).world()
