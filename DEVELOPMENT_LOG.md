@@ -5092,3 +5092,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Auswertung aller 96 künstlichen Paare auf der Basis von Trio und sechs Varianten wurde unabhängig wiederholt. Bei 202 mit sinkendem Bedarf benötigt die Kombination mindestens eine Änderung in der dauerhaften Welt, keine in der kurzen. Die für beide möglichen Verläufe gemeinsame erste Wahl hebt das Minimum der Summe von eins auf zwei.
 - 128 von 256 zulässigen Paaren mit derselben Erstentscheidung sparen gegenüber den beiden täglichen Trio-Verläufen jeweils mindestens eine Änderung bei Erhalt der drei Sensoranteile. Die Modellplasma-Gegenprobe bleibt separat sichtbar.
+
+## 2026-12-27 13:36 · 409 · Niedrige Werte des Mahlzeitengedächtnisses auf 301 bis 308
+
+- Die niedrige Sensorzeit sinkt beim täglichen Rückgang in sechs der acht Paare, bei 306 aber mit einem zusätzlichen Abschnitt und weniger Zielzeit. In den beiden Paaren mit weniger Änderungen und günstigen oder gleichen Sensoranteilen keine zusätzliche Zunahme von Abschnitten oder Rettungen.
+- Bei 308 sind im Anstieg 30 Minuten niedrig, davon 20 am Stück. Alle 80 Paare und zehn Gruppen gegen die Quellen geprüft.

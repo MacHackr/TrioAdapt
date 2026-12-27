@@ -100,3 +100,27 @@ Es handelt sich um keine real gemessenen Blutwerte.
 [Alle 80 Paare](validation-trio-cases.csv) ·
 [Zehn Gruppen](validation-trio-groups.csv) ·
 [Prüfsummen](validation-trio.json)
+
+## Mahlzeitengedächtnis auf den Profilen 301–308
+
+Bei dauerhaftem Rückgang und täglicher Kontrolle sind es
+über acht Verläufe 1.400 statt 2.400 niedrige Minuten, 29
+statt 39 Abschnitte ab 15 Minuten unter 70 und 34 statt
+59 simulierte Rettungen. In sechs Paaren sinkt die niedrige
+Sensorzeit. In einem davon (**306/9201**) steigt die Zahl
+der Abschnitte von vier auf fünf, obwohl die längste Folge
+von 65 auf 55 Minuten schrumpft und die 30 Minuten unter 54
+ganz entfallen. Dort spart das Gedächtnis eine Änderung,
+verliert aber 90 Minuten Zielzeit. In den zwei Paaren mit
+weniger Änderungen und ohne Einbußen bei den Sensoranteilen
+nimmt keine der zusätzlich gezählten Größen zu.
+
+Bei dauerhaftem Anstieg unter täglicher Prüfung gibt es für
+308 insgesamt 30 Minuten unter 70, davon 20 Minuten am Stück.
+Nur diese längste Folge erfüllt die 15-Minuten-Regel. Bei Trio
+gibt es keine niedrigen Sensorwerte. Die Zahl der simulierten
+Rettungen beträgt in beiden Fällen null.
+
+[Alle 80 Paare](coordination-trio-cases.csv) ·
+[Zehn Gruppen](coordination-trio-groups.csv) ·
+[Prüfsummen](coordination-trio.json)

@@ -1,0 +1,15 @@
+{
+  "arm": "memory",
+  "groups": 10,
+  "inputs": {
+    "TA07/coordination-combined-constant-current-memory.csv": "0162e9a625f5cf04ca36f8be9193e2f4425c0e1b97682df97ac0954b5484dade",
+    "TA07/coordination-trio.csv": "09bbfe879e3e5edeacdc01fd580cee53b47f123f1f91fe1f6febdb284074eedf"
+  },
+  "outputs": {
+    "coordination-trio-cases.csv": "b2f10348371c085a61d039ae3dff427ced3380fa33475aa7b68d6c48c0df74f2",
+    "coordination-trio-groups.csv": "797bf82f7bbbb3c04a6fb7bf3a81265b2e7a60d27147d33bc359161ef7a1d121"
+  },
+  "pairs": 80,
+  "plan": "coordination",
+  "reference": "trio"
+}
