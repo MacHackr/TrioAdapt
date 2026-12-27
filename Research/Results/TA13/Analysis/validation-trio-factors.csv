@@ -1,0 +1,13 @@
+cohort,arm,pairs,profiles,scenario,scale,event,responses,responses_and_return,horizon,observed,censored,restricted,first,last,median_observed,by6,by12,by24,by48,by72,by120,by144
+validation,trio,8,8,up,prior,response,5,,1728,5,3,798.75,96,396,246,0,1,4,5,5,5,5
+validation,trio,8,8,up,twin,response,7,,1728,7,1,510.75,96,822,246,0,1,4,6,7,7,7
+validation,trio,8,8,down,prior,response,6,,1728,6,2,657.0,144,786,210.0,0,1,5,5,6,6,6
+validation,trio,8,8,down,twin,response,8,,1728,8,0,584.25,174,1302,468.0,0,0,2,5,6,8,8
+validation,trio,8,8,pulseUp,prior,response,4,,288,4,4,245.25,96,258,228.0,0,1,4,,,,
+validation,trio,8,8,pulseUp,prior,return,4,4,1440,8,0,138.75,72,294,111.0,3,6,7,8,8,8,
+validation,trio,8,8,pulseUp,twin,response,4,,288,4,4,241.5,96,246,219.0,0,1,4,,,,
+validation,trio,8,8,pulseUp,twin,return,4,4,1440,8,0,123.75,72,186,129.0,1,6,8,8,8,8,
+validation,trio,8,8,pulseDown,prior,response,5,,288,5,3,234.75,144,288,174,0,1,5,,,,
+validation,trio,8,8,pulseDown,prior,return,5,5,1440,8,0,129.75,72,312,99.0,4,6,7,8,8,8,
+validation,trio,8,8,pulseDown,twin,response,2,,288,2,6,263.25,174,204,189.0,0,0,2,,,,
+validation,trio,8,8,pulseDown,twin,return,2,2,1440,8,0,126.75,72,306,81.0,4,6,7,8,8,8,

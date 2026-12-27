@@ -237,3 +237,33 @@ ist von der Rückkehr des internen Signals zu unterscheiden.
 [TrioAdapt](Analysis/coordination-controllers-distances.csv) ·
 [Unterschiede](Analysis/coordination-trio-effects.csv) ·
 [Messnachweis](Measurements/coordination-trio.json)
+
+## Wie schnell nähert sich die Kombination auf 201–208 an?
+
+Bei festem Profil beträgt der absolute Abstand zur **eigenen**
+stabilen Glukosekurve beim dauerhaften Anstieg im Mittel 7,46
+statt 13,35 mg/dl, beim Rückgang 13,88 statt 18,39 mg/dl. Der
+Abstand sinkt in beiden Richtungen in allen acht Paaren. In zwei
+bzw. vier davon ist trotzdem mindestens einer der absoluten
+Sensoranteile ungünstiger als bei Trio. Die beiden stabilen
+Vergleichskurven sind schließlich selbst verschieden.
+
+| Ereignis | Annäherung binnen 24 h | Bis zum Ende offen | Begrenztes Mittel in Stunden |
+|---|---:|---:|---:|
+| Dauerhafter Anstieg | 0 / 0 | 5 / 6 | 141,52 / 143,20 |
+| Dauerhafter Abfall | 0 / 0 | 7 / 8 | 143,55 / 144,00 |
+| Nach eintägigem Anstieg | 8 / 5 | 0 / 0 | 14,17 / 43,73 |
+| Nach eintägigem Abfall | 8 / 5 | 0 / 0 | 14,03 / 41,20 |
+
+Jeweils Kombination / Trio, acht Fälle pro Seite. Das Intervall
+der Zeitdifferenz nach dem kurzen Anstieg liegt zwischen −63,19
+und −1,04 Stunden, nach dem Abfall zwischen −59,64 und +4,38.
+Obwohl in der letzten Zeile alle acht Fälle in 24 Stunden
+zurückkehren, sinkt gegenüber Trio die absolute Zielzeit am
+ersten Folgetag um [4,04 Prozentpunkte](../TA04/README.md).
+Die Annäherung misst daher nur einen Teil der Nachwirkung.
+
+[Originalwerte](Analysis/validation-trio-distances.csv) ·
+[TrioAdapt](Analysis/validation-controllers-distances.csv) ·
+[Differenzen](Analysis/validation-trio-effects.csv) ·
+[Messnachweis](Measurements/validation-trio.json)

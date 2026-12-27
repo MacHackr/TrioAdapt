@@ -5024,3 +5024,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Beide Startwerte für Profil 007 abgeschlossen. Das fortlaufende Originalarchiv mit strenger und großzügiger Prüfung umfasst jetzt 40/64 Fälle. Prüfsumme `207a3123141a54830b5655f3841f94f539cf2fcd3bfaa4ef18498d67b9b43ee2`.
 - Vier direkte Kontrollen über 1.363.162 Bytes vor und nach der Sicherung identisch. Keine vorzeitige Auswertung einzelner Profile.
+
+## 2026-12-27 13:23 · 396 · TA‑13 · Abstand und dauerhafte Rückkehr zur eigenen stabilen Kurve auf 201 bis 208
+
+- Die Kombination liegt bei beiden dauerhaften Bedarfsänderungen in allen acht Paaren näher an ihrer stabilen Kurve. Trotzdem liegt in den ersten 24 Stunden keine dauerhafte Annäherung vor. Zwei bzw. vier Fälle haben mindestens einen ungünstigeren absoluten Sensoranteil.
+- Nach kurzem Rückgang acht statt fünf Rückkehrer binnen 24 Stunden, aber schlechtere absolute Zielzeit am ersten Folgetag. 80 Rohverläufe und acht Analysetabellen mit Eingangsprüfung und erneutem Rechenlauf bestätigt.

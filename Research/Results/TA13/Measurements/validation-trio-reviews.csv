@@ -1,0 +1,17 @@
+arm,subject,seed,scenario,first,changed,next_day,next_direction,edits,different_end,daily_rescues,daily_cgm_inside,daily_cgm_below70,daily_cgm_below54,daily_plasma_inside,daily_plasma_below70,daily_plasma_below54,fixed_rescues,fixed_cgm_inside,fixed_cgm_below70,fixed_cgm_below54,fixed_plasma_inside,fixed_plasma_below70,fixed_plasma_below54
+trio,201,9101,pulseUp,stable,0,,,0,0,0,288,0,0,288,0,0,0,288,0,0,288,0,0
+trio,201,9101,pulseDown,stable,0,,,0,0,0,288,0,0,288,0,0,0,288,0,0,288,0,0
+trio,202,9101,pulseUp,up,1,,,1,1,0,247,0,0,254,0,0,0,243,0,0,247,0,0
+trio,202,9101,pulseDown,down,1,3,up,2,0,0,224,0,0,223,0,0,0,236,0,0,240,0,0
+trio,203,9101,pulseUp,stable,0,3,down,1,1,0,248,8,0,245,18,0,0,248,8,0,245,18,0
+trio,203,9101,pulseDown,down,1,,,1,1,0,243,0,0,248,0,0,0,249,0,0,245,9,0
+trio,204,9101,pulseUp,stable,0,,,0,0,0,277,0,0,281,0,0,0,277,0,0,281,0,0
+trio,204,9101,pulseDown,stable,0,,,0,0,0,264,0,0,264,0,0,0,264,0,0,264,0,0
+trio,205,9101,pulseUp,stable,0,,,0,0,0,288,0,0,288,0,0,0,288,0,0,288,0,0
+trio,205,9101,pulseDown,stable,0,,,0,0,0,260,0,0,269,0,0,0,260,0,0,269,0,0
+trio,206,9101,pulseUp,stable,0,,,0,0,0,243,0,0,247,0,0,0,243,0,0,247,0,0
+trio,206,9101,pulseDown,stable,0,,,0,0,0,250,0,0,251,0,0,0,250,0,0,251,0,0
+trio,207,9101,pulseUp,stable,0,,,0,0,1,230,10,0,232,10,0,1,230,10,0,232,10,0
+trio,207,9101,pulseDown,down,1,,,1,1,0,229,0,0,232,0,0,1,224,7,0,226,7,0
+trio,208,9101,pulseUp,stable,0,,,0,0,0,238,0,0,232,0,0,0,238,0,0,232,0,0
+trio,208,9101,pulseDown,down,1,,,1,1,1,203,5,0,195,1,0,1,211,5,0,208,1,0
