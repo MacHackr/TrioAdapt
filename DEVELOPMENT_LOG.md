@@ -3146,3 +3146,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Die zweite Hälfte von TA-07 und die drei verbleibenden
   Profile von TA-04 folgen. Nach dem ersten abgeschlossenen
   Stapel von TA-03 laufen auch die unabhängigen Einzelproben.
+
+## 2026-12-27 06:08 · 226 · TA-12 Sämtliche Terminpläne der Gruppe 201–208
+
+- 240 Aufgaben, 7680 Terminmengen und 538
+  verschiedene Verläufe. 148 Aufgaben mit einer Klasse,
+  maximal 13 Klassen für eine Aufgabe. 600 frühere
+  Endpunkte vollständig überprüft.
+- Archiv erneut aus den gesicherten Tabellen und früheren
+  Eingaben geprüft. Die direkten Zusatzprüfungen folgen
+  nach Abschluss aller fünf Gruppentabellen. Bis zur
+  vollständigen Originalreferenz kein Schlussvergleich.

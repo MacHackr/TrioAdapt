@@ -30,6 +30,7 @@ Glukosekontrolle noch eine Entlastung im Vergleich mit Trio.
 |---|---:|---:|---:|---:|---:|---:|
 | [Hauptgruppe](Schedules/primary.json) | 960 | 30.720 | 1.199 | 856 | 11 | [2.400](Schedules/primary-links.csv) |
 | [101–108](Schedules/transfer.json) | 480 | 15.360 | 1.376 | 248 | 13 | [1.200](Schedules/transfer-links.csv) |
+| [201–208](Schedules/validation.json) | 240 | 7.680 | 538 | 148 | 13 | [600](Schedules/validation-links.csv) |
 
 Bei 104 der 960 Aufgaben der Hauptgruppe entstehen unterschiedliche
 Profilverläufe je nach Terminplan. Das umfasst auch die beiden
