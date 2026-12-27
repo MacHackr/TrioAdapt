@@ -111,3 +111,26 @@ Anstieg des Profilfaktors. Dies illustriert eine verzögerte Gegenreaktion.
 Die strikte Erfolgsbedingung ist im Pilot bereits durch den Gleichstand
 von null Eingriffen beim dauerhaften Mehrbedarf verfehlt. Diese kleine
 Entwicklungsserie nimmt das Ergebnis der Hauptauswertung nicht vorweg.
+
+## Kontrolle mit einem späteren Programmstand
+
+Am 27. Dezember 2026 wurde der erste Fall der ursprünglichen
+Tabelle nochmals als **vollständige Einzelsimulation** ausgeführt.
+Profil 001, Startwert 101, dauerhaft +25 %, festes Profil. Ein
+neuer Build aus `f5d3dd7e0552a2171c7a0f4853a7469de6c09b14`
+mit SHA‑256
+`df48d171028e482e56420ad98c72473291b3a247e96fbc346b3ab174b8012576`
+lieferte für die unkomprimierte vollständige Kurve mit 2.304 Takten
+die ursprüngliche SHA‑256
+`78a3af3925dbc814f31dbbfd61d4e990ef816c0b7f11b000fdfa67bdb90ab19a`.
+Auch sämtliche Felder der neu berechneten Fallzeile stimmen
+überein. Alle 40 archivierten Kurven wurden separat gegen ihre
+eigenen ursprünglichen Hashes und Fallzeilen geprüft. Die
+Neuberechnung mit späterem Build bezieht sich nur auf Fall 1.
+
+```bash
+python3 Research/Study/original_replay.py pilot --index 1 \
+  --binary Research/.build/deferral-selected/trio-study
+```
+
+[Programm und Wiederholung](../../Study/README.md)

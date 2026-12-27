@@ -3862,3 +3862,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Kontrolllesung und Zurückweisen abweichender Inhalte.
   12 Tests der Tageswerte bestanden. Vollständiger Neustart
   des Auslesens mit aktualisierter Prüfsumme.
+
+## 2026-12-27 08:42 · 278 · Pilotfall mit gespeichertem späterem Programmstand wiederholen
+
+- Die vom ursprünglichen Messordner unabhängige Neuberechnung
+  001/101/Anstieg/fest mit dem Release aus f5d3dd7e bestätigt
+  die Originalkurve 78a3af39… über 2.304 Takte und alle
+  Felder der Fallauswertung. Ablauf und vollständige
+  Fingerabdrücke in Results/Pilot/README.md nachgetragen.
+- Eine frische Einzelrechnung neben der früheren Prüfung
+  von 40 gespeicherten Fällen. Keine zusätzlichen
+  Beobachtungen, keine Veränderung des Referenzprogramms.
