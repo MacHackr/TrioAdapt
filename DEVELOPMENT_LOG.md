@@ -5812,3 +5812,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Im Abschnitt Varianten lassen sich null bis acht Profile mit Lernverfahren einstellen. Dieselben 16.777.216 Zuordnungen sind nach Umfang, beiden Einsparungen, zwölf Sensorbedingungen, gemeinsamer Erfüllung und der zusätzlichen Prüfung nach kurzen Wechseln aufgeschlüsselt. Auszählungen sind keine Wahrscheinlichkeiten.
 - Der Minutenvergleich zeigt die jeweils bestmöglichen Einzelgrenzen bei sinkendem Bedarf, getrennt für festes und täglich geprüftes Profil. Unterhalb folgen Ergebnisse der vier Auswahlregeln auf ausgeblendeten Startwerten.
 - 23 Daten- und Einbettungstests bestanden. In Chromium sind die Sonderfälle mit 0, 7 und 8 ersetzten Profilen, beide Grenzen und der 13-von-14-Fall geprüft. Alle 16 Layoutbreiten und beide automatischen Barrierefreiheitstests bestehen.
+
+## 2026-12-27 19:51 · 552 · TA‑05 · Fünftes Profil mit zwei Prüfgelegenheiten
+
+- Alle fünf Originalverläufe für 205/9101 wurden vollständig neu bewertet. Die Teiltabelle enthält damit 25/40 Fälle und hat SHA-256 `1421fb432420d65681c38f920cf2900860e8ebb630ee2ee692f70390b27d4870`.
+- Die App-Projektion aus den vollständigen Rohdaten sowie alle fünf Pakete gegen die Tabelle geprüft. Die drei weiteren Profile folgen vor jeder Aussage zur Gruppe.
