@@ -24,7 +24,8 @@ PRODUCT = ROOT / "AlgorithmPackage/.build/release/trio-study"
 CHALLENGES = ("rampUp", "rampDown", "briefUp", "briefDown", "reverse", "gap", "bias", "compression",
               "peripheral", "hepatic", "slowAbsorption", "unannounced", "mildUp", "mildDown", "strongUp", "strongDown")
 CADENCE = {"cadence": "validation", "cadence-primary": "primary", "cadence-transfer": "transfer"}
-PLANS = ("pilot", "primary", "stress", "settings", "model", "transfer", "validation", "development", *CADENCE)
+PLANS = ("pilot", "primary", "stress", "settings", "model", "transfer", "validation", "development",
+         "coordination", *CADENCE)
 
 
 def design(name):
@@ -33,6 +34,8 @@ def design(name):
         return profiles, seeds, scenarios, ("spaced",), options
     if name == "validation":
         return range(201, 209), (9101,), SCENARIOS, ("fixed", "standard"), ("nominal",)
+    if name == "coordination":
+        return range(301, 309), (9201,), SCENARIOS, ("fixed", "standard"), ("nominal",)
     if name == "pilot":
         return range(1, 3), (101, 102), SCENARIOS, ("fixed", "standard"), ("nominal",)
     if name == "primary":

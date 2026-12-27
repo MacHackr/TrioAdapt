@@ -12,6 +12,8 @@ from inference import (MAIN_ZONES, MEASURES, RANDOM_STATE, REPLICATES, describe_
 RESULTS = ROOT / "Research/Results"
 FORECAST_ARMS = ("reversible", "calibrated", "combined")
 MAIN_PLANS = ("primary", "stress", "settings", "model", "transfer", "validation")
+MEAL_ARMS = ("combined", "constant", "current", "memory")
+MEAL_PLANS = ("coordination", "primary", "transfer", "validation", "stress")
 
 
 def gate(groups):
@@ -47,6 +49,20 @@ def gate(groups):
         "interval_pass": all(row["interval"] == "meets" for row in checks),
         "checks": checks,
     }
+
+
+def warnings(groups):
+    """Keep simulated plasma and rescue increases distinct from the original 14 criteria."""
+    signals = []
+    for scenario in ("up", "down"):
+        for policy in ("fixed", "standard"):
+            group = groups[(scenario, policy, "nominal")]
+            for name in ("plasma_tbr70", "plasma_tbr54", "rescues"):
+                effect = group[name]
+                signals.append(dict(scenario=scenario, policy=policy, metric=name,
+                                    warning=effect["difference"] > 0, difference=effect["difference"],
+                                    lo=effect["lo"], hi=effect["hi"]))
+    return signals
 
 
 def timing(scenario, group):
@@ -111,13 +127,35 @@ def compare(plan, values, left, right):
     report = {
         "plan": plan, "left": left, "right": right,
         "bootstrap": {"n": REPLICATES, "seed": RANDOM_STATE, "unit": "subject", "method": "paired percentile linear"},
-        "gate": gate(groups) if plan in ("primary", "pilot", "transfer", "validation") else None,
+        "gate": gate(groups) if plan in ("primary", "pilot", "transfer", "validation", "coordination") else None,
         "timing": trends,
     }
+    if report["gate"] and (plan == "coordination" or left in MEAL_ARMS[1:]):
+        report["warnings"] = warnings(groups)
     return detail, report
 
 
+def meal_dataset(plan, left, right, root=RESULTS):
+    if plan not in MEAL_PLANS or left not in MEAL_ARMS or right not in (*MEAL_ARMS, "trio"):
+        raise ValueError(f"No {plan} comparison for meal coordination: {left} vs {right}")
+    folder = root / "TA07"
+    values = load(folder / f"{plan}-{'-'.join(MEAL_ARMS)}.csv", cases(plan, MEAL_ARMS))
+    for arm in MEAL_ARMS[1:]:
+        grouped(plan, values, arm, "combined")
+    if plan != "coordination":
+        earlier = dataset(plan, "trio" if right == "trio" else "combined", root, "combined")
+        if any(earlier[c] != values[c] for c in cases(plan, ["combined"])):
+            raise ValueError(f"{plan}: earlier combination differs from TA-04")
+        if right == "trio":
+            values.update({c: earlier[c] for c in cases(plan, ["trio"])})
+    elif right == "trio":
+        values.update(load(folder / f"{plan}-trio.csv", cases(plan, ["trio"])))
+    return values
+
+
 def dataset(plan, right, root=RESULTS, left="adapt"):
+    if plan == "coordination" or left in MEAL_ARMS[1:] or right in MEAL_ARMS[1:]:
+        return meal_dataset(plan, left, right, root)
     locations = {"pilot": "Pilot", "transfer": "TA03", "validation": "TA04", **dict.fromkeys(CADENCE, "TA05")}
     folder = root / locations.get(plan, "TA01")
     path = folder / ("selected.csv" if plan == "pilot" else f"{plan}-adapt-ablation.csv")
@@ -144,9 +182,10 @@ def dataset(plan, right, root=RESULTS, left="adapt"):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("plan", choices=("pilot", *MAIN_PLANS))
-    parser.add_argument("--arm", default="adapt", choices=("adapt", "ablation", *FORECAST_ARMS))
-    parser.add_argument("--against", required=True, choices=("trio", "ablation", "logarithmic", "sigmoid", "adapt", *FORECAST_ARMS))
+    parser.add_argument("plan", choices=("pilot", *MAIN_PLANS, "coordination"))
+    predictive = ("adapt", "ablation", *FORECAST_ARMS, *MEAL_ARMS[1:])
+    parser.add_argument("--arm", default="adapt", choices=predictive)
+    parser.add_argument("--against", required=True, choices=("trio", "logarithmic", "sigmoid", *predictive))
     parser.add_argument("--data", type=Path, default=RESULTS)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()

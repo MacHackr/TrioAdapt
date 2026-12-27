@@ -1470,3 +1470,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die ersten zehn Kontrollen der Referenzbündelung (003/4101)
   stimmten bytegenau mit den Einzelverläufen überein. 8.624 Aufrufe,
   14.416 vermeidbare Wiederholungen. Weitere 20 Kontrollen stehen aus.
+
+## 2026-12-27 01:00 · 107 · TA‑07 · Auswertung der späteren Vergleiche vorbereitet
+
+- `campaign.py` beschreibt die 80 Fallkennungen der zusätzlichen
+  Vergleichsgruppe je Verfahren. Noch keine neuen Profilparameter
+  erzeugt. `analyze.py` verwendet dieselben 14 Hauptbedingungen
+  für den vierfachen Vergleich und zeigt die zwölf zusätzlichen
+  Warnsignale im Modell und bei den simulierten Rettungen getrennt.
+- Bei Wiederholungen früherer Gruppen wird die historische Kombination
+  einschließlich der gesamten Rohdatenprüfsumme verlangt. Tests nur mit
+  Fallkennungen und bereits vorhandenen Ergebnissen aus TA‑04. Eine
+  künstliche Gleichheit scheitert an beiden Anforderungen nach streng
+  weniger Änderungen, eine zusätzliche Rettung erzeugt ein Warnsignal.
+- 113 Python-Tests erfolgreich. Die Auswahlprüfung ist zur Hälfte
+  durchgeführt. Keine Erzeugung der neuen Modelle vor deren Abschluss.
