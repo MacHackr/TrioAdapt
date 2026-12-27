@@ -23,7 +23,7 @@ from sensor_runner import pack, unpack
 HERE = Path(__file__).parent
 OUTPUT = RESULTS / "TA09"
 TRAINING = OUTPUT / "Training"
-ANCHOR = None  # The release is verified before the first evaluation.
+ANCHOR = "d780d606bf78646744158a49a37b268a17fab144636c972604d40a519ac7accc"
 
 
 def frozen():

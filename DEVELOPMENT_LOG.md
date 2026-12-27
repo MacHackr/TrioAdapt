@@ -1778,3 +1778,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   möglichen Änderungen eingesetzt. Keine Ergebnisse vorweggenommen.
   Nächste Schritte sind die Überprüfung der Schranke, die
   getrennte Rückkopplung und die Zeitmessung beider Varianten.
+
+## 2026-12-27 01:59 · 129 · TA‑09 · Geschlossene Vergleichsläufe
+
+- Der Studienbefehl notice-trial erzeugt zu einem Profil fünf
+  getrennte Welten mit eigener Profilprüfung und identischen
+  Ausgangsreizen. Pro Tag liegen Reservierung, Einladung,
+  möglicher und tatsächlicher Eingriff vor. Binärstand
+  d780d606bf78646744158a49a37b268a17fab144636c972604d40a519ac7accc
+  vor den Messungen im Laufprogramm verankert.
+- 11 Swift-Tests in vier Suiten erfolgreich, 39 stichprobenartige
+  Wiederholungen früherer adaptiver Arme bytegleich. 40
+  Pilotverläufe aller vier Gruppen bestanden den Vergleich von
+  Messreihen, Modellregel, Terminen und vorhandenen Kontrollarmen.
+  Hauptlauf gestartet, Ergebnisse erst pro vollständiger Gruppe.

@@ -569,3 +569,27 @@ neu und kontrolliert 50.400 ganzzahlige Rangwerte. Nur vollständige
 ohne den die Folgeauswertung gesperrt bleibt. Als Versionen
 für die Reproduktion sind Python 3.12.14, NumPy 2.3.5,
 SciPy 1.17.0 und scikit-learn 1.8.0 vorgesehen.
+
+Für die [fünf geschlossenen Terminpläne](NOTICE.md) nach der
+Festschreibung wird ein zweites Studienprogramm benötigt. Zu den
+Eingaben gehören die Tabellen von TA‑05 (wo vorhanden) und TA‑07.
+Die Auswertung prüft pro täglichem Verlauf den Hash über 2.304
+Takte. Jede Folgerung über die Terminwahl stützt sich auf die
+fünf tatsächlichen Prüfereignisse und ihre ausgelassenen Anlässe.
+
+```bash
+product=Research/.build/notice
+python3 Research/Study/notice_runner.py --cache "$product" --binary "$product/trio-study" --pilot
+python3 Research/Study/notice_runner.py --cache "$product" --binary "$product/trio-study"
+python3 Research/Study/notice_report.py
+# Zusätzlich je vollständiger unveränderter Trio-Referenz, beispielsweise
+python3 Research/Study/notice_report.py --plans coordination --trio
+```
+
+Der ursprüngliche Messordner verlangt den hinterlegten Hash der
+Binärdatei. Bei einem Neubau jeweils einen eigenen Ordner für
+`--cache` und `--output` verwenden. Der Datenauswertung mit
+`notice_report.py` dann die neue Binärdatei über `--binary` und
+den neuen Ergebnisordner als `--root` und `--output` mitgeben.
+Mit `--cache-only` liest der Studienlauf alle fünf Verläufe aus
+dem lokalen Archiv und wiederholt die unabhängige Kontrolle.
