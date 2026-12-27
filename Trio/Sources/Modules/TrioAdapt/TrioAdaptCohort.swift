@@ -127,6 +127,16 @@ struct AdaptCohortResult: View {
             }
         }
         AdaptCohortDeadline(group: group, subject: subject)
+        if subject == nil {
+            if let grids = group.rules {
+                AdaptReviewRules(grids: grids, open: open)
+            } else {
+                AdaptCard {
+                    Text("Tagesgrenzen nicht vergleichbar. Die gemeinsamen Tageswerte stimmen nicht überein.")
+                        .font(.subheadline)
+                }
+            }
+        }
         AdaptCard {
             Text("Paare untersuchen").font(.headline)
             Picker("Verlauf", selection: $scenario) {

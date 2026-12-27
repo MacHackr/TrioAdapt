@@ -328,7 +328,10 @@ die geladenen Framework-Bündel mit ihren Gerätesymbolen und die
 statischen Eigenschaften der Pumpenmodelle. Sie stellen keine
 Funkverbindung her. Die Auswertung verlangt für jede Testsammlung
 eine erfolgreiche Zuordnung im XCResult und
-mindestens so viele bestandene Tests wie Deklarationen im Quellcode.
+mindestens so viele bestandene Tests wie im Testhost aktive
+Deklarationen. Der Zähler wertet `#if SWIFT_PACKAGE`,
+`#if !SWIFT_PACKAGE` und ihre Gegenzweige aus. Bei anderen
+Bedingungen in diesen Testgruppen verlangt er eine Prüfung der Auswahl.
 Fehlgeschlagene oder übersprungene Tests beenden die Prüfung. Das XCResult
 bleibt lokal. Die Datei enthält die Daten des Testhosts und gehört nicht
 ins Repository.
@@ -1295,3 +1298,51 @@ Die Strukturprüfung kann weder die tatsächliche Auflösung durch Xcode
 noch die Kompatibilität der APIs oder die Erreichbarkeit von Geräten
 bestätigen. Der Apple-Lauf prüft den Workspace ohne die optionale
 Git-Vorgeschichte, damit er auch bei einem flachen Checkout funktioniert.
+
+## Wie viel hängt an der Tagesregel?
+
+1. Im **Prüfstand** den Bereich **Gruppe** wählen. Eine vollständige
+   Gruppe berechnen und den Profilfilter auf **Alle Profile** lassen.
+   Die Ansicht zeigt die Zahl der Regeln mit weniger Änderungen
+   in **beiden** dauerhaften Richtungen, ergänzt um die offenen
+   und ausgeschlossenen Vergleiche. Bei TA‑11 bleiben die beiden
+   Startabweichungen getrennt.
+2. **Tagesgrenzen vergleichen** öffnen. Vier Auswahlfelder ändern nur
+   die in dieser Rückschau verglichenen Anzahlen. Ein Messpunkt
+   entspricht fünf Minuten. Die Grenzen der Glukosebereiche bleiben
+   fest. Beide Regler werden mit der gleichen Auswahl verglichen.
+   **Ausgangsregel** stellt die vier ursprünglichen Zahlen wieder her.
+3. Im Beispiel TA‑04 mit den Profilen 201–208 bleibt unter der
+   ursprünglichen Regel beim Anstieg die Differenz null. Beim
+   Rückgang sind es zwei Änderungen weniger. Im dritten Feld den
+   Vergleich ab **72** statt 73 hohen Werten aufrufen. Bei sonst
+   gleicher Regel liegt der Unterschied im Anstieg nun zwischen
+   −5 und −2 Änderungen. Diese Änderung befindet sich ausschließlich
+   im Anzeigezustand der App und gelangt nicht in den Regler.
+4. Bei einer Abweichung erscheint das erste betroffene Paar der
+   vorgegebenen Profil- und Startwertreihenfolge. Für jede Seite
+   sind der erste unterschiedliche Eingriff und die Reichweite der
+   Beobachtung angegeben. Über **Tatsächliche Tagesprüfung öffnen**
+   gelangt man zum Einzelfall mit dem ursprünglich berechneten
+   Verlauf. Der Sprung erzeugt keine weiteren Messdaten für die
+   abweichende Regel.
+
+Die [Swift-Berechnung](../Trio/Sources/APS/TrioAdapt/Bench/ReviewSensitivity.swift)
+arbeitet nach Abschluss der lokalen virtuellen Versuche. Jede Seite
+verwendet nur ihre eigenen Tagesbilanzen, ausgeführten Richtungen
+und den Verlauf mit festem Profil. Alle Tage mit gleicher Vorgeschichte
+müssen übereinstimmen. Fehlen die Belege, entfällt die Auswertung.
+
+Ist nach einer neuen Entscheidung keine der beiden bekannten Folgen
+mehr möglich, bleibt die Zahl künftiger Änderungen zwischen null und
+der aufgerundeten Hälfte der noch freien Tage. Eine bereits feststehende
+Sperre am nächsten Tag wird vorher abgezogen. Höchstens drei Änderungen
+passen auf fünf Termine. Vom Start bei zehn Zehnteln können deshalb
+alle erlaubten Richtungsfolgen innerhalb von sieben bis dreizehn
+Zehnteln bleiben. Die [unabhängige Auswertung](Study/REVIEW_SENSITIVITY_RUN.md)
+prüft diese Grenzen durch Aufzählung aller zulässigen Fortsetzungen.
+
+Die [Ergebnisse](Results/TA23/README.md) beschreiben nur die
+künstliche Tagesregel und die Zahl der Eingriffe im Modell.
+Auch eine exakt bekannte Anzahl nach einer Abweichung belegt keinen
+späteren Glukoseverlauf. Es werden keine neuen Zielzeiten gezeigt.

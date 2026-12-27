@@ -34,9 +34,16 @@ import UIKit
         #expect(short.both == 0 && long.both == 0)
         let joint = try #require(group.overlap(pulse: false))
         #expect(joint.neither == 32 && joint.both == 0 && joint.referenceBoth == 3)
+        let grid = try #require(group.rules?.first)
+        #expect(grid.records.count == 81 && grid.count(.guaranteed) == 0)
+        #expect(grid[.baseline]?.results[.up]?.bothComplete == 32)
+        #expect(grid[.baseline]?.results[.down]?.upper == 0)
         for width in [320, 393] {
             let view = VStack {
                 AdaptCohortResult(group: group, open: { _ in })
+                AdaptCard {
+                    AdaptRuleDetail(grid: grid, rule: .constant(.init(low: 11, high: 72)), open: { _ in })
+                }
             }
             .environment(\.dynamicTypeSize, width == 320 ? .accessibility1 : .large)
             .environment(\.colorScheme, width == 320 ? .dark : .light)
