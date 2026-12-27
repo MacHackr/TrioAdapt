@@ -40,7 +40,7 @@ if [[ "$target" == device ]]; then
         -destination 'generic/platform=iOS' "${flags[@]}" CODE_SIGNING_ALLOWED=NO \
         2>&1 | tee "$work/device.log"
     app="$work/DerivedData/Build/Products/Debug-iphoneos/Trio.app"
-    xcrun lipo -verify_arch arm64 "$app/Trio"
+    xcrun lipo "$app/Trio" -verify_arch arm64
     python3 Research/Support/check_identity.py --product "$app"
     echo "Unsigned iOS device build succeeded."
     exit 0

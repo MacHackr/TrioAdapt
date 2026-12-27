@@ -171,6 +171,46 @@ werden. Weitere Dienste und die internen Funktionen fremder Treiber
 sind davon unabhängig. Keine Konten konfigurieren, keine privaten
 Geräte verwenden und die Netzverbindung gesondert absichern.
 
+## Lokales iPhone-Entwicklungsprodukt vor der Abnahme
+
+Nach den [beiden Xcode-Prüfungen](BENCH.md#prüfung-auf-einem-apple-rechner)
+kann ein Labor mit eigener Entwicklungs-Signierung im vorhandenen
+`Trio.xcworkspace` das Schema `Trio` für iOS bauen. Für die
+Entwicklungskennung den lokalen, von Git ausgeschlossenen
+`ConfigOverride.xcconfig` verwenden. Die Vorlage in
+[`Config.xcconfig`](../Config.xcconfig) erwartet `DEVELOPER_TEAM`.
+Die Identität des Forschungszweiges, die App-Gruppe und das URL-Schema
+bleiben unabhängig von der Therapie-App. Für diese Prüfung ein lokales
+Debug-Produkt mit den eingebetteten Erweiterungen wählen.
+
+Vor der Installation im Repository auf macOS mit Python 3.12 ausführen.
+
+```bash
+python3 Research/Support/check_signed.py "/lokaler/Pfad/Debug-iphoneos/Trio.app"
+```
+
+Die [Prüfung](Support/check_signed.py) verwendet Apples
+`codesign` und `lipo` ausschließlich lesend. Sie verlangt eine
+arm64-App mit der ursprünglichen Produktstruktur aus iPhone-App,
+Live Activity, Watch-App und Komplikation. Sie prüft deren Signaturen,
+Team- und App-Kennungen, den Verweis der Watch auf die iPhone-App,
+die App-Gruppe und die signierten Berechtigungen. Die Live Activity
+enthält laut Projekt keine gemeinsame Gruppe. Nur das iPhone-Target
+erwartet NFC-Tags und zeitkritische lokale Benachrichtigungen.
+Jede zusätzliche Berechtigung erfordert eine gesonderte Prüfung, auch
+eine vom Build-System automatisch ergänzte. Für gemeinsam genutzte
+Schlüsselbundgruppen, HealthKit und Fernbenachrichtigungen gilt dies
+ebenso. Abschließend werden die Forschungsdateien mit dem lokalen
+Quellstand verglichen.
+
+Der Befehl erzeugt keine Signatur, ändert keine Berechtigungen und
+installiert nichts. Er verlangt eingebettete Entwicklungsprofile, liest
+keine Gerätekennungen aus und prüft weder Profilgültigkeit noch
+Gerätefreigabe. Diese Prüfungen verbleiben bei Xcode und iOS. Er
+bewertet weder die Vertrauenswürdigkeit einer fremden App noch die
+Eignung für einen medizinischen Einsatz. Keine Pakete, Profile,
+Teamkennungen oder Gerätemetadaten einchecken.
+
 ## Abnahmefolge ohne Abgabebefehle
 
 Vor dem ersten Gerätetest den [Apple-Test](BENCH.md#prüfung-auf-einem-apple-rechner)

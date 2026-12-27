@@ -112,11 +112,11 @@ def comparison_files(root=RESOURCES, *, complete=None):
     return {**signals, **bands}
 
 
-def check_product(app):
+def check_product(app, bundle="org.nightscout.offline.trioadapt.bench"):
     info = plistlib.loads((app / "Info.plist").read_bytes())
-    require(info["CFBundleIdentifier"] == "org.nightscout.offline.trioadapt.bench", "Unexpected offline bundle")
+    require(info["CFBundleIdentifier"] == bundle, "Unexpected application identifier")
     require("remote-notification" not in info.get("UIBackgroundModes", ()), "Unexpected remote background mode")
-    require(info["AppGroupID"] == "group.org.nightscout.offline.trioadapt.bench", "Unexpected offline group")
+    require(info["AppGroupID"] == "group." + bundle, "Unexpected app group")
     require(info["CFBundleExecutable"] == "Trio" and (app / "Trio").is_file(), "Missing Trio executable")
     require(all(info[k] == "TrioAdapt" for k in NAMES), "Wrong installed name")
     require([u["CFBundleURLSchemes"] for u in info["CFBundleURLTypes"]] == [["TrioAdaptBench"]], "Wrong URL scheme")
