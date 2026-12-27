@@ -1628,3 +1628,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   acht ersten Modellverläufe hatten vorher mindestens eine und
   am Folgetag selbst keine neue Stufenänderung. Weitere Gruppen
   folgen nach Abschluss ihrer vier prädiktiven Arme.
+
+## 2026-12-27 01:31 · 118 · TA‑07 · Übertragung auf die ersten acht Hovorka-Profile
+
+- 640 Verläufe, alle 160 vorherigen Kontrollkurven, 280 Tages-
+  und Gesamtgruppen und drei vollständige Vergleiche geprüft.
+  Stufenwahl mit Gedächtnis bei 288 von 2.880 Meldungen verändert.
+- Bei dauerhaftem Abfall 10 statt 19 Änderungen gegenüber der
+  TA-04-Kombination. Bei Anstieg 11 statt 10. Nach dem kurzen
+  Abfall am Folgetag Verlust an Zielzeit und mehr Zeit unter 70,
+  obwohl die sechs Tage günstiger aussehen. Keine Neuauswahl.
+  Nächste Gruppe 201–208.

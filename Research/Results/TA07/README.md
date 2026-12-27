@@ -206,3 +206,29 @@ Zielzeit sinkt oder eine der beiden niedrigen Zeiten steigt. Die
 zusätzlichen Modell- und Rettungsmerkmale liegen nur über alle Tage vor.
 Die [Nachrechnung](../../Study/meal_followup.py) verlangt bei unveränderter
 Stufe über alle acht Tage die exakte Rohkurve der Kombination.
+
+### Hovorka 101–108
+
+[640 Läufe](transfer-combined-constant-current-memory.csv) ·
+[Entscheidungen](transfer-choices.csv) · [Tage](transfer-days.csv) ·
+[Messprogramm](transfer-manifest.json) ·
+[gepaarte Schätzungen](../Analysis/transfer-memory-vs-combined.csv)
+
+Je zwei Reizfolgen von acht Profilen ergeben 16 Paare je Situation
+und Prüfregel. Beim Verfahren mit Erinnerung erhalten 288 von 2.880
+Meldungen eine reduzierte Stufe. Bei dauerhaft sinkendem Bedarf sinkt
+bei festen Einstellungen die Zeit unter 70 von 3,393 auf 1,805 %.
+In 15 Paaren ist sie geringer, in einem bleibt sie gleich. Bei
+täglicher Prüfung sind es 10 statt 19 Eingriffe. Bei zwei dieser
+Paare steigt die Zeit unter 70. Bei steigendem Bedarf erreicht die
+Erinnerung 11 statt 10 Eingriffe und die Zielzeit bei festem Profil
+fällt um 0,080 Punkte.
+
+Auch die Auswertung vorübergehender Änderungen zeigt eine Grenze.
+Über alle sechs Tage mit festem Profil nach einem 24-Stunden-Abfall
+steigt die Zielzeit um 0,101 Punkte und die Zeit unter 70 fällt um
+0,434 Punkte. **Am ersten Folgetag** drehen sich beide Vorzeichen
+(−0,456 und +0,022). Der längere Mittelwert verdeckt diesen Nachteil.
+Die 14 Bedingungen sind gegen die Kombination in 10 Fällen, gegen die
+konstante Stufe und die aktuelle Entscheidung in jeweils 9 Fällen
+nach Mittelwert erfüllt.
