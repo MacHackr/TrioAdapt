@@ -2338,3 +2338,13 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   933 Swift-Dateien auf Isolation geprüft. Neue SwiftUI-Ansicht
   und Apple-Bildtests bei 320, 393 und 430 Punkten geparst.
   Ein iOS-Build und die Darstellung im Simulator stehen aus.
+
+## 2026-12-27 03:45 · 171 · TA‑07 · Referenzprofil 301 und erster Vergleich im iPhone-Bestand
+
+- Zehn vollständige Original-Trio-Läufe für 301/9201 mit fünf
+  Aufgaben und zwei Prüfregeln unabhängig rekonstruiert.
+  13.222 Originalberechnungen und 9.818 nachgewiesen identische
+  Wiederholungen in den anfänglichen gemeinsamen Verläufen.
+- Alle 30 technischen Kontrollen erneut verglichen. Das erste
+  iPhone-Paket dieser Gruppe gegen Rohdaten und Tabelle geprüft.
+  Zwischenstand 10/80, keine vorläufige Gruppenwertung.
