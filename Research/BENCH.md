@@ -321,8 +321,13 @@ Research/Support/apple.sh simulator
 Research/Support/apple.sh device
 ```
 
-Der erste Lauf baut den Testhost, wählt die TrioAdapt-Suites aus, verlangt
-für jede Testsammlung eine erfolgreiche Zuordnung im XCResult und
+Der erste Lauf baut den Testhost und wählt die TrioAdapt-Gruppen
+sowie die drei [Originalgruppen zum Gerätekatalog](../TrioTests/DeviceCatalogTests.swift)
+aus. Zu den 25 ursprünglichen Tests gehören die Plugin-Kennungen,
+die geladenen Framework-Bündel mit ihren Gerätesymbolen und die
+statischen Eigenschaften der Pumpenmodelle. Sie stellen keine
+Funkverbindung her. Die Auswertung verlangt für jede Testsammlung
+eine erfolgreiche Zuordnung im XCResult und
 mindestens so viele bestandene Tests wie Deklarationen im Quellcode.
 Fehlgeschlagene oder übersprungene Tests beenden die Prüfung. Das XCResult
 bleibt lokal. Die Datei enthält die Daten des Testhosts und gehört nicht

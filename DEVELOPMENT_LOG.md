@@ -5244,3 +5244,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die zweite Prüfung fand trotz abgeschalteter Starttelemetrie eine verbleibende APNs-Registrierung und spätere Aktivierungsmöglichkeiten in der Diagnoseseite. Registrierung, Push-Berechtigung und Empfangsmodus entfernt. Der bisherige App-Delegate weist eingehende Fernbehandlungen unverändert ab.
 - Die Diagnoseseite zeigt den lokalen Signaltest. Keine Firebase-Initialisierung oder Diagnosefreigabe. Der Client hat weder eine Zieladresse noch einen benutzerdefinierten Ausweg über die Debug-Einstellungen. Sieben Einstiegspunkte brechen vor Timer, Registrierung oder Senden ab. Die bisherigen reinen Tests für Anfrageformate bleiben möglich.
 - 36 Hilfstests bestanden, darunter Veränderungen aller sieben Schutzprüfungen, dazu beide Plists, acht betroffene Swift-Dateien syntaktisch und die Bluetooth-Hintergrundfunktion in den Metadaten kontrolliert. Die Apple-Prüfung der installierten App ist ergänzt und offen. Die Aussagen betreffen ausschließlich die genannten App-Dienste.
+
+## 2026-12-27 15:10 · 437 · iPhone · Originaltests zu Gerätekatalog und verknüpften Bildern
+
+- Die Apple-Auswahl um alle 25 bereits vorhandenen Tests aus den drei ursprünglichen Kataloggruppen ergänzt. Sie prüfen unter anderem die gespeicherten Plugin-Kennungen, die von den Frameworks gelieferten Gerätebilder und die statischen Geräteeigenschaften. Quelltext der Tests unverändert.
+- Aktuell 80 ausgewählte Testgruppen mit 313 Testdeklarationen für einen künftigen Apple-Lauf. Die Hilfsprüfung verweigert eine fehlende oder doppelte Gruppe. 37 lokale Hilfstests bestanden. Die neue Auswahl erzeugt keine Bestätigung eines Apple-Laufs oder einer Funkverbindung.

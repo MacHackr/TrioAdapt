@@ -21,8 +21,25 @@ def package_archive(text):
     return True
 
 
-def discover():
+def catalog_suites(text):
+    """Include the original Swift catalog, linked framework artwork and static pump metadata."""
     suites = {}
+    headers = list(re.finditer(r'(?m)^@Suite\("([^"]+)"\) struct (\w+Tests) \{', text))
+    for index, header in enumerate(headers):
+        end = headers[index + 1].start() if index + 1 < len(headers) else len(text)
+        name, label = header[2], header[1]
+        count = len(re.findall(r"@Test\b", text[header.end():end]))
+        if name in suites or not count:
+            raise ValueError(f"Missing or duplicated device test suite {name}")
+        suites[name] = (label, count)
+    if ({key: n for key, (_, n) in suites.items()} !=
+            {"DeviceCatalogTests": 14, "DeviceIconTests": 5, "OnboardingPumpTests": 6}):
+        raise ValueError("Check upstream device catalog selectors against the reference")
+    return suites
+
+
+def discover():
+    suites = catalog_suites((TESTS/"DeviceCatalogTests.swift").read_text())
     for folder in ("TrioAdaptTests", "TrioAdaptAppTests"):
         for path in sorted((TESTS / folder).glob("*Tests.swift")):
             text = path.read_text()

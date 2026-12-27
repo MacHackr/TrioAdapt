@@ -3,12 +3,25 @@ from pathlib import Path
 import subprocess
 import sys
 import unittest
-from apple_results import discover, package_archive, verify
+from apple_results import TESTS, catalog_suites, discover, package_archive, verify
 
 
 class AppleResultTests(unittest.TestCase):
+    def test_device_suites(self):
+        text = (TESTS / "DeviceCatalogTests.swift").read_text()
+        groups = catalog_suites(text)
+        self.assertEqual(len(groups), 3)
+        self.assertEqual(sum(v[1] for v in groups.values()), 25)
+        self.assertEqual(groups["DeviceIconTests"], ("Device Icon Tests", 5))
+        with self.assertRaises(ValueError):
+            catalog_suites(text.replace("@Test(", "disabled(", 1))
+        with self.assertRaises(ValueError):
+            catalog_suites(text + text)
+
     def test_selectors(self):
         suites = discover()
+        for name in ("DeviceCatalogTests", "DeviceIconTests", "OnboardingPumpTests"):
+            self.assertIn(name, suites)
         self.assertIn("BenchIdentityTests", suites)
         self.assertIn("BenchInterlockTests", suites)
         self.assertIn("CohortTests", suites)
