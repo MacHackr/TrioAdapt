@@ -1954,3 +1954,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   zu bestätigen. Alle Kriterien und Fallzahlen bleiben unverändert.
   Nächster Schritt ist der gesonderte Einzellauf der zehn neuen
   Kontrollen mit der historischen Binärdatei.
+
+## 2026-12-27 02:22 · 142 · TA‑08 · Alle 16.640 Versuche und die Grenze der Teilstunden
+
+- Letzte 4.160 Läufe auf 201–208 abgeschlossen und für feste
+  sowie täglich geprüfte Profile ausgewertet. 15 von 16
+  Punktbedingungen und 13 Intervallbedingungen. Der Verlauf bei
+  Abfall enthält 82 statt 79 Modellwerte unter 54, obwohl der
+  gemessene Anteil fällt. Profile 203, 207 und 208 aufgeschlüsselt.
+- In allen drei Gruppen schnellere Reaktion beim vorab gewählten
+  Lückenmuster, in keiner sämtliche Bedingungen erfüllt. Das
+  Verfahren bleibt ein eigener Vergleichsarm. Keine Ersetzung
+  der bisherigen Wahl von TA‑04 oder TA‑07.

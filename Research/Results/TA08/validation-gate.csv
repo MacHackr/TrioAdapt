@@ -1,0 +1,17 @@
+plan,policy,pattern,scenario,left_arm,right_arm,n,metric,rule,point_pass,interval,left,right,difference,lo,hi,lower,equal,higher,profiles_lower,profiles_equal,profiles_higher,min_delta,min_case,max_delta,max_case
+validation,fixed,pair,up,partial,restart,8,hit72,>,True,meets,1.0,0.125,0.875,0.625,1.0,0,1,7,0,1,7,0.0,203/9101,1.0,201/9101
+validation,fixed,pair,up,partial,restart,8,restricted_h,<,True,meets,24.0,127.25,-103.25,-122.5,-72.371875,7,1,0,7,1,0,-125.0,208/9101,0.0,203/9101
+validation,fixed,pair,up,partial,restart,8,tir,>=,True,meets,86.14066193853428,83.89479905437352,2.2458628841607564,1.366725768321513,3.073470744680851,0,0,8,0,0,8,0.1773049645390071,203/9101,4.314420803782506,204/9101
+validation,fixed,pair,up,partial,restart,8,tbr70,<=,True,meets,0.0,0.0,0.0,0.0,0.0,0,8,0,0,8,0,0.0,201/9101,0.0,201/9101
+validation,fixed,pair,up,partial,restart,8,tbr54,<=,True,meets,0.0,0.0,0.0,0.0,0.0,0,8,0,0,8,0,0.0,201/9101,0.0,201/9101
+validation,fixed,pair,up,partial,restart,8,model_tbr70,<=,True,meets,0.0,0.0,0.0,0.0,0.0,0,8,0,0,8,0,0.0,201/9101,0.0,201/9101
+validation,fixed,pair,up,partial,restart,8,model_tbr54,<=,True,meets,0.0,0.0,0.0,0.0,0.0,0,8,0,0,8,0,0.0,201/9101,0.0,201/9101
+validation,fixed,pair,up,partial,restart,8,rescues,<=,True,meets,0.0,0.0,0.0,0.0,0.0,0,8,0,0,8,0,0.0,201/9101,0.0,201/9101
+validation,fixed,pair,down,partial,restart,8,hit72,>,True,meets,1.0,0.5,0.5,0.125,0.875,0,4,4,0,4,4,0.0,202/9101,1.0,201/9101
+validation,fixed,pair,down,partial,restart,8,restricted_h,<,True,meets,13.375,77.375,-64.0,-111.5,-16.0,4,4,0,4,4,0,-132.0,205/9101,0.0,202/9101
+validation,fixed,pair,down,partial,restart,8,tir,>=,True,uncertain,89.67198581560284,89.346926713948,0.32505910165484636,-0.19946808510638298,0.9899527186761229,3,1,4,3,1,4,-0.7683215130023641,205/9101,2.4231678486997636,208/9101
+validation,fixed,pair,down,partial,restart,8,tbr70,<=,True,uncertain,3.257978723404255,3.6273640661938535,-0.3693853427895981,-1.1081560283687943,0.10342789598108747,4,1,3,4,1,3,-2.8368794326241136,208/9101,0.41371158392434987,203/9101
+validation,fixed,pair,down,partial,restart,8,tbr54,<=,True,meets,0.4284869976359338,0.5171394799054374,-0.08865248226950355,-0.19208037825059102,-0.014775413711583925,4,4,0,4,4,0,-0.41371158392434987,208/9101,0.0,201/9101
+validation,fixed,pair,down,partial,restart,8,model_tbr70,<=,True,meets,3.045428240740741,3.6024305555555554,-0.5570023148148148,-1.3237847222222223,-0.08680555555555555,6,2,0,6,2,0,-3.125,208/9101,0.0,203/9101
+validation,fixed,pair,down,partial,restart,8,model_tbr54,<=,False,uncertain,0.5931712962962963,0.5714699074074074,0.021701388888888888,-0.014467592592592593,0.07233796296296297,1,5,2,1,5,2,-0.05787037037037037,208/9101,0.1736111111111111,207/9101
+validation,fixed,pair,down,partial,restart,8,rescues,<=,True,meets,6.75,7.75,-1.0,-2.75,0.0,2,6,0,2,6,0,-7.0,208/9101,0.0,201/9101

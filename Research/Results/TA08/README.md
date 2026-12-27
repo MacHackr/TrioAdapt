@@ -129,3 +129,55 @@ keiner Aktualisierung nach der ersten Unterbrechung. Bei dauerhaft
 niedrigerem Bedarf gibt es dann 243 Rettungen und 173 nicht beobachtete
 Modellwerte unter 70, davon 23 unter 54. Bei den zwei täglichen
 Lücken waren die entsprechenden verdeckten Werte jeweils null.
+
+## Hovorka 201–208
+
+[4.160 Versuche](validation-observations.csv.gz) ·
+[Quellen und Prüfsummen](validation-manifest.json) ·
+[alle Zeitmuster](validation-summary.csv) · [16 Bedingungen](validation-gate.csv)
+
+Zwei tägliche Lücken. Je acht Läufe pro Richtung und Prüfregel.
+Die Hauptauswertung behält das feste Profil bei. Die Angaben
+zeigen Teilstunden gegenüber Neustart.
+
+| Bedarf | Reaktion bis 72 h | Zeit begrenzt, h | Im Ziel | Unter 70 | Unter 54 | Rettungen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dauerhaft +25 % | 8 / 1 | 24,00 / 127,25 | 86,141 / 83,895 | 0 / 0 | 0 / 0 | 0 / 0 |
+| Dauerhaft −25 % | 8 / 4 | 13,38 / 77,38 | 89,672 / 89,347 | 3,258 / 3,627 | 0,428 / 0,517 | 54 / 62 |
+
+**15 von 16 Bedingungen bei den Punktwerten, 13 bei den
+Intervallen.** Bei Abfall sinkt die gemessene Zeit unter 54
+um 0,089 Punkte, die modellierte steigt um 0,022 Punkte.
+Im Modell waren es 82 gegenüber 79 Fünf-Minuten-Werten. Bei
+Profil 207 steigen diese von 23 auf 26, während der Sensor
+15 statt 17 meldet. Bei 203 kommt ein Modellwert hinzu, bei
+208 fällt einer weg. Die Hauptforderung bleibt damit auch in
+dieser Gruppe unerfüllt. Der Unterschied ist klein, die
+Fragerichtung wurde aber vorab ohne Toleranz festgelegt.
+
+Mit Teilstunden reagieren sechs von acht auf einen Tagesanstieg
+und acht von acht auf einen Tagesabfall. Alle kehren im Mittel
+nach 12,17 bzw. 12,38 Stunden ins Ausgangsband zurück. Beim
+Neustart kehrt keiner der einen bzw. vier Reagierenden in der
+Beobachtungszeit dorthin zurück. Bei stabilem Bedarf ergibt sich
+für beide Zeitgeber keine anhaltende Fehlreaktion.
+
+Bei **täglicher Profilprüfung** statt festem Profil ist der
+Eingriff des Beobachters eine weitere Einflussgröße. Die Zahl der
+Änderungen sinkt bei Anstieg von vier auf zwei, bei Abfall von
+neun auf acht. Die Zielzeit steigt um 1,175 bzw. 0,488 Punkte.
+Unter 70 und 54 bleibt die gemessene Zeit bei Anstieg null.
+Bei Abfall sinkt sie unter 70 von 3,369 auf 2,800 % und unter
+54 von 0,259 auf 0,207 %. Diese Gegenprobe ersetzt die
+Vorabprüfung bei festem Profil nicht.
+
+## Bilanz über die drei Modellgruppen
+
+Alle 16.640 Verläufe sind vollständig. In jeder Gruppe gibt
+es bei beiden dauerhaften Richtungen mehr Bestätigungen bis
+Stunde 72 und im Mittel kürzere begrenzte Reaktionszeiten.
+**Keine der Gruppen besteht alle 16 Kriterien.** Bei 003–010
+und 101–108 gibt es zudem mehr Fehlreaktionen bei stabilem
+Bedarf. Ein Gewinn an Lerngeschwindigkeit rechtfertigt daher
+keinen generellen Wechsel des Zeitgebers. Die unveränderten
+Kontrollverfahren bleiben verfügbar.
