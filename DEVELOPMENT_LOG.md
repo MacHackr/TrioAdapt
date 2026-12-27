@@ -5738,3 +5738,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die sieben Lernverfahren verlieren bei sinkendem Bedarf in der Hauptgruppe im Mittel Zielzeit. Eine Mischung mit gleichen Gewichten je Profil kann deshalb den erwarteten Verlust nicht auflösen. Offen ist, ob der Unterschied je nach Profil anders ausfällt.
 - Vor der Zuordnungsrechnung die 8⁸ vollständigen Profilwahlen je Gruppe, die getrennten Verschärfungen sowie vier feste Kontrollen mit zurückgehaltenen Startwerten festgehalten. Rückblickende Zusatzanalyse, keine Änderung am Regler und keine Umdeutung der Hauptstudie.
+
+## 2026-12-27 19:04 · 538 · TA25c · Kurzzeitiger Anstieg bei 009
+
+- Zusätzliche Rückkopplungsfolge des Originals für 009/4104, eintägiger Mehrbedarf und Schwellen `11_2_72_1`. Der neu gestartete vollständige Weltlauf enthält zwei Profiländerungen.
+- Export komprimiert geprüft und gegen Überschreiben bereits gesicherter Fahrten geschützt. Weitere fehlende Regelverläufe bleiben in Arbeit.
