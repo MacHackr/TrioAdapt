@@ -6110,3 +6110,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 768 Uhren für 48 Profil-Start-Kombinationen zweimal aus den vorhandenen Archiven berechnet. Alle ursprünglichen Zeiten und die Signale von TA‑15 und TA‑16 stimmen, ebenso die Faktorfolgen am gemeinsamen ersten Tag. 24 Tests einschließlich Abschlussprüfer erfolgreich. Die erneute Berechnung ist jetzt Teil der Gesamtprüfung.
 - Bei festem Profil lernend innerhalb von 48 Stunden in beiden langen Richtungen 32/32 bzw. 16/16 erste Treffer, ab 48 Stunden durchgehend nur 17/32 bzw. 6/16, mit Trio jeweils null durchgehend. Das Halten ab 24 Stunden, die Reaktion und stabile Rückkehr in beiden kurzen Fällen und die unauffällige Kontrolle zusammen treffen auf 14/32 und 2/16 zu. Auch bei günstigem Signal kein gemeinsamer Erfolg für Glukose und weniger Änderungen in beiden Richtungen.
+
+## 2026-12-27 22:58 · 605 · TA‑05 · Siebter Abstandstest mit der Originalreferenz
+
+- Die weiteren fünf Verläufe für Profil 207 und Startwert 9101 ergeben 35/40 gegen die unveränderte Referenz. Zwischenstand `8d3c031aa891b87d806a7903681f933be4bce5039a1bb23bc1d8350e0f012c20`. Alle sieben bisherigen Pakete der iPhone-Ansicht unabhängig gegen die Tabelle geprüft.
+- Der letzte Block ist noch offen. Keine gemeinsame Effektaussage aus der Teilgruppe.
