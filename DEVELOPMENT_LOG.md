@@ -2586,3 +2586,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Die unabhängige Wiederholung von 3.072 vollständigen Kurven
   läuft. Vor erfolgreichem Abschluss kein endgültiger Swift-Export,
   keine Erzeugung der neuen Modelle und keine erneute Auswahl.
+
+## 2026-12-27 04:31 · 188 · TA‑01 · Drei Viertel der ursprünglichen Hauptserie
+
+- Die Profile 003–008 vollständig gegen die Reizfolgen und
+  Rohdaten der Hauptreihe geprüft. 240/320 Originalverläufe
+  aus unverändertem Release, Prüfsumme der Teiltabelle
+  512fa5d9670550614e50c227215dd8ffc72cabe96984eda4928ecf8d57814f40.
+- Vier neue App-Datensätze für 008 aus den Rohverläufen
+  erzeugt und alle 24 Datensätze gegen die Tabellen geprüft.
+  Die Serie wird mit 009 und 010 fortgesetzt. Auswertung
+  und sämtliche Gruppenvergleiche erst nach Vollständigkeit.
