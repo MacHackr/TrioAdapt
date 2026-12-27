@@ -223,3 +223,30 @@ Rettungskriterien über die sechs Tage. Die
 [Fallpaare](Analysis/primary-scheduling-pairs.csv) und
 [Profilmittel](Analysis/primary-scheduling-profiles.csv) erlauben
 die Prüfung jedes einzelnen Unterschieds.
+
+## Wiederholungen mit dem Hovorka-Modell
+
+Vergleich der erlernten Auslassung mit der rechnerisch
+verlustfreien Zehn-Minuten-Schranke. Die Zahlen jeder Zeile
+beziehen sich auf **alle** Fälle des Verfahrens einschließlich
+derer ohne Auslassung. Glukosezeiten in Prozentpunkten,
+„Ungünstig“ jeweils mit zusätzlicher Prüfung des Folgetags.
+
+### Profile 101–108
+
+| Regler | Angebote | Änderungen | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Ungünstig je Auslassung |
+|---|---:|---:|---:|---:|---:|---:|
+| Erste Fassung | 83 → 77 | 74 → 65 | −0,035 | −0,048 | −0,001 | 8/9 |
+| Kombination | 70 → 55 | 63 → 45 | +0,017 | −0,161 | −0,006 | 11/15 |
+| Gedächtnis | 50 → 37 | 48 → 33 | +0,072 | −0,080 | −0,007 | 7/15 |
+
+[240 Fälle](Analysis/transfer-scheduling-pairs.csv) aus vier
+Abläufen mit je drei Reglern, 16 Kombinationen aus Profil
+und Startwert und fünf Szenarien. Erneut entspricht der
+gelernte Ablauf der einfachen Erstauslassung in allen 240
+Fällen. Alle 39 geeigneten Termine werden ausgelassen.
+Elf Auslassungen sind günstig, zwei neutral und 26 ungünstig.
+Zwei Gruppen erfüllen die [Mittelwertregel](Analysis/transfer-scheduling-summary.csv).
+Beim dauerhaften Anstieg sind dennoch elf von 13 Auslassungen
+ungünstig. Für den dauerhaften Rückgang gab es insgesamt nur zwei
+Gelegenheiten, eine davon günstig. [Streuung je Profil](Analysis/transfer-scheduling-profiles.csv).

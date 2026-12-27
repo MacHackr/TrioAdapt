@@ -4124,3 +4124,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Kontrollen bereits bekannt. Hauptreferenz für 003–010
   noch unvollständig. Erst das eigenständige Prüfprogramm
   umsetzen und an kleinen vollständigen Mengen testen.
+
+## 2026-12-27 09:29 · 296 · TA-14 – Bestätigung der einfachen Vergleichsregel auf 101 bis 108
+
+- Alle 960 Abläufe über 240 Fälle gegen TA-12 und die
+  ursprüngliche Tagesprüfung verifiziert. Gruppenanalysen
+  aus den veröffentlichten Zahlen zweimal identisch erzeugt.
+- Die gelernte Regel lässt wiederum alle 39 Gelegenheiten
+  aus. Ausgangspunkt sind
+  1.200 Termine, nach Prüfung der Erreichbarkeit 203 mit
+  185 Änderungen, nach Auslassung 169 mit 143 Änderungen.
+- Zwei der drei Mittelwertvergleiche erfüllen die Bedingungen.
+  26 von 39 Auslassungen sind im Einzelfall ungünstig.
+  Weitere Gruppen und Originalvergleiche bleiben getrennt.
