@@ -2253,3 +2253,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   mit der Fassung `d9e63abd8` ist nach 296 technischen Versuchen
   und einem Probelauf mit 32 vollständigen Kurven angelaufen.
   Der Vergleich passiver Signale ist kein Glukoseergebnis.
+
+## 2026-12-27 03:29 · 165 · TA‑10b · Unabhängige Prüfung der einzelnen Rückkopplungsschritte
+
+- Für jede Kurve werden die virtuellen Quittungen, die Begrenzung
+  der simulierten Mahlzeit, Lücken, unterliegende Änderung, die
+  täglich mögliche Profilkorrektur, Rettungen und Zielbereiche
+  rekonstruiert. Der separate Filter prüft die neuen Lernsignale
+  auch nach einem Wechsel des Profils. Am Prüfzeitpunkt liegen
+  nur frühere Beobachtungen zugrunde.
+- In den 32 technischen Proben zweimal identische Daten und
+  größte Signalabweichung 1,39 × 10⁻¹⁵. Die beiden Kontrollpaare
+  eines Verfahrens stimmten bis zum ersten Prüftermin überein.
+  184 Studientests bestanden. Die Bindung der veröffentlichten
+  Eingänge auch ohne archivierte ausführbare Datei geprüft.
+- Vor der Wahl bleiben die Einzelprüfungen für alle Kontrollen
+  und die vorläufige Wahl vorgeschrieben. Der neue Testbereich
+  wird erst nach der festgeschriebenen Auswahl geöffnet.
