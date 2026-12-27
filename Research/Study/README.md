@@ -557,13 +557,15 @@ product=Research/.build/notice-training
 python3 Research/Study/notice_capture.py --cache "$product" --binary "$product/trio-study" --pilot
 python3 Research/Study/notice_capture.py --cache "$product" --binary "$product/trio-study"
 python3 Research/Study/notice_fit.py --write
-Research/Support/notice_parity.sh
+python3 Research/Study/notice_lock.py --write
 ```
 
 Nur für den ersten Erzeugungslauf ist `--write` notwendig.
 `notice_fit.py` vergleicht Gewichte, Schwellen, Gruppen und
 Quellcode mit dem festgeschriebenen Stand. Die letzte Überprüfung
 berechnet die Vektoren in Swift aus den jeweils ersten 216 Werten
-neu und kontrolliert 50.400 ganzzahlige Rangwerte. Als Versionen
+neu und kontrolliert 50.400 ganzzahlige Rangwerte. Nur vollständige
+Übereinstimmung erzeugt den Prüfvermerk `Training/parity.json`,
+ohne den die Folgeauswertung gesperrt bleibt. Als Versionen
 für die Reproduktion sind Python 3.12.14, NumPy 2.3.5,
 SciPy 1.17.0 und scikit-learn 1.8.0 vorgesehen.

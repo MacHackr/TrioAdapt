@@ -1726,3 +1726,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   ersetzt, das fünf ausgelassene Anlässe garantiert. Die
   Studienpopulation bleibt unverändert. 12 Swift-Tests sowie
   134 Python-Tests erfolgreich. Die Gewichte bleiben vorerst offen.
+
+## 2026-12-27 01:50 · 125 · TA‑09 · Auswerteplan und Vollständigkeitskontrolle
+
+- Vor der ersten vergleichenden Rückkopplung die Prüfung der
+  Ganzzahlrechnung und der Quellstände, den Serienlauf und die
+  getrennten Berichte für Regler, Termine und Profiländerungen
+  hinterlegt. Das Studienprogramm für die fünf Zeitpläne ist
+  vorerst gesperrt. Die täglichen Lernläufe dauern noch an.
+- 17 gezielte Python-Tests erfolgreich, darunter Prüfungen auf
+  fehlende Zeitpläne, versehentliche Gleichsetzung von Anlässen und
+  Änderungen sowie strengere Kriterien bei gleicher Physiologie.
+  Als Nächstes Lerndaten prüfen, Gewichte bestimmen und die exakte
+  Übertragung aller Rangwerte vor jedem Vergleich absichern.
