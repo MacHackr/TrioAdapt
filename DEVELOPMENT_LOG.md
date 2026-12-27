@@ -1485,3 +1485,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   weniger Änderungen, eine zusätzliche Rettung erzeugt ein Warnsignal.
 - 113 Python-Tests erfolgreich. Die Auswahlprüfung ist zur Hälfte
   durchgeführt. Keine Erzeugung der neuen Modelle vor deren Abschluss.
+
+## 2026-12-27 01:02 · 108 · TA‑07 · Freigabebedingung und Kontrolle des Eingriffszeitpunkts
+
+- `Research/Model/meal_design.py` prüft zuerst die vollständige
+  Rangfolge, das Replay-Verzeichnis und den eingefrorenen Swift-Index.
+  Erst danach kann es die neuen Profile erzeugen. Das Skript wurde
+  zu diesem Zeitpunkt bewusst noch nicht ausgeführt.
+- `coordination_runner.py` verlangt je Vergleich alle vier
+  prädiktiven Arme, identische Außenreize, korrekte Gedächtnisbildung
+  und unabhängige Rekonstruktion jeder Stufe. Die vier Wege
+  dürfen bis zur ersten abweichenden Entscheidung keinen eigenen
+  Glukoseverlauf oder geänderten Profilzustand haben.
+- Zwei neue Rahmentests und technische Probe der vollständigen
+  Auswertung aus 16 bereits gesicherten Entwicklungskurven erfolgreich.
+  Die Messung erfolgt erst nach der Freigabe und Implementierung des
+  gemeinsamen iPhone- und Studienpfades.
