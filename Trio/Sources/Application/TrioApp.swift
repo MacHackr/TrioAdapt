@@ -172,7 +172,6 @@ extension Notification.Name {
                     // Notifications handling
                     // Notify of completed initialization
                     Foundation.NotificationCenter.default.post(name: .initializationCompleted, object: nil)
-                    UIApplication.shared.registerForRemoteNotifications()
                     // Cancel scheduled not looping notifications when app was completely shut down and has now re-initialized completely
                     self.clearNotLoopingNotifications()
 

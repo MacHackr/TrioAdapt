@@ -445,3 +445,16 @@ If access fails, preserve the commit locally and report the failure.
   Linux. Update the inventory and extraction tests if the view tests
   change. This does not compile SwiftUI or execute the Apple renderer.
   See `Research/BENCH.md` and retain the Apple simulator and device checks.
+
+## App build and reporting boundary
+
+- Keep the regular local Xcode build free of repository-wide
+  formatting, release-note downloads and dSYM uploads. Run
+  `python3 Research/Support/check_xcode_project.py --workspace --baseline`
+  with all submodules and the baseline commit. The Apple script
+  uses the workspace check even when history is shallow.
+- The experimental app must not register for remote push, enable
+  analytics or crash reporting, or perform a diagnostics check-in.
+  This includes anonymous and debug paths. Retain the local self-test
+  and keep the original request-format fixtures independent of transport.
+  Other services and device drivers may require network isolation.

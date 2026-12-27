@@ -5238,3 +5238,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden Varianten zur Modellannahme sind für 003 bis 005 in je drei Szenarien und zwei Startwerten vollständig. 36 von 96 Originalverläufen ergeben den Teilstand mit SHA-256 `5bfe19359640858b9e6e848019f9625dcb9d4ff651a861b384c18c3afe47f7de`. Der früher wiederholte Einzellauf 004/7101 ist enthalten. Für die spätere Freigabe den vollständigen Kampagnenbefehl wiederholen.
 - Ein separater, unveränderlicher Export von Stand 432 bestätigte 1.070 Dateien, 598 Ausgaben in 155 Manifesten und alle 22.049 Kennzahlen der 39 damals vollständigen Vergleichsberichte. Die Prüfung umfasst diesen neueren Teilstand noch nicht und ersetzt die abschließende Gesamtprüfung nicht.
+
+## 2026-12-27 15:07 · 436 · iPhone · Push-Registrierung und spätere Diagnosesendungen abschalten
+
+- Die zweite Prüfung fand trotz abgeschalteter Starttelemetrie eine verbleibende APNs-Registrierung und spätere Aktivierungsmöglichkeiten in der Diagnoseseite. Registrierung, Push-Berechtigung und Empfangsmodus entfernt. Der bisherige App-Delegate weist eingehende Fernbehandlungen unverändert ab.
+- Die Diagnoseseite zeigt den lokalen Signaltest. Keine Firebase-Initialisierung oder Diagnosefreigabe. Der Client hat weder eine Zieladresse noch einen benutzerdefinierten Ausweg über die Debug-Einstellungen. Sieben Einstiegspunkte brechen vor Timer, Registrierung oder Senden ab. Die bisherigen reinen Tests für Anfrageformate bleiben möglich.
+- 36 Hilfstests bestanden, darunter Veränderungen aller sieben Schutzprüfungen, dazu beide Plists, acht betroffene Swift-Dateien syntaktisch und die Bluetooth-Hintergrundfunktion in den Metadaten kontrolliert. Die Apple-Prüfung der installierten App ist ergänzt und offen. Die Aussagen betreffen ausschließlich die genannten App-Dienste.

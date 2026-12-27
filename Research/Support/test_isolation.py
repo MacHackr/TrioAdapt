@@ -4,10 +4,24 @@ import unittest
 
 from check_isolation import (ACTIVE_READ, DEVICE_ACCESS, DEVICE_SIDE, DEVICE_VIEWS, ENDPOINTS, FETCHER,
                              MANAGER, MEAL_STATE, SOURCES, code, scoped_aps, scoped_sensor_input,
-                             scoped_status_read, simulation_leak)
+                             scoped_status_read, simulation_leak, TELEMETRY, reporting_leak)
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_registration_and_every_reporting_entry(self):
+        client = code(TELEMETRY.read_text())
+        self.assertFalse(reporting_leak(TELEMETRY, client))
+        self.assertTrue(reporting_leak(TELEMETRY, client.replace("URL? { nil }", "URL? { storedURL }")))
+        hits = list(re.finditer("guard Self.baseURL != nil else", client))
+        self.assertEqual(len(hits), 7)
+        for hit in hits:
+            unguarded = client[:hit.start()] + "startNow() " + client[hit.start():]
+            self.assertTrue(reporting_leak(TELEMETRY, unguarded))
+        for line in ("UIApplication.shared.registerForRemoteNotifications()", "FirebaseApp.configure()",
+                     "import FirebaseCrashlytics", "TelemetryClient.shared.scheduleRecurring()",
+                     "TelemetryAttestor.shared.resetAttestState()"):
+            self.assertTrue(reporting_leak(SOURCES / "Application/TrioApp.swift", line))
+
     def test_synthetic_forecasts_cannot_enter_the_device_path(self):
         internal = SOURCES / "APS/TrioAdapt"
         interface = SOURCES / "Modules/TrioAdapt"

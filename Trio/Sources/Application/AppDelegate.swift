@@ -7,7 +7,7 @@ class AppDelegate: NSObject, UIApplicationDelegate, ObservableObject, UNUserNoti
         _: UIApplication,
         didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]?
     ) -> Bool {
-        CrashReportingGate.configureAtLaunch(enabled: false)
+        CrashReportingGate.purgeQueuedTransportEvents()
         return true
     }
 

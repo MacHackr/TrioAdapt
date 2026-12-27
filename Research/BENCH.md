@@ -296,7 +296,13 @@ melden, sind für diesen Versuch ungeeignet. Es gibt keinen Ersatzzeitpunkt.
 
 Die ursprünglichen Dienste speichern reguläre Gerätemeldungen weiterhin
 in den lokalen Trio-Speichern. Die Sitzung selbst ist flüchtig. Automatische
-App-Telemetrie und Start von Crashlytics sind für diesen Branch getrennt.
+App-Telemetrie und der Start von Crashlytics sind im Prüfzweig
+abgeschaltet. Das gilt auch für die anonyme Rückmeldung. In der
+Diagnoseansicht gibt es ausschließlich den lokalen Selbsttest.
+Der Telemetriedienst besitzt keine Serveradresse. Die Einträge für
+APNs und den Hintergrundempfang von Push-Mitteilungen sowie die
+Registrierung beim App-Start sind entfernt. Lokale Benachrichtigungen
+und der vorhandene Bluetooth-Hintergrundmodus bleiben verfügbar.
 Das garantiert keinen vollständig netzfreien Betrieb aller übernommenen
 Dienste oder Treiber. Nur synthetische Signale auf einem getrennten
 Prüfgerät verwenden, ohne Cloud-Konten, Fernsteuerung, Health-Daten oder

@@ -45,6 +45,30 @@ def code(text):
     return re.sub(r"//[^\n]*|/\*.*?\*/", "", text, flags=re.DOTALL)
 
 
+TELEMETRY = SOURCES / "Services/Telemetry/TelemetryClient.swift"
+BLOCKED_REPORTING = re.compile(
+    r"\b(?:registerForRemoteNotifications|FirebaseApp|Crashlytics|FirebaseCrashlytics|FirebaseCore)\b"
+    r"|\bTelemetryClient\s*\.\s*shared\b"
+)
+
+
+def reporting_leak(path, text):
+    """Keep the original request builders testable without a registration or transport endpoint."""
+    if BLOCKED_REPORTING.search(text):
+        return True
+    if path != TELEMETRY:
+        return bool(re.search(r"\bTelemetryAttestor\s*\.\s*shared\b", text))
+    if "private static var baseURL: URL? { nil }" not in text or "telemetryDebugServerURL" in text:
+        return True
+    for name in ("scheduleRecurring", "checkAndSendIfOverdue", "checkAndSendIfOverdueInBackground",
+                 "maybeSend", "sendIfOverdue", "sendAnonymous", "send"):
+        headers = re.findall(r"\bfunc\s+" + name + r"\s*\([^{]*\{(\s*[^\n]+)", text)
+        if len(headers) != 1 or not re.fullmatch(r"\s*guard Self\.baseURL != nil else \{ return(?: false)? \}",
+                                                headers[0].rstrip()):
+            return True
+    return False
+
+
 def simulation_leak(path, text):
     """Source tripwire in both directions. The original, isolated TA-01 shadow is separate."""
     if not SYNTHETIC_ONLY.search(text):
@@ -138,6 +162,8 @@ def check():
         for path in (ROOT / target).rglob("*.swift"):
             count += 1
             text = code(path.read_text())
+            if reporting_leak(path, text):
+                failures.append(f"{path}: unexpected remote registration or diagnostic reporting path")
             if simulation_leak(path, text):
                 failures.append(f"{path}: synthetic-only model outside its display or mixed with device inputs")
             if path.name in LOCAL_ONLY and DEVICE_ACCESS.search(text):

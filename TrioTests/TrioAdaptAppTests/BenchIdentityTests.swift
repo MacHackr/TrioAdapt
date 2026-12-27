@@ -15,6 +15,9 @@ struct BenchIdentityTests {
         for key in ["CFBundleName", "CFBundleDisplayName"] {
             #expect(host.object(forInfoDictionaryKey: key) as? String == "TrioAdapt")
         }
+        let modes = try #require(host.infoDictionary?["UIBackgroundModes"] as? [String])
+        #expect(!modes.contains("remote-notification"))
+        #expect(modes.contains("bluetooth-central"))
         let urls = try #require(host.infoDictionary?["CFBundleURLTypes"] as? [[String: Any]])
         #expect(urls.compactMap { $0["CFBundleURLSchemes"] as? [String] } == [["TrioAdaptBench"]])
         let icons = try #require(host.infoDictionary?["CFBundleIcons"] as? [String: Any])

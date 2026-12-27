@@ -49,15 +49,9 @@ actor TelemetrySendGate {
 
 // MARK: - TelemetryClient
 
-/// Opt-out anonymous usage check-in. Sends a small JSON payload to a self-hosted
-/// endpoint at most once every 24 hours, plus once after a new build is installed.
-/// Enabled by default; users can opt out in Settings → Features → App Diagnostics.
-///
-/// No health data, credentials, or personally-identifying information is sent.
-/// See `buildPayload()` for the exact set of fields and `TelemetryPreviewView`
-/// for the in-app inspector that renders the same payload.
-/// Opted-out installs send only an empty daily `/anonymous` GET carrying the
-/// app version, install identifier, trigger reason, and prior failure category.
+/// Retain the original payload and request-format helpers for compatibility and tests.
+/// TrioAdapt has no telemetry endpoint. No user preference or debug URL can enable a
+/// registration, identified check-in, anonymous request, timer or background activity.
 final class TelemetryClient: Injectable {
     // Container-scoped singleton; resolving pulls the APS/device graph, so only touch after loadServices()
     static var shared: TelemetryClient { TrioApp.resolver.resolve(TelemetryClient.self)! }
@@ -72,28 +66,8 @@ final class TelemetryClient: Injectable {
         case timer
     }
 
-    // MARK: Endpoint configuration
-
-    private static let productionBaseURL: URL? = URL(string: "https://telemetry.triodocs.org")
-
-    // MARK: if you fork Trio and keep telemetry enabled, please change the name here
-
-    // so that we can distinguish forks from mainline Trio builds in our telemetry.
-    private static let telemetryAppName: String = "Trio"
-
-    /// Effective base URL: respects the debug override in
-    /// `PropertyPersistentFlags.telemetryDebugServerURL`, then falls back to
-    /// `productionBaseURL`. Used by both the registration and `/checkin` paths.
-    private static var baseURL: URL? {
-        if let override = PropertyPersistentFlags.shared.telemetryDebugServerURL?
-            .trimmingCharacters(in: .whitespacesAndNewlines),
-            !override.isEmpty,
-            let url = URL(string: override)
-        {
-            return url
-        }
-        return productionBaseURL
-    }
+    private static let telemetryAppName = "TrioAdapt"
+    private static var baseURL: URL? { nil }
 
     private static let weeklyInterval: TimeInterval = 7 * 24 * 60 * 60
     private static let dailyInterval: TimeInterval = 24 * 60 * 60
@@ -179,6 +153,7 @@ final class TelemetryClient: Injectable {
     /// overdue checks during cold launch, foreground transitions, and natural
     /// CGM background activity.
     func scheduleRecurring() {
+        guard Self.baseURL != nil else { return }
         lock.lock()
         defer { lock.unlock() }
 
@@ -194,6 +169,7 @@ final class TelemetryClient: Injectable {
 
     /// Fire-and-forget convenience for synchronous lifecycle callbacks.
     func checkAndSendIfOverdue(reason: SendReason) {
+        guard Self.baseURL != nil else { return }
         Task.detached { await self.sendIfOverdue(reason: reason) }
     }
 
@@ -201,6 +177,7 @@ final class TelemetryClient: Injectable {
     /// actor gate, preventing overlapping requests and enforcing a one-hour
     /// retry delay after an unsuccessful attempt.
     @discardableResult func sendIfOverdue(reason: SendReason, now: Date = Date()) async -> Bool {
+        guard Self.baseURL != nil else { return false }
         let sharingEnabled = PropertyPersistentFlags.shared.telemetrySharingEnabled != false
         let lastSentAt = sharingEnabled ?
             PropertyPersistentFlags.shared.telemetryLastSentAt :
@@ -231,6 +208,7 @@ final class TelemetryClient: Injectable {
     /// operation while allowing an already-running app enough time to finish
     /// its daily request before iOS suspends it.
     func checkAndSendIfOverdueInBackground() {
+        guard Self.baseURL != nil else { return }
         Task { @MainActor in
             var backgroundTaskID = startBackgroundTask(withName: "Daily Telemetry Check-In")
             await sendIfOverdue(reason: .backgroundActivity)
@@ -243,6 +221,7 @@ final class TelemetryClient: Injectable {
     /// the caller's decision — startup handles the SHA-change shortcut, the
     /// timer handles 24h cadence.
     func maybeSend(reason: SendReason = .manual) async {
+        guard Self.baseURL != nil else { return }
         guard PropertyPersistentFlags.shared.telemetrySharingEnabled != false else {
             return
         }
@@ -395,6 +374,7 @@ final class TelemetryClient: Injectable {
     }
 
     private func sendAnonymous(reason: SendReason) async -> Bool {
+        guard Self.baseURL != nil else { return false }
         func failed(_ reason: String) -> Bool {
             PropertyPersistentFlags.shared.telemetryLastFailureReason = reason
             return false
@@ -445,6 +425,7 @@ final class TelemetryClient: Injectable {
     /// Successful sends clear that failure-backoff timestamp and advance the
     /// normal 24-hour cadence.
     @discardableResult func send(reason: SendReason) async -> Bool {
+        guard Self.baseURL != nil else { return false }
         func failed(_ reason: String) -> Bool {
             PropertyPersistentFlags.shared.telemetryLastFailureReason = reason
             return false

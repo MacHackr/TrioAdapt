@@ -82,6 +82,9 @@ def check_sources():
     entitlements = plistlib.loads((RESOURCES / "Trio.entitlements").read_bytes())
     require(all(info[k] == "$(APP_DISPLAY_NAME)" for k in (*NAMES, "CBBundleDisplayName")), "Inconsistent name")
     require(info["AppGroupID"] == "$(APP_GROUP_ID)", "Wrong app group metadata")
+    require("aps-environment" not in entitlements, "Remote notification entitlement found")
+    require("remote-notification" not in info["UIBackgroundModes"], "Remote background notification enabled")
+    require("bluetooth-central" in info["UIBackgroundModes"], "Bluetooth support missing")
     require(entitlements["com.apple.security.application-groups"] == ["$(APP_GROUP_ID)"], "Shared group override")
     require([u["CFBundleURLSchemes"] for u in info["CFBundleURLTypes"]] == [["$(APP_URL_SCHEME)"]],
             "Unexpected URL registration")
@@ -110,6 +113,7 @@ def comparison_files(root=RESOURCES, *, complete=None):
 def check_product(app):
     info = plistlib.loads((app / "Info.plist").read_bytes())
     require(info["CFBundleIdentifier"] == "org.nightscout.offline.trioadapt.bench", "Unexpected offline bundle")
+    require("remote-notification" not in info.get("UIBackgroundModes", ()), "Unexpected remote background mode")
     require(info["AppGroupID"] == "group.org.nightscout.offline.trioadapt.bench", "Unexpected offline group")
     require(info["CFBundleExecutable"] == "Trio" and (app / "Trio").is_file(), "Missing Trio executable")
     require(all(info[k] == "TrioAdapt" for k in NAMES), "Wrong installed name")
