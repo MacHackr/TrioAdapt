@@ -1,0 +1,24 @@
+{
+  "binary_sha256": "233c921b07a042ec4fdd4e98dc393da6299c0a4d2aa3160e207606f64700b2ff",
+  "comparisons": 15,
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "offset-trio-history.json": "f7ec3759f65ae21a5b35240d023d6045eacc7fff04cf59ab12caba7cc955361e",
+    "offset_analysis.py": "9eba47ecbb20dbee4bd7e6a587a97d07ce966e6ee0587a2743a93db075d04eae",
+    "offset_exact.py": "6057f3930e24c1f48fbf9ea0be623b91148262b63f59593ba42dc7c5616aae1b",
+    "offset_outcomes.py": "ad90403b8bc7a798693e41c57cfda1a6eff8ba081d90755ca9bb73472c1081a1",
+    "predictors.json": "3a5d455833c0a3d87bf0251ff9e5c141c2235d738959c8192f52c00a114daaa0",
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394"
+  },
+  "outputs": {
+    "trio-condition.csv": "630a745fe610da03e2354e817b8f0b5aecce500774516ce4d28f7ae9abbad48f",
+    "trio-details.json": "c3aad8247609f8b7b16597ce93769ed15eee9b78d447bedae4619ba8661f7c60",
+    "trio-effects.csv": "34bb0f29d6af0ac8b01cee71872bf834c77a988ac22cd497f3d823919dd5728b",
+    "trio-enumeration.csv": "1402b18cda1b246018f5dd1400527470b837f371fda315950ca1973eba6fc98b",
+    "trio-events.csv": "3a1027ed9639c1ef783c1a9e2d2a45ca45b1388d87d058a9a14591063052c721",
+    "trio-losses.csv": "10a1bc5f61c8a82ae5c4e05cb96d9b538e1884529dc79d9f1fd98c931ad70dde",
+    "trio-summary.csv": "c9bebab1a57693cfb2719421ecca2bc9040b32d47e5cb6c05fe8e286c89e3e5d"
+  },
+  "stage": "trio"
+}

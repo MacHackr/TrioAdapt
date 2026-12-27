@@ -1,0 +1,16 @@
+plan,left_arm,right_arm,profiles,pairs_per_cell,point,bootstrap,exact_draws,warnings
+offset,regime,trio,4,8,8,5,5,3
+offset,adapt,trio,4,8,7,5,5,9
+offset,combined,trio,4,8,10,6,6,1
+offset,memory,trio,4,8,13,7,7,1
+offset,regimeMemory,trio,4,8,11,7,7,1
+offset-low,regime,trio,4,4,10,8,8,0
+offset-low,adapt,trio,4,4,9,6,6,4
+offset-low,combined,trio,4,4,10,8,8,2
+offset-low,memory,trio,4,4,10,8,8,3
+offset-low,regimeMemory,trio,4,4,11,8,8,0
+offset-high,regime,trio,4,4,8,4,4,3
+offset-high,adapt,trio,4,4,7,2,2,9
+offset-high,combined,trio,4,4,11,3,3,1
+offset-high,memory,trio,4,4,13,6,6,1
+offset-high,regimeMemory,trio,4,4,11,6,6,2

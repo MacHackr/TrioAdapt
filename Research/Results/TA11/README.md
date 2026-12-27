@@ -206,3 +206,65 @@ allen 682.352 Byte mit den neu zusammengesetzten Verläufen überein.
 Die acht App-Pakete enthalten je zehn Sensorverläufe.
 [Rechenbeleg und Stichproben](offset-trio-history.json) ·
 [Rückkehr nach einem eintägigen Wechsel](offset-trio-recovery.csv).
+
+## Gegenüber dem unveränderten Trio 1.1.0
+
+**Der vorab bestimmte Wechselfilter verfehlt das gemeinsame
+Ziel.** Acht von vierzehn Bedingungen sind in den Punktschätzungen
+erfüllt, fünf auch mit dem jeweiligen Intervall. Sowohl im
+Bootstrap als auch über alle 256 geordneten Profilziehungen mit
+Zurücklegen ergeben sich fünf. Die vier Profile gehen stets mit
+beiden Startfehlern in die gemeinsame Auswertung ein. Acht Paare
+pro Zeile bedeuten hier vier unabhängige Modellprofile.
+
+| Dauerhafter Bedarf | Verfahren zur Prüfung | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Änderungen | Rettungen |
+|---|---|---:|---:|---:|---:|---:|
+| höher | fest | +5,259 | +0,014 | 0 | 0 / 0 | 1 / 2 |
+| höher | täglich | +3,479 | +0,065 | 0 | 5 / 8 | 1 / 2 |
+| niedriger | fest | −0,441 | −0,571 | −0,231 | 0 / 0 | 50 / 62 |
+| niedriger | täglich | −0,615 | +0,253 | −0,152 | 10 / 10 | 35 / 34 |
+
+Die Differenzen in Prozentpunkten beziehen sich auf Sensorzeit,
+die Summen auf Wechselfilter / Trio. Beim Anstieg und **zu niedrigem**
+Startprofil gewinnt der Filter täglich 5,411 Punkte Zielzeit ohne
+zusätzliche niedrige Zeit. Bei **zu hohem** Startprofil gewinnt er
+1,548 Punkte, die Zeit unter 70 steigt aber um 0,130 Punkte. Bei
+Minderbedarf sinkt die tägliche Zielzeit in beiden Startlagen.
+Die [Einzelbeispiele](../Exposure/README.md) zeigen, wie stark
+Profil 401 die Bilanz der niedrigen Zeiten beeinflusst.
+
+### Was bedeutet eine schnellere Reaktion?
+
+Bei festem Profil zeigt der interne Faktor den Anstieg nach 24 Stunden
+in drei gegenüber einem Fall an, nach 48 Stunden in je fünf von acht
+Fällen. Beim Rückgang sind es nach 24 Stunden fünf gegenüber drei,
+nach 48 Stunden acht gegenüber drei. Der schnellere Rückgang des
+Faktors geht dennoch mit **weniger** Zielzeit und bei täglicher
+Prüfung mit derselben Zahl von Änderungen einher.
+
+Am Tag nach einem eintägigen Anstieg nimmt die tägliche Zielzeit
+um 0,955 Punkte zu und die Zeit unter 70 um 1,042. Nach eintägigem
+Rückgang sinkt die Zielzeit am Folgetag um 1,172 Punkte, die
+Zeit unter 70 steigt um 0,434. Über sechs Tage zählt der Filter
+in diesen beiden Pulsversuchen fünf gegenüber fünf und neun
+gegenüber sechs Änderungen. Für die Zähler sind die zwei
+unterschiedlichen Richtungen daher nicht austauschbar.
+
+### Frühere Entwürfe auf denselben Fällen
+
+Der erste Entwurf erreicht 7, die Kombination 10, das
+Mahlzeitengedächtnis 13 und der Wechselfilter mit Gedächtnis 11
+der 14 Punktkriterien. Beim Mahlzeitengedächtnis allein genügen
+fünf statt acht sowie acht statt zehn Änderungen. Bei sinkendem
+Bedarf und täglicher Prüfung fehlt das Zielzeitkriterium mit
+−0,318 Punkten. Diese ergänzenden Ergebnisse ändern weder die
+festgelegte Hauptpaarung noch die ursprüngliche TA‑01-Prüfung.
+
+[Übersicht](Comparisons/trio-summary.csv) ·
+[Effekte und Intervalle](Comparisons/trio-effects.csv) ·
+[Alle Profilziehungen](Comparisons/trio-enumeration.csv) ·
+[Einzelverluste](Comparisons/trio-losses.csv) ·
+[Prüfereignisse](Comparisons/trio-events.csv) ·
+[Startvergleich](Comparisons/trio-condition.csv) ·
+[Detailwerte](Comparisons/trio-details.json) ·
+[Eingangs- und Ergebnisbeleg](Comparisons/trio.json)
