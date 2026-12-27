@@ -1,0 +1,37 @@
+{
+  "cases": 960,
+  "days": 4800,
+  "earlier_checks": 3200,
+  "inputs": {
+    "CERTAINTY.md": "91f2c1d80128cdc70d3bc18c6fcc3b3555cbf53661fabf254c542795cfbf1e2b",
+    "cadence.py": "df33859354addfaa9a301a1e5492a84656f82b2e2d5ba62cae26a32ddbd069be",
+    "certainty.py": "102dc1235f94681abc84dc240db4dc4a37e2dffbcbf8d4b204a854ecba90612a",
+    "certainty_measure.py": "8d77926972a82993cfb59d23eda2bcbb0ef92c9cb64a32a3dfcdd5e4bf576fa4",
+    "certainty_oracle.py": "bddba970d889781a6bee80279e6a5bf603b113fde3f08a6fda0d5344cbbbc8fb",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "review_bound.py": "5e4384b3dfe9a030502b5705630d29955b4f690b4a2419b9823272a5a989b2cf",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "leads": [
+    360,
+    140,
+    120,
+    60,
+    30,
+    15,
+    10,
+    5,
+    0
+  ],
+  "outputs": {
+    "primary-controllers-days.csv": "0f8252348a55c4fe2e36f7f0aa5563962964d71a519f4c7dfca84b089653ee81"
+  },
+  "paired_sha256": "2478140c4532e035e9d46641bff148fbb338283c73b48ec41573a52e53770250",
+  "plan": "primary",
+  "prefixes": 1387200,
+  "stage": "controllers",
+  "timing_sha256": "e47730ae365e9bed1bb270b5c2e28f3fb4a95b46bd0fd4e077d8f4f886193e89"
+}

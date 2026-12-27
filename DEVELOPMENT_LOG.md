@@ -4081,3 +4081,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Das ist die Gegenprobe innerhalb der adaptiven Regler.
   Wiederholungen für Hovorka und der separate Vergleich
   mit der vollständigen Referenz folgen.
+
+## 2026-12-27 09:22 · 293 · TA-18 – Vorlauf kann die Rangfolge umkehren
+
+- Für 003–010 je 289 Zeitpunkte an 4.800 Tagen aus
+  Rohverläufen geprüft und aus den abgelegten Klassen
+  reproduziert. 3.200 Übereinstimmungen mit TA-09b.
+- In der ersten Fassung mit Lernen 20 statt 32 Änderungen
+  auf 160 Aufgaben. Mit 15 Minuten Vorlauf 782 statt 772
+  Angebote, mit zehn Minuten 23 statt 47. Davon erfüllen
+  zwölf Fälle gleichzeitig beide Entlastungsziele und die
+  zusätzlichen Bedingungen. Vergleich mit abgeschaltetem
+  Lernen, keine Aussage zum Original.
+- Nachträgliche Folgerung für vollständige Tage dokumentiert
+  und über alle 53 möglichen Paare geprüft. Ab 15 Minuten
+  schließen die Modellregeln weniger Angebote zusammen mit
+  weniger Änderungen aus. Weitere Gruppen getrennt prüfen.

@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "comparisons": 270,
+    "deadlines": 324,
+    "pairs": 800,
+    "times": 266
+  },
+  "inputs": {
+    "certainty_analysis.py": "fd3a23a953d21680c6fbb15e3563fc7b2133372e01b1fd21e2ac425fcf8f9947",
+    "certainty_tables.py": "782fbdc570ba6a412917f40a7efc4456ef166ee57b9f480ae1b67e82a025ac15",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "1fafe45ce9c990e474fcdb647df6a93ba9a6f2f172544a27ac841fd1365a62d0"
+  },
+  "outputs": {
+    "primary-controllers-comparisons.csv": "0939fe32f80ffa573483e3e379b95d7f47c8c5beff8b099eb126ce2c5644326b",
+    "primary-controllers-deadlines.csv": "c441267b927b0ab338a3a83ab56de26f00588dc227cc2456b3fa1a964455625e",
+    "primary-controllers-pairs.csv": "daba018a09e7b7efe362c56cc91b86632f94e5744b074051f75d206fc79d5562",
+    "primary-controllers-times.csv": "9d402c0e9cf7cfab1dda1a0d3b301105b77e576549a04b624244f0656c34bf74"
+  },
+  "plan": "primary",
+  "stage": "controllers"
+}
