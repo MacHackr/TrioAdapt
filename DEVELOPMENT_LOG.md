@@ -5302,3 +5302,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Ansicht des bestehenden Trio-Targets zeigt nur bei vollständiger Gruppenauswahl, bei wie vielen Regeln die Einsparung in beiden Richtungen belegt, offen oder ausgeschlossen ist. Alle vier Grenzen sind einzeln wählbar. Jede öffnet die zugehörigen Zahlen und bei Abweichung ein belegtes Paar. Die Modellverläufe und App-Einstellungen bleiben unverändert.
 - Ergänzt die geräteunabhängigen Eingaben und die eigentlichen SwiftUI-Darstellungstests für 320 und 393 Punkte. Syntax der drei nativen Dateien geprüft. Die Auswahl für den iOS-Testhost umfasst mit dem Health-Diensttest 319 Deklarationen in 81 Gruppen. Vollständiges Apple-Rendering und Gerätebau bleiben offen. Die Eingaben nach der laufenden optimierten Übersetzung erneut prüfen.
+
+## 2026-12-27 15:43 · 448 · TA‑24 · Mahlzeitengedächtnis bei 301–308
+
+- 80 Paare und 1.120 Abschnitte aus dem Roharchiv der Mahlzeitenkoordination neu geprüft. Der zweite Durchgang kommt ohne das Simulationsverzeichnis aus.
+- Bei täglicher Prüfung und Rückgang treten in allen acht Paaren beide Richtungen der Zielzeit auf. 273,75 gegenüber 270 exklusiven Minuten ergeben +3,75 netto. Im Profil 308 ist die modellierte Tiefzeit unter 70 über 220 Minuten länger, obwohl der Gruppenmittelwert sinkt.

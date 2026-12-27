@@ -43,3 +43,30 @@ Im Modellplasma sind es 20, 150 und 125 Minuten. So entstehen beim
 selben Paar −25 Minuten laut Sensor und +130 Minuten im Modell.
 Auch das Vorzeichen der Zielzeit dreht sich von +105 auf −75.
 Das Modellplasma ist ein zusätzliches Signal der Simulation.
+
+## Mahlzeitengedächtnis bei 301–308
+
+[Gruppen](coordination-groups.csv) · [Paare](coordination-pairs.csv) ·
+[Lernkurven](coordination-learner.json.gz) · [Prüfsummen](coordination.json)
+
+**3,75 Minuten mehr Zielzeit in sechs Tagen** stehen bei
+dauerhaftem Minderbedarf mit täglicher Prüfung **543,75 Minuten
+unterschiedlicher Zuordnung zum Zielbereich** gegenüber. Alle acht
+Paare enthalten Abschnitte mit Vorteil für die eine und andere
+Abschnitte mit Vorteil für die andere Seite. Schon der Tagesvergleich
+wechselt die Richtung. Am ersten Tag sind es im Mittel +39,375,
+am vierten −29,375 Minuten im Sensorziel.
+
+| Sechs Tage mit Rückgang | Nur Trio | Nur Gedächtnis | Beide | Differenz |
+|---|---:|---:|---:|---:|
+| Zielbereich, Sensor | 270 | 273,75 | 7.352,5 | +3,75 |
+| Zielbereich, Plasma | 267,5 | 286,875 | 7.303,75 | +19,375 |
+| Unter 70, Sensor | 208,125 | 83,125 | 91,875 | −125 |
+| Unter 70, Plasma | 217,5 | 73,125 | 83,75 | −144,375 |
+
+Für Profil 308 fällt der Einzelvergleich anders aus. An
+475 Sensorminuten liegt allein Trio im Ziel, an 135 allein das
+Gedächtnis. An 250 Minuten ist nur das Gedächtnis unter 70,
+an 55 nur Trio. Im Modellplasma betragen die entsprechenden
+niedrigen Zeiten 245 und 25 Minuten. Diese Ergebnisse gehören
+zum [Modellvergleich TA‑07](../TA07/README.md).
