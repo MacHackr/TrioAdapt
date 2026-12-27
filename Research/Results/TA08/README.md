@@ -84,3 +84,48 @@ oder nicht beobachtete Zeiten. Die Intervallrechnung erfolgt wie
 in TA‑01 mit ganzen Profilen als Resampling-Einheit.
 Die [Reproduktion](../../Study/README.md) erfordert für die
 Kreuzkontrolle der früheren Fälle auch die TA‑06b-Messungen.
+
+## Hovorka 101–108
+
+[4.160 Versuche](transfer-observations.csv.gz) ·
+[Quellen und Prüfsummen](transfer-manifest.json) ·
+[alle Zeitmuster](transfer-summary.csv) · [16 Bedingungen](transfer-gate.csv)
+
+Zwei tägliche Lücken, festes Profil. Je 16 Läufe, wieder mit
+gewichteten Teilstunden gegenüber Neustart. Die endliche Grenze
+von 144 Stunden gilt auch bei ausbleibender Erkennung.
+
+| Bedarf | Reaktion bis 72 h | Zeit begrenzt, h | Im Ziel | Unter 70 | Unter 54 | Rettungen |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Dauerhaft +25 % | 15 / 5 | 31,50 / 102,50 | 86,758 / 84,848 | 0,063 / 0,011 | 0 / 0 | 2 / 0 |
+| Dauerhaft −25 % | 16 / 8 | 13,81 / 77,75 | 87,973 / 87,855 | 3,746 / 3,831 | 0,425 / 0,473 | 112 / 117 |
+
+**13 von 16** Punktbedingungen und acht Intervallbedingungen.
+Beim Anstieg wächst die Zielzeit um 1,910 Punkte (+0,669 bis +3,302).
+Gleichzeitig steigen gemessene und modellierte Zeit unter 70.
+Die zwei zusätzlichen Rettungen betreffen beide Startwerte von
+Profil 107. Beim Abfall sinkt die gemessene Zeit unter 54 um
+0,048 Punkte (−0,089 bis −0,015). Trotz dieser Differenz bleiben
+viele modellierte Tiefs. Profil 101 mit Startwert 8102 benötigt in
+diesem Versuch 20 simulierte Rettungen in sechs Tagen.
+
+Nach der ersten Lücke aktualisiert der alte Zeitgeber die Schätzung
+in keinem der 80 Fälle. Anders als bei simglucose überquert ein Teil
+trotzdem die Reaktionsschwelle. Die verschobene Uhrzeit der Lücken
+lässt je nach Profil vorab schon unterschiedlich viele Messungen zu.
+Die begrenzte Zeit ist deshalb hier besonders wichtig. Für die nur
+fünf erkannten Anstiege liegt der Median mit Neustart bei elf Stunden,
+für die 15 erkannten mit Teilstunden bei 21 Stunden.
+
+Beim eintägigen Anstieg kehren neun von neun und beim eintägigen
+Abfall 16 von 16 Reagierenden in das Ausgangsband zurück, im Mittel
+nach 15,33 bzw. 15,75 Stunden. Beim Neustart kehrt keiner der fünf
+bzw. acht Reagierenden im Beobachtungszeitraum zurück. Bei stabilem
+Bedarf steigt die Zahl anhaltender Fehlverschiebungen von eins auf fünf.
+
+**Regelmäßig einzelne fehlende Werte bleiben problematisch.** Bei
+einem fehlenden Takt pro Stunde kommt es auch mit Teilstunden zu
+keiner Aktualisierung nach der ersten Unterbrechung. Bei dauerhaft
+niedrigerem Bedarf gibt es dann 243 Rettungen und 173 nicht beobachtete
+Modellwerte unter 70, davon 23 unter 54. Bei den zwei täglichen
+Lücken waren die entsprechenden verdeckten Werte jeweils null.

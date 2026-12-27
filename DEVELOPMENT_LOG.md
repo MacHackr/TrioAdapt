@@ -1818,3 +1818,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Die Zweitageregel lässt jeweils vier zulässige Anlässe aus.
   Unverändertes Trio bleibt ein gesonderter Vergleich. Die
   Wiederholung auf früheren Profilgruppen läuft.
+
+## 2026-12-27 02:03 · 132 · TA‑08 · Zusätzliche Zeitgeber auf Profilen 101–108
+
+- 4.160 vollständige Experimente nach 13 Lückenmustern mit
+  unabhängiger Kontrolle von Ausfallpositionen, Reglerzuständen
+  und Referenzwerten. 13 von 16 Punktbedingungen und acht der
+  16 Intervallbedingungen für Teilstunden gegenüber Neustart.
+- Abfall im Hauptmuster 16 statt acht Reaktionen bis Stunde 72.
+  Bei Anstieg mehr Zeit unter 70 und zwei zusätzliche Rettungen.
+  Bei einer Messlücke pro Stunde bleibt die Lernaktualisierung
+  nach der ersten Lücke aus. Der Abfall zeigt dann 173 verdeckte
+  Modellwerte unter 70. Die Gruppe 201–208 läuft noch.
