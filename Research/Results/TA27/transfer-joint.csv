@@ -1,0 +1,3 @@
+plan,arm,n,hit,by24,by48,holds24to48,holds24toEnd,holds48toEnd,quiet,pulses,returns24,pulse_then_return,returns_hold,pulse_then_hold,all_first,all_hold,all_hold48_long,six,six_hold24,six_hold48,goal,goal_hold24,goal_hold48
+transfer,adapt,16,16,11,16,6,3,6,15,11,14,10,6,4,10,2,3,3,2,3,0,0,0
+transfer,trio,16,8,1,3,0,0,0,5,1,8,0,0,0,0,0,0,,,,,,

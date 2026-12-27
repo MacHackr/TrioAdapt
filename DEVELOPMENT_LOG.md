@@ -6105,3 +6105,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Separate Fensterauswertung im Fünfminutentakt. Getrennte Uhren für Anstieg, Rückgang, konstanten Bedarf und die Zeit nach jedem kurzen Impuls. Identische Medianwerte und der identische erste Tag je Richtung sind Voraussetzung. Der erste Treffer wird gegen die unveränderte Auswertung geprüft.
 - Acht Tests erfolgreich, darunter ein unabhängiger direkter Vergleich aller überlappenden Fenster mit der Summenmethode, die gemeinsamen Randzeiten 24 und 48 Stunden, fehlende Reaktion, fehlerhafte Vorgeschichte und numerische Grenzwerte. Noch keine neuen Studienzahlen.
+
+## 2026-12-27 22:57 · 604 · TA‑27 · Durchhaltevermögen in beiden Modellen
+
+- 768 Uhren für 48 Profil-Start-Kombinationen zweimal aus den vorhandenen Archiven berechnet. Alle ursprünglichen Zeiten und die Signale von TA‑15 und TA‑16 stimmen, ebenso die Faktorfolgen am gemeinsamen ersten Tag. 24 Tests einschließlich Abschlussprüfer erfolgreich. Die erneute Berechnung ist jetzt Teil der Gesamtprüfung.
+- Bei festem Profil lernend innerhalb von 48 Stunden in beiden langen Richtungen 32/32 bzw. 16/16 erste Treffer, ab 48 Stunden durchgehend nur 17/32 bzw. 6/16, mit Trio jeweils null durchgehend. Das Halten ab 24 Stunden, die Reaktion und stabile Rückkehr in beiden kurzen Fällen und die unauffällige Kontrolle zusammen treffen auf 14/32 und 2/16 zu. Auch bei günstigem Signal kein gemeinsamer Erfolg für Glukose und weniger Änderungen in beiden Richtungen.

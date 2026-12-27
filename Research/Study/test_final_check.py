@@ -78,6 +78,7 @@ class FinalArchiveTests(TestCase):
             self.assertIn(("rule_report",), commands)
             self.assertIn(("assignment_report", "all"), commands)
             self.assertIn(("assignment_bounds", "all"), commands)
+            self.assertIn(("signal_report", "all"), commands)
             for flags in ((), ("--trio",)):
                 self.assertIn(("regime_contrasts", "primary", "transfer", "validation", "coordination",
                                "stress", "settings", "model", *flags), commands)

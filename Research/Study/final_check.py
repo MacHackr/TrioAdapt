@@ -79,7 +79,7 @@ def temporary_reports():
 
 
 def paired_reports():
-    """Use the archived summaries, trajectories and branch certificates of TA-11 through TA-20 and TA-23."""
+    """Recheck paired summaries, trajectories and branch certificates, including the TA-27 clocks."""
     check("offset_analysis")
     check("offset_analysis", "--trio")
     check("schedule_analysis", *COHORTS)
@@ -100,6 +100,7 @@ def paired_reports():
     check("rule_report")
     check("assignment_report", "all")
     check("assignment_bounds", "all")
+    check("signal_report", "all")
 
 
 def learning_reports():
