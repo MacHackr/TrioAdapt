@@ -29,7 +29,7 @@ keine allgemeine Geschwindigkeitsaussage und kein Glukoseergebnis.
 - Binärdatei der Einzellaufserie und der zehn direkten sigmoidalen
   Kontrollen aus `4b94387c0` mit SHA-256 `55880fd0…`.
 - Binärdatei für gemeinsame Vorgeschichten aus `83dc60fd4` mit
-  SHA-256 `43b7b4ed…`. Nach vollständiger Prüfung startet die
-  Erhebung der festgelegten 32 Gruppen zu je zehn Fällen.
+  SHA-256 `43b7b4ed…`. Nach vollständiger Prüfung der Kontrollen
+  begann die Erhebung der 32 Gruppen zu je zehn Fällen.
 - Eine Datei mit der Endung `.partial.csv` dient der Sicherung.
   Sie bleibt aus allen endgültigen Vergleichen ausgeschlossen.

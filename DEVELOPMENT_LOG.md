@@ -2628,3 +2628,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   der Termine, des Messverlaufs und der Quittungsprüfung abgewiesen.
   Die vollständigen numerischen Modellläufe der Kontrollen werden
   erst mit gesichertem TA‑10b-Ausgang möglich.
+
+## 2026-12-27 04:34 · 191 · TA‑02 · Erstes vollständiges Profil der sigmoidalen Option
+
+- Die vier Gruppen des Profils 003 umfassen 40 vollständige
+  Verläufe. 34.497 ursprüngliche Berechnungen und 57.663
+  Wiederholungen in 92.160 Schritten rekonstruiert. Die 30
+  vorherigen technischen Kontrollen erneut bytegleich.
+- Prüfsumme des Zwischenstands
+  7e11f9820dff7ef598f8abccf0b971979ace47aab18c9f164e5439db25db2310.
+  Die Erhebung läuft mit Profil 004 weiter. Logarithmische
+  und sigmoidale Verläufe bleiben getrennt von der
+  Hauptreferenz und bis zur Vollständigkeit ungemittelt.
