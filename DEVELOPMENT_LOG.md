@@ -5437,3 +5437,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Originalverläufe der Modellvarianten sind für 003 bis 006 mit beiden Startwerten und je drei Szenarien vollständig. 48 von 96 Läufen, SHA‑256 `8da89e153d68402555cf8bd894537baaaba1fcb03d4b11a4ed5ab1c0bb896fdb`. Der Teilstand ist von den vollständigen Auswertungen ausgeschlossen.
 - Weiter mit den unveränderten Versuchen für 007 bis 010. Nach dem laufenden Auftrag den vollständigen Wiedereinstieg für den zuvor separat nachgerechneten Fall des Profils 004 ausführen.
+
+## 2026-12-27 16:38 · 475 · TA‑25c · Wiederaufnehmbare Auswahl der fehlenden Verläufe
+
+- Die Ausführung verknüpft unveränderte Prüfnachweise, Quellen und Tagesabschnitte. Sie startet nur dann eine neue vollständige Simulation, wenn kein vorhandener Verlauf die fünf Entscheidungen reproduziert. Die beiden Kontrollkurven mit abweichenden Grenzen liegen separat und fließen niemals in die Auswahl ein.
+- 13 Tests zu Aufbau, Beleg und Auswahl bestanden. Änderungen von Quelle, Binärstand, Reihenfolge oder einem Kontrollverlauf werden erkannt. Noch keine neuen Studienergebnisse. Der Abgleich der ursprünglichen Verläufe und die getrennte Übersetzung laufen.

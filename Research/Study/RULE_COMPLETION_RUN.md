@@ -65,3 +65,28 @@ einer vollständigen Übereinstimmung der Änderungen zählen für die
 jeweilige Regel ihre eigenen neu berechneten Prüfmarkierungen.
 Die ursprünglichen Gesamtzahlen der alternativen Regel werden
 dadurch nicht an einen später abweichenden Verlauf angehängt.
+
+## Zusätzliche Verläufe erzeugen
+
+```bash
+python3 Research/Study/rule_replay.py spots
+python3 Research/Study/rule_replay.py fill
+python3 Research/Study/rule_replay.py check
+```
+
+Die [Simulation](rule_replay.py) prüft vorab erneut beide
+Originalkontrollen und den Quellstand. Die zwei Kontrollläufe
+unter der abweichenden Regel erhalten andere Dateinamen und
+sind nie Eingabe der Auswahl. Die Reihenfolge zwischen diesen
+beiden Läufen und der Hauptrechnung ist deshalb ohne Bedeutung.
+Für `fill` können disjunkte Startwerte getrennt verarbeitet
+werden, beispielsweise mit `--seeds 4101 4103` und
+`--seeds 4102 4104`. Der Kontrollschritt verlangt den
+vollständigen Satz. Jede zusätzliche Simulation erzeugt eine
+eigene komprimierte Datei im Unterverzeichnis `exports`.
+Ein Wiederanlauf akzeptiert keine abweichende Vorgeschichte.
+
+Die Zahl 25.920 beschreibt den Umfang des täglichen Vergleichs
+mit 81 Regeln, zwei Verfahren, 32 Startkombinationen und fünf
+Szenarien. Sie ist weder die Zahl verschiedener Trajektorien noch
+die Zahl unabhängiger Beobachtungen.
