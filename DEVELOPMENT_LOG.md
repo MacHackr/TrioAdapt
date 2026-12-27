@@ -4177,3 +4177,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Explorative Ergänzung nach Kenntnis der übrigen Daten.
   Keine Änderung der Auswahl, der anderen Vergleiche oder
   der eingefrorenen Hauptkriterien.
+
+## 2026-12-27 09:34 · 300 · TA-14 – Ergebnis der Wiederholung auf 201 bis 208
+
+- Alle 480 Verläufe in den früheren Terminplänen bestätigt.
+  Zwei identische Auswertungen für 120 vollständige Fälle.
+- 61 auf 50 Änderungen und 74 auf 63 Angebote durch die
+  Erstauslassung. Bei allen drei Reglern sinkt sowohl die
+  mittlere Zeit unter 70 als auch die mittlere Zielzeit.
+  Eine neutrale und neun ungünstige Auslassungen.
+- Die Folgereihen 301–308 und 401–404 stehen noch aus.
+  Keine Auslassung wird in der Geräteanbindung verwendet.

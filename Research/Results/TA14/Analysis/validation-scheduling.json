@@ -1,0 +1,28 @@
+{
+  "binary_sha256": "df48d171028e482e56420ad98c72473291b3a247e96fbc346b3ab174b8012576",
+  "comparisons": 480,
+  "group": "validation",
+  "inputs": {
+    "Research/Results/TA12/Schedules/validation.json": "0853c98abebbb98db05fc678d51520d64c0c92921bb6aa227ee149a4e9dca024",
+    "Research/Results/TA14/Measurements/validation.json": "ecc3c605adfe1bbcff7158834ea7004ca88aa9ab9f0ea79ad9a8584b29faebb2",
+    "Research/Results/TA14/Selection/choice.json": "90aa93df719686a98e0c5b601e480d0542a02c7762de2e7646241ad0eda0de88",
+    "Research/Results/TA14/Selection/verification.json": "b38aab342af0bfbee717e021943fb1ee558a9d1d679a653c31fd9fbd34b28a2e",
+    "Research/Study/DEFERRAL.md": "6835954598f9322af325df5df2938b684cfb7ae7a4b13e12291eb304da9a175f",
+    "Research/Study/DEFERRAL_EVALUATION.md": "517b8732e483a04c9987ad94c43a1dd22eb094508b0d8cf8d2372e6776ecfe79",
+    "Research/Study/deferral.py": "9cb86c2a33a10ed8518d399b5a320d43917f1f05f5723e0c14f5374a3c785e86",
+    "Research/Study/deferral_analysis.py": "1b49111dd0d5ccea68be6248228505c252a8c93c748580b0d5736032ae22a020",
+    "Research/Study/deferral_archive.py": "b3e7e95e5b1c3fb7843e1d6875343a0f57ac03d365a2b1353b064bbc9a07aff9",
+    "Research/Study/deferral_effects.py": "44b315a5b4322e83c103dede26c69d0d7ca5b5156015d11b0c618c4090edf8c1",
+    "Research/Study/deferral_fit.py": "c3b54c60dab3fee12e8887d70d5ab9bbf35cdd022f3621db8e6fd4e633132f04",
+    "Research/Study/deferral_verify.py": "de55e7fcd0442585aa49a04f33fc70e11ce44f93179b1c844089bb2eb69d9723"
+  },
+  "outputs": {
+    "validation-scheduling-pairs.csv": "9d6e36f1fcaa2d3979c4fe5cc0605be307cc6cf4caea77eaffff425cbc959bf9",
+    "validation-scheduling-profiles.csv": "c7abd52cd7d3fd9607e6cc3a7eb0b80c8436e5a02a95362475dae61d7a279632",
+    "validation-scheduling-summary.csv": "4ea6ea31868b49a45172ba14094116ccec29c136de16a25c86d1fd38537d8e21"
+  },
+  "pairs": 120,
+  "profiles": 144,
+  "summaries": 72,
+  "trio": false
+}

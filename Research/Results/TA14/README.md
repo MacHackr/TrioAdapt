@@ -250,3 +250,20 @@ Zwei Gruppen erfüllen die [Mittelwertregel](Analysis/transfer-scheduling-summar
 Beim dauerhaften Anstieg sind dennoch elf von 13 Auslassungen
 ungünstig. Für den dauerhaften Rückgang gab es insgesamt nur zwei
 Gelegenheiten, eine davon günstig. [Streuung je Profil](Analysis/transfer-scheduling-profiles.csv).
+
+### Profile 201–208
+
+| Regler | Angebote | Änderungen | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Ungünstig je Auslassung |
+|---|---:|---:|---:|---:|---:|---:|
+| Erste Fassung | 36 → 31 | 29 → 24 | −0,061 | −0,030 | 0 | 3/4 |
+| Kombination | 22 → 19 | 18 → 15 | −0,045 | −0,014 | 0 | 3/3 |
+| Gedächtnis | 16 → 13 | 14 → 11 | −0,026 | −0,009 | 0 | 3/3 |
+
+[120 Fälle](Analysis/validation-scheduling-pairs.csv). Zehn
+Gelegenheiten, alle von der gelernten und der einfachen
+Erstauslassung gewählt. Es entfallen zunächst neun Änderungen.
+Eine Auslassung ist neutral, die anderen neun sind ungünstig.
+Nur ein Fall erfüllt bei weniger Änderungen die Bedingungen
+über sechs Tage. Mit der zusätzlichen Prüfung des Folgetags
+verbleibt kein günstiger Fall. [Alle Gruppen](Analysis/validation-scheduling-summary.csv) ·
+[Profilmittel](Analysis/validation-scheduling-profiles.csv).
