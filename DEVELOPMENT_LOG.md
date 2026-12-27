@@ -5432,3 +5432,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Zuordnung vergleicht vor jeder Wiederverwendung alle ausgeführten Änderungen, die Tageswerte und sieben Prüfsummen der Verlaufsspalten. Nicht ausgeführte Prüfungen werden separat kontrolliert. Eine erneute Herleitung mit umgekehrter Reihenfolge muss dieselben Ergebnisse liefern.
 - Zehn Tests der bisherigen Zusatzrechnung bestanden. Ein unabhängiges kleines Modell mit Rückkopplung bestätigt die hergeleiteten Werte durch 81 vollständige Neustarts. Abweichende Ereignisbezeichnung, Profilstand, unpassende Vorgeschichte oder unvollständiges Ende werden erkannt. Der erneute Abgleich aller 640 Originaldateien läuft.
+
+## 2026-12-27 16:38 · 474 · TA‑01 · Vier Profile der Modellprüfung
+
+- Die Originalverläufe der Modellvarianten sind für 003 bis 006 mit beiden Startwerten und je drei Szenarien vollständig. 48 von 96 Läufen, SHA‑256 `8da89e153d68402555cf8bd894537baaaba1fcb03d4b11a4ed5ab1c0bb896fdb`. Der Teilstand ist von den vollständigen Auswertungen ausgeschlossen.
+- Weiter mit den unveränderten Versuchen für 007 bis 010. Nach dem laufenden Auftrag den vollständigen Wiedereinstieg für den zuvor separat nachgerechneten Fall des Profils 004 ausführen.
