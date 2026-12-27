@@ -1189,3 +1189,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   die gebundenen Dateien ergänzt. 301–308 weiterhin gesperrt.
   Als Nächstes Übertragung in ganzzahlige Swift-Baumtabellen
   implementieren und unabhängig testen.
+
+## 2026-12-27 00:15 · 88 · Erster Originalblock der Gruppe 201–208
+
+- Unter TA‑04 die ersten 10 von 80 vollständigen Original-Trio-Läufen
+  für Profil 201 unabhängig aus den Rohdaten neu bewertet und gegen
+  die gepaarten Eingaben sowie den gespeicherten Programmstand geprüft.
+  Die Teiltabelle hat SHA‑256
+  `d1bcd66051e060ce9ae2a7741d28a0ee630bbc0845222bcdbf74b171f29cbadf`.
+- Die zehn gekürzten virtuellen Verläufe für das iPhone-Prüfmodul als
+  `TA04-201-9101.json` gegen Rohdaten und Tabelle geprüft. Kein
+  vorweggenommener Gruppenvergleich. Die Referenzserie läuft weiter.
