@@ -471,3 +471,12 @@ If access fails, preserve the commit locally and report the failure.
   slots. Rows represent the original, columns the designated learner.
   The tables describe paired simultaneous states, never transitions.
   Do not feed either side's display data into a controller.
+
+## TA-25 · Learning under changed and stable demand
+
+- Preserve the three-arm design in `Research/Study/LEARNING_CONTRAST.md`.
+  Even in validation, compare the first controller with its own
+  learning-off control and the unchanged original. Match the TA-13
+  histories, never pool distinct groups or count reused controls as
+  independent observations. A favorable difference of differences
+  does not supersede an unfavorable direct result.

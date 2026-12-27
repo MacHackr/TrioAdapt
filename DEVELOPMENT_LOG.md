@@ -5333,3 +5333,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Beide Reizfolgen für Profil 104 vollständig. Transferprüfer erneut gegen alle 40 direkten Kontrollverläufe identisch. 80/160 zusammenhängende Referenzfälle mit SHA-256 93e5fe0082e6b9863acc59ad1b0ae16f5d49144662bd7c37f3c7ec0a8f92685d. Zwei iPhone-Dateien aus den Rohdaten erzeugt und alle acht mit den erwarteten Zeitpunkten und Kennzahlen geprüft.
 - Unabhängig davon den festen Stand 450 in ein frisches Verzeichnis ausgepackt. verify_results.py --profiles --reports bestätigt die bisher veröffentlichten 39 Vergleiche mit 22.049 Kennzahlen und den vorhandenen Datenbestand. Die Prüfung umfasst keine noch offenen vollständigen Vergleichsgruppen.
+
+## 2026-12-27 15:59 · 454 · TA‑25 · Kontrast zwischen Lernen bei Wechsel und konstantem Bedarf
+
+- Vor Berechnung der neuen Aufschlüsselung die drei Vergleichsarme, 56 Profil- und Reizkombinationen, Zeitabschnitte und Kontrollrechnungen festgelegt. Anlass ist die bestehende Unterscheidung zwischen dem ersten Entwurf mit und ohne Nachlernen einerseits und dem Gesamtsystem gegenüber Trio andererseits. Wiederverwendete konstante Verläufe begründen keine weiteren unabhängigen Beobachtungen.
+- Jede Differenz soll sich je Fall aus den Vergleichsarmen und aus dem konstanten Anteil plus dem zusätzlichen Wechselanteil zusammensetzen. Keine weitere Verfahrensauswahl und keine Änderung der bisherigen Ziele.
