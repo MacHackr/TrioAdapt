@@ -5368,3 +5368,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Hauptgruppe weist unter der archivierten Regel bei konstantem und dauerhaft verändertem Bedarf jeweils drei Änderungen Abstand auf. Vor der ersten Berechnung für alternative Regeln ist die Rückfrage für alle acht Gruppenvergleiche aus TA‑23 festgelegt, einschließlich beider vorübergehender Richtungen und der Profile einzeln.
 - Die ungünstigere Richtung muss sowohl direkt als auch gegenüber derselben konstanten Kontrolle weniger Änderungen erreichen. Bei unbestimmten Fortsetzungen bleiben wir bei den konservativen Grenzen. Dies ist eine nachträgliche Auswertung bekannter Versuche ohne neue Reglerabstimmung oder Behauptung über Glukosewerte.
+
+## 2026-12-27 16:23 · 461 · TA‑25b · Grenzen aus einer einzigen gemeinsamen Kontrolle
+
+- Die Auswertung bildet für jede der 81 Regeln und beide Dauern zuerst Gruppensummen über dieselben Profil- und Startwertpaare. Erst dann entscheidet die ungünstigere Richtung. Einzelprofilwerte werden separat gebildet. Die ursprüngliche Regel verlangt zwei vollständig bekannte Zählungen je Fall.
+- 17 Tests aus TA‑23 und TA‑25b bestanden. In 3.375 Kombinationen von Intervallen mit insgesamt 42.875 ganzzahligen Belegungen stimmen alle Grenzen exakt mit dem vollständigen Aufzählen überein. Das deckt auch die Gegenbeispiele einer reinen Annäherung an Trio und des vertauschten Maximums vor der Gruppenbildung ab. Die Prüfung der tatsächlichen Studienquellen folgt separat.
