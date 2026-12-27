@@ -5179,3 +5179,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - 768 Versuche und 1.179.648 Entscheidungen beider Intervallverfahren, 2.308.480 auswertbare Vorhersagen. Die unabhängige Rechnung und der zweite Berichtsdurchlauf stimmen überein.
 - Auf eigener Messfolge 49/256 geringere Verluste, darunter 28 Verschlechterungen bei mindestens einer Glukosegröße im geregelten Vergleich. In 15/16 Szenarien weniger Zielzeit als bei festen Grenzen. Bei starkem Rückgang als einziger Ausnahme mehr niedrige Zeit unter beiden Grenzen.
 - Keine täglichen Eingriffe vorgesehen. Der getrennte Vergleich mit Trio folgt nach Abschluss der Originalreferenz.
+
+## 2026-12-27 14:36 · 425 · TA‑11 · Drei vollständige Profile mit versetztem Start
+
+- Die beiden weiteren Gruppen 403/9301 und 403/9302 ergänzen die feste Vergleichsbasis auf 60/80 vollständige Verläufe. Erneut beide Direktauswertungen mit insgesamt 17.248 Referenzaufrufen abgeglichen.
+- SHA-256 der Teiltabelle `881ea02dc96467a9161106b64b853c54ea2caead88f4bab63aca6de0a8b13027`. Die zwei zusätzlichen iPhone-Pakete aus den Rohverläufen erstellt. Alle sechs Pakete gegen die Tabelle geprüft. Die gemeinsame Auswertung folgt mit 404.
