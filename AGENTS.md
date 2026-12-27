@@ -436,3 +436,12 @@ If access fails, preserve the commit locally and report the failure.
 - Before a final status, use the offline command in
   `Research/Study/README.md` on a fixed commit. Do not write to the
   research data archive after publishing its final index.
+
+## Presentation input checks
+
+- After rebuilding the portable module, use
+  `python3 Research/Support/check_render_inputs.py -c release` to
+  execute the actual pre-render setup of the Apple rendering suites on
+  Linux. Update the inventory and extraction tests if the view tests
+  change. This does not compile SwiftUI or execute the Apple renderer.
+  See `Research/BENCH.md` and retain the Apple simulator and device checks.

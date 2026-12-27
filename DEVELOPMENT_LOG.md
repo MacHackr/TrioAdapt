@@ -5216,3 +5216,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Tagesregel-Kontrollen und alle sieben Vergleiche gehören bei vollständigem Archiv zu den Prüfungen `pairs` und `all`. Ergänzter Test für die aufgerufenen Programme. Keine nachträgliche Veröffentlichung im Prüflauf.
 - 28 gezielte Tests bestanden. Im Einstieg die Empfindlichkeit gegenüber der Tagesregel von der Unsicherheit über die untersuchten Profile getrennt. Auch ein robuster Unterschied innerhalb der festen Hauptgruppe ist keine verallgemeinerbare Einsparung.
+
+## 2026-12-27 14:49 · 432 · iPhone · Vorbereitung der nativen Ansichtstests unter Linux
+
+- Die Vorbereitungen der vier nativen Darstellungsgruppen direkt aus den Testdateien übernommen. Asynchrone Eingaben, parametrisierte Breiten, die reine Beschriftung der laufenden Frist und die tatsächliche Bündelsuche bleiben erhalten. Die Kopie endet vor dem Zeichnen durch SwiftUI.
+- Erster Lauf mit dem Debug-Modul und nach Ergänzung der Fristbeschriftung erneuter Lauf mit dem Release-Modul. Alle 22 Tests in vier Gruppen bestanden. 31 Hilfstests einschließlich drei neuer Eingabeprüfungen, 992 App-Quellen, 109 mobile Dateien und 1.196 interne Verweise geprüft.
+- Keine Aussage über die Darstellung selbst, den Apple-Compiler oder die physische Geräteverbindung. Apple-Prüfung bleibt offen.

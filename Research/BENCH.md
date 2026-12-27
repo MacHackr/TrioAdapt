@@ -1220,3 +1220,34 @@ noch die von Dispatch-Warteschlangen, LoopKit, Bluetooth oder
 einer realen Pumpe. Er testet die App-Logik bei vorgegebenen
 Zustellreihenfolgen. Die [Geräteabnahme](DEVICE_MATRIX.md)
 bleibt ein eigener Schritt.
+
+## Eingaben der nativen Darstellungstests unter Linux prüfen
+
+Die Apple-Tests bereiten Verläufe, Vergleiche und Texte vor, bevor
+ein `ImageRenderer` die SwiftUI-Ansicht zeichnet. Diesen ersten
+Abschnitt kann ein Linux-Rechner mit Swift 6.2 direkt aus dem
+Testcode übernehmen. Voraussetzung ist ein aktuelles SwiftPM-Modul
+mit denselben Dateien wie in der App. Ab der Projektwurzel
+beispielsweise mit dem optimierten Modul arbeiten.
+
+```bash
+Research/swift.sh test -c release --filter CohortTests
+python3 Research/Support/check_render_inputs.py -c release
+```
+
+Der [Prüfer](Support/check_render_inputs.py) liest die vier
+`*RenderingTests.swift`-Dateien aus dem iOS-Testziel. Er erhält
+auch asynchrone Berechnungen und die drei Breiten bei parametrisierten
+Tests. Die Kopie endet vor dem ersten Darstellungsabschnitt.
+Der reine Text für die laufende Frist wird aus der App-Quelle
+übernommen. Die Referenzpakete liegen vorübergehend neben dem
+Testprogramm, sodass es die tatsächliche Bündelsuche prüfen kann.
+Es muss die vollständige Anzahl an Tests und Gruppen bestätigen.
+Die Liste der Tests und die Grenzen der übernommenen Abschnitte
+bei Änderungen der Dateien kontrollieren.
+
+Ein grüner Lauf belegt die Vorbereitung der Prüfdaten unter Linux.
+Er überprüft weder die Sichtbarkeit auf kleinen Bildschirmen noch
+die SwiftUI-Typen, Simulatoren und physischen Geräte. Dafür bleiben
+die vollständigen Tests im [Apple-Ablauf](Support/apple.sh)
+erforderlich.
