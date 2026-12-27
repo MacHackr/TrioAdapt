@@ -5483,3 +5483,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden vorgeschriebenen Kontrollen mit 12/3/73/2 stimmen bei allen 755.971 Byte mit dem historischen Lauf überein. Das Programm und die 73 identischen Originalquellen sind im Beleg gebunden. Erst nach dieser Kontrolle begannen die Gegenproben mit verschobenen Grenzen.
 - Zwei neue adaptive Verläufe und eine unabhängig von der Rekonstruktion berechnete adaptive Stichprobe sind als vollständige Rohkurven gesichert. Diese drei Gzip-Dateien wurden zusätzlich auf Integrität geprüft. Die übrigen Rückkopplungen und der abschließende Abgleich folgen.
+
+## 2026-12-27 17:14 · 484 · Sensornachrichten vor der ersten Warteschlange an die Sitzung binden
+
+- Die erweiterte Prüfung mit den Originalmethoden aus c5976e553 fand bei 5 von 10 zusätzlich gesteuerten Reihenfolgen eine Änderung des neuen Testzustands. Zwei alte Werte erhöhten den Zähler, ein um eine Sekunde vorauseilender Zeitstempel erreichte die Abfragewarteschlange. Ein alter Fehler und ein reiner Anzeigewert beendeten die neue Sitzung. Keine Funkstrecke oder echte Pumpe war beteiligt.
+- Die Sitzung wird jetzt bereits beim Eintritt in den Messwertrückruf erfasst. Der Speicherpfad übernimmt nur diese Kennung. Paketfehler prüfen und entwerten dieselbe Sitzung unter einer Sperre. Wechsel der physischen Quelle und der aktuell gemeldete Gerätezustand bleiben davon unabhängig. Die Zusatzprüfung führt erstmals den konkreten Plugin-Rückruf, die Übergabe an den Speicher und die bisherige lokale Signalkette zusammen aus.
+- 50 Unterstützungstests, Isolation für 997 App-Dateien, die Syntaxprüfung der veränderten Swift-Dateien, App-Kennung, 83 Apple-Suite-Selektoren und Dokumentationsprüfung bestanden. Für die Ausführung der korrigierten Reihenfolgen laufen ein unabhängiger Neubau ohne die Paketschalter sowie die SwiftPM-Prüfungen. Deren Ergebnis wird separat festgehalten. Ein nativer Apple-Test bleibt offen.

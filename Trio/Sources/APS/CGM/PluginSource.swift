@@ -171,19 +171,25 @@ extension PluginSource: CGMManagerDelegate {
     }
 
     func cgmManager(_ manager: CGMManager, hasNew readingResult: CGMReadingResult) {
+        // A restart can reuse both the manager and its subscription. Bind before
+        // the first queue hop, even when no timing session was active at receipt.
+        let token = TrioAdapt.BenchRuntime.shared.intake(from: .plugin)
+        guard activeOwner(of: manager) != nil else { return }
         processQueue.async { [weak self] in
             guard let self, self.activeOwner(of: manager) != nil else { return }
             dispatchPrecondition(condition: .onQueue(self.processQueue))
 
+            // The live driver state still applies now. Packet-specific problems
+            // below apply only to the epoch in which this packet was received.
             if TrioAdapt.BenchReadiness.sensor(manager) != .ready {
                 TrioAdapt.BenchRuntime.shared.stop(.sensor)
             }
             switch readingResult {
             case .unreliableData, .error:
-                TrioAdapt.BenchRuntime.shared.stop(.sensor)
+                TrioAdapt.BenchRuntime.shared.rejectReading(token)
             case let .newData(samples):
                 if samples.contains(where: { $0.wasUserEntered || $0.isDisplayOnly }) {
-                    TrioAdapt.BenchRuntime.shared.stop(.sensor)
+                    TrioAdapt.BenchRuntime.shared.rejectReading(token)
                 }
             case .noData:
                 break
@@ -191,7 +197,7 @@ extension PluginSource: CGMManagerDelegate {
 
             switch self.readCGMResult(readingResult: readingResult) {
             case let .success(glucose):
-                self.glucoseManager?.newGlucoseFromCgmManager(newGlucose: glucose)
+                self.glucoseManager?.newGlucoseFromCgmManager(newGlucose: glucose, benchIntake: token)
             case let .failure(error):
                 debug(.cgm, "CGM reading not usable: \(error.localizedDescription)")
             }

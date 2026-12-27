@@ -71,9 +71,42 @@ class LocalPump: LocalManager, LoopKit.PumpManager {
 
 final class MockPumpManager: LocalPump {}
 final class GlucoseSimulatorSource {}
+private typealias FetchGlucoseManager = Intake
+private typealias CGMManager = LoopKit.CGMManager
+private struct TestSample {
+    let date: Date
+    var wasUserEntered = false
+    var isDisplayOnly = false
+}
+private enum CGMReadingResult {
+    case newData([TestSample])
+    case unreliableData, error, noData
+}
+private extension Storage {
+    func syncDate() -> Date { sync }
+}
+
 final class PluginSource {
     let cgmManager: LocalCGM
+    fileprivate weak var glucoseManager: Intake?
+    let processQueue = DispatchQueue(label: "org.trioadapt.test.sensor")
     init(_ sensor: LocalCGM) { cgmManager = sensor }
+
+    private func debug(_ tag: Channel, _ name: String) {}
+    private func currentSensorObservation() -> Bool { true }
+    private func publishCGMStatus() {}
+
+    // The test double decodes a time only. Keep the delegate and both storage calls verbatim.
+    private func readCGMResult(readingResult: CGMReadingResult) -> Result<[BloodGlucose], Error> {
+        guard case let .newData(samples) = readingResult else { return .failure(Failure.history) }
+        return .success(samples.map { BloodGlucose(dateString: $0.date, sgv: 111) })
+    }
+
+// INSERT_OWNER
+}
+
+private extension PluginSource {
+// INSERT_RECEIPT
 }
 
 // The gates advance only when the test explicitly drains one queued callback.
@@ -135,6 +168,8 @@ final class BaseDeviceDataManager {
 // INSERT_READINESS
 
 private final class Intake {
+    let glucoseStoreAndHeartLock = DispatchSemaphore(value: 1)
+    func reportCGMSensorObservation(_ valid: Bool) {}
     let glucoseStorage = Storage(sync: Date().addingTimeInterval(-3600))
     let deviceDataManager: BaseDeviceDataManager
     var settingsManager: Intake { self }
@@ -150,9 +185,12 @@ private final class Intake {
         deviceDataManager = manager
         cgmManager = sensor
         glucoseSource = PluginSource(sensor)
+        (glucoseSource as? PluginSource)?.glucoseManager = self
     }
 
 // INSERT_SERVICES
+
+// INSERT_PASSAGE
 
 // INSERT_INTAKE
 
@@ -232,9 +270,65 @@ private final class World {
         try await stale()
         try await interrupted()
         try await stored()
+        queuedReadings()
         TrioAdapt.BenchRuntime.shared.stop()
         print("48 complete local sensor → status → APS routes, driver flags, duplicate callbacks and stale sessions passed.")
         print("Only stand-alone doubles, the portable runtime and a virtual endpoint. No actual driver, iOS or radio test.")
+    }
+
+    // Pause the real serial delegate queue, not the manager. A new measurement
+    // can arrive before an explicit restart and be decoded only after it.
+    private static func queuedReadings() {
+        var violations = [String]()
+        for variant in ["fresh", "restart", "off", "lead", "error", "flagged", "live-error", "live-flag", "replacement", "writing"] {
+            let current = World()
+            let receiver = current.intake, runtime = current.runtime
+            let plugin = receiver.glucoseSource as! PluginSource
+            if variant == "off" { runtime.stop() }
+            if variant == "writing" { receiver.glucoseStorage.duringWrite = { runtime.begin() } }
+            let failure = variant == "error" || variant == "live-error"
+            let flag = variant == "flagged" || variant == "live-flag"
+            let lead = variant == "lead" ? 1.0 : 0.0
+            let stamp = Date().addingTimeInterval(lead)
+            let sample = TestSample(date: stamp, isDisplayOnly: flag)
+            plugin.processQueue.suspend()
+            plugin.cgmManager(current.sensor, hasNew: failure ? .error : .newData([sample]))
+            if ["restart", "off", "lead", "error", "flagged"].contains(variant) {
+                runtime.stop()
+                runtime.begin()
+            }
+            if variant == "replacement" { receiver.glucoseSource = PluginSource(current.sensor) }
+            let expected = runtime.status
+            if lead > 0 {
+                // A skewed timestamp is in the future at receipt but plausible at decoding.
+                precondition(Date() < stamp, "Cannot establish test order")
+                let ready = DispatchSemaphore(value: 0)
+                DispatchQueue.global().asyncAfter(deadline: .now() + lead + 0.01) { ready.signal() }
+                precondition(ready.wait(timeout: .now() + 10) == .success && Date() >= stamp)
+            }
+            plugin.processQueue.resume()
+            plugin.processQueue.sync {}
+            let stored = receiver.glucoseStoreAndHeartLock
+            precondition(stored.wait(timeout: .now() + 10) == .success)
+            stored.signal()
+            let saved = receiver.glucoseStorage.history
+            precondition(saved == ((failure || variant == "replacement") ? [] : [stamp]))
+            let seen = runtime.status, queued = current.data.processQueue.count
+            if variant == "fresh" {
+                precondition(queued == 1 && seen.phase == .refresh)
+                current.pump.inline = true
+                current.data.processQueue.drain()
+                current.aps.processQueue.drain()
+                precondition(runtime.status.ticks == 1 && current.pump.queries == 1)
+            } else if variant.hasPrefix("live-") {
+                precondition(!seen.active && seen.fault == .sensor && queued == 0)
+            } else if seen != expected || queued != 0 {
+                violations.append("\(variant) phase=\(seen.phase) ignored=\(seen.ignored) requests=\(queued)")
+            }
+            runtime.stop()
+        }
+        precondition(violations.isEmpty, "Queued reading crossed test boundary: \(violations)")
+        print("10 plugin delegate schedules including same-manager restart and delayed decoding passed.")
     }
 
     static func roundTrip(mock: Bool, source: Link.Source, inline: Bool, suspended: Bool, copies: Int) async throws {

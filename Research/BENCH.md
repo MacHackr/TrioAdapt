@@ -34,6 +34,14 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   Abtastungen schneller Sensoren erzeugen keinen Takt. Das 5-Minuten-Raster
   erlaubt 45 Sekunden Abweichung vom ersten Messpunkt. Die Grenze driftet
   nicht mit jeder Einzelmessung weiter.
+- Der Rückruf des Sensor-Plugins bindet die Nachricht an die Sitzung
+  **vor** dem Einreihen zur Bearbeitung. Ein unveränderter Treiber
+  kann bei einem Neustart weiterverbunden bleiben. Eine neue Sitzung
+  darf dann weder einen alten Zeitstempel noch einen bereits
+  eingegangenen Fehler übernehmen. Eine Nachricht ohne laufende
+  Zeitmessung bleibt auch während der Speicherung ohne Testkennung.
+  Aktuelle Betriebsbereitschaft und explizite Sensorwechsel prüft
+  Trio weiterhin unabhängig von der einzelnen Nachricht.
 - Die Annahme eines Wertes belegt seinen Platz im Raster sofort.
   Auch während der Wartezeit auf die Gerätewarteschlange, Antwort
   oder APS-Verarbeitung zählt der nächste freie Platz. Zwei gültige
@@ -760,6 +768,7 @@ zwischen den eigenen Reglern. Die Zahlen sind in
 
 ```bash
 python3 Research/Support/check_shared_target.py
+python3 Research/Support/check_shared_target.py --route
 ```
 
 Der Zusatztest übernimmt die aktuelle SwiftPM-Quellliste und prüft die
@@ -771,6 +780,12 @@ ursprüngliche SwiftPM-Hilfe in einem temporären Verzeichnis. Linux erhält
 dieselben kleinen Hilfsmodule für Lokalisierung und Geometrie wie der
 reguläre SwiftPM-Versuch. Die SwiftUI-, UIKit- und Treibermodule der
 iPhone-App bleiben von dieser Typprüfung ausgeschlossen.
+
+Mit `--route` baut der Test zusätzlich in einem temporären Verzeichnis
+den gemeinsamen Swift-Code ohne die Paketschalter und führt die
+unten beschriebene lokale Signalkette damit aus. Die Liste der
+Quellen kommt von SwiftPM. Bereits kompilierte SwiftPM-Objekte sind
+hierfür nicht erforderlich.
 
 Der GitHub-Versuch für einen unsignierten Apple-Build ergab zu beiden
 auslösenden Revisionen `4d2c8f5e3` und `22ddc8c4b` keinen registrierten
@@ -1226,7 +1241,7 @@ gespeicherten Messwert über die Gerätestatusabfrage und die
 Schleifenmeldung bis zum virtuellen Endpunkt prüfen.
 
 ```bash
-Research/swift.sh test -c release --filter 'BenchReadingTests|BenchInflightTests'
+Research/swift.sh test -c release --filter 'BenchReadingTests|BenchInflightTests|BenchQueryTests'
 python3 Research/Support/check_sensor_pipeline.py -c release
 python3 Research/Support/check_bench_pipeline.py -c release
 ```
@@ -1260,11 +1275,24 @@ darf nicht direkt aus dem Aufrufstapel des Treibers erfolgen.
   fehlender Beleg und ein Neustart vor Speicherabschluss müssen
   ohne Statusabruf enden.
 
-Der Versuch verwendet weder die Implementierung von Combine
-noch die von Dispatch-Warteschlangen, LoopKit, Bluetooth oder
-einer realen Pumpe. Er testet die App-Logik bei vorgegebenen
-Zustellreihenfolgen. Die [Geräteabnahme](DEVICE_MATRIX.md)
-bleibt ein eigener Schritt.
+Zehn zusätzliche Fälle beginnen am tatsächlichen Rückruf
+`cgmManager(_:hasNew:)` für Messwerte. Auf einer lokalen seriellen
+Dispatch-Warteschlange wird die Verarbeitung bis nach dem Neustart
+mit demselben Treiber zurückgehalten. Eilt die Sensoruhr um eine
+Sekunde voraus, kann ein beim Eingang noch zukünftiger Wert
+beim Dekodieren schon plausibel wirken. Im Stand `c5976e553`
+entstand in diesem Fall eine Abfrage für die neue Sitzung. Alte
+Fehlermeldungen und reine Anzeigewerte beendeten diese Sitzung.
+Der Test verlangt nun unveränderten Sitzungszustand und null neue
+Anfragen. Der positive Kontrollfall muss eine Abfrage und einen
+virtuellen Takt erzeugen. Fehler einer laufenden Sitzung sperren sie.
+Die normale Speicherung und ein Austausch der Quelle werden separat
+geprüft.
+
+Die Dekodierung der Gerätepakete, der Speicher, Combine, die Geräte-
+und APS-Warteschlangen und die Treiber sind lokale Testobjekte. Der
+Versuch prüft die App-Logik bei vorgegebenen Zustellreihenfolgen.
+Die [Geräteabnahme](DEVICE_MATRIX.md) bleibt ein eigener Schritt.
 
 ## Eingaben der nativen Darstellungstests unter Linux prüfen
 

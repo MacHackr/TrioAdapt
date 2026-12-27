@@ -64,6 +64,17 @@ extension TrioAdapt {
             }
         }
 
+        /// A queued reading error is evidence about its original session only.
+        /// Do not compare and stop in two calls. A restart can race with the queue.
+        func rejectReading(_ token: BenchLink.Intake?) {
+            guard let token else { return }
+            lock.withLock {
+                guard session.intake(from: token.source) == token else { return }
+                session.stop(.sensor)
+                origin = nil
+            }
+        }
+
         /// An old storage completion must not start a query or stop a later connection.
         func sample(
             _ token: BenchLink.Intake, value: Int?, measured: Date, readiness: BenchReadiness = .ready

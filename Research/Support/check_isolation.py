@@ -100,6 +100,35 @@ def simulation_leak(path, text):
             or bool(DEVICE_LINKS.search(text)))
 
 
+def scoped_plugin(plugin, fetch):
+    """Keep the original callback epoch through dispatch, decoding and local storage."""
+    receiver = " ".join(code(plugin).split())
+    store = " ".join(code(fetch).split())
+    pieces = (
+        "func cgmManager(_ manager: CGMManager, hasNew readingResult: CGMReadingResult) { "
+        "let token = TrioAdapt.BenchRuntime.shared.intake(from: .plugin) "
+        "guard activeOwner(of: manager) != nil else { return } processQueue.async { [weak self] in "
+        "guard let self, self.activeOwner(of: manager) != nil else { return }",
+        "if TrioAdapt.BenchReadiness.sensor(manager) != .ready { TrioAdapt.BenchRuntime.shared.stop(.sensor) }",
+        "case .unreliableData, .error: TrioAdapt.BenchRuntime.shared.rejectReading(token)",
+        "if samples.contains(where: { $0.wasUserEntered || $0.isDisplayOnly }) { "
+        "TrioAdapt.BenchRuntime.shared.rejectReading(token) }",
+        "newGlucoseFromCgmManager(newGlucose: glucose, benchIntake: token)",
+    )
+    remaining = receiver
+    for piece in pieces:
+        _, found, remaining = remaining.partition(piece)
+        if not found:
+            return False
+    return (receiver.count("intake(from: .plugin)") == 1
+            and receiver.count("newGlucoseFromCgmManager(") == 1
+            and "intake(from: .plugin)" not in store
+            and "let token = local && benchIntake?.source == .plugin ? benchIntake : nil "
+                "glucoseStoreAndHeartLock.wait() let syncDate = glucoseStorage.syncDate() Task { do { "
+                "try await glucoseStoreAndHeartDecision( syncDate: syncDate, glucose: newGlucose, benchIntake: token )"
+                in store)
+
+
 def scoped_sensor_input(text):
     """Keep persistence spacing separate. Never notify before writes and admission succeed."""
     source = " ".join(code(text).split())
@@ -213,6 +242,8 @@ def check():
             failures.append(f"{path}: UI gesture cannot trigger a timing read")
     if not scoped_sensor_input(FETCHER.read_text()):
         failures.append("Expected one post-storage admission check before the device status request")
+    if not scoped_plugin((SOURCES / "APS/CGM/PluginSource.swift").read_text(), FETCHER.read_text()):
+        failures.append("Expected CGM callback to retain its original timing session before dispatch")
     if not scoped_status_read(MANAGER.read_text()):
         failures.append("Expected one session-gated status query before the APS notification")
     required = {
@@ -227,7 +258,7 @@ def check():
             "inoperable: status.isInoperable",
         ],
         "APS/FetchGlucoseManager.swift": ["TrioAdapt.BenchRuntime.shared.sample(",
-                                         "intake(from: .simulator)", "intake(from: .plugin)"],
+                                         "intake(from: .simulator)"],
         "APS/CGM/PluginSource.swift": ["TrioAdapt.BenchReadiness.sensor(manager) != .ready",
                                      "TrioAdapt.BenchReadiness.ready.applying(status) != .ready",
                                      "activeSource === self", "owner.cgmManager === manager",

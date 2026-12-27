@@ -1,7 +1,9 @@
 """Type-check the portable shared sources with the app's conditional compilation.
 
 No Apple UI or driver framework is simulated. The native integration is checked by apple.sh on macOS.
+With --route, also compile and run the local signal test without a package build or package flags.
 """
+import argparse
 import platform
 from pathlib import Path
 import subprocess
@@ -17,7 +19,15 @@ def command(*args):
     subprocess.run([str(x) for x in args], cwd=ROOT, check=True)
 
 
-def check(directory):
+def check(directory, route=False):
+    objects = []
+
+    def build(name):
+        if not route:
+            return []
+        objects.append(directory / f"{name}.o")
+        return ["-emit-object", "-o", objects[-1]]
+
     shared = sources(ROOT / "AlgorithmPackage")
     logger_path = shared.pop("APS/OpenAPSSwift/AlgorithmLoggingShim.swift")
     logger = logger_path.read_text()
@@ -30,7 +40,7 @@ def check(directory):
     args = ["swiftc", "-swift-version", "5", "-I", directory, "-parse-as-library", "-whole-module-optimization"]
     if platform.system() == "Linux":
         for name in ("CoreGraphics", "LinuxLocalization"):
-            command("swiftc", "-emit-module", "-module-name", name,
+            command("swiftc", "-parse-as-library", "-emit-module", *build(name), "-module-name", name,
                     "-emit-module-path", directory / f"{name}.swiftmodule", SUPPORT / f"{name}.swift")
         args += ["-Xfrontend", "-import-module", "-Xfrontend", "LinuxLocalization"]
     elif platform.system() == "Darwin":
@@ -39,13 +49,22 @@ def check(directory):
     else:
         raise ValueError("This check supports only Linux and macOS")
     tests = sorted((ROOT / "TrioTests/TrioAdaptTests").rglob("*.swift"))
-    command(*args, "-emit-module", "-enable-testing", "-module-name", "Trio",
+    command(*args, "-emit-module", *build("Trio"), "-enable-testing", "-module-name", "Trio",
             "-emit-module-path", directory / "Trio.swiftmodule", shim, *shared.values())
+    if route:
+        from check_bench_pipeline import fixture
+        path = directory / "Route.swift"
+        path.write_text(fixture())
+        command(*args, path, *objects, "-o", directory / "route")
+        command(directory / "route")
     command(*args, "-typecheck", "-module-name", "TrioAdaptTests", *tests)
     print(f"Type-checked {len(shared)} shared files and {len(tests)} portable test files without the package-only flag.")
     print("Logging shim in use. This check is not an iOS SDK build.")
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--route", action="store_true")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="TrioAdapt-shared-") as target:
-        check(Path(target))
+        check(Path(target), route=args.route)

@@ -39,6 +39,17 @@ class BenchPipelineTests(unittest.TestCase):
         self.assertIn(between(source, "    private func loop(_ ticket:", "    func determineBasalSync() async throws {").rstrip(), rendered)
         self.assertEqual(rendered.count("TrioAdapt.BenchRuntime.shared.advance(ticket)"), 1)
 
+    def test_plugin_callback_and_storage_session(self):
+        rendered = fixture()
+        plugin = (APS / "CGM/PluginSource.swift").read_text()
+        fetch = (APS / "FetchGlucoseManager.swift").read_text()
+        self.assertIn(between(plugin, "    func cgmManager(_ manager: CGMManager, hasNew readingResult:",
+                              "    func cgmManager(_ manager: LoopKit.CGMManager, hasNew events:").rstrip(), rendered)
+        self.assertIn(between(fetch.split("final class BaseFetchGlucoseManager:")[1],
+                              "    func newGlucoseFromCgmManager(", "    let cgmDisplayState =").rstrip(), rendered)
+        self.assertEqual(rendered.count("BenchRuntime.shared.intake(from: .plugin)"), 1)
+        self.assertEqual(rendered.count("BenchRuntime.shared.rejectReading(token)"), 2)
+
     def test_local_doubles_only(self):
         rendered = fixture()
         self.assertIn("enum LoopKit {", rendered)

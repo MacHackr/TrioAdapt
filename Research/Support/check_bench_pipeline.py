@@ -23,6 +23,7 @@ def fixture():
     prefix = base.split("private final class Intake {", 1)[0]
     services = between(base, "    func startBackgroundTask(", "    // The test substitutes only the runtime")
     intake = (APS / "FetchGlucoseManager.swift").read_text()
+    plugin = (APS / "CGM/PluginSource.swift").read_text()
     devices = (APS / "DeviceDataManager.swift").read_text()
     aps = (APS / "APSManager.swift").read_text()
     driver = (APS / "Devices/BenchDeviceReadiness.swift").read_text()
@@ -31,6 +32,10 @@ def fixture():
     # confirm(), and advance() use the same local static BenchRuntime instance.
     pieces = {
         "SERVICES": services,
+        "OWNER": member(plugin, "    private func activeOwner(of manager:"),
+        "RECEIPT": member(plugin, "    func cgmManager(_ manager: CGMManager, hasNew readingResult:"),
+        "PASSAGE": member(intake.split("final class BaseFetchGlucoseManager:")[1],
+                          "    func newGlucoseFromCgmManager("),
         "INTAKE": member(intake, "    private func glucoseStoreAndHeartDecision("),
         "SENSOR": member(intake, "    private func readiness(afterStorageFor source:"),
         "READINESS": exactly(driver, "import LoopKit\n", ""),

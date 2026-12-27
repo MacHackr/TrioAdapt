@@ -6,6 +6,42 @@ import Testing
     typealias Runtime = TrioAdapt.BenchRuntime
     typealias Link = TrioAdapt.BenchLink
 
+    @Test("An earlier plugin failure cannot cancel a new session using the same physical manager")  func queuedReading() throws {
+        let runtime = Runtime()
+        let absent = runtime.intake(from: .plugin)
+        runtime.begin()
+        let previous = try #require(runtime.intake(from: .plugin))
+        runtime.stop()
+        runtime.begin()
+        let current = try #require(runtime.intake(from: .plugin))
+        let ticket = try #require(runtime.sample(current, value: 111, measured: Date()))
+        #expect(runtime.request(ticket))
+        let original = runtime.status
+        runtime.rejectReading(absent)
+        runtime.rejectReading(previous)
+        #expect(runtime.status == original)
+        #expect(runtime.awaiting(ticket))
+        runtime.rejectReading(current)
+        #expect(!runtime.status.active && runtime.status.fault == .sensor)
+        #expect(!runtime.awaiting(ticket))
+        #expect(!runtime.confirm(ticket, endpoint: .device, synchronized: Date(), reliable: true))
+    }
+
+    @Test("A previous failure and a new start commute under concurrent delivery") func racingReading() async throws {
+        for _ in 0 ..< 100 {
+            let runtime = Runtime()
+            runtime.begin()
+            let previous = try #require(runtime.intake(from: .plugin))
+            await withTaskGroup(of: Void.self) { group in
+                group.addTask { runtime.rejectReading(previous) }
+                group.addTask { runtime.begin() }
+            }
+            let fresh = try #require(runtime.intake(from: .plugin))
+            #expect(fresh != previous)
+            #expect(runtime.status.active && runtime.status.fault == nil)
+        }
+    }
+
     @Test("An old storage callback cannot request a read or revoke a later session") func stored() throws {
         let runtime = Runtime()
         runtime.begin()

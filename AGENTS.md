@@ -27,6 +27,10 @@ If access fails, preserve the commit locally and report the failure.
   bind a second ticket while waiting for the first. Recheck
   `BenchReadingTests`, `BenchInflightTests`, the Apple `BenchStorageTests`
   and `Research/Support/check_isolation.py` after sensor-path changes.
+  Capture a plugin reading's session before dispatch. Never acquire a new
+  token during decoding or storage. Test same-driver restarts with
+  `BenchQueryTests`, `Research/Support/check_bench_pipeline.py` and
+  `Research/Support/check_shared_target.py --route`.
 - Leave the upstream Swift oref implementation and its golden fixtures intact.
   Run the actual reference code. Describe any harness assumptions. Do not
   present a proxy for a settings review as observed human behaviour.

@@ -3,11 +3,24 @@ import re
 import unittest
 
 from check_isolation import (ACTIVE_READ, DEVICE_ACCESS, DEVICE_SIDE, DEVICE_VIEWS, ENDPOINTS, FETCHER,
-                             MANAGER, MEAL_STATE, SOURCES, code, scoped_aps, scoped_sensor_input,
+                             MANAGER, MEAL_STATE, SOURCES, code, scoped_aps, scoped_plugin, scoped_sensor_input,
                              scoped_status_read, simulation_leak, TELEMETRY, reporting_leak, SERVICES, health_leak)
 
 
 class BoundaryTests(unittest.TestCase):
+    def test_plugin_session_must_precede_dispatch(self):
+        plugin = (SOURCES / "APS/CGM/PluginSource.swift").read_text()
+        fetch = FETCHER.read_text()
+        self.assertTrue(scoped_plugin(plugin, fetch))
+        take = "let token = TrioAdapt.BenchRuntime.shared.intake(from: .plugin)"
+        for clause in (take, "rejectReading(token)", "newGlucose: glucose, benchIntake: token",
+                       "guard activeOwner(of: manager) != nil else { return }"):
+            self.assertFalse(scoped_plugin(plugin.replace(clause, "mutated"), fetch))
+        for clause in ("benchIntake?.source == .plugin", "benchIntake: token", "glucoseStoreAndHeartLock.wait()"):
+            self.assertFalse(scoped_plugin(plugin, fetch.replace(clause, "mutated")))
+        self.assertFalse(scoped_plugin(plugin, fetch + "\n" + take))
+        self.assertFalse(scoped_plugin(plugin + "\n" + take, fetch))
+
     def test_health_is_unavailable_even_after_registration_changes(self):
         service = code(SERVICES.read_text())
         self.assertFalse(health_leak(SERVICES, service))

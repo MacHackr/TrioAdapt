@@ -11,7 +11,7 @@ protocol FetchGlucoseManager: SourceInfoProvider {
     func updateGlucoseSource(cgmGlucoseSourceType: CGMType, cgmGlucosePluginId: String, newManager: CGMManagerUI?)
     @MainActor func deleteGlucoseSource()
     func removeCalibrations()
-    func newGlucoseFromCgmManager(newGlucose: [BloodGlucose])
+    func newGlucoseFromCgmManager(newGlucose: [BloodGlucose], benchIntake: TrioAdapt.BenchLink.Intake?)
     /// Notes to Nightscout a sensor state without reliable glucose, once per
     /// state; see `CGMSensorStateLog`. Call on every reading.
     func reportCGMSensorObservation(_ observation: CGMSensorObservation)
@@ -155,9 +155,9 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
     /// to the FetchGlucoseManager, bypassing the Combine pipeline. By bypassing the
     /// Combine pipeline CGM managers can send backfill glucose readings, which come
     /// right after a new glucose reading, typically.
-    func newGlucoseFromCgmManager(newGlucose: [BloodGlucose]) {
+    func newGlucoseFromCgmManager(newGlucose: [BloodGlucose], benchIntake: TrioAdapt.BenchLink.Intake?) {
         let local = cgmGlucoseSourceType == .plugin && glucoseSource is PluginSource && cgmManager != nil
-        let token = local ? TrioAdapt.BenchRuntime.shared.intake(from: .plugin) : nil
+        let token = local && benchIntake?.source == .plugin ? benchIntake : nil
         glucoseStoreAndHeartLock.wait()
         let syncDate = glucoseStorage.syncDate()
         Task {
