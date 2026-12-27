@@ -1323,3 +1323,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   unveränderte Folge der äußeren Einflüsse.
 - Als Nächstes getrennte Rangfolge mit vollständiger Fallprüfung,
   anschließend unabhängige Kontrolle der Entscheidungen.
+
+## 2026-12-27 00:32 · 98 · TA‑07 · unabhängige Prüfung und Rangfolge der 20 Varianten
+
+- `meal_runner.py` sichert jeden vollständigen Kandidaten nach Prüfung
+  mit `meal_search.py`. Strenge Reihenfolge von Profil, Saatwert,
+  Szenario und Prüfung sowie alle Reizfolgen, Abdeckungen, Zeitfenster
+  und Häufigkeiten der Stufen im Einlauf und danach werden geprüft.
+- Kosten gemäß `FORK_SELECTION.md`. Priorität mit exakten Brüchen
+  einschließlich Rettungen pro Modellfamilie. Die Entscheidung fällt
+  ausschließlich unter den neun Varianten mit Gedächtnis. Die einfache
+  Kontrolle bleibt unabhängig davon sichtbar.
+- 93 Python-Tests erfolgreich, darunter gezielte Veränderungen der
+  Exposition, künstlicher Ranggleichstand und gegenläufige Effekte.
+  Die Messung soll mit dem Release aus `fdd7fc429` starten. Bis zur
+  unabhängigen Prüfung der 672 Einzelverläufe bleibt die Wahl vorläufig.
