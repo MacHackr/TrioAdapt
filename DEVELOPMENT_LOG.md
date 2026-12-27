@@ -3501,3 +3501,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Neues iPhone-Archiv 305/9201 und alle fünf gespeicherten
   Projektionen geprüft. Drei weitere Gruppen und die endgültige
   Gegenprobe fehlen. Keine Interpretation der Teilmessung.
+
+## 2026-12-27 07:20 · 252 · TA‑15 exakte Differenzen und Gegenbeispiele
+
+- Vier vollständige Verläufe pro Fall, identische äußere Anregung,
+  zwei Prüfregeln und jeweils 1.728 Messungen. Erzeuge die sechs
+  Hauptdifferenzen, zusätzliche Plasma- und Rettungszahlen und
+  alle 36 Tagesdifferenzen als ganze Zahlen.
+- Sechs Python-Tests bestanden. Im konstruierten Zwei-Fall-Beispiel
+  erfüllt der Mittelwert alle Bedingungen, aber keiner der beiden
+  Fälle. Ein einziges ungünstiges Fünf-Minuten-Feld und das Fehlen
+  einer vorigen Reaktion werden erkannt. Keine echten Vergleichsdaten
+  eingelesen. Als Nächstes folgen Profile und Richtungszuordnung.
