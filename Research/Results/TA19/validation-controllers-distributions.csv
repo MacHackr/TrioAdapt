@@ -1,0 +1,11 @@
+plan,stage,arm,against,method,draws,all14,up7,down7,glucose12,edits2,met0,met1,met2,met3,met4,met5,met6,met7,met8,met9,met10,met11,met12,met13,met14
+validation,controllers,adapt,ablation,ordered,16777216,0,58975,16628789,1896,10342051,0,0,0,0,0,0,0,0,0,109,84512,6283391,7597109,2812095,0
+validation,controllers,adapt,ablation,sampled,10000,0,26,9927,0,6195,0,0,0,0,0,0,0,0,0,0,46,3719,4570,1665,0
+validation,controllers,combined,adapt,ordered,16777216,3665040,7787609,8276827,5098255,11012415,0,0,0,0,0,0,52424,86583,200527,332683,942434,2873521,4780770,3843234,3665040
+validation,controllers,combined,adapt,sampled,10000,2258,4639,5010,3120,6540,0,0,0,0,0,0,29,52,135,198,552,1671,2889,2216,2258
+validation,controllers,memory,combined,ordered,16777216,0,0,14953144,1620641,0,0,0,0,0,0,0,0,0,301640,1312504,144392,13398039,6561,1614080,0
+validation,controllers,memory,combined,sampled,10000,0,0,8948,974,0,0,0,0,0,0,0,0,0,164,754,95,8013,4,970,0
+validation,controllers,regime,combined,ordered,16777216,0,0,0,256,0,0,0,0,0,80920,1962416,6691272,2365842,2183500,2955040,537970,0,256,0,0
+validation,controllers,regime,combined,sampled,10000,0,0,0,0,0,0,0,0,0,52,1178,3925,1437,1353,1738,317,0,0,0,0
+validation,controllers,regimeMemory,memory,ordered,16777216,0,0,0,2260,0,0,0,0,0,2126370,5308270,5262935,2888591,1001825,112288,73297,1380,2260,0,0
+validation,controllers,regimeMemory,memory,sampled,10000,0,0,0,0,0,0,0,0,0,1293,3187,3097,1742,579,68,34,0,0,0,0

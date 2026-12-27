@@ -1,0 +1,7 @@
+plan,stage,arm,against,method,draws,all14,up7,down7,glucose12,edits2,met0,met1,met2,met3,met4,met5,met6,met7,met8,met9,met10,met11,met12,met13,met14
+coordination,controllers,memory,combined,ordered,16777216,0,0,16307449,378012,0,0,0,0,0,0,0,0,0,304,24288,434545,15934023,6100,377956,0
+coordination,controllers,memory,combined,sampled,10000,0,0,9725,246,0,0,0,0,0,0,0,0,0,1,16,254,9481,2,246,0
+coordination,controllers,regime,combined,ordered,16777216,0,0,15996,64035,0,0,0,0,0,0,0,0,164642,1753020,4621038,6226647,3501360,494513,15996,0
+coordination,controllers,regime,combined,sampled,10000,0,0,13,46,0,0,0,0,0,0,0,0,115,1053,2687,3718,2100,314,13,0
+coordination,controllers,regimeMemory,memory,ordered,16777216,0,0,0,54179,0,0,0,0,0,0,0,1422466,7355323,5522020,1808227,388163,226838,54179,0,0
+coordination,controllers,regimeMemory,memory,sampled,10000,0,0,0,30,0,0,0,0,0,0,0,882,4413,3225,1070,234,146,30,0,0

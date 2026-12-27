@@ -1,0 +1,31 @@
+{
+  "comparisons": 3,
+  "conditions": 42,
+  "inputs": {
+    "Analysis/coordination-memory-vs-combined.csv": "fa27ace2aeab65a540d651e6bbcb3a516a6ead8c04765cd19b2f2ddf4625e50f",
+    "Analysis/coordination-memory-vs-combined.json": "aaf7b1f6a60fa405bbe410dc8cafb1228d48fd67d656441f16f7cd89c3ae88ab",
+    "TA07/coordination-combined-constant-current-memory.csv": "0162e9a625f5cf04ca36f8be9193e2f4425c0e1b97682df97ac0954b5484dade",
+    "TA10/Comparisons/coordination-regime-vs-combined.csv": "611937862813e4217d1a8ce1821d7317a21e46aef591f692cc5c801a6ab6243d",
+    "TA10/Comparisons/coordination-regime-vs-combined.json": "d7ceab7a9541ec813c80ba93da846ae697abfc442cd882b70a271dc2ea98e881",
+    "TA10/Comparisons/coordination-regimeMemory-vs-memory.csv": "346fc52846d0a8afaf92647322a91b8996c5b1f2cbc367250e1859bdb3736f1d",
+    "TA10/Comparisons/coordination-regimeMemory-vs-memory.json": "1e1d66d1c849d6cc695d54b2ed79564176e4f3122881639f7275d2387ebe7f38",
+    "TA10/Reference/coordination.csv": "c0778e44b0b82d88cad02fa7ac0768e3bf3e3b0c7210c08a6bf933734bd33ac2"
+  },
+  "ordered": 16777216,
+  "outputs": {
+    "coordination-controllers-conditions.csv": "0b1e3194dc821ce1b837fcbfbe651800bdac8036e0e0290ae150728ced0b5bec",
+    "coordination-controllers-distributions.csv": "9bcd3acfb3b9fb587f2b9bebbdc7036dbcb5384a251316d2db1a6b63ec21d571",
+    "coordination-controllers-profiles.csv": "507d0460d5ca0628c7db25c58da11cdc07852087fb2a0cc1dc183bfd322dc823",
+    "coordination-controllers-summary.csv": "31fb1bbe9f4edd016df3ac8aa361adb54129cfdac5c686295737c6510f9a9c08"
+  },
+  "plan": "coordination",
+  "programs": {
+    "PROFILE_WEIGHTS.md": "340143484cddec4ef2e82fe57e456ef9c992eaebd4f09c878ec698b3b7a76f2e",
+    "profile_audit.py": "fb7d1028d55325fd0719f69ada42c992ceedf8003b9a632a6027036febb5cef4",
+    "profile_records.py": "bee477b6a2c32f9c867eda8be90914ff0ec593897218f9a49d6bcb0598330004",
+    "profile_sensitivity.py": "8a4b8c1d36fc93fb77d046b757c8d5a0c50662f5825352a08cb8d0b5a3a5b93d",
+    "profile_space.py": "c7ef7d60a103b3dba1bf5a3a0088dbfa84d85332b1a98a02d9c5e5ab50a2add7"
+  },
+  "stage": "controllers",
+  "unique": 6435
+}

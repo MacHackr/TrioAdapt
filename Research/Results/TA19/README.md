@@ -1,0 +1,87 @@
+# TA‑19 · Hängt der gemeinsame Befund an einzelnen Profilen?
+
+[Fragestellung](../../Study/PROFILE_WEIGHTS.md) ·
+[Reproduktion und Tabellen](../../Study/PROFILE_WEIGHTS_RUN.md) ·
+[Ursprüngliche Vergleiche](../Analysis/README.md)
+
+**Acht Modellprofile sind wenig.** Selbst wenn alle 14
+Punktschätzungen das vorgegebene Ziel erfüllen, kann der Befund
+schon beim Weglassen eines einzigen Profils wechseln. Wir lassen
+jedes Profil einmal mit allen seinen Startwerten weg. Zusätzlich
+zählen wir alle 8⁸ = 16.777.216 geordneten Ziehungen von acht
+Profilen mit Zurücklegen. Alle 14 Größen erhalten bei jeder
+Ziehung genau dieselben Profilgewichte.
+
+Diese Rechnung zeigt die Empfindlichkeit gegenüber den
+vorhandenen Profilen. Sie sagt nicht voraus, wie häufig
+ein künftiger Nutzer profitieren würde. Die Intervalle der
+Hauptauswertung werden durch diese Zusatzrechnung nicht ersetzt.
+
+## Interne Kontrollvergleiche
+
+Alle 252 Bedingungen in 18 internen Vergleichen sind mit den
+früheren Mittelwerten und Intervallen aus 10.000 Ziehungen
+identisch rekonstruierbar. Die Übersicht zeigt je eine zuvor
+untersuchte Paarung pro Gruppe. Die letzte Spalte zählt die
+vollständigen gemeinsamen Erfolge bei allen 16.777.216 Ziehungen.
+„Ohne je ein Profil“ zählt, bei wie vielen der acht Auslassungen
+die übrigen sieben Profile zusammen alle Bedingungen erfüllen.
+
+| Profile und Vergleich | Punkte | Stützende Intervalle bei Vollzählung | Ohne je ein Profil | Alle Bedingungen bei Neugewichtung |
+|---|---:|---:|---:|---:|
+| [003–010, erster Entwurf gegen Lernen aus](primary-controllers-summary.csv) | 14/14 | 9/14 | 6/8 | 5.697.602 (33,96 %) |
+| [101–108, erster Entwurf gegen Lernen aus](transfer-controllers-summary.csv) | 9/14 | 9/14 | 0/8 | 325.089 (1,94 %) |
+| [201–208, Kombination gegen ersten Entwurf](validation-controllers-summary.csv) | 14/14 | 6/14 | 4/8 | 3.665.040 (21,85 %) |
+| [301–308, Gedächtnis gegen Kombination](coordination-controllers-summary.csv) | 11/14 | 11/14 | 0/8 | 0 |
+
+Jede verlinkte Tabelle enthält sämtliche festgelegten Vergleiche
+der Gruppe. Die übrigen 14 internen Paarungen erreichen bei
+keiner Neugewichtung alle Bedingungen. Eine Beschränkung auf nur
+eine Bedarfsrichtung kann ein anderes Bild ergeben.
+
+### Welche Profile ändern die Entscheidung?
+
+- [003–010](primary-controllers-profiles.csv). Ohne 006 sinkt die
+  mittlere Zielzeit bei geringerem Bedarf in beiden Prüfregeln.
+  Ohne 009 steigt die Zeit unter 70 beim Anstieg mit festen
+  Einstellungen. Außerdem sinkt die Zielzeit beim Rückgang
+  mit täglicher Prüfung. In beiden Fällen bleiben zwölf von
+  14 Bedingungen erfüllt.
+- [201–208](validation-controllers-profiles.csv). Ohne 202 oder
+  ohne 203 erhöht sich die Zeit unter 54 beim Rückgang mit
+  täglicher Prüfung. Ohne 206 sinkt beim Anstieg die Zielzeit
+  bei festem Profil. Ohne 208 scheitern die Zielzeit und das
+  Kriterium für weniger Änderungen beim Anstieg mit täglicher
+  Prüfung.
+- [301–308](coordination-controllers-distributions.csv). Bei
+  geringerer Anforderung erfüllen 16.307.449 der 16.777.216
+  Neugewichtungen die sieben Bedingungen. Bei steigender
+  Anforderung ist die Zahl null. Das Gedächtnis kann bei
+  Anstieg auf diesen Profilen die Zahl der Veränderungen
+  gegenüber der Kombination nicht verringern.
+
+### Warum zwei Intervalle ihre Einstufung ändern
+
+Bei 250 von 252 Bedingungen stimmt die Intervallentscheidung
+zwischen 10.000 Ziehungen und vollständiger Zählung überein.
+Beide Abweichungen betreffen dieselben acht [Profilbeiträge](coordination-controllers-profiles.csv)
+für den Anstieg auf 301–308 mit und ohne tägliche Prüfung.
+
+Die Unterschiede der Zielzeit, in Fünf-Minuten-Einheiten, sind
+0, 0, 0, −6, −2, 0, −5 und 0. Für ein durchschnittliches
+Ergebnis von null müssen alle acht gezogenen Profile aus den
+fünf mit Gleichstand stammen. Das trifft in der ursprünglichen
+Ziehung 251-mal unter 10.000 zu (2,51 %). Bei vollständiger
+Zählung sind es genau 5⁸ von 8⁸ (2,33 %). Daher liegt das
+97,5-Perzentil einmal bei null und einmal knapp darunter.
+
+| Berechnung | Differenz | 2,5-Perzentil | 97,5-Perzentil |
+|---|---:|---:|---:|
+| Ursprüngliche 10.000 Wiederholungen | −0,09404 | −0,19531 | 0 |
+| Vollständige Zählung | −0,09404 | −0,19531 | −0,01447 |
+
+Alle Werte in Prozentpunkten. Beide [Intervalle bei Vollzählung](coordination-controllers-conditions.csv)
+liegen vollständig unter dem Ziel. Die ursprüngliche negative
+Punktaussage und die Gesamtzahl stützender Intervalle ändern
+sich dadurch nicht. Die beiden Beobachtungen sind wegen der
+gemeinsamen Profilbeiträge abhängig.

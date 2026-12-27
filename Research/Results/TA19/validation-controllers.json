@@ -1,0 +1,37 @@
+{
+  "comparisons": 5,
+  "conditions": 70,
+  "inputs": {
+    "Analysis/validation-combined-vs-adapt.csv": "105973d90bab6c7941ed5233b83fda4983e49b67353f97276568fdb5c068cb28",
+    "Analysis/validation-combined-vs-adapt.json": "a892c15236337ffb87e36a60f780461c4b909cbd4ac8f9911d3fdb4b6db754d8",
+    "Analysis/validation-memory-vs-combined.csv": "658f8694d52a92a41cdc25f774f71358b74a8dddbf27aad3bd9a2b1dc9748ce9",
+    "Analysis/validation-memory-vs-combined.json": "319874cf16136cb991a2ee9a6aa025b02a02ec066972cae6adedd2baabf1d531",
+    "Analysis/validation-vs-ablation.csv": "90ae6ae83ba94c0bb6646c89c2a4c5dc0bd8378057e3d993463fa86517f06af1",
+    "Analysis/validation-vs-ablation.json": "d955110158af041bb929db10993253444e6d574ced9b73cf80c11958c67a57b6",
+    "TA04/validation-adapt-ablation.csv": "07c943589ac7ff686c09970b94fc8442eb7ab3f540f831360a94dfc0071a01f5",
+    "TA04/validation-reversible-calibrated-combined.csv": "616a46923840caa8d6e0703804d57ce6175bfb7f08bc3bfbff570448e0e602b8",
+    "TA07/validation-combined-constant-current-memory.csv": "2c309ef45e175ba52c98f6acf224b5cf083320da62266c54dfe9356e720e4e39",
+    "TA10/Comparisons/validation-regime-vs-combined.csv": "cd22b734ef732222b95fbce951293a97519fd637416baef80bb42bc58d59cf69",
+    "TA10/Comparisons/validation-regime-vs-combined.json": "8fcbb62608c125b55e22b6ba0d80142de9f9488cf2b0e6b5098792cd2b0a6d4a",
+    "TA10/Comparisons/validation-regimeMemory-vs-memory.csv": "b48e4bfbd745c14b01e401dcb073766b9fc9c079ff948eb84a72c26b4df0f39a",
+    "TA10/Comparisons/validation-regimeMemory-vs-memory.json": "502f50571b7bb44fa59d6ca77c39887f129b4500ad15e442e35ce04dd33ef766",
+    "TA10/Reference/validation.csv": "468ded5790003ac580b311286e13604533caebbe9b3afe0200a1d6a204feeae7"
+  },
+  "ordered": 16777216,
+  "outputs": {
+    "validation-controllers-conditions.csv": "da233d0e5ca9a1dc6abca354938d8a09de0ba7c0f89d2f97b34a6bbeb823271f",
+    "validation-controllers-distributions.csv": "500f585363bac902c346c847109e0f2948780b68dd4860c533d2b05ec22b6ff1",
+    "validation-controllers-profiles.csv": "71036389708ed5ed309e565122dd4cb2d003f184bc99a94a1b6e1342c01699cc",
+    "validation-controllers-summary.csv": "df6ffee7e3850bb9a7f31bb33fc9cf52475caefa06e28e8925ebd6b5f01f2f9b"
+  },
+  "plan": "validation",
+  "programs": {
+    "PROFILE_WEIGHTS.md": "340143484cddec4ef2e82fe57e456ef9c992eaebd4f09c878ec698b3b7a76f2e",
+    "profile_audit.py": "fb7d1028d55325fd0719f69ada42c992ceedf8003b9a632a6027036febb5cef4",
+    "profile_records.py": "bee477b6a2c32f9c867eda8be90914ff0ec593897218f9a49d6bcb0598330004",
+    "profile_sensitivity.py": "8a4b8c1d36fc93fb77d046b757c8d5a0c50662f5825352a08cb8d0b5a3a5b93d",
+    "profile_space.py": "c7ef7d60a103b3dba1bf5a3a0088dbfa84d85332b1a98a02d9c5e5ab50a2add7"
+  },
+  "stage": "controllers",
+  "unique": 6435
+}

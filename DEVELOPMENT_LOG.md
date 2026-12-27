@@ -4202,3 +4202,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Jetzt Berichte der vollständigen Neugewichtung erzeugen und
   erneut prüfen. Keine Vermischung mit der ursprünglichen
   Entscheidung oder den noch laufenden Referenzgruppen.
+
+## 2026-12-27 09:36 · 302 · TA-19 – Vollzählung und Auslassungen aller internen Vergleiche
+
+- In 18 Vergleichen die früheren 252 Bedingungen und alle
+  Intervallgrenzen der 10.000 Ziehungen unabhängig bestätigt.
+  Alle Tabellen durch erneute Berechnung identisch erhalten.
+- Auf 003–010 mit Lernen gegen ohne Lernen gelten die 14
+  Punktaussagen nach Entfernen von 006 oder 009 nicht mehr
+  gemeinsam. 5.697.602 der 16.777.216 Neugewichtungen
+  erfüllen hier gemeinsam alle 14 Bedingungen.
+- Bei 301–308 zeigen zwei Zielzeitintervalle bei Vollzählung
+  einen kleinen Nachteil statt einer offenen Grenze. Der
+  Grund ist mit den fünf Gleichständen direkt prüfbar.
+  Originalurteil unverändert. Später gleiche Gegenrechnung
+  für die vollständigen Trio-Datensätze.

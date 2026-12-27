@@ -1,0 +1,11 @@
+plan,stage,arm,against,method,draws,all14,up7,down7,glucose12,edits2,met0,met1,met2,met3,met4,met5,met6,met7,met8,met9,met10,met11,met12,met13,met14
+transfer,controllers,adapt,ablation,ordered,16777216,325089,325089,16776960,390625,1539837,0,0,0,0,0,0,37,2106,11718,10495358,503197,4662623,711552,65536,325089
+transfer,controllers,adapt,ablation,sampled,10000,181,181,10000,231,872,0,0,0,0,0,0,0,2,13,6246,255,2817,436,50,181
+transfer,controllers,combined,adapt,ordered,16777216,0,0,15452596,13852998,0,0,0,0,0,0,0,0,93,2438,13185,231046,1135742,2446071,12948641,0
+transfer,controllers,combined,adapt,sampled,10000,0,0,9202,8241,0,0,0,0,0,0,0,0,0,1,6,137,677,1499,7680,0
+transfer,controllers,memory,combined,ordered,16777216,0,0,13462791,136087,0,0,0,0,0,0,0,0,354664,885629,1620056,8658672,4868112,253996,136087,0
+transfer,controllers,memory,combined,sampled,10000,0,0,7953,91,0,0,0,0,0,0,0,0,181,561,1015,5083,2924,145,91,0
+transfer,controllers,regime,combined,ordered,16777216,0,0,0,1,0,0,5678,29617,7002328,3029476,744080,2206829,1416561,522205,1330878,285937,203626,1,0,0
+transfer,controllers,regime,combined,sampled,10000,0,0,0,0,0,0,3,21,4150,1825,408,1312,844,323,806,192,116,0,0,0
+transfer,controllers,regimeMemory,memory,ordered,16777216,0,0,0,0,59844,0,0,0,0,38542,7116822,4053289,3132069,1652595,704059,79734,106,0,0,0
+transfer,controllers,regimeMemory,memory,sampled,10000,0,0,0,0,33,0,0,0,0,19,4216,2403,1887,994,434,47,0,0,0,0

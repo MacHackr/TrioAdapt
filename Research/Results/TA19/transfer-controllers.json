@@ -1,0 +1,37 @@
+{
+  "comparisons": 5,
+  "conditions": 70,
+  "inputs": {
+    "Analysis/transfer-combined-vs-adapt.csv": "b4a8ea5615a3415dd3f4bff99aedafef76299f149c9f84b0ff356d415079b831",
+    "Analysis/transfer-combined-vs-adapt.json": "b17d351237bbafb552a80b5700658c3a59a379c1c59e395245ebda707a3af7fa",
+    "Analysis/transfer-memory-vs-combined.csv": "8fe64d88cd3cf37c31a865fbe5b273a48d7051ba1920670fdf612dca9256bcc7",
+    "Analysis/transfer-memory-vs-combined.json": "b7fb601790f4d5894b51493050819d8df9d38e0aa95fcd96a2ca0d5d18ff452b",
+    "Analysis/transfer-vs-ablation.csv": "25775558b7e8d9eac217ceeaba17db349ee4628acafc71066217ee2fcbc122b0",
+    "Analysis/transfer-vs-ablation.json": "2f924731683fe239793e29842ac9cc129f2ccc1d945991d9869e28db72dbc921",
+    "TA03/transfer-adapt-ablation.csv": "16eeed42aa20305f391479b6e7a44b7ae7af356f36cc8483385b295d25da92ca",
+    "TA04/transfer-reversible-calibrated-combined.csv": "8e3e372498e666db67ada77a174e5c31ce11d762aa7945b763ed265b08ea0507",
+    "TA07/transfer-combined-constant-current-memory.csv": "2dd5e3538cd352a7af6efdd9851e8d546aa7616443bf19c4b85197b618502825",
+    "TA10/Comparisons/transfer-regime-vs-combined.csv": "63a5a2db71b569413084e06349eafbfef66f30328498e3dc81d8ecfb0376dd99",
+    "TA10/Comparisons/transfer-regime-vs-combined.json": "55e009f32d3f0077c0323d24f39461bb3b66ebaf6233a5fda8819906242b30a1",
+    "TA10/Comparisons/transfer-regimeMemory-vs-memory.csv": "43a3400dc6b6101a601c05225493d8c802bfea63c873d1eebfa70a32ca65d69d",
+    "TA10/Comparisons/transfer-regimeMemory-vs-memory.json": "6686f1858ea5bc4f351b25edad61fa2293629dd6c1a138cd5c36ffe878aad33d",
+    "TA10/Reference/transfer.csv": "965cf6592e001ec285af4e33fdf0f663e1deb5e29ed88f4aa8d94d34c9ca7e20"
+  },
+  "ordered": 16777216,
+  "outputs": {
+    "transfer-controllers-conditions.csv": "a363d72e80ea7bf16c2345c0e3d3b27f5cd703cf1010866f273e3192daba6b7c",
+    "transfer-controllers-distributions.csv": "a0dd9f331347e8ac9a5202d97792c196b4ae30deb4c4a79039001b0273954fbd",
+    "transfer-controllers-profiles.csv": "644444565ea7e29aa373a4f4ba8923e702406ba803b6b700f5c212563516bb83",
+    "transfer-controllers-summary.csv": "e59ced32c3ae0b117f021b2d8ab0c4b00a361543df8ae490fefe1fd88aff923f"
+  },
+  "plan": "transfer",
+  "programs": {
+    "PROFILE_WEIGHTS.md": "340143484cddec4ef2e82fe57e456ef9c992eaebd4f09c878ec698b3b7a76f2e",
+    "profile_audit.py": "fb7d1028d55325fd0719f69ada42c992ceedf8003b9a632a6027036febb5cef4",
+    "profile_records.py": "bee477b6a2c32f9c867eda8be90914ff0ec593897218f9a49d6bcb0598330004",
+    "profile_sensitivity.py": "8a4b8c1d36fc93fb77d046b757c8d5a0c50662f5825352a08cb8d0b5a3a5b93d",
+    "profile_space.py": "c7ef7d60a103b3dba1bf5a3a0088dbfa84d85332b1a98a02d9c5e5ab50a2add7"
+  },
+  "stage": "controllers",
+  "unique": 6435
+}

@@ -1,0 +1,6 @@
+plan,stage,arm,against,profiles,cases,point,intervals,exact_intervals,different_intervals,leave_all,leave_min,leave_max,ordered_all,ordered_draws,sampled_all,sampled_draws
+transfer,controllers,adapt,ablation,8,16,9,9,9,0,0,9,11,325089,16777216,181,10000
+transfer,controllers,combined,adapt,8,16,13,10,10,0,0,13,13,0,16777216,0,10000
+transfer,controllers,memory,combined,8,16,10,7,7,0,0,10,11,0,16777216,0,10000
+transfer,controllers,regime,combined,8,16,4,3,3,0,0,3,6,0,16777216,0,10000
+transfer,controllers,regimeMemory,memory,8,16,5,4,4,0,0,5,7,0,16777216,0,10000

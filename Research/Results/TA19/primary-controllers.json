@@ -1,0 +1,37 @@
+{
+  "comparisons": 5,
+  "conditions": 70,
+  "inputs": {
+    "Analysis/primary-combined-vs-adapt.csv": "643a35251ddb4f185ce1e4e43041392a0cbf1a9970cd01b375909e426e865d5d",
+    "Analysis/primary-combined-vs-adapt.json": "c3156cd57b2ae108187db00dcec3c80d412fe4933a0cb56b0893fc5121e84a89",
+    "Analysis/primary-memory-vs-combined.csv": "6f61717e314e05a6c02a81c887985b09996a18fbe61456a77d430e0615327ed5",
+    "Analysis/primary-memory-vs-combined.json": "2d995b1458b75e16df5a98fdb8029a3d4b8717985b31b27acff8bbe9739f0c38",
+    "Analysis/primary-vs-ablation.csv": "62528b6d8ef4f24f8b3895e33206c15b4e9ba0d5f64943b2bfb86805033c9219",
+    "Analysis/primary-vs-ablation.json": "f2cbe2bf7c86c804feef6b009312034ee439a947c436163ee3eaf8d784b050cf",
+    "TA01/primary-adapt-ablation.csv": "34beaa3096ebc0a64385e71ed0dd8cf9033c7ff9ade996d2c9f0a81e5cb1f4b1",
+    "TA04/primary-reversible-calibrated-combined.csv": "725b6285f3da4dfa2481d7140b65a8260ae0277577ebaa7b8a266cc1cb98146a",
+    "TA07/primary-combined-constant-current-memory.csv": "02e42d8832150f1f38b4bf9c134feb58607e9b0fb12f5b3b869ab71847d8dab1",
+    "TA10/Comparisons/primary-regime-vs-combined.csv": "89a5cc7a44f49849f478b9c5f770f6fdca8fa31234d281dcb483d2525fedb3c2",
+    "TA10/Comparisons/primary-regime-vs-combined.json": "91ee24c9bddde0c13f5b7d454e226006c16aa34d387c1b4d845e315b1534b404",
+    "TA10/Comparisons/primary-regimeMemory-vs-memory.csv": "bd0a25dca4cc18d626a403b70ef0da163870ec4ba7c78d4fa49e37ec3e82ad7d",
+    "TA10/Comparisons/primary-regimeMemory-vs-memory.json": "8fd77bffc741ff5e446b9e61e4dbda111e2a5870711235d0597671b33aa433df",
+    "TA10/Reference/primary.csv": "90ffbf62bd126aaab485780a8efba7beb85da71533e071cceb32c5882aedaf4a"
+  },
+  "ordered": 16777216,
+  "outputs": {
+    "primary-controllers-conditions.csv": "9188f22ca3069c34b6993e4ccc7a0cd7b4cb976ee9c68da35d1cacc45ea757af",
+    "primary-controllers-distributions.csv": "23edb5e3a2f2e65131666ff6918612f75f5daeefd68b80c29ef0770b91ab2a1f",
+    "primary-controllers-profiles.csv": "bab9459c5ce38d7bfa90ec0e4db1b1a6a8f504f70889ce3b98745ec59f71c283",
+    "primary-controllers-summary.csv": "032b2a2c5b85946f11a1be1a52a3cf89e1a696323cbc869918f901e270004689"
+  },
+  "plan": "primary",
+  "programs": {
+    "PROFILE_WEIGHTS.md": "340143484cddec4ef2e82fe57e456ef9c992eaebd4f09c878ec698b3b7a76f2e",
+    "profile_audit.py": "fb7d1028d55325fd0719f69ada42c992ceedf8003b9a632a6027036febb5cef4",
+    "profile_records.py": "bee477b6a2c32f9c867eda8be90914ff0ec593897218f9a49d6bcb0598330004",
+    "profile_sensitivity.py": "8a4b8c1d36fc93fb77d046b757c8d5a0c50662f5825352a08cb8d0b5a3a5b93d",
+    "profile_space.py": "c7ef7d60a103b3dba1bf5a3a0088dbfa84d85332b1a98a02d9c5e5ab50a2add7"
+  },
+  "stage": "controllers",
+  "unique": 6435
+}

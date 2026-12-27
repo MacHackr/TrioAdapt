@@ -1,0 +1,11 @@
+plan,stage,arm,against,method,draws,all14,up7,down7,glucose12,edits2,met0,met1,met2,met3,met4,met5,met6,met7,met8,met9,met10,met11,met12,met13,met14
+primary,controllers,adapt,ablation,ordered,16777216,5697602,9953411,8847016,6366629,12749605,0,0,0,0,0,0,0,0,0,0,329322,2830001,3952962,3967329,5697602
+primary,controllers,adapt,ablation,sampled,10000,3372,5890,5271,3803,7613,0,0,0,0,0,0,0,0,0,0,211,1685,2350,2382,3372
+primary,controllers,combined,adapt,ordered,16777216,0,0,0,1203264,11012415,0,0,0,0,0,0,0,735077,8934227,5293248,531528,79872,1203264,0,0
+primary,controllers,combined,adapt,sampled,10000,0,0,0,723,6516,0,0,0,0,0,0,0,444,5221,3235,322,55,723,0,0
+primary,controllers,memory,combined,ordered,16777216,0,0,0,256,0,0,0,0,0,0,0,0,0,4085185,344,12171692,519739,256,0,0
+primary,controllers,memory,combined,sampled,10000,0,0,0,0,0,0,0,0,0,0,0,0,0,2421,0,7264,315,0,0,0
+primary,controllers,regime,combined,ordered,16777216,0,0,0,66279,0,0,0,41504,8955691,1351172,678392,3605943,31640,559618,0,1486977,0,66279,0,0
+primary,controllers,regime,combined,sampled,10000,0,0,0,50,0,0,0,24,5304,795,397,2181,18,354,0,877,0,50,0,0
+primary,controllers,regimeMemory,memory,ordered,16777216,0,0,0,651721,0,0,0,196232,4848965,4342046,886852,833432,13440,1600303,29120,3375105,0,651721,0,0
+primary,controllers,regimeMemory,memory,sampled,10000,0,0,0,359,0,0,0,109,2809,2656,518,483,9,1022,13,2022,0,359,0,0
