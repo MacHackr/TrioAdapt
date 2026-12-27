@@ -4394,3 +4394,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   die Original-Nachwirkungen aus den Rohkurven neu berechnet.
   Explorative Wiederholung, keine geänderte Auswahl. Die
   weiteren Originalgruppen folgen nach vollständiger Prüfung.
+
+## 2026-12-27 10:15 · 315 · TA‑19 Gewichte aller acht Profile im Hauptvergleich
+
+- Die fünf vollständigen Vergleiche mit Trio liefern 70
+  Einzelentscheidungen. Die exakten und die ursprünglichen
+  Intervallurteile stimmen für alle überein. Alle 14
+  Punktschätzungen erfüllen sich beim ersten Entwurf in
+  2.312.634 der 16.777.216 geordneten Ziehungen. Sensitivität
+  der ausgewählten Profile, keine klinische Wahrscheinlichkeit.
+- Nur beim Auslassen von Profil 004 würden 14/14 erreicht.
+  Ohne Profil 009 wären es 10/14. Keine Änderung der Kohorte.
+  Erzeugen und unabhängiges erneutes Prüfen bestanden. Die
+  weiteren vollständigen Acht-Profil-Gruppen folgen.

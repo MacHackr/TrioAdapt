@@ -85,3 +85,33 @@ liegen vollständig unter dem Ziel. Die ursprüngliche negative
 Punktaussage und die Gesamtzahl stützender Intervalle ändern
 sich dadurch nicht. Die beiden Beobachtungen sind wegen der
 gemeinsamen Profilbeiträge abhängig.
+
+## Wie empfindlich ist der Vergleich mit Trio in TA‑01?
+
+**Nur der Verzicht auf Profil 004 ließe den ersten Entwurf alle
+14 Punktschätzungen erfüllen.** Profil 004 bleibt wie alle anderen
+in der Hauptgruppe. Ohne Profil 009 erfüllen sich nur zehn Kriterien.
+Dann entfällt die gesamte Einsparung beim Abfall und die Zeit unter
+70 steigt im festen Versuch mit Mehrbedarf geringfügig. Ohne 006
+verschwindet die Einsparung beim Anstieg. Bei keinem einzelnen
+Modellprofil erreicht der erste Entwurf allein alle 14 Bedingungen.
+
+| Verfahren gegenüber Trio | Punkte | Intervalle | Punkte bei Auslassen eines Profils | Neugewichtungen mit 14/14 |
+|---|---:|---:|---:|---:|
+| Erster Entwurf | 12 | 7 | 10–14 | 2.312.634 (13,78 %) |
+| Kombination | 12 | 9 | 10–12 | 1.191.045 (7,10 %) |
+| Mahlzeitengedächtnis | 12 | 9 | 10–12 | 256.866 (1,53 %) |
+| Wechselmodell | 10 | 6 | 9–10 | 0 |
+| Wechselmodell mit Gedächtnis | 10 | 6 | 9–10 | 0 |
+
+Jede letzte Spalte bezieht sich auf alle 16.777.216 geordneten
+Ziehungen mit Zurücklegen **derselben acht** Profile. Das ist eine
+Beschreibung dieser endlichen Gruppe. Die Anteile schätzen keine
+Erfolgswahrscheinlichkeit für andere Menschen oder Modelle. Die
+exakte Zählung und die 10.000 ursprünglichen Ziehungen ergeben für
+alle 70 einzelnen Intervallentscheidungen dieselbe Einordnung.
+
+[Zusammenfassung](primary-trio-summary.csv) ·
+[Einzelprofile](primary-trio-profiles.csv) ·
+[Einzelne Kriterien](primary-trio-conditions.csv) ·
+[Verteilung](primary-trio-distributions.csv)
