@@ -7,6 +7,28 @@ import UIKit
 /// In-process SwiftUI rendering of the actual comparison views. No UI automation,
 /// paired hardware, app screenshots or settings taken from a user.
 @MainActor @Suite("TrioAdapt · iPhone presentation", .serialized) struct BenchRenderingTests {
+    @Test("The same appointment lead is displayed for both daily records") func certainty() throws {
+        let trial = TrioAdapt.Replay(subject: 6, seed: 4102, scenario: .up, policy: .standard)
+        let first = try trial.run(.adapt)
+        let second = try trial.run(.ablation)
+        let compact = try TrioAdapt.ReviewCertainty(first, policy: .standard)
+        let comparison = try TrioAdapt.ReviewCertainty(second, policy: .standard)
+        #expect(compact.offers(.ten) == 0 && comparison.offers(.ten) == 2)
+        for width in [320, 393] {
+            let view = AdaptCard {
+                AdaptCertaintyView(primary: first, comparison: second, otherName: "Ohne Lernen", expanded: true)
+            }
+            .environment(\.dynamicTypeSize, width == 320 ? .accessibility2 : .large)
+            .environment(\.colorScheme, width == 320 ? .dark : .light)
+            .padding(.horizontal, 16)
+            .frame(width: CGFloat(width))
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            let image = try #require(renderer.uiImage)
+            #expect(image.size.width == CGFloat(width) && image.size.height > 300)
+        }
+    }
+
     @Test("A bounded response clock is labelled even on a narrow phone") func factorLimit() throws {
         let trial = TrioAdapt.GuidedReplay.meals.trial
         let first = try trial.run(.adapt)

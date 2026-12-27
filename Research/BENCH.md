@@ -606,6 +606,40 @@ Vergleichsfrage nicht.
 [Gemeinsame Swift-Tests der beiden Fälle](../TrioTests/TrioAdaptTests/ExperimentTests.swift) ·
 [Versuchsplan TA‑07](Study/FORKS.md) · [Versuchsplan TA‑08](Study/GAPS.md)
 
+### Gilt für beide die gleiche Einladungsfrist?
+
+Die [zusätzliche Auswertung TA‑18](Results/TA18/README.md)
+ist in die normale Karte **Prüftermine** integriert.
+Dazu **Erster Entwurf** mit simglucose-Profil 006, Messreihe
+4102, dauerhaftem Anstieg und **Fünf Termine** ausführen.
+Als Vergleich **Ohne Lernen** wählen. Dann **Gleicher
+Vorlauf für beide** öffnen.
+
+1. In der Vorauswahl mit zehn Minuten bleiben beim lernenden
+   Regler null Angebote, auf der Vergleichsseite zwei.
+   Das zweite Angebot führt tatsächlich zu einer Änderung.
+2. **15 Minuten vorher** wählen. Dann bleiben fünf Angebote
+   beim lernenden Regler und vier ohne Lernen. Am dritten
+   Prüftag greift die Sperre aus der vorherigen Änderung nur
+   im Vergleich. Drei unbekannte Werte könnten an jedem
+   ungesperrten Tag noch sehr niedrig ausfallen.
+3. Auf **5 Minuten vorher** umschalten und Prüftag eins
+   betrachten. Erst dann ist auch beim Regler ohne Lernen
+   ein unverändertes Profil gewiss. Die Schaltflächen wechseln
+   die Anzeige auf beiden Seiten, ohne die Messkurve neu zu
+   simulieren.
+
+Der Vergleich steht auch für vollständige tägliche Original-
+verläufe zur Verfügung. Beide Seiten müssen die unveränderte
+normale Prüfregel benutzen. Varianten mit eigenen Terminplänen,
+Auslassung oder Messlücken sind ausgenommen. Die Beurteilung
+nutzt die Messfolge und die Sperre des simulierten Prüftags.
+Aus dem archivierten oder lokal erzeugten Verlauf werden alle
+289 Zwischenstände eines Tages nacheinander berechnet.
+Eine eventuell früher feststehende Änderung wird zu keinem
+früheren Zeitpunkt angewendet. Die Berechnung kennt keine
+Geräteinformationen oder Daten aus dem persönlichen Profil.
+
 ### Prüftermine mit Vorlauf
 
 Das Verfahren **Prüftermine mit Vorlauf** simuliert die

@@ -6,6 +6,7 @@ struct AdaptInspectionView: View {
     let otherName: String
     let policy: TrioAdapt.ReviewPolicy
     let otherPolicy: TrioAdapt.ReviewPolicy
+    var compareDeadlines = false
     @State private var expanded = false
 
     var body: some View {
@@ -14,6 +15,9 @@ struct AdaptInspectionView: View {
             history(primary, name: "TrioAdapt", rule: policy, color: AdaptPalette.adaptive)
             if let comparison {
                 history(comparison, name: otherName, rule: otherPolicy, color: AdaptPalette.reference)
+            }
+            if compareDeadlines, policy == .standard, otherPolicy == .standard, let comparison {
+                AdaptCertaintyView(primary: primary, comparison: comparison, otherName: otherName)
             }
             DisclosureGroup("Einzelne Entscheidungen", isExpanded: $expanded) {
                 VStack(alignment: .leading, spacing: 10) {

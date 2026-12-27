@@ -122,7 +122,8 @@ struct TrioAdaptDashboard: View {
         if selection.policy != .fixed {
             AdaptInspectionView(
                 primary: adaptive, comparison: other, otherName: name,
-                policy: selection.policy, otherPolicy: otherPolicy
+                policy: selection.policy, otherPolicy: otherPolicy,
+                compareDeadlines: selection.supportsCertainty(with: comparator)
             )
         }
         if selection.procedure == .deferral, comparator == .bound, let other {

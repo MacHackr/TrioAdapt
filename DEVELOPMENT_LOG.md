@@ -4258,3 +4258,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Der experimentelle Aufschub bleibt auf die Simulation
   begrenzt. Je vollständiger Gruppe die Vergleiche mit
   dem anderen Regler und täglichem Trio ergänzen.
+
+## 2026-12-27 09:43 · 306 · iPhone – Vorlauf gemeinsam umschalten
+
+- In der bestehenden Terminkarte alle neun Fristen für
+  geeignete tägliche Modellvergleiche ergänzt. Beide Seiten
+  zeigen Angebote, Änderungen und die erste Gewissheit je
+  Prüftag. Keine zweite Simulation und kein Zugang zu
+  Gerätezeit oder externen Mitteilungen.
+- Ein Formatierer entfernte Klammern um den allgemeinen
+  Fehlertyp in vier Tests. Die Tests erwarten jetzt explizit
+  den richtigen Fehler. 16 Tests in fünf Gruppen bestanden,
+  einschließlich 35.000 Restfolgen und 006/4102 mit Wechsel
+  der Angebotsrangfolge zwischen 15 und zehn Minuten.
+- Identitäts- und Isolationsprüfung sowie zwölf Hilfstests
+  bestanden. Die neue Ansicht und der Test mit 320 und 393
+  Punkten Breite sind geparst. Keine Ausführung im iOS-SDK.
+  Die zusätzliche Typprüfung ohne Paketflag läuft.
