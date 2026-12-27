@@ -4137,3 +4137,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Zwei der drei Mittelwertvergleiche erfüllen die Bedingungen.
   26 von 39 Auslassungen sind im Einzelfall ungünstig.
   Weitere Gruppen und Originalvergleiche bleiben getrennt.
+
+## 2026-12-27 09:29 · 297 · TA-19 – kombinatorische Häufigkeiten vollständig geprüft
+
+- Zwei unabhängige Berechnungen ergeben für acht Profile
+  dieselben 6.435 Gewichtsvektoren und 16.777.216 geordneten
+  Ziehungen. Endpunkte bleiben vor der Perzentilbildung
+  ganzzahlige Summen, die Interpolation ist rational.
+- Fünf Tests bestanden. Bis zu fünf Profilen jede geordnete
+  Stichprobe direkt aufgezählt, für vier Profile die linearen
+  Perzentile und den gemeinsamen Vergleich geprüft, auch auf
+  Grenzgleichheit und unsinnige Frequenzen getestet.
+- Die Prüfung der eigentlichen Falltabellen und der Bezug zu
+  den ursprünglichen Ergebnisdateien werden getrennt ergänzt.
