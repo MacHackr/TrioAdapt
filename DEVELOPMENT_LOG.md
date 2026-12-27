@@ -2754,3 +2754,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Sieben Projektions- und Auswertungstests bestanden. Die neue
   Zuordnung der Referenz für die App folgt mit der nächsten
   Erweiterung der Modellgruppen.
+
+## 2026-12-27 05:07 · 199 · TA‑12 · Direkte Kontrollen und gezielte Prüfung zusätzlicher Fälle
+
+- Alle 384 unabhängigen Terminpläne der zwölf vorgeschriebenen
+  Kontrollen sind bytegleich mit ihren Rekonstruktionen.
+  155.716.416 Bytes geprüft. Release b1b3de15d, Identität und
+  Einzelbelege unter TA12/Schedules/controls.json.
+- Einschränkung entdeckt. Jede Kontrollgruppe hatte nur eine
+  Folge von Profiländerungen. Die korrekte Trennung nach einer
+  folgenreichen Entscheidung ist damit nicht direkt geprüft.
+- Vor der vollständigen Terminberechnung eine technische
+  Ergänzung festgelegt. In fünf Gruppen je Verfahren die
+  stärkste Verzweigung außerhalb der Kontrollen auswählen,
+  28 Aufgaben und 896 unabhängige Verläufe. Keine Auswahl
+  anhand der Glukoseergebnisse, keine Änderung der Zielgrößen.

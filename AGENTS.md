@@ -204,3 +204,12 @@ If access fails, preserve the commit locally and report the failure.
   all 32 masks exactly once per case. Check direct controls and
   verify the identical full bytes at fixed, daily and any
   previously calculated two-opportunity endpoints.
+
+## TA-12 direct checks after the first twelve controls
+
+- Keep the original controls and matrix unchanged. All twelve control
+  cells had a single profile history across 32 schedules. The technical
+  supplement in `Research/Study/NECESSITY_AUDIT.md` therefore selects
+  28 other cells by branching alone. Require 896 direct, full-byte
+  comparisons and report the remaining single-class cells, if any.
+  Do not treat this targeted verification set as an outcome cohort.
