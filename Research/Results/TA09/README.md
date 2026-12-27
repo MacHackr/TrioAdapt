@@ -96,3 +96,21 @@ diesen drei Varianten mit dem täglichen Versuch überein. Nach
 einem Eingriff an der fünften Grenze existiert im Zeitraum kein
 weiterer Prüftermin. Auch deshalb entspricht die Zahl entfallener
 Termine nicht immer der Zahl der Änderungen.
+
+## Wiederholung auf simglucose 003–010
+
+Die [1.600 vollständigen Verläufe](primary-trials.csv) mit
+[8.000 Prüfereignissen](primary-events.csv) reproduzieren das
+Ergebnis der ersten Vorlaufregel. Alle 320 Dreiergruppen aus
+Sperre, Vorlauf und kurzfristiger Erweiterung sind bytegleich.
+Das [Vorlaufkriterium](primary-schedules.json) ist für keinen
+Regler erfüllt. Mit Gedächtnis reduziert allein die Sperre 160
+mögliche Termine auf 156 bei Anstieg und 154 bei Abfall. Es
+bleiben vier bzw. sechs Änderungen. Nur zwei Prüfungen je Fall
+lassen drei bzw. vier zulässige Anlässe aus.
+
+Die [1.400 gepaarten Kennzahlen](primary-schedules.csv) zeigen
+die Änderungen aller Glukoseendpunkte und Folgetage für die
+unterschiedlichen Zeitpläne. Eine eigene Frage ist, ob der
+[zusätzliche späte Kontrollpunkt](Timing/README.md) die frühe
+Planung selektiver machen kann.

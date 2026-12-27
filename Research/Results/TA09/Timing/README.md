@@ -133,3 +133,32 @@ war keine kurzfristige Ergänzung des Hybrids erforderlich.
 [Genauer Tagesverlauf](short.json) ·
 [Rekonstruktion aus beiden lokalen Rohverläufen](../../../Study/timing_example.py)
 mit `python3 Research/Study/timing_example.py`.
+
+## Viele Einladungen ohne Änderung auf 003–010
+
+[640 zusätzliche Verläufe](primary-trials.csv) ·
+[3.200 Prüfereignisse](primary-events.csv) ·
+[Vergleiche](primary-schedules.csv) · [Kriterien](primary-schedules.json)
+
+Regler mit Gedächtnis. Jede Zeile umfasst 160 mögliche Termine
+auf 32 Verläufen. Der Hybrid plant hier alle seine Einladungen
+früh. Es gibt keine nachträgliche Ergänzung.
+
+| Bedarf | Nur Sperre | Hybrid | Davon leer | Nur 10 min | Änderungen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Anstieg | 156 | 117 | 113 | 4 | 4 |
+| Abfall | 154 | 89 | 83 | 6 | 6 |
+| Tagesanstieg | 156 | 100 | 96 | 4 | 4 |
+| Tagesabfall | 158 | 94 | 92 | 4 | 2 |
+| Stabil | 160 | 105 | 105 | 0 | 0 |
+
+Die festgelegten beiden Terminbedingungen treffen je dauerhaftem
+Wechsel für beide Regler nach den Punktwerten zu. Beim Gedächtnis
+liegt der Unterschied gegenüber der offenen Sperre bei −1,219
+(Intervall −1,750 bis −0,656) bzw. −2,031 (−2,781 bis −1,281)
+Terminen pro Fall. Gegenüber der reinen Schranke kostet der frühe
+Vorlauf dabei im Mittel 3,531 bzw. 2,594 zusätzliche Termine.
+Wegen der geringen Zahl kurzfristiger Termine in der Vergleichsgruppe
+schließt das Intervall ihrer Verringerung in beiden Richtungen null
+ein. Gerade bei stabilem Bedarf zeigt die hohe Zahl leerer Termine
+die geringe Trennschärfe der frühen Prognose in dieser Modellfamilie.

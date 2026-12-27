@@ -1914,3 +1914,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   gesichert. Nach 18 Stunden kein Messwert unter 70, vor dem
   späten Termin 16. Als ein veranschaulichendes Gegenbeispiel
   gekennzeichnet. Die Vergleichsarme von TA‑09 laufen noch.
+
+## 2026-12-27 02:17 · 139 · TA‑09 und TA‑09b · Vollständige Terminvergleiche auf 003–010
+
+- 1.600 Läufe der fünf ursprünglichen Prüfpläne und die Berichte für
+  beide Experimente archiviert. In allen 320 Fällen ist auch hier
+  der Vorlauf von TA‑09 zur Sperrregel äquivalent. 2.940 gepaarte
+  Kennzahlen für die beiden Fragestellungen berechnet.
+- TA‑09b mit Gedächtnis bei Anstieg und Abfall 117 bzw. 89 statt
+  156 bzw. 154 Termine. 113 bzw. 83 davon führen zu keiner
+  Änderung. Bei Anwendung der reinen späten Schranke genügen
+  vier bzw. sechs kurzfristige Termine. Der mögliche Zusatznutzen
+  des Vorlaufs hängt damit vom Wert kurzfristiger Zeit ab und
+  ist keine gemessene Verringerung menschlichen Aufwands.
