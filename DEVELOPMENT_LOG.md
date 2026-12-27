@@ -5478,3 +5478,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die unveränderte Berechnung von Trio v1.1.0 liegt für TA‑05 bei 15 von 40. Profil 203 ergänzt die fünf vorgegebenen Ereignisse und das überprüfte App-Paket. SHA-256 der Teiltabelle `0f03917dd01868649ce1bccf5cebf5d09a1eb3924cc86972ec40ab3350b224cc`. Die erste App-Prüfung begann vor dem Schreiben der Teiltabelle, lehnte den noch fehlenden Eintrag ab und bestand nach dem vollständigen Schreiben für alle drei Profile.
 - In den sauberen Python-Umgebungen bestanden im Forschungspaket 517 Studientests und der bytegenaue Generatorabgleich mit simglucose 0.2.11. Die kleinere Prüfumgebung reproduzierte am Git-Archiv 10146cc08 sämtliche 22.049 Kennzahlen der 39 bis dahin vollständigen Paarberichte. Am Archiv 14e271909 blieben 73 Originalquellen identisch, 175 native und 90 Testdateien bestanden die Syntaxprüfung mit swiftc. Kein Apple-Build.
+
+## 2026-12-27 17:04 · 483 · TA‑25c reproduziert beide historischen Vollverläufe vor dem Regelwechsel
+
+- Die beiden vorgeschriebenen Kontrollen mit 12/3/73/2 stimmen bei allen 755.971 Byte mit dem historischen Lauf überein. Das Programm und die 73 identischen Originalquellen sind im Beleg gebunden. Erst nach dieser Kontrolle begannen die Gegenproben mit verschobenen Grenzen.
+- Zwei neue adaptive Verläufe und eine unabhängig von der Rekonstruktion berechnete adaptive Stichprobe sind als vollständige Rohkurven gesichert. Diese drei Gzip-Dateien wurden zusätzlich auf Integrität geprüft. Die übrigen Rückkopplungen und der abschließende Abgleich folgen.

@@ -28,3 +28,15 @@ Die Grenzen aus TA‑25b und die seinerzeit unbekannten Fortsetzungen
 bleiben als eigener Datensatz erhalten. Die ursprüngliche
 Hauptprüfung bleibt maßgeblich. Alle Rechnungen beziehen sich auf
 den virtuellen Versuch.
+
+## Kontrolle des historischen Versuchsaufbaus
+
+Vor dem Wechsel der Tagesregeln reproduzierte der neu gebaute
+Versuchsstand **beide** festgelegten Kontrollverläufe mit der
+ursprünglichen Regel bytegenau. Es handelt sich um Profil 010 mit
+Startwert 4101 im adaptiven Arm (417.468 Byte) und Profil 009 mit
+Startwert 4102 im Originalarm (338.503 Byte). Beide betreffen den
+anhaltenden Anstieg. Der [Nachweis](controls.json) enthält die
+Prüfsummen des Aufbaus und der vollständigen unkomprimierten
+Kurven. Diese Kontrolle betrifft die Reproduktion der Software,
+nicht die physiologischen Modellannahmen.

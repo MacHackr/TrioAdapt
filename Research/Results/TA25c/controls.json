@@ -1,0 +1,32 @@
+{
+  "build": {
+    "after": "dbe3f0b1d7bda3c106a8d5747274b624cf75eeba64f75d444d70c62deb0e0cb8",
+    "before": "3b2744237f889532c8a538507551508a80dfb8ec63c84ec6ea1fcdd23cba73ab",
+    "binary": "010900597d05fc85f5e082c7743a18faf03d058c229cfce8240ba7e692b23385",
+    "compiler": [
+      "Swift version 6.2.3 (swift-6.2.3-RELEASE)",
+      "Target: x86_64-unknown-linux-gnu"
+    ],
+    "original_sources": 73,
+    "reference": "3491b2b12894cabc5701f9b036be00e25c685485",
+    "source": "Trio/Sources/APS/TrioAdapt/Scenario.swift",
+    "study": "40664087d1d816cb9a429cbafd20d9551df3af57"
+  },
+  "checks": [
+    {
+      "bytes": 417468,
+      "case": "adapt-10-4101-up-standard-2304-nominal",
+      "sha256": "73bb87cc9bbfe29e63ff3f8ae6937a46eb36eeff538215d11abf80302b78af9f"
+    },
+    {
+      "bytes": 338503,
+      "case": "trio-9-4102-up-standard-2304-nominal",
+      "sha256": "607e84b3559a25f8a1265918cbc017718a98c14f5149da7891e9733ddbbe0596"
+    }
+  ],
+  "inputs": {
+    "TA01/primary-adapt-ablation.csv": "34beaa3096ebc0a64385e71ed0dd8cf9033c7ff9ade996d2c9f0a81e5cb1f4b1",
+    "TA01/primary-trio.csv": "eb6b46c9f21d0f102c2d5b676ca045a1b35ab09f5e618e35b89f17f2269ae8ee"
+  },
+  "rule": "12_3_73_2"
+}
