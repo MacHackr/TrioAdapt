@@ -5312,3 +5312,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Originaldurchläufe 201 und 202 sind für alle fünf Szenarien mit Prüfangebot nach Tag 2 und 4 verfügbar. Zehn von 40 in cadence-trio.partial.csv, SHA-256 f6caafe84def1c0c60d4204b9e1c68d3c4e1785cd849707fc9f3031c0dc82cec.
 - Fünf neue iPhone-Verläufe aus den Rohdaten erzeugt und alle zehn gegenüber den Tabellen geprüft. Noch kein Gruppenvergleich. Die sechs weiteren Profile werden mit derselben unveränderten Referenz fortgesetzt.
+
+## 2026-12-27 15:50 · 450 · TA‑24 · Erster Entwurf in der Hauptgruppe
+
+- 320 Paare des ersten Entwurfs neu aus den gesicherten Rohdaten erzeugt und ohne Rohverzeichnisse erneut geprüft. 4.480 Zeilen decken sechs Einzeltage und die Gesamtzeit je Messgröße ab. Im Mittel liegen bei Rückgang und täglicher Prüfung 66,09375 Minuten nur mit Trio und 53,28125 Minuten nur mit dem ersten Entwurf im Ziel.
+- Die höhere Sensorzeit über 180 (+37,65625 min) übersteigt den Rückgang der niedrigen Zeit (−24,84375 min). Der erste Tag nach vorübergehendem Minderbedarf zeigt +55,9375 min über 180. Beide Berechnungen beschreiben bereits vorliegende Messgrößen. Keine nachträgliche Regleränderung.

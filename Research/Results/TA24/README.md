@@ -70,3 +70,53 @@ Gedächtnis. An 250 Minuten ist nur das Gedächtnis unter 70,
 an 55 nur Trio. Im Modellplasma betragen die entsprechenden
 niedrigen Zeiten 245 und 25 Minuten. Diese Ergebnisse gehören
 zum [Modellvergleich TA‑07](../TA07/README.md).
+
+## Erster Entwurf in der Hauptgruppe
+
+[Gruppen](primary-groups.csv) · [Paare](primary-pairs.csv) ·
+[Lernkurven](primary-learner.json.gz) · [Prüfsummen](primary.json)
+
+**Bei dauerhaftem Minderbedarf und täglicher Prüfgelegenheit**
+verliert der erste Entwurf netto knapp 13 Minuten Sensorzielzeit
+in sechs Tagen. Dahinter stehen rund 119 Minuten, an denen die
+beiden Verfahren nicht gleichzeitig im Ziel sind. Bei 16 der 32
+Paare kommen im einzelnen Verlauf **beide** Richtungen vor.
+Mit Mehrbedarf trifft das sogar auf 25 von 32 Paaren zu.
+
+| Sensor im Ziel | Nur Trio | Nur erster Entwurf | Beide | Differenz |
+|---|---:|---:|---:|---:|
+| Anstieg, fest | 70,94 | 176,88 | 7.762,66 | +105,94 |
+| Anstieg, täglich | 72,19 | 176,25 | 7.809,38 | +104,06 |
+| Rückgang, fest | 81,56 | 57,81 | 8.441,09 | −23,75 |
+| Rückgang, täglich | 66,09 | 53,28 | 8.450,78 | −12,81 |
+| Erster Folgetag nach kurzem Rückgang, täglich | 64,06 | 10,78 | 1.319,53 | −53,28 |
+
+Die letzte Zeile umfasst 24 Stunden, die anderen je sechs Tage.
+Alle Zeilen verwenden 32 gleich gewichtete Paare. Minuten auf zwei
+Stellen gerundet. Bei einem dauerhaften Rückgang tragen mehr
+hohe Werte zum Verlust bei. Die Tabelle zeigt das direkt für die
+tägliche Prüfregel. Jede Zelle beschreibt dieselbe Modellminute
+in beiden Welten.
+
+| Trio ↓ / erster Entwurf → | Unter 54 | 54 bis unter 70 | 70 bis 180 | Über 180 |
+|---|---:|---:|---:|---:|
+| Unter 54 | 1,41 | 1,88 | 0 | 0 |
+| 54 bis unter 70 | 0,47 | 24,69 | 39,06 | 0 |
+| 70 bis 180 | 0,31 | 13,91 | 8.450,78 | 51,88 |
+| Über 180 | 0 | 0 | 14,22 | 41,41 |
+
+Die Zeit unter 70 sinkt im Mittel um **24,84 Minuten**. Die Zeit
+über 180 steigt um **37,66 Minuten**. Zusammen ergeben sie mit
+umgekehrtem Vorzeichen die verlorene Zielzeit. Alle 39,06 Minuten,
+die nur mit Trio unter 70 liegen, sind beim anderen Regler im Ziel.
+Umgekehrt gibt es 14,22 Minuten unter 70 nur mit dem ersten Entwurf.
+An 51,88 Minuten ist Trio im Ziel, der Entwurf über 180.
+
+Am ersten Tag nach Ende des kurzen Rückgangs ist die hohe Zeit
+mit täglicher Prüfung um **55,94 Minuten** länger und die
+niedrige Zeit um 2,66 Minuten kürzer. Im Modellplasma ist an diesem
+Tag die Zeit unter 70 im Mittel gleich. Trotzdem sind je Seite
+3,125 Minuten nur in einer der beiden Simulationen niedrig.
+Diese Aufteilung erklärt die [ursprünglichen Anteile](../Analysis/README.md)
+rechnerisch. Sie identifiziert keine einzelne verantwortliche
+Entscheidung.
