@@ -7,6 +7,27 @@ Analysedienst. Es gibt keine Eingabe persönlicher Glukosewerte. Die
 [experimentelle iPhone-Version](../Research/IPHONE.md) bleibt Teil des
 vorhandenen Trio-Projekts.
 
+## Öffnen und mitnehmen
+
+`Website/index.html` im aktuellen Desktopbrowser öffnen. Die mitgelieferten
+Skripte benötigen JavaScript und `DecompressionStream` für GZIP. Die
+Kopierversion als einzelne Datei lässt sich auf dem Entwicklungsrechner
+ohne Paketinstallation erzeugen. Das Ergebnis enthält den Projektbericht,
+die interaktiven Vergleiche, Kurven, Schriftarten und beide Schriftlizenzen.
+
+```bash
+python3 -B Website/tools/standalone.py
+python3 -B Website/tools/standalone.py --verify
+```
+
+Die Ausgabe liegt unter `Research/.build/website/TrioAdapt.html`. Ein
+eigener Zielpfad außerhalb von `Website` ist über `--output` möglich.
+Das Archiv selbst bleibt versioniert im Entwicklungszweig. Der
+[Generator](tools/standalone.py) kontrolliert, dass die Seite alle
+lokalen Skripte und Schriften einbettet. Internet wird erst beim
+bewussten Öffnen einer verlinkten GitHub-Quelle benötigt. Eine bei
+lokaler Nutzung kopierte Adresse bezieht sich auf den lokalen Dateipfad.
+
 ## Verbindliche Zuordnung
 
 Der Ausgangsvergleich ist immer der vorab festgelegte erste Entwurf
@@ -44,6 +65,7 @@ der komprimierten Kurven mit den versionierten Dateien verglichen.
 
 ```bash
 python3 -B Website/tools/study.py
+python3 -B Website/tools/alternatives.py
 python3 -B Website/tools/curves.py primary validation coordination offset
 python3 -B -m unittest discover -s Website/tools -p 'test_*.py'
 ```
@@ -64,3 +86,30 @@ Vergleiche aus TA‑25. Die Seite rechnet mit ungerundeten Daten.
 `Website/data/*.js` sind erzeugte Dateien. Bei absichtlich
 aktualisierten Ausgangsdaten den jeweiligen Generator mit
 `--write` aufrufen und die Kontrolle ohne diesen Schalter wiederholen.
+
+## Darstellung und Bedienung prüfen
+
+Der [zweite Rechner](tools/test_pair.cjs) verwendet die tatsächlichen
+JavaScript-Funktionen des Browsers unter Node.js ab Version 20 und
+vergleicht alle Zeitfenster direkt mit den CSV-Dateien aus TA‑24.
+Die [Browserprüfung](tools/browser_checks.py) braucht Chromium und das
+Python-Paket Playwright. Sie beschränkt den Zugriff auf einen
+kurzlebigen Server auf `127.0.0.1`. In der Prüfung der Einzeldatei
+sind alle Netzwerkanfragen gesperrt. Es werden weder Daten hochgeladen
+noch Seiten ins Internet gestellt.
+
+```bash
+node Website/tools/test_pair.cjs primary validation coordination offset
+python3 -m pip install playwright==1.62.0
+python3 -B Website/tools/browser_checks.py
+python3 -B Website/tools/browser_checks.py --offline Research/.build/website/TrioAdapt.html
+```
+
+Mit `--browser` lässt sich ein lokaler Chromium-Pfad angeben.
+`--axe /pfad/zu/axe.min.js` ergänzt eine automatisierte Prüfung,
+hier mit axe-core 4.14.1. Die optionale Bibliothek ist kein
+Bestandteil der Website. Geprüft werden auch Tastatur, simulierte
+Berührung, reduzierte Bewegung, geöffnete Tabellen, CSV, Direktlinks
+und ein rascher Wechsel der Kurven während des Ladens. Die
+Browserprüfung schließt weder eine Prüfung mit Hilfstechniken noch
+eine iOS-Abnahme ein.

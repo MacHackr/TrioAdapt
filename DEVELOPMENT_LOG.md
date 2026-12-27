@@ -5789,3 +5789,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Originalkurven für 006 und 007 mit beiden Startwerten erweitern die durchgehende Belastungsreihe von 96 auf 160 der 256 geplanten Fälle. Der Zwischenstand hat SHA-256 `e00b3148066eafd3e2afa0a96b5bbc811716828f70bfa7f9a813bf287e92ccf9`.
 - Die 16 direkten Kontrollläufe stimmen über 5.534.572 Bytes überein. Alle zehn zugehörigen Sensorpakete aus dem App-Bestand wurden gegen die vollständigen Fälle geprüft. Noch kein Gruppenvergleich.
 - Nach einem Ausfall des Cloud-Rechners sind die Arbeitsdateien erhalten. Die unterbrochenen Versuche starten aus ihren getrennten Zwischenspeichern mit unveränderten Programmen und Prüfregeln neu. Ein abgebrochener Versuch zählt nicht als Ergebnis.
+
+## 2026-12-27 19:40 · 548 · Website · Vollständige lokale HTML-Ausgabe
+
+- Der Generator bindet alle lokalen Daten, Skripte und Schriften samt Lizenzen in eine ohne Webserver benutzbare Datei ein. Die erneute Erzeugung wird byteweise geprüft. Die Nutzungs- und Testanleitung steht in Website/README.md.
+- Die Fassung mit vier vollständigen Versuchsgruppen enthält 5.141.310 Bytes, SHA-256 `8c68c24c720a3f92b9f384fdefb62f88edfac0ea9d280f7cb049478710dc6a16`. Alle 18 Tests und die Chromium-Prüfung mit gesperrtem Netzwerk, 16 Breiten, Tastatur, Berührung, CSV und zwei automatischen Barrierefreiheitstests bestehen.
+- Separat bestehen die 21 optimierten Swift-Tests in fünf Gruppen, auch für den minutengenauen Zeitvergleich und die Kontrolle mit konstantem Bedarf. Der vollständige strenge Vergleich ist erst mit allen Referenzdaten möglich.
