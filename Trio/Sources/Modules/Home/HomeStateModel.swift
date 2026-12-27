@@ -859,10 +859,6 @@ extension Home {
             }
         }
 
-        func runLoop() {
-            provider.heartbeatNow()
-        }
-
         func showProgressView() {
             glucoseStorage
                 .isGlucoseDataFresh(glucoseFromPersistence.first?.date) ? (waitForSuggestion = true) : (waitForSuggestion = false)

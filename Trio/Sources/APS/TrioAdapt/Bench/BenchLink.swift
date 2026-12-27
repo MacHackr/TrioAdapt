@@ -49,12 +49,12 @@ extension TrioAdapt {
 
         /// Tokens bind asynchronous work to a single, deliberately started session.
         struct Intake: Equatable, Sendable {
-            fileprivate let epoch: UInt64
+            fileprivate let epoch: UUID
             let source: Source
         }
 
         struct Probe: Equatable, Sendable {
-            fileprivate let epoch: UInt64
+            fileprivate let epoch: UUID
             fileprivate let tick: Int
         }
 
@@ -70,7 +70,7 @@ extension TrioAdapt {
         private static let maxAge = 120.0
         private static let syncTimeout = 60.0
         private(set) var status = Status()
-        private var epoch: UInt64 = 0
+        private var epoch = UUID()
         private var start: Date?
         private var lastClock: Date?
         private var anchor: Date?
@@ -101,7 +101,7 @@ extension TrioAdapt {
         }
 
         private mutating func clear() {
-            epoch &+= 1
+            epoch = UUID()
             start = nil
             lastClock = nil
             anchor = nil
@@ -140,7 +140,7 @@ extension TrioAdapt {
 
         /// A 1-minute CGM may send extra samples. Only one sample per logical 5-minute
         /// interval is admitted. Jitter is bounded relative to the first sample, so it cannot drift.
-        @discardableResult  mutating func receive(
+        @discardableResult mutating func receive(
             _ token: Intake, value: Int, measured: Date, now: Date, readiness: BenchReadiness = .ready
         ) -> Bool {
             guard status.active, token.epoch == epoch else { return false }
@@ -181,10 +181,15 @@ extension TrioAdapt {
             return false
         }
 
+        /// Mint only for the accepted frame. A queued notification cannot claim a later frame.
+        var invitation: Probe? {
+            guard status.phase == .refresh, frame != nil, pending == nil else { return nil }
+            return Probe(epoch: epoch, tick: status.ticks)
+        }
+
         mutating func request(at now: Date) -> Probe? {
             expire(at: now)
-            guard status.phase == .refresh, frame != nil, pending == nil else { return nil }
-            let probe = Probe(epoch: epoch, tick: status.ticks)
+            guard let probe = invitation else { return nil }
             pending = probe
             return probe
         }
@@ -233,7 +238,8 @@ extension TrioAdapt {
 
         /// Called at the APS entry point. Stimulus is exogenous, feedback is virtual.
         /// This path has no return value and cannot export any numerical decision.
-        mutating func advance(at now: Date) {
+        mutating func advance(_ probe: Probe, at now: Date) {
+            guard probe.epoch == epoch, probe.tick == status.ticks, status.phase == .awaitingLoop else { return }
             expire(at: now)
             guard status.phase == .awaitingLoop, let frame, let anchor else { return }
             guard now.timeIntervalSince(frame.time) <= Self.maxAge else { return stop(.expired) }

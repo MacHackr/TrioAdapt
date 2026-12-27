@@ -12,13 +12,6 @@ extension Home {
             apsManager.pumpManager?.status.timeZone
         }
 
-        func heartbeatNow() {
-            // User-initiated force-loop: bypass dwell suppression so transient
-            // errors surface immediately rather than waiting for count/dwell.
-            apsManager.markNextLoopUserInitiated()
-            apsManager.heartbeat(date: Date())
-        }
-
         func pumpSettings() async -> PumpSettings {
             await storage.retrieveAsync(OpenAPS.Settings.settings, as: PumpSettings.self)
                 ?? PumpSettings(from: OpenAPS.defaults(for: OpenAPS.Settings.settings))

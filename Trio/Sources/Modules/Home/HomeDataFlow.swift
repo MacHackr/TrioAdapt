@@ -20,7 +20,6 @@ enum Home {
 }
 
 protocol HomeProvider: Provider {
-    func heartbeatNow()
     func pumpSettings() async -> PumpSettings
     func getBasalProfile() async -> [BasalProfileEntry]
     func pumpReservoir() async -> Decimal?

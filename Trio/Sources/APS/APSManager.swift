@@ -7,12 +7,6 @@ import SwiftDate
 import Swinject
 
 protocol APSManager {
-    func heartbeat(date: Date)
-    /// Mark the next loop attempt as user-initiated (e.g. force-loop button).
-    /// Surfaces transient errors immediately instead of waiting for the
-    /// usual dwell threshold — when the user explicitly asks for a loop,
-    /// they want feedback even if the underlying error is "transient".
-    func markNextLoopUserInitiated()
     /// Reports whether the bolus was enacted, failed, or may have been delivered.
     func enactBolus(amount: Double, isSMB: Bool, completion: ((BolusEnactmentResult) -> Void)?) async
     var pumpManager: PumpManagerUI? { get set }
@@ -216,8 +210,8 @@ final class BaseAPSManager: APSManager, Injectable {
     private func subscribe() {
         deviceDataManager.recommendsLoop
             .receive(on: processQueue)
-            .sink { [weak self] in
-                self?.loop()
+            .sink { [weak self] ticket in
+                self?.loop(ticket)
             }
             .store(in: &lifetime)
 
@@ -249,32 +243,20 @@ final class BaseAPSManager: APSManager, Injectable {
             }
             .store(in: &lifetime)
 
-        // manage a manual Temp Basal from PumpManager - force loop() after manual temp basal is cancelled or finishes
+        // Informational only. A basal state transition cannot consume a sensor ticket.
         deviceDataManager.manualTempBasal
             .receive(on: DispatchQueue.main)
             .sink { [weak self] manualBasal in
-                if manualBasal {
-                    self?.isManualTempBasal = true
-                } else {
-                    if self?.isManualTempBasal == true {
-                        self?.isManualTempBasal = false
-                        self?.loop()
-                    }
-                }
+                self?.isManualTempBasal = manualBasal
             }
             .store(in: &lifetime)
-    }
-
-    func heartbeat(date: Date) {
-        deviceDataManager.heartbeat(date: date)
     }
 
     /// The app still receives the actual APS ticks. A tick can consume at most
     /// one paired frame. It can never create an enacted determination or a loop
     /// success record. The original generators run only inside the synthetic trial.
-    private func loop() {
-        nextLoopUserInitiated = false
-        TrioAdapt.BenchRuntime.shared.advance()
+    private func loop(_ ticket: TrioAdapt.BenchLink.Probe) {
+        TrioAdapt.BenchRuntime.shared.advance(ticket)
     }
 
     func determineBasalSync() async throws {
@@ -323,15 +305,6 @@ final class BaseAPSManager: APSManager, Injectable {
     private static let transientDwellThreshold: TimeInterval = 60
     private static let transientCountThreshold = 2
 
-    /// Set by `markNextLoopUserInitiated()` (e.g. force-loop button), consumed
-    /// on the next entry into `loop()` so that errors during a user-initiated
-    /// loop surface immediately instead of being suppressed by dwell logic.
-    @SyncAccess private var nextLoopUserInitiated: Bool = false
-
-    func markNextLoopUserInitiated() {
-        nextLoopUserInitiated = true
-    }
-
     private func processError(_ error: Error) {
         lastError.send(error)
         surfaceErrorIfNeeded(error)
@@ -341,7 +314,7 @@ final class BaseAPSManager: APSManager, Injectable {
         let category = TrioAlertClassifier.categorize(error: error)
         let key = String(describing: category)
 
-        if category.shouldFireImmediately || nextLoopUserInitiated {
+        if category.shouldFireImmediately {
             transientCategoryFirstSeen.removeValue(forKey: key)
             transientCategoryCount.removeValue(forKey: key)
             issueAlertForError(error, category: category)

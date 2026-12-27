@@ -34,10 +34,8 @@ extension Home {
         @State var showManualGlucose: Bool = false
         @State var showReleaseNotes: Bool = false
         @ObservedObject var releaseNotesService = ReleaseNotesService.shared
-        // Pull-down-to-force-loop (see HomeRootView+Refresh.swift)
+        // The pull gesture only displays a bench hint.
         @State var pullOffset: CGFloat = 0
-        @State var isRefreshArmed = false
-        @State var isForcingLoop = false
         @State var notificationsDisabled = false
         /// Date under the finger while the chart is scrubbed, else nil. Owned here because the
         /// readout lives in the meal slot, outside the chart.
@@ -201,8 +199,6 @@ extension Home {
             // viewport-sized content: rubber-bands for the pull-down, never scrolls
             ScrollView(.vertical, showsIndicators: false) {
                 dashboardContent(geo)
-                    .padding(.top, isForcingLoop ? HomeLayout.refreshIndicatorHeight : 0)
-                    .animation(.easeInOut(duration: 0.25), value: isForcingLoop)
                     .background(
                         GeometryReader { g in
                             Color.clear.preference(

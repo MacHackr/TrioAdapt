@@ -382,10 +382,10 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
         {
             // The driver or source may have changed while awaiting storage and smoothing.
             let state = readiness(afterStorageFor: benchIntake.source)
-            if TrioAdapt.BenchRuntime.shared.sample(
+            if let ticket = TrioAdapt.BenchRuntime.shared.sample(
                 benchIntake, value: value, measured: latest.dateString, readiness: state
             ) {
-                deviceDataManager.heartbeat(date: Date())
+                deviceDataManager.refreshForBench(ticket)
             }
         }
 

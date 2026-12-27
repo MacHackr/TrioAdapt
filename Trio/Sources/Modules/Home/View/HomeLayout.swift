@@ -14,9 +14,9 @@ enum HomeLayout {
     /// clear air above, between, and below the bottom-zone panels
     static let bottomZonePadding: CGFloat = 10
     static var bottomZoneHeight: CGFloat { bottomPanelHeight + statsBannerHeight + 3 * bottomZonePadding }
-    /// pull distance that triggers the forced loop
+    /// distance at which the passive bench hint is fully visible
     static let refreshTriggerDistance: CGFloat = 70
-    /// indicator row height while the loop runs
+    /// height of the passive bench hint
     static let refreshIndicatorHeight: CGFloat = 40
     /// last-resort chart floor; must stay below the tightest natural allocation
     /// (SE under the iOS 26 tab bar + accessory leaves ~140) or the bottom zone overflows

@@ -41,8 +41,8 @@ def scoped_sensor_input(text):
         "try await glucoseStorage.storeGlucose(filtered)",
         "if let benchIntake,",
         "let state = readiness(afterStorageFor: benchIntake.source)",
-        "if TrioAdapt.BenchRuntime.shared.sample( benchIntake, value: value, measured: latest.dateString, "
-        "readiness: state ) { deviceDataManager.heartbeat(date: Date()) }",
+        "if let ticket = TrioAdapt.BenchRuntime.shared.sample( benchIntake, value: value, measured: latest.dateString, "
+        "readiness: state ) { deviceDataManager.refreshForBench(ticket) }",
         "case .simulator: return cgmGlucoseSourceType == .simulator && glucoseSource is GlucoseSimulatorSource",
         "case .plugin: guard cgmGlucoseSourceType == .plugin, let plugin = glucoseSource as? PluginSource,",
         "let sensor = cgmManager, plugin.cgmManager === sensor else { return .missing } return .sensor(sensor)",
@@ -52,19 +52,19 @@ def scoped_sensor_input(text):
         _, found, body = body.partition(clause)
         if not found:
             return False
-    return source.count("deviceDataManager.heartbeat(") == 1 and source.count("BenchRuntime.shared.sample(") == 1
+    return source.count("deviceDataManager.refreshForBench(") == 1 and source.count("BenchRuntime.shared.sample(") == 1
 
 
 def scoped_status_read(text):
-    """Source tripwire. One explicit preflight in the heartbeat, one confirmation before dispatch."""
+    """Source tripwire. One explicit preflight after the local sample, one confirmation before dispatch."""
     normalized = " ".join(code(text).split())
-    before, found, rest = normalized.partition("func heartbeat(date _: Date) {")
+    before, found, rest = normalized.partition("func refreshForBench(_ ticket: TrioAdapt.BenchLink.Probe) {")
     body, end, after = rest.partition("static func eligibleForBench(")
     if not found or not end or ACTIVE_READ.search(before + after) or len(ACTIVE_READ.findall(body)) != 1:
         return False
     clauses = (
         "let runtime = TrioAdapt.BenchRuntime.shared",
-        "guard let ticket = runtime.request() else { return }",
+        "guard runtime.request(ticket) else { return }",
         "guard let pumpManager = self.pumpManager else { runtime.reject(ticket, reason: .missingPump)",
         "guard TrioAdapt.BenchReadiness.pump(pumpManager) == .ready else { runtime.reject(ticket, reason: .unavailable)",
         "guard self.pumpManager === pumpManager, runtime.awaiting(ticket) else { return }",
@@ -73,13 +73,30 @@ def scoped_status_read(text):
         "guard let self, let pumpManager, self.pumpManager === pumpManager, runtime.awaiting(ticket) else { return }",
         "let ready = runtime.confirm(",
         "synchronized: lastSync, reliable: TrioAdapt.BenchReadiness.pump(pumpManager) == .ready",
-        "if ready { self.recommendsLoop.send() }",
+        "if ready { self.recommendsLoop.send(ticket) }",
     )
     for clause in clauses:
         _, found, body = body.partition(clause)
         if not found:
             return False
-    return normalized.count("recommendsLoop.send(") == 1
+    return (normalized.count("recommendsLoop.send(") == 1
+            and normalized.count("runtime.request(") == 1
+            and normalized.count("PassthroughSubject<TrioAdapt.BenchLink.Probe, Never>") == 2)
+
+
+def scoped_aps(text):
+    """Only the bound event may reach APS, including after a queue stall or restart."""
+    body = " ".join(code(text).split())
+    clauses = (
+        "deviceDataManager.recommendsLoop .receive(on: processQueue)",
+        ".sink { [weak self] ticket in self?.loop(ticket) }",
+        "private func loop(_ ticket: TrioAdapt.BenchLink.Probe) { TrioAdapt.BenchRuntime.shared.advance(ticket) }",
+    )
+    if any(clause not in body for clause in clauses):
+        return False
+    return (len(re.findall(r"\bloop\s*\(", body)) == 2
+            and len(re.findall(r"\.\s*advance\s*\(", body)) == 1
+            and ".heartbeat(" not in body and ".refreshForBench(" not in body)
 
 
 def check():
@@ -106,8 +123,13 @@ def check():
                         failures.append(f"{path}: unexpected {word}")
             elif re.search(r"\bBenchDecision\b", text) or MEAL_STATE.search(text):
                 failures.append(f"{path}: virtual output escapes the isolated module")
+    if not scoped_aps((SOURCES / "APS/APSManager.swift").read_text()):
+        failures.append("Expected only the bound pump notification to advance APS")
+    for path in (SOURCES / "Modules/Home").rglob("*.swift"):
+        if re.search(r"\.\s*(?:refreshForBench|heartbeatNow|heartbeat|runLoop|forceLoop)\s*\(", code(path.read_text())):
+            failures.append(f"{path}: UI gesture cannot trigger a timing read")
     if not scoped_sensor_input(FETCHER.read_text()):
-        failures.append("Expected one post-storage admission check before the device heartbeat")
+        failures.append("Expected one post-storage admission check before the device status request")
     if not scoped_status_read(MANAGER.read_text()):
         failures.append("Expected one session-gated status query before the APS notification")
     required = {
@@ -136,7 +158,7 @@ def check():
         "Modules/TrioAdapt/TrioAdaptDiagnostic.swift": ["let latest = Demo.run()"],
         "APS/TrioAdapt/Bench/BenchDiagnostic.swift": ["private var link = BenchLink()"],
         "Application/TrioApp.swift": ["TrioAdapt.BenchRuntime.shared.stop(.interrupted)"],
-        "APS/APSManager.swift": ["TrioAdapt.BenchRuntime.shared.advance()",
+        "APS/APSManager.swift": ["TrioAdapt.BenchRuntime.shared.advance(ticket)",
                                  "completion?(.failed(message: restriction.localizedDescription, error: restriction))",
                                  "callback?(false, TrioAdapt.BenchRestriction.noDelivery.localizedDescription)"],
         "Application/AppDelegate.swift": ["completionHandler(.noData)"],

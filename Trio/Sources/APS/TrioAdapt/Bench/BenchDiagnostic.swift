@@ -129,8 +129,12 @@ extension TrioAdapt {
                 record(t, replay ? .oldReply : .reply)
             }
 
-            mutating func advance(_ t: Int) {
-                link.advance(at: time(t))
+            mutating func advance(_ ticket: BenchLink.Probe?, _ t: Int) {
+                guard let ticket else {
+                    valid = false
+                    return
+                }
+                link.advance(ticket, at: time(t))
                 record(t, .loop)
             }
 
@@ -139,12 +143,12 @@ extension TrioAdapt {
                 record(t, .wait)
             }
 
-            @discardableResult  mutating func cycle(_ t: Int, age: Int = 1, latency: Int = 2) -> BenchLink.Probe? {
+            @discardableResult mutating func cycle(_ t: Int, age: Int = 1, latency: Int = 2) -> BenchLink.Probe? {
                 sample(t + age, age: age)
                 let receipt = request(t + age)
                 let end = t + age + latency
                 confirm(receipt, end, sync: end)
-                advance(end)
+                advance(receipt, end)
                 return receipt
             }
         }
@@ -166,7 +170,7 @@ extension TrioAdapt {
             case .duplicate:
                 let old = p.cycle(0)
                 p.confirm(old, 4, sync: 4, replay: true)
-                p.advance(5)
+                p.advance(old, 5)
             case .restart:
                 p.sample(1)
                 let old = p.request(1)
@@ -174,9 +178,9 @@ extension TrioAdapt {
                 p.sample(21)
                 let fresh = p.request(21)
                 p.confirm(old, 22, sync: 22, replay: true)
-                p.advance(22)
+                p.advance(old, 22)
                 p.confirm(fresh, 23, sync: 23)
-                p.advance(24)
+                p.advance(fresh, 24)
             case .absent,
                  .cached,
                  .future,
@@ -190,25 +194,25 @@ extension TrioAdapt {
                 if example == .future { sync = 23 }
                 if example == .old { sync = -110 }
                 p.confirm(request, 22, sync: sync, reliable: example != .uncertain)
-                p.advance(23)
+                p.advance(request, 23)
             case .repeated:
                 p.cycle(0)
                 p.sample(301)
                 let request = p.request(301)
                 p.confirm(request, 302, sync: 3)
-                p.advance(303)
+                p.advance(request, 303)
             case .timeout:
                 p.sample(1)
                 let request = p.request(1)
                 p.wait(61)
                 p.confirm(request, 62, sync: 62)
-                p.advance(62)
+                p.advance(request, 62)
             case .aged:
                 p.sample(110, age: 110)
                 let request = p.request(111)
                 p.confirm(request, 113, sync: 112)
                 p.wait(120)
-                p.advance(121)
+                p.advance(request, 121)
             case .silent:
                 p.cycle(0)
                 p.cycle(345)

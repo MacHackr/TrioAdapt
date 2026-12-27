@@ -16,7 +16,7 @@ import Testing
         let probe = try #require(request)
         let sync = at(time + age + latency)
         link.confirm(probe, endpoint: .simulator, synchronized: sync, reliable: true, now: sync)
-        link.advance(at: sync)
+        link.advance(probe, at: sync)
     }
 
     @Test("An early second sample cannot expire a valid late third one") func earlyLate() throws {
@@ -54,11 +54,11 @@ import Testing
         link.expire(at: at(120.01))
         #expect(link.status.fault == .expired)
         #expect(link.status.ticks == 0)
-        link.advance(at: at(121))
+        link.advance(probe, at: at(121))
         #expect(link.status.ticks == 0)
     }
 
-    @Test("Every pair of allowed whole-second offsets shares the same deadline for the next measurement")  func grid() throws {
+    @Test("Every pair of allowed whole-second offsets shares the same deadline for the next measurement") func grid() throws {
         var first = Link()
         first.begin(at: zero)
         try deliver(&first, time: 0)
@@ -85,7 +85,7 @@ import Testing
         #expect(total == 8281)
     }
 
-    @Test("No current pump result can extend either deadline of a pending frame")  func lateCallback() throws {
+    @Test("No current pump result can extend either deadline of a pending frame") func lateCallback() throws {
         for (age, delay) in [(0.0, 60.125), (100.0, 20.125), (120.0, 0.125)] {
             var link = Link()
             link.begin(at: zero)
@@ -95,7 +95,7 @@ import Testing
             let probe = try #require(request)
             link.confirm(probe, endpoint: .device, synchronized: at(age + delay), reliable: true, now: at(age + delay))
             #expect(link.status.fault == .expired)
-            link.advance(at: at(age + delay))
+            link.advance(probe, at: at(age + delay))
             #expect(link.status.ticks == 0)
         }
     }

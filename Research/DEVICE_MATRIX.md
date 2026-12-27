@@ -60,12 +60,23 @@ dauerhaften BLE-Wecksignale des Pumpenmanagers an. Ein Treiber kann
 selbstständig kommunizieren. Angefangene Funkvorgänge können nach
 Testende auslaufen.
 
-Nach dem Rückruf
-erfolgt die Prüfung von Manageridentität und stabilem Status asynchron auf
+Nach dem Rückruf erfolgt die Prüfung von Manageridentität und
+stabilem Status asynchron auf
 der vorhandenen Gerätewarteschlange. So führt die Rückgabe des Treibers
 keine verschachtelte Statusabfrage im selben Aufrufstapel aus. Ein vor
 dem Start oder für einen alten Messpunkt ausgegebener Prüfbeleg ist ungültig.
 Der Zeitstempel der Abfrage wird niemals durch die Systemzeit ersetzt.
+
+Vom Speichern der Sensormessung über die Gerätewarteschlange bis
+zur APS-Warteschlange begleitet derselbe flüchtige Prüfbeleg das
+Ereignis. Vor dem Versuch am Gerät beide Warteschlangen mit
+den lokalen Testadaptern absichtlich verzögern. Nach dem Wechsel
+zu einer neuen Sitzung darf ein zuvor eingereihtes Ereignis weder
+die Abfrage der neuen Sitzung starten noch ihren bestätigten Takt
+verbrauchen. Dies gilt auch bei derselben Taktnummer. Einen
+verzögerten Aufruf des vorherigen Takts innerhalb derselben
+Sitzung ebenso prüfen. Herunterziehen der Startansicht und
+ein Wechsel des temporären Basalstatus lösen keinen APS-Takt aus.
 
 Vor einem Hardwaretest ist zusätzlich mit Simulatoren zu kontrollieren,
 dass ein alter Beleg keine neue Sitzung stoppen kann, eine doppelte

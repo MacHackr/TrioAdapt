@@ -66,14 +66,21 @@ extension TrioAdapt {
         }
 
         /// An old storage completion must not start a query or stop a later connection.
-        @discardableResult  func sample(
+        func sample(
             _ token: BenchLink.Intake, value: Int, measured: Date, readiness: BenchReadiness = .ready
-        ) -> Bool {
-            update { $0.receive(token, value: value, measured: measured, now: $1, readiness: readiness) }
+        ) -> BenchLink.Probe? {
+            update { session, now in
+                guard session.receive(token, value: value, measured: measured, now: now, readiness: readiness) else { return nil }
+                return session.invitation
+            }
         }
 
-        func request() -> BenchLink.Probe? {
-            update { $0.request(at: $1) }
+        /// The device queue must claim this exact invitation at most once.
+        func request(_ probe: BenchLink.Probe) -> Bool {
+            update { session, now in
+                guard session.invitation == probe else { return false }
+                return session.request(at: now) == probe
+            }
         }
 
         func awaiting(_ probe: BenchLink.Probe) -> Bool {
@@ -102,8 +109,8 @@ extension TrioAdapt {
             }
         }
 
-        func advance() {
-            update { $0.advance(at: $1) }
+        func advance(_ probe: BenchLink.Probe) {
+            update { $0.advance(probe, at: $1) }
         }
     }
 }

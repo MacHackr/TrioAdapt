@@ -19,7 +19,7 @@ protocol DeviceDataManager {
     var bluetoothManager: BluetoothStateManager { get }
     var loopInProgress: Bool { get set }
     var pumpDisplayState: CurrentValueSubject<PumpDisplayState?, Never> { get }
-    var recommendsLoop: PassthroughSubject<Void, Never> { get }
+    var recommendsLoop: PassthroughSubject<TrioAdapt.BenchLink.Probe, Never> { get }
     var bolusTrigger: CurrentValueSubject<BolusStatus, Never> { get }
     var manualTempBasal: PassthroughSubject<Bool, Never> { get }
     var suspended: PassthroughSubject<Bool, Never> { get }
@@ -28,7 +28,7 @@ protocol DeviceDataManager {
     var pumpExpiresAtDate: CurrentValueSubject<Date?, Never> { get }
     var pumpActivatedAtDate: CurrentValueSubject<Date?, Never> { get }
 
-    func heartbeat(date: Date)
+    func refreshForBench(_ ticket: TrioAdapt.BenchLink.Probe)
     func createBolusProgressReporter() -> DoseProgressReporter?
     var alertHistoryStorage: AlertHistoryStorage! { get }
 }
@@ -55,7 +55,7 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
     @Persisted(key: "BaseDeviceDataManager.lastEventDate") var lastEventDate: Date? = nil
     @SyncAccess(lock: accessLock) private var lastPumpEventQueryStart: Date? = nil
 
-    let recommendsLoop = PassthroughSubject<Void, Never>()
+    let recommendsLoop = PassthroughSubject<TrioAdapt.BenchLink.Probe, Never>()
     let bolusTrigger = CurrentValueSubject<BolusStatus, Never>(.noBolus)
     let errorSubject = PassthroughSubject<Error, Never>()
     let pumpNewStatus = PassthroughSubject<Void, Never>()
@@ -218,11 +218,11 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
 
     /// Only a new frame from the explicitly started, foreground timing experiment
     /// can claim a status read. The driver owns all its internal communication.
-    func heartbeat(date _: Date) {
+    func refreshForBench(_ ticket: TrioAdapt.BenchLink.Probe) {
         processQueue.async { [weak self] in
             guard let self, !self.loopInProgress else { return }
             let runtime = TrioAdapt.BenchRuntime.shared
-            guard let ticket = runtime.request() else { return }
+            guard runtime.request(ticket) else { return }
             guard let pumpManager = self.pumpManager else {
                 runtime.reject(ticket, reason: .missingPump)
                 return
@@ -243,7 +243,7 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
                         ticket, endpoint: pumpManager is MockPumpManager ? .simulator : .device,
                         synchronized: lastSync, reliable: TrioAdapt.BenchReadiness.pump(pumpManager) == .ready
                     )
-                    if ready { self.recommendsLoop.send() }
+                    if ready { self.recommendsLoop.send(ticket) }
                 }
             }
         }

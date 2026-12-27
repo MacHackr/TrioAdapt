@@ -39,6 +39,19 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   von der laufenden Sitzung angenommener Messpunkt löst die Meldung
   an die Gerätewarteschlange aus. Eine alte Speicherantwort mit
   verlorenem Signal darf eine neu gestartete Sitzung nicht beenden.
+- Die Sitzung hat eine flüchtige Zufallskennung. Die Annahme der
+  Messung erzeugt einen Beleg für genau diese Kennung und den
+  aktuellen Takt. Derselbe Beleg muss in der Gerätewarteschlange
+  einmalig eine Abfrage beanspruchen und mit der zugehörigen
+  Rückmeldung über `recommendsLoop` zum APS gelangen. Der
+  Beleg enthält weder den Messwert noch eine Gerätekennung.
+  Nach einem Neustart, einem Sitzungstausch oder einem
+  abgeschlossenen Takt ist er wirkungslos.
+- Herunterziehen auf der Startseite zeigt nur einen Hinweis.
+  Das Ende eines manuellen temporären Profils aktualisiert
+  die Statusanzeige. Weder ein Oberflächenereignis noch eine
+  Änderung im Pumpenstatus ersetzt die Freigabe zur Abfrage
+  oder den Beleg für den APS-Aufruf.
 - Die App prüft die vom Treiber gemeldete Einrichtung, den
   Signalverlust und die Betriebsbereitschaft getrennt von der
   letzten Messung. Die Ansicht zeigt die Sperre am jeweiligen
@@ -156,7 +169,7 @@ Zwischenspeicher und der Grenzen bei kontaktlosen Laborsignalen.
 | `PluginSource` | Rückruf des aktuellen lokalen CGM-Managers | Alter Manager, fehlerhafte Sitzung, Aufwärmphase, unzuverlässiger Wert |
 | `BaseFetchGlucoseManager` | jüngste neue SGV-Messung nach erfolgreicher Speicherung | Backfill, Kalibrierung, Nightscout und xDrip liefern keinen Takt |
 | `BaseDeviceDataManager` | `ensureCurrentPumpData` des zugeordneten Managers | Keine Bestätigung, unklarer Zustand, Bolus, Übergang oder laufendes temporäres Profil |
-| `BaseAPSManager` | vorhandene `recommendsLoop`-Kette verbraucht eine bestätigte Kombination | Aufruf ohne freigegebenen Datensatz bleibt wirkungslos |
+| `BaseAPSManager` | `recommendsLoop` überträgt den Beleg einer bestätigten Kombination | Falsche Sitzung, falscher Takt oder Wiederholung bleiben wirkungslos |
 | `TrioApp` | Abbruch beim Gang in den Hintergrund | keine Fortsetzung in derselben Sitzung |
 
 Ein stabiler Pumpenstatus `active` oder `suspended` ist für die Zeitmessung

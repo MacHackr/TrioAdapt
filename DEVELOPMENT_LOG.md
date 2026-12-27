@@ -3925,3 +3925,23 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Jede weitere Messung mit Trio setzt die entsprechende
   vollständige TA‑13-Stufe voraus. Befehle und Einheiten in
   Study/ACTUATION_RUN.md. Keine Neuabstimmung des Reglers.
+
+## 2026-12-27 08:53 · 282 · Prüfbeleg durch beide Warteschlangen bis zum APS binden
+
+- Ein später Geräteabruf und eine in Combine verzögerte
+  APS-Benachrichtigung konnten bisher eine neuere Messung
+  derselben Signalphase beanspruchen. Der von der Annahme
+  bis zum APS durchgereichte Beleg identifiziert nun sowohl
+  die Sitzung als auch den einzelnen Takt. Einmalige
+  Beanspruchung vor der Geräteabfrage, erneute Prüfung im APS.
+- Der Startseitenzug ist nur ein Hinweis. Der manuelle
+  Basalstatus löst keinen Takt mehr aus. Der bisherige
+  ungebundene Heartbeat und der zusätzliche Loop-Aufruf
+  wurden entfernt. Keine reale Abgabe oder Profiländerung.
+- Die Quellprüfung von 963 Swift-Dateien, die Identitätsprüfung
+  und zwölf Python-Tests bestanden. Nach Korrektur von vier
+  mutierenden Ausdrücken in Swift-Testmakros bestehen alle 38
+  portablen Tests der sieben ausgewählten Gruppen. Getrennte
+  Sitzungen, derselbe frühere Takt, verschiedene Instanzen,
+  100 konkurrierende Sensoraufnahmen, Abrufe und Antworten
+  jeweils geprüft. iOS-Testhost und echte Funkstrecke offen.

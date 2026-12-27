@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 /// Pull distance via layout frames — iOS 17 fallback only.
 struct HomePullOffsetKey: PreferenceKey {
@@ -26,71 +25,22 @@ struct HomePullOffsetReader: ViewModifier {
     }
 }
 
-// MARK: - Pull-down-to-force-loop
+// MARK: - Passive hint only. The gesture cannot make a device request or advance APS.
 
 extension Home.RootView {
-    /// Forcing a cycle only means something where Trio enacts one.
-    var canForceLoop: Bool { state.dosingMode.automation != .off }
-
-    /// Pull hint while dragging; spinner while the loop runs.
     @ViewBuilder var pullToRefreshIndicator: some View {
-        if !canForceLoop {
-            EmptyView()
-        } else if isForcingLoop {
-            HStack(spacing: 8) {
-                ProgressView()
-                Text("Forcing loop…")
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .frame(height: HomeLayout.refreshIndicatorHeight)
-            .frame(maxWidth: .infinity)
-            .transition(.opacity)
-        } else if pullOffset > 4 {
-            let progress = min(pullOffset / HomeLayout.refreshTriggerDistance, 1)
-            HStack(spacing: 8) {
-                Image(systemName: "arrow.down")
-                    .rotationEffect(.degrees(progress * 180))
-                Text("Pull down to force loop")
-            }
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .opacity(progress)
-            .frame(height: HomeLayout.refreshIndicatorHeight)
-            .frame(maxWidth: .infinity)
+        if pullOffset > 4 {
+            Label("Prüfstand · Kein manueller Takt", systemImage: "lock")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .opacity(min(pullOffset / HomeLayout.refreshTriggerDistance, 1))
+                .frame(minHeight: HomeLayout.refreshIndicatorHeight)
+                .frame(maxWidth: .infinity)
+                .allowsHitTesting(false)
         }
     }
 
-    /// Arms once per pull at the threshold; re-arms after the pull settles.
     func handlePullChange(_ offset: CGFloat) {
         pullOffset = offset
-        guard canForceLoop, !isForcingLoop else { return }
-        if offset >= HomeLayout.refreshTriggerDistance, !isRefreshArmed {
-            isRefreshArmed = true
-            UIImpactFeedbackGenerator(style: .medium).impactOccurred()
-            forceLoop()
-        } else if offset <= 1, isRefreshArmed {
-            isRefreshArmed = false
-        }
-    }
-
-    /// Triggers the loop heartbeat and holds the indicator while it runs.
-    private func forceLoop() {
-        withAnimation(.easeInOut(duration: 0.2)) { isForcingLoop = true }
-        state.runLoop()
-        Task {
-            let start = Date()
-            while !state.isLooping, Date().timeIntervalSince(start) < 3 {
-                try? await Task.sleep(for: .milliseconds(100))
-            }
-            while state.isLooping, Date().timeIntervalSince(start) < 30 {
-                try? await Task.sleep(for: .milliseconds(200))
-            }
-            // Minimum visible duration.
-            if Date().timeIntervalSince(start) < 1 {
-                try? await Task.sleep(for: .seconds(1))
-            }
-            withAnimation(.easeInOut(duration: 0.25)) { isForcingLoop = false }
-        }
     }
 }

@@ -2,8 +2,8 @@
 import re
 import unittest
 
-from check_isolation import (ACTIVE_READ, DEVICE_ACCESS, ENDPOINTS, FETCHER, MANAGER, MEAL_STATE,
-                             code, scoped_sensor_input, scoped_status_read)
+from check_isolation import (ACTIVE_READ, DEVICE_ACCESS, ENDPOINTS, FETCHER, MANAGER, MEAL_STATE, SOURCES,
+                             code, scoped_aps, scoped_sensor_input, scoped_status_read)
 
 
 class BoundaryTests(unittest.TestCase):
@@ -29,11 +29,11 @@ class BoundaryTests(unittest.TestCase):
         source = FETCHER.read_text()
         self.assertTrue(scoped_sensor_input(source))
         for clause in ("try await glucoseStorage.storeGlucose(filtered)", "readiness(afterStorageFor: benchIntake.source)",
-                       "if TrioAdapt.BenchRuntime.shared.sample(", "readiness: state", "plugin.cgmManager === sensor",
-                       "return .sensor(sensor)", "deviceDataManager.heartbeat(date: Date())"):
+                       "if let ticket = TrioAdapt.BenchRuntime.shared.sample(", "readiness: state", "plugin.cgmManager === sensor",
+                       "return .sensor(sensor)", "deviceDataManager.refreshForBench(ticket)"):
             with self.subTest(clause=clause):
                 self.assertFalse(scoped_sensor_input(source.replace(clause, "mutated")))
-        self.assertFalse(scoped_sensor_input(source + "\n deviceDataManager.heartbeat(date: Date())"))
+        self.assertFalse(scoped_sensor_input(source + "\n deviceDataManager.refreshForBench(ticket)"))
         self.assertFalse(scoped_sensor_input(source + "\n TrioAdapt.BenchRuntime.shared.sample()"))
 
     def test_pump_query_scope(self):
@@ -41,14 +41,26 @@ class BoundaryTests(unittest.TestCase):
         self.assertTrue(scoped_status_read(source))
         self.assertTrue(self.detected("pumpManager?.setBLEHeartbeatRequest(request)"))
         self.assertTrue(ACTIVE_READ.search(code("other?.\n  ensureCurrentPumpData(callback)")))
-        for clause in ("guard let ticket = runtime.request()", "runtime.awaiting(ticket)",
+        for clause in ("guard runtime.request(ticket)", "runtime.awaiting(ticket)",
                        "guard TrioAdapt.BenchReadiness.pump(pumpManager) == .ready", "runtime.confirm(",
                        "reliable: TrioAdapt.BenchReadiness.pump(pumpManager) == .ready",
-                       "if ready { self.recommendsLoop.send() }"):
+                       "if ready { self.recommendsLoop.send(ticket) }"):
             self.assertFalse(scoped_status_read(source.replace(clause, "mutated")))
         self.assertFalse(scoped_status_read(source + "\n other.ensureCurrentPumpData(callback)"))
         self.assertFalse(scoped_status_read("pump.ensureCurrentPumpData(callback)\n" + source))
         self.assertFalse(scoped_status_read(source + "\n self.recommendsLoop.send()"))
+
+    def test_bound_aps_notification(self):
+        source = (SOURCES / "APS/APSManager.swift").read_text()
+        self.assertTrue(scoped_aps(source))
+        for clause in ("deviceDataManager.recommendsLoop", "self?.loop(ticket)",
+                       "private func loop(_ ticket: TrioAdapt.BenchLink.Probe)",
+                       "TrioAdapt.BenchRuntime.shared.advance(ticket)"):
+            with self.subTest(clause=clause):
+                self.assertFalse(scoped_aps(source.replace(clause, "mutated")))
+        for extra in ("self?.loop()", "loop(other)", "loop(ticket)", "runtime.advance(ticket)",
+                      "BenchRuntime.shared.advance()", "deviceDataManager.heartbeat(date: Date())"):
+            self.assertFalse(scoped_aps(source+"\n"+extra))
 
     def test_local_diagnostic_does_not_open_a_device_session(self):
         for example in ("import LoopKit", "BenchRuntime.shared.begin()", "resolver.resolve(manager)",
