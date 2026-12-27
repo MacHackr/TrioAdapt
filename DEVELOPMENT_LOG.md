@@ -5534,3 +5534,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:34 · 494 · TA‑25b · Weder direkt noch nach Abzug der konstanten Vergleichsfälle
 
 - Beide getrennten Lagen mit jeweils 81 Regeln und zwei Zeitverläufen ergeben 324 Vergleiche der Richtungen und 1.296 Profilpaare. Für keine der beiden Lagen bleibt eine strikte gemeinsame Ersparnis möglich. Bei der Ausgangsregel beträgt der ungünstigere zusätzliche Abstand für die dauerhaften Änderungen +1 bzw. 0. Beide Rechnungen geprüft.
+
+## 2026-12-27 17:35 · 495 · TA‑25c · Beide unabhängigen Stichproben unter geänderten Schwellen
+
+- Die zweite Zusatzrechnung für Trio 009/4102 und beide zuvor festgelegten Direktkontrollen mit der Regel 13/4/72/3 sind vorhanden. In diesen zwei konkreten Fällen stimmen die unabhängigen Kontrollen mit der unter 11/2/72/1 gestarteten Rechnung desselben Reglers über 412.003 bzw. 338.037 Byte überein. Das sagt nichts über Gleichheit der übrigen Regeln oder Fälle aus.
+- Alle fünf bislang übernommenen vollständigen Gzip-Dateien sind geprüft. Weitere Entscheidungen werden noch rückgekoppelt. Die Prüfung aller 25.920 Zuordnungen steht aus.
