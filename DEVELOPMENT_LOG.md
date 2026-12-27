@@ -3215,3 +3215,22 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - TA-12-Nachweis mit 896 Verläufen zusätzlich aus dem Repository
   bestätigt. Neuerlicher vollständiger Rohvergleich noch in Arbeit.
   Nächster Schritt ist die unabhängige Prüfung der TA-14-Paare.
+
+## 2026-12-27 06:29 · 231 · TA-01 Rechenplan für Störungen und alternative Prüfschwellen
+
+- Vor der ersten Originalmessung für 5101/5102 und 6101/6102
+  Änderung des technischen Rechenwegs dokumentiert. Im bisherigen
+  Bestandsordner liegen hierfür null Originalverläufe. Bei Erfolg
+  bleiben alle Produkte vom bisherigen Originalordner getrennt.
+- 20 neue vollständige Einzellaufkontrollen vor dem Einsatz,
+  zehn frühere Einzelläufe aus der Hauptstudie sowie drei spätere
+  Zusatzprüfungen. Keine Änderung der Kriterien oder der
+  Gruppenzuordnung. Historische SHA-256 erneut geprüft.
+- Der automatische Übergang vom laufenden primären Einzelversuch
+  in die Zusatzserien ist angehalten. Die bisherige Hauptstudie
+  läuft weiter. Die 96 Modellfälle bleiben Einzelläufe und
+  werden mit dem ursprünglichen Programm separat gestartet.
+- TA-12 auch in der erneuten Rohdatenprüfung bestätigt, alle
+  896 zusätzlichen Einzelläufe vollständig gleich. Die beiden
+  vorab festgelegten TA-03-Zusatzkontrollen sind als getrennte
+  Einzellaufdateien für den späteren Gesamtvergleich vorhanden.

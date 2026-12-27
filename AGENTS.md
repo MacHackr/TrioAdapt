@@ -247,3 +247,13 @@ If access fails, preserve the commit locally and report the failure.
   Require the real closed-loop test trajectory to match its
   prespecified branch. Never report a deferred opportunity as
   a reduction without counting all later changes.
+
+## TA-01 remaining sensitivity series
+
+- Read `Research/Study/SENSITIVITY_EXECUTION.md` before running
+  original `stress` or `settings` cases. This amendment covers only
+  those two previously unstarted reference series. Require the
+  historical direct controls, all earlier fingerprints, independent
+  history checks and the specified late spot checks before final use.
+  Keep the original primary and model single-case programs unchanged.
+  Never import a compressed history into the primary run's cache.
