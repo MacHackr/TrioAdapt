@@ -9,6 +9,7 @@ extension TrioAdapt.Replay {
         case calibrated
         case memory
         case gaps
+        case notice
 
         init(_ value: TrioAdapt.ForecastMode?) {
             switch value {
@@ -26,7 +27,8 @@ extension TrioAdapt.Replay {
             case .calibrated: return .calibrated
             case .first,
                  .gaps,
-                 .memory: return nil
+                 .memory,
+                 .notice: return nil
             }
         }
 
@@ -38,16 +40,17 @@ extension TrioAdapt.Replay {
             case .calibrated: return "Nur Prognosekorrektur"
             case .memory: return "Mahlzeitengedächtnis"
             case .gaps: return "Lernen mit Messlücken"
+            case .notice: return "Prüftermine mit Vorlauf"
             }
         }
     }
 
     var families: [Family] {
-        Family.allCases.filter { $0 != .coordination || procedure == .memory }
+        Family.allCases.filter { $0 != .coordination || procedure == .memory || procedure == .notice }
     }
 
     var availableScenarios: [TrioAdapt.Scenario] {
-        procedure == .gaps ? TrioAdapt.TransferTrial.scenarios : family.scenarios
+        procedure == .gaps || procedure == .notice ? TrioAdapt.TransferTrial.scenarios : family.scenarios
     }
 
     /// Keep a stored reference out of a comparison with missing data, including after a picker change.
@@ -55,6 +58,7 @@ extension TrioAdapt.Replay {
         switch procedure {
         case .memory: return .combined
         case .gaps: return .restart
+        case .notice: return .daily
         default: return .trio
         }
     }
@@ -63,6 +67,7 @@ extension TrioAdapt.Replay {
         switch procedure {
         case .memory: return family == .coordination ? "TA‑07" : "TA‑07 · Übertragung"
         case .gaps: return "TA‑08"
+        case .notice: return "TA‑09b"
         default: return isStress ? "TA‑01 · Belastung" : policy == .spaced ? "TA‑05" : family.code
         }
     }
@@ -72,11 +77,11 @@ extension TrioAdapt.Replay {
         set {
             guard newValue != procedure else { return }
             procedure = newValue
-            if procedure == .memory { family = .coordination }
+            if procedure == .memory || procedure == .notice { family = .coordination }
             if !families.contains(family) { family = .validation }
             if !availableScenarios.contains(scenario) { scenario = .up }
             if !availableSeeds.contains(seed) { seed = availableSeeds[0] }
-            if !reviewChoices.contains(policy) { policy = .fixed }
+            if !reviewChoices.contains(policy) { policy = reviewChoices[0] }
             if policy != .spaced { dailyTrio = false }
         }
     }

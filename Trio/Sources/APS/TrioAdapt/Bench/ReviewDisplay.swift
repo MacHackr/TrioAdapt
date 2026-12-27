@@ -8,6 +8,7 @@ extension TrioAdapt.Replay {
     var availableSeeds: [UInt64] { isStress ? [5101, 5102] : family.seeds }
 
     var reviewChoices: [TrioAdapt.ReviewPolicy] {
+        if procedure == .notice { return [.standard] }
         if isStress { return [.fixed] }
         if procedure == .gaps, family != .validation { return [.fixed] }
         if procedure == .gaps || procedure == .memory { return [.fixed, .standard] }
@@ -21,7 +22,7 @@ extension TrioAdapt.Replay {
             guard availableScenarios.contains(newValue) else { return }
             scenario = newValue
             if !availableSeeds.contains(seed) { seed = availableSeeds[0] }
-            if !reviewChoices.contains(policy) { policy = .fixed }
+            if !reviewChoices.contains(policy) { policy = reviewChoices[0] }
         }
     }
 
@@ -57,6 +58,11 @@ extension TrioAdapt.Replay {
         case .restart: return "Neustart bei jeder Lücke"
         case .whole: return "Nur vollständige Stunden"
         case .join: return "Messungen aneinanderreihen"
+        case .bound: return "Nur zehn Minuten Vorlauf"
+        case .unlocked: return "Nur Sperrfrist beachten"
+        case .noticeOnly: return "Erste Vorlaufregel"
+        case .late: return "Erste Regel mit Zusatzprüfung"
+        case .spacedControl: return "Zwei feste Termine"
         }
     }
 }
@@ -67,10 +73,22 @@ extension TrioAdapt {
         let id: Int
         let scheduled: Bool
         let event: ReviewEvent
+        var invitation: NoticePlan.Invitation?
+        var locked = false
 
         var changed: Bool { scheduled && (event == .up || event == .down) }
         var missed: Bool { !scheduled && (event == .up || event == .down) }
         var hour: Int { id * 24 }
+
+        var timingLabel: String? {
+            switch invitation {
+            case .advance: return "6 h Vorlauf"
+            case .short: return "Kurzfristig"
+            case .calendar: return "Fest geplant"
+            case .omitted: return locked ? "Sperrfrist" : "Ohne Termin"
+            case nil: return nil
+            }
+        }
 
         var label: String {
             switch event {
@@ -89,6 +107,7 @@ extension TrioAdapt {
 extension TrioAdapt.Readout {
     func inspections(_ policy: TrioAdapt.ReviewPolicy) throws -> [TrioAdapt.DisplayReview] {
         guard cgm.count == Self.count else { throw TrioAdapt.Replay.Failure.incomplete }
+        if appointments != nil, policy != .standard { throw TrioAdapt.Replay.Failure.invalidSample }
         guard policy != .fixed else {
             guard edits.isEmpty else { throw TrioAdapt.Replay.Failure.invalidSample }
             return []
@@ -98,12 +117,17 @@ extension TrioAdapt.Readout {
         for id in 1 ... 5 {
             let end = id * TrioAdapt.day
             let tick = TrioAdapt.warmup + end
-            let past = cgm[(end - TrioAdapt.day) ..< end].compactMap { $0 }
-            let scheduled = policy.available(at: tick)
+            let tape = cgm[(end - TrioAdapt.day) ..< end]
+            let locked = results.last?.changed == true
             var observer = state
-            let event = observer.review(scheduled ? policy : .standard, at: tick, readings: past)
+            let rule = policy == .spaced ? TrioAdapt.ReviewPolicy.standard : policy
+            let event = observer.review(rule, at: tick, readings: tape.compactMap { $0 })
+            let invitation = try appointments?.verify(day: id, tape: tape, locked: locked, potential: event)
+            let scheduled = invitation.map { $0 != .omitted } ?? policy.available(at: tick)
             if scheduled { state = observer }
-            results.append(TrioAdapt.DisplayReview(id: id, scheduled: scheduled, event: event))
+            results.append(TrioAdapt.DisplayReview(
+                id: id, scheduled: scheduled, event: event, invitation: invitation, locked: locked
+            ))
         }
         guard edits == results.filter(\.changed).map({ $0.id * TrioAdapt.day })
         else { throw TrioAdapt.Replay.Failure.invalidSample }

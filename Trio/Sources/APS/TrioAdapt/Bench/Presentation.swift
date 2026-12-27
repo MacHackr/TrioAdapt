@@ -107,7 +107,7 @@ extension TrioAdapt.Replay {
             subject = newValue.subjects.lowerBound
             if !availableScenarios.contains(scenario) { scenario = .up }
             seed = availableSeeds[0]
-            if !reviewChoices.contains(policy) { policy = .fixed }
+            if !reviewChoices.contains(policy) { policy = reviewChoices[0] }
         }
     }
 

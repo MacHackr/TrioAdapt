@@ -31,7 +31,12 @@ struct AdaptSummaryView: View {
             Divider()
             row("Rettungen", String(a.rescues), b.map { String($0.rescues) })
             if policy != .fixed {
-                row("Prüfungen", String(count(policy)), b.map { _ in String(count(comparisonPolicy ?? policy)) })
+                row("Prüfungen", count(primary, policy), comparison.map { count($0, comparisonPolicy ?? policy) })
+                if primary.appointments != nil {
+                    row("Kurzfristig", count(primary, policy, short: true), comparison.map {
+                        count($0, comparisonPolicy ?? policy, short: true)
+                    })
+                }
             }
             row("Eingriffe", String(a.changes), b.map { String($0.changes) })
             if policy == .fixed, scenario.isGlobal {
@@ -47,6 +52,11 @@ struct AdaptSummaryView: View {
             if policy == .fixed {
                 Text("Profileingriffe sind in diesem Versuch ausgeschaltet.")
                     .font(.footnote).foregroundStyle(.secondary)
+            } else if primary.appointments != nil {
+                Text(
+                    "Die Zahl der Prüfungen und die Zahl der Eingriffe können sich unterscheiden. Kurzfristige Termine sind in den Prüfungen enthalten."
+                )
+                .font(.footnote).foregroundStyle(.secondary)
             } else {
                 Text(
                     "Der Einfluss des Lernens auf die Erkennungszeit lässt sich bei Profileingriffen schwer trennen. Schalte die Regel für diesen Vergleich aus."
@@ -80,8 +90,9 @@ struct AdaptSummaryView: View {
         }
     }
 
-    private func count(_ rule: TrioAdapt.ReviewPolicy) -> Int {
-        (1 ... 5).filter { rule.available(at: TrioAdapt.warmup + $0 * TrioAdapt.day) }.count
+    private func count(_ data: TrioAdapt.Readout, _ rule: TrioAdapt.ReviewPolicy, short: Bool = false) -> String {
+        guard let checks = try? data.inspections(rule) else { return "–" }
+        return String(checks.filter { short ? $0.invitation == .short : $0.scheduled }.count)
     }
 
     private func percent(_ value: Double) -> String {

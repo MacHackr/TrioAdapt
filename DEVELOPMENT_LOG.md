@@ -1885,3 +1885,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Mit der reinen Schranke entfallen in dieser Situation alle
   Termine. Die gepaarten Berichte folgen nach Abschluss der
   getrennt laufenden fünf TA‑09-Kontrollen für diese Gruppe.
+
+## 2026-12-27 02:13 · 137 · iPhone · Frühe und kurzfristige Modellprüfungen in Trio
+
+- In der bestehenden Ansicht Prüfstand stehen nun die Kombination
+  und das Mahlzeitengedächtnis mit je sieben Zeitplänen zur Wahl.
+  Gesperrte Prüfungen, Einladungen im Voraus, kurzfristige
+  Ergänzungen, ausgelassene Anlässe und Änderungen werden aus dem
+  tatsächlichen Verlauf rekonstruiert. Die Vergleichsdatei von
+  Trio kann keine Termine in die Simulation einfügen. Die
+  Steuerung hat keine Geräte- oder Benachrichtigungsschnittstelle.
+- Profil 308/9201 reproduziert alle sieben archivierten
+  Prüfverläufe und die Glukoseendpunkte. 25 Swift-Tests in acht
+  Suiten erfolgreich. 133 gemeinsame Quellen und 34 portable
+  Testdateien ohne Paketbedingung typgeprüft, acht technische
+  Prüfungen und Quellkontrolle von 921 App-Dateien erfolgreich.
+  Den zusätzlichen Darstellungstest für Xcode nur syntaktisch
+  geprüft. Kein Apple-SDK, Gerät oder Prüfstand angeschlossen.

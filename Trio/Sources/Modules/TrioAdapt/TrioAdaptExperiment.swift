@@ -15,6 +15,13 @@ struct AdaptExperimentSetup: View {
             }
             .accessibilityElement(children: .combine)
             experimentPicker
+            if selection.procedure == .notice {
+                noticeControllerPicker
+                Text(
+                    "TrioAdapt plant sechs Stunden vorher. Zehn Minuten vor der Tagesgrenze ergänzt die Simulation einen Termin, falls eine Profiländerung noch möglich ist."
+                )
+                .font(.footnote).foregroundStyle(.secondary)
+            }
             if selection.procedure == .memory {
                 Text(
                     "Die Simulation nutzt frühere Mahlzeiten und die aktuelle Messfolge. Die Vergleichsregeln trennen den Beitrag der Erinnerung von einer pauschalen Änderung."
@@ -67,6 +74,21 @@ struct AdaptExperimentSetup: View {
             AdaptPickerLabel(title: "Verfahren", value: selection.procedure.title)
         }
         .accessibilityIdentifier("trioadapt.method")
+    }
+
+    private var noticeControllerPicker: some View {
+        Menu {
+            Picker("Regler für die Terminplanung", selection: $selection.noticeController) {
+                Text("Mahlzeitengedächtnis").tag(TrioAdapt.Coordination.memory)
+                Text("Kombination").tag(TrioAdapt.Coordination.combined)
+            }
+        } label: {
+            AdaptPickerLabel(
+                title: "Regler",
+                value: selection.noticeController == .memory ? "Mahlzeitengedächtnis" : "Kombination"
+            )
+        }
+        .accessibilityIdentifier("trioadapt.noticeController")
     }
 
     private var gapPicker: some View {
@@ -158,7 +180,9 @@ struct AdaptExperimentSetup: View {
     }
 
     @ViewBuilder private var reviewPicker: some View {
-        if selection.reviewChoices.count == 1 {
+        if selection.procedure == .notice {
+            Label("Fünf mögliche Prüfzeitpunkte", systemImage: "calendar.badge.clock")
+        } else if selection.reviewChoices.count == 1 {
             Label("Festes Profil", systemImage: "lock")
         } else {
             Menu {
@@ -183,6 +207,9 @@ struct AdaptExperimentSetup: View {
     }
 
     private var reviewNote: String {
+        if selection.procedure == .notice {
+            return "Die Tagesregel bleibt gleich. Der Versuch zählt eingeplante und kurzfristige Termine. Alle Angaben gelten nur im Modell. Es werden keine Mitteilungen versendet."
+        }
         switch selection.policy {
         case .fixed:
             return "Keine Profiländerung. Die automatische Reaktion des Reglers bleibt aktiv."

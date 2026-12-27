@@ -73,7 +73,7 @@ import UIKit
         320,
         393,
         430
-    ])  func intervention(width: Int) throws {
+    ]) func intervention(width: Int) throws {
         for procedure in [TrioAdapt.Replay.Procedure.memory, .gaps] {
             var selection = TrioAdapt.Replay(scenario: .down, policy: .standard)
             selection.procedureChoice = procedure
@@ -106,6 +106,42 @@ import UIKit
             #expect(rendered.size.width == CGFloat(width))
             #expect(rendered.size.height > 400)
         }
+    }
+
+    @Test("Appointment timing and late supplements stay visible on compact iPhones", arguments: [
+        320,
+        393,
+        430
+    ])  func timing(width: Int) throws {
+        var choice = TrioAdapt.Replay(scenario: .down)
+        choice.procedureChoice = .notice
+        choice.subject = 308
+        let early = try choice.run(.adapt)
+        let late = try choice.run(.bound)
+        let label = choice.title(for: .bound)
+        #expect(try early.inspections(.standard).filter { $0.invitation == .advance }.count == 4)
+        #expect(try late.inspections(.standard).filter { $0.invitation == .short }.count == 2)
+        let view = VStack(alignment: .leading, spacing: 16) {
+            AdaptExperimentSetup(selection: .constant(choice))
+            AdaptCard {
+                AdaptSummaryView(
+                    primary: early, comparison: late, title: label, scenario: .down,
+                    policy: choice.policy, frozen: false, comparisonPolicy: choice.policy
+                )
+            }
+            AdaptInspectionView(
+                primary: early, comparison: late, otherName: label, policy: choice.policy, otherPolicy: choice.policy
+            )
+        }
+        .environment(\.dynamicTypeSize, width == 320 ? .accessibility1 : .large)
+        .environment(\.colorScheme, width == 393 ? .light : .dark)
+        .padding(.horizontal, 16)
+        .frame(width: CGFloat(width))
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        let rendered = try #require(renderer.uiImage)
+        #expect(rendered.size.width == CGFloat(width))
+        #expect(rendered.size.height > 600)
     }
 
     @Test("All supported bench scenarios have a unique visible label") func scenarios() {

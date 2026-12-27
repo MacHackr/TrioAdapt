@@ -91,7 +91,10 @@ struct TrioAdaptDashboard: View {
                 AdaptPickerLabel(title: "Vergleich", value: name)
             }
             .accessibilityIdentifier("trioadapt.comparator")
-            if comparator == .daily {
+            if selection.procedure == .notice {
+                Text(noticeComparison)
+                    .font(.footnote).foregroundStyle(.secondary)
+            } else if comparator == .daily {
                 Text("Gleiches Lernverfahren mit fünf statt zwei Prüfterminen.")
                     .font(.footnote).foregroundStyle(.secondary)
             } else if selection.policy != otherPolicy {
@@ -120,8 +123,26 @@ struct TrioAdaptDashboard: View {
             startMinute: selection.startMinute
         )
         .id(
-            "\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)-\(selection.procedure.rawValue)-\(selection.gapPattern.rawValue)"
+            "\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)-\(selection.procedure.rawValue)-\(selection.gapPattern.rawValue)-\(selection.noticeController.rawValue)"
         )
+    }
+
+    private var noticeComparison: String {
+        switch comparator {
+        case .trio:
+            return "Trio 1.1.0 mit fünf Terminen. Regler und Terminwahl unterscheiden sich gleichzeitig."
+        case .bound:
+            return "Die Vergleichsregel wartet bis zehn Minuten vor der Tagesgrenze. Das vermeidet frühe Termine ohne spätere Änderung, erfordert aber kurzfristige Prüfungen."
+        case .unlocked:
+            return "Die einfache Regel lässt nur gesperrte Termine aus. Sie zeigt, was eine Vorhersage zusätzlich einspart."
+        case .late,
+             .noticeOnly:
+            return "Die erste Vorlaufregel hält mangels Beispielen jeden ungesperrten Termin offen. Auch die ursprüngliche Zusatzprüfung ändert daran nichts."
+        case .spacedControl:
+            return "Zwei feste Termine nach 48 und 96 Stunden. Ausgelassene Änderungsanlässe können den Glukoseverlauf verändern."
+        default:
+            return "Gleicher Regler mit fünf Terminen. Wenn die Terminwahl alle Änderungen erhält, sind die Glukosekurven deckungsgleich."
+        }
     }
 
     private var referenceControl: some View {
@@ -187,7 +208,10 @@ struct TrioAdaptDashboard: View {
                         "Der erste Entwurf vergleicht die letzten 24 Stunden und die jüngste Achtstundenphase mit dem Vortag. Die Variante ohne Lernen verwendet den ersten Planer mit festem Bedarfsfaktor."
                     )
                     Text(
-                        "Die Kombination vergleicht einzelne Stunden mit dem Vortag und korrigiert wiederkehrende Prognosefehler. Beide Erweiterungen lassen sich einzeln wählen. Zwei Prüftermine sind nur für den ersten Entwurf und die Kombination verfügbar."
+                        "Die Kombination vergleicht einzelne Stunden mit dem Vortag und korrigiert wiederkehrende Prognosefehler. Beide Erweiterungen lassen sich einzeln wählen."
+                    )
+                    Text(
+                        "Beim Versuch mit Vorlauf wird nur ein Modelltermin ausgelassen, für den bei keiner möglichen Vervollständigung der Messfolge eine Änderung zulässig wäre. Diese Grenze gilt ausschließlich für die programmierte Tagesregel."
                     )
                     Text(
                         "Trio verwendet die Swift-Berechnung von v1.1.0 mit Autosens. Ein Vergleich der internen Faktoren misst die Reaktionszeit, keine therapeutische Wirkung."

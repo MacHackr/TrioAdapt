@@ -17,6 +17,11 @@ extension TrioAdapt {
         case restart
         case join
         case whole
+        case bound
+        case unlocked
+        case noticeOnly
+        case late
+        case spacedControl
     }
 
     /// The app uses a closed selection of virtual inputs. No therapy settings or device stores.
@@ -27,6 +32,7 @@ extension TrioAdapt {
         var policy: ReviewPolicy = .fixed
         var procedure: Procedure
         var gapPattern: GapSchedule = .pair
+        var noticeController: Coordination = .memory
         var dailyTrio = false
 
         init(
@@ -49,6 +55,7 @@ extension TrioAdapt {
         var predictiveArms: [Arm] {
             if procedure == .memory { return [.adapt, .combined, .constant, .current] }
             if procedure == .gaps { return [.adapt, .restart, .whole, .join] }
+            if procedure == .notice { return [.adapt, .daily, .bound, .unlocked, .noticeOnly, .late, .spacedControl] }
             var arms: [Arm] = [.adapt, .ablation]
             if method != nil { arms.append(.original) }
             if policy == .spaced { arms.append(.daily) }
@@ -67,20 +74,29 @@ extension TrioAdapt {
         enum Failure: Error { case invalidSubject, incomplete, invalidSample }
 
         func run(_ arm: Arm, progress: ((Int) -> Void)? = nil) throws -> Readout {
-            if procedure == .gaps || procedure == .memory {
+            if procedure == .gaps || procedure == .memory || procedure == .notice {
                 guard families.contains(family), family.subjects.contains(subject),
                       availableSeeds.contains(seed), availableScenarios.contains(scenario),
                       reviewChoices.contains(policy), arm == .trio || predictiveArms.contains(arm)
                 else { throw Failure.invalidSample }
             }
-            if arm == .daily {
+            if procedure == .notice, noticeController != .combined, noticeController != .memory {
+                throw Failure.invalidSample
+            }
+            if arm == .daily, procedure != .notice {
                 guard policy == .spaced else { throw Failure.invalidSample }
                 var copy = self
                 copy.policy = .standard
                 return try copy.run(.adapt, progress: progress)
             }
 
+            var appointments: ReviewSchedule?
             func simulate<P: VirtualPlant>(_ world: VirtualWorld<P>) throws -> [Trial.Sample] {
+                if procedure == .notice, arm != .trio {
+                    let result = try ReviewSchedule.simulate(arm, world: world, controller: noticeController, progress: progress)
+                    appointments = result.log
+                    return result.samples
+                }
                 if procedure == .gaps {
                     let observed = try gapPattern.applying(
                         to: world, subject: subject, seed: seed, clock: startMinute / 5
@@ -126,7 +142,7 @@ extension TrioAdapt {
                 let trial = Trial(subject: adult, seed: seed, scenario: scenario, policy: policy)
                 return try simulate(trial.world)
             }
-            let result = try Readout(samples: trace)
+            let result = try Readout(samples: trace, appointments: appointments)
             _ = try result.inspections(policy)
             return result
         }
@@ -140,6 +156,16 @@ extension TrioAdapt {
         let preFactor: Double
         let edits: [Int]
         let rescueCount: Int
+        private(set) var appointments: ReviewSchedule?
+
+        /// A phone reference file can supply display data only. Synthetic appointments are local and ephemeral.
+        enum CodingKeys: String, CodingKey {
+            case cgm
+            case factors
+            case preFactor
+            case edits
+            case rescueCount
+        }
 
         static let count = length - warmup
 
@@ -157,7 +183,7 @@ extension TrioAdapt {
             var coverage: Double { 100 * Double(measured) / Double(Readout.count) }
         }
 
-        init(samples: [Trial.Sample]) throws {
+        init(samples: [Trial.Sample], appointments: ReviewSchedule? = nil) throws {
             guard samples.count == length else { throw Replay.Failure.incomplete }
             let prior = samples[(warmup - day) ..< warmup].map(\.decision.factor).sorted()
             let observed = samples.dropFirst(warmup)
@@ -166,6 +192,7 @@ extension TrioAdapt {
             factors = observed.map(\.decision.factor)
             edits = observed.compactMap { $0.review == .up || $0.review == .down ? $0.step - warmup : nil }
             rescueCount = observed.filter { $0.rescue > 0 }.count
+            self.appointments = appointments
             try validate()
         }
 

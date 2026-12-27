@@ -18,7 +18,12 @@ struct AdaptInspectionView: View {
             DisclosureGroup("Einzelne Entscheidungen", isExpanded: $expanded) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Stunden seit Versuchsbeginn nach dem Einlauf. Jeder Termin sieht nur den vorausgegangenen Tag.")
-                    if policy == .spaced {
+                    if primary.appointments != nil {
+                        Text(
+                            "Früh geplante Termine bleiben bestehen. „Kurzfristig“ bedeutet beim Vorlaufversuch zehn Minuten vor der Tagesgrenze. Ein Strich markiert eine ausgelassene Prüfung."
+                        )
+                    }
+                    if policy == .spaced || primary.appointments != nil {
                         Text(
                             "Ein ausgelassener Anlass bedeutet, dass die Modellregel eine Änderung erlaubt hätte. Diese wird nur auf einer Kopie geprüft und bleibt ohne Wirkung."
                         )
@@ -54,11 +59,11 @@ struct AdaptInspectionView: View {
                         }
                         .frame(maxWidth: .infinity)
                         .accessibilityElement(children: .ignore)
-                        .accessibilityLabel("\(check.hour) Stunden. " + check.label)
+                        .accessibilityLabel("\(check.hour) Stunden. " + label(check))
                     }
                 }
                 .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-                Text(summary(count, missed: missed, rule: rule))
+                Text(summary(count, missed: missed, checks: checks))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
@@ -77,11 +82,23 @@ struct AdaptInspectionView: View {
         return "circle"
     }
 
-    private func summary(_ changes: Int, missed: Int, rule: TrioAdapt.ReviewPolicy) -> String {
+    private func summary(_ changes: Int, missed: Int, checks: [TrioAdapt.DisplayReview]) -> String {
         let performed = changes == 1 ? "1 Änderung" : "\(changes) Änderungen"
-        guard rule == .spaced else { return performed + " bei fünf Prüfungen" }
-        let skipped = missed == 1 ? "1 ausgelassener Anlass" : "\(missed) ausgelassene Anlässe"
-        return performed + " bei zwei Prüfungen · " + skipped
+        let offered = checks.filter(\.scheduled).count
+        let early = checks.filter { $0.invitation == .advance }.count
+        let late = checks.filter { $0.invitation == .short }.count
+        var terms = [offered == 1 ? "1 Prüfung" : "\(offered) Prüfungen", performed]
+        if early > 0 { terms.append("\(early) im Voraus geplant") }
+        if late > 0 { terms.append("\(late) kurzfristig") }
+        if offered < checks.count {
+            terms.append(missed == 1 ? "1 ausgelassener Anlass" : "\(missed) ausgelassene Anlässe")
+        }
+        return terms.joined(separator: " · ")
+    }
+
+    private func label(_ check: TrioAdapt.DisplayReview) -> String {
+        guard let lead = check.timingLabel else { return check.label }
+        return lead + " · " + check.label
     }
 
     @ViewBuilder private func details(_ data: TrioAdapt.Readout, name: String, rule: TrioAdapt.ReviewPolicy) -> some View {
@@ -91,7 +108,7 @@ struct AdaptInspectionView: View {
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
                     Text("\(check.hour) h").monospacedDigit()
                     Spacer(minLength: 0)
-                    Text(check.label).multilineTextAlignment(.trailing)
+                    Text(label(check)).multilineTextAlignment(.trailing).fixedSize(horizontal: false, vertical: true)
                 }
                 .accessibilityElement(children: .combine)
             }

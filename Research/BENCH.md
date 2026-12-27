@@ -321,3 +321,39 @@ Vergleichsfrage nicht.
 
 [Gemeinsame Swift-Tests der beiden Fälle](../TrioTests/TrioAdaptTests/ExperimentTests.swift) ·
 [Versuchsplan TA‑07](Study/FORKS.md) · [Versuchsplan TA‑08](Study/GAPS.md)
+
+### Prüftermine mit Vorlauf
+
+Das Verfahren **Prüftermine mit Vorlauf** simuliert die
+[frühe Terminplanung mit später Kontrolle](Study/REVIEW_BOUND.md).
+Zur Wahl stehen **Mahlzeitengedächtnis** und **Kombination**.
+Die voreingestellte Gruppe ist Hovorka III. Vier Modellgruppen und
+die fünf Kernfälle sind verfügbar. Nur die tägliche Modellregel
+ist hier definiert. Ein fester Termin, eine früh geplante Einladung
+und eine kurzfristige Ergänzung werden verschieden gezählt.
+Es gibt keinen externen Kalender, keine Mitteilungen und keine
+Anwendung auf die Messungen echter Geräte.
+
+Vergleiche bei unverändertem Regler nacheinander **Fünf Termine**,
+**Nur zehn Minuten Vorlauf**, **Nur Sperrfrist beachten**,
+**Erste Vorlaufregel**, **Erste Regel mit Zusatzprüfung** und
+**Zwei feste Termine**. Bei Auswahl von **Trio 1.1.0** wird immer
+die tägliche Originalreferenz des gewählten Falls verwendet.
+Eine im Archiv mitgelieferte Vergleichsdatei kann keine Termine
+in die Versuchswelt einfügen. Die fünf Prüfpunkte und die
+Entscheidungen für den Vorlauf werden bei der Darstellung nochmals
+aus den jeweils verfügbaren Messungen berechnet.
+
+Prüfbeispiel mit Gedächtnis, Profil 308, Startwert 9201 und
+dauerhaftem Abfall. Der Hybrid plant vor den Stunden 24, 48, 96
+und 120. Die reine Zehnminutenprüfung lädt nur für 48 und 120
+kurzfristig ein. Beide führen zu denselben zwei Änderungen und
+1.204 Sensorwerten im Zielbereich. Nach 72 Stunden ist die Prüfung
+noch gesperrt. Die festen zwei Termine hingegen liegen nach 48 und
+96 Stunden. Sie lassen den zulässigen Anlass bei 120 Stunden aus.
+Das Beispiel zeigt, wie die zeitliche Lage bei gleicher Terminzahl
+den weiteren Modellverlauf verändern kann.
+
+[Prüfergebnisse](Results/TA09/Timing/README.md) ·
+[Tests des gemeinsamen App-Pfads](../TrioTests/TrioAdaptTests/ReviewScheduleTests.swift) ·
+[Darstellungstest für Xcode](../TrioTests/TrioAdaptAppTests/BenchRenderingTests.swift)
