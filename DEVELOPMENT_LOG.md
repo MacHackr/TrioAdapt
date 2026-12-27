@@ -4725,3 +4725,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Rekursionen überein. Dazu Symmetrie, Eingangsgrenzen,
   unveränderliche Kontrolle und zeitliche Unterbrechungen.
   Als Nächstes auf die von Swift protokollierten Reihen anwenden.
+
+## 2026-12-27 11:16 · 340 · TA‑21 · Stunden, Unterbrechungen und Nachrechnung im Archiv
+
+- Zweiter Prüfer rekonstruiert aus dem Messstrom alle gültigen Stunden und prüft Profilwechsel, fehlende Werte, Sprünge, fortlaufende Modelleingaben, Label, Gewicht, Schranke und begrenztes Signal. Er akzeptiert keine nachträglich ersetzten Einzelwerte, auch wenn sie dasselbe Mittel haben.
+- Das kompakte Format hält die nötigen Eingänge für die unabhängige Verlust- und Pfadrechnung fest. Für den Abgleich mit Sensor, Faktoren und Folgewerten sind zusätzlich die vollständigen lokalen Messdateien nötig.
+- Zehn Python-Tests für Mathematik und Archiv bestanden. Darunter ein getrennter Kontrollarm und ein künstlicher Verlauf mit vier Abschnitten. Keine Änderung der eingefrorenen Swift-Implementierung.
