@@ -5276,3 +5276,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Zusätzliche beschreibende Frage nach den bereits sichtbaren Mittelwerten und Tiefphasen. Der Plan legt vor Berechnung der neuen Matrizen die vollständigen sieben App-Gruppen, die 1.016 Paare, das Fünf-Minuten-Raster, beide Messgrößen, die Abgrenzung der Lücken und die Reihenfolge der Achsen fest. Keine Anpassung der Kriterien oder der Regler.
 - AGENTS.md benennt außerdem die Grenzen der lokalen Tagesregelansicht von TA‑23. Als Nächstes zeitliche Paarung, Übereinstimmung mit den alten Tabellen und Gegenrechnungen umsetzen.
+
+## 2026-12-27 15:37 · 443 · TA‑24 · Minuten je Messbereich auf zwei Wegen zählen
+
+- Die Matrix aus den vier zeitgleichen Bereichen wird gegen unabhängige Mengen der Fünf-Minuten-Positionen geprüft. Jedes Ergebnis trägt gemeinsame, nur bei Trio, nur beim Lernverfahren erfasste und gegenüber Trio veränderte Minuten. Auftreten beider Richtungen wird pro Zeitabschnitt am einzelnen Paar bestimmt. Eine Summe über Tageskennzeichen wäre für den Sechstagesvergleich falsch.
+- Sechs Tests erfolgreich. Alle 16 Zellen, die Grenzwerte, gegenläufige Tage mit Nettodifferenz null, Lücken, Modellwerte, widersprüchliche Ausgangssummen und doppelte Paare geprüft. Nächster Schritt ist der Abgleich der gesicherten Original- und Lernkurven.
