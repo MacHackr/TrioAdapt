@@ -5338,3 +5338,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Vor Berechnung der neuen Aufschlüsselung die drei Vergleichsarme, 56 Profil- und Reizkombinationen, Zeitabschnitte und Kontrollrechnungen festgelegt. Anlass ist die bestehende Unterscheidung zwischen dem ersten Entwurf mit und ohne Nachlernen einerseits und dem Gesamtsystem gegenüber Trio andererseits. Wiederverwendete konstante Verläufe begründen keine weiteren unabhängigen Beobachtungen.
 - Jede Differenz soll sich je Fall aus den Vergleichsarmen und aus dem konstanten Anteil plus dem zusätzlichen Wechselanteil zusammensetzen. Keine weitere Verfahrensauswahl und keine Änderung der bisherigen Ziele.
+
+## 2026-12-27 16:01 · 455 · TA‑01 · Beide zusätzlichen Tagesregeln bis Profil 009 gesichert
+
+- Die strengere und weniger strenge Modellregel haben bei 003 bis 009 je zwei Reizfolgen und beide dauerhaften Richtungen vollständig durchlaufen. 56/64 Originalverläufe in settings-trio.partial.csv mit SHA-256 8dbf96798499f810e0e8e2a0d9c4a93d799dba04b95454765b227cb8ed7c25dd.
+- Alle vier direkten Referenzkontrollen vor und nach dem Schreiben über 1.363.162 Bytes bestätigt. Profil 010 läuft. Auswertung und die exakte Gegenprobe von TA‑23 mit den veränderten Kalendern bleiben bis zum Abschluss offen.
