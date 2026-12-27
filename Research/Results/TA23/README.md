@@ -97,3 +97,32 @@ bestehen. Das gemeinsame Ziel der Hauptauswertung ist verfehlt.
 [Szenarien](primary-trio-groups.csv) ·
 [Beide Richtungen](primary-trio-joint.csv) ·
 [Nachweis](primary-trio.json)
+
+## Kombination gegen Trio bei 201 bis 208
+
+**In 27 von 81 Regeln bleibt ein Vorteil in beiden Richtungen.**
+Er fällt ausschließlich bei einer Schwelle ab 72 hohen Werten
+an. Die übrigen 54 Regeln schließen ihn aus. In der Ausgangsregel
+reichen genau 72 hohe Werte bei 288 Messungen noch nicht für einen
+Aufwärtsimpuls. Es sind exakt 25 % des Tages. Beim Anstieg sieht
+man in der unveränderten Auswertung 2 zu 2 Änderungen. Beim
+Rückgang sind es 7 zu 9 mit einer Einsparung in allen 81 Varianten.
+
+Unter den acht einzeln veränderten Grenzen führt nur die Schwelle
+ab 72 hohen Werten zu einer gemeinsamen Einsparung. Bei den
+Profilen 206 und 208 genügt beim Anstieg auf der Trio-Seite dann
+Tag 2 bzw. Tag 1 für eine Abweichung. Für diese beiden Verläufe
+wird ab der Änderung keine weitere Glukose vorausgesetzt. Insgesamt
+liegt die Differenz der Änderungen bei dieser einzelnen Verschiebung
+für den Anstieg bei −5 bis −2 und für den Rückgang bei −2.
+
+Bei eintägigem Anstieg ergeben sich 27 garantierte Einsparungen
+über die 81 Regeln, bei eintägigem Rückgang bleibt es durchgehend
+bei Gleichstand. Bei konstantem Bedarf ist die Differenz zwischen
+0 und +3. Es gibt keinen Anlass, auf Grundlage dieser Zusatzanalyse
+die geplante Regel nachträglich zu ersetzen.
+
+[Einzelfälle](validation-trio-cases.csv) ·
+[Szenarien](validation-trio-groups.csv) ·
+[Beide Richtungen](validation-trio-joint.csv) ·
+[Nachweis](validation-trio.json)

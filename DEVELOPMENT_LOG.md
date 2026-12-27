@@ -5201,3 +5201,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 12.960 Varianten aus 160 gepaarten Szenarien und 81 vorab festgelegten Tagesregeln erneut exakt berechnet. In beiden dauerhaften Richtungen garantieren alle 81 einschließlich der acht einzelnen Verschiebungen weniger Eingriffe. Die äußeren Differenzgrenzen über die Regeln betragen −4 bis −1 und −5 bis −1.
 - Beim eintägigen Anstieg +1 bis +3, beim eintägigen Rückgang −6 bis −2. Bei konstantem Bedarf immer −3. Kein Schluss auf geänderte Glukoseverläufe oder reale Prüfhäufigkeit.
+
+## 2026-12-27 14:44 · 429 · TA‑23 · Kombination gegen Trio bei 201 bis 208
+
+- 3.240 Varianten der Kombination im Vergleich zur festen Trio-Referenz. Gemeinsame Einsparung bei 27 von 81 Tagesregeln und bei einer der acht Einzelverschiebungen. Bei der Ausgangsregel unverändert 2/2 im Anstieg und 7/9 im Rückgang.
+- Der Wechsel von 73 auf 72 hohe Fünf-Minuten-Werte betrifft beim Anstieg die Trio-Verläufe 206 und 208. Über ihre weitere Glukose wird keine Annahme getroffen. Zweiter Durchlauf exakt bestätigt.
