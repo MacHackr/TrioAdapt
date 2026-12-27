@@ -5910,3 +5910,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die siebte vorab festgelegte Neuberechnung betrifft 003/5101 mit einer täglichen vierstündigen Messlücke. Sie stimmt an 1.728 Zeitschritten einschließlich der 288 fehlenden Messungen mit dem Sensorarchiv überein. Alle sieben neu berechneten Ausgaben sind damit gesichert. Die Testversion liest beim Rechnen kein Archiv.
 - Durch den gemeinsamen Swift-Code unter Linux sind die vereinbarten Sensorproben abgedeckt. Für den abschließenden Bericht über beide Kanäle fehlen noch die vollständigen Modellpakete der Übertragungs-, Kalender- und Belastungsreihe. Ein Apple-Build und ein Gerätetest bleiben offen.
+
+## 2026-12-27 21:49 · 566 · Website · Ein Befehl für die vollständige Nachprüfung
+
+- Die neue Gesamtprüfung kontrolliert die eingebundenen Datensätze, alle Generatoren, die Anwendung der Browserfunktionen auf sämtliche veröffentlichten Paare und die aktuelle HTML-Datei. Sie vergleicht den Dateibestand vor und nach dem Durchlauf. Die optionalen Browserprüfungen laufen für Quellseite und Einzeldatei getrennt.
+- Vier Negativ- und Vollständigkeitstests ergänzt. Erster Durchlauf mit 43 bestandenen Python-Tests, 560 Paaren aus 56 App-Paketen, 7.840 Zeittabellen, 1.161.984 Fenstern und unveränderter HTML-Datei. Der separate Browserlauf mit dem lokalen Server war wie die Offline-Probe erfolgreich.
+- Die strenge Prüfung lehnt wie beabsichtigt den Zwischenstand ab. Sie nennt alle ausstehenden Kurven, Verfahrensvergleiche, Zusatzversuche und Gruppen der Profilwahl. Abnahme nach Abschluss mit `python3 -B Website/tools/verify_site.py --complete --render`.

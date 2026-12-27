@@ -61,6 +61,29 @@ Die unveränderten variablen WOFF2-Dateien liegen lokal unter
 | DM Sans, Latin, aufrecht | [@fontsource-variable/dm-sans 6.0.0](https://www.npmjs.com/package/@fontsource-variable/dm-sans/v/6.0.0) | [SIL OFL 1.1](assets/fonts/dm-sans-OFL.txt) |
 | Source Serif 4, Latin, kursiv | [@fontsource-variable/source-serif-4 6.0.1](https://www.npmjs.com/package/@fontsource-variable/source-serif-4/v/6.0.1) | [SIL OFL 1.1](assets/fonts/source-serif-4-OFL.txt) |
 
+## Gesamte Website lokal prüfen
+
+Die [Gesamtprüfung](tools/verify_site.py) liest die eingebundenen
+Versuchsgruppen aus der Seite, berechnet alle Projektionen neu und
+vergleicht sie im Speicher. Sie prüft beide JavaScript-Rechenwege
+gegen die veröffentlichten Tabellen, führt die Python-Tests aus und
+gleicht die Einzeldatei im Stamm Byte für Byte ab. Vor und nach
+dem Lauf müssen alle Dateien der Seite dieselben Prüfsummen haben.
+Benötigt werden Python 3.12 und Node ab Version 20.
+
+```bash
+python3 -B Website/tools/verify_site.py
+```
+
+`--complete` verlangt zusätzlich alle sieben Kurvengruppen,
+sechs Verfahrensgruppen, drei Zusatzreihen und zwei Gruppen der
+Profilwahl. Ohne diesen Schalter werden noch ausstehende Gruppen
+einzeln benannt. Für die optische und funktionale Prüfung beider
+Ausgabeformen mit Playwright und Chromium `--render` ergänzen.
+`--axe` und `--browser` reichen lokale Dateipfade an beide
+Browserprüfungen weiter. Die Gesamtprüfung startet keine
+Simulation und schreibt keine Website-Datei.
+
 ## Wie lassen sich die Kurven prüfen?
 
 Alle Befehle beginnen im Repository-Stamm. Die Generatoren benötigen
