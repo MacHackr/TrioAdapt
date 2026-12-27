@@ -151,6 +151,12 @@ Stützung und ausgewählte Schwelle müssen übereinstimmen.
 Erst mit einem neuen Release **nach** Sicherung des ausgewählten
 Quelltexts und seiner Gegenprüfung. Die neue Datei gehört unter
 `Research/.build/deferral-selected/trio-study`.
+Hier aus einem Git-Archiv des gesicherten Stands
+`f5d3dd7e0552a2171c7a0f4853a7469de6c09b14` mit Swift 6.2.3 auf
+Linux x86_64 gebaut. Die verwendete Datei hat die SHA-256
+`df48d171028e482e56420ad98c72473291b3a247e96fbc346b3ab174b8012576`.
+Vor dem ersten Aufruf hat `Research/Support/check_study_commands.py`
+56 unzulässige Eingaben ohne Ausgabe von Messreihen abgewiesen.
 
 ```bash
 python3 Research/Study/deferral_runner.py test --write

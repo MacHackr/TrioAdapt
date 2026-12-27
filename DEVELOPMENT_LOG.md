@@ -3632,3 +3632,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Hauptgruppe bleibt in ihrem eigenen Einzelmessordner.
 - Nächster Schritt sind die direkten Prüfungen je Zusatzgruppe.
   Keine Freigabe der Störfälle vor allen 16 Direktvergleichen.
+
+## 2026-12-27 07:46 · 262 · TA-14 · Release für reservierte Modellverläufe
+
+- Aus dem gepushten Archiv f5d3dd7e0 gebaut. Eigener Ordner und
+  SHA-256 df48d171028e482e56420ad98c72473291b3a247e96fbc346b3ab174b8012576.
+  Die ursprüngliche Fassung ohne Gewichte bleibt für Entwicklung
+  und Auswahl erhalten.
+- 56 unzulässige Befehle ohne Simulationsausgabe zurückgewiesen.
+  Nächster Schritt ist der vorher festgelegte Test mit 576 neuen
+  Aufgaben. Bis zum vollständigen Abschluss keine Wiederholung
+  in den fünf früheren Messgruppen.
