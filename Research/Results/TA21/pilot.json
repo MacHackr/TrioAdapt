@@ -1,0 +1,30 @@
+{
+  "binary": "6d372719a6d7a7a44c5c841a32f773002a78f74e6119ad6ec744d3010f1a7aa8",
+  "historical": "54b0172825b6f6b5d32d9c66fdaaad7fac3d25a10cead4ca59e5259e2c2c59b1",
+  "hours": 7632,
+  "inputs": {
+    "POOLING.md": "21fd7632bc102095fd3a67d37479eee0ee3425d9d8450650bfa2974d52b76358",
+    "POOLING_EVALUATION.md": "f46c1e9bbac07a3f357bcb33390f0b226979048ac98ce06aa3660e6d77d3d15f",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "fork_runner.py": "cb80e1014504d85c177b7d480864f19eb48172e08283ae0967738a7094a26f3c",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "pool_check.py": "ed422c74e0ceea0e144ee8949da446fd6ab40745b8c809956b13bbcf4f215317",
+    "pool_math.py": "40004f11ac68e2a0d30fa39073823fdf2c47f7006072d5438312fbe50e6ef2ac",
+    "pool_runner.py": "e4d799c512a0e2899c6bfd33177e5818699fb66abeb9899fd1ee8ea9e57d35b7",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4",
+    "sensor_runner.py": "4508ca3b7066a0db5c7f6d5ecd851f0f7e7ff0fdc3d8a66535abbbcbde867f6b"
+  },
+  "matrix": "3e67db23f69cce1e19c3b9ff2b4ee4b7d70247db712d809185005ca5c1abfef2",
+  "outputs": {
+    "pilot-audit.csv": "41f6c2f21b3326eb173ff0bfb0667d408dce2bd63181ea9242d37b29d7de5be9",
+    "pilot-hours.csv.gz": "46ba9338c8dd1ebd43b71cabe562300f8bcf115c0133e94e5c74aa70c458b063",
+    "pilot-measurements.csv": "a4124204b2abb35f6509ed5dd4acc3a5f78eed55d29e62bc1c11467526949353"
+  },
+  "plan": "pilot",
+  "revision": "3342fc7388107bf405da5ae18ee592c8a9166b61",
+  "segments": 48,
+  "trials": 20,
+  "tz": "Europe/Berlin"
+}

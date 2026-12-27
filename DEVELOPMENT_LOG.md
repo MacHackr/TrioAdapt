@@ -4817,3 +4817,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Kombination ohne Gedächtnis hat bei 307 im dauerhaften Fall 16 erreichbare Pläne, sämtlich mit erstem Termin. Beim eintägigen Abfall ebenfalls 16, sämtlich ohne ersten Termin. Keine gemeinsame erste Entscheidung trotz zweier einzeln erreichbarer Vorgaben und beliebiger späterer Wahl.
 - Bei 301 ist für zwei Regler bei Anstieg der gemeinsame erste Termin möglich, kostet aber eine zusätzliche Änderung gegenüber getrennter rückblickender Wahl. Für das Gedächtnis bei dauerhaftem und kurzem Abfall sind drei von acht Paaren mit weniger Änderungen in beiden Welten erreichbar. Beide Rechnungen über die 64 Paare identisch.
+
+## 2026-12-27 11:37 · 357 · TA‑21 · 60 technische Pilotläufe und unabhängige Stundenkontrolle
+
+- Die technische Gruppe 001 und 002 mit Startwert 101 wurde vollständig ausgeführt. Alle 20 unveränderten Ausgaben des ersten Entwurfs stimmen mit den früheren Einzelprüfsummen überein. 7.632 Stunden beider Mischungen einschließlich der Einlaufzeit unabhängig aus dem archivierten Format nachgerechnet.
+- Release-Programm 6d372719a6d7a7a44c5c841a32f773002a78f74e6119ad6ec744d3010f1a7aa8 aus 3342fc7388107bf405da5ae18ee592c8a9166b61. Manifest 7b5dac4f1fafdc7587bc4cc36105ec28fcc2f53e593a37f4ae486d53d09b1cb5. Keine Pilotergebnisse in den Wirksamkeitsgruppen.
