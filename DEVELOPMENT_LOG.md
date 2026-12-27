@@ -4609,3 +4609,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - SHA-256 der Zwischentabelle
   1195e5e7615c14389a2ec47c1a36c30d3788de5d48a294a35d0eee27d19aab4e.
   Kein vorzeitiger Gruppenvergleich. Es folgen 006–010.
+
+## 2026-12-27 10:52 · 332 · TA‑20 · Auswirkung der ersten Entscheidung in fünf Gruppen
+
+- Die Tageszähler und die möglichen ersten Änderungen aus
+  TA‑12 mit den Verlaufsidentitäten aus TA‑13 verbunden.
+  832 Paare über drei Zielabgrenzungen. 2.555.904 geordnete
+  Terminpaare in der direkten Prüfung. Alle Dateien ein zweites
+  Mal neu berechnet und bytegenau bestätigt. Neun Tests und
+  905 lokale Dokumentverweise bestanden.
+- Gegen das eigene Tagesergebnis bei den drei CGM-Kriterien
+  erzwingt die gleiche erste Entscheidung in 76 Paaren insgesamt
+  88 zusätzliche Änderungen. Die Gruppenergebnisse und zwei
+  Gegenbeispiele sind getrennt dokumentiert. Kein Einsatz von
+  Vorwissen am Regler. Der Vergleich mit den täglichen
+  Originalergebnissen wird gruppenweise ergänzt.

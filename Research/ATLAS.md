@@ -74,6 +74,7 @@ wiederverwendete Verläufe werden nicht zusammengezählt.
 | TA‑17 | [Gegenüberstellung der virtuellen Rückmeldungen](Study/ACTUATION.md) | [Relative Tagesbilanz](Results/TA17/README.md) |
 | TA‑18 | [Gleicher Vorlauf für beide Verfahren](Study/CERTAINTY.md) | [Termine und ausgeführte Änderungen](Results/TA18/README.md) |
 | TA‑19 | [Ganze Profile neu gewichten](Study/PROFILE_WEIGHTS.md) | [Einfluss einzelner Profile](Results/TA19/README.md) |
+| TA‑20 | [Gemeinsamer erster Prüftermin](Study/FIRST_REVIEW.md) | [Folgen der anfangs unbekannten Dauer](Results/TA20/README.md) |
 
 ## Wie schnell ist die Anpassung?
 
@@ -120,6 +121,7 @@ haben. Deshalb werden verschiedene Fragen getrennt geprüft.
 | Welcher Plan hätte im Nachhinein ausgereicht? | TA‑12, mit vollständiger Kenntnis der simulierten Folgen |
 | Was passiert, wenn eine Entscheidung bewusst verändert wird? | TA‑14, mit erneuter Simulation ab dem Eingriff |
 | Profitieren dieselben Fälle bei beiden Richtungen und allen Zielgrößen? | TA‑15 und TA‑19 |
+| Wann erzwingt die anfangs unbekannte Dauer einen Kompromiss? | TA‑20, mit TA‑12 und TA‑13 |
 
 Keine dieser Größen beobachtet Menschen, Bildschirmzeit oder die
 subjektive Belastung. Auch eine unveränderte TIR schließt zusätzliche
