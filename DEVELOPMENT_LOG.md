@@ -5317,3 +5317,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 320 Paare des ersten Entwurfs neu aus den gesicherten Rohdaten erzeugt und ohne Rohverzeichnisse erneut geprüft. 4.480 Zeilen decken sechs Einzeltage und die Gesamtzeit je Messgröße ab. Im Mittel liegen bei Rückgang und täglicher Prüfung 66,09375 Minuten nur mit Trio und 53,28125 Minuten nur mit dem ersten Entwurf im Ziel.
 - Die höhere Sensorzeit über 180 (+37,65625 min) übersteigt den Rückgang der niedrigen Zeit (−24,84375 min). Der erste Tag nach vorübergehendem Minderbedarf zeigt +55,9375 min über 180. Beide Berechnungen beschreiben bereits vorliegende Messgrößen. Keine nachträgliche Regleränderung.
+
+## 2026-12-27 15:51 · 451 · Einstieg und Wegweiser um die zeitliche Gegenrechnung ergänzen
+
+- Die Projektübersicht erklärt den Zielzeitverlust der Hauptgruppe mit den hohen und niedrigen Minuten. Der Wegweiser unterscheidet die zwei zeitlichen Vergleiche mit dem eigenen ungestörten Verlauf und mit dem anderen Regler bei gleichem Bedarf.
+- Offline-Inventur des Stands 450 bestätigt vier abgeschlossene Referenzgruppen und 1.110 von 1.856 in vollständigen Profilblöcken abgelegten Kurven einschließlich Pilot und Optionen. 706 von 1.016 App-Vergleichen in 68 Originaldateien geprüft. 45 Hilfsprüfungen erfolgreich, nach Erweiterung der Einstiege alle 1.237 lokalen Verweise in 107 Markdown-Dateien geprüft. Weitere Versuchsgruppen laufen.

@@ -35,6 +35,14 @@ oder sank. Für die eingesparten Änderungen schließen beide
 95%-Modellintervalle Gleichstand ein. Eine Entlastung realer Nutzer
 lässt sich daraus nicht ableiten.
 
+**Wo bleibt die Zielzeit bei sinkendem Bedarf?** Bei täglicher
+Prüfgelegenheit liegen die Sensorwerte des ersten Entwurfs pro
+Sechstagesverlauf im Mittel 24,8 Minuten weniger unter 70 mg/dl
+und 37,7 Minuten länger über 180. Aus den ungerundeten Zahlen
+ergeben sich 12,8 Minuten weniger im Ziel. Der
+[Vergleich zur selben Modellminute](Research/Results/TA24/README.md)
+zeigt auch die Zeiten, die sich in einer Bilanz aufheben.
+
 Eine [Zusatzanalyse mit 81 leicht veränderten Tagesregeln](Research/Results/TA23/README.md)
 prüft eine andere Unsicherheit. Bei denselben acht Profilen bleibt
 innerhalb jeder dieser Regeln mindestens eine Änderung pro dauerhafter

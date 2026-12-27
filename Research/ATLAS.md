@@ -80,6 +80,7 @@ wiederverwendete Verläufe werden nicht zusammengezählt.
 | TA‑21 | [Gewichte für fünf Modelle lernen](Study/POOLING.md) | [Stundenprognose und Glukoseverlauf](Results/TA21/README.md) |
 | TA‑22 | [Zwei Horizonte und getrennte Prognosegrenzen](Study/BANDS.md) | [Fehler, Entscheidungen und Glukosezeiten](Results/TA22/README.md) |
 | TA‑23 | [Kleine Verschiebungen der Tagesregel](Study/REVIEW_SENSITIVITY.md) | [Grenzen der eingesparten Änderungen](Results/TA23/README.md) |
+| TA‑24 | [Dieselbe Modellminute in beiden Läufen](Study/CLOCK_OVERLAP.md) | [Was eine kleine Zeitdifferenz verdeckt](Results/TA24/README.md) |
 
 ## Wie schnell ist die Anpassung?
 
@@ -109,6 +110,16 @@ können nahe beieinander und zugleich außerhalb des Zielbereichs liegen.
 Eine Differenz von einem Prozentpunkt entspricht bei vollständiger
 Beobachtung 14,4 Minuten am Tag. Die beiden niedrigen Bereiche
 überlappen. Ihre Zeiten werden nie addiert.
+
+Für den direkten Vergleich am selben Zeitpunkt beantwortet
+[TA‑24](Results/TA24/README.md) eine andere Frage als TA‑13.
+Ein Beispiel aus den Profilen 301 bis 308 bei dauerhaft sinkendem
+Bedarf mit täglicher Prüfung zeigt das. In sechs Tagen ist im
+Mittel nur das Mahlzeitengedächtnis während 273,75 Minuten im
+Sensorziel und nur Trio während 270 Minuten. Die Nettodifferenz
+von 3,75 Minuten verrät den Umfang der zeitlichen Unterschiede
+nicht. Die [Aufteilung](Study/CLOCK_OVERLAP_RUN.md) lässt sich bis
+zum Tag und dem einzelnen Modellpaar verfolgen.
 
 ## Was bedeutet weniger Aufwand?
 
