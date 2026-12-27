@@ -101,3 +101,35 @@ Die reine Schranke führt zu zwei kurzfristigen Prüfungen. Daraus
 lässt sich keine persönliche Präferenz für den einen oder anderen
 Aufwand ableiten. Ob ein früher geplanter leerer Termin erträglicher
 wäre als eine kurzfristige Prüfung, wurde nicht gemessen.
+
+## Gegenbeispiel zur frühen Prognose
+
+Auf den Profilen [101–108](transfer-trials.csv) und
+[201–208](validation-trials.csv) ergeben sich weitere 480
+geschlossene Versuche. Alle erhalten nach Kontrolle der fünf
+Ereignisfelder den exakten Hash des täglichen Verlaufs.
+
+Die [zwei kurzfristig ergänzten Prüfungen](transfer-events.csv)
+des Hybrids auf 101–108 betreffen dieselbe frühe Geschichte der
+Kombination. Profil 101, Startwert 8101, erster Auswertungstag.
+Dauerhafter und eintägiger Rückgang sind bis zum Tagesende identisch.
+Es handelt sich um **einen** Verlauf in zwei Szenarien.
+
+| Bekannte 5-Minuten-Werte | Minimum | Unter 70 | Unter 54 | Über 180 |
+| ---: | ---: | ---: | ---: | ---: |
+| 216 nach 18 Stunden | 81 | 0 | 0 | 2 |
+| 286, zehn Minuten offen | 51 | 16 | 1 | 18 |
+| 288, Tag vollständig | 51 | 16 | 1 | 18 |
+
+Bei der Vorhersage erreichen beide Rangwerte ihre Schwelle nicht.
+Am letzten Kontrollpunkt ist eine Senkung der Profileinstellung
+bereits unvermeidbar. Die spätere Einladung stellt die Teilnahme
+der Modellregel sicher. Ausschließlich dieser Modellfall zeigt,
+wie ein bei der Vorplanung fehlender Anlass nachträglich erfasst
+werden kann. Dasselbe Verhalten in zwei Szenarien ist kein zweiter
+unabhängiger Beleg. Für die Gruppe [201–208](validation-events.csv)
+war keine kurzfristige Ergänzung des Hybrids erforderlich.
+
+[Genauer Tagesverlauf](short.json) ·
+[Rekonstruktion aus beiden lokalen Rohverläufen](../../../Study/timing_example.py)
+mit `python3 Research/Study/timing_example.py`.

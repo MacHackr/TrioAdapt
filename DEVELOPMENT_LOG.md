@@ -1902,3 +1902,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Prüfungen und Quellkontrolle von 921 App-Dateien erfolgreich.
   Den zusätzlichen Darstellungstest für Xcode nur syntaktisch
   geprüft. Kein Apple-SDK, Gerät oder Prüfstand angeschlossen.
+
+## 2026-12-27 02:16 · 138 · TA‑09b · Später Prüfbedarf auf demselben Tagesverlauf
+
+- Die letzten 480 zusätzlichen Versuche sind abgeschlossen und
+  byteweise geprüft. Insgesamt alle 1.280 Verläufe des Folgeplans
+  mit erhaltener täglicher Physiologie und identischen Änderungen.
+- Zwei kurzfristig ergänzte Termine im Hybrid stammen vom
+  identischen ersten Tag von 101/8101 bei Abfall und Tagesabfall.
+  Beide Rohverläufe nochmals geprüft, alle 288 Messungen separat
+  gesichert. Nach 18 Stunden kein Messwert unter 70, vor dem
+  späten Termin 16. Als ein veranschaulichendes Gegenbeispiel
+  gekennzeichnet. Die Vergleichsarme von TA‑09 laufen noch.
