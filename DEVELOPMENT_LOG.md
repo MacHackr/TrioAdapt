@@ -3134,3 +3134,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   eine getrennte Exploration nach der Auswahl. Nächster Schritt
   ist die Umsetzung der kausalen Messgrenze und der beiden
   Gegenläufe in Swift.
+
+## 2026-12-27 06:08 · 225 · TA-04 und TA-07 Je zehn weitere geprüfte Trio-Verläufe in der App
+
+- Die ursprünglichen Trio-Reihen umfassen nun 50 von 80
+  Fällen auf 201–208 und 40 von 80 auf 301–308. Die
+  Kurven für 205/9101 und 304/9201 sind mit den bisherigen
+  archivierten Projektionen abgeglichen. Die Nachprüfung
+  aller 90 Tabellenprojektionen bestand.
+- Die Teiltabellen sind Sicherungen, keine fertigen Vergleiche.
+  Die zweite Hälfte von TA-07 und die drei verbleibenden
+  Profile von TA-04 folgen. Nach dem ersten abgeschlossenen
+  Stapel von TA-03 laufen auch die unabhängigen Einzelproben.
