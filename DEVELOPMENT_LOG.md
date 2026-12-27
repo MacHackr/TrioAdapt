@@ -2211,3 +2211,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   archivierte Matrix vor dem Beginn der 120 Versuche geprüft.
   Die folgenden 384 Testgeschichten bleiben bis zur gesicherten
   Auswahl und zum Abgleich mit Swift ungeöffnet.
+
+## 2026-12-27 03:16 · 162 · TA‑10a · Wahl 31 vor neuen Testverläufen festgeschrieben
+
+- Alle 120 Varianten auf der Abstimmungsgruppe geprüft. Filter 31
+  hat den kleinsten maximalen Verteilungsfehler der beiden
+  Modellfamilien. 29 hätte den kleinsten Mittelwert und 65
+  den kleinsten mittleren absoluten Fehler. Das vorab bestimmte
+  Kriterium bleibt entscheidend.
+- Die skalare Berechnung in Swift und das Python-Verfahren über
+  19.069.440 Zellen und acht zusätzliche Ausgänge abgeglichen.
+  Sämtliche absoluten Abweichungen liegen unter 7 × 10⁻¹⁵.
+  Erst nach der Sicherung dieses Stands wird 10512–10575
+  für die passive Prüfung erzeugt.

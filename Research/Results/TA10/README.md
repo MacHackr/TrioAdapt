@@ -107,3 +107,46 @@ mit dem unabhängigen ganzzahligen Python-Programm verglichen.
 stimmen exakt überein. Das ist eine technische Übereinstimmung
 auf den dokumentierten Eingaben. Sie sagt noch nichts über die
 Erkennung von Wechseln oder die Glukosewirkung aus.
+
+## Wie viel Vergangenheit bleibt nützlich?
+
+Für die [Abstimmungsgruppe](Training/calibration-manifest.json)
+mit weiteren 384 Verläufen lagen 73.305 verwertbare und 39
+nicht verwertbare Stunden vor. Für die zeitliche Auswertung
+zählen alle 73.344 Zeitpunkte. Die Schätzung soll die **Änderung
+des Bedarfs** vom Ausgangsfehler des Profils trennen. Deshalb ist
+ihre Zielgröße anders als diejenige der einzelnen Stunde.
+
+Der [vorher festgelegte Vergleich](../../Study/REGIME_TRACKING.md)
+minimiert zuerst den jeweils größeren kumulierten Verteilungsfehler
+der beiden Modellfamilien. Die folgende Auswahl aus der
+[vollständigen Rangfolge](Tracking/search.csv) zeigt, welche
+Rolle dieses Kriterium spielt.
+
+| Index | simglucose | Hovorka | Größerer Fehler | Mittel |
+| ---: | ---: | ---: | ---: | ---: |
+| 31 | 0,065843 | 0,055183 | 0,065843 | 0,060513 |
+| 27 | 0,066224 | 0,055201 | 0,066224 | 0,060712 |
+| 29 | 0,066365 | 0,053104 | 0,066365 | 0,059734 |
+
+[Variante 31](Tracking/parameters.json) gewinnt unter den
+120 Varianten. Der kleinste Mittelwert hätte 29 gewählt,
+der kleinste mittlere absolute Fehler 65. Die Abstände erlauben
+keinen Schluss auf eine sichere Überlegenheit. Eine einzelne
+vollständig beobachtete Stunde erhält das Gewicht 0,25 auf
+der logarithmischen Skala. Die Anfangsabweichung hat eine
+gleichmäßige Masse über die fünf Alternativen. Je Stunde wechseln
+1/48 des neutralen Anteils auf eine der anderen Möglichkeiten.
+Von den als kurz bezeichneten Zuständen kehrt 1/15 der Masse
+zum Ausgangsniveau zurück, von den länger anhaltenden 1/192.
+Zusätzlich bleibt ein erneuter Wechsel möglich. Das sind
+**Annahmen eines Modellfilters**. Die Nenner sind keine
+beobachteten Störungsdauern.
+
+[Swift und Python](Tracking/calibration-parity.json) stimmen
+in vier Varianten über 19.069.440 geprüfte Zustandsgewichte
+hinweg überein. Größte absolute Differenz 2,11 × 10⁻¹⁵.
+Für acht abgeleitete Größen liegt das Maximum bei 6,47 × 10⁻¹⁵.
+Die vierte Kontrolle verändert gedanklich die Profile und
+Messausfälle in der Schätzung. Das ist eine Funktionsprüfung
+ohne neue Glukoseverläufe.

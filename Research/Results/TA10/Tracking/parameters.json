@@ -1,0 +1,37 @@
+{
+  "histories": 384,
+  "hours": 73344,
+  "inputs": {
+    "REGIME_TRACKING.md": "87740fcd38ddbf745679829ddd3ea95cd444d3c00dc1acae853cd5a928a24662",
+    "calibration-manifest.json": "92e2ad06b2e60003a44bc548fd009798ccc03d0eaf29cdd313c2ccfa9e5bd755",
+    "fit-report.json": "50002a8a07475e07ee9f7c1ffd570ce13a495716d3f4d7dc4f3afd6675dab775",
+    "parity.json": "b9d938d8ce512635ba0b36f82bdfe3a8db9e436f44ee3ffa706d470d11b8bbb9",
+    "regime_filter.py": "15207148e98c6bfad99c810121193b845b18372daed6c317753b68d9737ac05a",
+    "regime_select.py": "bc1d75ac85114b256a257cf441a7ea22367ea80bcb34b59c214f7fa1993114ae"
+  },
+  "parameters": {
+    "brief": 15,
+    "diffuse": true,
+    "index": 31,
+    "onset": 48,
+    "power": 0.25,
+    "sustained": 192
+  },
+  "scores": {
+    "brief": 15,
+    "diffuse": true,
+    "hov_mae": 0.06932017059840762,
+    "hov_rps": 0.05518312168662196,
+    "index": 31,
+    "mae": 0.07431023510958187,
+    "mean": 0.0605131091819736,
+    "onset": 48,
+    "power": 0.25,
+    "sim_mae": 0.07930029962075612,
+    "sim_rps": 0.06584309667732523,
+    "sustained": 192,
+    "worst": 0.06584309667732523
+  },
+  "search_sha256": "1f7a3079e4e443683a8d13fecc8981dfcd915be180dc5aa1711881b515a51770",
+  "swift_sha256": "238303b3f653df12de16d2e51f2b4f8e100d340e98f8d2df07ba2b4f08ee56e9"
+}
