@@ -13,6 +13,11 @@ lernendes Verfahren unter diesen Bedingungen weniger Änderungen am Profil
 auslöst und zugleich die Zeit im Zielbereich erhält, ohne die Zeit in
 niedrigen Bereichen zu erhöhen.
 
+[**Projektwebsite als einzelne HTML-Datei laden**](https://github.com/MacHackr/TrioAdapt/raw/refs/heads/experimental/development/TrioAdapt.html) · [Quelltext und Offline-Nachbau](Website/README.md) · [iPhone-Prüfplan](Research/IPHONE.md)
+
+Zum Erkunden der Simulationen die HTML-Datei speichern und im aktuellen Browser öffnen.
+Die Auswahl der Versuche, beide Glukoseansichten und der CSV-Export funktionieren lokal.
+
 ## Antwort der Hauptstudie
 
 **Weniger modellierte Änderungen bei dauerhaftem Mehr- und Minderbedarf,

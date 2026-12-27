@@ -5822,3 +5822,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die erneute Berechnung für Profil 101 mit Startwert 8101, dauerhaftem Mehrbedarf und täglichen Prüfungen stimmt mit der veröffentlichten Projektion überein. Alle 1.728 Sensorzeitpunkte liegen vor.
 - Das gesonderte Programm verwendet den gemeinsamen Swift-Quellstand ohne Paketbedingungen. Gesichert ist der neue Export für die spätere Gegenprobe der Modellbereiche nach vollständiger Übertragungsreferenz. Kein Nachweis eines Laufs auf einem Apple-Gerät.
+
+## 2026-12-27 20:05 · 553a · Website · Öffnungsfähige Ausgabe zum Quellenstand 895603bd9
+
+- Zweiter Ausfall des Rechenrechners. Die Einzeldatei wurde aus dem zuletzt gesicherten Quellstand über die GitHub-Verbindung zusammengesetzt. Die Einbettung folgt `Website/tools/standalone.py`. Der Kontrollaufbau von Stand 546 ergibt dieselbe Länge von 5.141.310 Bytes wie die vorausgegangene Offline-Prüfung.
+- Die neue Ausgabe umfasst 5.155.709 Bytes einschließlich aller 16 lokalen Skripte und der beiden lizenzierten Schriften. Skripte syntaktisch und Git-Objekt nach dem Hochladen vollständig gegen den erzeugten Text geprüft. Die neue Profilwahl wurde in Chromium bereits in der regulären Website geprüft. Nach Wiederverbindung folgt der zusätzliche Bytevergleich per Python.
+- Das ist die Ausgabe mit vier vollständigen Versuchsgruppen. Keine Teildaten aus unterbrochenen Versuchen. Ausgabe bei späteren Änderungen der Website samt Daten erneut erzeugen und prüfen.
