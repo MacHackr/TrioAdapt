@@ -5387,3 +5387,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 16:27 · 464 · TA‑25b · Kombination bei 201–208
 
 - Die Kombination aus TA‑04 ergibt bei dauerhaftem Wechsel unter 81 Regeln 27 gesicherte direkte und 63 zusätzliche Vorteile, davon 27 gemeinsam. Bei den vorübergehenden Wechseln sind trotz 54 zusätzlicher Vorteile null gemeinsame gesichert. Jeweils doppelte Ausführung und Quellenprüfung.
+
+## 2026-12-27 16:27 · 465 · TA‑25b · Regler mit Gedächtnis bei 301–308
+
+- In der Gruppe 301 bis 308 sind für dauerhafte Wechsel 72 direkte Vorteile gesichert. Gegenüber dem jeweiligen konstanten Verlauf fällt der ungünstigere Unterschied jedoch unter jeder der 81 Regeln positiv aus. Auch die 18 direkten Vorteile bei vorübergehenden Wechseln erfüllen die gemeinsame Bedingung nicht. Zweiter Lauf und Prüfung mit TA‑13 und TA‑23 bestanden.

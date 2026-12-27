@@ -126,3 +126,25 @@ Grenzverschiebungen erreicht für die dauerhaften Wechsel beide
 Bedingungen. Bei den vorübergehenden Wechseln ist der ungünstigere
 direkte Unterschied bei allen Regeln exakt null. Es reicht
 also nicht, nur den zusätzlichen Unterschied zu untersuchen.
+
+## Regler mit Gedächtnis bei 301–308
+
+[Übersicht](coordination-trio-summary.csv) · [Regeln](coordination-trio-groups.csv) ·
+[Profile](coordination-trio-profiles.csv) · [Prüfsummen](coordination-trio.json)
+
+Der ungünstigere direkte Unterschied der beiden dauerhaften
+Richtungen liegt in der Ausgangsregel bei −1 Änderung. Bei
+konstantem Bedarf sind es −2. Damit beträgt der zusätzliche
+Unterschied **+1**. Die beiden direkten Einsparungen sind hier
+keine Verstärkung des Vorteils aus konstanten Verhältnissen.
+
+Über die 81 Regeln ist der direkte Vorteil in beiden dauerhaften
+Richtungen 72-mal gesichert und neunmal offen. Die **zusätzliche
+Bedingung ist 81-mal ausgeschlossen**, mit einer ungünstigeren
+Richtung zwischen +1 und +4. Der gemeinsame Vorteil ist deshalb
+auch dort ausgeschlossen, wo der direkte noch offen ist.
+
+Für die zwei 24-Stunden-Wechsel gibt es 18 direkte Vorteile in
+beiden Richtungen. Auch hier liegen die Grenzen für die zusätzliche
+Bedingung stets über null. Keine der acht einfachen Verschiebungen
+und keine der übrigen Regeln erfüllt beide Bedingungen zugleich.

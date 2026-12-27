@@ -1,0 +1,22 @@
+{
+  "arm": "memory",
+  "groups": [
+    "coordination"
+  ],
+  "inputs": {
+    "TA07/coordination-combined-constant-current-memory.csv": "0162e9a625f5cf04ca36f8be9193e2f4425c0e1b97682df97ac0954b5484dade",
+    "TA07/coordination-trio.csv": "09bbfe879e3e5edeacdc01fd580cee53b47f123f1f91fe1f6febdb284074eedf",
+    "TA13/Measurements/coordination-controllers.json": "7878317c6a8ac085e7960fbf97b66d7f9785e5454a386f8bbfce70717ad423f7",
+    "TA13/Measurements/coordination-trio.json": "8d8cd685a35cc960425dbe32666954460d01841542a6e75ff34d09bc31919586",
+    "TA23/coordination-trio.json": "7a6027e13ec1eca424d47db71589fd171ae66dec602a2c2a0d32174dad6482e3"
+  },
+  "members": 8,
+  "outputs": {
+    "coordination-trio-groups.csv": "2a9b4291c62c0419d689b777c53124c1f22904e61f5e498b28e77a3ca8150567",
+    "coordination-trio-profiles.csv": "69160c1816a9906c656e707cc68fd92d52823853e1601bcf176ba6eec85e085b",
+    "coordination-trio-summary.csv": "f7d1eb5f37f437f397d6908f9226b4e726a21145a7e1da522acb15e3fd3d8520"
+  },
+  "plan": "coordination",
+  "reference": "trio",
+  "rules": 81
+}
