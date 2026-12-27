@@ -6155,3 +6155,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden Startwerte 5101 und 5102 mit ihren jeweils 16 Belastungen sind vollständig. Die Rechenläufe verwenden 27.848 und 27.911 getrennte Originalentscheidungen. Die Prüfung der 16 direkten Kontrollverläufe umfasst 5.534.572 Bytes.
 - 224 von 256 Belastungsfällen in der Referenztabelle, SHA‑256 `4cef28f6f2a8f9c9c093694e54b30248ee2f21d6368a993369baaf9f28ed908d`. Beide neuen iPhone-Dateien aus den Originalverläufen erstellt und alle 14 Belastungspakete geprüft. Das letzte Profil bleibt für die gemeinsame Auswertung abzuwarten.
+
+## 2026-12-27 23:28 · 614 · Website und App · Fünf unabhängige Swift-Verläufe bis zum Download prüfen
+
+- Die Browserprüfung wählt pro vorhandener Gruppe den vorab bestimmten App-Fall in den sichtbaren Feldern aus. 8.640 Originalzeilen in fünf CSV-Downloads stimmen mit den separat neu berechneten Swift-Projektionen überein, einschließlich Glukose, Modellbereich, Faktor, Median und Änderungstakt. Die angezeigten Rettungszahlen stimmen ebenfalls. Zwei Gruppen kommen mit ihren vollständigen Archiven hinzu.
+- Xcode-Projektgraph gegen die Basis, 18 Arbeitsbereichseinträge, 30 lokale Framework-Ziele, 22 Namensvarianten, Trennung der App-Aufrufe und die ursprüngliche Reglerauswahl erneut geprüft. Bei GitHub Actions sind weiterhin null Läufe sichtbar. Kein iOS-Build. Der unabhängige Zwischenindex bestätigt 1.635 veröffentlichte Referenzfälle und 979 Sensorprojektionen in 93 Paketen.

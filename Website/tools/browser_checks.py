@@ -5,6 +5,7 @@ import argparse
 from contextlib import contextmanager
 import csv
 from functools import partial
+import gzip
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import io
 import json
@@ -131,6 +132,52 @@ def cross_model(page):
     check(seen == 120, "all model estimates")
     fold.evaluate("e => e.open=false")
     print("Both models, 120 estimates with intervals and 80 totals verified", flush=True)
+
+
+def phone_exports(page):
+    """Compare actual UI downloads with fresh app-code results for the prespecified examples."""
+    records = SITE.parent/"Research/Support/ReplayHarness/records"
+    codes = ["below54", "54toBelow70", "70to180", "above180"]
+    plans = page.locator("#studyChoice option").evaluate_all("options => options.map(o=>o.value)")
+    check(len(plans) == len(set(plans)) and set(plans) == {p.stem for p in (SITE/"data").glob("*.js")}
+          .intersection({"primary", "transfer", "stress", "validation", "cadence", "coordination", "offset"}),
+          "selection differs from included curve groups", plans)
+    verified = 0
+    for plan in plans:
+        fresh = json.loads(gzip.decompress((records/(plan+".json.gz")).read_bytes()))
+        family, subject, seed = fresh["series"].split("-")
+        key = subject.zfill(3)+"/"+seed
+        scenario, policy = fresh["key"].split("-")
+        for field, value in (("study", plan), ("case", key), ("event", scenario), ("action", policy)):
+            picker = page.locator("#"+field+"Choice")
+            if picker.input_value() != value:
+                picker.select_option(value)
+                rendered(page)
+            check(picker.input_value() == value, "wrong case after selection", plan, field, value)
+        page.locator("[data-view=sensor]").click()
+        page.locator("[data-day='0']").click()
+        with page.expect_download() as downloaded:
+            page.locator("#export").click()
+        records_csv = list(csv.DictReader(io.StringIO(downloaded.value.path().read_text())))
+        check(len(records_csv) == 3456 and fresh["steps"] == list(range(12, 2305, 12)), "incomplete stream")
+        changes = dict(fresh["changes"])
+        band = None
+        for tick, record in enumerate(records_csv[1::2]):
+            band = changes.get(tick, band)
+            sensor = fresh["cgm"][tick]
+            check(record["arm"] == "trio" and record["plan"] == plan and
+                  (record["profile"], record["seed"], record["scenario"], record["policy"]) ==
+                  (subject.zfill(3), seed, scenario, policy), "wrong row", plan, tick)
+            check(int(record["day"]) == tick//288+1 and int(record["tick_since_change"]) == tick
+                  and record["cgm_mg_dl"] == ("" if sensor is None else str(sensor)) and band is not None
+                  and record["model_band"] == codes[band] and float(record["factor"]) == fresh["factors"][tick]
+                  and float(record["previous_day_factor_median"]) == fresh["preFactor"]
+                  and int(record["profile_changed"]) == int(tick in fresh["edits"]),
+                  "export differs from Swift result", plan, family, tick)
+            verified += 1
+        check(f' und {fresh["rescueCount"]}.' in page.locator("#periodOverlap").text_content(),
+              "rescue total differs from app-code reconstruction", plan)
+    print("Fresh Swift records matched", len(plans), "UI downloads and", verified, "five-minute rows", flush=True)
 
 
 def outputs(page):
@@ -410,6 +457,7 @@ def outputs(page):
         active(4)
         check("240 min" in content("#periodTotals") and
               page.locator('#trialGraph rect[fill="url(#hole)"]').count() == 1, "missing data")
+    phone_exports(page)
     # Change groups faster than the asynchronous decompression can finish.
     page.evaluate("""() => {
       const presets=[...document.querySelectorAll("[data-preset]")];

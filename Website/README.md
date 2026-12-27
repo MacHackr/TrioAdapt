@@ -202,6 +202,16 @@ kurzlebigen Server auf `127.0.0.1`. In der Prüfung der Einzeldatei
 sind alle Netzwerkanfragen gesperrt. Es werden weder Daten hochgeladen
 noch Seiten ins Internet gestellt.
 
+Für jede enthaltene Kurvengruppe stellt der Test über die sichtbaren
+Auswahlfelder einen der [vorab benannten App-Fälle](../Research/PHONE_REPLAY.md)
+ein. Er liest den tatsächlichen CSV-Download und vergleicht für Trio
+alle 1.728 Zeilen mit der unabhängigen Neuberechnung aus dem gemeinsamen
+Swift-Code. Dazu gehören die Zeitachse der Simulation, fehlende
+Sensorwerte, Modellbereich, Faktor, Median des Vortags und die
+Zeitpunkte der Profiländerungen. Die Zahl der Modellrettungen wird
+aus der erläuternden Anzeige geprüft. Damit ist der Weg bis in den
+Export überprüfbar. Die Neuberechnung fand unter Linux statt.
+
 ```bash
 node Website/tools/test_pair.cjs primary validation coordination offset
 node Website/tools/test_windows.cjs
