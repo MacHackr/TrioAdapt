@@ -38,9 +38,45 @@ jeweils bei `rate` und derselben Zahl in `reason`. Die übrigen Bytes stimmen
 Das Skript behält den Fehlerstatus 1 der Originalsuite bei. Die zusätzliche
 Prüfung `Support/check_parity.py` unterscheidet genau diesen Befund von neuen
 Abweichungen. Die historische Änderung [547abe44b](https://github.com/nightscout/Trio/commit/547abe44b)
-betrifft genau diese vier Dateien. Ursache und Übereinstimmung mit einem
-Apple-Build sind damit nicht geklärt. Ein Vergleich unter Linux kann das
+betrifft genau diese vier Dateien. Ein Vergleich unter Linux kann das
 Verhalten des signierten iPhone-Builds nicht belegen.
+
+### Die vier Abweichungen eingrenzen
+
+Im Test verwendet [ParityInputs](../TrioTests/OpenAPSSwiftTests/Parity/ParityInputs.swift)
+die synthetische Tabelle `minimedGen23`. Der spätere
+[Commit b1361cea7](https://github.com/nightscout/Trio/commit/b1361cea712b15e53d643ac26d5ff6b1d43ec42f)
+wendet in einem weiteren Zweig die Begrenzung und die Zuordnung zum
+unterstützten Raster an. Der Vergleich der Git-Objekte zeigt, dass
+von 73 Quelldateien des Rechenziels bei diesem Schritt genau eine
+geändert wird. Die 73 Dateien danach sind identisch zu v1.1.0.
+Die vier gespeicherten Erwartungen bleiben dieselben wie im Oktober.
+Alle vier Unterschiede der obigen Tabelle, einschließlich der Texte,
+werden durch die Zuordnung auf das im **Test** hinterlegte Raster
+bytegenau reproduziert.
+
+Der technische Vergleich der beiden benachbarten Originalstände
+lässt sich unter Linux gesondert ausführen. Dafür werden die genannten
+Git-Objekte sowie der direkte Vorgänger `8d04b3341` benötigt.
+
+```bash
+python3 Research/Support/history_parity.py
+```
+
+Der [Prüfer](Support/history_parity.py) führt nur den parametrisierten
+Originalvergleich in zwei getrennten Archiven aus. Er verlangt alle
+14 Fälle und die 70 unveränderten Erwartungsdateien. Ein vorhandener
+Lauf ist mit `--check` und dem ausgegebenen Arbeitsordner erneut
+prüfbar. Die Option `--baseline` mit dem Archivordner aus
+`Research/reference.sh` vergleicht auch die vier Diagnosedateien
+mit der gesamten v1.1.0-Suite. Der Fehlerstatus der Originalsuite
+bleibt erhalten. Keine Erwartungsdatei wird ersetzt.
+
+Die Versuchsreihen verwenden [das eigene Raster der virtuellen
+Pumpe](../Trio/Sources/APS/TrioAdapt/BenchSignals.swift). Sie
+übernehmen keine Zahlen aus den 14 Testfällen und verwenden in
+[Reference.swift](../Trio/Sources/APS/TrioAdapt/Reference.swift)
+direkt den unveränderten v1.1.0-Code.
 
 ## Pfad im Original
 

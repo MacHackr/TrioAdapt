@@ -5322,3 +5322,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Projektübersicht erklärt den Zielzeitverlust der Hauptgruppe mit den hohen und niedrigen Minuten. Der Wegweiser unterscheidet die zwei zeitlichen Vergleiche mit dem eigenen ungestörten Verlauf und mit dem anderen Regler bei gleichem Bedarf.
 - Offline-Inventur des Stands 450 bestätigt vier abgeschlossene Referenzgruppen und 1.110 von 1.856 in vollständigen Profilblöcken abgelegten Kurven einschließlich Pilot und Optionen. 706 von 1.016 App-Vergleichen in 68 Originaldateien geprüft. 45 Hilfsprüfungen erfolgreich, nach Erweiterung der Einstiege alle 1.237 lokalen Verweise in 107 Markdown-Dateien geprüft. Weitere Versuchsgruppen laufen.
+
+## 2026-12-27 15:56 · 452 · Ursprung der vier abweichenden Originaldateien untersuchen
+
+- Die Erwartungsdateien stammen aus 547abe44b. Beim späteren Übergang 8d04b3341 zu b1361cea7 ändert sich genau eine der 73 Quelldateien des Rechenziels. Danach stimmen alle 73 Dateien mit der Basis v1.1.0 überein. Das in den Originaltests verwendete Raster erklärt für alle vier Dateien den Wert und den zugehörigen Text exakt, geprüft gegen die gespeicherten Diagnosebytes des Originalarchivs.
+- Drei Tests für vollständige Fallzahl, Fehlerstatus und exakte Abweichungen erfolgreich. Der neue Prüfer arbeitet ausschließlich mit separaten Git-Archiven der beiden historischen Stände. Das erste Archiv wird gerade unter derselben Linux-Werkzeugkette gebaut. Ein abschließender Vorher-Nachher-Befund folgt nach beiden Läufen.
+- Die Versuche selbst verwenden die andere, gemeinsame virtuelle Pumpe und führen weiter den vollständigen v1.1.0-Code aus. Kein Eingriff in Basis oder gespeicherte Erwartungen.
