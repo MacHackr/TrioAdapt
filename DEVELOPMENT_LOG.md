@@ -4737,3 +4737,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Matrix umfasst 20 technische Kontrollen, 480 neue Reizfolgen und 480 Wiederholungen mit je drei geschlossenen Modellläufen. Unabhängige Wiederholung der Verlustrechnung auch ohne Swift und lokalen Cache möglich.
 - Skripte und Vorabplan werden pro Serie gebunden. Unterbrochene Läufe schreiben nur vollständige, geprüfte Einträge. Vier weitere Tests einschließlich Reihenfolge, Messfingerabdruck und Zuordnung der Arme bestanden. Insgesamt 14 Python-Tests für TA‑21.
 - Noch keine Auswertung der drei neuen Arme. Der Release-Build aus dem festgelegten Quellstand läuft. Bei einer unabhängigen Vorberechnung der logarithmischen TA‑02-Option wurde ein Lauf nach 1.200 Sekunden verworfen. Dieselbe Vorberechnung speichert anschließend weiterhin ausschließlich vollständige Läufe.
+
+## 2026-12-27 11:19 · 342 · TA‑02 · Drittes Profil mit der sigmoidalen Option
+
+- Zwölf vollständige Gruppen und 120 von 320 nachgeprüften Originalverläufen mit der separaten dynamischen Option. Die bisher gespeicherten 80 Verläufe bleiben bytegleich. Teilprüfsumme ad5e23e6d2e4b4cf7c3023e13e1f6be749346ef81283295033bb68a75f1bd093.
+- Die Teilgruppe bleibt von der Ergebnisauswertung ausgeschlossen.
