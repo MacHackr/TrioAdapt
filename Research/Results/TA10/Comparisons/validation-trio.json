@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394",
+    "validation.json": "a3d22170f80d077af53490ffee0688ccd6e4b7881b75581baa0010ded2d03548"
+  },
+  "outputs": {
+    "validation-regime-vs-trio-losses.csv": "d63410edea7e1e62c82ce741d168220bf98b7815b781ef8056012eeab29d4c64",
+    "validation-regime-vs-trio.csv": "c01e60327fe23efa069f46cb7f6bc6a6fc14cd71d17b9fc95a977449f0c40774",
+    "validation-regime-vs-trio.json": "e2ad680354a7f3e1a668aab8f93a0251026b21d5e744c85f9a49e49b4e1756fa",
+    "validation-regimeMemory-vs-trio-losses.csv": "e336df9c4172aecae22d7a565eb7024bc2e3bad7dabe7f079856228c28913c31",
+    "validation-regimeMemory-vs-trio.csv": "c6f48e8ebd69aedbf4a3e27b16a9b3f95242e2a029d448ca3353a04c007fd473",
+    "validation-regimeMemory-vs-trio.json": "14104eb90c2fd3bde8716489664b107e28b10b7c5c743d10a67582dff61a190f",
+    "validation-trio-recovery.csv": "376022d73eda68ed1fb20bc6d042c2826f73fa2a5836e1b2063234b0326c481d"
+  },
+  "plan": "validation",
+  "scope": "trio",
+  "source_sha256": "4b8608d679da4668a9404f3c23986efac1bae32662dc3c902c74ed23c06c0477"
+}

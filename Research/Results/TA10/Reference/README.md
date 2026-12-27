@@ -388,3 +388,29 @@ Befunde können gleichzeitig auftreten.
 [Filter mit Gedächtnis](../Comparisons/coordination-regimeMemory-vs-trio.csv) ·
 [Nachwirkungen der Referenz](../Comparisons/coordination-trio-recovery.csv) ·
 [Bestandsnachweis](../Comparisons/coordination-trio.json)
+
+### Originalvergleich auf den Profilen 201–208
+
+**9/14** Punktbedingungen ohne Gedächtnis und **10/14** mit
+Gedächtnis, davon sechs bzw. acht durch das Intervall gestützt.
+Je acht Paare. Bei dauerhafter Zunahme steigt die Zielzeit bei
+täglicher Prüfung um 2,604 bzw. 2,554 Prozentpunkte, gleichzeitig
+nimmt die Zeit unter 70 um 0,022 bzw. 0,029 Punkte zu. Alle drei
+Regler haben je zwei Änderungen. Bei dauerhaftem Rückgang sinken
+die Änderungen auf acht bzw. sechs statt neun. Dabei sinkt die
+Zielzeit um 0,629 bzw. 0,745 Punkte.
+
+Bei festem Profil reagieren beide Erweiterungen in beiden
+Richtungen binnen 48 Stunden in acht Fällen, die Referenz in
+fünf. Bei stabilem Bedarf gibt es keine Fehlreaktion statt zwei.
+Nach **eintägigem Rückgang** beträgt die auf 120 Stunden
+begrenzte mittlere Dauer bis zur Rückkehr des Signals jedoch
+29,83 bzw. 33,08 Stunden, bei Trio 10,81. Die Zielzeit am
+Folgetag sinkt von 86,02 % auf 80,38 % bzw. 79,82 %. Die
+Differenzintervalle von −7,51 bis −3,78 und −8,59 bis −3,82
+Punkten liegen bei diesen acht Profilen vollständig unter null.
+
+[Filter](../Comparisons/validation-regime-vs-trio.csv) ·
+[Filter mit Gedächtnis](../Comparisons/validation-regimeMemory-vs-trio.csv) ·
+[Nachwirkungen der Referenz](../Comparisons/validation-trio-recovery.csv) ·
+[Bestandsnachweis](../Comparisons/validation-trio.json)

@@ -5009,3 +5009,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 440 bzw. 600 Historien, je 270 gepaarte Kennzahlen. Kombination 184 und Gedächtnis 188 von 200 Terminen. Mit hybrider Regel 88 und 87. 18 bzw. 14 Änderungen gegenüber 19 bei täglich geprüftem Trio.
 - Beim Anstieg behalten alle zwei Änderungen bei. Beim Abfall weniger, aber auch weniger Zielzeit. Die symmetrische Gegenprobe mit gleichem Vorlauf für Trio wird getrennt ausgewertet.
+
+## 2026-12-27 13:18 · 393 · TA‑10c · Belastung nach kurzer Bedarfsänderung bei 201 bis 208
+
+- Unveränderte 80 Referenzläufe gepaart mit beiden Filtern. 9/14 bzw. 10/14 Punktbedingungen. Nach 48 Stunden jeweils acht statt fünf Faktorreaktionen bei dauerhaften Änderungen und keine Fehlreaktion bei konstantem Bedarf.
+- Eintägiger Rückgang mit festem Profil kostet am Folgetag 5,64 bzw. 6,21 Prozentpunkte Zielzeit. Mittlere begrenzte Rückkehrdauer auf 29,83 bzw. 33,08 statt 10,81 Stunden verlängert. Sieben Dateien sowie der frühere Bestand anhand beider Manifeste bestätigt.
