@@ -386,3 +386,87 @@ jeweils in einem eigenen Ordner. Dafür bei `meal_forest.py`
 Tabellen, die dabei verwendete Datei `trio-study` und eine neue
 Ausgabedatei setzen. Rechner- oder Paketunterschiede können auch
 bei gleichem Aufbau einen anderen Fit erzeugen.
+
+### Auswahl mit erneuter Simulation jeder Entscheidung
+
+Die Variante TA‑07 verwendet die bisherige Kombination mit Index
+477. Der vollständige Swift-Stand der Auswahl ist `fdd7fc429`.
+Die Skripte `meal_search.py` und `meal_runner.py` gehören zum
+Stand `93f611516`, die unabhängigen Prüfer zu `2e35098ef`.
+Genau die im Archiv benannte Binärdatei bleibt für eine Wiederaufnahme
+erforderlich. Die Versionsbindung bezieht sich auf den erzeugten
+Maschinencode. Bei lokalem Neubau den Vergleich in einem eigenen
+Ordner ausführen. Die folgenden Befehle setzen ein vollständiges
+Checkout des Entwicklungsbranches einschließlich der archivierten
+Modelle voraus. Für die damalige Linux-Umgebung siehe Projektstart.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TZ=Europe/Berlin
+Research/swift.sh build -c release --product trio-study
+work=Research/.build/meal-independent
+bin=AlgorithmPackage/.build/release/trio-study
+python3 Research/Study/meal_runner.py --cache "$work" --binary "$bin" --output "$work/tables"
+python3 Research/Study/meal_audit.py --cache "$work" --output "$work/tables"
+python3 Research/Study/meal_freeze.py --folder "$work/tables" \
+  --binary "$work/trio-study" --swift "$work/MealSelection.swift" --write
+```
+
+Für den erneuten Vergleich mit einer bereits angelegten lokalen
+Messung bei beiden Messskripten `--cache-only` angeben. Ohne diese
+Option werden ausschließlich fehlende vollständige Einheiten erzeugt.
+Der Schnelltest des archivierten Bestands nach Festschreibung ist
+`python3 Research/Study/meal_freeze.py`. Er rechnet die Rangfolge
+aus den Zählwerten nach und prüft das vollständige Verzeichnis der
+Wiederholungen. Nur `meal_audit.py` wiederholt auch die einzelnen
+synthetischen Verläufe bzw. prüft deren vollständige Rohdaten.
+
+Die jeweils ersten beiden Tage gehören zum Lernverlauf. Die
+Spalten `counts_0` bis `counts_3` enthalten die Kombination mit
+dem Einlauf. `assessed_0` bis `assessed_3` beziehen sich nur auf die
+sechs folgenden Tage. Die vier Werte addieren sich pro Lauf zu 24
+bzw. 18. Bei der Störung ohne gemeldetes Mittagessen fehlen genau
+sechs Meldungen. Bei der Kontrolle für Messausfall fehlen nach
+dem Einlauf **täglich vier Stunden**, die Ereignisse bleiben
+grundsätzlich erhalten.
+
+Der vollständige Einzelprüfer hält die gespeicherten Takte und Stufen
+zunächst zurück. Er baut die Erinnerung nur aus früheren Entscheidungen
+und bereits verfügbaren Beobachtungen auf. Die ursprüngliche Eingabe
+folgt aus dem künstlichen Profil. Für die zweite Modellfamilie löst der
+Prüfer das Gleichgewicht algebraisch, unabhängig von der Halbierung des
+Intervalls im Swift-Code. Spätere Schritte und der verborgene Zustand
+fließen nur in die nachträgliche Auswertung ein. Als Fehler gilt
+auch eine identische Gesamtzahl mit vertauschten Einzelentscheidungen.
+
+### Original-Trio bei identischen Vorgeschichten prüfen
+
+Das [Verfahren zur gemeinsamen Vorgeschichte](PREFIX.md) ist eine
+technische Option für neu begonnene Messreihen. Aufbewahrung der
+ursprünglichen Direktläufe in den Verzeichnissen `confirm`,
+`validation` und `dynamic` unter `Research/.build/` wie oben.
+Für die erste Serie ist der Stand des Swift-Programms `83dc60fd4`.
+Der Kontrollschritt vergleicht 30 Rohdateien und prüft alle
+Äquivalenzklassen. In der Entwicklungsumgebung liegen die drei
+Bündel zunächst in `Research/.build/prefix/probes/`. Die folgenden
+Aufrufe setzen die archivierten Binärdateien und Direktläufe voraus.
+
+```bash
+product=Research/.build/prefix
+cache=Research/.build/sigmoid
+python3 Research/Study/prefix_controls.py --batch "$product" --build --write
+python3 Research/Study/prefix_series.py primary run --product "$product" --cache "$cache"
+python3 Research/Study/prefix_series.py primary check --product "$product" --cache "$cache"
+python3 Research/Study/prefix_series.py primary finish --product "$product" --cache "$cache"
+```
+
+Bei Abbruch übernimmt derselbe Aufruf nur nachgewiesen vollständige
+Zehnergruppen. Für parallele, getrennte Gruppen beim Start mit
+`--subjects` die Profile explizit ohne Überschneidung zuteilen.
+Der Zwischenschritt `check` veröffentlicht vollständige aufeinander
+folgende Profilblöcke. Der Abschluss verlangt alle Fälle. Alle
+abgelegten Kurven, Vorgeschichten und Reizfolgen werden erneut
+gelesen und geprüft. Ein übliches lokales Neubauen kann andere
+Maschinencodes liefern. Für eine unabhängige Reproduktion die
+frisch erzeugten vollständigen Rohkurven einzeln mit den SHA‑256-Werten
+der veröffentlichten Tabelle vergleichen. Die historischen
+Signaturprüfungen nie durch das Eintragen anderer Hashes abschalten.

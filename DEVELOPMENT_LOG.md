@@ -1354,3 +1354,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   allen sechs Entwicklungsprofilen, vier Szenarien und vier Methoden
   bestanden. Die eigentliche Prüfung des später ausgewählten Index
   folgt erst nach vollständiger Rangfolge.
+
+## 2026-12-27 00:38 · 100 · Wiederaufnahme und Prüfnachweise der neuen Messreihen
+
+- Skript `prefix_series.py` verlangt vor einer neuen Serie alle 30
+  Übereinstimmungen erneut, dokumentiert jeden Takt des Gruppenbaums
+  und veröffentlicht nur vollständig geprüfte Profilblöcke.
+  Vorabprüfung läuft weiter. Ein technischer Kontrollfall erhält
+  keinen Eintrag in einer Ergebnisreihe.
+- Reproduktionswege für TA‑07 und die mögliche Bündelung von
+  Referenzrechnungen in `Research/Study/README.md`. Abbruch,
+  eigene Ordner für Neubauten, Archiv- und Einzelprüfung getrennt.
+- 102 Python-Tests erfolgreich, darunter inkonsistente Manifeste,
+  versteckte Lücken in einer Fallserie und Wiederaufnahme mit
+  veränderten Nachweisen. Für die spätere TA‑07-Serie fehlen noch
+  die freizugebenden Profile und die neue Planoption in `campaign.py`.
