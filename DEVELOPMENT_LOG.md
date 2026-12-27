@@ -3465,3 +3465,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   tatsächlich einen Änderungsanlass ergeben. Keine Auswahl aus diesen
   Trefferzahlen. Die nachfolgenden 384 Aufgaben zur Schwellenwahl
   laufen getrennt. Test- und Wiederholungsreihen bleiben geschlossen.
+
+## 2026-12-27 07:17 · 249 · TA‑15 gemeinsame Erfüllung der Bedingungen im Einzelfall
+
+- Ergänzungsplan vor der ersten gemeinsamen Fallauswertung
+  und dem Abschluss der Originalgruppen festgehalten. Frühere
+  Ergebnisse eigener Regler und Teilmessungen sind bekannt.
+- Unterscheide Mittelwerte, Profilmittel und strikte Einzelfälle
+  über beide Richtungen mit allen Startwerten. Null Änderungen
+  in der Referenz, ein einziges ungünstiges Feld sowie verschobene
+  Tage dürfen im Vergleich nicht verloren gehen.
+- Deskriptiv, keine Änderung der Hauptentscheidung. Nächster Schritt
+  ist ein numerischer Gegencheck mit konstruierten Grenzfällen.

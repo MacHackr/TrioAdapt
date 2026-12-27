@@ -257,3 +257,15 @@ If access fails, preserve the commit locally and report the failure.
   history checks and the specified late spot checks before final use.
   Keep the original primary and model single-case programs unchanged.
   Never import a compressed history into the primary run's cache.
+
+## TA-15 simultaneous outcomes
+
+- Read `Research/Study/JOINT_CASES.md`. This descriptive supplement
+  must not change TA-01's cohort decision or select a new model.
+  Use only complete nominal groups and closed-loop results, pairing
+  both reference policies with the same profile, seed and scenario.
+  Keep control comparisons separate from original Trio comparisons.
+- Preserve equality in glucose comparisons and strict inequality for
+  fewer edits. Always account for the zero-edit comparison cases,
+  temporary changes, unchanged controls, and both directions together.
+  A simulation pair is never an independent additional patient.
