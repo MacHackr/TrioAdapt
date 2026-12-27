@@ -5422,3 +5422,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Gruppenansicht ordnet bei TA‑01 und TA‑03 die passenden Fälle mit konstantem Bedarf anhand von Profil, Startwert und Tagesregel zu. Für die drei Sensorzeitanteile und Modelländerungen zeigt sie den zusätzlichen Abstand sowie die Vorzeichen je Paar. Die isolierte Wirkung des Nachlernens ist separat dokumentiert.
 - 13 Swift-Tests im gemeinsamen Prüfaufbau bestanden, einschließlich entgegengesetzt sortierter Fälle bei gleicher Summe und eines Vorzeichenwechsels. Die neue Archivprüfung ist typgeprüft und kontrolliert 28 Messgrößen je Gesamtgruppe und je Profil gegen TA‑25. SwiftUI-Quellen syntaktisch geprüft, der gemeinsame Release-Lauf ist vorgemerkt. Xcode bleibt offen.
+
+## 2026-12-27 16:33 · 472 · TA‑25c · Kontrollläufe vor der ersten Alternativregel
+
+- Die beiden ursprünglichen Startverläufe gegen alle archivierten Ergebnisfelder geprüft. 417.468 und 338.503 unkomprimierte Bytes. Der neue Kontrollablauf vergleicht jeden frischen Export aus dem Zusatzaufbau mit diesen Daten und bindet sein Ergebnis an die Prüfsummen von Programm und Eingangstabellen.
+- Sechs Tests zur kontrollierten Ersetzung und zum Prüfbeleg bestanden. Fehlende Originaldaten, andere Programmfassung oder abweichende Exportbytes führen zum Abbruch. Die separate Übersetzung läuft. Die Größenangaben betreffen zunächst ausschließlich die historischen Eingänge.
