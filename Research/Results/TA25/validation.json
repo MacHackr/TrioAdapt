@@ -1,0 +1,19 @@
+{
+  "cases": 2176,
+  "groups": 2448,
+  "histories": 240,
+  "inputs": {
+    "TA04/validation-adapt-ablation.csv": "07c943589ac7ff686c09970b94fc8442eb7ab3f540f831360a94dfc0071a01f5",
+    "TA04/validation-trio.csv": "b971d029fdb3d4de141d10e6d2ccf20d388cc016867babd89c8a56a1414e28ed",
+    "TA13/Measurements/validation-controllers.json": "e78273a99e417f8c8f55f2d42211ebab2488b15262bdff6c30cbd1b4bcd08839",
+    "TA13/Measurements/validation-trio.json": "386fce1847e9bdb8760dfde2e9b8c367a1735e7db4cf3ca8e63f55314f192b17"
+  },
+  "outputs": {
+    "validation-cases.csv": "bb73c61017da344f8a9e8ca978df449cf1f2635761795c44658435626f8c596e",
+    "validation-groups.csv": "46105a07bcddb64eff01d4a3c8dce9db48d5c1f3e6053c529a11718fb1a70e7e",
+    "validation-profiles.csv": "8595cb5c5e93ce21de7aaaec765b9090b2de027345ebda259da54cfe84122503"
+  },
+  "plan": "validation",
+  "profiles": 2176,
+  "units": 8
+}

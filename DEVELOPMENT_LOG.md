@@ -5358,3 +5358,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 960 Verläufe in 8.704 sechsteiligen Gegenrechnungen, zweimal aus den ursprünglichen Tabellen abgeglichen. In der Hauptgruppe ergeben sich mit / ohne Lernen / Trio bei konstantem Bedarf 0/1/3, bei Anstieg 5/11/8 und bei Rückgang 6/13/9 Änderungen. Der Abstand zum Original bleibt bei −3, obwohl der interne Lernvergleich von −1 auf −6 bzw. −7 wechselt.
 - Zusätzliche Zielzeit mit gegenüber ohne Nachlernen bei täglichem Prüfen und Anstieg +476,25 Minuten, in allen acht Profilen positiv. Erster Tag nach kurzem Rückgang −42,03125 Minuten und in allen acht Profilen negativ. Interpretation im Projekteinstieg ergänzt. Die ursprüngliche Erfolgsentscheidung bleibt bestehen.
+
+## 2026-12-27 16:06 · 459 · TA‑25 · Erster Entwurf bei 201–208
+
+- 240 Verläufe über 2.176 sechsteilige Gegenrechnungen bei 201 bis 208 doppelt verifiziert. Konstanter Bedarf ergibt 7/7/1 Änderungen mit und ohne Nachlernen und bei Trio. Bei Anstieg 3/4/2 und Rückgang 9/14/9. Ein kleinerer Abstand ist hier keine direkte Einsparung.
+- Beim Rückgang fällt der zusätzliche Unterschied der Sensorzeit unter 70 mit gegenüber ohne Nachlernen in allen acht Profilen negativ aus. Direkt gegenüber Trio liegt der erste Entwurf dennoch um 89,375 Minuten höher. Der separate Primärvergleich von TA‑04 bleibt unverändert.

@@ -89,3 +89,42 @@ beim Lernvergleich 2,50 Minuten weniger zusätzliche Sensorzeit
 unter 70. Bei einem kurzen Anstieg sind es am Folgetag dagegen
 2,81 Minuten mehr. Zielzeit und niedrige Zeiten bleiben getrennte
 [Endpunkte](../../PROTOCOL.md).
+
+## Erster Entwurf bei 201–208
+
+[Gruppen](validation-groups.csv) · [Profile](validation-profiles.csv) ·
+[Fälle](validation-cases.csv) · [Prüfsummen](validation.json)
+
+**Ein negativer zusätzlicher Unterschied kann eine höhere Zahl
+von Änderungen verdecken.** Bei täglicher Prüfung und konstantem
+Bedarf liegen die beiden Fassungen des ersten Entwurfs je sechs
+Änderungen über Trio. Bei Anstieg beträgt der direkte Abstand der
+lernenden Fassung nur noch +1, bei Rückgang null. Damit schrumpft
+der Abstand um fünf bzw. sechs Änderungen. Eine direkte Einsparung
+gegenüber Trio ist in keiner dauerhaften Richtung erreicht.
+
+| Verlauf | Mit Lernen | Ohne Nachlernen | Trio | Mit Lernen minus Trio | Davon zusätzlich zum konstanten Abstand |
+|---|---:|---:|---:|---:|---:|
+| Konstant | 7 | 7 | 1 | +6 | Bezug |
+| Anstieg | 3 | 4 | 2 | +1 | −5 |
+| Rückgang | 9 | 14 | 9 | 0 | −6 |
+| Ein Tag Anstieg | 5 | 8 | 2 | +3 | −3 |
+| Ein Tag Rückgang | 5 | 8 | 5 | 0 | −6 |
+
+Je acht Fälle. Für die **Sensorzeit unter 70** bei dauerhaftem
+Rückgang fällt der zusätzliche Unterschied mit gegenüber ohne
+Nachlernen bei allen acht Profilen negativ aus. Im Mittel sind
+es −131,25 Minuten pro Sechstagesverlauf. Der konstante Abstand
+innerhalb des neuen Reglers beträgt −16,25 Minuten. Der direkte
+Unterschied mit gegenüber ohne Nachlernen ist damit −147,50.
+Dennoch verbringen diese Fälle mit dem ersten Lernregler im Mittel
+**89,375 Minuten länger unter 70 als mit Trio**, denn die Fassung
+ohne Nachlernen liegt 236,875 Minuten über Trio.
+
+Am ersten Folgetag nach kurzem Rückgang erreicht der zusätzliche
+Zielzeitunterschied mit gegenüber ohne Nachlernen −2,50 Minuten.
+Fünf Profile zeigen einen Rückgang, eines Gleichstand und zwei
+einen Anstieg. Nach Weglassen eines einzelnen Profils reicht der
+Mittelwert der anderen sieben von −29,29 bis +12,14 Minuten.
+Die [Kombination von TA‑04](../TA04/README.md) ist eine andere
+Methode und gehört nicht zu diesem Dreiervergleich.
