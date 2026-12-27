@@ -4275,3 +4275,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   bestanden. Die neue Ansicht und der Test mit 320 und 393
   Punkten Breite sind geparst. Keine Ausführung im iOS-SDK.
   Die zusätzliche Typprüfung ohne Paketflag läuft.
+
+## 2026-12-27 09:50 · 307 · TA‑07 sieben Referenzprofile vollständig
+
+- Die Kontroll- und Serienprüfung liefert jetzt 70 von 80 Kurven,
+  bis einschließlich 307/9201. SHA-256 der Zwischentabelle
+  cc5a300fafd8dde0ceb5361712f957cefd2ff60b48a201fce79f93140062a4c2.
+- Alle sieben iPhone-Pakete gegen die Tabelle geprüft. Die letzte
+  Gruppe und die abschließenden Einzelprüfungen stehen noch aus.
+  Keine Auswertung eines Ausschnitts.
+- Die Typprüfung nach Stand 306 ist abgeschlossen. 169 gemeinsame
+  Quellen und 57 portable Testdateien ohne Paketflag bestanden.
+  Dies schließt SwiftUI und Treiber aus.
