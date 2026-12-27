@@ -1113,3 +1113,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Testdateien auch ohne Paketflag typgeprüft. Remote-Referenz und
   main erneut unverändert auf `3491b2b12`. Als Nächstes aus jedem
   vorbereiteten Zustand vier Fortsetzungen mit geprüftem Präfix erzeugen.
+
+## 2026-12-27 00:03 · 83 · TA‑06b · Messfehler in der ersten Hovorka-Gruppe
+
+- 160 Ausgangsfälle, 3.520 vollständige Verläufe und 3.906 Effekte
+  geprüft. SHA‑256 der Einzelmatrix
+  `214ee2217c75dcf27ab4897ba126bffc8fa98bd7e2b86f54f3841734b968ab8d`.
+- Bei stabiler Kombination und zweitägiger positiver Abweichung
+  sinkt die Sensorzeit unter 70 um 0,105 Punkte, die Modellzeit
+  unter 70 steigt um 0,427 Punkte. Bei 35 von 36 Modelltakten
+  unter 54 zeigt der Sensor gleichzeitig mindestens 70.
+- Bei zeitlich verschobenem Start bleiben trotz der beiden Lücken
+  einige Treffer erhalten. Die zeitliche Folge der Faktoränderungen
+  ab dem ersten Ausfall anhand der gespeicherten Reihen prüfen.

@@ -163,6 +163,44 @@ Anpassung des Faktors. Die kurzzeitige Rückkopplung kann weiterarbeiten.
 Das Ergebnis verlangt einen eigenen Versuch zu unterbrochenen
 Messreihen. Die eingefrorene Variante bleibt unverändert.
 
+### Hovorka 101–108
+
+[3.520 vollständige Verläufe](sensor-transfer.csv) ·
+[3.906 Effektschätzungen mit Intervallen](sensor-transfer-effects.csv)
+
+Dieselben Kontraste für 16 Paare aus acht Profilen mit zwei zeitlich
+verschobenen Serien. Wieder **stabiler Bedarf in der Kombination**,
+11 minus 00, Zeitanteile in Prozentpunkten über sechs Tage.
+
+| Störung | Δ Sensorzielzeit | Δ Sensor unter 70 | Δ Modellzielzeit | Δ Modell unter 70 | Δ Rettungen | Δ Anteil mit Ausschlag |
+|---|---:|---:|---:|---:|---:|---:|
+| Druck 10 | −0,011 | 0 | −0,007 | +0,007 | 0 | 0 |
+| Druck 24 | −0,011 | −0,004 | −0,018 | +0,007 | 0 | 0 |
+| Druck 48 | −0,116 | +0,043 | −0,109 | +0,014 | +0,125 | +6,25 |
+| Täglicher Druck 55 | −1,950 | +0,698 | −1,277 | +0,018 | +1,500 | +12,50 |
+| Abweichung −25 | −0,297 | +0,279 | −2,713 | −0,181 | +0,750 | +43,75 |
+| Abweichung +25 | −0,224 | −0,105 | +0,814 | +0,427 | −0,125 | +18,75 |
+| Zweimal täglich 15 min Lücke | −0,217 | −0,041 | −0,423 | −0,072 | −0,063 | −6,25 |
+
+**Gegenläufige Tiefs.** Bei der Abweichung nach oben sinkt die
+Sensorzeit unter 70 und es gibt zwei Rettungen weniger. Gleichzeitig
+steigt die Modellzeit unter 70 um 0,427 Punkte, Intervall
+[+0,069, +0,886]. In 35 von 36 Modelltakten unter 54 liegt der Sensor
+bei mindestens 70. Beim ersten Entwurf betrifft dies 75 von 102 Takten.
+
+**Wiederholter Druck.** Die Rettungen steigen in der Kombination von
+12 auf 36. Mittelwerte je Verlauf ergeben einen Beitrag von −0,375
+über den Regler und +1,875 über den Rettungskanal. Der Nettoanstieg
+beträgt +1,500 bei einem Intervall von [+0,750, +2,313]. Beim ersten
+Entwurf ist die mittlere Zunahme genau gleich, von 35 auf 59.
+
+**Zeitpunkt des ersten Ausfalls.** Die Lücken beginnen hier je nach
+Startzeit unterschiedlich spät nach dem Bedarfswechsel. Die Kombination
+erkennt noch fünf von 16 anhaltenden Anstiegen und acht von 16
+Abfällen. Ohne Zusatzfehler waren es jeweils alle 16. Beim ersten
+Entwurf bleibt je ein Treffer. Die Zahl der Treffer allein beschreibt
+nicht, wie lange nach der ersten Unterbrechung noch gelernt wird.
+
 ## C · Die Tiefs liegen je nach Modell in anderen Zeitfenstern
 
 [Auswertungsplan](../../Study/MEAL_TIMING.md) ·
