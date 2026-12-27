@@ -3,13 +3,14 @@ from concurrent.futures import ThreadPoolExecutor
 import gzip
 from io import StringIO
 from pathlib import Path
+from subprocess import CompletedProcess, TimeoutExpired
 from tempfile import TemporaryDirectory
 from threading import Barrier
 from unittest import TestCase
 from unittest.mock import patch
 
-from campaign import cases
-from prefetch import assist, install, pending, position, prepare
+from campaign import cases, run_one
+from prefetch import assist, install, long_run, pending, position, prepare
 
 
 class PrefetchTests(TestCase):
@@ -23,6 +24,31 @@ class PrefetchTests(TestCase):
 
     def path(self, case):
         return self.folder / (case.key + ".csv.gz")
+
+    def test_only_wall_time_differs(self):
+        executable, case = self.work/"trio-study", self.cases[0]
+        data = b"identical-output\n"
+        result = CompletedProcess([], 0, stdout=data, stderr=b"")
+        with patch("prefetch.subprocess.run", return_value=result) as invoke, \
+                patch("prefetch.score", return_value=42) as local, patch("campaign.score", return_value=42) as prior:
+            self.assertEqual(run_one(executable, self.folder, case), long_run(executable, self.work, case))
+            first, second = invoke.call_args_list
+            self.assertEqual(first.args, second.args)
+            self.assertEqual(first.kwargs["timeout"], 1200)
+            self.assertEqual({**first.kwargs, "timeout": 3600}, second.kwargs)
+            local.assert_called_once_with(case, data)
+            prior.assert_called_once_with(case, data)
+            self.assertEqual(self.path(case).read_bytes(), (self.work/self.path(case).name).read_bytes())
+            self.assertRaises(ValueError, long_run, executable, self.work, case)
+
+    def test_extended_timeout_and_partial_output_leave_no_entry(self):
+        for error in (TimeoutExpired("test", 3600), CompletedProcess([], 1, b"", b"error"),
+                      CompletedProcess([], 0, b"partial", b"")):
+            with patch("prefetch.prepare", return_value=self.cases), \
+                    patch("prefetch.subprocess.run", side_effect=[error]), \
+                    self.assertRaises((TimeoutExpired, RuntimeError, ValueError)):
+                assist(self.work, "primary", "logarithmic", 4, 1, extended=True)
+            self.assertFalse(list(self.folder.iterdir()))
 
     def test_independent_locks_and_leads(self):
         planned = cases("primary", ["logarithmic"])

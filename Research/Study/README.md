@@ -707,6 +707,14 @@ Hauptlauf allein fortfahren. Maßgeblich bleiben seine Fehlerliste
 und die unabhängige Prüfung durch `checkpoint.py`. Keine Anwendung
 in den Reihen mit gemeinsamer Vorgeschichte.
 
+Bei konkurrierenden Prozessen kann `--extended` die zulässige
+Wandzeit eines Hilfslaufs von 1.200 auf 3.600 Sekunden erhöhen.
+Aufruf, Messschritte, Zeitachse der Simulation, Zeitzone, Bewertung,
+Kompression und exklusives Veröffentlichen bleiben identisch.
+Auch bei diesem Modus wird ein abgebrochener oder unvollständiger
+Verlauf vollständig verworfen. Ein Test vergleicht Argumente und
+Dateien mit dem unveränderten Einzelaufruf in `campaign.py`.
+
 ### TA‑07 und TA‑08 nach der Auswahl
 
 `8042d9fb1` ist der Programmstand der vier prädiktiven Arme und der

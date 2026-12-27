@@ -6,11 +6,28 @@ import fcntl
 import gzip
 import os
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 from time import monotonic
 
-from campaign import run_one
+from campaign import run_one, write_atomic
 from checkpoint import REFERENCE, verified
+from metrics import score
+
+
+def long_run(binary, cache, case):
+    """Same invocation, scoring and serialization as run_one, but allow a busy host more wall time."""
+    path = cache / (case.key + ".csv.gz")
+    if path.exists():
+        raise ValueError("A fresh private work directory is required")
+    execution = subprocess.run([binary, *case.arguments], env={**os.environ, "TZ": "Europe/Berlin"},
+                               capture_output=True, timeout=3600)
+    if execution.returncode:
+        raise RuntimeError(f"{case.key}: status {execution.returncode} "
+                           f"{execution.stderr.decode(errors='replace')[-1000:]}")
+    outcome = score(case, execution.stdout)
+    write_atomic(path, gzip.compress(execution.stdout, compresslevel=5, mtime=0))
+    return outcome, False
 
 
 def pending(folder, planned, lead):
@@ -52,7 +69,7 @@ def position(lead, slot):
     return lead + slot*16, ("" if slot == 0 else f"-{slot}")
 
 
-def assist(work, plan, arm, lead, limit, slot=0):
+def assist(work, plan, arm, lead, limit, slot=0, *, extended=False):
     if limit is not None and limit <= 0:
         raise ValueError("Use a positive number of cases")
     lead, suffix = position(lead, slot)
@@ -71,7 +88,8 @@ def assist(work, plan, arm, lead, limit, slot=0):
             name = candidate.key + ".csv.gz"
             with TemporaryDirectory(dir=work, prefix="ahead-") as directory:
                 temp = Path(directory)
-                _, cached = run_one(work / "trio-study", temp, candidate)
+                runner = long_run if extended else run_one
+                _, cached = runner(work / "trio-study", temp, candidate)
                 if cached or prepare(work, plan, arm) != planned:
                     raise ValueError("Unexpected history or changed design")
                 published = install(temp / name, traces / name)
@@ -90,6 +108,7 @@ if __name__ == "__main__":
     parser.add_argument("--slot", type=int, choices=(0, 1, 2), default=0,
                         help="Use 0 for normal assistance, 1 or 2 for additional workers with longer leads")
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--extended", action="store_true", help="Allow 3600 instead of 1200 wall seconds per run")
     args = parser.parse_args()
-    count = assist(args.work, args.plan, args.arm, args.lead, args.limit, args.slot)
+    count = assist(args.work, args.plan, args.arm, args.lead, args.limit, args.slot, extended=args.extended)
     print(f"{count} independent single histories. Finalize only with the original campaign and checkpoint.py.")
