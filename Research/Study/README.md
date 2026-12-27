@@ -828,3 +828,20 @@ tragen zur Reaktionszeit des automatischen Signals bei. Bei zwei
 getrennten Störungen endet die Auswertung des ersten Rückwegs
 spätestens am Beginn der nächsten. Der erste Folgetag ist
 entsprechend kürzer und wird gesondert behandelt.
+
+Nach erfolgreichem Rückkopplungstest alle Tabellen gemeinsam
+gemäß [REGIME_OUTCOMES.md](REGIME_OUTCOMES.md) erzeugen.
+
+```sh
+python3 Research/Study/regime_followup.py --write
+```
+
+`effects.csv` zeigt die gepaarten Differenzen unter beiden
+Glukosegrößen. Für Zeitanteile sind die Ausgangswerte Prozent,
+die Differenzen Prozentpunkte. Für Ereignisse sind die
+Ausgangswerte Summen, die Differenzen mittlere Änderungen je Fall.
+`post-pulse.csv` gilt nur für die begrenzten Rückkehrfenster.
+`response.csv` behält fehlende Treffer im Nenner.
+`effects.json` enthält die exakten Brüche der Risikogrößen.
+Der Aufruf ohne `--write` prüft alle vier veröffentlichten
+Dateien. Er erfordert die vollständigen Testbelege.

@@ -2293,3 +2293,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   allein beschränken. Die Auswahlregel bleibt unverändert.
 - Aktuell 40 vollständige Auswahlgeschichten. Die technische
   Probe ist von der Auswahl und der späteren Probe getrennt.
+
+## 2026-12-27 03:34 · 168 · TA‑10b · Paarweiser Bericht und getrennte Rückkehrfenster
+
+- In der Testauswertung prüft jeder Arm seine individuelle
+  Zielzeit, niedrige Werte, Änderungen und Ereignisse gegen
+  die passenden Vorgänger. Bei mehreren Verschlechterungen
+  zählt die Vereinigung eine Geschichte nur einmal. Beide
+  Vereinfachungen werden auch direkt mit dem gemeinsamen
+  Verfahren verglichen.
+- Die erste technische Ausgabe hatte keine Pulsfenster. Der
+  Bericht weist unvollständige Zusammenstellungen jetzt explizit
+  zurück. Zusätzlich 32 technische Verläufe auf 1/9994 und
+  904/9997 mit je einer Art von Puls geprüft. Beide erzeugten
+  vollständige Rückkehrberichte. 191 Studientests bestanden.
+  Die Eingänge der Parametersuche bleiben unverändert.
