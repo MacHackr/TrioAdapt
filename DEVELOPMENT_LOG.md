@@ -5363,3 +5363,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 240 Verläufe über 2.176 sechsteilige Gegenrechnungen bei 201 bis 208 doppelt verifiziert. Konstanter Bedarf ergibt 7/7/1 Änderungen mit und ohne Nachlernen und bei Trio. Bei Anstieg 3/4/2 und Rückgang 9/14/9. Ein kleinerer Abstand ist hier keine direkte Einsparung.
 - Beim Rückgang fällt der zusätzliche Unterschied der Sensorzeit unter 70 mit gegenüber ohne Nachlernen in allen acht Profilen negativ aus. Direkt gegenüber Trio liegt der erste Entwurf dennoch um 89,375 Minuten höher. Der separate Primärvergleich von TA‑04 bleibt unverändert.
+
+## 2026-12-27 16:21 · 460 · TA‑25b · Gemeinsame Kontrolle bei verschobenen Tagesgrenzen
+
+- Die Hauptgruppe weist unter der archivierten Regel bei konstantem und dauerhaft verändertem Bedarf jeweils drei Änderungen Abstand auf. Vor der ersten Berechnung für alternative Regeln ist die Rückfrage für alle acht Gruppenvergleiche aus TA‑23 festgelegt, einschließlich beider vorübergehender Richtungen und der Profile einzeln.
+- Die ungünstigere Richtung muss sowohl direkt als auch gegenüber derselben konstanten Kontrolle weniger Änderungen erreichen. Bei unbestimmten Fortsetzungen bleiben wir bei den konservativen Grenzen. Dies ist eine nachträgliche Auswertung bekannter Versuche ohne neue Reglerabstimmung oder Behauptung über Glukosewerte.

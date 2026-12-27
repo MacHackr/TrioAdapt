@@ -480,3 +480,11 @@ If access fails, preserve the commit locally and report the failure.
   histories, never pool distinct groups or count reused controls as
   independent observations. A favorable difference of differences
   does not supersede an unfavorable direct result.
+
+## TA-25b · Robustness of the difference from stable demand
+
+- Keep the paired TA-23 comparisons separate, including both offset
+  directions and both dynamic references. Follow
+  `Research/Study/STABLE_BOUNDS.md`. This study reuses the same
+  stable comparator for both directions. The added contrast
+  concerns the complete controllers, not learning in isolation.
