@@ -2528,3 +2528,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - 20 von 80 Fällen gesichert. Prüfsumme der Teiltabelle
   528559295be586d7f805a037270c7ed8ecabf5e5ccf66b106f5eb28e6457c0ae.
   Weiter mit Profil 303. Keine vorzeitige Kohortenwertung.
+
+## 2026-12-27 04:24 · 184 · TA‑12 · Erforderlichkeit im Modell vorab präzisieren
+
+- Die Zahl der Eingriffe einer täglichen Regel ist kein Nachweis
+  für ihre Erforderlichkeit. Ergänzenden Vergleich im selben
+  virtuellen Modell mit festem und täglich geprüftem Profil
+  festgelegt. Zwei getrennte Zielvorgaben, drei Bedingungen
+  unterschiedlicher Strenge und explizite Grenzen für offene Fälle.
+- Zweiter Teil mit sämtlichen 32 möglichen Terminmengen je
+  prädiktivem Ausgangsfall. Die rückblickende Auswahl bleibt
+  ausschließlich eine rechnerische Untergrenze. Keine Auswahl
+  anhand der späteren Ergebnisse und keine Nutzung im AID-Pfad.
+- Einige Vorläuferdaten sind bereits bekannt, die vollständigen
+  Originalvergleiche und zusätzlichen Terminfolgen noch nicht.
+  Keine Änderung der früheren Kriterien oder der gesperrten
+  Eingaben von TA‑10. Als Nächstes Rechen- und Gegenproben.

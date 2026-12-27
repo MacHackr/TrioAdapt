@@ -190,3 +190,17 @@ If access fails, preserve the commit locally and report the failure.
   counterexamples, low observations and missing responses. The
   14 comparisons are a check on prior hypotheses. No parameter
   may be reselected from the held-out results.
+
+## TA-12 counterfactual review schedules
+
+- Read `Research/Study/NECESSITY.md`. This is a retrospective
+  burden analysis. A schedule selected with access to future
+  synthetic outcomes must never enter an app decision or be
+  described as an achievable reminder policy.
+- Keep shared and controller-specific daily targets separate.
+  Unknown or impossible minima must stay explicit. Retain the
+  original TA-01 conclusions unchanged, including negative cases.
+- Before accepting any compressed schedule enumeration, cover
+  all 32 masks exactly once per case. Check direct controls and
+  verify the identical full bytes at fixed, daily and any
+  previously calculated two-opportunity endpoints.
