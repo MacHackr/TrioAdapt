@@ -3009,3 +3009,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Auch die drei Hovorka-Prüfgruppen und TA-11 separat eingeordnet.
   Die Vergleiche mit Trio warten jeweils auf die vollständige
   frühere Serie. Die 32 Terminpläne je Prüffall laufen.
+
+## 2026-12-27 05:46 · 216 · TA-02 logarithmische Vergleichsserie bei 80 von 320
+
+- Die zweite vollständige Profilgruppe der logarithmischen
+  Swift-Referenz ist nachgerechnet und zusammen mit der ersten
+  Gruppe gegen den gebundenen Messordner geprüft.
+- SHA-256 der Teiltabelle
+  `302f001a5957251cdb4a222ed94423c63d1acde6f6e4ed8d9a16b2fea5bbe344`.
+  Die Serie ist unvollständig. Kein Vergleich aus Teilwerten.
+- Alle vier zusätzlichen direkten Kontrollläufe für TA-07 und
+  die sigmoidale Serie sind lokal abgeschlossen. Der Vergleich
+  ihrer vollständigen CSV-Bytes folgt nach Abschluss der
+  jeweiligen gemeinsamen Referenzserie.
