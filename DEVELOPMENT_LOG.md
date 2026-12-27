@@ -2363,3 +2363,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die logarithmische Vergleichsserie erhält einen zweiten
   Arbeitsprozess auf derselben archivierten Version. Die
   Fallliste und sämtliche Referenzparameter bleiben erhalten.
+
+## 2026-12-27 03:48 · 173 · TA‑10c · Unabhängige Nachrechnung für alle sieben Aufgaben
+
+- Zur Nachprüfung der geplanten Vergleichsreihen die 1.952
+  vollständigen Vorgängerdatensätze geladen. Der Prüfer fordert
+  gleiche SHA-256-Werte ihrer Kurven, die identischen äußeren
+  Aufgaben aller Arme und Übereinstimmung der beiden neuen
+  Verläufe bis zur ersten verschiedenen Mahlzeitenentscheidung.
+- Für jede neue Kurve sind der frühere Profilstand, strenge
+  und großzügige Prüfregeln, virtuelle Quittungen, die künstlichen
+  Rettungen und der aktive Stundenfilter separat nachzurechnen.
+  Zusätzliche Auswertung des vollständigen Folgetags bei
+  6- und 24-Stunden-Störungen. 197 Studientests bestanden.
+  Export der neuen Läufe erst nach der festgelegten Auswahl.
