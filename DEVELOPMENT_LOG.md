@@ -6083,3 +6083,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die optimierte gemeinsame Swift-Logik hat im Test `CohortArchiveTests` mit `TRIOADAPT_COMPLETE_GROUPS=1` alle Gruppen TA‑01, 03, 04, 07 und 11 verarbeitet. 72 App-Pakete, 720 Paare und 3.888 paarweise verglichene Zählwerte stimmen mit den gesicherten Tabellen überein. Keine Gruppe übersprungen. Laufzeit 64,763 Sekunden unter Linux, kein Test der Apple-Oberfläche oder Hardware.
 - Die Einstiegsseite stellt jetzt die Reihenfolge der Faktorreaktionen, die Grenze des Originalsignals, die Verteilung der Ersparnis und die ungünstigen Ergebnisse bei Modellwechsel nebeneinander. Sie trennt die beste Auswahl mit Wissen um die Zukunft vom Ergebnis auf zurückgehaltenen Startwerten. 1.657 lokale Links geprüft.
+
+## 2026-12-27 22:43 · 600 · Aus den Originalexporten zurück zu den iPhone-Paketen
+
+- Die Schlussprüfung rekonstruiert im Umfang `all` die veröffentlichten Original-CSV in einem temporären Verzeichnis. Sie vergleicht daraus die Sensor- und Modellpakete der App, die Zeitfenster nach kurzen Störungen, den Abstand zur Mahlzeit und die täglichen bzw. ausgelassenen Termine. Der Umfang `learning` umfasst nun beide Auswertungsreihen der Wechselfilter. Keine Regler- oder Versuchsdatei geändert.
+- 14 Tests des Prüfprogramms und der neuen Ableitungen bestanden. Sie prüfen unter anderem vertauschte Dateien, einen fehlenden Fall, eine andere Prüfsumme und die gemeinsame Bereitstellung der Kalender. In einer frischen Momentaufnahme wurden die 320 Originalexporte und 32 Paketpaare der Hauptgruppe sowie exemplarisch zwei Wechselfilter-Auswertungen samt Herkunft bestätigt.
+- Die übrigen abgeschlossenen Gruppen laufen in derselben Momentaufnahme. Belastung und reduzierter Kalender folgen mit dem vollständigen Bestand. Der Vergleich benutzt die ursprünglichen Ableitungsfunktionen. Er belegt Übereinstimmung der Dateien und keine unabhängige Bestätigung der Modellannahmen.

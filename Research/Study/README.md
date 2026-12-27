@@ -162,9 +162,9 @@ python3 -B Research/Study/final_check.py --scope all
 |---|---|
 | `quick` | Strenger Archivbestand, Referenzen, niedrige Abschnitte und Zeitüberschneidungen |
 | `standard` | Zusätzlich alle gepaarten Berichte aus `Results/Analysis`, die Profilgewichtung und die Einzelprüfsummen aller [Originalverläufe](../Results/Originals/README.md) |
-| `pairs` | Zusätzlich zu `standard` die Vergleiche zu Prüfterminen aus TA‑05 und TA‑09, Auswertungen von TA‑11 bis TA‑18, TA‑20, TA‑23, der [Lernvergleich TA‑25](LEARNING_CONTRAST_RUN.md) sowie die [gemeinsame Kontrolle TA‑25b](../Results/TA25b/README.md) und die [ergänzten Verläufe TA‑25c](RULE_COMPLETION_RUN.md) |
-| `learning` | Zusätzlich zu `standard` alle festgelegten Vergleiche und Prognoseprüfungen in TA‑21 und TA‑22 einschließlich beider technischer Pilotgruppen |
-| `all` | Alle vorgenannten Prüfungen und die erneute Berechnung aller Fallkennzahlen aus 1.856 CSV-Exporten des Originals |
+| `pairs` | Zusätzlich zu `standard` die Vergleiche zu Prüfterminen aus TA‑05 und TA‑09, Auswertungen von TA‑11 bis TA‑18, TA‑20, TA‑23, der [Lernvergleich TA‑25](LEARNING_CONTRAST_RUN.md) sowie die [gemeinsame Kontrolle TA‑25b](../Results/TA25b/README.md), die [ergänzten Verläufe TA‑25c](RULE_COMPLETION_RUN.md) und die [Profilwahl mit ihren Einzelgrenzen](PROFILE_ASSIGNMENT.md) |
+| `learning` | Zusätzlich zu `standard` beide Auswertungsreihen der Wechselfilter TA‑10c für sieben Gruppen sowie alle festgelegten Vergleiche und Prognoseprüfungen in TA‑21 und TA‑22 einschließlich beider technischer Pilotgruppen |
+| `all` | Alle vorgenannten Prüfungen, die erneute Berechnung aller Fallkennzahlen aus 1.856 CSV-Exporten des Originals sowie der [Neuaufbau der App-Daten und Zeitfenster](../Results/Originals/README.md#vom-originalexport-bis-zur-app) aus den Profilarchiven |
 
 Der Lauf ohne Umfang wählt `standard`. Auswertungen, die selbst
 Dateien erzeugen, schreiben in temporäre Ordner. Der Prüfer

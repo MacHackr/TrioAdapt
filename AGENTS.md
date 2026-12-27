@@ -573,3 +573,17 @@ If access fails, preserve the commit locally and report the failure.
   checks. Validate each homogeneous comparison against its published
   14 differences. Require a complete transfer reference for that group.
   The test uses simulated counterfactuals and is not an app policy.
+
+## Check the archived reference against the app
+
+- The final audit runs `original_projections.py all`. This reconstructs the
+  seven original reference families for the native display into temporary
+  folders. Keep the paired daily cases with the spaced schedule. Do not
+  fall back to a live campaign cache when an archived trajectory, restored
+  review or model zone differs.
+- Compare all original pulse windows from TA-10c, fixed meal histories in
+  TA-06c and the scheduled and omitted appointments in TA-05. Regenerate
+  all TA-10c contrasts from both sides with `final_check.py --scope learning`
+  or as part of `--scope all` on a sealed snapshot. These are consistency
+  checks using the original measurement functions. Hardware behavior,
+  independent model validity and clinical performance remain unverified.

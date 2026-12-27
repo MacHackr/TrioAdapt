@@ -55,3 +55,35 @@ unabhängigen Versuchspersonen. Die Reihen enthalten weder Lernarme noch
 zusätzliche Prüfpläne aus [TA‑25c](../../Study/RULE_COMPLETION.md).
 Die kompakteren Daten der iPhone-Ansicht haben einen eigenen
 [Prüfweg](../../PHONE_REPLAY.md).
+
+## Vom Originalexport bis zur App
+
+Die [Prüfung der abgeleiteten Daten](../../Study/original_projections.py)
+entpackt die veröffentlichten Originalverläufe in ein eigenes
+temporäres Verzeichnis. Sie vergleicht die daraus erzeugten Bytes
+mit den hinterlegten Dateien. Die Befehle lesen ausschließlich
+vollständige Reihen. Die Kalenderprüfung zieht die passende
+tägliche Referenz automatisch hinzu.
+
+```bash
+python3 -B Research/Study/original_projections.py transfer
+python3 -B Research/Study/original_projections.py all
+```
+
+Für sieben Gruppen umfasst der vollständige Lauf folgende Daten.
+
+- 1.016 Sensorverläufe mit internem Faktor und Änderungszeitpunkten
+  sowie die zeitgleichen Modellzonen. Die 96 Paare von App-Paketen
+  müssen bytegenau reproduzierbar sein.
+- 288 erste Tage nach einer kurzen Störung aus [TA‑10c](../TA10/Reference/README.md).
+- 280 feste Originalverläufe nach zeitlichem Abstand zur Mahlzeit
+  aus [TA‑06c](../TA06/README.md).
+- 200 Prüfgelegenheiten aus 40 Vergleichen zwischen zwei und fünf
+  Terminen mit dem Original aus [TA‑05](../TA05/README.md).
+
+Die Prüfung nutzt dieselben Ableitungsfunktionen wie die Veröffentlichung
+mit einem frisch rekonstruierten Eingabebestand. Damit sind fehlende
+Arbeitsdateien, falsche Zuordnungen oder eine abweichende App-Datei
+prüfbar. Ein Fehler, der bereits in einer gemeinsamen Ableitungsfunktion
+liegt, kann dabei unentdeckt bleiben. Den ergänzenden Test des
+Swift-Codes beschreibt die [App-Gegenprobe](../../PHONE_REPLAY.md).

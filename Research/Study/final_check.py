@@ -102,6 +102,10 @@ def paired_reports():
 
 def learning_reports():
     """Use published prediction records. Exact raw decision searches need the separate study caches."""
+    for original in (False, True):
+        # The TA-10c programs verify the frozen response, momentary choices, hashes and loss tables.
+        extra = ["--trio"] if original else []
+        check("regime_contrasts", *MAIN, "stress", "settings", "model", *extra)
     for prefix, historical in (("pool", DIRECT[:2]), ("band", DIRECT)):
         check(prefix+"_runner", "pilot", "--verify")
         for plan in FORECASTS+historical:
@@ -124,6 +128,8 @@ def audit(section):
     check("clock_report", "all")
     # Recompare the previously recomputed app results. This check calls no Swift compiler or simulator.
     check("../Support/phone_replay", "check")
+    if section == "all":
+        check("original_projections", "all")
     if section in ("pairs", "all"):
         temporary_reports()
         paired_reports()
