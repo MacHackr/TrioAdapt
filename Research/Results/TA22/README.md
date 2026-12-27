@@ -168,3 +168,53 @@ den Lernanteil. Für diese neue Reizfolge gibt es keinen Trio-Arm.
 [Gemeinsame Fälle](Analysis/freshS-agreement.csv) ·
 [Feste Grenzen](Analysis/freshS-onlineBand-vs-staticBand.csv) ·
 [Erster Entwurf](Analysis/freshS-onlineBand-vs-adapt.csv)
+
+## Neue Reizfolgen für vier Hovorka-Profile
+
+**Bessere Vorhersagen reichen nicht aus.** Bei 901–904 mit
+den acht neuen Startwerten sinkt der mittlere Quantilverlust
+der lernenden Grenzen auf derselben Messfolge von 16,513 auf
+14,196. Bei 256 der 320 Verläufe ist er geringer. Davon
+verschlechtert sich in 165 gleichzeitig mindestens eine
+Glukosezeit in den beiden eigenen Regelkreisen. Vier verbinden
+einen geringeren Verlust mit weniger Änderungen und ohne
+schlechtere Glukosezeiten. Die vier Profile waren schon aus
+früheren Entwicklungsschritten bekannt.
+
+Bei 150 Minuten Horizont und kürzlich gemeldetem Ereignis
+liegen **21,89 %** der späteren Sensorwerte unter der
+gelernten Untergrenze und 13,77 % über der Obergrenze.
+Die festen Grenzen verfehlen die Ränder auf derselben Folge
+in 56,55 bzw. 20,47 %. Die nominellen 10 % pro Rand gelten
+nicht automatisch in kurzen, immer wieder unterbrochenen
+Abschnitten. Bei 60 Minuten ohne kürzliche Meldung sinkt
+der Verlust dagegen nicht (8,10 statt 7,33). In 8.747
+Schritten der lernenden Variante schließt schon die Reihenfolge
+der Grenzen die weitere Suche aus.
+
+Gegen **feste Abstände** erfüllt die lernende Variante 10/14
+Punktbedingungen. Sieben werden vom Intervall gestützt. Bei
+dauerhaftem Anstieg sinkt die Zielzeit um 0,566 bzw. 0,588
+Prozentpunkte bei festem bzw. täglich geprüftem Profil. Unter
+täglicher Prüfung 20 statt 19 Änderungen und 0,002 Punkte
+mehr Zeit unter 54. Beim Rückgang steigen die Zielzeiten um
+0,369 bzw. 0,195 Punkte, beide niedrigen Zeiten sinken und
+zwei Änderungen entfallen (45 statt 47). Nach dem eintägigen
+Rückgang sinkt bei täglicher Prüfung am Folgetag die Zielzeit
+um 0,206 Punkte und die Zeit unter 70 nimmt um 0,065 Punkte zu.
+
+Gegenüber dem **ersten Entwurf ohne Zusatzsuche** gelten nur
+**2/14** Punktbedingungen. Bei täglicher Prüfung geht in beiden
+Richtungen Zielzeit verloren (−0,902 bzw. −0,644 Punkte), die
+Zeit unter 70 steigt (+0,092 bzw. +0,269) und es kommt jeweils
+eine Änderung hinzu. Rettungen beim Rückgang 317 statt 295.
+Dieser Vergleich trennt die Folgen der zusätzlichen Suche
+von einem reinen Vergleich zweier Prognosegüten. Für diese
+neuen Reize wurde kein Trio-Arm geplant.
+
+[Messwerte](freshH-measurements.csv) · [Prüfung](freshH.json) ·
+[Kontexte](Analysis/freshH-forecast.csv) ·
+[Suche](Analysis/freshH-search.csv) ·
+[Gemeinsame Fälle](Analysis/freshH-agreement.csv) ·
+[Feste Grenzen](Analysis/freshH-onlineBand-vs-staticBand.csv) ·
+[Erster Entwurf](Analysis/freshH-onlineBand-vs-adapt.csv)

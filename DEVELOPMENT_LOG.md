@@ -5061,3 +5061,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die zwölf Fälle von 004 ergänzen die feste Vergleichsbasis der Varianten von Ausgangsprofil und Rettungsannahme. 24/96 geprüft. Zwischenstand `79239b123c6857dc6ce71dae6d7a09401684a4fc36577b74c76a2817767f077f`.
 - Die Zeitüberschreitung der ursprünglichen Ausführung bei 004/7101 stabil, `quest`, wurde mit demselben Programm und identischen Argumenten neu gerechnet. Nach der ersten Serie wird der komplette Satz nochmals durch das ursprüngliche Kampagnenprogramm geprüft. Kein Ausschluss.
+
+## 2026-12-27 13:33 · 403 · TA‑22 · Neue Reizfolgen für vier Hovorka-Profile
+
+- 320 vollständige Tripel, 1.474.560 nachgerechnete Entscheidungen und 2.905.922 abgeschlossene Vorhersagen. Wiederholte Auswertung bestätigt. Manifest `23ce20ad7c764585bd209dd56d95debe5d3c4630d32d9870f841bb74781aac36`.
+- Auf dem lernenden Verlauf sinkt der Verlust in 256 von 320 Fällen. Davon 165 mit mindestens einer schlechteren Glukosezeit gegenüber der festen Variante. Vier mit weniger Änderungen ohne schlechtere Glukosezeit. 10/14 gegenüber festem Abstand, nur 2/14 gegenüber dem ersten Entwurf. Keine Parameteränderung.
