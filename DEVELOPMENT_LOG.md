@@ -5636,3 +5636,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Schlussprüfung kontrolliert jetzt auch die sieben geplanten Gegenproben aus dem lokalen Ereignisstrom gegen die zugehörigen Sensor- und Modellpakete. Änderungen an den abgelegten Gegenproben während des Prüflaufs werden erkannt.
 - 15 gezielte Tests zur Ablaufreihenfolge und zu den Archiven bestanden. Der vollständige Lauf bleibt an beide fertigen Indizes und alle sieben tatsächlichen Neuberechnungen gebunden. Die Offlineprüfung startet selbst keinen Regler.
+
+## 2026-12-27 18:12 · 518 · Website · Datenherkunft und lokale Schriften
+
+- Letzten großen Arbeitsschritt begonnen. Die Projektseite soll ausschließlich abgeschlossene simulierte Vergleiche zeigen, mit getrennten Sensor- und Modellwerten und einer klaren Abgrenzung zur integrierten iPhone-App.
+- Unveränderte variable WOFF2-Dateien von DM Sans und Source Serif 4 lokal mit beiden OFL-Lizenzen aufgenommen. Gewichtsachsen und sämtliche deutschen Sonderzeichen im Font geprüft. Keine Laufzeitabhängigkeit von einem Schriftdienst.
+- App-Kontrolle aus der frischen Quellkopie bestätigt alle 27 Ansichtsdateien und beide erwarteten Negativdiagnosen. 60 Hilfstests bestanden.

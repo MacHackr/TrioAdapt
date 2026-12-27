@@ -541,3 +541,16 @@ If access fails, preserve the commit locally and report the failure.
   Do not replace the real shared model. Both deliberate bad reads in
   the temporary dashboard must be rejected. This is supplementary to
   the iOS SDK build and rendering checks in `apple.sh`.
+
+## Project website
+
+- Keep the German static site in `Website/` usable offline. Only serve
+  completed, verified experiments. Never treat a partial table or an
+  inferred glucose trajectory as a result. Derive displays from the
+  archived files and keep the original method, synthetic profiles,
+  both glucose signals, and changes versus review opportunities distinct.
+- Keep the iPhone app as the only integrated experimental system.
+  Website controls explore synthetic results only. Do not accept
+  personal glucose data or add a therapy, account, device or tracking API.
+  Preserve local font licenses and test keyboard, mobile, desktop,
+  reduced motion and the self-contained export before delivery.
