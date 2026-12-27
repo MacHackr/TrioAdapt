@@ -14,6 +14,10 @@ extension TrioAdapt.Replay {
         return policy == .spaced ? "TA‑05" : family.code
     }
 
+    var archiveRevision: String {
+        isStress ? "7c408bf463f7cc1ee4555cd7ea96012b1351b482" : family.revision
+    }
+
     var resourceName: String {
         let series = policy == .spaced ? "TA05" : family.rawValue
         return "\(series)-\(subject)-\(seed)"
@@ -41,7 +45,7 @@ extension TrioAdapt.Replay {
         guard procedure != .gaps else { throw Failure.invalidSample }
         let group = try JSONDecoder().decode(Pack.self, from: data)
         guard policy != .spaced || family == .validation, !isStress || policy == .fixed else { throw Failure.incomplete }
-        guard group.revision == family.revision, family.subjects.contains(subject), availableSeeds.contains(seed),
+        guard group.revision == archiveRevision, family.subjects.contains(subject), availableSeeds.contains(seed),
               group.subject == subject, group.seed == seed,
               Set(group.cases.keys) == archivedKeys
         else { throw Failure.incomplete }

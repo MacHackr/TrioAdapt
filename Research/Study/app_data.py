@@ -21,7 +21,7 @@ FAMILIES = {
     "coordination": ("TA07", "8042d9fb17a4b80fc10c981b3ceecfb6018e652d", BUILD / "coordination-reference"),
     "offset": ("TA11", "b1b3de15dc24db874079df4c22db8416c6995e63", BUILD / "offset-reference"),
     "primary": ("TA01", "40664087d1d816cb9a429cbafd20d9551df3af57", BUILD / "confirm"),
-    "stress": ("TA01", "40664087d1d816cb9a429cbafd20d9551df3af57", BUILD / "confirm"),
+    "stress": ("TA01", "7c408bf463f7cc1ee4555cd7ea96012b1351b482", BUILD / "sensitivity-reference/stress"),
     "transfer": ("TA03", "8972ad3096917365c084a48184013cb9dd38374e", BUILD / "transfer-reference"),
 }
 

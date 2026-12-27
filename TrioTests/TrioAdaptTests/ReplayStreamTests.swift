@@ -17,7 +17,7 @@ import Testing
         return try Data(contentsOf: url)
     }
 
-    @Test("The correct reference case is selected and cannot be substituted for another profile or seed")  func reference() throws {
+    @Test("The correct reference case is selected and cannot be substituted for another profile or seed") func reference() throws {
         let pack = try firstPack()
         let replay = TA.Replay(scenario: .down)
         let result = try replay.readPack(pack)
@@ -30,7 +30,7 @@ import Testing
         #expect(throws: TA.Replay.Failure.incomplete) { try TA.Replay(seed: 4102).readPack(pack) }
     }
 
-    @Test("Stress projections require all sixteen fixed tasks and the exact missing times")  func stress() throws {
+    @Test("Stress projections require all sixteen fixed tasks and the exact missing times") func stress() throws {
         let replay = TA.Replay(seed: 5101, scenario: .gap)
         #expect(replay.resourceName == "TA01-3-5101")
         #expect(replay.archivedKeys.count == 16)
@@ -48,6 +48,10 @@ import Testing
         items["gap-fixed"]?["cgm"] = glucose
         group["seed"] = 5101
         group["cases"] = items
+        let earlier = try JSONSerialization.data(withJSONObject: group)
+        #expect(throws: TA.Replay.Failure.incomplete) { try replay.readPack(earlier) }
+        #expect(replay.archiveRevision != TA.Replay().archiveRevision)
+        group["revision"] = replay.archiveRevision
         let data = try JSONSerialization.data(withJSONObject: group)
         let received = try replay.readPack(data)
         #expect(received?.summary.measured == 1440)
@@ -62,7 +66,7 @@ import Testing
         #expect(throws: TA.Replay.Failure.invalidSample) { try replay.readPack(shifted) }
     }
 
-    @Test("Comparison streams two new worlds before any archived control")  func ordered() async throws {
+    @Test("Comparison streams two new worlds before any archived control") func ordered() async throws {
         var seen: [TA.Arm] = []
         for try await update in TA.Replay().events() {
             if case let .result(arm, report, archived) = update {

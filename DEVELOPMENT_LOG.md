@@ -3313,3 +3313,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Domänen und strikter Beschränkung auf die zwei Entwicklungsserien.
   Die eigentliche Gegenrechnung erfolgt erst nach deren Abschluss.
   Datengruppen für die reservierte Untersuchung bleiben ungeöffnet.
+
+## 2026-12-27 06:46 · 238 · iPhone Getrennte Prüfung der Originalarchive bei Störungen
+
+- App und Generator verlangen bei Störungen die Revision
+  7c408bf463f7cc1ee4555cd7ea96012b1351b482. Ein falsch als
+  Störprofil ausgegebenes Paket der normalen Hauptserie
+  wird zurückgewiesen. Die Hauptserie behält ihre eigene
+  Revision. Der Störfall liest aus einem separaten Archiv.
+- Drei Swift-Tests der Anzeige und drei Python-Tests der
+  Erzeugung bestanden. Kein neuer iOS-Build. Noch keine
+  Störfallarchive veröffentlicht.
+- Eine Überschneidung zwischen der Bearbeitung von ReplayStream
+  und dem Paketbau aus dem Arbeitsverzeichnis führte zum
+  erwarteten Abbruch dieses Bauversuchs. Kein Versuchsergebnis
+  aus diesem Programm. Der überprüfbare Referenzbau erfolgt
+  separat mit vollständig aus Git extrahierten Paketquellen.
