@@ -5249,3 +5249,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Apple-Auswahl um alle 25 bereits vorhandenen Tests aus den drei ursprünglichen Kataloggruppen ergänzt. Sie prüfen unter anderem die gespeicherten Plugin-Kennungen, die von den Frameworks gelieferten Gerätebilder und die statischen Geräteeigenschaften. Quelltext der Tests unverändert.
 - Aktuell 80 ausgewählte Testgruppen mit 313 Testdeklarationen für einen künftigen Apple-Lauf. Die Hilfsprüfung verweigert eine fehlende oder doppelte Gruppe. 37 lokale Hilfstests bestanden. Die neue Auswahl erzeugt keine Bestätigung eines Apple-Laufs oder einer Funkverbindung.
+
+## 2026-12-27 15:23 · 438 · Bedingte Tests im Apple-Testhost korrekt zählen
+
+- Die zuletzt dokumentierte Mindestzahl von 313 enthielt eine nur unter SwiftPM verfügbare Methode aus SelectionTests. Für den Stand 437 sind auf dem iPhone 312 Deklarationen zu erwarten. Die Testauswahl selbst bleibt gleich.
+- Der Zähler wertet beide Paketbedingungen und verschachtelte Zweige aus. Offene, unbekannte oder widersprüchliche Bedingungen brechen die Auswertung ab. Fünf Prüfungen in test_apple_results bestanden einschließlich der Regression am echten Quelltext. Diese Prüfung bewertet die Auswahllogik und liefert keinen Apple-Buildnachweis.

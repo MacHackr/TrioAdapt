@@ -21,6 +21,32 @@ def package_archive(text):
     return True
 
 
+def native_source(text):
+    """Keep the native test host's branches. Reject unfamiliar Swift conditions."""
+    lines, stack = [], []
+    active = True
+    for line in text.splitlines():
+        directive = line.strip()
+        if not re.match(r"#(?:if|elseif|else|endif)\b", directive):
+            if active:
+                lines.append(line)
+            continue
+        if directive in ("#if SWIFT_PACKAGE", "#if !SWIFT_PACKAGE"):
+            stack.append((active, False))
+            active = active and directive == "#if !SWIFT_PACKAGE"
+        elif directive == "#else" and stack and not stack[-1][1]:
+            parent = stack[-1][0]
+            stack[-1] = parent, True
+            active = parent and not active
+        elif directive == "#endif" and stack:
+            active = stack.pop()[0]
+        else:
+            raise ValueError(f"Check conditional test selection for {directive}")
+    if stack:
+        raise ValueError("Missing #endif in test source")
+    return "\n".join(lines)
+
+
 def catalog_suites(text):
     """Include the original Swift catalog, linked framework artwork and static pump metadata."""
     suites = {}
@@ -47,6 +73,7 @@ def discover():
                 if folder != "TrioAdaptTests" or not path.stem.endswith("ArchiveTests"):
                     raise ValueError(f"Unexpected package-only suite {path.name}")
                 continue
+            text = native_source(text)
             if path.stem in suites or not re.fullmatch(r"[a-zA-Z0-9_]+Tests", path.stem):
                 raise ValueError(f"Duplicate or invalid suite {path.stem}")
             label = re.search(r'@Suite\s*\(\s*"([^"]+)"', text)
