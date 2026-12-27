@@ -1,0 +1,6 @@
+plan,stage,arm,against,profiles,cases,point,intervals,exact_intervals,different_intervals,leave_all,leave_min,leave_max,ordered_all,ordered_draws,sampled_all,sampled_draws
+validation,trio,adapt,trio,8,8,7,5,5,0,0,7,8,0,16777216,0,10000
+validation,trio,combined,trio,8,8,10,7,7,0,0,10,11,0,16777216,0,10000
+validation,trio,memory,trio,8,8,11,10,10,0,0,11,12,0,16777216,0,10000
+validation,trio,regime,trio,8,8,9,6,6,0,0,8,10,0,16777216,0,10000
+validation,trio,regimeMemory,trio,8,8,10,8,8,0,0,10,11,0,16777216,0,10000

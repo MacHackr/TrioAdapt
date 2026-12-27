@@ -5082,3 +5082,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 57.800 Teilverläufe über 200 mögliche Tagesprüfungen, 54 Fristgruppen, 324 Vergleiche und 240 Paare. Nachrechnung vollständig, keine Verletzung der erreichbaren Änderungen.
 - 15 Minuten Vorlauf 184 gegen 184 Termine, zehn Minuten 22 gegen 29. Dabei 18 gegen 19 Änderungen. Bei zehn Minuten ein gemeinsamer Einzelfall mit günstigeren Arbeits- und Sensorgrößen, keiner mit zusätzlicher Forderung an Plasma und Rettungen.
+
+## 2026-12-27 13:35 · 407 · TA‑19 · Keine Gewichtung auf 201 bis 208 spart Änderungen beim Anstieg
+
+- Die fünf betrachteten Verfahren sparen bei dauerhaftem Anstieg in keinem der acht Profile eine Änderung gegenüber Trio. Damit kann keine nichtnegative Gewichtung alle 14 Bedingungen erfüllen.
+- Alle 16.777.216 geordneten Ziehungen je Verfahren bestätigen dies, bei 70 einzelnen Intervallentscheidungen keine Abweichung gegenüber der Monte-Carlo-Rechnung. Einzelprofilentfernung und Verteilungen wiederholt geprüft.

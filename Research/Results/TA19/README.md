@@ -142,3 +142,34 @@ als nachträgliche Auswahlregel für eines der Verfahren.
 [Einzelprofile](coordination-trio-profiles.csv) ·
 [Kriterien](coordination-trio-conditions.csv) ·
 [Verteilung](coordination-trio-distributions.csv)
+
+## Profile 201–208 gegenüber Trio
+
+Für diese acht Profile lässt sich das Scheitern der gemeinsamen
+Vorgabe **ohne Simulation weiterer Stichproben** erklären.
+Bei dauerhaftem Anstieg spart kein Verfahren bei auch nur einem
+Profil eine Änderung gegenüber Trio. Beim ersten Entwurf ist es
+bei einem Profil eine Änderung mehr, bei den vier anderen
+Verfahren sind es jeweils genau gleich viele wie bei Trio.
+Keine nichtnegative Gewichtung dieser acht Profile kann daraus
+eine strikte Einsparung machen.
+
+| Verfahren | Punkte | Intervalle | Punkte bei Auslassen eines Profils |
+|---|---:|---:|---:|
+| Erster Entwurf | 7 | 5 | 7–8 |
+| Kombination | 10 | 7 | 10–11 |
+| Gedächtnis | 11 | 10 | 11–12 |
+| Wechselfilter | 9 | 6 | 8–10 |
+| Wechselfilter mit Gedächtnis | 10 | 8 | 10–11 |
+
+Die vollständige Rechnung mit allen 16.777.216 geordneten
+Ziehungen ergibt je Verfahren null Fälle mit allen 14
+Punktbedingungen. Bei den 70 einzelnen Intervallentscheidungen
+stimmen die exakte Verteilung und die 10.000 ursprünglichen
+Ziehungen überein. Das ist eine Aussage über die vorliegenden
+acht Profile und keine Ausschlussaussage über neue Profile.
+
+[Zusammenfassung](validation-trio-summary.csv) ·
+[Einzelprofile](validation-trio-profiles.csv) ·
+[Kriterien](validation-trio-conditions.csv) ·
+[Verteilung](validation-trio-distributions.csv)

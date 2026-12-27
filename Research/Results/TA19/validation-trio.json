@@ -1,0 +1,38 @@
+{
+  "comparisons": 5,
+  "conditions": 70,
+  "inputs": {
+    "Analysis/validation-combined-vs-trio.csv": "b9135a83099645836b99a38bc5c432c589520b74ae3e0489054827f8d37a3798",
+    "Analysis/validation-combined-vs-trio.json": "27937d428802146a33c8fc2d8df4922dadb0b813c11883d1d1d43d0bb125246d",
+    "Analysis/validation-memory-vs-trio.csv": "35877f9fbfeaa42f7093256fa641a7293f93b139dc7a0e3f67e48a1a84b388a2",
+    "Analysis/validation-memory-vs-trio.json": "73277698b9258e6ae11ac750040384300a356c6b7f445c2a06821f6fda0640c7",
+    "Analysis/validation-vs-trio.csv": "d526902c89ded610d3f8ff1d197a015472b3bb6e3f6a77d0e2148e93d081ef3b",
+    "Analysis/validation-vs-trio.json": "c5d9b88b32dd7f825cfae1db829c85148388182aa3cead5e05ba91a2bd81a226",
+    "TA04/validation-adapt-ablation.csv": "07c943589ac7ff686c09970b94fc8442eb7ab3f540f831360a94dfc0071a01f5",
+    "TA04/validation-reversible-calibrated-combined.csv": "616a46923840caa8d6e0703804d57ce6175bfb7f08bc3bfbff570448e0e602b8",
+    "TA04/validation-trio.csv": "b971d029fdb3d4de141d10e6d2ccf20d388cc016867babd89c8a56a1414e28ed",
+    "TA07/validation-combined-constant-current-memory.csv": "2c309ef45e175ba52c98f6acf224b5cf083320da62266c54dfe9356e720e4e39",
+    "TA10/Comparisons/validation-regime-vs-trio.csv": "c01e60327fe23efa069f46cb7f6bc6a6fc14cd71d17b9fc95a977449f0c40774",
+    "TA10/Comparisons/validation-regime-vs-trio.json": "e2ad680354a7f3e1a668aab8f93a0251026b21d5e744c85f9a49e49b4e1756fa",
+    "TA10/Comparisons/validation-regimeMemory-vs-trio.csv": "c6f48e8ebd69aedbf4a3e27b16a9b3f95242e2a029d448ca3353a04c007fd473",
+    "TA10/Comparisons/validation-regimeMemory-vs-trio.json": "14104eb90c2fd3bde8716489664b107e28b10b7c5c743d10a67582dff61a190f",
+    "TA10/Reference/validation.csv": "468ded5790003ac580b311286e13604533caebbe9b3afe0200a1d6a204feeae7"
+  },
+  "ordered": 16777216,
+  "outputs": {
+    "validation-trio-conditions.csv": "18c7bfcdd375cba8062d6b1a911533acc1702985b6df87245c4d4199e2c78d38",
+    "validation-trio-distributions.csv": "be579bcccd26781bdb00e01868646984738190f8f44af7c8b04a2937866b8663",
+    "validation-trio-profiles.csv": "ad7486cb69b16b4afee187f0ff9a3d5b7cb4769febeb622d6f6f8c346c294ac7",
+    "validation-trio-summary.csv": "c9a9495b384e5007e4cdd2b92b4584638dd52ab2df167c151e16c7ea61d07448"
+  },
+  "plan": "validation",
+  "programs": {
+    "PROFILE_WEIGHTS.md": "340143484cddec4ef2e82fe57e456ef9c992eaebd4f09c878ec698b3b7a76f2e",
+    "profile_audit.py": "fb7d1028d55325fd0719f69ada42c992ceedf8003b9a632a6027036febb5cef4",
+    "profile_records.py": "bee477b6a2c32f9c867eda8be90914ff0ec593897218f9a49d6bcb0598330004",
+    "profile_sensitivity.py": "8a4b8c1d36fc93fb77d046b757c8d5a0c50662f5825352a08cb8d0b5a3a5b93d",
+    "profile_space.py": "c7ef7d60a103b3dba1bf5a3a0088dbfa84d85332b1a98a02d9c5e5ab50a2add7"
+  },
+  "stage": "trio",
+  "unique": 6435
+}
