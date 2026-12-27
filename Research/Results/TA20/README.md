@@ -104,3 +104,35 @@ oder ohne ersten Termin beginnen.
 [201–208](validation-own-pairs.csv) ·
 [301–308](coordination-own-pairs.csv) ·
 [401–404](offset-own-pairs.csv)
+
+## Wenn das tägliche Trio die Zielwerte liefert
+
+### 003–010 · Erster Entwurf
+
+**Die unbekannte Dauer ist hier nicht das entscheidende
+Hindernis.** Beim Anstieg erreichen nur neun von 32 Paaren
+die drei Sensorziele von Trio in beiden Welten. Beim Abfall
+sind es acht. Das gilt auch bei freier Wahl aller 1.024
+Kombinationen und Kenntnis sämtlicher zukünftiger Werte.
+Bei den übrigen Paaren scheitert mindestens eine der beiden
+Welten schon für sich. Das prüft ein engeres Ziel als der
+Vergleich der Gruppenmittel in TA‑01.
+
+| Bedingungen | Beide Welten erreichbar · Anstieg / Abfall | Beide zusätzlich mit weniger Änderungen · Anstieg / Abfall |
+|---|---:|---:|
+| CGM über sechs Tage | 9 / 8 | 1 / 3 |
+| Zusätzlich Modellplasma und Rettungen | 7 / 4 | 1 / 1 |
+| Zusätzlich jeder Tag am CGM | 2 / 2 | 0 / 0 |
+
+Jede Zahl hat den Nenner 32. Bei 28 Paaren je Richtung ändert
+Trio in mindestens einer Welt schon nichts. Die gleiche erste
+Wahl verhindert keine der erreichbaren Verbesserungen. Bei
+diesen Paaren lassen sich sogar die individuellen Minima mit
+einem je Paar gemeinsamen Kalender erreichen. Welcher Kalender
+das ist, ist erst im Nachhinein bekannt.
+
+Diese Schranke gilt für die Terminwahl des ersten Entwurfs
+gegenüber den jeweiligen **täglichen** Glukoseergebnissen
+von Trio. Sie sagt nichts über andere mögliche Regelungen aus.
+[Einzelpaare](primary-trio-pairs.csv) ·
+[Alle Regler](primary-trio-groups.csv)

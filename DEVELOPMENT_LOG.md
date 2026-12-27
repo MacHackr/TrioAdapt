@@ -4624,3 +4624,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Gegenbeispiele sind getrennt dokumentiert. Kein Einsatz von
   Vorwissen am Regler. Der Vergleich mit den täglichen
   Originalergebnissen wird gruppenweise ergänzt.
+
+## 2026-12-27 10:52 · 333 · TA‑20 · Tagesergebnis von Trio als gemeinsames Ziel
+
+- Die Tageszähler aus den vollständigen 320 Originalverläufen
+  der Hauptgruppe sind mit 384 Paaren der sechs prädiktiven
+  Verfahren verbunden. Alle Ergebnisse erneut berechnet und
+  bytegenau bestätigt. Je Welt ein eigenes Glukoseziel.
+- Beim ersten Entwurf in beiden Welten erreichbare Sensorziele
+  bei 9/32 Anstiegen und 8/32 Abfällen. Davon 1 und 3 auch mit
+  beidseits weniger Änderungen. Die gleiche erste Entscheidung
+  kostet in dieser Gruppe keine erreichbare Lösung. Die übrigen
+  Paare verfehlen mindestens ein Ziel schon bei freier Terminwahl.
+  Für die anderen Modellgruppen bleibt die Prüfung offen.
