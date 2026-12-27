@@ -157,3 +157,28 @@ sein, bleibt beim Abfall kein erreichbarer Fall. Beim Anstieg
 sind dann fünf unerreichbar, in zwei überschneiden sich die
 Grenzen und einer braucht gleich viele Änderungen. Kein
 hier rückblickend ermittelter Plan wird dem Regler mitgegeben.
+
+## Wie viele Änderungen sind für die Kombination auf 201–208 nötig?
+
+Bei der Kombination bleiben gegenüber den **eigenen** täglichen
+Sechstagesergebnissen beim Anstieg beide Änderungen erforderlich.
+Beim Abfall reichen rückblickend sechs von sieben. Nach einem
+kurzen Abfall reichen drei von fünf, wenn alle sechs Tage
+zusammen zählen. Fordert man dieselben Sensorbedingungen
+für jeden einzelnen Tag, sind wieder alle fünf nötig.
+
+Gegenüber den drei gemeinsamen Sensoranteilen des **täglich
+geprüften Trio** ergibt sich kein sicherer Vorteil bei der
+Mindestzahl. Beim dauerhaften Anstieg erreichen fünf von acht
+Fällen das Ziel mit genauso vielen Änderungen, drei verfehlen
+es bei allen 32 Terminplänen. Beim dauerhaften Abfall sind es
+zwei mit gleichem Minimum, einer mit sich überschneidenden
+Schranken und fünf unerreichbare Ziele. In der tagesweisen
+Betrachtung sind fünf bzw. sieben Ziele unerreichbar. Die
+tatsächlich ausgeführten sieben statt neun Änderungen beim
+Abfall genügen daher nicht als Beleg für einen geringeren
+Bedarf an manueller Nachjustierung.
+
+[Gruppen](Comparisons/validation-groups.csv) ·
+[Fälle](Comparisons/validation-cases.csv) ·
+[Nachweis](Comparisons/validation.json)

@@ -1,0 +1,22 @@
+{
+  "comparisons": 1560,
+  "controls_sha256": "10112333075f3d80151e103888c3b13c8bf329c7298be4e54cf2ec931f33b570",
+  "groups": 195,
+  "inputs": {
+    "NECESSITY.md": "c52aafaab4ca4ac4d412867836ecd9ad11729256a1efccbdb1f476512328bc1d",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "necessity.py": "cec9cfb763ca1d8c5718e9afc876f03d55ea52c4b0344fa60a3eb21619157b99",
+    "schedule_analysis.py": "ca4c96da0e2b5add9133e21b3d33dd2d7874d5d26c0ba7f1b4a25717ec74c0b2",
+    "schedule_bounds.py": "59982d24d1f816e90b133294003723751a8849c73f1ad6d1cebe5813d56f5866",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4",
+    "validation.json": "0853c98abebbb98db05fc678d51520d64c0c92921bb6aa227ee149a4e9dca024"
+  },
+  "outputs": {
+    "validation-cases.csv": "a30e1305137d5dde71fa79931fb464c11528bff56912104650babfb229cc47bf",
+    "validation-groups.csv": "fb369f37114bebcea55e9306b524289e017519fd394b9644a4a8a9a5ccc5f9bc"
+  },
+  "plan": "validation",
+  "scope": "main"
+}

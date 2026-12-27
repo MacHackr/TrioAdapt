@@ -5014,3 +5014,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Unveränderte 80 Referenzläufe gepaart mit beiden Filtern. 9/14 bzw. 10/14 Punktbedingungen. Nach 48 Stunden jeweils acht statt fünf Faktorreaktionen bei dauerhaften Änderungen und keine Fehlreaktion bei konstantem Bedarf.
 - Eintägiger Rückgang mit festem Profil kostet am Folgetag 5,64 bzw. 6,21 Prozentpunkte Zielzeit. Mittlere begrenzte Rückkehrdauer auf 29,83 bzw. 33,08 statt 10,81 Stunden verlängert. Sieben Dateien sowie der frühere Bestand anhand beider Manifeste bestätigt.
+
+## 2026-12-27 13:21 · 394 · TA‑12 · Grenzen der Einsparung durch die Kombination bei 201 bis 208
+
+- Die eigene Sechstagesvorgabe erfordert beim Anstieg die beiden täglichen Änderungen und beim Rückgang mindestens sechs der sieben. Nach kurzfristigem Abfall drei von fünf für die Gesamtzeit, aber alle fünf bei tagesweiser Bedingung.
+- Gemeinsames tägliches Trio-Ziel unter allen 32 angebotenen Terminplänen in drei von acht Anstiegen und fünf von acht Rückgängen über sechs Tage unerreichbar. Kein Fall mit gesichert geringerem Minimum in diesen beiden Gruppen. Alle drei Ausgaben unabhängig wiederholt.
