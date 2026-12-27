@@ -483,6 +483,7 @@ verschwindet, sobald sich ein Parameter oder der Vergleich ändert.
 | Ein Tag mit weniger Bedarf | 303 / 9201 | Nach Ende des Pulses besteht der Wechselfilter ein erstes Fenster nach 12 h 15 min. Später überschreitet der Abstand die Grenze erneut. |
 | Beide Richtungen im selben Modell | 006 / 4104 | Der erste Entwurf erfüllt die sechs Glukosebedingungen und spart Änderungen gegen den Entwurf ohne Lernen in beiden Richtungen. Bei Abfall verliert er am zweiten Tag 45 Minuten im Zielbereich. |
 | Zwei Grenzen für Tiefs | 208 / 9101 | Bei Abfall ändert die Kombination das Profil zwei statt drei Mal gegenüber dem ersten Entwurf. Die Zeit unter 70 mg/dl sinkt von 665 auf 380 Minuten, die Zeit unter 54 mg/dl steigt von 15 auf 30 Minuten. |
+| Sensor und Modellplasma | 202 / 9101 | Bei Abfall mit täglicher Prüfung hat die Kombination eine Profiländerung statt zwei bei Trio. Die Sensorzeit unter 70 mg/dl sinkt um 25 Minuten. Die Zeit des berechneten Modellplasmas unter derselben Grenze steigt um 130 Minuten. |
 | Gedächtnis für Mahlzeiten | 305 / 9201 | Bei Abfall mit festem Profil sinkt die Zahl der Modellrettungen von 26 auf 10 gegenüber der Kombination. |
 | Fehlende Mahlzeitenmeldung | 003 / 5101 | Konstanter Bedarf, fehlende Meldung. Der erste Entwurf erfüllt die Bedingung für eine fälschliche Faktorverschiebung. |
 | Zwei verschiedene Startprofile | 403 / 9301 | Der geschätzte spätere Wechsel beträgt am Ende rund +34 % bei gleichbleibendem Bedarf. Der ausgegebene Faktor erfüllt hier trotzdem nicht die gesonderte Bedingung für eine Fehlverschiebung. |
@@ -493,8 +494,42 @@ Richtungen. Die beiden Zeitmessungen unterscheiden sich auch vom
 Vergleich mit dem historischen Faktor vor Beginn. Die UI berechnet
 die Kennzahlen aus dem Replay. Sie liest keine vorformulierten
 Ergebniswerte aus der Tabelle. Die Auswahl und die angegebenen
-Beobachtungen werden in `GuidedReplayTests` geprüft. Es sind
+Beobachtungen werden in `GuidedReplayTests` und `PlasmaReplayTests` geprüft. Es sind
 keine Einstellungen für eine Person oder für eine Pumpe.
+
+### Zeitlich versetzte niedrige Werte im Einzelfall
+
+1. Im **Prüfstand** unter **Einzelfall** über **Beispiel auswählen**
+   den Eintrag **Sensor und Modellplasma** öffnen und das Paar
+   berechnen. Unter dem Diagramm **Niedrige Werte · 6 Tage** öffnen.
+2. **Unter 70** wählen. Im Beispiel liegen 215 Sensorminuten der
+   Kombination unterhalb dieser Grenze. Davon sind 165 Minuten
+   gleichzeitig im Modellplasma niedrig. Weitere 110 Minuten ist
+   nur das Modellplasma niedrig. Bei Trio stehen 240 Sensorminuten
+   145 Modellminuten gegenüber, davon 115 gemeinsam.
+3. Die Pfeile führen zu vorigen und folgenden Abschnitten der
+   jeweiligen Sensorkurve, auch über die Tagesgrenze hinweg. Die
+   mittlere Taste wählt den längsten Abschnitt. **Tiefster Wert**
+   setzt den gemeinsamen Zeitzeiger auf den ersten Tiefpunkt
+   dieses Abschnitts. Ein Wert entspricht fünf Minuten. Die Dauer
+   zählt auch einzelne Werte. Ein Abschnitt ab 15 Minuten erfordert
+   mindestens drei aufeinanderfolgende Messungen. Ausfälle trennen
+   Abschnitte, ein neuer Tag allein trennt sie nicht.
+4. **Nächste einseitige Tiefphase** zeigt den Beginn des nächsten
+   abweichenden Abschnitts und beginnt am Ende wieder von vorn.
+   Modellwerte in Sensorlücken haben eine eigene Kategorie.
+   **Unter 54** wiederholt die Auswertung für die strengere Grenze.
+   Beide Grenzen gelten strikt. Die Balken zeigen die Aufteilung
+   der Zeit mit mindestens einer Unterschreitung, keine Prozentzahl
+   aller sechs Tage.
+
+Die Simulation kennt den Zustand des Stoffwechselmodells am
+Taktanfang. Er ist in einer echten Messung unbekannt. Die App
+vergleicht nach Abschluss nur dessen Bereich mit dem Sensor.
+Fehlt die zugehörige Ergänzung des Referenzarchivs, weist die App
+darauf hin. Eine falsche Zuordnung verwirft den Archivvergleich.
+Das Gerätelabor und der Regler erhalten keinen Zugriff auf diese
+Auswertung. [Projektion und Gegenprüfung](Study/EXPOSURE.md).
 
 ## Zwei Modellfamilien und fünf Profilgruppen im selben Tab
 

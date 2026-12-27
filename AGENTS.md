@@ -400,6 +400,12 @@ If access fails, preserve the commit locally and report the failure.
   separate from the within-step minimum. Run the read-only `all`
   audit after all seven plans, plus `all --raw` on a full cache.
   A model state must never enter a controller or a hardware adapter.
+- The app may inspect the supplementary zones only after the
+  simulation. Bind every pack by name, revision, full key set and
+  per-case trace digest. Missing model information is not zero.
+  Run the Swift release archive check in `Research/Study/EXPOSURE.md`
+  with all 96 pairs before final reporting. Keep the two thresholds
+  strict and use the scenario clock when navigating across days.
 
 ## App callback path
 

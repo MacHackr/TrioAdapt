@@ -6,6 +6,7 @@ extension TrioAdapt {
         case temporary
         case simultaneous
         case thresholds
+        case observation
         case meals
         case confounding
         case baseline
@@ -22,6 +23,8 @@ extension TrioAdapt {
                 return Replay(subject: 6, seed: 4104, scenario: .up, policy: .standard)
             case .thresholds:
                 return Replay(subject: 208, seed: 9101, scenario: .down, policy: .standard, method: .combined)
+            case .observation:
+                return Replay(subject: 202, seed: 9101, scenario: .down, policy: .standard, method: .combined)
             case .meals:
                 choice = Replay(subject: 305, seed: 9201, scenario: .down)
                 choice.procedure = .memory
@@ -36,7 +39,8 @@ extension TrioAdapt {
 
         var comparator: Arm {
             switch self {
-            case .clocks: return .trio
+            case .clocks,
+                 .observation: return .trio
             case .meals,
                  .temporary: return .combined
             case .confounding,
@@ -52,6 +56,7 @@ extension TrioAdapt {
             case .temporary: return "Ein Tag mit weniger Bedarf"
             case .simultaneous: return "Beide Richtungen im selben Modell"
             case .thresholds: return "Zwei Grenzen für Tiefs"
+            case .observation: return "Sensor und Modellplasma"
             case .meals: return "Gedächtnis für Mahlzeiten"
             case .confounding: return "Fehlende Mahlzeitenmeldung"
             case .baseline: return "Zwei verschiedene Startprofile"
@@ -68,6 +73,8 @@ extension TrioAdapt {
                 return "Was bleibt vom Vorteil über sechs Tage an einzelnen Tagen übrig? Prüfe unter dem Diagramm beide Richtungen gegen den Entwurf ohne Lernen."
             case .thresholds:
                 return "Vergleiche die Zahl der Profiländerungen und die Minuten unter 70 und unter 54 mg/dl. Zeigen alle drei Größen in dieselbe Richtung?"
+            case .observation:
+                return "Öffne unter der Kurve „Niedrige Werte · 6 Tage“. Vergleiche die Minuten unter 70 von Sensor und Modellplasma. Stimmen die Richtungen überein? Wie viele längere Abschnitte gibt es?"
             case .meals:
                 return "Warum steht bei der Erkennung zweimal „Grenze“? Vergleiche die Zeiten unter 70 und 54 mg/dl sowie die Zahl der simulierten Rettungen."
             case .confounding:

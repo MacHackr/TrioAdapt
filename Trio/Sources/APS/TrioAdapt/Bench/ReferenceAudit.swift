@@ -12,6 +12,8 @@ extension TrioAdapt {
         private(set) var differentRange = 0
         private(set) var differentLow = 0
         private(set) var differentVeryLow = 0
+        let comparedModel: Bool
+        private(set) var changedModel = 0
         let changedBaseline: Bool
         let editDifference: Int
         let archived: Readout.Summary
@@ -25,6 +27,7 @@ extension TrioAdapt {
             archived = earlier.summary
             local = current.summary
             changedBaseline = earlier.preFactor != current.preFactor
+            comparedModel = earlier.modelZones != nil && current.modelZones != nil
             let dates = Set(earlier.edits).symmetricDifference(current.edits)
             editDifference = dates.count
             for i in earlier.cgm.indices {
@@ -32,7 +35,9 @@ extension TrioAdapt {
                 let y = current.cgm[i]
                 let factor = earlier.factors[i] != current.factors[i]
                 if factor { changedFactors += 1 }
-                guard x != y || factor || dates.contains(i) else { continue }
+                let differentZone = comparedModel && earlier.modelZones?.points[i] != current.modelZones?.points[i]
+                if differentZone { changedModel += 1 }
+                guard x != y || factor || differentZone || dates.contains(i) else { continue }
                 if firstStep == nil { firstStep = i }
                 guard x != y else { continue }
                 guard let x, let y else {

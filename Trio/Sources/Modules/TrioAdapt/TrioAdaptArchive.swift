@@ -23,10 +23,16 @@ struct AdaptReferenceAudit: View {
                 }
                 .font(.subheadline)
             }
-            Text("Verglichen werden die sichtbaren Daten von zwei Trio-Berechnungen. Interne Zustände können abweichen.")
-                .foregroundStyle(.secondary)
-                .font(.footnote)
-                .fixedSize(horizontal: false, vertical: true)
+            Text(
+                report.comparedModel
+                    ?
+                    "Geprüft sind auch die vier Modellplasma-Bereiche je Takt. Genaue Modellwerte können innerhalb dieser Bereiche abweichen."
+                    :
+                    "Die Modellplasma-Bereiche konnten nicht verglichen werden. Die Prüfung umfasst nur die gemeinsamen Anzeigedaten."
+            )
+            .foregroundStyle(.secondary)
+            .font(.footnote)
+            .fixedSize(horizontal: false, vertical: true)
         }
         .accessibilityIdentifier("trioadapt.archiveCheck")
     }
@@ -59,6 +65,9 @@ struct AdaptReferenceDifferences: View {
             row("Unter 70 mg/dl", "\(report.differentLow)")
             row("Unter 54 mg/dl", "\(report.differentVeryLow)")
             Divider()
+            if report.comparedModel {
+                row("Abweichender Modellplasma-Bereich", "\(report.changedModel)")
+            }
             row("Abweichende Faktorwerte", "\(report.changedFactors)")
             row("Profiländerung nur in einem Lauf", "\(report.editDifference)")
             row("Modellrettungen · iPhone / Archiv", "\(report.local.rescues) / \(report.archived.rescues)")

@@ -159,6 +159,17 @@ kontrolliert Gruppen, Stimuli und die in der App hinterlegten
 eine Teilmenge dieser Versuche. Die Studie enthält zusätzliche
 Belastungstests und Auswertungsvarianten.
 
+### Weniger niedrige Minuten und trotzdem mehr Tiefphasen
+
+Das [Beispiel 202 / 9101](BENCH.md#zeitlich-versetzte-niedrige-werte-im-einzelfall)
+zeigt die Unterschiede direkt in der App. Die Kombination kommt
+im Sensor auf 25 Minuten weniger unter 70 mg/dl als Trio und
+auf sieben statt vier Abschnitte ab 15 Minuten. Im simulierten
+Modellplasma steigt die niedrige Zeit um 130 Minuten. Der
+[Vergleich nach Zeit und Häufigkeit](Results/Exposure/README.md)
+beschreibt die komplette Gruppe. Die
+[Messregeln](Study/EXPOSURE.md) trennen Lücken und Überschneidungen.
+
 ## Den Code entlang eines Falls lesen
 
 1. [Virtuelle Reize](../Trio/Sources/APS/TrioAdapt/Scenario.swift),

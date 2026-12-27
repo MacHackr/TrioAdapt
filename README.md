@@ -60,6 +60,7 @@ reicht als Erfolgsmaß nicht aus.
 | Die Modellannahmen bewerten | [Virtueller Stoffwechsel](Research/Model/README.md) · [Referenzprüfung](Research/README.md) |
 | Den Reglervergleich reproduzieren | [Studienwerkzeuge](Research/Study/README.md) · [Auswahl des Reglers](Research/Results/Search/README.md) |
 | Die Evidenz prüfen | [Gepaarte Auswertung](Research/Results/Analysis/README.md) · [Einzelfälle](Research/Results/TA01/README.md) · [Pilot](Research/Results/Pilot/README.md) |
+| Niedrige Werte nachvollziehen | [Sensor und Modellplasma](Research/Results/Exposure/README.md) · [Zeitpunkte in der App](Research/BENCH.md#zeitlich-versetzte-niedrige-werte-im-einzelfall) |
 | Weiterentwickeln | [Arbeitsregeln](AGENTS.md) · [Entwicklungslog](DEVELOPMENT_LOG.md) |
 
 ## Was läuft wo?

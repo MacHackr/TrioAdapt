@@ -26,7 +26,8 @@ extension TrioAdapt.Replay {
     func reference() throws -> TrioAdapt.Readout? {
         guard procedure != .gaps, policy != .spaced || family == .validation else { return nil }
         guard let url = Bundle.main.url(forResource: resourceName, withExtension: "json") else { return nil }
-        return try readPack(Data(contentsOf: url))
+        let companion = Bundle.main.url(forResource: resourceName + "-zones", withExtension: "json")
+        return try readPack(Data(contentsOf: url), plasma: companion.map { try Data(contentsOf: $0) })
     }
 
     var archivedKeys: Set<String> {
@@ -41,9 +42,16 @@ extension TrioAdapt.Replay {
         })
     }
 
-    func readPack(_ data: Data) throws -> TrioAdapt.Readout? {
+    func readPack(_ data: Data, plasma: Data? = nil) throws -> TrioAdapt.Readout? {
         let cases = try validatedPack(data)
-        return cases["\(scenario.rawValue)-\(policy.rawValue)"]
+        let key = "\(scenario.rawValue)-\(policy.rawValue)"
+        guard var result = cases[key] else { return nil }
+        if let plasma {
+            let supplements = try TrioAdapt.PlasmaZones.unpack(plasma, binding: data, trial: self)
+            guard let zones = supplements[key] else { throw Failure.incomplete }
+            result.modelZones = zones
+        }
+        return result
     }
 
     /// Validate every member once before using a pack for a complete paired group.

@@ -5156,3 +5156,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden Versuchsfolgen 6101 und 6102 von Profil 008 abgeschlossen. 48/64 Verläufe in zusammenhängenden Profilblöcken gesichert. Prüfsumme `b1bb385d3657b01b83744f07623a0b1992af64a5821137ca41c3557a1201a4a7`.
 - Die vier direkten Überprüfungen stimmen vor und nach der Messwertprüfung über alle 1.363.162 Bytes überein. Auswertung erst nach Profil 010.
+
+## 2026-12-27 14:28 · 421 · iPhone · Niedrige Abschnitte und Zeitversatz im bestehenden Verlauf
+
+- Im Einzelfall neue Navigation zu vorigen und folgenden Abschnitten unter 70 oder 54, längster Folge und erstem Minimum. Zeitzeiger und Tag ändern sich gemeinsam. Separater Vergleich von Sensor und Modellbereichen mit sechs Kategorien, einschließlich Sensorlücken. Das Beispiel 202/9101 öffnet die Kombination mit derselben Trio-Referenz.
+- Die archivierten Ergänzungen sind an jede Fallkennung und den Verlaufshash im Sensorpaket gebunden. Ohne passende Ergänzung kein Modellwert. Lokal nur die Einordnung des abgeschlossenen Versuchs, kein Zugriff durch den Regler oder eine Geräteverbindung.
+- Die erste Typprüfung fand vier fehlende innere Fehlerbehandlungen in Prüfmakros. Zwei entsprechende Fundstellen der Apple-Tests ebenfalls behoben. Danach 185 gemeinsame Swift-Quelldateien und 76 portable Testdateien mit App-Bedingungen typgeprüft. 20 gezielte Tests in sechs Gruppen bestanden, inklusive 215/240 Sensor- und 275/145 Modellminuten im Beispiel. Der Release-Abgleich läuft separat. Die beiden neuen SwiftUI-Tests bleiben bis zum Apple-Lauf offen.

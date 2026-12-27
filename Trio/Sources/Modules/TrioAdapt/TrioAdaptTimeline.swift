@@ -72,6 +72,14 @@ struct AdaptTimeline: View {
                 Divider()
                 dayReport(primary, name: primaryTitle, color: AdaptPalette.adaptive)
                 if let comparison { dayReport(comparison, name: otherName, color: AdaptPalette.reference) }
+                Divider()
+                AdaptLowSpans(
+                    primary: primary, comparison: comparison, primaryTitle: primaryTitle,
+                    otherName: otherName, index: index, startMinute: startMinute
+                ) { position in
+                    selectedDay = position.dayIndex
+                    cursor = position.minute
+                }
             }
             if scenario.isTemporary, selectedDay <= 1 {
                 Text(pulseNote).font(.footnote).foregroundStyle(.secondary)

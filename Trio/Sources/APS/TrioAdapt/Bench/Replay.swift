@@ -206,6 +206,9 @@ extension TrioAdapt {
         let rescueCount: Int
         private(set) var appointments: ReviewSchedule?
         private(set) var history: RegimeHistory?
+        /// Populated only after a completed simulation or validated supplementary projection.
+        /// Not decoded from the primary display pack.
+        var modelZones: PlasmaZones?
 
         /// A phone reference file can supply display data only. Synthetic appointments are local and ephemeral.
         enum CodingKeys: String, CodingKey {
@@ -238,6 +241,7 @@ extension TrioAdapt {
             let observed = samples.dropFirst(warmup)
             preFactor = (prior[day / 2 - 1] + prior[day / 2]) / 2
             cgm = observed.map(\.sensor)
+            modelZones = try PlasmaZones(values: observed.map(\.plasma))
             factors = observed.map(\.decision.factor)
             edits = observed.compactMap { $0.review == .up || $0.review == .down ? $0.step - warmup : nil }
             rescueCount = observed.filter { $0.rescue > 0 }.count

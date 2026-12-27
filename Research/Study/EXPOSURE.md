@@ -145,3 +145,18 @@ Prüfung ohne Rohcache bestätigt Dateizusammenhang, Bereiche,
 Beobachtungszeiten und Überlappungen anhand der veröffentlichten
 Zeitreihen. Erst mit `--raw` wird jeder einzelne Wechsel nochmals
 direkt aus den ungerundeten Modellwerten bestimmt.
+
+### Prüfung derselben Anzeige im Swift-Modul
+
+```sh
+TRIOADAPT_COMPLETE_LOWS=1 Research/swift.sh test -c release --filter LowArchiveTests
+```
+
+Der strenge Lauf verlangt alle 1.016 erwarteten Sensorverläufe
+und 96 Paare von Projektdateien. Er vergleicht Häufigkeiten,
+die längste Dauer unter 70, beide niedrigen Zeiten, die Zeit im
+Modellzielbereich und die sechs getrennten Kategorien für beide
+Grenzen mit den extern berechneten Werten. Ohne die Variable
+können vollständige Einzelgruppen vorab geprüft werden. Der
+[Weg zum Einzelfall](../BENCH.md#zeitlich-versetzte-niedrige-werte-im-einzelfall)
+verwendet exakt denselben Code für die Anzeige.
