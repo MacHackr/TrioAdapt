@@ -75,3 +75,27 @@ unabhängig aufsummierten Abständen in den Sechsstundenblöcken.
 Die vollständige Nachrechnung einzelner Fenster und der
 inhaltliche Vergleich der bytegleichen Vorgeschichte benötigen
 weiterhin die oben beschriebenen Rohdateien.
+
+## Zusammenfassungen
+
+`paired_tables.py` beschreibt jedes Verfahren separat. Die
+Zeitangaben bleiben in Fünf-Minuten-Schritten, auch bei
+Mittelwerten. Die Spalten `by24`, `by48` usw. zählen Ereignisse
+bis zur jeweiligen Stunde. Die Zeitpunkte für die erste
+Abweichung tragen die Einheit im Namen, z. B. `by15min` für
+alle Fälle mit einer ersten Abweichung binnen 15 Minuten.
+Die Medianwerte beziehen sich nur auf beobachtete Ereignisse.
+Die begrenzten Mittelwerte beziehen alle Fälle ein.
+`responses_and_return` zählt beide Ereignisse im selben Fall.
+
+In den Tabellen mit absoluten Werten und Zeitblöcken sind
+`tir`, `tbr70` und `tbr54` Prozentanteile. `rescues` ist die
+Anzahl simulierter Rettungen **über alle Fälle**. Die
+Distanzspalten verwenden mg/dl. `difference` bezeichnet den
+Mittelwert aus gestörter minus ungestörter Welt.
+Bei Eingriffen bedeuten `delta` tägliche minus feste Regel,
+`next_down_3` z. B. als nächste Änderung eine Absenkung nach
+drei Tagen. Die Zeilen für geänderte, unveränderte und nach
+Richtung aufgeteilte Fälle enthalten nebeneinander die gesamte
+Zahl `pairs` und die jeweilige Untergruppe `cases`. In leeren
+Untergruppen werden keine Ergebniswerte berechnet.

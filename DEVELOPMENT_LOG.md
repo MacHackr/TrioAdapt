@@ -2964,3 +2964,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die übrigen vier prädiktiven Serien werden getrennt
   nachgerechnet. Danach Auswertung für jedes Verfahren und
   jede Startbedingung. Keine erneute Auswahl.
+
+## 2026-12-27 05:40 · 213 · TA-13 Zeitfenster und 1.920 Kurven der Hauptgruppe
+
+- Die Hauptgruppe umfasst sechs Verfahren, acht virtuelle
+  Profile und vier Reizfolgen. Alle 192 Zehnergruppen anhand
+  der ursprünglichen Kurven und der archivierten Zähler geprüft.
+  In 768 von 768 passenden Paaren unterscheidet sich die erste
+  Sensormessung frühestens fünf, spätestens 85 Minuten nach
+  Pulsende. Dieselbe Entscheidung zu Pulsende bestätigt.
+- Die Darstellung trennt Zeitfenster, Erstabweichung,
+  Faktoränderung und Rückkehr. Geänderte Teilgruppen werden mit
+  ihren eigenen Nennern beschrieben. Vier zusätzliche Tests
+  bestanden. Die drei Hovorka-Gruppen laufen getrennt weiter.
