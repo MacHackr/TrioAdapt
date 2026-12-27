@@ -4797,3 +4797,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Schwelle ist beim Anstieg für Trio auf 306 und beim Abfall für die Mahlzeitenregel auf 305 nicht erreichbar. In jeweils sieben Paaren sind beide Seiten offen. Alle vier zusätzlichen Treffer beim Anstieg und beide beim Abfall am ersten Tag liegen dort.
 - 256 Einzelbelege und 64 Gruppenvergleiche geprüft. Ursprüngliche Nenner sowie Grenzen unverändert.
+
+## 2026-12-27 11:32 · 353 · TA‑17 · Wie stark reagiert der gesamte virtuelle Regelkreis auf 301–308
+
+- 40 vollständige Kurven und 192 gepaarte Tage mit der Roh- und Archivprüfung verifiziert. Bei Anstieg erreichen beide Regler achtmal die Schwelle der virtuellen Tagesmenge, der zeitgleiche Faktor 8 bzw. 2 Mal. Beim Abfall für die Tagesmenge 8 gegenüber 4.
+- In beiden Richtungen keine dauerhafte CGM-Annäherung am ersten Tag. Die zeitgleichen Vergleiche bleiben von der ursprünglichen Vortagsmessung getrennt.

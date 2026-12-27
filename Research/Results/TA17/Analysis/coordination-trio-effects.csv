@@ -1,0 +1,17 @@
+cohort,arm,control,scenario,n,profiles,phase,initial_factor,initial_amount,factor,amount,cgm,unresolved,relapse,by1,by2,by3
+coordination,combined,trio,up,8,8,change,75.0,0.0,75.0,0.0,0.0,-12.5,-25.0,25.0,25.0,25.0
+coordination,combined,trio,down,8,8,change,62.5,25.0,62.5,25.0,0.0,12.5,-12.5,12.5,25.0,25.0
+coordination,combined,trio,pulseUp,8,8,return,75.0,0.0,0.0,0.0,50.0,0.0,0.0,0.0,0.0,0.0
+coordination,combined,trio,pulseDown,8,8,return,62.5,25.0,0.0,0.0,25.0,0.0,0.0,0.0,0.0,0.0
+coordination,memory,trio,up,8,8,change,75.0,0.0,75.0,0.0,0.0,-12.5,-25.0,25.0,25.0,25.0
+coordination,memory,trio,down,8,8,change,62.5,50.0,62.5,50.0,0.0,-25.0,-37.5,50.0,50.0,50.0
+coordination,memory,trio,pulseUp,8,8,return,75.0,0.0,0.0,0.0,50.0,0.0,0.0,0.0,0.0,0.0
+coordination,memory,trio,pulseDown,8,8,return,62.5,50.0,0.0,0.0,25.0,0.0,0.0,0.0,0.0,0.0
+coordination,regime,trio,up,8,8,change,12.5,0.0,12.5,0.0,0.0,-12.5,-25.0,25.0,25.0,25.0
+coordination,regime,trio,down,8,8,change,50.0,25.0,50.0,25.0,0.0,0.0,-25.0,25.0,37.5,37.5
+coordination,regime,trio,pulseUp,8,8,return,12.5,0.0,-12.5,0.0,12.5,0.0,0.0,0.0,0.0,0.0
+coordination,regime,trio,pulseDown,8,8,return,50.0,25.0,-25.0,0.0,-25.0,0.0,0.0,0.0,0.0,0.0
+coordination,regimeMemory,trio,up,8,8,change,25.0,0.0,25.0,0.0,0.0,-12.5,-25.0,25.0,25.0,25.0
+coordination,regimeMemory,trio,down,8,8,change,50.0,50.0,50.0,50.0,0.0,-25.0,-50.0,62.5,62.5,62.5
+coordination,regimeMemory,trio,pulseUp,8,8,return,25.0,0.0,-12.5,0.0,25.0,0.0,0.0,0.0,0.0,0.0
+coordination,regimeMemory,trio,pulseDown,8,8,return,50.0,50.0,-37.5,0.0,-25.0,0.0,0.0,0.0,0.0,0.0

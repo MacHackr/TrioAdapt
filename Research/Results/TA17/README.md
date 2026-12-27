@@ -166,3 +166,31 @@ Vortagswert bleibt bestehen. Sie beantwortet eine andere Frage.
 [Zeitgleiche Paarmessungen](Measurements/primary-trio.csv) ·
 [Zusammenfassung](Analysis/primary-trio-summary.csv) ·
 [Beitragszerlegung](Analysis/primary-trio-contributions.csv)
+
+## Gruppe 301–308 · Gleiche Tagesreaktion trotz unterschiedlicher Signale
+
+Beim dauerhaften Anstieg erreichen am ersten Tag beide Systeme
+in **allen acht Fällen** die Schwelle für die virtuelle Tagesmenge.
+Das interne Signal gegenüber dem jeweils eigenen zeitgleichen
+stabilen Modell erreicht bei Trio in nur zwei Fällen die Schwelle.
+Die sechs anderen Fälle zeigen, wie stark die Aussage zur
+Anpassungsgeschwindigkeit von der Wahl der Messgröße abhängt.
+
+| Erste 24 Stunden · je acht | Faktor | Tagesmenge | Beides | CGM-Abstand | Mittlere Tagesdifferenz |
+|---|---:|---:|---:|---:|---:|
+| Anstieg · Trio | 2 | 8 | 2 | 0 | +19,41 % |
+| Anstieg · Gedächtnis | 8 | 8 | 8 | 0 | +21,75 % |
+| Abfall · Trio | 3 | 4 | 2 | 0 | −15,68 % |
+| Abfall · Gedächtnis | 8 | 8 | 8 | 0 | −20,40 % |
+
+Nach Ende des eintägigen Anstiegs beträgt die mittlere Abweichung
+der virtuellen Tagesmenge am zweiten Tag 0,00 % beim Gedächtnis
+und +0,06 % bei Trio, nach eintägigem Abfall −0,30 % und +1,56 %.
+Diese relativen Größen aus dem Modell erlauben keine Ableitung
+einer realen Dosis. Hier dient der zeitgleiche stabile Zwilling
+als Bezug. Die [Vortagsmetrik](../TA16/README.md) kann deshalb
+zu anderen Trefferzahlen führen.
+
+[Paarmessungen](Measurements/coordination-trio.csv) ·
+[Zusammenfassung](Analysis/coordination-trio-summary.csv) ·
+[Beiträge](Analysis/coordination-trio-contributions.csv)
