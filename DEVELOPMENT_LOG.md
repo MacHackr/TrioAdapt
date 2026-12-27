@@ -1269,3 +1269,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Prüfbinärdatei `43b7b4edab54638258419bf88db4950cf2048ba50a46fceb49209d102523bdfb`
   separat gebaut. Die 30 Kontrollen aus `PREFIX.md` laufen. Noch
   keine Freigabe zur Verwendung in Ergebnisreihen.
+
+## 2026-12-27 00:27 · 94 · Unabhängige Kontrolle aller Referenzknoten
+
+- `prefix.py` rekonstruiert für jeden Zeitschritt die vollständige
+  Historienklasse aus Vorgänger, Beobachtung, Profil, Quittung und
+  laufender temporärer Rate. Prüft auch Gleichheit der Ausgaben, Reize
+  beider Regeln und Aufrufzahlen. Die Variante mit 10 vollständigen
+  Einzelkontrollen gehört zu `prefix_controls.py`.
+- 88 Python-Tests bestanden. Zusätzliche Vorprüfung an 20 bereits
+  vorhandenen Einzelverläufen für 003/4101 und 201/9101 legt je
+  8.624 unterschiedliche Baumschritte von 23.040 möglichen nahe.
+  Das ist eine Erwartung aus den Einzelläufen. Die Prüfung aller 30
+  Kontrollen gegen die neue Binärdatei steht noch aus.
