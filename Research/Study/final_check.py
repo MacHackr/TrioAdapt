@@ -76,7 +76,7 @@ def temporary_reports():
 
 
 def paired_reports():
-    """Use the archived summaries, trajectories and branch certificates of TA-11 through TA-20."""
+    """Use the archived summaries, trajectories and branch certificates of TA-11 through TA-20 and TA-23."""
     check("offset_analysis")
     check("offset_analysis", "--trio")
     check("schedule_analysis", *COHORTS)
@@ -90,6 +90,8 @@ def paired_reports():
     check("factor_verify", *COHORTS, "stress", "--trio")
     for target in ("own", "trio"):
         check("first_review_report", *COHORTS, "--target", target)
+    check("review_checks", "all")
+    check("review_sensitivity", "all")
 
 
 def learning_reports():

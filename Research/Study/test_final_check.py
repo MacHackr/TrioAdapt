@@ -69,6 +69,8 @@ class FinalArchiveTests(TestCase):
             commands = [c.args for c in launch.call_args_list]
             self.assertFalse(any(flag in cmd for flag in ("--write", "--raw", "--seal") for cmd in commands))
             self.assertIn(("actuation_verify", "primary", "--stage", "dynamic"), commands)
+            self.assertIn(("review_checks", "all"), commands)
+            self.assertIn(("review_sensitivity", "all"), commands)
             self.assertIn(("band_analysis", "stress", "--trio"), commands)
             self.assertNotIn(("pool_analysis", "stress", "--trio"), commands)
             self.assertNotIn(("band_analysis", "freshS", "--trio"), commands)

@@ -128,7 +128,7 @@ python3 -B Research/Study/final_check.py --scope all
 |---|---|
 | `quick` | Strenger Archivbestand, Referenzen, niedrige Abschnitte und Zeitüberschneidungen |
 | `standard` | Zusätzlich alle gepaarten Berichte aus `Results/Analysis` und die Profilgewichtung |
-| `pairs` | Zusätzlich zu `standard` die Vergleiche zu Prüfterminen aus TA‑05 und TA‑09, Auswertungen von TA‑11 bis TA‑18 und TA‑20 |
+| `pairs` | Zusätzlich zu `standard` die Vergleiche zu Prüfterminen aus TA‑05 und TA‑09, Auswertungen von TA‑11 bis TA‑18, TA‑20 und TA‑23 |
 | `learning` | Zusätzlich zu `standard` alle festgelegten Vergleiche und Prognoseprüfungen in TA‑21 und TA‑22 einschließlich beider technischer Pilotgruppen |
 | `all` | Alle vorgenannten Prüfungen gemeinsam |
 

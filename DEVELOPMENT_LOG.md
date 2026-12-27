@@ -5211,3 +5211,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 3.240 Varianten geprüft und im Folgelauf bestätigt. Weniger Änderungen in beiden Richtungen bei 72/81 Regeln, darunter alle acht Einzelverschiebungen. Bei neun Kombinationen erlaubt die obere Grenze einen Gleichstand im Rückgang.
 - Bei eintägigem Rückgang nur 18/81 garantierte Einsparungen. Unbekannte Glukose nach einer anderen Handlung bleibt von den bekannten Einsparungen getrennt.
+
+## 2026-12-27 14:45 · 431 · TA‑23 · Abschlussprüfung und Einordnung der Unsicherheit
+
+- Die Tagesregel-Kontrollen und alle sieben Vergleiche gehören bei vollständigem Archiv zu den Prüfungen `pairs` und `all`. Ergänzter Test für die aufgerufenen Programme. Keine nachträgliche Veröffentlichung im Prüflauf.
+- 28 gezielte Tests bestanden. Im Einstieg die Empfindlichkeit gegenüber der Tagesregel von der Unsicherheit über die untersuchten Profile getrennt. Auch ein robuster Unterschied innerhalb der festen Hauptgruppe ist keine verallgemeinerbare Einsparung.

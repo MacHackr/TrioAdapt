@@ -35,6 +35,13 @@ oder sank. Für die eingesparten Änderungen schließen beide
 95%-Modellintervalle Gleichstand ein. Eine Entlastung realer Nutzer
 lässt sich daraus nicht ableiten.
 
+Eine [Zusatzanalyse mit 81 leicht veränderten Tagesregeln](Research/Results/TA23/README.md)
+prüft eine andere Unsicherheit. Bei denselben acht Profilen bleibt
+innerhalb jeder dieser Regeln mindestens eine Änderung pro dauerhafter
+Richtung eingespart. Beim eintägigen Anstieg bleibt mindestens eine
+zusätzliche Änderung. Für unbekannte weitere Glukoseverläufe nach einer
+abweichenden Entscheidung werden keine Zielzeiten geschätzt.
+
 **Weniger Änderungen bedeuten nicht automatisch weniger Prüfungen.**
 Bei derselben [rechnerischen Vorprüfung](Research/Results/TA18/README.md)
 auf beiden Seiten bleiben über alle fünf Szenarien mit 15 Minuten
