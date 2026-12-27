@@ -6150,3 +6150,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Im Verlaufsvergleich für beide Familien bei festem Profil die drei Varianten von TA‑28 eingebunden. Für 144 Fälle lassen sich Sensor und Modell, der Folgetag oder alle fünf Tage ab Ende der Störung sowie Einzelfall und Gruppe betrachten. Der diagnostische Zweig ist deutlich als rückblickend gekennzeichnet.
 - 864 Zeilen und 216 Gruppenvergleiche vor der Darstellung abgeglichen. In einer getrennten Auswertung der Roh-CSV stimmen alle 5.760 erneut gezählten Größen der Lern- und Eingriffszweige. 580 Studientests und 52 Webtests bestanden. Seitenfassung und Einzeldatei in 16 Breiten mit Tastatur, Touch- und vier automatisierten Barriereprüfungen erfolgreich. HTML `7cd9f06d9e5d19a346e9da23bbc1a9df7b947c20662aa865db05178a7056dd55`.
+
+## 2026-12-27 23:25 · 613 · TA‑01 · Belastungen mit der Originalentscheidung für Profil 009
+
+- Die beiden Startwerte 5101 und 5102 mit ihren jeweils 16 Belastungen sind vollständig. Die Rechenläufe verwenden 27.848 und 27.911 getrennte Originalentscheidungen. Die Prüfung der 16 direkten Kontrollverläufe umfasst 5.534.572 Bytes.
+- 224 von 256 Belastungsfällen in der Referenztabelle, SHA‑256 `4cef28f6f2a8f9c9c093694e54b30248ee2f21d6368a993369baaf9f28ed908d`. Beide neuen iPhone-Dateien aus den Originalverläufen erstellt und alle 14 Belastungspakete geprüft. Das letzte Profil bleibt für die gemeinsame Auswertung abzuwarten.
