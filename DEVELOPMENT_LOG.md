@@ -5733,3 +5733,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die auswählbare Tabelle zeigt 21 Vergleiche, je zehn Situationen und zwei Glukosequellen. Die Zeilenauswahl erklärt die Verfahren und nennt Kriterien, simulierte Rettungen, Intervalle und Quelldatei. Alle sieben gezeigten Verfahren sparen in der Hauptgruppe bei beiden dauerhaften Wechseln Änderungen ein. Beim Rückgang fehlen bei allen sieben Zielminuten, zugleich sinken beide Tiefanteile, bei fester und täglicher Profilpflege.
 - Das Muster ist beschreibend und war für die späteren Verfahren teilweise bekannt. 14 Website-Datentests bestehen. Einschließlich der erweiterten Tabelle besteht die Browserprüfung mit 16 Breiten, Tastatur, Berührung und automatischer Barrierefreiheitsprüfung. Einen Überstand des Vorlaufreglers bei 768 Pixeln korrigiert.
+
+## 2026-12-27 19:02 · 537 · TA26 · Frage nach den Unterschieden zwischen Profilen
+
+- Die sieben Lernverfahren verlieren bei sinkendem Bedarf in der Hauptgruppe im Mittel Zielzeit. Eine Mischung mit gleichen Gewichten je Profil kann deshalb den erwarteten Verlust nicht auflösen. Offen ist, ob der Unterschied je nach Profil anders ausfällt.
+- Vor der Zuordnungsrechnung die 8⁸ vollständigen Profilwahlen je Gruppe, die getrennten Verschärfungen sowie vier feste Kontrollen mit zurückgehaltenen Startwerten festgehalten. Rückblickende Zusatzanalyse, keine Änderung am Regler und keine Umdeutung der Hauptstudie.

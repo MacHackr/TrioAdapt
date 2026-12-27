@@ -554,3 +554,14 @@ If access fails, preserve the commit locally and report the failure.
   personal glucose data or add a therapy, account, device or tracking API.
   Preserve local font licenses and test keyboard, mobile, desktop,
   reduced motion and the self-contained export before delivery.
+
+## TA-26 · Can a profile-specific choice avoid the shared trade-off?
+
+- Use `Research/Study/PROFILE_ASSIGNMENT.md` before computing choices.
+  This exploratory question arose after the shared primary result was
+  known. Freeze one existing method per profile across starts, scenarios,
+  policies and time. Never splice trajectories or mix cohorts.
+- Count all assignments separately from the four fixed held-out-start
+  checks. Validate each homogeneous comparison against its published
+  14 differences. Require a complete transfer reference for that group.
+  The test uses simulated counterfactuals and is not an app policy.
