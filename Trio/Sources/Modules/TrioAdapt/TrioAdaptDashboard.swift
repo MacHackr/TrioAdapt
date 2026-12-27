@@ -53,6 +53,9 @@ struct TrioAdaptDashboard: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { resumeComparison() }
         .onDisappear { model.stop() }
+        .onChange(of: comparator) { _, value in
+            if let current = model.jointArm, current != value { model.stop() }
+        }
         .onChange(of: selection) { old, choice in
             comparator = choice.continuing(comparator, from: old)
             model.prepare(choice)
@@ -135,6 +138,10 @@ struct TrioAdaptDashboard: View {
             AdaptPairedView(model: model, comparator: comparator)
                 .id("\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.procedure.rawValue)")
         }
+        if !selection.jointScenarios(with: comparator).isEmpty {
+            AdaptJointView(model: model, comparator: comparator)
+                .id(comparator)
+        }
     }
 
     private var noticeComparison: String {
@@ -165,7 +172,7 @@ struct TrioAdaptDashboard: View {
             if let audit = model.audit {
                 AdaptReferenceAudit(report: audit, startMinute: model.choice.startMinute)
             }
-            if model.measuring {
+            if model.measuring || model.jointArm != nil {
                 Text("Die Gegenprobe wird gerade berechnet.").font(.footnote).foregroundStyle(.secondary)
             } else if model.working == .trio {
                 ProgressView(value: model.progress) {

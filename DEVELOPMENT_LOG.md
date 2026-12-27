@@ -3557,3 +3557,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   d1a7e3385e8360f5a8edab36c26babba1f46b91277e98b8a334b745da99e804c.
 - Beide dynamischen Vergleichsoptionen laufen weiter getrennt.
   Keine Auswertung der Teilgruppe und keine Vermischung mit Autosens.
+
+## 2026-12-27 07:34 · 257 · TA‑15 Gegenprobe in beiden Richtungen im iPhone-Tab
+
+- Bei geeigneten Paaren acht Welten auf ausdrückliche Auswahl
+  rechnen. Je Regler zwei Richtungen, jeweils festes oder täglich
+  geprüftes Profil. Die vier Originalprojektionen kommen entweder
+  alle aus dem iPhone-Archiv oder alle aus lokaler Berechnung.
+- Die Anzeige prüft die sechs Glukosezeiten und die Zahl der
+  tatsächlich geänderten Profileinstellungen pro Richtung. Auch
+  Einzeltage und Fälle ohne Einsparmöglichkeit bleiben sichtbar.
+  Sie ersetzt keine Plasmaauswertung.
+- Sieben portable Swift-Tests bestanden. Profile 006 und 208
+  reproduzieren die Zahlen von TA‑15. Ein Auswahlwechsel verwirft
+  einen laufenden Auftrag. SwiftUI-Syntax und Grenze über 958 Dateien
+  geprüft. Renderprüfung hinzugefügt, Apple-Ausführung offen.

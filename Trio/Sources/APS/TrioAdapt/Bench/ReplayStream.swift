@@ -23,7 +23,7 @@ extension TrioAdapt.Replay {
         return "\(series)-\(subject)-\(seed)"
     }
 
-    private func reference() throws -> TrioAdapt.Readout? {
+    func reference() throws -> TrioAdapt.Readout? {
         guard procedure != .gaps, policy != .spaced || family == .validation else { return nil }
         guard let url = Bundle.main.url(forResource: resourceName, withExtension: "json") else { return nil }
         return try readPack(Data(contentsOf: url))

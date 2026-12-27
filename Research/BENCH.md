@@ -398,6 +398,42 @@ im Zielbereich am Folgetag und insgesamt 265 Minuten über sechs Tage.
 Das ist ein Test des Vorzeichens und beider Zeiträume, kein Resultat
 für die aus den späteren Trainingsdaten erlernte Regel.
 
+### TA‑15 · Beide Richtungen beim gleichen Fall prüfen
+
+Im **Modellvergleich** bei Anstieg, Abfall oder einem der
+24-Stunden-Pulse **Beide Richtungen prüfen** wählen. Die Karte
+erscheint nur bei den für diesen Vergleich untersuchten Reglerpaaren
+mit der festen oder täglichen Prüfregel. Die Dauer der Störung,
+das virtuelle Modell und der Startwert bleiben gleich.
+
+- Die App berechnet acht eigene Verläufe oder verwendet vier lokale
+  Verläufe mit den vier gespeicherten Originaldarstellungen. Wurde
+  der aktuell sichtbare Trio-Vergleich lokal neu berechnet, kommen
+  auch alle vier weiteren Trio-Kurven vom iPhone. Die beiden Quellen
+  werden im selben Vergleich nicht gemischt. Der lokale Originalarm
+  kann mehrere Minuten je Verlauf benötigen.
+- Jede Richtung benötigt jeweils `fest` und `täglich geprüft` für
+  beide Regler. Bis zur ersten Änderung müssen Messreihe und Faktoren
+  beider Prüfregeln im selben Regler übereinstimmen. Fehlen Messwerte
+  oder bricht der Versuch ab, wird kein Teilergebnis angezeigt.
+- Das Ziel verlangt in jeder Richtung sechs nicht verschlechterte
+  Glukosezeiten und mindestens eine tatsächliche Profiländerung
+  weniger. Das Umschalten zwischen Anstieg und Abfall ändert die
+  Darstellung, niemals den simulierten Versuch. Abweichende
+  Einzeltage bleiben sichtbar. Die zusätzlichen Plasma- und
+  Rettungsbedingungen aus TA‑15 gehören zur Serienauswertung.
+
+Zur Kontrolle im ersten Entwurf Profil 006, Startwert 4104,
+dauerhafter Abfall und **Ohne Lernen** wählen. In diesem technischen
+Vergleich sind die Gesamtbedingungen in beiden Richtungen erfüllt.
+Trotzdem verliert der Regler beim Abfall am zweiten Tag Zielzeit.
+Ein anderes Beispiel ist **Kombination**, Hovorka II, Profil 208,
+Startwert 9101 gegen **Erster Entwurf**. Beim Abfall gewinnt die
+Kombination unter beiden Prüfregeln Zielzeit. Die zusätzliche Zeit
+unter 54 mg/dl verletzt dennoch das Ziel. Das sind Vergleiche
+zwischen den eigenen Reglern. Die Zahlen sind in
+[TA‑15](Results/TA15/README.md) nachprüfbar.
+
 ## Was ohne Apple-SDK prüfbar ist
 
 ```bash

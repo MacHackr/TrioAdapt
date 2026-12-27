@@ -7,6 +7,27 @@ import UIKit
 /// In-process SwiftUI rendering of the actual comparison views. No UI automation,
 /// paired hardware, app screenshots or settings taken from a user.
 @MainActor @Suite("TrioAdapt · iPhone presentation", .serialized) struct BenchRenderingTests {
+    @Test("The eight-world comparison uses the same archived reference for each direction") func joint() throws {
+        let selection = TrioAdapt.Replay(scenario: .pulseDown)
+        let result = try selection.joint(with: .trio, archived: true)
+        #expect(result.archived && result.other == .trio)
+        #expect(result.rise.scenario == .pulseUp && result.fall.scenario == .pulseDown)
+        for width in [320, 393, 430] {
+            let view = AdaptCard {
+                AdaptJointDetail(report: result, name: "Trio 1.1.0", startsUp: width == 393)
+            }
+            .environment(\.dynamicTypeSize, width == 320 ? .accessibility2 : .large)
+            .environment(\.colorScheme, width == 393 ? .light : .dark)
+            .padding(.horizontal, 16)
+            .frame(width: CGFloat(width))
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            let image = try #require(renderer.uiImage)
+            #expect(image.size.width == CGFloat(width))
+            #expect(image.size.height > 300)
+        }
+    }
+
     @Test("The isolated pilot demonstrates a six-day cost despite one fewer change") func deferredReview() throws {
         typealias TA = TrioAdapt
         var trial = TA.Trial(subject: TA.VirtualAdult.all[0], seed: 10992, scenario: .up, policy: .standard)

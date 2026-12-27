@@ -20,6 +20,9 @@ import Observation
     private(set) var paired: [TrioAdapt.Arm: TrioAdapt.PairedGlucose] = [:]
     private(set) var measuring = false
     private(set) var pairedMessage: String?
+    private(set) var jointResults: [TrioAdapt.Arm: TrioAdapt.JointOutcome] = [:]
+    private(set) var jointArm: TrioAdapt.Arm?
+    private(set) var jointFailure: TrioAdapt.Arm?
     @ObservationIgnored private var work: Task<Void, Never>?
     @ObservationIgnored private var generation = 0
 
@@ -45,6 +48,8 @@ import Observation
         controls.removeAll()
         paired.removeAll()
         pairedMessage = nil
+        jointResults.removeAll()
+        jointFailure = nil
         prepared = false
         launch(referenceOnly: false)
     }
@@ -108,6 +113,49 @@ import Observation
         }
     }
 
+    /// TA-15. Rebuild all eight worlds after an explicit request; the ordinary comparison stays visible.
+    func compareDirections(with other: TrioAdapt.Arm) {
+        guard prepared, working == nil, !choice.jointScenarios(with: other).isEmpty,
+              result(other) != nil else { return }
+        let current = generation
+        let request = choice
+        let archived = other == .trio && fromArchive
+        jointResults.removeValue(forKey: other)
+        jointFailure = nil
+        jointArm = other
+        working = other
+        progress = 0
+        work = Task { [weak self] in
+            do {
+                var complete: TrioAdapt.JointOutcome?
+                for try await event in request.jointEvents(with: other, archived: archived) {
+                    guard let self, !Task.isCancelled, self.generation == current else { return }
+                    switch event {
+                    case let .progress(step):
+                        self.progress = Double(step) / Double(TrioAdapt.JointOutcome.work)
+                    case let .result(result):
+                        guard complete == nil, result.other == other, result.archived == archived else {
+                            throw TrioAdapt.Replay.Failure.invalidSample
+                        }
+                        complete = result
+                    }
+                }
+                guard let self, !Task.isCancelled, self.generation == current else { return }
+                guard let complete else { throw TrioAdapt.Replay.Failure.incomplete }
+                self.jointResults[other] = complete
+            } catch is CancellationError {
+                return
+            } catch {
+                guard let self, !Task.isCancelled, self.generation == current else { return }
+                self.jointFailure = other
+            }
+            guard let self, !Task.isCancelled, self.generation == current else { return }
+            self.jointArm = nil
+            self.working = nil
+            self.work = nil
+        }
+    }
+
     func stop() {
         generation += 1
         work?.cancel()
@@ -115,6 +163,7 @@ import Observation
         progress = 0
         working = nil
         measuring = false
+        jointArm = nil
     }
 
     private func launch(referenceOnly: Bool) {
@@ -158,6 +207,8 @@ import Observation
             case .daily: daily = readout
             case .trio:
                 paired.removeValue(forKey: .trio)
+                jointResults.removeValue(forKey: .trio)
+                if jointFailure == .trio { jointFailure = nil }
                 display.receive(readout, archived: archived)
             default: controls[arm] = readout
             }
