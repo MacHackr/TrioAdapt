@@ -249,3 +249,26 @@ Diese relativen Größen beschreiben die Simulation.
 [Messungen](Measurements/offset-trio.csv) ·
 [Vergleiche](Analysis/offset-trio-summary.csv) ·
 [Beiträge](Analysis/offset-trio-contributions.csv)
+
+## Zweites Modell · Gleiche Reaktion der Tagesmenge trotz unterschiedlicher Faktoren
+
+Je 16 feste Verläufe. Entscheidend ist hier der Unterschied gegenüber dem
+ungestörten Zwilling im selben Zeitraum. Der Bezugspunkt für den Faktor
+weicht deshalb vom Wert vor der Störung in [TA‑16](../TA16/README.md) ab.
+
+| Erste 24 Stunden | Faktor reagiert | Tagesmenge reagiert | Nur Tagesmenge |
+|---|---:|---:|---:|
+| Anstieg · erster Entwurf | 16 | 16 | 0 |
+| Anstieg · Trio | 10 | 16 | 6 |
+| Rückgang · erster Entwurf | 16 | 13 | 0 |
+| Rückgang · Trio | 5 | 10 | 7 |
+
+Beim Anstieg wächst die simulierte Tagesmenge im Mittel um 20,98 %
+bzw. 20,26 %. Beide Regler erreichen die 12,5-Prozent-Schwelle in
+allen 16 Fällen. Bei Rückgang liegt der Mittelwert bei −16,05 %
+und −14,49 %. Hier trennen die Verfahren elf Faktortreffer, aber
+nur drei Reaktionen der Tagesmenge. Keine Aussage über Geräteabgaben.
+
+[Messungen](Measurements/transfer-trio.csv) ·
+[Vergleiche](Analysis/transfer-trio-summary.csv) ·
+[Beiträge](Analysis/transfer-trio-contributions.csv)

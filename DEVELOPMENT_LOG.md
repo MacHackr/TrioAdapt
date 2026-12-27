@@ -5996,3 +5996,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die 80 festen Kontrollverläufe gegen die erreichbaren Faktorgrenzen geprüft. Je Richtung bleiben 13 der 16 Vorgeschichten für den eingeschränkten Vergleich.
 - Bis Stunde 24 zeigt sich mit der Einschränkung ein Unterschied von drei bzw. sechs Treffern zugunsten des ersten Entwurfs. Am Ende sind es null bzw. zwei.
+
+## 2026-12-27 22:20 · 583 · Zweites Modell · Gleiche Reaktion der Tagesmenge trotz unterschiedlicher Faktoren
+
+- Aus 80 Referenzkurven 384 gepaarte Tage mit der jeweils ungestörten Vergleichssimulation geprüft. Bei Anstieg reagiert die virtuelle Tagesmenge beider Regler in allen 16 Fällen innerhalb der ersten 24 Stunden.
+- Beim Original reagiert in sechs Fällen bei Anstieg und sieben bei Rückgang die Tagesmenge ohne gleichzeitigen Faktortreffer. Der Zwillingsvergleich hat einen anderen Bezug als die Faktorgrenze aus TA‑16.

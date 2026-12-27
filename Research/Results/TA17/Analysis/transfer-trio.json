@@ -1,0 +1,61 @@
+{
+  "arms": [
+    "trio"
+  ],
+  "inputs": {
+    "ACTUATION.md": "639278b26dbddb891a2e0ea3e7f5e81d775e7601e8ea6c7e4ef554feaa3d2d47",
+    "actuation_analysis.py": "261a22b2b272bda8484b359968b843d53708a3368435af56f75d1941804d5ef6",
+    "actuation_measure.py": "372f61bb336c1caf05943574117a754fd134aa66904b0b4fc794b656afab75e3",
+    "actuation_tables.py": "1ca2eaaf28711660a9c583fa96fd69b532225eec0e18338942a048da08fb8a45",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_tables.py": "f5a55a3c9c6e31d7e1cc221c60398ed2b0c11d43e1690ce44b929f456e5f3f26",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "1620aac9452c10b3f05590ca9cca477b1ba32c9d7c3fa03a9cab55c614c745a9",
+    "trio": "79292be79c7d2fe024bf56b32c927ae76520dfe1dac2ad91095a4ba9d8d3c553"
+  },
+  "outputs": {
+    "transfer-trio-contributions.csv": "a528722934a3c56a5a9d82303c8ce2e6cbbc452a36838f3225423744ee319b34",
+    "transfer-trio-daily.csv": "feeadeff37a15d93708ba5619c9ca839f14d9c7a20ef26b496cbe9e1fd1f179a",
+    "transfer-trio-effects.csv": "518463e1adecf32403db87fd93a933e5ee994c8f0669b2dc03bcfe87196a6551",
+    "transfer-trio-profiles.csv": "a2ae174007ff18363cb21decca4ab05ccb6be0242289f18ed305062e0347a886",
+    "transfer-trio-summary.csv": "b097c3ef5a8f00c079cdf74f32711f08e69686d42398fc5c6a6f7be7f80c2490"
+  },
+  "pairs": [
+    [
+      "adapt",
+      "trio"
+    ],
+    [
+      "ablation",
+      "trio"
+    ],
+    [
+      "combined",
+      "trio"
+    ],
+    [
+      "memory",
+      "trio"
+    ],
+    [
+      "regime",
+      "trio"
+    ],
+    [
+      "regimeMemory",
+      "trio"
+    ]
+  ],
+  "plan": "transfer",
+  "rows": {
+    "contributions": 144,
+    "daily": 24,
+    "effects": 24,
+    "profiles": 32,
+    "summary": 4
+  },
+  "stage": "trio"
+}
