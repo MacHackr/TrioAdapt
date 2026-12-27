@@ -5817,3 +5817,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Alle fünf Originalverläufe für 205/9101 wurden vollständig neu bewertet. Die Teiltabelle enthält damit 25/40 Fälle und hat SHA-256 `1421fb432420d65681c38f920cf2900860e8ebb630ee2ee692f70390b27d4870`.
 - Die App-Projektion aus den vollständigen Rohdaten sowie alle fünf Pakete gegen die Tabelle geprüft. Die drei weiteren Profile folgen vor jeder Aussage zur Gruppe.
+
+## 2026-12-27 19:52 · 553 · iPhone · Fünfte vorab ausgewählte Neuberechnung
+
+- Die erneute Berechnung für Profil 101 mit Startwert 8101, dauerhaftem Mehrbedarf und täglichen Prüfungen stimmt mit der veröffentlichten Projektion überein. Alle 1.728 Sensorzeitpunkte liegen vor.
+- Das gesonderte Programm verwendet den gemeinsamen Swift-Quellstand ohne Paketbedingungen. Gesichert ist der neue Export für die spätere Gegenprobe der Modellbereiche nach vollständiger Übertragungsreferenz. Kein Nachweis eines Laufs auf einem Apple-Gerät.
