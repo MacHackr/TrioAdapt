@@ -414,3 +414,25 @@ If access fails, preserve the commit locally and report the failure.
   against an up-to-date module. Their queues and devices are local
   doubles. Keep extraction unambiguous. Never link the fixtures
   into the app. Preserve the separation from native Apple tests.
+
+- Run `python3 Research/Support/check_driver_ownership.py` after
+  changing driver lifecycle or storage callbacks. Old sender
+  identities cannot delete, restore or replace an active manager.
+  Sensor identity includes the source subscription as well as the
+  manager. Keep the final deletion check on the main actor.
+
+## TA-23 · Sensitivity of the review proxy
+
+- Follow `Research/Study/REVIEW_SENSITIVITY.md`. This is a
+  retrospective check of inference from published measurements.
+  Preserve the 81 shared count rules and report the eight
+  single-coordinate changes separately. Use only the fixed and
+  standard histories for each side. Never use another trajectory's
+  glucose after a different action history, or assume an edit
+  remained absent merely because its later data are unknown.
+- Validate on the complete TA-12 calendar archive and on both
+  observed settings rules. Neither changes the main analysis.
+  Bounds on edits are not intervals for glucose or human effort.
+- Before a final status, use the offline command in
+  `Research/Study/README.md` on a fixed commit. Do not write to the
+  research data archive after publishing its final index.
