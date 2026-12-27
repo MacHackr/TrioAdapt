@@ -4946,3 +4946,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - 320 Tripel, 320 vollständige TA‑01-Rohdateien identisch und 122.192 Stunden validiert. Zweite unabhängige Berechnung aller Tabellen aus veröffentlichten Eingaben bestanden. Manifest 228daf4fdfc61fb1f3dbfaeba8b604fa95455deeb55cf67958c3db61ccb53fe9.
 - Die Mischung schlägt die Gleichgewichtung in 199 Fällen im Hilfsmaß, davon 81 mit einer ungünstigeren Glukosezeit. Ein Fall verbindet geringeren Verlust, weniger Profiländerungen und keine Verschlechterung dieser drei Zeiten. 9/14 gegenüber Gleichgewichtung, nur 3/14 gegenüber TA‑01. Mehr Rettungen beim Abfall.
 - Die getrennte Auswertung beider Erweiterungen gegenüber der ursprünglichen v1.1.0 läuft. Die Übertragungsfälle bleiben separat.
+
+## 2026-12-27 12:54 · 382 · Prüfstand · Zustandswechsel vor der Makroprüfung auswerten
+
+- Die Swift-Testing-Makros der neuen Wartephasen-Suite versuchten bei direkten mutierenden Methodenaufrufen auf eine unveränderliche Kopie zuzugreifen. Dies war ein Kompilierfehler der Testquelle nach erfolgreicher Ausführung der isolierten Rechenprobe. Ergebnisse der optionalen Aufrufe werden nun vorher gebunden und Boolesche Aufrufe explizit geprüft.
+- Erneute Typprüfung von BenchInflightTests und BenchDiagnosticTests gegen das SwiftPM-Modul ohne Warnung bestanden. Der vollständige Paketlauf ist zu wiederholen. Keine Änderung der Zustandslogik oder der geprüften Fristen.
