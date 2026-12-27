@@ -1615,3 +1615,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Die Sensorzeit unter 70 sinkt minimal, die Zeit im Plasma steigt.
   Daher keine Übertragung des Vorteils aus der Gruppe 301–308.
   Weitere Modellgruppen und unveränderte Trio-Läufe in Arbeit.
+
+## 2026-12-27 01:30 · 117 · TA‑07 · Wirkung über die Tagesgrenze hinweg
+
+- Tägliche Auswertung mit Prüfung der Meldungszahlen, Änderungen,
+  des ersten Zeitpunkts und der Bezüge zwischen Messungen und
+  Entscheidungen. Ohne je geänderte Stufe muss der gesamte
+  Rohverlauf mit der Kombination übereinstimmen.
+- 560 Tages- und Gesamtgruppen sowie zwei Tests bestanden. Nach
+  dem eintägigen Abfall unter festem Profil am Folgetag +0,998
+  Punkte Zielzeit bei 301–308 und −0,109 bei 003–010. Vier der
+  acht ersten Modellverläufe hatten vorher mindestens eine und
+  am Folgetag selbst keine neue Stufenänderung. Weitere Gruppen
+  folgen nach Abschluss ihrer vier prädiktiven Arme.

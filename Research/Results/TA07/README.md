@@ -177,3 +177,32 @@ Der Vorteil aus 301–308 bei sinkendem Bedarf ist somit nicht allgemein
 übertragbar. Von 14 Mittelwertbedingungen gelten 10 gegenüber der
 Kombination, 7 gegenüber der [festen Stufe](../Analysis/primary-memory-vs-constant.json)
 und 6 gegenüber der [Entscheidung ohne Gedächtnis](../Analysis/primary-memory-vs-current.json).
+
+## Wie lange wirken Entscheidungen nach?
+
+Die tägliche Auswertung trennt frühere Entscheidungen und Entscheidungen
+des jeweiligen Tages. Ein veränderter Ausgangszustand kann am Folgetag
+weiterwirken, selbst wenn dann keine einzige Mahlzeitenmeldung mehr zu
+einer abweichenden Stufe führt. Daher bleiben alle gepaarten Fälle in den
+Mittelwerten. Die Untergruppen beschreiben nur den zeitlichen Ablauf.
+
+Bei einem eintägigen Abfall und festem Profil liegt am **ersten Tag nach
+der Rückkehr** die Zielzeit mit Gedächtnis gegenüber der gewöhnlichen
+Mahlzeitenregel in [301–308](coordination-days.csv) um 0,998 Punkte höher.
+Zwei der acht Paare zeigen eine Verschlechterung mindestens einer der
+drei Sensorzeiten. Bei sieben war bereits vor Tagesbeginn eine andere
+Stufe aktiv gewesen, vier davon bleiben an diesem Tag ohne neue Änderung
+der Mahlzeitenregel. In [003–010](primary-days.csv) fällt die Zielzeit
+am entsprechenden Tag im Mittel um 0,109 Punkte.
+
+`*-days.csv` enthält pro Situation, Regler und Prüfregel eine Zeile
+`all` sowie sechs Tageszeilen. Alle Differenzen beziehen sich auf die
+Kombination aus TA‑04. `reduced` zählt Meldungen, `affected` dagegen
+Verläufe mit einer reduzierten Stufe im Fenster. `earlier` zählt
+Verläufe mit einer solchen Entscheidung vor dem Fenster einschließlich
+des Einlaufs. `prior_only` ist die Teilmenge ohne weitere Reduktion im
+Fenster. `any_sensor_worse` zählt jeden Verlauf höchstens einmal, falls
+Zielzeit sinkt oder eine der beiden niedrigen Zeiten steigt. Die
+zusätzlichen Modell- und Rettungsmerkmale liegen nur über alle Tage vor.
+Die [Nachrechnung](../../Study/meal_followup.py) verlangt bei unveränderter
+Stufe über alle acht Tage die exakte Rohkurve der Kombination.
