@@ -4853,3 +4853,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 480 geschlossene Verläufe und 61.111 abgerechnete Stunden vollständig nachgerechnet. 9/14 Punkte gegenüber gleicher Gewichtung, 4/14 gegenüber TA‑01. Nur zwei Profile und neue Mahlzeitenverschiebungen. Der kleinere Gesamtverlust bei der Prognose geht mit weniger Zielzeit in allen vier dauerhaften Vergleichen einher.
 - Bei sinkendem Bedarf trotz etwas kürzerer Zeit unter 70 mehr virtuelle Rettungen in beiden Prüfregeln. Der Tag nach dem kurzen Rückgang fällt bei beiden Glukosemaßen ungünstiger aus.
+
+## 2026-12-27 12:00 · 364 · TA‑22 · Zeitversetzte Quantile und Buchführung in Swift
+
+- Je Horizont ein Ringspeicher, je Kontext getrennte Zähler und drei ganzzahlige Verschiebungen. Jeder abgeschlossene Eintrag prüft Rekursion und Schranke. Überkreuzte Prognosen gehen in die Verluste ein. Bei Unterbrechungen bleiben die Summen und die Anzahl offener, verworfener und gewerteter Prognosen erhalten.
+- Fünf neue Swift-Prüfungen typgeprüft. Ein optimierter separater Lauf der Rechenschicht prüfte 479.580 verzögerte Bewertungen mit wechselnden Extremwerten. Höchste beobachtete Beträge 1.912 und 2.074 bei Grenzen 1.922 und 2.084. Weitere 256 synthetische Signalfolgen mit Lücken und Neustarts umfassten insgesamt 964.360 ausgegebene Prognosen. Vollständiger Paketlauf folgt mit der virtuellen Regel.
