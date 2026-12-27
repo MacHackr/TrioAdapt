@@ -212,3 +212,22 @@ betrachteten Grenze ab. Die Modellbereiche werden der App erst
 für die nachträgliche Auswertung zur Verfügung gestellt.
 
 [Minuten pro Fall](offset-plasma.csv) · [Prüfsummen](offset-plasma.json)
+
+## Bei strengerer Regel kann die längste niedrige Folge wachsen
+
+Beim dauerhaften Rückgang zählen die 16 Verläufe unter
+strengerer Prüfung insgesamt 610 gegenüber 1.060 Minuten
+unter 70 mg/dl, 13 gegenüber 23 Abschnitte ab 15 Minuten und
+neun gegenüber 23 simulierte Rettungen. Mit der großzügigeren
+Regel sind es 665 gegenüber 1.315 Minuten, 17 gegenüber 30
+Abschnitte und zwölf gegenüber 27 simulierte Rettungen.
+In beiden Vergleichen steht der erste Entwurf links und Trio
+rechts.
+
+Ein Beispiel für die Grenzen dieser Bilanz ist 009/6102 mit
+strengerer Prüfung. Hier sinkt die Zeit unter 70 von 395 auf
+270 Minuten und die Zahl der Abschnitte von acht auf vier.
+**Der längste ununterbrochene Abschnitt wächst von 75 auf
+85 Minuten.** Die Zahl der Profiländerungen bleibt bei drei.
+
+[Gruppen](settings-trio-groups.csv) · [Fälle](settings-trio-cases.csv) · [Prüfbeleg](settings-trio.json)

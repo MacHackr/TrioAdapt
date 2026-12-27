@@ -5563,3 +5563,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:38 · 501 · Zwei andere Regeln zum täglichen Nachstellen
 
 - 212 gepaarte Kennzahlen je Verfahren. Bei strenger Regel zählt der erste Entwurf 4/7 und 6/9, bei großzügiger 0/0 und 0/4. Die letztere Ersparnis betrifft nur ein Profil. In beiden Richtungen der Tagesregel sinkt bei dauerhaftem Minderbedarf die Zielzeit für beide untersuchten Entwürfe. Keine Änderung der Hauptkriterien.
+
+## 2026-12-27 17:38 · 502 · Bei strengerer Regel kann die längste niedrige Folge wachsen
+
+- 64 Paare und vier Regelgruppen bestätigt. Bei strengerer Regel und Rückgang sind in sieben von 16 Fällen weniger niedrige Minuten zu sehen. Bei 009/6102 steigt zugleich die längste Folge um zehn Minuten.

@@ -1,0 +1,15 @@
+{
+  "arm": "adapt",
+  "groups": 4,
+  "inputs": {
+    "TA01/settings-adapt-ablation.csv": "b8a0e0e84c27a76490f1a2a8811441441e546b46af32ff97818b4990840f1dfa",
+    "TA01/settings-trio.csv": "60bd702aeb97133a1cd9afd46d6bf735d906f25a179b102bd420490848b02fd5"
+  },
+  "outputs": {
+    "settings-trio-cases.csv": "79b2fa87185073bf738876607afbfb4f9d2435085aca42e2ca00cb2926275606",
+    "settings-trio-groups.csv": "de96b5d182d72cc3c7b3a9b88506a92f5edb5dc35ac1bf2fb7ead7dd446eacb2"
+  },
+  "pairs": 64,
+  "plan": "settings",
+  "reference": "trio"
+}
