@@ -1215,3 +1215,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Hälfte der Entwicklungsläufe ist abgeglichen. Der erste Fit und
   die vollständige Übertragungsprüfung folgen auf die abgeschlossene
   und geprüfte Tabelle.
+
+## 2026-12-27 00:18 · 90 · Nachweis gemeinsamer Vorgeschichten vor weiterem Einsatz
+
+- Erweiterte Wiederholungsprüfung von Schritt 80 abgeschlossen.
+  Alle 5.720 prädiktiven und ein acht Tage langer Original-Trio-Verlauf
+  über sämtliche CSV-Bytes identisch. Keine Abweichungen gefunden.
+- Vor der noch ungestarteten sigmoidalen Referenz und TA‑07 den
+  technischen Plan für identische Vorgeschichten festgelegt.
+  Getrennte vollständige Modellwelten und ausschließlich bei gleicher
+  Gesamtgeschichte Wiederverwendung des Originalaufrufs. Kein Eingriff
+  in Oref oder bereits laufende Serien. Kein Einsatz ohne positiven
+  Nachweis der Übereinstimmung aller 30 Kontrollverläufe.
+- Als Nächstes zehn unabhängige sigmoidale Einzelläufe aus der
+  ursprünglichen TA‑02-Binärdatei als technische Kontrollen starten.
