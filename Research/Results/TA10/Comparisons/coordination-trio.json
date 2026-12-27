@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "coordination.json": "dcca4ef51be482f949252eb852bd810926ae679e0e7e99d220717f9824832f10",
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394"
+  },
+  "outputs": {
+    "coordination-regime-vs-trio-losses.csv": "dcb251222c37001a60e1bed593dfff294a6c99a93ea1217420b9b1ba24b0e96f",
+    "coordination-regime-vs-trio.csv": "6c3bfc2a18d0ad7a84747a0e30d39d412f3d1870362dc0084cf4468f8cf99a96",
+    "coordination-regime-vs-trio.json": "017a5b033d2951ce674475c60579491fcd2e4a73117ccda9d0a5349aa7e4bf9e",
+    "coordination-regimeMemory-vs-trio-losses.csv": "82b05d65183d7e44b25a8c2a07b338b5349d1cb0ceeb6d526a12f2eb1d87f064",
+    "coordination-regimeMemory-vs-trio.csv": "75c5f41580100a3bbf2afd5b1ddf83ab0ebe0dbda2c7b5b9d62cf72bc04c1700",
+    "coordination-regimeMemory-vs-trio.json": "8f0b300fc29780e20fbdba36d3f68ffaf1711d2bbf2eed6563d358cbad326ab4",
+    "coordination-trio-recovery.csv": "99b2c8023099ba19db9ca56e422b829d2b2f1f00bd93438b3eee9d7026599f63"
+  },
+  "plan": "coordination",
+  "scope": "trio",
+  "source_sha256": "bfafdbc7681dc3c9c5c157648a0ededd2ee01ec8d3a2e1715128a4748e4e4ad2"
+}

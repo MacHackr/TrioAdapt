@@ -357,3 +357,34 @@ sind es 4 statt 3.
 [Filter mit Gedächtnis](../Comparisons/primary-regimeMemory-vs-trio.csv) ·
 [Nachwirkungen der Referenz](../Comparisons/primary-trio-recovery.csv) ·
 [Bestandsnachweis](../Comparisons/primary-trio.json)
+
+### Gegen Trio auf den acht Hovorka-Profilen 301–308
+
+Beide Filter erreichen unter den [Bedingungen aus TA‑07](../../TA07/README.md)
+**12 von 14 Mittelwertbedingungen**. Sie verfehlen bei täglicher
+Prüfung dieselben beiden Ziele. Bei Anstieg nimmt die Zeit unter
+70 um 0,014 Prozentpunkte zu. Bei Abfall sinkt die Zielzeit
+um 0,723 Punkte ohne und um 0,109 Punkte mit Mahlzeitengedächtnis.
+Die Intervallforderung erreichen 7 bzw. 9 Einzelbedingungen.
+
+Ohne Profilprüfung reagiert der Filter ohne Gedächtnis binnen
+24 Stunden beim Abfall in allen acht Fällen, Trio in fünf.
+Bei Anstieg sind es zwei statt einem Treffer, nach 48 Stunden
+sieben statt einem. Die Zeit unter 70 fällt bei dauerhaftem
+Abfall mit täglicher Prüfung um 0,383 Punkte ohne und 1,324 Punkte
+mit Gedächtnis. Änderungen bei dauerhaftem Abfall 11 und 9 gegenüber
+12, bei dauerhaftem Anstieg jeweils 6 gegenüber 7.
+
+Nach **eintägigem Abfall** kehrt sich der Unterschied bei den
+Änderungen um. Es sind 10 bzw. 9 statt 7. Bei festem Profil
+beträgt die mittlere Wartezeit bis zur Rückkehr des Signals,
+auf 120 Stunden begrenzt, 45,38 bzw. 34,48 statt 20,88 Stunden.
+Die Zielzeit am ersten Tag danach fällt von 86,89 % auf 83,68 %
+bzw. 85,20 %. Das Modell mit Gedächtnis hat an diesem Tag
+keine Zeit unter 70 gegenüber 1,74 % bei Trio. Die beiden
+Befunde können gleichzeitig auftreten.
+
+[Filter](../Comparisons/coordination-regime-vs-trio.csv) ·
+[Filter mit Gedächtnis](../Comparisons/coordination-regimeMemory-vs-trio.csv) ·
+[Nachwirkungen der Referenz](../Comparisons/coordination-trio-recovery.csv) ·
+[Bestandsnachweis](../Comparisons/coordination-trio.json)

@@ -4753,3 +4753,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Nach zwei verworfenen Teilläufen der zusätzlichen logarithmischen Einzelprozesse ist für prefetch.py optional eine Wandzeit von 3.600 statt 1.200 Sekunden möglich. Keine Änderung der historischen Kampagne, ihres Manifests, der Modellzeit, der festen Versuchsmatrix oder des Binärprogramms. Bereits laufende Prozesse behalten ihre Zeitgrenze.
 - Acht Tests bestanden. Zusätzlich exakt dieselben Kennzahlen und 97.757 identische komprimierte Bytes bei erneuter Auswertung des 373.203 Byte langen vollständigen Ausgabestroms 003/4101, Anstieg mit festem Profil. Dieser Vergleich prüft den Datenweg. Er zählt nicht als weitere unabhängige Simulation.
+
+## 2026-12-27 11:25 · 345 · TA‑10c · Hovorka-Gruppe 301–308 gegen die Originalreferenz
+
+- Beide Filter gegen unverändertes Trio mit 12/14 Punktbedingungen und 7 bzw. 9 passenden Intervallen. Mit täglicher Prüfung bei Mehrbedarf etwas mehr Zeit unter 70 und bei Minderbedarf weniger Zielzeit.
+- Bei eintägigem Minderbedarf 10 bzw. 9 Änderungen gegenüber 7. Der Filter allein erreicht bei festem Profil in allen acht Fällen die Richtungsschwelle, braucht nach der Rückkehr mit begrenzter Beobachtungszeit im Mittel aber 45,38 statt 20,88 Stunden.
+- Alle sieben Ausgaben und die zugehörigen Quellnachweise geprüft. Die Ergebnisse bleiben von der primären Gruppe und dem vorher festgelegten TA‑07-Vergleich getrennt.

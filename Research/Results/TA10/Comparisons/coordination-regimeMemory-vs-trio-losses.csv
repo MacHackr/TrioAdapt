@@ -1,0 +1,15 @@
+plan,left_arm,right_arm,scenario,policy,option,n_pairs,n_subjects,window,scheduled,left_edits,left_rescues,right_edits,right_rescues,tir_worse,tbr70_worse,tbr54_worse,plasma_tir_worse,plasma_tbr70_worse,plasma_tbr54_worse,any_worse,listed
+coordination,regimeMemory,trio,up,fixed,nominal,8,8,full,0,0,0,0,0,2,0,0,2,0,0,2,305/9201 307/9201
+coordination,regimeMemory,trio,up,standard,nominal,8,8,full,40,6,0,7,0,2,1,0,2,0,0,3,305/9201 307/9201 308/9201
+coordination,regimeMemory,trio,down,fixed,nominal,8,8,full,0,0,30,0,101,3,1,1,2,0,0,3,301/9201 304/9201 308/9201
+coordination,regimeMemory,trio,down,standard,nominal,8,8,full,40,9,29,12,59,3,1,1,2,1,0,3,301/9201 304/9201 308/9201
+coordination,regimeMemory,trio,pulseUp,fixed,nominal,8,8,full,0,0,1,0,8,2,1,0,2,1,0,3,306/9201 307/9201 308/9201
+coordination,regimeMemory,trio,pulseUp,fixed,nominal,8,8,post,0,0,0,0,2,0,0,0,1,1,0,1,308/9201
+coordination,regimeMemory,trio,pulseUp,standard,nominal,8,8,full,40,4,0,6,7,2,1,0,3,1,0,3,306/9201 307/9201 308/9201
+coordination,regimeMemory,trio,pulseUp,standard,nominal,8,8,post,8,2,0,2,2,0,1,0,1,1,0,1,308/9201
+coordination,regimeMemory,trio,pulseDown,fixed,nominal,8,8,full,0,0,13,0,29,4,2,0,3,2,0,4,302/9201 304/9201 306/9201 308/9201
+coordination,regimeMemory,trio,pulseDown,fixed,nominal,8,8,post,0,0,0,0,4,4,0,0,7,0,0,7,301/9201 302/9201 303/9201 304/9201 305/9201 306/9201 308/9201
+coordination,regimeMemory,trio,pulseDown,standard,nominal,8,8,full,40,9,13,7,24,4,1,0,3,1,0,4,301/9201 302/9201 304/9201 308/9201
+coordination,regimeMemory,trio,pulseDown,standard,nominal,8,8,post,8,5,0,4,3,3,1,0,5,1,0,5,301/9201 302/9201 303/9201 304/9201 308/9201
+coordination,regimeMemory,trio,stable,fixed,nominal,8,8,full,0,0,0,0,9,1,1,0,1,0,0,2,306/9201 308/9201
+coordination,regimeMemory,trio,stable,standard,nominal,8,8,full,40,2,0,6,6,1,1,0,3,1,0,3,303/9201 306/9201 308/9201
