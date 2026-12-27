@@ -1173,3 +1173,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   und tatsächliche Fortschreibung gemeinsam prüfen. Neue Lerndaten
   von TA‑07 werden weiterhin ausschließlich in den Entwicklungsläufen
   erzeugt.
+
+## 2026-12-27 00:11 · 87 · Vollständige Wiederholung der Messprüfung und Auswahlplan
+
+- Alle 12.320 gespeicherten Sensorverläufe erneut geprüft. Alle 560
+  Caches benutzt, keine Neuberechnung. Die drei Einzelmatrizen sind
+  jeweils bytegleich mit den veröffentlichten Tabellen.
+- Vor dem ersten Fit die Auswahlregel für TA‑07 festgeschrieben.
+  Zwei mehrdimensionale Regressionswälder, pro Wald neun
+  Entscheidungsvarianten, feste und unveränderte Kontrolle. Die
+  rückgekoppelte Auswahl umfasst 20.160 Verläufe auf anderen Startwerten
+  als die Lerndaten. Kein Ausgleich zusätzlicher Tiefs zwischen Modellen
+  bei der vorrangigen Bewertung.
+- AGENTS.md um die Trennung der Gruppen, den Geräteausschluss und
+  die gebundenen Dateien ergänzt. 301–308 weiterhin gesperrt.
+  Als Nächstes Übertragung in ganzzahlige Swift-Baumtabellen
+  implementieren und unabhängig testen.

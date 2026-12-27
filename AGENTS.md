@@ -67,3 +67,22 @@ If access fails, preserve the commit locally and report the failure.
   and `check_shared_target.py` in `Research/Support`. The latter type-checks
   the portable subset without the package-only condition. The Apple SDK
   build and the physical isolated device test remain separate checks.
+
+## TA-06 and TA-07 continuity
+
+- TA-06b (`Research/Study/SENSOR.md`) uses the two pre-existing
+  predictive controllers. Keep its adverse results, including the
+  absence of updating after repeated gaps, even if a later method
+  addresses the failure. Identical counts can conceal a frozen estimate.
+- Read `Research/Study/FORKS.md`, `Research/Model/MEAL_MEMORY.md` and
+  `Research/Study/FORK_SELECTION.md` before TA-07 work. Training is
+  confined to 001, 002, 901–904 with seeds 9031–9054. Candidate
+  selection uses the same development profiles with seeds 9061–9066.
+  Keep profiles 301–308 sealed until the program and selection are frozen.
+  Do not fit on previously evaluated profiles or replace an earlier arm.
+- Preserve the original copies of the manifest inputs listed by
+  `Research/Study/fork_runner.py`. Use a new work folder when they change.
+  Never expose a training fork, a learned event choice or a simulation
+  decision to the device timing path, saved profiles or therapy APIs.
+  TA-07 changes the simulated meal policy, so keep its system comparison
+  distinct from the original common-meal comparisons.
