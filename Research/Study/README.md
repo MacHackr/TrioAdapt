@@ -845,3 +845,46 @@ Ausgangswerte Summen, die Differenzen mittlere Änderungen je Fall.
 `effects.json` enthält die exakten Brüche der Risikogrößen.
 Der Aufruf ohne `--write` prüft alle vier veröffentlichten
 Dateien. Er erfordert die vollständigen Testbelege.
+
+## TA‑10c · Die früheren Vergleichsreihen wiederholen
+
+[Plan und Fallzahlen](REGIME_REFERENCE.md).
+`regime_reference.py` liest aus der festgeschriebenen Auswahl
+den Index, den der Prüfstand in seinen Belegen ausweisen muss.
+Es gelten die unveränderten alten Falllisten. Die Kontrolle
+`combined` muss bei allen sieben Gruppen mit den archivierten
+Kurven übereinstimmen, für `memory` gilt das in fünf Gruppen.
+Gültige Plannamen sind `primary`, `transfer`, `validation`,
+`coordination`, `stress`, `settings` und `model`.
+Der Prüfer arbeitet je Plan in einem abgetrennten Verzeichnis.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 Research/Study/regime_reference.py primary --probe
+python3 Research/Study/regime_reference.py primary --write
+python3 Research/Study/regime_contrasts.py primary --write
+```
+
+Der erste Aufruf testet nur die erste Welt. Bei einer
+Unterbrechung denselben Befehl für die ganze Reihe wiederholen.
+Mit `--cache-only` alle lokalen Rohdaten ohne Neuerzeugung
+erneut prüfen. Die Vergleichsberichte verwenden die ursprünglichen
+14 Bedingungen. Zusatzzeilen mit `post_` bezeichnen das
+24-Stunden-Fenster nach Ende einer zeitweiligen Änderung.
+`-losses.csv` gibt ungünstige Einzelpaare, ihre Anzahl und
+die gezählten Prüfgelegenheiten, Profileingriffe und Rettungen
+an. Eine Geschichte mit mehreren Verschlechterungen trägt
+einmal zu `any_worse` bei.
+
+Erst nach Abschluss der jeweiligen Original-Trio-Reihe und
+Prüfung ihrer Fallliste den zweiten Vergleich erzeugen.
+
+```sh
+python3 Research/Study/regime_contrasts.py primary --trio --write
+python3 Research/Study/regime_contrasts.py primary --trio
+```
+
+Der erste Befehl benötigt die ursprünglichen Rohdaten für die
+Rückkehrfenster. Der zweite reproduziert die Berichte aus den
+veröffentlichten Zählern und Kurvenprüfsummen. Mit `--raw`
+wieder auf die gespeicherten vollständigen Verläufe zurückgreifen.

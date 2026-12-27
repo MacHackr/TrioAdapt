@@ -2377,3 +2377,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Zusätzliche Auswertung des vollständigen Folgetags bei
   6- und 24-Stunden-Störungen. 197 Studientests bestanden.
   Export der neuen Läufe erst nach der festgelegten Auswahl.
+
+## 2026-12-27 03:50 · 174 · TA‑10 · Historischer Abgleich und Vergleichsberichte
+
+- Release `1c86b5af…` über `replay_audit.py` mit
+  `--plans primary stress settings model transfer validation`
+  und `--sample-trio --forecasts` erneut geprüft. Alle 5.720
+  früheren prädiktiven Kurven und der vollständige einzelne
+  Trio-Lauf 3/4101/up/fixed stimmen bytegenau überein.
+- TA‑10c verwendet die ursprüngliche Auswertung mit getrennten
+  Zählern der Einzelverluste, zusätzlichen Plasma-Warnungen,
+  Rettungen und Rückkehrfenstern. Auf den vorhandenen TA‑07-
+  Vergleichen coordination und stress alle gewöhnlichen
+  Tabellenzeilen bytegenau reproduziert und die Zusatzfenster
+  aus den ursprünglichen Kurven bestimmt. 200 Studientests
+  bestanden. Ergebnisveröffentlichung nur für vollständige
+  Vergleichsgruppen nach der späteren Auswahl.
