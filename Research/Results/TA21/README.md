@@ -143,3 +143,59 @@ abnehmen. Für diese neue Reizfolge gibt es keinen Trio-Arm.
 [Prüfung](freshH-audit.csv) · [Überschneidung](Analysis/freshH-agreement.csv) ·
 [Gleiche Gewichte](Analysis/freshH-pool-vs-equal.csv) ·
 [Erster Entwurf](Analysis/freshH-pool-vs-adapt.csv) · [Quellen](freshH.json)
+
+## Gegenprobe auf der ersten Hauptgruppe
+
+**Die bessere Stundenprognose geht selten mit beiden gesuchten
+Verbesserungen einher.** In 199 der 320 Verläufe der Mischung ist
+der Prognoseverlust kleiner als bei gleich gewichteter Nachrechnung
+auf denselben Messungen. In 81 dieser 199 Fälle verschlechtert
+sich im eigenen Regelkreis mindestens eine Glukosezeit gegenüber
+dem gleich gewichteten Regelkreis. Ein einziger Fall verbindet
+den kleineren Verlust mit weniger Änderungen und einer günstigen
+oder gleichen Entwicklung aller drei Glukosezeiten.
+
+Die 61.096 vollständigen Stunden des lernenden Arms ergeben
+3.386,095 statt 3.436,441 Verlust. In beiden neuen Regelkreisen
+zusammen wurden 122.192 Stunden nachgerechnet. Alle 320 Läufe
+des ersten Entwurfs stimmen bytegenau mit TA‑01 überein. Diese
+acht Profile und vier Reizfolgen je Profil sind bereits bekannt.
+
+| Bedarf | Prüfung | Zielzeit Δ | unter 70 Δ | unter 54 Δ | Änderungen | Rettungen |
+|---|---|---:|---:|---:|---:|---:|
+| steigt | fest | +0,445 | −0,024 | 0 | – | 0 / 1 |
+| steigt | täglich | +0,474 | −0,009 | 0 | 5 / 5 | 1 / 1 |
+| sinkt | fest | −0,083 | −0,076 | +0,002 | – | 43 / 37 |
+| sinkt | täglich | −0,002 | −0,051 | +0,002 | 7 / 8 | 35 / 33 |
+
+Δ in Prozentpunkten, lernende Mischung minus Gleichgewichtung.
+Zählungen jeweils über 32 Verläufe als lernend / gleich. 9/14
+Punktbedingungen und 6/14 Intervallbedingungen erfüllt. Beim
+Anstieg ändert sich kein einziger Änderungszähler. Die knapp
+längere Zeit unter 54 beim Abfall entspricht jeweils einem
+zusätzlichen Fünf-Minuten-Wert über die ganze Gruppe. Für die
+niedrige Zeit im Modellplasma und die Rettungen gibt es beim
+Abfall ebenfalls ungünstige Vorzeichen.
+
+Bei festem Profil erreichen bis Stunde 24 beide Verfahren beim
+Anstieg 27/32 Treffer. Bis Stunde 48 sind es 29/32 statt 31/32.
+Beim Abfall werden 31/32 statt 29/32 bis Stunde 24 erreicht,
+bis Stunde 48 beide Male 32/32. Beim eintägigen Abfall verbessert
+sich die Zielzeit am Folgetag um 0,250 bzw. 0,347 Punkte. Bei
+festem Profil kehren innerhalb von 24 Stunden 31 statt 32
+Schätzungen zurück. Bei konstantem Bedarf entstehen vier statt
+fünf Fehlsignale. Die täglichen Prüfungen ergeben dort dennoch
+zwei statt einer Änderung.
+
+**Gegen den ersten Entwurf** erreicht die Mischung nur 3/14
+Punktbedingungen. Die Zielzeit fällt beim Anstieg um 0,620
+bzw. 0,590 Punkte. Die Zeit unter 70 steigt beim Abfall um
+0,152 bzw. 0,096 Punkte. Die Profilintervalle schließen in
+allen vier Fällen die Null aus. Beim Abfall steigen die
+Rettungen von 25 auf 43 bzw. von 25 auf 35. Die frühere
+Hauptauswertung bleibt unverändert.
+
+[Messwerte](primary-measurements.csv) · [Stunden](primary-hours.csv.gz) ·
+[Prüfung](primary-audit.csv) · [Überschneidung](Analysis/primary-agreement.csv) ·
+[Gleiche Gewichte](Analysis/primary-pool-vs-equal.csv) ·
+[Erster Entwurf](Analysis/primary-pool-vs-adapt.csv) · [Quellen](primary.json)

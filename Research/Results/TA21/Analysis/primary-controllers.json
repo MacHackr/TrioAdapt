@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "measurements": "228daf4fdfc61fb1f3dbfaeba8b604fa95455deeb55cf67958c3db61ccb53fe9",
+    "pool_analysis.py": "c0bd00c030b3244aa76814e3400cf0dc3df65c90fd740b069c8430f24c77c598",
+    "pool_runner.py": "e4d799c512a0e2899c6bfd33177e5818699fb66abeb9899fd1ee8ea9e57d35b7"
+  },
+  "outputs": {
+    "primary-agreement.csv": "2e0cb8751696f99a2e8877c5b7955206803dcedadcf3f9f165929493eef03ab0",
+    "primary-pool-vs-adapt.csv": "d4a2da82ee09fb1a305e31dbc6872df489011381933b46c4afad2d9b68bc6966",
+    "primary-pool-vs-adapt.json": "57bbdce614698bb985a45223203f67e7fdd594d04d6c293168c4487c62b04e1c",
+    "primary-pool-vs-equal.csv": "c626d7dba96193a5ed248284ef99938d6f257311a94f62a8897d892f889e93af",
+    "primary-pool-vs-equal.json": "080f26f76b34ad80013a698d9cbab346b2e8455dfcf8f20e35622e4d9f94d357"
+  },
+  "plan": "primary"
+}

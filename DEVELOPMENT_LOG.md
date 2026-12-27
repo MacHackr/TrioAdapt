@@ -4940,3 +4940,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Im isolierten Automaten mit Verzögerung von 30 Sekunden führte der folgende Minutenwert in allen drei Wartephasen zum vorzeitigen Stopp. Der Vergleich mit dem nächsten freien Rasterplatz beginnt jetzt bei Annahme der ersten Messung. Der Zusatzwert löst keinen Takt aus und verändert weder Frist noch Beleg.
 - Separat kompilierte Swift-Gegenprobe der alten und der neuen Fassung in allen drei Phasen. Zuvor jeweils Abbruch mit null Takten. Danach ein Takt und ein übersprungener Wert. In der zusätzlichen Direktprobe bestanden 1.080 Kombinationen aus Phase, Zeitversatz und Alter sowie die Negativfälle. Die gemeinsame SwiftPM-Suite läuft noch.
 - Die iPhone-Diagnose enthält eine 17. lokale Folge mit einem Eingang vor der Antwort. Bei der Durchsicht des gesamten Eingangswegs fiel daneben der unabhängige 210-Sekunden-Filter der Historie auf. Die volatile Auswahl für Minutensensoren wird als eigener Folgeschritt geprüft und integriert. Keine Geräteprüfung.
+
+## 2026-12-27 12:51 · 381 · TA‑21 · Gegenprobe auf der ersten Hauptgruppe
+
+- 320 Tripel, 320 vollständige TA‑01-Rohdateien identisch und 122.192 Stunden validiert. Zweite unabhängige Berechnung aller Tabellen aus veröffentlichten Eingaben bestanden. Manifest 228daf4fdfc61fb1f3dbfaeba8b604fa95455deeb55cf67958c3db61ccb53fe9.
+- Die Mischung schlägt die Gleichgewichtung in 199 Fällen im Hilfsmaß, davon 81 mit einer ungünstigeren Glukosezeit. Ein Fall verbindet geringeren Verlust, weniger Profiländerungen und keine Verschlechterung dieser drei Zeiten. 9/14 gegenüber Gleichgewichtung, nur 3/14 gegenüber TA‑01. Mehr Rettungen beim Abfall.
+- Die getrennte Auswertung beider Erweiterungen gegenüber der ursprünglichen v1.1.0 läuft. Die Übertragungsfälle bleiben separat.
