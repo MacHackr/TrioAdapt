@@ -5019,3 +5019,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die eigene Sechstagesvorgabe erfordert beim Anstieg die beiden täglichen Änderungen und beim Rückgang mindestens sechs der sieben. Nach kurzfristigem Abfall drei von fünf für die Gesamtzeit, aber alle fünf bei tagesweiser Bedingung.
 - Gemeinsames tägliches Trio-Ziel unter allen 32 angebotenen Terminplänen in drei von acht Anstiegen und fünf von acht Rückgängen über sechs Tage unerreichbar. Kein Fall mit gesichert geringerem Minimum in diesen beiden Gruppen. Alle drei Ausgaben unabhängig wiederholt.
+
+## 2026-12-27 13:22 · 395 · TA‑01 · Fünftes Profil mit wechselnder Nachstellregel
+
+- Beide Startwerte für Profil 007 abgeschlossen. Das fortlaufende Originalarchiv mit strenger und großzügiger Prüfung umfasst jetzt 40/64 Fälle. Prüfsumme `207a3123141a54830b5655f3841f94f539cf2fcd3bfaa4ef18498d67b9b43ee2`.
+- Vier direkte Kontrollen über 1.363.162 Bytes vor und nach der Sicherung identisch. Keine vorzeitige Auswertung einzelner Profile.
