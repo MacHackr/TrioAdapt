@@ -85,3 +85,30 @@ aus der Hauptauswertung herausgenommen.
 [Einzelfälle](primary-trio-signals.csv) ·
 [Gruppen](primary-trio-groups.csv) ·
 [Gepaarte Beiträge](primary-trio-contrasts.csv)
+
+## Gegenprobe auf 301–308
+
+Bei festem Profil können **in beiden Richtungen** jeweils sieben
+von acht Profilen die relative Schwelle bei beiden Verfahren
+rechnerisch erreichen. Die Ausnahmen liegen auf
+verschiedenen Seiten.
+
+- Beim Anstieg ist für Trio auf Profil 306 vom Vortagswert 1,085
+  aus höchstens das 1,106-Fache möglich. Gefordert ist das
+  1,125-Fache. Alle vier zusätzlichen Treffer des Gedächtnisarms
+  binnen 24 Stunden stammen dennoch aus den sieben beidseitig
+  offenen Paaren (5 gegenüber 1). Am Ende sind es auf allen
+  Profilen 8 gegenüber 4, davon 7 gegenüber 4 in den offenen.
+- Beim Abfall hat der Gedächtnisarm auf Profil 305 einen
+  Ausgangswert von 0,7024. An der Untergrenze erreicht er relativ
+  0,9254. Die Schwelle 0,875 bleibt unerreichbar. Binnen 24 Stunden
+  zählt die Auswertung 7 gegenüber 5 Treffern, nach sechs Tagen
+  7 gegenüber 8. In den sieben offenen Paaren erreichen beide
+  Systeme bis zum Ende die Schwelle.
+
+Das ursprüngliche Kriterium behält den Nenner acht. Der Vergleich
+auf den offenen Paaren erklärt, wo die gezählten Unterschiede
+auftreten. Er prüft keine angepassten Grenzen.
+[Einzelfälle](coordination-trio-signals.csv) ·
+[Gruppen](coordination-trio-groups.csv) ·
+[Beiträge](coordination-trio-contrasts.csv)

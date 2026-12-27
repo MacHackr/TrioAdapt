@@ -1,0 +1,17 @@
+group,arm,scenario,policy,period,hours,n,profiles,excluded,accessible,hits,later,open_without_hit
+coordination,trio,up,fixed,by24,24,8,8,1,7,1,3,3
+coordination,trio,up,fixed,by_end,144,8,8,1,7,4,0,3
+coordination,trio,up,standard,by24,24,8,8,1,7,1,2,4
+coordination,trio,up,standard,by_end,144,8,8,1,7,3,0,4
+coordination,trio,down,fixed,by24,24,8,8,0,8,5,3,0
+coordination,trio,down,fixed,by_end,144,8,8,0,8,8,0,0
+coordination,trio,down,standard,by24,24,8,8,0,8,5,1,2
+coordination,trio,down,standard,by_end,144,8,8,0,8,6,0,2
+coordination,trio,pulseUp,fixed,by24,24,8,8,1,7,1,0,6
+coordination,trio,pulseUp,fixed,by_end,24,8,8,1,7,1,0,6
+coordination,trio,pulseUp,standard,by24,24,8,8,1,7,1,0,6
+coordination,trio,pulseUp,standard,by_end,24,8,8,1,7,1,0,6
+coordination,trio,pulseDown,fixed,by24,24,8,8,0,8,5,0,3
+coordination,trio,pulseDown,fixed,by_end,24,8,8,0,8,5,0,3
+coordination,trio,pulseDown,standard,by24,24,8,8,0,8,5,0,3
+coordination,trio,pulseDown,standard,by_end,24,8,8,0,8,5,0,3

@@ -4792,3 +4792,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die festgelegten Kontraste verwenden die komplette Fallmatrix und das bekannte Modellintervall mit 10.000 Ziehungen auf Profilebene. Die technische Pilotgruppe ist für Wirksamkeitsberechnungen gesperrt. Die beiden neuen Reizgruppen besitzen keine eigene Originalreferenz.
 - Historische Testdaten in einem getrennten Test auf die neue Tabellenform abgebildet. Der ursprüngliche Auswerter und der neue Weg stimmen bei allen 549 Messgrößen, Zeitfenstern und 14 Entscheidungen überein. Vier neue Tests bestanden, einschließlich einer ungünstigen Glukosebilanz trotz besserer Hilfsvorhersage.
 - Unter den neuen Messungen keine Auswahl nach Ergebnissen. Alle drei Varianten werden mit dem zuvor eingefrorenen Swift-Programm simuliert.
+
+## 2026-12-27 11:32 · 352 · TA‑16 · Gegensätzliche Grenzen in der Gruppe 301–308
+
+- Die Schwelle ist beim Anstieg für Trio auf 306 und beim Abfall für die Mahlzeitenregel auf 305 nicht erreichbar. In jeweils sieben Paaren sind beide Seiten offen. Alle vier zusätzlichen Treffer beim Anstieg und beide beim Abfall am ersten Tag liegen dort.
+- 256 Einzelbelege und 64 Gruppenvergleiche geprüft. Ursprüngliche Nenner sowie Grenzen unverändert.
