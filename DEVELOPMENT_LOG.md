@@ -4332,3 +4332,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   und 58 portable Tests auch ohne Paketflag typgeprüft. Kein
   Apple-SDK. Für die App entsteht jetzt ein Gruppenvergleich,
   der nur vollständige Referenzgruppen ausgeben darf.
+
+## 2026-12-27 10:08 · 311 · TA‑03 zweite vollständige Referenzgruppe
+
+- Die Originalserie umfasst jetzt 40 von 160 Fällen, beide
+  Startwerte von 101 und 102. Die 40 historischen Kontrollläufe
+  der Ausführung mit gemeinsamer Vorgeschichte wurden nochmals
+  bestätigt. SHA-256 der Zwischentabelle
+  9cf04087bba1056c0201d7ea21325d4a5db60ddad8d32f3a78b09cdb769262f2.
+- Zwei weitere iPhone-Pakete erzeugt und vier gegen die Tabelle
+  geprüft. Keine Interpretation bis zum vollständigen Abschluss.
+- Alle 320 direkten TA-01-Hauptläufe sind ohne Fehler beendet.
+  Den wartenden alten Serienstart nach dem letzten Lauf beendet,
+  damit die separat kontrollierten Pläne getrennt bleiben.
+  Die 96 direkt berechneten Modellvarianten verwenden dieselbe
+  historische Binärdatei. Abschlussprüfung der 320 Verläufe läuft.
