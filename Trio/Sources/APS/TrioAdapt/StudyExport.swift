@@ -7,11 +7,16 @@
             case parameters
 
             var description: String {
-                "Expected arm subject(1-10, 101-108, 201-208, 301-308, development 901-904) seed scenario review [steps] [nominal|quest|noRescue|development]"
+                "Expected a registered study command or arm subject(1-10, 101-108, 201-208, 301-308, 401-404, development 901-904) seed scenario review [steps] [nominal|quest|noRescue|development]"
             }
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if let command = arguments.first,
+               ["regime-reference", "offset-evaluate", "schedule-search"].contains(command)
+            {
+                return try writeEvaluation(command, arguments)
+            }
             if arguments.first == "regime-feedback" || arguments.first == "regime-audit" {
                 let audit = arguments.first == "regime-audit"
                 guard arguments.count == (audit ? 5 : 3),
@@ -121,7 +126,18 @@
             if arguments.first == "prefix" {
                 guard arguments.count == 4, let subject = Int(arguments[2]), let seed = UInt64(arguments[3])
                 else { throw Usage.parameters }
-                let result = try TrioAdapt.ReferenceBatch.run(arm: arguments[1], subject: subject, seed: seed)
+                let result: TrioAdapt.ReferenceBatch.Result
+                if (401 ... 404).contains(subject) {
+                    guard arguments[1] == "trio", (9301 ... 9302).contains(seed) else { throw Usage.parameters }
+                    let worlds = try TrioAdapt.ReferenceBatch.cells.map { scenario, policy in
+                        try TrioAdapt.OffsetTrial(number: subject, seed: seed, scenario: scenario, policy: policy).world()
+                    }
+                    result = try TrioAdapt.ReferenceBatch.simulate(
+                        worlds, controller: TrioAdapt.Reference(), arm: "trio", subject: subject, seed: seed
+                    )
+                } else {
+                    result = try TrioAdapt.ReferenceBatch.run(arm: arguments[1], subject: subject, seed: seed)
+                }
                 let encoder = JSONEncoder()
                 encoder.outputFormatting = .sortedKeys
                 try FileHandle.standardError.write(contentsOf: encoder.encode(result.evidence))
@@ -200,6 +216,13 @@
                 else { throw Usage.parameters }
             }
             func simulate<C: TrioAdapt.VirtualController>(_ controller: C) throws -> [TrioAdapt.Trial.Sample] {
+                if (401 ... 404).contains(subject) {
+                    guard option == "nominal", arguments[0] == "trio", (9301 ... 9302).contains(seed)
+                    else { throw Usage.parameters }
+                    return try TrioAdapt.OffsetTrial(
+                        number: subject, seed: seed, scenario: scenario, policy: policy
+                    ).world().run(controller, steps: steps)
+                }
                 if option == "development" {
                     let training = try TrioAdapt.ForecastTraining(
                         number: subject, seed: seed, scenario: scenario, policy: policy
@@ -261,6 +284,40 @@
             default: throw Usage.parameters
             }
             try export(samples)
+        }
+
+        private static func writeEvaluation(_ command: String, _ arguments: [String]) throws {
+            guard arguments.count == (command == "offset-evaluate" ? 5 : 6),
+                  let subject = Int(arguments[1]), let seed = UInt64(arguments[2]),
+                  let scenario = TrioAdapt.Scenario(rawValue: arguments[3]),
+                  let response = TrioAdapt.RegimeResponse(TrioAdapt.RegimeResponse.selectedIndex)
+            else { throw Usage.parameters }
+            func write<T: Encodable>(_ manifest: T, _ traces: [[TrioAdapt.Trial.Sample]]) throws {
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                try FileHandle.standardError.write(contentsOf: encoder.encode(manifest))
+                for trace in traces { try export(trace) }
+            }
+            if command == "schedule-search" {
+                guard let arm = TrioAdapt.ScheduleSearch.Arm(rawValue: arguments[4]),
+                      let mode = TrioAdapt.ScheduleStudy.Mode(rawValue: arguments[5]) else { throw Usage.parameters }
+                let study = TrioAdapt.ScheduleStudy(subject: subject, seed: seed, scenario: scenario, arm: arm, mode: mode)
+                let offset = try (401 ... 404).contains(subject)
+                    ? TrioAdapt.OffsetTrial(number: subject, seed: seed, scenario: scenario, policy: .standard) : nil
+                let result = try study.run(response: response, offset: offset)
+                return try write(result.evidence, result.traces)
+            }
+            guard let policy = TrioAdapt.ReviewPolicy(rawValue: arguments[4]) else { throw Usage.parameters }
+            if command == "offset-evaluate" {
+                let trial = try TrioAdapt.OffsetTrial(number: subject, seed: seed, scenario: scenario, policy: policy)
+                let result = try TrioAdapt.OffsetEvaluation.evaluate(trial, response: response)
+                return try write(result.evidence, result.traces)
+            }
+            let study = try TrioAdapt.RegimeEvaluation(
+                subject: subject, seed: seed, scenario: scenario, policy: policy, option: arguments[5]
+            )
+            let result = try study.run(response: response)
+            try write(result.evidence, result.traces)
         }
 
         private static func export(_ samples: [TrioAdapt.Trial.Sample]) throws {

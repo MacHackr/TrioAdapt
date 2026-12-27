@@ -946,3 +946,32 @@ python3 Research/Study/prefix_spots.py coordination --write
 
 Ohne Option prüft das Programm die archivierten Belege gegen
 die endgültigen Serien und die drei ursprünglichen Kontrollstapel.
+
+## Gemeinsames Swift-Programm für TA‑10c, TA‑11 und TA‑12
+
+Die Auswahl aus `1ceb6a483` bindet den Wechselfilter an Index 1.
+Die vier nachfolgend erzeugten Startprofile stehen in
+`Generated/OffsetProfiles.swift` im Verzeichnis
+`Trio/Sources/APS/TrioAdapt`. Alle drei Studien benutzen denselben
+Release. Die frühere Suche von TA‑10b behält ihre eigene Binärdatei.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 Research/Study/regime_freeze.py
+python3 Research/Model/offset_design.py
+Research/swift.sh test --filter 'Offset(Trial|Evaluation)Tests|RegimeEvaluationTests|ScheduleSearchTests|LockedStudyTests'
+Research/swift.sh build -c release --product trio-study
+python3 Research/Support/check_study_commands.py AlgorithmPackage/.build/release/trio-study
+```
+
+Der letzte Befehl überprüft 30 verbotene oder unvollständige
+Aufrufe. Jeder muss eine Fehlermeldung liefern, ohne eine Teilkurve
+auszugeben. Auch der neutrale Eingang bleibt für den ursprünglichen
+Trio-Arm und die rückblickende Terminplanung gesperrt.
+
+In einem **neuen** Messordner anschließend die überprüfte
+Programmdatei einmalig nach
+`Research/.build/regime-reference/trio-study` kopieren. Die Rechenwege
+prüfen ihre Identität vor der Wiederaufnahme. Eine abweichende
+Plattform oder Binärdatei benötigt eigene Messordner. Die
+Freigabeschritte der drei Studien bleiben voneinander unabhängig.

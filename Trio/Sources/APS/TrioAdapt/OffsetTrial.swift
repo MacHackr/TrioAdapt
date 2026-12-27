@@ -24,6 +24,17 @@ extension TrioAdapt {
         let scenario: Scenario
         let policy: ReviewPolicy
 
+        init(number: Int, seed: UInt64, scenario: Scenario, policy: ReviewPolicy) throws {
+            guard let index = Hovorka.Parameters.offsetHoldout.firstIndex(where: { $0.number == number }),
+                  Hovorka.Parameters.offsetMinutes.indices.contains(index),
+                  let condition = Condition(rawValue: seed)
+            else { throw Metabolism.Failure.invalidInput }
+            try self.init(
+                profile: Hovorka.Parameters.offsetHoldout[index], startMinute: Hovorka.Parameters.offsetMinutes[index],
+                condition: condition, scenario: scenario, policy: policy
+            )
+        }
+
         init(
             profile: Hovorka.Parameters, startMinute: Int, condition: Condition,
             scenario: Scenario, policy: ReviewPolicy

@@ -2701,3 +2701,23 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Nächste Schritte nach Sicherung dieses Stands sind die getrennte
   TA-10b-Testgruppe und das erstmalige Erzeugen der vier vorab
   definierten TA-11-Modelle.
+
+## 2026-12-27 05:00 · 196 · TA‑10c bis TA‑12 · Gemeinsame Studienfassung
+
+- Nach Sicherung der Auswahl 1ceb6a483 vier synthetische
+  Hovorka-Profile 401–404 erzeugt und neu überprüft. TA-11
+  teilt die äußere Reizfolge über alle drei Startbedingungen.
+  9300 bleibt auf die prädiktiven Arme beschränkt.
+- Gesonderte Befehle für die TA-10c-Vergleiche, TA-11 und die
+  rückblickende TA-12-Terminsuche. Der virtuelle Einzel- und
+  Stapelpfad für das unveränderte Trio akzeptiert ausschließlich
+  die beiden vorab bestimmten TA-11-Abweichungen.
+- 12 Swift-Tests in fünf Gruppen bestanden. 30 unzulässige
+  Aufrufe in Debug und Release ohne Teilausgabe abgewiesen.
+  Swift 6.2.3 unter Linux, Release für alle drei Studien in
+  Research/.build/regime-reference/trio-study, SHA-256
+  233c921b07a042ec4fdd4e98dc393da6299c0a4d2aa3160e207606f64700b2ff.
+- Für die Trio-Referenz müssen vorab 20 vollständige
+  historische Einzelkontrollen übereinstimmen. Auch für die
+  beiden prädiktiven Messreihen und die Terminplanung gelten
+  die jeweils getrennten Kontrollen der Protokolle.
