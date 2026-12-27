@@ -4832,3 +4832,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Im Hauptlauf der logarithmischen Option wurde 006/4101, eintägiger Rückgang mit Tagesprüfung, durch die 1.200-Sekunden-Grenze verworfen. Zusatzbefehl zum Wiederholen genau eines fehlenden Schlüssels mit der längeren Prozessfrist. Programm und Plan werden vorher und nachher geprüft. Kein Schreibzugriff auf bestehende Rohdaten, Übersichten oder Fehlerberichte.
 - Zehn Tests bestanden. Nach Beendigung des gesamten ersten Durchgangs die unveränderte Kampagne erneut aufrufen. Erst deren eigener leerer Fehlerbericht und die vollständige Nachrechnung geben die Veröffentlichung frei.
+
+## 2026-12-27 11:43 · 360 · TA‑01 · Modellannahmen des ersten vollständigen Originalprofils
+
+- Zwölf vollständige Einzelverläufe mit Profil 003 und den Startwerten 7101/7102 in den beiden Zusatzvarianten Quest und ohne simulierte Rettung nachgerechnet. Reizfolgen und Messfelder stimmen mit der geplanten Vergleichsgruppe überein.
+- Teilprüfsumme e4bae8ebe11fc4a82527eca2caeae3b75f6d252b82afbc18689735e2be17d7aa. Die 96er-Reihe bleibt bis zur vollständigen Auswertung von den anderen Originalversuchen getrennt.
