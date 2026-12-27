@@ -4188,3 +4188,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Eine neutrale und neun ungünstige Auslassungen.
 - Die Folgereihen 301–308 und 401–404 stehen noch aus.
   Keine Auslassung wird in der Geräteanbindung verwendet.
+
+## 2026-12-27 09:34 · 301 · TA-19 – eigenständige Rekonstruktion aus den Falltabellen
+
+- Separate Fallwahl ohne Import der ursprünglichen
+  Auswertung. Kontrollen für Reizfolge, Abdeckung,
+  Tageswerte und Zählstände. Alle 14 Schwellen, Punktwerte
+  und Intervallgrenzen müssen gegen beide historischen
+  Berichtsformate stimmen.
+- Fünf weitere Tests und Probelauf an allen 18 internen
+  Paaren erfolgreich, einschließlich der ergänzten Kontrolle
+  auf 201–208. Kein lokaler Swift- oder Rohdatenstand nötig.
+- Jetzt Berichte der vollständigen Neugewichtung erzeugen und
+  erneut prüfen. Keine Vermischung mit der ursprünglichen
+  Entscheidung oder den noch laufenden Referenzgruppen.
