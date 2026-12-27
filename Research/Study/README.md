@@ -109,8 +109,9 @@ Nachrechnungen aus und überschreibt keinen abweichenden Stand.
 
 Nach Veröffentlichung beider Indizes prüft
 [`final_check.py`](final_check.py) zusätzlich die
-[niedrigen Abschnitte](EXPOSURE.md) und die 96 Paare aus
-Sensorarchiv und Modellbereichen. Ein vollständiger Lauf auf
+[niedrigen Abschnitte](EXPOSURE.md), die 96 Paare aus
+Sensorarchiv und Modellbereichen und die [zeitliche Aufteilung der
+1.016 direkten Vergleichspaare](CLOCK_OVERLAP_RUN.md). Ein vollständiger Lauf auf
 einem **festen Commit** braucht Python und NumPy, keinen Zugriff
 auf Apple-Dienste oder die Arbeitsordner der Simulationen.
 

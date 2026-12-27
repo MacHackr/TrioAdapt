@@ -113,6 +113,7 @@ def audit(section):
         check("verify_results", "--strict", "--profiles", "--reports")
     check("exposure", "all")
     check("app_plasma", "all")
+    check("clock_report", "all")
     if section in ("pairs", "all"):
         temporary_reports()
         paired_reports()

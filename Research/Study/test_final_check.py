@@ -81,7 +81,8 @@ class FinalArchiveTests(TestCase):
                 redirect_stdout(StringIO()):
             audit("quick")
             self.assertEqual([x.args for x in launch.call_args_list],
-                             [("verify_results", "--strict"), ("exposure", "all"), ("app_plasma", "all")])
+                             [("verify_results", "--strict"), ("exposure", "all"), ("app_plasma", "all"),
+                              ("clock_report", "all")])
 
     def test_concurrent_change_fails_at_end(self):
         with patch("final_check.snapshot", side_effect=[{}, {self.data: b"another"}]), \

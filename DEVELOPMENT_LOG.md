@@ -5281,3 +5281,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Matrix aus den vier zeitgleichen Bereichen wird gegen unabhängige Mengen der Fünf-Minuten-Positionen geprüft. Jedes Ergebnis trägt gemeinsame, nur bei Trio, nur beim Lernverfahren erfasste und gegenüber Trio veränderte Minuten. Auftreten beider Richtungen wird pro Zeitabschnitt am einzelnen Paar bestimmt. Eine Summe über Tageskennzeichen wäre für den Sechstagesvergleich falsch.
 - Sechs Tests erfolgreich. Alle 16 Zellen, die Grenzwerte, gegenläufige Tage mit Nettodifferenz null, Lücken, Modellwerte, widersprüchliche Ausgangssummen und doppelte Paare geprüft. Nächster Schritt ist der Abgleich der gesicherten Original- und Lernkurven.
+
+## 2026-12-27 15:40 · 444 · TA‑24 · Lernkurven mit den beiden Originalarchiven abgleichen
+
+- Die Lernseite der sieben App-Vergleiche wird aus ihren Rohdateien abgeleitet und gegen die veröffentlichten Prüfsummen, Tageswerte und Gesamtwerte geprüft. Sensor- und Plasmaklassen des Originals kommen aus den vorhandenen iPhone-Ressourcen. Das neue Archiv enthält nur Darstellungsdaten. Kein Import in die App und kein Weg zu einer Regelentscheidung.
+- Ausführungsanleitung und Dateiformate in Research/Study/CLOCK_OVERLAP_RUN.md. Die Schlussprüfung enthält jetzt den erneuten Offline-Abgleich aller sieben Gruppen. 16 Tests bestanden. Erster Lauf über 80 Paare der Kombination, 1.120 Zeilen und 140 Summen erfolgreich aus den Rohdaten und nochmals ohne Rohdaten. Auswertungen je Datensatz gesondert sichern.
