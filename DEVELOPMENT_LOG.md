@@ -5228,3 +5228,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die reguläre lokale Xcode-Konfiguration konnte den Quellbaum umformatieren, GitHub-Releaseinformationen laden und den Crashlytics-Symbolupload starten. Alle drei Phasen aus dem experimentellen App-Ziel entfernt. Lokale Build-Informationen bleiben erhalten. Auflösung von Abhängigkeiten und Integrationen der Hersteller sind getrennt zu prüfen.
 - Der vollständige semantische Projektvergleich mit 3491b2b1 bestätigt ausschließlich diese drei entfernten Phasen und die zwei früheren Icon-Flags. Alle 18 Mitglieder des Workspace vorhanden. Erste Kontrolle fand doppelte Dateinamen bei sechs Frameworks. Auswertung nach wirksamer Zielplattform ergänzt. Für jedes der 30 lokalen iPhone-Frameworks genau ein Herstellerziel mit iOS-Build.
 - 35 Hilfstests bestanden und Apple-Skript auf Shellsyntax geprüft. Der Strukturtest läuft auf Apple künftig vor der Paketauflösung. Auch damit liegt kein kompilierter oder signierter iPhone-Build vor.
+
+## 2026-12-27 14:59 · 434 · TA‑02 · Hälfte der logarithmischen Hauptreferenz
+
+- Die vierte vollständige Profilgruppe ergänzt 40 weitere Verläufe auf 160/320. Der bestätigte Teilstand für 003–006 hat SHA-256 `82343c75d3e53b71223d0b2ccefd7558b050d6d463a7e7049197cfb62f4d5fe1`.
+- Die drei früheren Einzelabbrüche durch das Zeitlimit wurden mit demselben historischen Programm wiederholt. Der Abschluss erfordert weiterhin die vollständige erneute Kampagnenprüfung nach dem laufenden Durchgang. Keine Ergebniswertung aus dem Teilstand.
