@@ -2,7 +2,7 @@
 
 **Simulationen für einen isolierten technischen Prüfstand.** Keine Aussagen zur Behandlung oder zur tatsächlich eingesparten Arbeit von Menschen.
 
-**Keiner der 21 Vergleiche** erfüllt alle 14 Bedingungen anhand der Mittelwerte. Auch bei den 95-%-Intervallen erfüllt kein Vergleich alle Bedingungen. Mehrere Vergleiche verwenden dieselben Verläufe. Die Anzahl ist keine Schätzung einer Erfolgswahrscheinlichkeit.
+**Keiner der 28 Vergleiche** erfüllt alle 14 Bedingungen anhand der Mittelwerte. Auch bei den 95-%-Intervallen erfüllt kein Vergleich alle Bedingungen. Mehrere Vergleiche verwenden dieselben Verläufe. Die Anzahl ist keine Schätzung einer Erfolgswahrscheinlichkeit.
 
 [Hauptbefund und Unsicherheit](Analysis/README.md) · [Versuchsplan](../PROTOCOL.md) · [Verfahren und Datensätze](../ATLAS.md) · [Originalkurven](Originals/README.md)
 
@@ -35,6 +35,27 @@ Ein Link in der Verfahrensspalte führt zur Tabelle mit beiden Ausgangswerten un
 | [Gewichtete Prognosen](TA21/Analysis/primary-pool-vs-trio.csv) | −25 % | 7 / 9 | **−0,233** · **−0,228** | −0,259 · −0,192 | −0,063 · −0,002 | 12 · 7 |
 | [Lernende Grenzen](TA22/Analysis/primary-onlineBand-vs-trio.csv) | +25 % | 5 / 8 | +1,260 · +1,260 | −0,033 · −0,013 | 0 · 0 | 12 · 10 |
 | [Lernende Grenzen](TA22/Analysis/primary-onlineBand-vs-trio.csv) | −25 % | 6 / 9 | **−0,423** · **−0,307** | −0,425 · −0,307 | −0,065 · −0,009 | 12 · 10 |
+
+## [Wechsel der Modellfamilie](TA03/README.md)
+
+8 Profile, 16 Paare je Richtung und Prüfregel. Hier wird der erste Entwurf in einem Modell nach Hovorka erprobt. Die Wirkungsdynamik unterscheidet sich von der Hauptgruppe.
+
+| Verfahren | Bedarf | Änderungen | Im Ziel | Unter 70 | Unter 54 | Erfüllt |
+|---|---:|---:|---:|---:|---:|---:|
+| [Erster Entwurf](Analysis/transfer-vs-trio.csv) | +25 % | 10 / 12 | +0,861 · +0,521 | **+0,644** · **+0,347** | **+0,011** · **+0,011** | 4 · 0 |
+| [Erster Entwurf](Analysis/transfer-vs-trio.csv) | −25 % | **23 / 20** | **−0,984** · **−1,841** | **+0,072** · **+1,132** | −0,047 · **+0,087** | 4 · 0 |
+| [Kombination](Analysis/transfer-combined-vs-trio.csv) | +25 % | 10 / 12 | +1,139 · +0,691 | **+0,105** · **+0,127** | 0 · 0 | 10 · 5 |
+| [Kombination](Analysis/transfer-combined-vs-trio.csv) | −25 % | 19 / 20 | +0,101 · **−0,734** | −1,248 · **+0,145** | −0,188 · −0,123 | 10 · 5 |
+| [Mahlzeitengedächtnis](Analysis/transfer-memory-vs-trio.csv) | +25 % | 11 / 12 | +1,060 · +0,553 | **+0,112** · **+0,083** | 0 · 0 | 11 · 6 |
+| [Mahlzeitengedächtnis](Analysis/transfer-memory-vs-trio.csv) | −25 % | 10 / 20 | +0,669 · **−0,004** | −2,836 · −1,136 | −0,564 · −0,210 | 11 · 6 |
+| [Wechselfilter](TA10/Comparisons/transfer-regime-vs-trio.csv) | +25 % | 10 / 12 | +1,671 · +1,074 | **+0,170** · **+0,239** | 0 · **+0,004** | 7 · 5 |
+| [Wechselfilter](TA10/Comparisons/transfer-regime-vs-trio.csv) | −25 % | **20 / 20** | **−0,279** · **−1,197** | −1,100 · **+0,130** | −0,156 · −0,061 | 7 · 5 |
+| [Filter mit Gedächtnis](TA10/Comparisons/transfer-regimeMemory-vs-trio.csv) | +25 % | 10 / 12 | +1,646 · +0,951 | **+0,159** · **+0,206** | 0 · 0 | 11 · 5 |
+| [Filter mit Gedächtnis](TA10/Comparisons/transfer-regimeMemory-vs-trio.csv) | −25 % | 14 / 20 | +0,463 · **−0,242** | −2,781 · −0,864 | −0,510 · −0,184 | 11 · 5 |
+| [Gewichtete Prognosen](TA21/Analysis/transfer-pool-vs-trio.csv) | +25 % | 9 / 12 | +0,127 · **−0,094** | **+0,184** · **+0,333** | 0 · **+0,004** | 6 · 2 |
+| [Gewichtete Prognosen](TA21/Analysis/transfer-pool-vs-trio.csv) | −25 % | **20 / 20** | **−0,676** · **−1,081** | −0,174 · **+0,586** | −0,119 · −0,051 | 6 · 2 |
+| [Lernende Grenzen](TA22/Analysis/transfer-onlineBand-vs-trio.csv) | +25 % | 10 / 12 | **−0,007** · **−0,076** | **+0,691** · **+0,401** | 0 · 0 | 4 · 2 |
+| [Lernende Grenzen](TA22/Analysis/transfer-onlineBand-vs-trio.csv) | −25 % | **23 / 20** | **−1,566** · **−2,337** | **+0,300** · **+1,374** | −0,014 · **+0,094** | 4 · 2 |
 
 ## [Neue Profile für die Prognose](TA04/README.md)
 
@@ -85,7 +106,7 @@ Ein Link in der Verfahrensspalte führt zur Tabelle mit beiden Ausgangswerten un
 | [Filter mit Gedächtnis](TA11/Comparisons/trio-effects.csv) | +25 % | 5 / 8 | +5,259 · +3,530 | −0,022 · **+0,058** | 0 · 0 | 11 · 7 |
 | [Filter mit Gedächtnis](TA11/Comparisons/trio-effects.csv) | −25 % | **10 / 10** | +0,463 · **−0,441** | −1,816 · −0,130 | −0,492 · −0,297 | 11 · 7 |
 
-Noch ausstehende Gruppen für diese Übersicht sind Dynamische Insulinempfindlichkeit im Original und Wechsel der Modellfamilie. Die Übersicht enthält nur vollständig veröffentlichte Gruppen.
+Noch ausstehende Gruppen für diese Übersicht sind Dynamische Insulinempfindlichkeit im Original. Die Übersicht enthält nur vollständig veröffentlichte Gruppen.
 
 ## Fragen außerhalb dieser 14 Bedingungen
 

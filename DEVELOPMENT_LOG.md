@@ -6052,3 +6052,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Alle 16.777.216 Zuordnungen in der zweiten Modellfamilie, 64 zurückgehaltene Profilentscheidungen, zwölf Zusammenfassungen und 14 unabhängig errechnete Einzelgrenzen zweimal verifiziert.
 - 67.163 Zuordnungen einschließlich des Originals erreichen alle 14 Hauptbedingungen. Keine besteht zusätzlich den ergänzenden Test auf Modellglukose und Rettungen. Bei Wahl ausschließlich unter den sieben neuen Verfahren liegen die günstigsten Grenzen bei Anstieg 135 bzw. 115 Minuten über der Referenzzeit unter 70, summiert über 16 Fälle.
 - Mit Zurückhalten je eines Startwerts erzielt keine der vier Auswahlregeln mehr als 12 von 14 Punkten. Die Ergebnisse ergänzen die Website und den Gesamtbericht.
+
+## 2026-12-27 22:25 · 594 · Website · Zweites Modell mit vollständigem Originalvergleich
+
+- Die Profile 101–108 stehen mit allen 160 Paaren, beiden Messkanälen, sieben Verfahren und der vollständigen Profilwahl zur Verfügung. Auch die Ergebnisübersicht im Repository umfasst jetzt 28 Vergleiche. Keine der 28 Auswertungen erfüllt alle 14 Bedingungen.
+- Alle 48 Webtests und die Gesamtprüfung mit 720 Paaren aus 72 App-Paketen sowie den 768 Zeitmaßen bestanden. Die neue Einzeldatei ist bytegenau bestätigt. SHA-256 `d5824d5bfe7ac8b42871d63955a76e31668f8806a3e04ea15a4b502d11ff2cc1`. Es folgen die Einzelgrenzen für niedrige Werte im zweiten Modell.

@@ -20,7 +20,7 @@ ARMS = {
     "dynamic": ["logarithmic","sigmoid"],
 }
 # Only publish entire cohorts with their own denominators and original reference.
-AVAILABLE = ("primary","validation","coordination","offset")
+AVAILABLE = ("primary","validation","coordination","offset","transfer")
 LOCATION = {"regime":"TA10/Comparisons", "regimeMemory":"TA10/Comparisons",
             "pool":"TA21/Analysis","onlineBand":"TA22/Analysis"}
 

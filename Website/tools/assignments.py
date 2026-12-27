@@ -8,7 +8,7 @@ from math import comb
 
 from files import RESULTS, deliver, require, read, rows, sha
 
-AVAILABLE = ("primary",)
+AVAILABLE = ("primary","transfer")
 COHORTS = {
     "primary": (tuple(range(3, 11)), (4101, 4102, 4103, 4104)),
     "transfer": (tuple(range(101, 109)), (8101, 8102)),
