@@ -5652,3 +5652,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die ausführbare Gegenprobe 618e8dda266df5168b34f81003ee513cb5a50306295df65e687322f071ddda62 hat 009/4104 bei eintägigem Minderbedarf mit festem Profil im leeren Arbeitsordner ohne archivierte Eingangsdaten neu berechnet. 192 Stundenfortschritte und 1.728 Messzeitpunkte ohne Lücken.
 - Originalprojektion einschließlich Sensordaten, Faktoren, null Eingriffen, acht simulierten Rettungen und sämtlichen Modellbereichen in Python und mit der Swift-Ansicht geprüft. Sechs weitere Fälle laufen getrennt. Kein Apple-SDK- oder Gerätetest.
+
+## 2026-12-27 18:18 · 521 · TA‑05 · Hälfte der Referenz mit zwei Prüfgelegenheiten
+
+- Die fünf Szenarien von 204/9101 vervollständigen den vierten Block. 20/40 Verläufe in der Teiltabelle, SHA-256 15f0980bda5e1b72a926275892a9be0ddba6c8cb8389152409f2f2f1aafb6ce9. Viertes Sensorpaket aus den Rohdaten hergestellt und gegen den Tabellenstand geprüft.
+- Keine Hochrechnung aus den ersten vier Profilen. 526 Auswertungstests der unabhängigen Python-Umgebung bestanden.
