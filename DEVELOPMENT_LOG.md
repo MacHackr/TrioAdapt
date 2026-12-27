@@ -1384,3 +1384,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Kontrollanforderung vor der Interpretation ist insbesondere die
   exakte Wiederholung der früheren Befunde aus TA‑04 und TA‑06b.
   TA‑07 läuft unabhängig davon mit der gesicherten Binärdatei weiter.
+
+## 2026-12-27 00:48 · 102 · TA‑08 · stündliche Evidenz mit eigener Zeitbasis
+
+- `EvidenceClock` zählt verstrichene Intervalle und die Zeit seit
+  einem nutzbaren Stundenblock. Leere Stunden haben Masse und
+  Stimmengewicht null. Kein Glukosewert wird ersetzt. Vier Verfahren
+  mit der bisherigen Behandlung als Standard. Nach drei frischen
+  Messungen ist erst die nächste Differenz wieder verwendbar.
+- `ReversibleEstimate` berücksichtigt bei Bedarf belegte Intervalle
+  und die 24 Stunden zurückliegenden Phasen. Prognoseanpassung und
+  Planung bleiben gemeinsame Komponenten. Die Diagnose trennt
+  abgeschlossene Stunde, Schätzung und sichtbare Faktoränderung.
+- 18 Swift-Tests in vier Suiten bestanden, darunter Grenzen von 7 und
+  8 Intervallen, fehlender Endwert, Zeitpaarung, Verfall nach sechs
+  Stunden und die 24. fehlende Messung. Der ungestörte vollständige
+  Vergleichsfall ist einschließlich Aktionen und Modellzuständen
+  identisch. Die breitere Regressionsprüfung folgt mit dem Release.

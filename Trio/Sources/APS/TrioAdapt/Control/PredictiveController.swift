@@ -13,10 +13,13 @@ extension TrioAdapt {
         private var recentLow = 0
         private var extensionState: ForecastLearning?
         var forecastAudit: [ForecastCalibration.Audit] { extensionState?.calibration?.audit ?? [] }
+        var evidenceEvent: EvidenceEvent { extensionState?.reversible?.lastEvent ?? .none }
 
-        init(experiment: ForecastMode, options: ForecastOptions) {
+        init(experiment: ForecastMode, options: ForecastOptions, continuity: ObservationContinuity = .restart) {
             self.init(learning: true)
-            extensionState = ForecastLearning(experiment, options: options, tuning: estimator.parameters)
+            extensionState = ForecastLearning(
+                experiment, options: options, tuning: estimator.parameters, continuity: continuity
+            )
         }
 
         /// Fixed TA-01 pair. The ablation holds both estimate and uncertainty at their priors.
@@ -67,7 +70,7 @@ extension TrioAdapt {
 
             guard signal.update(input.sensor), let observed = input.sensor else {
                 estimator.invalidate(longGap: signal.loss >= 24)
-                extensionState?.interrupt(long: signal.loss >= 24)
+                extensionState?.interrupt(long: signal.loss >= 24, missing: input.sensor == nil, warming: signal.valid > 0)
                 return hold(input)
             }
             if observed < 85 || input.rescueGrams > 0 { recentLow = hour }
@@ -81,6 +84,8 @@ extension TrioAdapt {
                         event: input.announcedGrams + input.rescueGrams > 0
                     )
                 }
+            } else {
+                extensionState?.reversible?.finishRecovery()
             }
             let factor = extensionState?.reversible?.factor ?? estimator.factor
             let uncertainty = extensionState?.reversible?.uncertainty ?? estimator.uncertainty
@@ -115,7 +120,10 @@ extension TrioAdapt {
 
         private mutating func reset() {
             if let state = extensionState {
-                self = Self(experiment: state.mode, options: state.options)
+                self = Self(
+                    experiment: state.mode, options: state.options,
+                    continuity: state.reversible?.clock.policy ?? .restart
+                )
             } else {
                 self = Self(estimator.method, parameters: estimator.parameters)
             }

@@ -20,15 +20,18 @@ extension TrioAdapt {
         var reversible: ReversibleEstimate?
         var calibration: ForecastCalibration?
 
-        init(_ mode: ForecastMode, options: ForecastOptions, tuning: PredictiveParameters) {
+        init(
+            _ mode: ForecastMode, options: ForecastOptions, tuning: PredictiveParameters,
+            continuity: ObservationContinuity = .restart
+        ) {
             self.mode = mode
             self.options = options
-            if mode != .calibrated { reversible = ReversibleEstimate(options.change) }
+            if mode != .calibrated { reversible = ReversibleEstimate(options.change, continuity: continuity) }
             if mode != .reversible { calibration = ForecastCalibration(settings: options.prediction, tuning: tuning) }
         }
 
-        mutating func interrupt(long: Bool) {
-            reversible?.interrupt(long: long)
+        mutating func interrupt(long: Bool, missing: Bool = false, warming: Bool = false) {
+            reversible?.interrupt(long: long, missing: missing, warming: warming)
             calibration?.interrupt(clearFits: long)
         }
 
