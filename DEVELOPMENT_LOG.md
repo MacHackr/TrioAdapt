@@ -5966,3 +5966,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 160 Paarverläufe in zehn Gruppen neu aus der Referenz und dem ersten Entwurf bewertet und erneut verifiziert. Bei sinkendem Bedarf unter täglicher Prüfung liegen acht Paare kürzer unter 70. Im Mittel verschlechtert sich die Zeit dennoch.
 - 108 statt 71 mindestens 15 Minuten lange Abschnitte unter 70, 16 statt zehn unter 54 und 125 statt 85 simulierte Rettungen in diesem Feld.
+
+## 2026-12-27 22:18 · 577 · Zweites Modell · Die beiden Kanäle der Referenz auf dem iPhone
+
+- Die Referenzpakete für die Profile 101–108 um 160 Modellverläufe ergänzt. Alle 16 Dateien sowohl mit den Rohdaten als auch im eigenständigen Abgleich geprüft.
+- Bei Rückgang unter täglicher Prüfung treten 750 der 3.160 simulierten Minuten unter 70 nur im Modell auf. Für die Gleichzeitigkeit zwischen beiden Reglern folgt die gesonderte Auswertung in TA‑24.

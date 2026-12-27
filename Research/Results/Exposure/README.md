@@ -252,3 +252,15 @@ ohne Nachstellen nimmt die Zahl der Rettungen trotz häufigerer
 und insgesamt längerer niedriger Abschnitte ab.
 
 [Gruppen](transfer-trio-groups.csv) · [Fälle](transfer-trio-cases.csv) · [Prüfbeleg](transfer-trio.json)
+
+## Zweites Modell · Die beiden Kanäle der Referenz auf dem iPhone
+
+Die 16 zusätzlichen Pakete enthalten für den Originalregler die
+simulierte Plasmazone an jedem Messzeitpunkt. Über 16 Fälle mit
+sinkendem Bedarf bei täglicher Prüfung liegen Sensor und Modell
+in 2.410 Minuten gemeinsam unter 70 mg/dl. Weitere 1.435 Minuten
+liegen nur am Sensor und 750 nur im Modell unter dieser Grenze.
+Unter 54 sind es 190 gemeinsame Minuten, 255 nur am Sensor und
+125 nur im Modell. Es handelt sich um einen Vergleich innerhalb
+von Trio. Die Angaben sind über die Fälle summiert.
+[Zeitgleiche Zuordnung](transfer-plasma.csv) · [Prüfsummen](transfer-plasma.json)
