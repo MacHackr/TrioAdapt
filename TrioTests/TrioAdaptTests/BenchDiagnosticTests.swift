@@ -4,9 +4,9 @@ import Testing
 @Suite("TrioAdapt · Local callback exercises") struct BenchDiagnosticTests {
     typealias Audit = TrioAdapt.BenchDiagnostic
 
-    @Test("The sixteen examples have known outcomes and never share state")  func deterministic() {
+    @Test("The seventeen examples have known outcomes and never share state") func deterministic() {
         let first = Audit.run()
-        #expect(first.count == 16)
+        #expect(first.count == 17)
         #expect(first == Audit.run())
         #expect(first.map(\.example) == Audit.Example.allCases)
         #expect(first.filter { !$0.passed }.map(\.example) == [])
@@ -20,7 +20,19 @@ import Testing
         }
     }
 
-    @Test("A delayed response and a second APS entry cannot add a second tick")  func replay() throws {
+    @Test("A one-minute reading while waiting retains the first receipt and callback clock") func inFlight() {
+        let steps = Audit.exercise(.inFlight).steps
+        #expect(steps.map(\.second) == [0, 30, 31, 61, 64, 65])
+        #expect(steps[3].window?.stage == .reply)
+        #expect(steps[3].window?.remaining == 29)
+        #expect(steps[3].status.ignored == 1)
+        #expect(steps.last?.status.ticks == 1)
+        #expect(steps.last?.status.syncOffset == 63)
+        #expect(steps.last?.status.latency == 35)
+        #expect(steps.last?.window?.remaining == 400)
+    }
+
+    @Test("A delayed response and a second APS entry cannot add a second tick") func replay() throws {
         for example in [Audit.Example.restart, .duplicate] {
             let snapshots = Audit.exercise(example).steps
             let i = try #require(snapshots.firstIndex { $0.action == .oldReply })
@@ -30,7 +42,7 @@ import Testing
         }
     }
 
-    @Test("The borderline instant is included and the first late input ends the test")  func limits() throws {
+    @Test("The borderline instant is included and the first late input ends the test") func limits() throws {
         for example in [Audit.Example.aged, .silent, .timeout] {
             let steps = Audit.exercise(example).steps
             let i = try #require(steps.firstIndex { $0.status.fault == .expired })

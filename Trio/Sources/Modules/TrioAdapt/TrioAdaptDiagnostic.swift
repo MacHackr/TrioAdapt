@@ -113,6 +113,7 @@ private extension TrioAdapt.BenchDiagnostic.Example {
         switch self {
         case .regular: return "Fünf-Minuten-Takt"
         case .fast: return "Ein-Minuten-Takt"
+        case .inFlight: return "Neuer Wert vor der Antwort"
         case .alternating: return "Wechselnde Verzögerungen"
         case .duplicate: return "Doppelte Antwort"
         case .restart: return "Antwort nach Neustart"
@@ -134,6 +135,7 @@ private extension TrioAdapt.BenchDiagnostic.Example {
         switch self {
         case .regular: return "Drei Messungen im Abstand von fünf Minuten erhalten jeweils eine eigene Bestätigung."
         case .fast: return "Vier zusätzliche Messungen zwischen zwei Takten werden übersprungen."
+        case .inFlight: return "Der zusätzliche Wert bei Sekunde 61 ersetzt den ersten Wert nicht. Dessen ursprüngliche Frist gilt weiter."
         case .alternating:
             return "Nach 45 Sekunden Vorlauf folgt ein Messwert mit 45 Sekunden Verspätung. Beim letzten Takt ist er genau 120 Sekunden alt."
         case .duplicate: return "Die wiederholte Antwort darf keinen zweiten Takt erzeugen."

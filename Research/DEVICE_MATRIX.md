@@ -60,6 +60,16 @@ dauerhaften BLE-Wecksignale des Pumpenmanagers an. Ein Treiber kann
 selbstständig kommunizieren. Angefangene Funkvorgänge können nach
 Testende auslaufen.
 
+Für Sensoren mit engerem Takt als fünf Minuten zusätzlich das
+Überlappen mit einer noch ausstehenden Verarbeitung prüfen. Im
+lokalen Selbsttest **Neuer Wert vor der Antwort** kontrollieren,
+anschließend im isolierten Simulator die Zahl tatsächlich begonnener
+Abfragen protokollieren. Der Zusatzwert bei Sekunde 61 muss dort als
+übersprungen zählen. Es darf keine zweite Abfrage entstehen. Ohne
+Antwort endet die ursprüngliche Frist bei Sekunde 90 einschließlich.
+Eine Antwort in Sekunde 91 ist zu spät. Für den Übertrag auf einen
+bestimmten Treiber ist ein eigener Testnachweis erforderlich.
+
 Nach dem Rückruf erfolgt die Prüfung von Manageridentität und
 stabilem Status asynchron auf
 der vorhandenen Gerätewarteschlange. So führt die Rückgabe des Treibers

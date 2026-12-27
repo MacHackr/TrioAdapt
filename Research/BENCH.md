@@ -34,6 +34,16 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   Abtastungen schneller Sensoren erzeugen keinen Takt. Das 5-Minuten-Raster
   erlaubt 45 Sekunden Abweichung vom ersten Messpunkt. Die Grenze driftet
   nicht mit jeder Einzelmessung weiter.
+- Die Annahme eines Wertes belegt seinen Platz im Raster sofort.
+  Auch während der Wartezeit auf die Gerätewarteschlange, Antwort
+  oder APS-Verarbeitung zählt der nächste freie Platz. Zwei gültige
+  Rasterzeiten liegen selbst an den entgegengesetzten Grenzen
+  mindestens 300 − 2 × 45 = 210 Sekunden auseinander. Die frühere
+  Messung ist höchstens 120 Sekunden verwendbar. Solange sie noch
+  gültig ist, kann ein frischer Zusatzwert daher nie schon zum
+  nächsten Platz gehören. Er verlängert keine der beiden Fristen.
+  Ein Quellwechsel, ungültiger neuer Wert, Signalverlust oder eine
+  abgelaufene Frist stoppt den Test weiterhin.
 - Nach der asynchronen Speicherung wird die Quelle erneut geprüft.
   Ein Plugin muss weiter zum aktiven CGM-Manager gehören. Erst ein
   von der laufenden Sitzung angenommener Messpunkt löst die Meldung
@@ -369,15 +379,22 @@ Research/swift.sh test -c release --filter CohortArchiveTests
 ### Lokaler Selbsttest der Signalkette
 
 Unter **Geräte** vor der Bestätigung **Signalkette lokal prüfen** wählen.
-Die Karte verwendet 16 getrennte Instanzen von `BenchLink` und virtuelle
+Die Karte verwendet 17 getrennte Instanzen von `BenchLink` und virtuelle
 Zeitstempel. Sie enthält weder einen Gerätemanager noch eine Referenz
 auf die gemeinsame Sitzung. Die Ergebnisse verschwinden beim Wechsel
 in die eigentliche Gerätesitzung oder beim Verlassen der Ansicht.
 
-- Fünf Folgen prüfen reguläre Takte, zusätzliche Messwerte, abwechselnde
-  Verzögerungen, doppelte Antworten und einen Neustart. Bei **Antwort nach
+- Sechs Folgen prüfen reguläre Takte, zusätzliche Messwerte zwischen
+  Takten oder vor der Bestätigung, abwechselnde Verzögerungen,
+  doppelte Antworten und einen Neustart. Bei **Antwort nach
   Neustart** bleibt die Sitzung in Sekunde 22 trotz Antwort und APS-Aufruf
   im Wartezustand. Erst in Sekunde 24 zählt der erste Takt.
+- Bei **Neuer Wert vor der Antwort** kommt eine 30 Sekunden alte
+  Messung an. Nach der Anforderung bei Sekunde 31 trifft bei Sekunde
+  61 der nächste Minutenwert ein. Der ursprüngliche Beleg bleibt gültig.
+  Bei der Antwort in Sekunde 64 und beim APS-Takt in Sekunde 65
+  bezieht sich die Zeitmessung auf den ersten Wert. Es gibt genau
+  einen Takt und einen übersprungenen Eingang.
 - Elf Folgen müssen die Verarbeitung stoppen. Bei **Später APS-Takt**
   kommt beispielsweise die Pumpenbestätigung rechtzeitig, aber der
   Messwert ist beim nachfolgenden APS-Aufruf schon 121 Sekunden alt.
@@ -386,7 +403,7 @@ in die eigentliche Gerätesitzung oder beim Verlassen der Ansicht.
   unmittelbar danach. Ein Abbruch an der erwarteten Stelle gilt als
   bestanden. Bei einer Abweichung wird die erste auffällige Folge gewählt.
 
-Die drei portablen Tests der Suite `BenchDiagnosticTests` prüfen die
+Die vier portablen Tests der Suite `BenchDiagnosticTests` prüfen die
 festen Erwartungen, Wiederholbarkeit, ungültige Antworten und Fristen.
 Sie ersetzen keine Funk-, Treiber-, Geräte- oder iOS-Prüfung. Das
 Prüfprogramm verändert weder die Freigabe der Geräteeinrichtung noch

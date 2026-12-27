@@ -7,6 +7,7 @@ extension TrioAdapt {
         enum Example: String, CaseIterable, Sendable {
             case regular
             case fast
+            case inFlight
             case alternating
             case duplicate
             case restart
@@ -27,6 +28,7 @@ extension TrioAdapt {
                 case .alternating,
                      .regular: return Expected(ticks: 3)
                 case .fast: return Expected(ticks: 2, ignored: 4)
+                case .inFlight: return Expected(ticks: 1, ignored: 1)
                 case .duplicate,
                      .restart: return Expected(ticks: 1)
                 case .absent: return Expected(.pump, .missing)
@@ -168,6 +170,12 @@ extension TrioAdapt {
                 p.cycle(0)
                 for t in [61, 121, 181, 241] { p.sample(t) }
                 p.cycle(300)
+            case .inFlight:
+                p.sample(30, age: 30)
+                let ticket = p.request(31)
+                p.sample(61)
+                p.confirm(ticket, 64, sync: 63)
+                p.advance(ticket, 65)
             case .alternating:
                 p.cycle(0)
                 p.cycle(255)

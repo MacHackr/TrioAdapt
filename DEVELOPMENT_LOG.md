@@ -4934,3 +4934,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die optimierte Gruppenprobe prüft jetzt die Menge der sechs bekannten Szenariokennungen einschließlich der Gesamtzeile über alle neun Vorlaufzeiten. Unbekannte Kennungen können nicht mehr als Gesamtzeile erscheinen. Leere und doppelte Spalten werden vor dem Aufbau der Zuordnung abgewiesen.
 - Swift-Typprüfung aller drei Archivtests ohne Hinweis oder Fehler. Die vollständige numerische Prüfung folgt mit den restlichen Gruppen. Die statischen Prüfungen der Anwendung, alle 16 Hilfstests und 1.013 Verweise in 99 Markdown-Dateien bestanden.
+
+## 2026-12-27 12:50 · 380 · Prüfstand · Besetzte Zeitfenster und zusätzliche Messungen
+
+- Im isolierten Automaten mit Verzögerung von 30 Sekunden führte der folgende Minutenwert in allen drei Wartephasen zum vorzeitigen Stopp. Der Vergleich mit dem nächsten freien Rasterplatz beginnt jetzt bei Annahme der ersten Messung. Der Zusatzwert löst keinen Takt aus und verändert weder Frist noch Beleg.
+- Separat kompilierte Swift-Gegenprobe der alten und der neuen Fassung in allen drei Phasen. Zuvor jeweils Abbruch mit null Takten. Danach ein Takt und ein übersprungener Wert. In der zusätzlichen Direktprobe bestanden 1.080 Kombinationen aus Phase, Zeitversatz und Alter sowie die Negativfälle. Die gemeinsame SwiftPM-Suite läuft noch.
+- Die iPhone-Diagnose enthält eine 17. lokale Folge mit einem Eingang vor der Antwort. Bei der Durchsicht des gesamten Eingangswegs fiel daneben der unabhängige 210-Sekunden-Filter der Historie auf. Die volatile Auswahl für Minutensensoren wird als eigener Folgeschritt geprüft und integriert. Keine Geräteprüfung.

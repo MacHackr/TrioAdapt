@@ -196,7 +196,8 @@ extension TrioAdapt {
             }
             if let anchor {
                 let elapsed = measured.timeIntervalSince(anchor)
-                let expected = Double(status.ticks) * Self.interval
+                // A frame occupies its slot from admission, even before the APS callback.
+                let expected = Double(status.ticks + (frame == nil ? 0 : 1)) * Self.interval
                 if elapsed < expected - Self.allowedJitter {
                     status.ignored += 1
                     return false
