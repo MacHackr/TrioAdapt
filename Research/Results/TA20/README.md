@@ -136,3 +136,33 @@ gegenüber den jeweiligen **täglichen** Glukoseergebnissen
 von Trio. Sie sagt nichts über andere mögliche Regelungen aus.
 [Einzelpaare](primary-trio-pairs.csv) ·
 [Alle Regler](primary-trio-groups.csv)
+
+### 301–308 · Mahlzeitenregel und ein nicht auflösbarer erster Termin
+
+Für das Gedächtnisverfahren sind bei Anstieg und Abfall in je
+drei von acht Paaren die drei Sechstagesziele von Trio in beiden
+Welten erreichbar. Die gleiche erste Entscheidung ist dafür
+jeweils möglich. Unter der zusätzlichen Forderung nach strikt
+weniger Änderungen bleiben beim Anstieg null und beim Abfall
+drei Paare.
+
+Bei **301, Anstieg** wäre ohne das gemeinsame erste Zeitfenster
+das Minimum bei dauerhaftem Bedarf null Änderungen, bei einem
+Tag Mehrbedarf eine. In der kurzen Welt muss der erste Termin
+stattfinden. Unter derselben ersten Wahl wird dann auch im
+dauerhaften Verlauf eine Änderung nötig. Das Beispiel gilt
+für die Kombination und die Mahlzeitenregel mit Gedächtnis.
+
+Bei **307, Abfall, Kombination ohne Gedächtnis** genügen
+jeweils 16 der 32 Terminpläne den drei Sensorvorgaben.
+Im dauerhaften Verlauf ist der erste Termin bei allen 16
+erforderlich, beim eintägigen Abfall bei allen 16 ausgeschlossen.
+Es bleiben **null** Kombinationen mit derselben ersten Wahl,
+auch wenn alle späteren Entscheidungen frei sind. Die beiden
+bis dahin beobachteten Vorgeschichten stimmen überein. Das
+ist eine konkrete Grenze für die untersuchte Entscheidungsregel
+und die Ziele dieser beiden künstlichen Verläufe. Ein anderes
+Verfahren könnte andere Verläufe oder Entscheidungen erzeugen.
+
+[Belege für die einzelnen Fallpaare](coordination-trio-pairs.csv) ·
+[Zusammenfassung](coordination-trio-groups.csv)

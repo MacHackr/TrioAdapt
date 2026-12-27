@@ -4812,3 +4812,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Auslassung genau eines der acht Profile würde das Urteil des Mahlzeitengedächtnisses und des Wechselmodells mit Gedächtnis auf 14/14 ändern. Profil 308 bleibt in allen Auswertungen enthalten.
 - Mahlzeitengedächtnis 3.047.976 von 16.777.216 geordneten Neugewichtungen mit allen Punktzielen. Alle 56 Entscheidungen zu den Intervallen mit der exakten Zählung übereinstimmend. Die vier Auswertungen erneut verifiziert.
+
+## 2026-12-27 11:34 · 356 · TA‑20 · Ein unauflösbarer erster Termin beim Abfall in Profil 307
+
+- Die Kombination ohne Gedächtnis hat bei 307 im dauerhaften Fall 16 erreichbare Pläne, sämtlich mit erstem Termin. Beim eintägigen Abfall ebenfalls 16, sämtlich ohne ersten Termin. Keine gemeinsame erste Entscheidung trotz zweier einzeln erreichbarer Vorgaben und beliebiger späterer Wahl.
+- Bei 301 ist für zwei Regler bei Anstieg der gemeinsame erste Termin möglich, kostet aber eine zusätzliche Änderung gegenüber getrennter rückblickender Wahl. Für das Gedächtnis bei dauerhaftem und kurzem Abfall sind drei von acht Paaren mit weniger Änderungen in beiden Welten erreichbar. Beide Rechnungen über die 64 Paare identisch.
