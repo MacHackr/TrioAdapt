@@ -1,0 +1,25 @@
+{
+  "binary_sha256": "233c921b07a042ec4fdd4e98dc393da6299c0a4d2aa3160e207606f64700b2ff",
+  "comparisons": 24,
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "offset_analysis.py": "9eba47ecbb20dbee4bd7e6a587a97d07ce966e6ee0587a2743a93db075d04eae",
+    "offset_exact.py": "6057f3930e24c1f48fbf9ea0be623b91148262b63f59593ba42dc7c5616aae1b",
+    "offset_outcomes.py": "ad90403b8bc7a798693e41c57cfda1a6eff8ba081d90755ca9bb73472c1081a1",
+    "predictors.json": "3a5d455833c0a3d87bf0251ff9e5c141c2235d738959c8192f52c00a114daaa0",
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394"
+  },
+  "outputs": {
+    "controllers-condition.csv": "d36df385767a819cef9ebd430ffcfe290ef8a81441bf4a2a707f1bfd5f55c0a5",
+    "controllers-details.json": "beafd963bb19af9c8fbf5b1633c97f1cf83f38b1c384d555a144dd5661b709fd",
+    "controllers-effects.csv": "a6bf1490cd2cf1664f6d99c6ddfd55731687608426d39c0738d5610bf15dffaa",
+    "controllers-enumeration.csv": "5c1e33d0478ee06692ba7ffbdba48a3b1ac28423be40ce3e82192ef86d6d2b31",
+    "controllers-events.csv": "4b2a30a41bea2206808e77dd68db7ff943d7e02df2103f339bdd6aded22303fa",
+    "controllers-losses.csv": "a9538713c010fa25d382ce54ba2eb01c395a22361e29e175e17c3dd1571b8dba",
+    "controllers-summary.csv": "5982632f001032545081a44398de459af2219f971487d3f1eb18348de51d0843",
+    "errors.csv": "e51424c87f4575f5fb9f3b032effbb189a24c25fd394f199481e37671baab49d",
+    "profiles.csv": "5a299df71d8afbbb189eefe35df0f7d369b957576302044a590ee62d6a97e3d8"
+  },
+  "stage": "controllers"
+}

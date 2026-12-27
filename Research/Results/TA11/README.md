@@ -69,3 +69,114 @@ Startabweichung im Schätzer ausschließen.
 Alle Angaben beziehen sich ausschließlich auf synthetische
 Modelle. Die simulierten Profileingriffe sind keine beobachteten
 Handlungen von Menschen.
+
+## Vergleiche innerhalb von TrioAdapt
+
+**Kein Verfahren erfüllt in diesen 24 Paarungen alle 14 Bedingungen.**
+Die Übersicht unten bezieht sich ausschließlich auf die beiden
+abweichenden Startprofile zusammen. Die Spalten zählen Bedingungen
+von 14 und zusätzliche Warnsignale von 12. Bei gleichbleibender
+Glukosezeit erfordert ein Erfolg immer noch weniger simulierte
+Eingriffe in beiden Richtungen. Die Zähler eignen sich nicht
+als Rangliste der Sicherheit.
+
+| Paarung, jeweils links gegen rechts | Mittelwerte | Intervall vollständig günstig¹ | Warnsignale |
+|---|---:|---:|---:|
+| Erster Entwurf gegen denselben Planer ohne Lernen | 13 | 12 | 3 |
+| Wechselfilter gegen die Kombination aus TA‑04 | 5 | 4 | 6 |
+| Wechselfilter gegen dieselbe Regel ohne geschätzten Startfehler | 10 | 6 | 1 |
+| Wechselfilter mit Gedächtnis gegen TA‑07 | 5 | 3 | 5 |
+| Wechselfilter mit gegen ohne Gedächtnis | 12 | 6 | 1 |
+| Wechselfilter mit Gedächtnis gegen denselben ohne geschätzten Startfehler | 6 | 3 | 2 |
+
+¹ Einschließlich zulässiger Gleichheit bei den Glukosezeiten.
+Die [vollständige Aufzählung aller 256 Stichproben](Comparisons/controllers-enumeration.csv)
+zieht je vier ganze Modelle mit Zurücklegen. Sie liefert in allen
+24 Gruppen dieselben Anzahlen wie die 10.000 zufälligen Ziehungen
+auf Profilebene. Die Intervallgrenzen können sich unterscheiden.
+Die vier Modelle erlauben keine Aussage über die Streuung bei Menschen.
+
+### Was verändert der Wechselfilter?
+
+Links TA‑10 mit gemeinsamer Mahlzeitenvorgabe, rechts TA‑04.
+Differenzen der CGM-Zeiten in Prozentpunkten über sechs Tage.
+Anzahl tatsächlicher simulierter Änderungen und Rettungen über
+alle acht Paare. Bei täglicher Prüfung fünf Termine je Verlauf.
+
+| Dauerhafter Bedarf | Profil | Δ TIR | Δ unter 70 | Δ unter 54 | Änderungen links / rechts | Rettungen links / rechts |
+|---|---|---:|---:|---:|---:|---:|
+| höher | fest | +0,492 | +0,036 | 0 | 0 / 0 | 1 / 0 |
+| höher | täglich geprüft | +0,528 | +0,029 | 0 | 5 / 5 | 1 / 0 |
+| niedriger | fest | −0,318 | +0,130 | +0,022 | 0 / 0 | 50 / 46 |
+| niedriger | täglich geprüft | −0,109 | −0,007 | +0,036 | 10 / 8 | 35 / 34 |
+
+Die Zunahme unter 70 bei festem Profil und geringerem Bedarf liegt
+im vollständigen 95-Prozent-Profilintervall bei +0,043 bis +0,275
+Punkten. Vor allem die Kombination von zu hohem Startprofil und
+anschließend gesunkenem Bedarf ist problematisch. Für den
+Wechselfilter ergeben sich hier **5,584 %** unter 70 und 46
+Rettungen über vier Verläufe. Bei niedrigerem Startprofil sind
+es **0,651 %** und vier Rettungen. Mit der täglichen Regel
+entfallen beim höheren Start sieben Änderungen auf den Wechselfilter
+und fünf auf TA‑04. Beim niedrigeren Start sind es drei für beide.
+
+Die Wirkung des Mahlzeitengedächtnisses ist getrennt erkennbar.
+Bei gesunkenem Bedarf und festem Profil erhöht das Gedächtnis
+innerhalb von TA‑10 die Zielzeit um 0,904 Punkte und verringert
+die Zeit unter 70 um 1,244 sowie unter 54 um 0,260 Punkte. Die
+Rettungen sinken von 50 auf 25. Im Vergleich zur früheren
+Gedächtnisregel TA‑07 gehen dagegen 0,304 Punkte Zielzeit verloren,
+die Zeit unter 70 steigt um 0,210 Punkte und die Rettungen von
+22 auf 25. Beide Perspektiven sind für die Einordnung wichtig.
+
+### Erkennt der Filter den Ursprung einer Abweichung?
+
+Vor dem wahren Wechsel ist die richtige zeitliche Komponente null.
+Bei niedrigerem Start sinkt ihr mittlerer absoluter Fehler durch
+die zusätzliche Schätzung des Anfangsfehlers von 0,196 auf 0,083.
+Bei höherem Start sinkt er von 0,168 auf 0,075. Alle Werte sind
+Logarithmen im Modell. Die [Fehler nach Zeitpunkt](Comparisons/errors.csv)
+zeigen auch große Verwechslungen im Einzelfall.
+
+**Gegenbeispiel im iPhone-Tab**. Bedarfswechsel wählen, Modell
+Startabweichung, Profil 403, Start −15 %, unveränderter Bedarf und
+festes Profil. Unter Beginn die zeitliche Komponente ablesen.
+Nach den beiden Einlauftagen schätzt der Filter bereits +25,01 %
+Wechsel. Nach 24 Stunden sind es +28,11 %, nach 143 Stunden
++33,82 %. Tatsächlich bleibt der Bedarf in allen acht Tagen
+konstant. Der nominelle Eingangsfehler fällt durch die Rundung
+etwas größer aus, liegt aber innerhalb des darstellbaren Bereichs.
+Diese Verwechslung lässt sich also nicht allein mit der Grenze aus
+401/9301 erklären. Die Prozente sind `100 × expm1(change)` aus der
+[Einzeltabelle](estimates.csv). Die App rundet auf eine Nachkommastelle.
+
+### Geschwindigkeit und Pulsende
+
+Bei Mehrbedarf wird der Faktor im festen Profil innerhalb von
+24 Stunden in drei von acht Fällen auffällig, beim Vorgänger in
+sieben. Nach 48 Stunden sind es fünf gegen sieben. Zwei Anstiege
+bleiben beim Wechselfilter über alle sechs Tage unerkannt.
+Bei Minderbedarf sind es fünf gegen acht nach 24 Stunden und
+acht gegen acht nach 48 Stunden. Im konstanten Szenario wird eine
+gegenüber drei falschen Bewegungen relativ zum eigenen Vortag gezählt.
+Ein Startfehler kann schon in diesem Vortag enthalten sein.
+
+Nach dem 24-stündigen Anstieg erreicht der interne Faktor im
+Mittel nach 11,69 gegen 15,13 Stunden das Rückkehrkriterium.
+Nur drei gegen sieben hatten den Anstieg überhaupt erkannt.
+Nach dem Abfall dauert die Rückkehr 35,48 gegen 15,13 Stunden.
+Eine von acht Rückkehrzeiten des neuen Verfahrens bleibt unbeobachtet
+und wird dafür auf 120 Stunden begrenzt. Die Differenz von +20,35
+Stunden hat ein beschreibendes 95-Prozent-Intervall von +2,58
+bis +40,52 Stunden. Am ersten Tag nach dem Abfall sinken bei
+festem Profil gleichzeitig die Zielzeit um 0,477 und die Zeit
+unter 70 um 0,174 Punkte. Im täglichen Versuch werden über
+sechs Tage neun statt sieben Änderungen gezählt.
+
+[Zusammenfassung](Comparisons/controllers-summary.csv) ·
+[Schätzungen und Intervalle](Comparisons/controllers-effects.csv) ·
+[Einzelverluste](Comparisons/controllers-losses.csv) ·
+[Ereigniszähler](Comparisons/controllers-events.csv) ·
+[Vergleich der Ausgangseinstellungen](Comparisons/controllers-condition.csv) ·
+[Einzelbedingungen und Zeitmaße](Comparisons/controllers-details.json) ·
+[Herkunft](Comparisons/controllers.json)

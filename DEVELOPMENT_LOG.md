@@ -2848,3 +2848,22 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   der größten zugelassenen Anfangskomponente 0,18. Beibehalten.
 - Die 24 internen Vergleiche folgen getrennt. Die 80
   Referenzverläufe sind für die eigentliche Trio-Frage erforderlich.
+
+## 2026-12-27 05:20 · 205 · TA‑11 · 24 interne Vergleiche bei unterschiedlichen Startprofilen
+
+- Alle 336 Einzelbedingungen mit vollständiger Aufzählung
+  der 256 Stichproben auf Basis von vier Modellen rekonstruiert.
+  Prüfsummen aller zehn Vergleichstabellen und Berichte geprüft.
+  Die Anzahlen bei 10.000 zufälligen Ziehungen stimmen mit der
+  exakten Aufzählung überein. Kein Vergleich erreicht 14 von 14.
+- Bei gesunkenem Bedarf und festem Profil gegenüber TA-04
+  +0,130 Prozentpunkte unter 70. Bei täglicher Prüfung zehn
+  statt acht Eingriffe. Das Mahlzeitengedächtnis halbiert bei
+  festem Profil die simulierten Rettungen im Vergleich innerhalb
+  von TA-10. Gegenüber TA-07 verbleibt ein Nachteil.
+- Gegenbeispiel 403/9301 bei konstantem Bedarf dokumentiert.
+  Der Filter schreibt nach 143 Stunden einen Wechsel von
+  +33,82 Prozent zu. Bei einem 24-Stunden-Abfall ist die
+  begrenzte Rückkehrzeit im Mittel 20,35 Stunden länger als
+  beim Vorgänger. Keine neue Auswahl. Die Originalreferenz
+  ist ein gesonderter Schritt.
