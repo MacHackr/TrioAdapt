@@ -1,0 +1,62 @@
+{
+  "comparisons": [
+    [
+      "adapt",
+      "ablation"
+    ],
+    [
+      "combined",
+      "adapt"
+    ],
+    [
+      "memory",
+      "combined"
+    ],
+    [
+      "regime",
+      "combined"
+    ],
+    [
+      "regimeMemory",
+      "regime"
+    ],
+    [
+      "regimeMemory",
+      "memory"
+    ]
+  ],
+  "histories": 480,
+  "inputs": {
+    "JOINT_CASES.md": "adcf3406d46f1b7165f8dbe877b669547ab2e0caa6eefb14233a36b32634c191",
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "joint_analysis.py": "5d6ff043abfcdeee91085e7db701bff328ed52ca7f6d274795a08c7f54d8d562",
+    "joint_cases.py": "8a9fb15c91a0843177a21860c4397087c98784a23e4085fc00bdd704eaa72bea",
+    "joint_tables.py": "59e62757120cc720088c0d49af92eb342ff852900e914dbb0ceb7266f9735f0f",
+    "joint_verify.py": "ad5da56b5127c615a50e8324482f93e14d697f1f87fcc71ebf64b549660246eb",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "necessity.py": "cec9cfb763ca1d8c5718e9afc876f03d55ea52c4b0344fa60a3eb21619157b99",
+    "offset_runner.py": "4552b93a3526f53c9b6a928cec5e8e50a1f5c570e892b9c0fdccc0a400c1bc35",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "outputs": {
+    "offset-controllers-cases.csv": "e7270277f597e9da27b218036b010cf1581a1691e694e2438cc2ce5ed114329a",
+    "offset-controllers-directions.csv": "3f3461683ea128cbcb151b4665a3781980c734e66433e7e0367a7152b693c7d0",
+    "offset-controllers-profiles.csv": "0a9f4d3417901e5edab0031cde33b4d29390e7eaacf97baa297a22c2290ee338",
+    "offset-controllers-summary.csv": "afa8584eb3aaadbaaf78b9aa346599fb0a64378d4e4a318c9f076a6f8711bfdf"
+  },
+  "plan": "offset",
+  "profiles": 4,
+  "rows": {
+    "cases": 240,
+    "directions": 36,
+    "profiles": 360,
+    "summary": 90
+  },
+  "scored_sha256": "b4ca28b7755c0937d4dc5b56b3dc9a5ae6f9ec1e84650d1fb29d846a46dbc9f2",
+  "stage": "controllers",
+  "units": 8
+}

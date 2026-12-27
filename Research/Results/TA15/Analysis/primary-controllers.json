@@ -1,0 +1,62 @@
+{
+  "comparisons": [
+    [
+      "adapt",
+      "ablation"
+    ],
+    [
+      "combined",
+      "adapt"
+    ],
+    [
+      "memory",
+      "combined"
+    ],
+    [
+      "regime",
+      "combined"
+    ],
+    [
+      "regimeMemory",
+      "regime"
+    ],
+    [
+      "regimeMemory",
+      "memory"
+    ]
+  ],
+  "histories": 1920,
+  "inputs": {
+    "JOINT_CASES.md": "adcf3406d46f1b7165f8dbe877b669547ab2e0caa6eefb14233a36b32634c191",
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "joint_analysis.py": "5d6ff043abfcdeee91085e7db701bff328ed52ca7f6d274795a08c7f54d8d562",
+    "joint_cases.py": "8a9fb15c91a0843177a21860c4397087c98784a23e4085fc00bdd704eaa72bea",
+    "joint_tables.py": "59e62757120cc720088c0d49af92eb342ff852900e914dbb0ceb7266f9735f0f",
+    "joint_verify.py": "ad5da56b5127c615a50e8324482f93e14d697f1f87fcc71ebf64b549660246eb",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "necessity.py": "cec9cfb763ca1d8c5718e9afc876f03d55ea52c4b0344fa60a3eb21619157b99",
+    "offset_runner.py": "4552b93a3526f53c9b6a928cec5e8e50a1f5c570e892b9c0fdccc0a400c1bc35",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "outputs": {
+    "primary-controllers-cases.csv": "8882a7f637e81b33283868f44200baf9cb973fc476b35d0592fa6786b7263fca",
+    "primary-controllers-directions.csv": "378b8300cfc6b3d2c3d07e65fa6ead0f81d0a4a39bf9aca24f65e50ba1fa9cb8",
+    "primary-controllers-profiles.csv": "e495796b9e342e1318551693b116e0d8c9640c3df2abaa428847d7ca4f636d1a",
+    "primary-controllers-summary.csv": "317c2d6fddd3a2ba2ca1fcd28518cb5c20b4fcd852e8a800c762c634f1f68620"
+  },
+  "plan": "primary",
+  "profiles": 8,
+  "rows": {
+    "cases": 960,
+    "directions": 12,
+    "profiles": 240,
+    "summary": 30
+  },
+  "scored_sha256": "da1dc0f46cea5f1713679de533c0d20e065fdbe49b22c46a8a08ced6419aebb7",
+  "stage": "controllers",
+  "units": 32
+}

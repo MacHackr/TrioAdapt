@@ -3537,3 +3537,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   zum Abbruch. Vorgehen in JOINT_CASES_RUN.md beschrieben.
 - Nun zuerst die bereits veröffentlichten eigenen Verfahren auswerten.
   Direkte Originalvergleiche benötigen jeweils die vollständige Reihe.
+
+## 2026-12-27 07:26 · 255 · TA‑15 interne Vergleiche aller fünf vollständigen Gruppen
+
+- 2.080 Fallvergleiche in 28 internen Gegenüberstellungen, zweimal
+  erzeugt und über die zweite Berechnung zellenweise geprüft.
+  TA‑01 gegen ausgeschaltetes Lernen erreicht bei dauerhafter
+  Änderung alle 14 Mittelwertbedingungen. Nur 3/32 Fälle erfüllen
+  sie zugleich in beiden Richtungen. Alle drei stammen aus Profil 006,
+  zwei halten die zusätzlichen täglichen Bedingungen ein.
+- Bei TA‑04 stammen die Erfolge für Anstieg und Abfall aus verschiedenen
+  Profilen. Vollständige Tabellen, Nenner und Grenzen in TA15/README.md.
+  Direkte Originalvergleiche folgen nach Abschluss der jeweiligen Gruppen.

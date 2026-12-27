@@ -1,0 +1,80 @@
+# TA‑15 · Fallen die Vorteile im selben Fall zusammen?
+
+[Ergänzungsplan](../../Study/JOINT_CASES.md) ·
+[Rechenweg und Spalten](../../Study/JOINT_CASES_RUN.md)
+
+Das Ziel pro Fall ist streng. Bei täglicher Prüfgelegenheit muss
+mindestens eine tatsächliche Profiländerung entfallen. Weder bei
+festem noch bei geprüftem Profil darf Zielzeit verloren gehen oder
+die Zeit unter 70 bzw. 54 mg/dl steigen. **Derselbe Fall** bedeutet
+dasselbe synthetische Profil mit demselben Startwert. Die zwei
+Richtungen ändern nur den jeweils vorgegebenen Bedarfsverlauf.
+
+Der Vergleich der Mittelwerte nach [TA‑01](../../PROTOCOL.md)
+bleibt der primäre Maßstab. TA‑15 ist eine zusätzliche beschreibende
+Auswertung. Ihre Fallanteile schätzen keine Erfolgschancen für
+Menschen.
+
+## Was ändert das Lernen in der ersten Regelung?
+
+[32 Fälle je Szenario](Analysis/primary-controllers-cases.csv) ·
+[Profilsummen](Analysis/primary-controllers-profiles.csv) ·
+[Aufteilung](Analysis/primary-controllers-summary.csv) ·
+[Richtungspaare](Analysis/primary-controllers-directions.csv)
+
+Bei den dauerhaften Änderungen sind alle **14 Mittelwertbedingungen**
+gegenüber dem sonst gleichen Regler mit ausgeschaltetem Lernen
+erfüllt. Im selben Fall gelingt das gleichzeitig in beiden
+Richtungen **3 von 32 Mal**. Alle drei Fälle stammen aus **Profil
+006** mit den Startwerten 4102, 4103 und 4104. Die 32 Fälle sind
+acht Profile mit je vier Startwerten. Kein Profil erreicht das
+gemeinsame Ziel im Mittel seiner vier Startwerte in beiden Richtungen.
+
+| Bedarf | Weniger Änderungen und Ziel erreicht | Weniger, aber Glukosebedingung verletzt | Beide null | Gleich viele, positiv | Mehr |
+|---|---:|---:|---:|---:|---:|
+| Anstieg | 5 | 2 | 21 | 2 | 2 |
+| Abfall | 6 | 0 | 24 | 2 | 0 |
+| 24 h Anstieg | 0 | 0 | 28 | 2 | 2 |
+| 24 h Abfall | 0 | 2 | 28 | 2 | 0 |
+| Unverändert | 0 | 1 | 31 | 0 | 0 |
+
+Nur in sechs Fällen wird ohne Lernen überhaupt in beiden dauerhaften
+Richtungen eine Einstellung geändert. Eine Einsparung ist sonst
+rechnerisch ausgeschlossen. Das erklärt einen Teil der Differenz
+zwischen Mittelwert und Einzelfall. Die Auswahl nur solcher Fälle
+wäre ein Vergleich nach beobachtetem Ergebnis.
+
+Alle drei gemeinsamen Treffer halten auch die ergänzenden Grenzen
+im Modellplasma und bei den Rettungen ein. Sind zusätzlich die
+Glukosebedingungen **an jedem einzelnen Tag** gefordert, bleiben
+zwei Fälle. Die Reaktion des internen Faktors binnen 24 Stunden
+ist deutlich häufiger als das gemeinsame Ziel. Sie gelingt bei
+Anstieg 28 und bei Abfall 29 Mal.
+
+## Übertragung und spätere Verfahren
+
+Die Tabelle zeigt vorab untersuchte interne Vergleiche bei
+**dauerhafter** Änderung. Die jeweilige Datei enthält auch die
+anderen Kombinationen und beide Pulse. Die letzte Spalte zählt
+Fälle, in denen der Vergleichsregler in beiden Richtungen eine
+Einstellung änderte.
+
+| Gruppe und Reglervergleich | Fälle | Ziel bei Anstieg | Ziel bei Abfall | Beides im selben Fall | Vergleich in beiden aktiv |
+|---|---:|---:|---:|---:|---:|
+| [TA‑03](Analysis/transfer-controllers-directions.csv) · erster Entwurf gegen ausgeschaltetes Lernen | 16 | 1 | 7 | 0 | 5 |
+| [TA‑04](Analysis/validation-controllers-directions.csv) · Kombination gegen ersten Entwurf | 8 | 1 | 1 | 0 | 2 |
+| [TA‑07](Analysis/coordination-controllers-directions.csv) · Gedächtnis gegen Kombination | 8 | 0 | 3 | 0 | 2 |
+| [TA‑11](Analysis/offset-controllers-directions.csv) · Wechselfilter gegen Kombination | 8 | 0 | 0 | 0 | 2 |
+
+In [TA‑04](Analysis/validation-controllers-cases.csv) erfüllen die
+Mittelwerte wiederum alle 14 Bedingungen. Der Einzelerfolg bei
+Anstieg kommt von Profil 208, der bei Abfall von 202. Bei den
+beiden 24-Stunden-Pulsen erreicht das Mahlzeitengedächtnis in
+TA‑07 das gemeinsame Ziel in einem von acht Fällen. Die zusätzliche
+Prüfung jedes einzelnen Tages besteht dieser Fall nicht.
+
+Alle 2.080 Fallvergleiche dieser internen Stufe sind über zwei
+Rechenwege geprüft und aus den zusammengefassten Messungen
+reproduziert. Dieselben Verläufe gehen in mehrere Gegenüberstellungen
+ein. Die Zahl ist kein Stichprobenumfang. Diese Vergleiche ersetzen
+keinen Test gegen Trio 1.1.0.

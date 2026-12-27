@@ -1,0 +1,13 @@
+plan,method,reference,group,duration,n,profiles,up_and_down,up_only,down_only,neither,reference_active_both,reverse_both,guarded_both,daily_both,signal_both,signal_and_goal_both,reference_signal_both,mean_profiles,all_profiles,cohort
+transfer,adapt,ablation,transfer,sustained,16,8,0,1,7,8,5,0,0,0,11,0,0,1,0,0
+transfer,adapt,ablation,transfer,pulse,16,8,0,0,1,15,6,0,0,0,10,0,0,0,0,0
+transfer,combined,adapt,transfer,sustained,16,8,0,0,4,12,5,0,0,0,11,0,11,0,0,0
+transfer,combined,adapt,transfer,pulse,16,8,3,0,1,12,6,0,2,0,9,2,10,0,0,1
+transfer,memory,combined,transfer,sustained,16,8,0,0,5,11,4,0,0,0,11,0,11,0,0,0
+transfer,memory,combined,transfer,pulse,16,8,1,0,2,13,5,0,0,0,9,1,9,1,0,0
+transfer,regime,combined,transfer,sustained,16,8,0,0,0,16,4,0,0,0,7,0,11,0,0,0
+transfer,regime,combined,transfer,pulse,16,8,0,0,0,16,5,0,0,0,4,0,9,0,0,0
+transfer,regimeMemory,regime,transfer,sustained,16,8,0,0,4,12,4,0,0,0,7,0,7,0,0,0
+transfer,regimeMemory,regime,transfer,pulse,16,8,1,0,1,14,5,0,1,0,3,0,4,1,0,1
+transfer,regimeMemory,memory,transfer,sustained,16,8,0,0,0,16,4,0,0,0,7,0,11,0,0,0
+transfer,regimeMemory,memory,transfer,pulse,16,8,0,0,0,16,4,0,0,0,3,0,9,0,0,0
