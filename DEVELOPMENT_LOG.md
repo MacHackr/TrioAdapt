@@ -4559,3 +4559,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Beide Planungen verfehlen bei Abfall die Zielzeit. Die
   symmetrische Gegenprobe bleibt TA‑18 vorbehalten. 880 lokale
   Verweise geprüft.
+
+## 2026-12-27 10:31 · 328 · TA‑02 · Drittes logarithmisches Profil
+
+- Die vier Startwerte für Profil 005 mit fünf Bedarfsmustern
+  und jeweils zwei Profilregeln sind abgeschlossen. 120/320
+  direkt gemessene Verläufe aus den Rohdaten nachbewertet
+  und gegen den bisherigen Tabellenanfang geprüft.
+- SHA-256 der Zwischenfassung
+  131b7a852bd739d7a89f82cf284b9496a5d576acc5848b7b56e08179a967419c.
+  Die Referenz mit optionaler logarithmischer Einstellung
+  wird erst nach Abschluss als Gruppe ausgewertet.
