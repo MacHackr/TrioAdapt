@@ -5583,3 +5583,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:40 · 506 · TA‑11 · Eine Änderung weniger und vier mögliche Prüfungen mehr
 
 - TA‑11 mit gleicher rechnerischer Vorprüfung für beide Arme. 57.800 Originalpräfixe und 346.800 der eigenen Verfahren geprüft. Bei 15 Minuten 177/173 Termine und 33/34 Änderungen. Bei zehn Minuten 35/39 und dieselben Änderungen. Drei von 40 erfüllen bei zehn Minuten die verschärften gemeinsamen Anforderungen.
+
+## 2026-12-27 17:41 · 507 · 404/9302 · Identischer erster Tag und gegensätzliche Entscheidungen
+
+- 96 Paarungen aus Dauer- und Pulswelten zweimal geprüft. Beim ersten Entwurf für 404/9302 sind je acht Kalender für die drei Sensorbedingungen erreichbar, aber die erste Entscheidung muss entgegengesetzt ausfallen. Beim Wechselfilter bleibt die gemeinsame erste Wahl möglich, kostet aber eine zusätzliche Änderung.

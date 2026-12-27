@@ -196,3 +196,29 @@ zeigt gerade Profil 202 eine gegenläufige niedrige Plasmazeit.
 
 [Alle Planpaare je Fall](validation-trio-pairs.csv) ·
 [Zusammenfassung](validation-trio-groups.csv)
+
+## 404/9302 · Identischer erster Tag und gegensätzliche Entscheidungen
+
+Beim ersten Entwurf führt ein zu hohes Ausgangsprofil bei
+fallendem Bedarf zu einem Konflikt. Für den **dauerhaften**
+Rückgang erreichen acht von 32 Kalendern alle drei
+Sechstagesziele des täglich geprüften Trio. Alle acht benötigen
+den ersten Termin. Für den **eintägigen** Rückgang sind es
+wieder acht von 32. Diesmal müssen alle acht den ersten Termin
+auslassen. Beide Welten sind bis zu dieser Entscheidung
+ununterscheidbar. Sogar mit nachträglicher Kenntnis aller
+späteren Daten gibt es keine gemeinsame erste Wahl, die beide
+Ziele erreichbar hält.
+
+Mit dem Wechselfilter bleibt der lange Rückgang nur bei
+angebotenem ersten Termin erreichbar. Beim kurzen Rückgang
+reichen hingegen 24 Kalender, darunter auch welche mit diesem
+Termin. Die günstigste gemeinsame erste Entscheidung kostet
+jetzt zusammen drei Änderungen, gegenüber zwei bei vorab
+bekannter Dauer. Das ist eine zusätzliche Änderung in den
+zwei getrennten Modellwelten. Dieser Einzelfall belegt keine
+allgemeine Unmöglichkeit für andere Regler oder Regeln.
+
+[Einzelentscheidungen](offset-trio-pairs.csv) ·
+[Gruppenergebnisse](offset-trio-groups.csv) ·
+[Nachweis](offset-trio.json)
