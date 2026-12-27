@@ -1401,3 +1401,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Stunden und die 24. fehlende Messung. Der ungestörte vollständige
   Vergleichsfall ist einschließlich Aktionen und Modellzuständen
   identisch. Die breitere Regressionsprüfung folgt mit dem Release.
+
+## 2026-12-27 00:54 · 103 · TA‑08 · Entzug von Messungen und voneinander getrennte Versuche
+
+- `trio-study gaps` liefert je Ausgangsfall 52 vollständig getrennte
+  Verläufe. Vor der ersten Lücke müssen alle Zustände und spätestens
+  ab dem Versuchsende die vollständigen Kurven ohne Lücke und mit
+  einmaliger Lücke ab 120 Minuten zwischen den Varianten übereinstimmen.
+  Nur die Anzeige der Lernereignisse wird getrennt protokolliert.
+- Die erste Fassung eines Fehlertests wurde durch die Formatierung
+  von `any Error` ungültig. Jetzt mit konkreten Fehlertypen geprüft.
+  Acht Swift-Tests in zwei Suiten bestanden, einschließlich der
+  Nachbildung des fehlenden Lernens, aller 13 Kalender und
+  identischer Ergebnisse mit der langen Einzelunterbrechung.
+- Studienprogramm `916dd6356b2696000145eb072324fc517241c0a2d65716a04036051632ab1859`
+  separat gesichert. Vier technische Proben mit 208 vollständigen
+  Verläufen einschließlich unabhängiger Kontrolle erfolgreich.
+  Die Messung und die Wiederholung der früheren 5.720 prädiktiven
+  Ergebnisse laufen.

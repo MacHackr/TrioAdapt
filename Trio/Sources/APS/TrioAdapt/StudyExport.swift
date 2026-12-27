@@ -12,6 +12,17 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "gaps" {
+                guard arguments.count == 5, let number = Int(arguments[1]), let seed = UInt64(arguments[2]),
+                      let scenario = TrioAdapt.Scenario(rawValue: arguments[3]),
+                      let policy = TrioAdapt.ReviewPolicy(rawValue: arguments[4]) else { throw Usage.parameters }
+                let result = try TrioAdapt.GapTrial.run(subject: number, seed: seed, scenario: scenario, policy: policy)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                try FileHandle.standardError.write(contentsOf: encoder.encode(result.evidence))
+                for trace in result.samples { try export(trace) }
+                return
+            }
             if arguments.first == "meal-search" || arguments.first == "meal-audit" {
                 guard arguments.count >= 3, let index = Int(arguments[2]) else { throw Usage.parameters }
                 let candidate = try TrioAdapt.MealSearch.Candidate(arguments[1], index: index)
