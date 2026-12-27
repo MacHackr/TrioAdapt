@@ -285,41 +285,8 @@ extension TrioAdapt {
         }
 
         func responseMinutes(_ scenario: Scenario) -> Int? {
-            let stop: Int
-            let rising: Bool
-            let half: Double
-            switch scenario {
-            case .pulseDown,
-                 .pulseUp: stop = day
-            case .briefDown,
-                 .briefUp: stop = 6 * hour
-            case .reverse: stop = 3 * day
-            default: stop = Self.count
-            }
-            switch scenario {
-            case .briefUp,
-                 .mildUp,
-                 .pulseUp,
-                 .rampUp,
-                 .reverse,
-                 .strongUp,
-                 .up: rising = true
-            case .briefDown,
-                 .down,
-                 .mildDown,
-                 .pulseDown,
-                 .rampDown,
-                 .strongDown: rising = false
-            default: return nil
-            }
-            switch scenario {
-            case .mildDown,
-                 .mildUp: half = 0.06
-            case .strongDown,
-                 .strongUp: half = 0.20
-            default: half = 0.125
-            }
-            return elapsed(0 ..< stop) { rising ? $0 >= 1 + half : $0 <= 1 - half }
+            guard let clock = FactorClock(scenario) else { return nil }
+            return elapsed(0 ..< clock.steps, predicate: clock.matches)
         }
 
         func returnMinutes(_ scenario: Scenario) -> Int? {

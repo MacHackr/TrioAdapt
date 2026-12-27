@@ -7,6 +7,25 @@ import UIKit
 /// In-process SwiftUI rendering of the actual comparison views. No UI automation,
 /// paired hardware, app screenshots or settings taken from a user.
 @MainActor @Suite("TrioAdapt · iPhone presentation", .serialized) struct BenchRenderingTests {
+    @Test("A bounded response clock is labelled even on a narrow phone") func factorLimit() throws {
+        let trial = TrioAdapt.GuidedReplay.meals.trial
+        let first = try trial.run(.adapt)
+        let second = try trial.run(.combined)
+        #expect(first.factorResult(trial.scenario, arm: .adapt) == .excluded)
+        #expect(second.factorResult(trial.scenario, arm: .combined) == .excluded)
+        let view = AdaptSummaryView(
+            primary: first, comparison: second, title: trial.title(for: .combined),
+            scenario: trial.scenario, policy: trial.policy, comparisonArm: .combined
+        )
+        .environment(\.dynamicTypeSize, .accessibility2)
+        .padding(.horizontal, 16)
+        .frame(width: 320)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        let image = try #require(renderer.uiImage)
+        #expect(image.size.width == 320 && image.size.height > 400)
+    }
+
     @Test("Guided experiments can be opened on a narrow phone at larger type sizes") func examples() throws {
         for example in TrioAdapt.GuidedReplay.allCases {
             var setup = TrioAdapt.ReplaySetup()
@@ -126,7 +145,8 @@ import UIKit
                 AdaptHeader()
                 AdaptCard {
                     AdaptSummaryView(
-                        primary: trace, comparison: trace, title: "Trio 1.1.0", scenario: .up, policy: .fixed, frozen: false
+                        primary: trace, comparison: trace, title: "Trio 1.1.0", scenario: .up, policy: .fixed,
+                        comparisonArm: .trio
                     )
                 }
                 AdaptTimeline(primary: trace, comparison: trace, otherName: "Trio 1.1.0", scenario: .up)
@@ -176,7 +196,7 @@ import UIKit
             AdaptCard {
                 AdaptSummaryView(
                     primary: two, comparison: five, title: "Fünf Termine", scenario: .down, policy: .spaced,
-                    frozen: false, comparisonPolicy: .standard
+                    comparisonArm: .daily, comparisonPolicy: .standard
                 )
             }
             AdaptInspectionView(
@@ -216,7 +236,7 @@ import UIKit
                 AdaptCard {
                     AdaptSummaryView(
                         primary: trace, comparison: other, title: name, scenario: .down,
-                        policy: selection.policy, frozen: false, comparisonPolicy: selection.policy
+                        policy: selection.policy, comparisonArm: control, comparisonPolicy: selection.policy
                     )
                 }
                 AdaptTimeline(
@@ -254,7 +274,7 @@ import UIKit
             AdaptCard {
                 AdaptSummaryView(
                     primary: early, comparison: late, title: label, scenario: .down,
-                    policy: choice.policy, frozen: false, comparisonPolicy: choice.policy
+                    policy: choice.policy, comparisonArm: .bound, comparisonPolicy: choice.policy
                 )
             }
             AdaptInspectionView(

@@ -3873,3 +3873,22 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Eine frische Einzelrechnung neben der früheren Prüfung
   von 40 gespeicherten Fällen. Keine zusätzlichen
   Beobachtungen, keine Veränderung des Referenzprogramms.
+
+## 2026-12-27 08:46 · 279 · TA‑16 im iPhone-Vergleich sichtbar machen
+
+- `FactorClock` verwendet dieselbe Definition von Richtung,
+  Nenner und Messfenster wie bisher. Die Karte trennt
+  „Grenze“, „offen“, „fix“ und ungültige Daten. Ein eigener
+  Hinweis erklärt die unzugängliche Schwelle. Messplan,
+  Regler und Gerätepfad sind davon unabhängig.
+- Alle 27 ausgewählten portablen Tests in sieben Gruppen
+  bestanden. Die Fälle 305/9201 und 003/4101 reproduzieren
+  die ausgeschlossene Schwelle bzw. 13 Stunden bis zum
+  Treffer. Alle 21 Szenarien und die beiden benachbarten
+  Seiten der Skalen geprüft. Ein erster Build wurde wegen
+  einer gleichzeitigen Textänderung verworfen und wiederholt.
+- Typprüfung für 167 gemeinsame Dateien und 55 Testdateien
+  ohne Paketflag bestanden. Neuer 320-Punkte-Hosttest bleibt
+  mangels Apple-SDK offen. Die letzte Formulierung der
+  Frage in der Beispielauswahl wird mit der folgenden
+  Swift-Prüfung erneut abgedeckt.

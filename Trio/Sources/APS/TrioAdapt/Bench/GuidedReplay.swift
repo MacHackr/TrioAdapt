@@ -69,7 +69,7 @@ extension TrioAdapt {
             case .thresholds:
                 return "Vergleiche die Zahl der Profiländerungen und die Minuten unter 70 und unter 54 mg/dl. Zeigen alle drei Größen in dieselbe Richtung?"
             case .meals:
-                return "Wie verändern sich die beiden Tiefzeiten und die Zahl der simulierten Rettungen? Vergleiche das Gedächtnis auch mit der konstanten Stufe."
+                return "Warum steht bei der Erkennung zweimal „Grenze“? Vergleiche die Zeiten unter 70 und 54 mg/dl sowie die Zahl der simulierten Rettungen."
             case .confounding:
                 return "Der Bedarf bleibt konstant. Welche Veränderung zeigt der Faktor, wenn die Meldung für das Mittagessen fehlt?"
             case .baseline:

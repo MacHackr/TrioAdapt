@@ -110,7 +110,7 @@ struct TrioAdaptDashboard: View {
             }
             AdaptSummaryView(
                 primary: adaptive, comparison: other, title: name,
-                scenario: selection.scenario, policy: selection.policy, frozen: comparator == .ablation,
+                scenario: selection.scenario, policy: selection.policy, comparisonArm: comparator,
                 comparisonPolicy: otherPolicy
             )
             if other == nil, comparator == .trio {

@@ -6,7 +6,8 @@ struct AdaptSummaryView: View {
     let title: String
     let scenario: TrioAdapt.Scenario
     let policy: TrioAdapt.ReviewPolicy
-    let frozen: Bool
+    let comparisonArm: TrioAdapt.Arm
+    private var frozen: Bool { comparisonArm == .ablation }
     var comparisonPolicy: TrioAdapt.ReviewPolicy?
     @Environment(\.dynamicTypeSize) private var textSize
 
@@ -40,11 +41,17 @@ struct AdaptSummaryView: View {
             }
             row("Eingriffe", String(a.changes), b.map { String($0.changes) })
             if policy == .fixed, scenario.isGlobal {
-                row("Erkennung", time(primary.responseMinutes(scenario)), comparison.map {
-                    frozen ? "fix" : time($0.responseMinutes(scenario))
-                })
+                let signal = primary.factorResult(scenario, arm: .adapt)
+                let other = comparison.map { $0.factorResult(scenario, arm: comparisonArm) }
+                row("Erkennung", signalText(signal), other.map { signalText($0) })
                 if scenario.isTemporary {
-                    row("Rückkehr", recovery(primary), comparison.map { frozen ? "fix" : recovery($0) })
+                    row("Rückkehr", recovery(primary, signal), comparison.map { recovery($0, other) })
+                }
+                if signal == .excluded || other == .excluded {
+                    Text(
+                        "„Grenze“ bedeutet, dass selbst der äußerste Faktor den halben Sprung vom Vortag aus nicht erreicht. Die Glukose kann sich trotzdem verändern."
+                    )
+                    .font(.footnote).foregroundStyle(.secondary)
                 }
             } else if policy == .fixed, scenario == .stable {
                 row("Fehlreaktion", primary.falseShift ? "ja" : "nein", comparison.map { $0.falseShift ? "ja" : "nein" })
@@ -105,8 +112,21 @@ struct AdaptSummaryView: View {
         return "\(minutes / 60) h \(minutes % 60) m"
     }
 
-    private func recovery(_ data: TrioAdapt.Readout) -> String {
-        data.responseMinutes(scenario) == nil ? "–" : time(data.returnMinutes(scenario))
+    private func signalText(_ result: TrioAdapt.FactorClock.Result) -> String {
+        switch result {
+        case let .detected(minutes): return time(minutes)
+        case .excluded: return "Grenze"
+        case .missed: return "offen"
+        case .fixed: return "fix"
+        case .inconsistent: return "ungültig"
+        case .notApplicable: return "–"
+        }
+    }
+
+    private func recovery(_ data: TrioAdapt.Readout, _ result: TrioAdapt.FactorClock.Result?) -> String {
+        if result == .fixed { return "fix" }
+        guard case .detected? = result else { return "–" }
+        return time(data.returnMinutes(scenario))
     }
 
     private func row(_ label: String, _ a: String, _ b: String?) -> some View {

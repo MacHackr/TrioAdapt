@@ -720,3 +720,29 @@ bekannten Resultate stammen vom Linux-Referenzlauf.
 `PairedGlucoseTests` prüft sechs Kombinationen aus allen fünf
 Gruppen, `ComparisonTests` den Lebenszyklus und der separate
 Apple-Hosttest das Rendern mit einem gespeicherten Trio-Paar.
+
+### Fehlende Faktorreaktion einordnen
+
+[TA‑16](Results/TA16/README.md) ergänzt die erste Zusammenfassung
+bei festem Profil. **Beispiel auswählen** → **Gedächtnis für
+Mahlzeiten** öffnet Profil 305, Serie 9201 mit dauerhaftem Abfall.
+Der halbe Sprung entspräche einem Faktor von höchstens 87,5 %
+des jeweiligen Vortagsmedians. Schon der kleinste zulässige
+Faktor liegt in beiden Verfahren darüber.
+
+- **Grenze** bedeutet, dass die äußerste Grenze der jeweiligen
+  Skala keinen Treffer erlaubt. Das sagt nichts über die Güte
+  der Glukoseverläufe oder der Regelung aus.
+- **offen** bedeutet, dass kein Treffer im Messzeitraum vorliegt.
+  Die Skala allein erklärt das hier nicht. Andere Einschränkungen
+  des Verfahrens können weiterhin einen Treffer verhindern.
+- **fix** steht beim ausgeschalteten Lernen. **ungültig** weist
+  auf eine unvollständige Faktorreihe oder einen Faktor außerhalb
+  der vorausgesetzten Skala hin.
+
+Unter **Faktor und Glukose** liegt die Erkennung für den ersten
+Entwurf nach 13 Stunden. In der zusätzlichen Gegenprobe mit
+zeitgleichem ungestörtem Faktor sind es 15 Stunden. Bei beiden
+Zeiten ist die Stabilisierung des Sensors noch offen. Die
+Grenzen gehören zur virtuellen Laborversion. Es werden keine
+Grenzwerte aus der Gerätekonfiguration ausgewertet.
