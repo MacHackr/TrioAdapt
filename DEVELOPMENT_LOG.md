@@ -4903,3 +4903,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 960 geschlossene Verläufe und 121.994 Auswertungsstunden geprüft. Gegenüber festen Gewichten 12/14 Punkte und 7/14 Intervallbedingungen, gegenüber dem ersten Entwurf 9/14 Punkte. Eine bzw. 34 Zielmessungen weniger über alle 32 Fälle je Richtung bei täglicher Prüfung. Keine Ausweitung der Toleranz im Nachhinein.
 - Die Mischung vermeidet fünf Änderungen bei dauerhaftem Wechsel und reagiert häufiger bis Stunde 24. Bei konstantem Bedarf meldet sie 15 statt null falsche Wechsel. Von 270 Verläufen mit geringerem Vorhersageverlust haben 150 schlechtere Glukosezeiten in mindestens einem Maß. Keine zusätzliche Trio-Gruppe.
+
+## 2026-12-27 12:22 · 374 · Apple-Prüfung · Genau die im Testhost vorhandenen Suites auswählen
+
+- Bei der Vorbereitung der nativen Tests eine falsche Anforderung entdeckt. Der Apple-Prüfer zählte auch die beiden ausschließlich mit SwiftPM im optimierten Build vorhandenen Archivtests. Xcode konnte diese im Debug-Testhost nie ausführen. Die Auswahlliste und die Prüfung des Ergebnisbündels stammen jetzt aus derselben Funktion. Nur geschlossene, ausdrücklich paketgebundene Archivdateien werden ausgelassen. Gemischte oder unerwartete Quellen führen zum Abbruch.
+- Bash-Syntax, drei Python-Tests und die identische Auswahl von 68 nativen Suites mit 263 Testdeklarationen geprüft. Die zuvor zeitüberschrittene logarithmische Originalkurve 006/4101 Kurzabfall mit Tagesprüfung ist im Cache neu berechnet. Die vollständige Kampagne nach ihrem ersten Ende weiter zwingend wiederholen. Keine Behauptung über einen Apple-Build.

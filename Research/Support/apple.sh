@@ -49,10 +49,12 @@ xcodebuild build-for-testing "${common[@]}" -scheme "$scheme" -destination "$des
     "${flags[@]}" 'CODE_SIGN_IDENTITY=-' 2>&1 | tee "$work/build.log"
 python3 Research/Support/check_identity.py --product "$work/DerivedData/Build/Products/Debug-iphonesimulator/Trio.app"
 # Swift Testing suites are named after the type, also when the display name is localized.
+python3 Research/Support/apple_results.py --selectors > "$work/selectors.txt"
 suites=()
-for file in TrioTests/TrioAdapt{,App}Tests/*Tests.swift; do
-    suites+=("-only-testing:TrioTests/$(basename "$file" .swift)")
-done
+while IFS= read -r selector; do
+    suites+=("$selector")
+done < "$work/selectors.txt"
+[[ ${#suites[@]} -gt 0 ]] || exit 1
 xcodebuild test-without-building "${common[@]}" -scheme "$scheme" -destination "$destination" \
     -parallel-testing-enabled NO -resultBundlePath "$work/results.xcresult" "${suites[@]}" \
     2>&1 | tee "$work/test.log"
