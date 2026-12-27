@@ -4150,3 +4150,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Grenzgleichheit und unsinnige Frequenzen getestet.
 - Die Prüfung der eigentlichen Falltabellen und der Bezug zu
   den ursprünglichen Ergebnisdateien werden getrennt ergänzt.
+
+## 2026-12-27 09:30 · 298 · TA-11 – Originalreferenz bei unterschiedlichem Profilstart
+
+- Für 401 beide Startbedingungen 9301 und 9302 vollständig.
+  15.236 und 14.948 tatsächliche Referenzaufrufe, die
+  beiden Kontrollgruppen unverändert nachgeprüft.
+- Die ersten 20 von 80 Fällen als Teilstand gesichert.
+  Zwei iPhone-Pakete mit zehn Verläufen je Startbedingung
+  aus den vollständigen Verläufen erzeugt und zusätzlich
+  gegen die veröffentlichte Falltabelle geprüft.
+- Weitere Profile separat fortsetzen. Nach Abschluss der
+  Gruppe einschließlich der beiden direkten Nachprüfungen
+  folgen die vorgesehenen Vergleiche.
