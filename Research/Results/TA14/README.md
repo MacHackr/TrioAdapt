@@ -267,3 +267,20 @@ Nur ein Fall erfüllt bei weniger Änderungen die Bedingungen
 über sechs Tage. Mit der zusätzlichen Prüfung des Folgetags
 verbleibt kein günstiger Fall. [Alle Gruppen](Analysis/validation-scheduling-summary.csv) ·
 [Profilmittel](Analysis/validation-scheduling-profiles.csv).
+
+### Profile 301–308
+
+| Regler | Angebote | Änderungen | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Ungünstig je Auslassung |
+|---|---:|---:|---:|---:|---:|---:|
+| Kombination | 39 → 28 | 36 → 26 | −0,087 | −0,078 | −0,007 | 8/12 |
+| Gedächtnis | 36 → 23 | 29 → 19 | −0,145 | −0,026 | +0,004 | 10/14 |
+
+[80 Fälle](Analysis/coordination-scheduling-pairs.csv). Hier
+werden nur die beiden vorab festgelegten Verfahren verglichen,
+ohne den ersten Entwurf. Die gelernte Auswahl lässt wie die
+einfache Regel alle 26 geeigneten Termine aus. Drei Auslassungen
+sind günstig, fünf neutral, 18 ungünstig. Bei eintägigem Anstieg
+sind alle fünf, bei eintägigem Rückgang fünf von sechs ungünstig.
+Mit Mahlzeitengedächtnis steigt zudem die mittlere Zeit unter
+54 beim CGM und im Modellplasma. [Gruppenergebnisse](Analysis/coordination-scheduling-summary.csv) ·
+[Profilmittel](Analysis/coordination-scheduling-profiles.csv).

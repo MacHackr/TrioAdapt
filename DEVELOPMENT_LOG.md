@@ -4217,3 +4217,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Grund ist mit den fünf Gleichständen direkt prüfbar.
   Originalurteil unverändert. Später gleiche Gegenrechnung
   für die vollständigen Trio-Datensätze.
+
+## 2026-12-27 09:37 · 303 · TA-14 – 301 bis 308 mit und ohne Mahlzeitengedächtnis
+
+- 320 Verläufe unter vier Terminregeln und zwei Reglern
+  vollständig an die frühere Terminmatrix angebunden.
+  Fallpaare und Berichte durch Wiederholung bestätigt.
+- 65 auf 45 Änderungen bei Verlust mittlerer Zielzeit in
+  beiden Verfahren. Unter 54 mit Mahlzeitengedächtnis
+  in CGM und Modellplasma mehr Tiefzeit. Zehn von elf
+  Auslassungen bei eintägigen Änderungen ungünstig.
+- Noch die Ausgangsabweichungen 401 bis 404 prüfen und
+  die Vergleiche mit der jeweiligen Originalgruppe ergänzen.
