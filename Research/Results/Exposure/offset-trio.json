@@ -1,0 +1,15 @@
+{
+  "arm": "regime",
+  "groups": 20,
+  "inputs": {
+    "TA11/offset-trio.csv": "ad1ecc406fcb089ae7a4d351ce90b7896679f598a2d110fce2ce7243de5ec93a",
+    "TA11/predictors.csv": "0b75a9048bb851e9569a2f834c8c32c65c6668eb56870429cf28c2df9b5efee2"
+  },
+  "outputs": {
+    "offset-trio-cases.csv": "707a6293d6c88e787fdf8eeeacc579d2dc8496fb727c3c906ce460e4928320f9",
+    "offset-trio-groups.csv": "64bb33b67817aeb192882e5418bc3785111b7331b36db8c85fa194ad2eceb5c4"
+  },
+  "pairs": 80,
+  "plan": "offset",
+  "reference": "trio"
+}

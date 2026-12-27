@@ -173,3 +173,27 @@ unabhängiger Ereignisse an.
 
 [Alle 320 Referenzfälle mit beiden Schwellen](primary-plasma.csv) ·
 [Prüfsummen](primary-plasma.json)
+
+## TA‑11 · Drei niedrigere Einzelwerte und eine höhere Summe
+
+Beim dauerhaften Rückgang und **15 % zu hohem Startprofil**
+sinkt bei täglicher Prüfung in drei der vier virtuellen Profile
+die Zeit unter 70 mg/dl mit dem Wechselfilter. Die Summe steigt
+dennoch um 115 Minuten. Ein einziger Fall kehrt die Bilanz um.
+
+| Profil / Startwert | Minuten unter 70 | Abschnitte ab 15 min | Längste Folge in Minuten | Rettungen |
+|---|---:|---:|---:|---:|
+| 401 / 9302 | 455 / 135 | 10 / 3 | 65 / 60 | 10 / 4 |
+| 402 / 9302 | 265 / 295 | 5 / 5 | 75 / 70 | 4 / 7 |
+| 403 / 9302 | 160 / 195 | 3 / 4 | 70 / 70 | 4 / 5 |
+| 404 / 9302 | 430 / 570 | 6 / 7 | 105 / 125 | 11 / 12 |
+
+Links steht der Wechselfilter, rechts Trio. Bei 402 sinkt die
+Gesamtzeit trotz einer längeren Einzelfolge. Bei 401 liegen
+zusätzlich zehn statt null Minuten unter 54 mg/dl. Mit **15 %
+zu niedrigem Startprofil** steigt die Summe unter 70 ebenfalls,
+von 285 auf 345 Minuten. Der Einzelfall 401 trägt auch dort
+einen Anstieg von 140 Minuten bei. Beide Startlagen benutzen
+dieselben vier Profile und dieselben äußeren Reize.
+
+[Gruppen](offset-trio-groups.csv) · [Fälle](offset-trio-cases.csv) · [Prüfbeleg](offset-trio.json)

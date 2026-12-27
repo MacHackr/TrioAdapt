@@ -5505,3 +5505,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 80 von 80 Originalverläufen mit 184.320 Takten gespeichert. 97.186 Originalaufrufe und 87.134 über identische Vorgeschichten bestätigte Einsparungen. Die zwei nachgerechneten eigenen Direktkontrollen passen bytegenau über 682.352 Byte. SHA-256 der Gesamttabelle `ad1ecc406fcb089ae7a4d351ce90b7896679f598a2d110fce2ce7243de5ec93a`. Die acht App-Pakete enthalten sämtliche 80 Vergleiche. Die Auswertung der Prüfziele folgt separat.
 - Die HTTPS-Anmeldung in der Arbeitsumgebung war beim vorherigen Push vorübergehend abgewiesen. Der verbundene GitHub-Zugang bestätigte den identischen Dateiinhalt. Der originale lokale Commit 4bf3a8388 wurde danach direkt per Git übertragen und am Server bestätigt. Beide Referenzzeiger blieben auf 3491b2b12.
+
+## 2026-12-27 17:31 · 488 · TA‑11 · Drei niedrigere Einzelwerte und eine höhere Summe
+
+- 80 Paare und 20 Gruppen mit getrennten Startfehlern aus den Tabellen nachgerechnet und erneut bestätigt. Beim höheren Startprofil und täglicher Prüfung überwiegen bei Rückgang 320 zusätzliche niedrige Minuten für 401 die zusammen 205 eingesparten Minuten der übrigen drei Profile. Die beiden Startlagen sind gepaart.
