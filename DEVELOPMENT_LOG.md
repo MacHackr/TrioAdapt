@@ -6165,3 +6165,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Originalrechnung mit dem virtuellen Quest-Ausgangswert bzw. ohne simulierte Rettung ist für weitere zwölf Verläufe vollständig. Beide Varianten betreffen getrennte Modellannahmen bei festem Profil. Die Vergleichsbasis und die primären Vorgaben bleiben unverändert.
 - 84/96 nachgeprüfte Originalverläufe, Teilstand `c9ed7fafa5be6776c780eda7a36f066e4b9ac175bcce986009456ff83b12922c`. Das letzte Profil ist in Arbeit. Die Website übernimmt nur vollständige Gegenproben.
+
+## 2026-12-27 23:46 · 616 · TA‑05 · Referenzserie mit zwei Prüfterminen vollständig
+
+- Die letzten fünf unabhängigen Verläufe für 208/9101 schließen die Gruppe mit 40 von 40 ab. Alle acht Sensorpakete aus Rohdaten rekonstruiert und erneut geprüft. Die 35 Zeilen des vorherigen Zwischenstands bleiben identisch.
+- Endtabelle `e0fed1c64ef7c8ee02a3c02be6c6f6d6325074a68802ce35387048ab2eff9921`. Vergleich mit der täglichen Prüfung und derselben Terminregel auf beiden Seiten, Originalarchiv und Modellzeiten folgen.
