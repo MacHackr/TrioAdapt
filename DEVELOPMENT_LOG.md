@@ -5956,3 +5956,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Vorprüfung mit langem Vorlauf ergibt 352 bzw. 362 Meldungen für 400 mögliche Termine. Beim Hybrid sind es 190 bzw. 189, davon zwei bzw. keine kurzfristig ergänzt. Beide Berichte für 880 bzw. 1.200 Verläufe und je 270 gepaarte Kennzahlen erzeugt.
 - Die unveränderte Referenz erhält hier jeden Prüftermin. Die Verfahren ändern die Zahl der nötigen Meldungen, erhalten aber die gleichen verbliebenen Zielkonflikte. TA‑18 vergleicht daher die Einladung mit gleicher Frist auf beiden Seiten.
+
+## 2026-12-27 22:17 · 575 · TA‑10c · Wechselfilter gegen die Referenz auf 101–108
+
+- Die beiden Vergleiche mit der gemeinsamen Referenz erneut erzeugt, alle sieben Prüfsummen der Vergleiche und die drei der zugehörigen Eingaben verifiziert. Sieben bzw. elf von 14 Punktkriterien sind erfüllt.
+- Beide Filter treffen den Faktor bei Rückgang bis Stunde 24 in allen 16 Fällen. Der Filter mit Gedächtnis spart unter täglicher Prüfung sechs Änderungen, verliert aber 0,242 Punkte Zielzeit. Bei Anstieg nehmen die niedrigen Werte zu.

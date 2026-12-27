@@ -436,3 +436,26 @@ beiden Zielen bei den 16 Paaren pro Zeile nicht.
 [Wechselfilter](../Comparisons/settings-regime-vs-trio.csv) ·
 [Mit Gedächtnis](../Comparisons/settings-regimeMemory-vs-trio.csv) ·
 [Rechenbelege](../Comparisons/settings-trio.json)
+
+## Gegenprobe im zweiten Modell
+
+Auf den Profilen 101–108 erfüllen Wechselfilter und Wechselfilter
+mit Gedächtnis sieben bzw. elf der 14 Punktkriterien. Für jeweils
+fünf Kriterien stützt das Intervall die gewünschte Richtung.
+Bei Rückgang ohne Nachstellen erreichen beide in 16 von 16 Fällen
+das Faktorkriterium bis Stunde 24, das Original in sechs Fällen.
+Bei Anstieg sind es für alle drei Verfahren sieben.
+
+| Tägliche Prüfung | Zielzeit | Unter 70 | Unter 54 | Änderungen | Rettungen |
+|---|---:|---:|---:|---:|---:|
+| Anstieg, Filter | +1,074 | +0,239 | +0,004 | 10 / 12 | 10 / 0 |
+| Anstieg, Filter mit Gedächtnis | +0,951 | +0,206 | 0 | 10 / 12 | 7 / 0 |
+| Rückgang, Filter | −1,197 | +0,130 | −0,061 | 20 / 20 | 84 / 85 |
+| Rückgang, Filter mit Gedächtnis | −0,242 | −0,864 | −0,184 | 14 / 20 | 50 / 85 |
+
+Prozentpunkte gegenüber Trio und Ereignisse je 16 Fälle,
+zuerst der neue Regler. Beim Rückgang wird der Filter mit Gedächtnis
+weniger häufig angepasst. Gleichzeitig fällt die Zielzeit.
+[Wechselfilter](../Comparisons/transfer-regime-vs-trio.csv) ·
+[Mit Gedächtnis](../Comparisons/transfer-regimeMemory-vs-trio.csv) ·
+[Prüfbeleg](../Comparisons/transfer-trio.json)

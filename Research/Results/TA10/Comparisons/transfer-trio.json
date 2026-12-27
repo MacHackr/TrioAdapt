@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394",
+    "transfer.json": "3797124bd90cf6564e0d4fbd714715b2032d428703ccd7968437b6d116956a1b"
+  },
+  "outputs": {
+    "transfer-regime-vs-trio-losses.csv": "aa71187a505ea7a1e31c337815bdf27e0b858ac3b7709d2534cfd442b36c5352",
+    "transfer-regime-vs-trio.csv": "8ab07dea9fb43f50b7062259a627dc69175909a1d20057e371e7da778bb211c3",
+    "transfer-regime-vs-trio.json": "5ba55c56c70410e78a56021c7be97dd83eef01e68f342c7727e60b08d9ca2a05",
+    "transfer-regimeMemory-vs-trio-losses.csv": "670e73dcae6acf1e8471bb1880681d95548ef80493a94222ba3ffc57ae8eb811",
+    "transfer-regimeMemory-vs-trio.csv": "ea57b88d11dd754a23c8a154a132f527f9ef865eff8e622685f245d4920d6f41",
+    "transfer-regimeMemory-vs-trio.json": "6b581ee7fc89d43de850d8d2c0cfe4b62ee249e3a0f0d4f2778c9071db0531d1",
+    "transfer-trio-recovery.csv": "4a24860bca29b5dd5be516b6647fb4ae94edbc66168c819029b6a861110b7dab"
+  },
+  "plan": "transfer",
+  "scope": "trio",
+  "source_sha256": "93afb81ada2b72c6952317cf8e6a6b72b08dcf8df295b8f55df9e2d5dfbf9f80"
+}
