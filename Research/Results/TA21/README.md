@@ -249,3 +249,39 @@ dem Lernen der Gewichte zugeschrieben werden.
 [Lernend gegen Trio](Analysis/primary-pool-vs-trio.csv) ·
 [Gleiche Gewichte gegen Trio](Analysis/primary-equal-vs-trio.csv) ·
 [Prüfsummen](Analysis/primary-trio.json)
+
+## Übertragung der Mischung auf frühere Hovorka-Profile
+
+In den 160 Fällen der Profile 101–108 sinkt die Summe der
+Prognoseverluste auf demselben Strom von 2.133,258 auf
+2.073,100 bei 30.497 gewerteten Stunden. Das gelingt in 117
+Fällen. Davon verschlechtert sich in 76 mindestens eine der
+drei Glukosezeiten im getrennten Regelkreis gegenüber der
+Gleichgewichtung. Nur zwei verbinden einen geringeren Verlust
+mit weniger Änderungen und keiner solchen Verschlechterung.
+
+Die lernende Gewichtung erfüllt **10/14** Punktbedingungen
+gegenüber gleichen Gewichten. Sechs trägt auch das Intervall.
+Bei einem dauerhaften Anstieg sinkt die Zielzeit bei festem
+Profil um 0,051 Prozentpunkte. Bei täglicher Prüfung steigt
+die Zeit unter 70 um 0,141 Punkte und es gibt neun statt acht
+Änderungen. Beim Rückgang entfallen drei Änderungen (20/23),
+die Zeit unter 70 sinkt um 0,217 und die unter 54 steigt um
+0,014 Punkte. Auch die Schwellen liefern ein gemischtes Bild.
+Bei festem Profil erkennt der Faktor bis Stunde 24 den Anstieg
+in 12/16 statt 10/16, den Rückgang in 16/16 statt 14/16.
+Bei stabilem Bedarf treten fünf statt null Fehlreaktionen auf.
+
+Nach einem eintägigen Rückgang steigt am Folgetag die Zeit
+unter 70 um 0,195 bzw. 0,043 Punkte (fest bzw. täglich).
+Nach 24 Stunden sind 15/16 bzw. 14/14 zuvor reagierende
+Schätzungen zurückgekehrt. Beim kurzen Anstieg sind es 12/12
+und 10/10. Gegenüber dem ersten Entwurf TA‑01 gelten **12/14**
+Punktbedingungen. Die Zielzeit bei steigendem Bedarf sinkt
+um 0,734 bzw. 0,615 Punkte trotz weniger Zeit unter 70.
+Die Profile waren in der früheren Forschung bereits bekannt.
+
+[Prüfsummen](transfer.json) ·
+[Prognosen und Glukosezeiten](Analysis/transfer-agreement.csv) ·
+[Gleiche Gewichte](Analysis/transfer-pool-vs-equal.csv) ·
+[Erster Entwurf](Analysis/transfer-pool-vs-adapt.csv)

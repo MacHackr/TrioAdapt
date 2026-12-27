@@ -4982,3 +4982,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - 160 Tripel, 737.280 nachgerechnete Entscheidungen, 1.459.380 bewertete Prognosen über beide Erweiterungen. Wiederholung der Auswertung ohne Rohcache bestanden. Manifest ebc3b5a647f4c915861d5e6cd7edb159bb2c806bd307570b954a2d2c832d7dff.
 - Im lernenden Arm 729.690 abgeschlossene Vorhersagen, annähernd die angestrebten Randhäufigkeiten, aber höherer Quantilverlust in allen 160 Fällen. 8/14 gegen die festen Grenzen, 12/14 gegen TA‑01. Keine eingesparte Profiländerung. Mehr Rettungen nach dem vorübergehenden Anstieg. Nur zwei bekannte Profile.
 - Die zweite neue Reizgruppe läuft mit denselben Parametern. Keine neue Originalgruppe für diese Reizfolgen.
+
+## 2026-12-27 13:13 · 388 · TA‑21 · Übertragung der Mischung auf frühere Hovorka-Profile
+
+- 480 Läufe, 60.992 ausgewertete Expertenstunden. Alle 160 Kontrollverläufe gegen TA‑03 identisch. Manifest `c57ec6eeaca9ab3619b077460e3217be019ff3f68e3c784c328232aa834ea058`. Auswertung nach dem Schreiben erneut geprüft.
+- 10/14 gegen gleiche Gewichte, 12/14 gegen TA‑01. Von 117 besseren Vorhersageverlusten nur zwei mit weniger Änderungen ohne schlechtere Glukosezeit. Abgleich mit Trio folgt getrennt.
