@@ -1579,3 +1579,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   von 912 App-Dateien bestanden. Native SwiftUI-Quellen geparst.
   Neue Rendertests bei 320, 393 und 430 Punkten benötigen Xcode.
   Ein echter iPhone-Build und ein Geräteversuch stehen weiter aus.
+
+## 2026-12-27 01:20 · 114 · Einzelserien · nachvollziehbare Aufteilung bei langen Vergleichen
+
+- `prefetch.py` ermöglicht die Unterstützung einzelner laufender
+  Direktvergleiche mit einem weiteren Prozess ohne Änderungen ihrer
+  Eingaben, Reihenfolge im Ergebnis, Manifeste oder Binärdateien.
+  Nur vollständige Fälle gelangen exklusiv in den Zwischenspeicher.
+- Vier Tests für die Reihenfolge, kollidierende Veröffentlichungen,
+  abweichende Historien, veränderte Pläne und die Trennung von der
+  Hauptserie bestanden. Eingabeprüfung der drei laufenden Manifeste
+  bestätigt 320, 320 und 80 Fälle. Noch keine zusätzliche Messung
+  mit diesem Werkzeug. Die ursprüngliche Auswertung bleibt bindend.

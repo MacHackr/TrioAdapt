@@ -470,3 +470,31 @@ Maschinencodes liefern. Für eine unabhängige Reproduktion die
 frisch erzeugten vollständigen Rohkurven einzeln mit den SHA‑256-Werten
 der veröffentlichten Tabelle vergleichen. Die historischen
 Signaturprüfungen nie durch das Eintragen anderer Hashes abschalten.
+
+### Zusätzliche Kapazität für laufende Einzelserien
+
+Auf Linux und macOS kann für eine zeitaufwendige bestehende
+Einzelserie ein weiterer Prozess mit derselben historischen
+Binärdatei komplette künftige Fälle vorab berechnen. Er verändert
+keine Programme, Manifeste, abgeschlossenen Messungen oder
+Zusammenfassungen. Der Hauptlauf bleibt aktiv und liest diese
+Fälle beim Erreichen der betreffenden Stelle wie bei der regulären
+Wiederaufnahme. Beispiel für zehn weitere direkt berechnete Fälle
+der logarithmischen Option im bisherigen lokalen Messordner.
+
+```bash
+python3 Research/Study/prefetch.py primary logarithmic Research/.build/dynamic --lead 8 --limit 10
+```
+
+Der zweite Prozess bestätigt vor und nach jedem Fall Binärdatei,
+Zeitzone und vollständigen Plan gegen die historischen Kennungen.
+Er lässt mindestens vier offene Fälle für die bestehende
+Vorwärtsverarbeitung frei. Das Standardpolster beträgt acht.
+Die Sperrdatei erlaubt nur einen Zusatzprozess pro Reihe.
+Er veröffentlicht eine fertig bewertete Rohdatei exklusiv über
+einen weiteren Verzeichniseintrag auf demselben Dateisystem.
+Bei gleichzeitiger Fertigstellung müssen die entpackten Bytes
+identisch sein. Nach einer Unterbrechung kann der reguläre
+Hauptlauf allein fortfahren. Maßgeblich bleiben seine Fehlerliste
+und die unabhängige Prüfung durch `checkpoint.py`. Keine Anwendung
+in den Reihen mit gemeinsamer Vorgeschichte.
