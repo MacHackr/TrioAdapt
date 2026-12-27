@@ -587,3 +587,11 @@ If access fails, preserve the commit locally and report the failure.
   or as part of `--scope all` on a sealed snapshot. These are consistency
   checks using the original measurement functions. Hardware behavior,
   independent model validity and clinical performance remain unverified.
+
+## TA-27 · Persistence after first detection
+
+- Follow `Research/Study/SIGNAL_PERSISTENCE.md` before evaluating the
+  archived factors. Preserve the existing TA-01 signal definitions and
+  separately identify sustained response, transient return, and stable
+  false alarms for the first controller and the original. Never replace
+  a glucose outcome or a changed setting with a signal count.

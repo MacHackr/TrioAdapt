@@ -6095,3 +6095,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Offline-Prüfung lässt nach der einheitlichen Indexprüfung optional zwei bis vier voneinander unabhängige Programme nebeneinander laufen. Ohne Option bleibt es bei einem zur Zeit. Ein Fehler oder eine nachweisbare Veränderung der Eingaben verhindert die Erfolgsmeldung.
 - Die 18 Tests für Archivableitung und Schlussprüfung bestehen. Vier davon prüfen ausdrücklich die identische Befehlsmenge bei jeder zulässigen Parallelität, den Abbruch vor dem Start bei ungültigen Indizes, die Weitergabe von Fehlern und die abschließende Änderungsprüfung. Alle 1.657 lokalen Verweise gültig.
 - Die aus separaten Profilarchiven wiederhergestellten 480 Fälle der Haupt- und Übertragungsgruppe haben die zusätzliche App- und Zeitfensterprüfung bestanden. Die abschließende Prüfung aller Reihen bleibt an die beiden nach Abschluss zu erzeugenden Indizes gebunden.
+
+## 2026-12-27 22:47 · 602 · TA‑27 · Festlegung für die Dauer nach dem ersten Treffer
+
+- Die zusätzliche Frage gilt der Zuverlässigkeit des internen Signals in TA‑01 und TA‑03. Die bisherige Uhr misst den ersten Treffer. Der neue Vergleich fragt, ob spätere Fenster die Schwelle weiter erfüllen. Die ursprüngliche Uhr, die Verfahren, die klinisch nicht validierten Modellbedingungen und alle primären Kriterien bleiben unverändert.
+- Vor der Berechnung die Zeitgrenzen, die konstante Kontrolle, die notwendige erste Reaktion vor einer Rückkehr und die Gegenprüfung mit TA‑15 und TA‑16 festgelegt. Ausschließlich bereits archivierte Daten. Die frühe Archivprüfung bestätigt inzwischen alle 720 Fälle der fünf fertigen App-Gruppen, 256 Nachfenster und 280 Mahlzeitenverläufe.
