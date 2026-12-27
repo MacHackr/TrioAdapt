@@ -2407,3 +2407,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   vollständiger Schutz von Manifesten und Kurven geprüft.
   202 Studientests bestanden. Keine Umstellung der laufenden
   Programme oder der bereits gesicherten Vergleiche.
+
+## 2026-12-27 03:56 · 176 · TA‑11 · Anfangsfehler vom späteren Wechsel trennen
+
+- Vor Ende der Parametersuche und vor Erzeugung der neuen Modelle
+  einen unabhängigen Gegenversuch festgehalten. Vier neue
+  synthetische Physiologien, je zwei gegensätzliche Anfangsprofile
+  bei gleicher Reizfolge. Die 80 Originalvergleiche bilden vier
+  unabhängige Gruppen, keine acht Profile.
+- Acht eingefrorene Verfahren einschließlich zweier Kontrollen
+  ohne geschätzten Anfangsfehler und eines zusätzlichen neutralen
+  Starts. Exakte Auszählung der 256 möglichen Profilziehungen
+  für die 14 Hauptbedingungen ergänzen. Unveränderte Schwellen
+  und keine Nachwahl. Erzeugung erst nach gesicherter Wahl
+  des Rückkopplungsparameters.

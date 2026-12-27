@@ -175,3 +175,18 @@ If access fails, preserve the commit locally and report the failure.
   choices. The two prospective tests use different seed ranges.
   Archive any failure of the harm criteria even if another endpoint
   improves and do not change the TA-01 decision rule.
+
+## TA-11 paired model profiles
+
+- Read `Research/Study/OFFSET.md` before generating new profiles.
+  Do not open the profile generator until the response selection
+  `regime_freeze.py` has passed its full replay and been pushed.
+- Treat 9301 and 9302 as two initial conditions of the same four
+  numerical profiles. They share the exact tape generated with
+  9300, including sensor noise and meal errors. Never count them
+  as eight independent profiles. The neutral auxiliary group has
+  no original Trio arm.
+- Use only the frozen controllers. Preserve all sign reversals,
+  counterexamples, low observations and missing responses. The
+  14 comparisons are a check on prior hypotheses. No parameter
+  may be reselected from the held-out results.
