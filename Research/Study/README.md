@@ -12,8 +12,9 @@ TA‑14 siehe [Ablauf](DEFERRAL_RUN.md) und
 Die ergänzenden Auswertungen haben eigene Anleitungen zur
 [gemeinsamen Erfüllung](JOINT_CASES_RUN.md),
 [Grenze der Zeitmessung](FACTOR_RUN.md),
-[virtuellen Tagesmenge](ACTUATION_RUN.md) und zu
-[gleichen Vorlaufzeiten für alle Verfahren](CERTAINTY_RUN.md).
+[virtuellen Tagesmenge](ACTUATION_RUN.md), zu
+[gleichen Vorlaufzeiten für alle Verfahren](CERTAINTY_RUN.md) und zur
+[Neugewichtung der acht Profile](PROFILE_WEIGHTS_RUN.md).
 
 ```bash
 Research/swift.sh build -c release --product trio-study
@@ -46,6 +47,56 @@ Die Fälle und Eingriffsschwellen sind in [TA‑01](../PROTOCOL.md) beschrieben.
 `stress` prüft zusätzliche Störungen, `settings` die Abhängigkeit von
 Prüfschwellen und `model` die Wahl der Ausgangs-ISF bzw. der simulierten
 Rettung. Die ergänzenden Pläne verwenden eigene Startwerte.
+
+## Veröffentlichte Ergebnisse ohne Simulation reproduzieren
+
+Aus einem festen Stand des Repositorys mit Python 3.12 und
+NumPy 2.3.5. Die beiden Befehle lesen ausschließlich vorhandene
+Dateien. Kein lokaler Swift-Build und kein Rohdatenverzeichnis
+erforderlich.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 Research/Study/verify_results.py
+OPENBLAS_NUM_THREADS=1 python3 Research/Study/verify_results.py --profiles --reports
+```
+
+Der erste Aufruf kontrolliert die Referenzgruppen, die
+iPhone-Pakete und die in den Berechnungsprotokollen mit
+`outputs` referenzierten Dateien. Er kontrolliert auch, dass in
+`Results/Analysis` für jedes CSV-Ergebnis ein gleichnamiger
+JSON-Bericht vorliegt und die zugeordnete Referenzgruppe
+vollständig ist. Zwischenstände sind ausdrücklich gekennzeichnet.
+Existiert `Results/ResultsIndex.json`, gilt automatisch die
+strenge Prüfung aller dort erfassten Dateien. Eine zusätzliche,
+veränderte oder fehlende wissenschaftliche Ergebnisdatei
+führt dann zum Abbruch. Die erklärenden Markdown-Dateien
+bleiben separat über Git versioniert.
+
+Der zweite Aufruf ergänzt zwei unabhängige Prüfschritte.
+
+- `--profiles` berechnet die [14 gemeinsamen Bedingungen](PROFILE_WEIGHTS_RUN.md)
+  für alle veröffentlichten TA‑19-Gruppen aus den Falldateien,
+  einschließlich beider Arten der Neugewichtung. Dafür wird
+  ein zweites Auswertungsprogramm verwendet.
+- `--reports` führt die ursprüngliche Auswertung aller
+  gespeicherten Vergleiche unter `Results/Analysis` aus. Die
+  Programme rekonstruieren die CSV- und JSON-Dateien im Speicher
+  und müssen sie Byte für Byte bestätigen. Enthalten sind auch
+  Zeitverläufe, Extremfälle, Warnungen und weitere Kenngrößen.
+
+Die ergänzenden Verzeichnisse TA‑03 bis TA‑19 haben eigene
+Nachprüfungen. Nicht jedes Ergebnis dieser Verzeichnisse wird
+durch die beiden Optionen numerisch neu berechnet. Die
+Übereinstimmung von Prüfsummen allein ist kein unabhängiger
+Beleg für die Messverfahren. Für die Wiederholung der
+Simulationen gelten weiterhin die jeweiligen archivierten
+Programmfassungen.
+
+Erst nach allen vollständigen Vergleichsreihen und dem
+Referenzindex darf `verify_results.py --seal` den
+Gesamtindex erstmals schreiben. Der Befehl führt vorher beide
+Nachrechnungen aus und überschreibt keinen abweichenden Stand.
+`--strict` verlangt diesen vollständigen Index.
 
 ## Referenzgruppen und iPhone-Bestand offline prüfen
 

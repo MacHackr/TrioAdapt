@@ -4229,3 +4229,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Auslassungen bei eintägigen Änderungen ungünstig.
 - Noch die Ausgangsabweichungen 401 bis 404 prüfen und
   die Vergleiche mit der jeweiligen Originalgruppe ergänzen.
+
+## 2026-12-27 09:42 · 304 · Wiederholbare Prüfung der veröffentlichten Zahlen
+
+- Recherche und Auswertung ohne App, Netzwerk oder lokale
+  Rohdaten ermöglicht. Der neue Prüflauf kontrolliert
+  Referenzinventar, manifeste Ausgaben, zusammengehörige
+  JSON- und CSV-Berichte sowie den unveränderten Datenstand.
+- Frische Kopie von 36b6b105c mit dem Prüfprogramm.
+  665 Dateien, 314 Ausgaben in 79 Manifesten, 44 App-Pakete,
+  alle vier internen Neugewichtungsreihen und 31 gepaarte
+  Berichte mit 17.657 Kennzahlen bestätigt. Fünf Tests zur
+  Vollständigkeit und Erkennung abweichender Daten bestanden.
+- Die Simulationen selbst wurden dabei nicht wiederholt.
+  Erst nach Fertigstellung aller Gruppen den Referenzindex
+  und danach den vollständigen Ergebnisindex erstellen.
