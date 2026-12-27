@@ -4970,3 +4970,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Beide Mischungen erreichen 12/14 Punktschranken und verfehlen zweimal die Zielzeit bei sinkendem Bedarf. Sieben unterstützte Intervallbedingungen mit gelernten Gewichten, vier mit gleichen. Bei mindestens zwei eingesparten Änderungen bleiben die Unsicherheitsintervalle mit Gleichstand vereinbar.
 - Lernend gegen Trio bei dauerhaften Sprüngen 5/8 und 7/9 Eingriffe, beim vorübergehenden Anstieg 7/4. Die beiden eingesparten Eingriffe beim Abfall stammen aus einem einzelnen Verlauf. Nach dem kurzen Abfall verliert der Folgetag 1,194 bzw. 1,172 Punkte Zielzeit.
 - Beide Rechnungen aus dem vollständigen TA‑21-Archiv und der ursprünglichen veröffentlichten TA‑01-Gruppe wiederholt und geprüft. Die Hovorka-Übertragung bleibt separat.
+
+## 2026-12-27 13:04 · 386 · Prüfstand · Asynchrone Eingangsverarbeitung reproduzierbar nachspielen
+
+- Die Prüfdatei übernimmt Trios asynchrone Eingangsverarbeitung bis auf den Empfänger der einzigen flüchtigen Stichprobe und extrahiert die tatsächliche Abstandsregel aus der mit SHA-256 geprüften Speicherdatei. Dienste, Glättung, Datenbank, Datentyp und Gerät sind örtliche Testkomponenten. Der Verarbeitungsweg bis zur virtuellen Bestätigung verwendet die ursprüngliche Zustandsmaschine.
+- Im isolierten Vorlauf mit eigener Kopie der aktuellen Zustandsmaschine bestanden 60 Stundenfolgen mit 780 Takten sowie Schreib-, Quellen- und Wiederanlauffehler. Die drei Quellprüfungen, insgesamt 20 Hilfstests und 1.027 Dokumentationsverweise bestanden. Der neue Aufruf hat den älteren Debug-Bau erwartungsgemäß verworfen. Gegenprobe direkt mit dem neu gebauten Paket nach dessen Fertigstellung.
+- Dies ist keine Prüfung des Apple-Betriebssystems, der Datenbank oder eines physischen Treibers. Die Kontrolle auf einem geeigneten Apple-Host bleibt offen.

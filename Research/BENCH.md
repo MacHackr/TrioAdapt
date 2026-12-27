@@ -1066,3 +1066,40 @@ Anstieg. Die Aufschlüsselung nach Profil wirkt auch auf diese Karte.
 Die Archivprüfung vergleicht die Zählungen getrennt für beide
 Störungsdauern mit [TA‑15](Results/TA15/README.md). Dieser Test
 ist unabhängig von der Prüfung des Mittelwerts.
+
+### Sensoreingang mit einer künstlichen Uhr nachspielen
+
+Nach einem aktuellen Paketbau mit Swift 6.2 sind zwei getrennte
+Kontrollen möglich.
+
+```bash
+Research/swift.sh test --filter 'BenchReadingTests|BenchInflightTests|BenchDiagnosticTests'
+python3 Research/Support/check_sensor_pipeline.py
+```
+
+Bei einer bereits optimiert gebauten Testsuite den zweiten Aufruf
+um `-c release` ergänzen. Das Hilfsprogramm verlangt aktuelle
+Objektdateien, verwendet das vorhandene Modul und baut eine temporäre
+Swift-Datei. Der [Ablauf](Support/check_sensor_pipeline.py) prüft
+zuvor den Fingerabdruck der vollständigen Speicherdatei aus v1.1.0.
+Er übernimmt daraus die Abstandsmethode und ihre Konfiguration.
+Aus der App übernimmt er die asynchrone Eingangsverarbeitung.
+Nur der Empfänger von `sample` wird in dieser Methode ersetzt,
+damit der Test eine eigene Sitzung und Uhr erhält. Die volatile
+Auswahl und die Zustandsmaschine stammen aus dem Swift-Paket.
+
+Die [Testumgebung](Support/SensorHarness/Intake.swift.in) liefert
+einen reduzierten SGV-Datentyp sowie kontrollierte Quellen, Speicher,
+Glättungs- und Rückrufdienste. 60 Stundenfolgen variieren die letzte
+Speicherzeit, den Sensortakt, Einzel- und Sammeleingänge und einen
+zusätzlichen Messwert vor der Antwort. Bei 0 bis 3.600 Sekunden
+einschließlich sind 13 Takte pro Folge zu prüfen. Negativfälle
+umfassen unter anderem drei Schreibfehler, einen Neustart mitten
+während des Speicherns und einen Quellenwechsel. Bei ausbleibender
+oder erfolgloser Speicherung sind die Aufrufe zur Beendigung der
+Hintergrundaufgabe ebenfalls zu kontrollieren.
+
+Das Verfahren prüft die hier beschriebene Verzweigung und Reihenfolge.
+Die Implementierung der echten Datenbank, Kalibrierung, Glättung,
+Funkverbindung und Geräteabfrage sowie die Apple-Laufzeit gehören
+nicht zum Test. Der Prüfweg auf einem Apple-Host bleibt erforderlich.

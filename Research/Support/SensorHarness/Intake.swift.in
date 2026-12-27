@@ -1,0 +1,242 @@
+// This template runs the app's asynchronous intake method with deterministic dependencies.
+// No UIKit, database, paired driver, physical request, therapy settings or user data.
+import Foundation
+@testable import Trio
+
+private typealias Link = TrioAdapt.BenchLink
+private typealias Readiness = TrioAdapt.BenchReadiness
+
+private struct BloodGlucose {
+    let dateString: Date
+    let sgv: Int?
+    var mbg: Int? { sgv == nil ? 100 : nil }
+    var date: Decimal { Decimal(Int(dateString.timeIntervalSince1970 * 1000)) }
+}
+
+private enum Channel { case cgm }
+private enum Failure: Error { case calibration, backfill, history }
+private enum UIBackgroundTaskIdentifier { case invalid, running }
+private final class CoreDataStack {
+    static let shared = CoreDataStack()
+    var name = ""
+    func newTaskContext() -> CoreDataStack { self }
+}
+
+private extension Array {
+    var isNotEmpty: Bool { !isEmpty }
+}
+
+private final class Storage {
+    var failure: Failure?
+    var sync: Date
+    var history: [Date] = []
+    var inProgress = false
+    var calibrationCount = 0
+    var backfills = 0
+    var smoothings = 0
+    var duringWrite: (() -> Void)?
+
+    init(sync: Date) { self.sync = sync }
+
+    func storeGlucose(_ values: [BloodGlucose]) async throws {
+        precondition(values.isNotEmpty && !inProgress)
+        inProgress = true
+        defer { inProgress = false }
+        await Task.yield()
+        if values[0].mbg != nil {
+            if failure == .calibration { throw Failure.calibration }
+            calibrationCount += values.count
+        } else {
+            if failure == .history { throw Failure.history }
+            duringWrite?()
+            for item in values {
+                precondition(item.sgv != nil && item.dateString > sync)
+                sync = item.dateString
+                history.append(sync)
+            }
+        }
+    }
+
+    func backfillGlucose(_ values: [BloodGlucose]) async throws {
+        precondition(values.allSatisfy { $0.dateString <= sync })
+        if failure == .backfill { throw Failure.backfill }
+        backfills += values.count
+    }
+
+// INSERT_STORAGE
+}
+
+private final class Intake {
+    let glucoseStorage: Storage
+    var deviceDataManager: Intake { self }
+    var settingsManager: Intake { self }
+    var settings: Intake { self }
+    var smoothGlucose = true
+    var readiness: Readiness = .ready
+    var link = Link()
+    var now: Date
+    var localCalls = 0
+    var queryTimes: [Int] = []
+    var waiting: Link.Probe?
+    var hold = false
+    var background = 0
+    var backfillErrors = 0
+
+    init(before seconds: Int = 300) {
+        now = Self.at(0)
+        glucoseStorage = Storage(sync: Self.at(-seconds))
+        link.begin(at: now)
+    }
+
+    static func at(_ seconds: Int) -> Date { Date(timeIntervalSince1970: 1_767_220_000 + Double(seconds)) }
+
+    func readiness(afterStorageFor source: Link.Source) -> Readiness {
+        precondition(!glucoseStorage.inProgress)
+        return readiness
+    }
+
+    func startBackgroundTask(withName name: String) -> UIBackgroundTaskIdentifier {
+        precondition(background == 0)
+        background += 1
+        return .running
+    }
+
+    func endBackgroundTaskSafely(_ id: inout UIBackgroundTaskIdentifier, taskName: String) {
+        precondition(id == .running && background == 1)
+        background -= 1
+        id = .invalid
+    }
+
+    func debug(_ tag: Channel, _ name: String) {}
+    func warning(_ tag: Channel, _ name: String, error: Error) { backfillErrors += 1 }
+    func overcalibrate(entries: [BloodGlucose]) -> [BloodGlucose] { entries }
+    func applyGlucoseSmoothing(context: CoreDataStack) async { glucoseStorage.smoothings += 1 }
+
+    // The test substitutes only the runtime receiver. The real selection, link, receipt and
+    // virtual endpoint run here with a synthetic clock. No live singleton is accessed.
+    func sample(_ token: Link.Intake, value: Int?, measured: Date, readiness: Readiness) -> Link.Probe? {
+        precondition(background == 1 && !glucoseStorage.inProgress)
+        if smoothGlucose { precondition(glucoseStorage.smoothings == glucoseStorage.history.count) }
+        localCalls += 1
+        guard link.receive(token, value: value, measured: measured, now: now, readiness: readiness) else { return nil }
+        return link.invitation
+    }
+
+    func refreshForBench(_ ticket: Link.Probe) {
+        precondition(waiting == nil && link.request(at: now) == ticket)
+        queryTimes.append(Int(now.timeIntervalSince(Self.at(0))))
+        waiting = ticket
+        if !hold { complete(at: now) }
+    }
+
+    func complete(at time: Date) {
+        guard let ticket = waiting else { preconditionFailure("Missing receipt") }
+        link.confirm(ticket, endpoint: .simulator, synchronized: time, reliable: true, now: time)
+        link.advance(ticket, at: time)
+        waiting = nil
+    }
+
+// INSERT_FETCH
+
+    func deliver(_ rows: [BloodGlucose], at t: Int, source: Link.Source? = .plugin) async throws {
+        now = Self.at(t)
+        let token = source.flatMap { link.intake(from: $0) }
+        defer { precondition(background == 0 && !glucoseStorage.inProgress) }
+        try await glucoseStoreAndHeartDecision(syncDate: glucoseStorage.sync, glucose: rows, benchIntake: token)
+    }
+}
+
+@main private enum Verify {
+    static func row(_ time: Int, _ value: Int? = 111) -> BloodGlucose {
+        BloodGlucose(dateString: Intake.at(time), sgv: value)
+    }
+
+    static func stream(interval: Int, before: Int, grouped: Bool, slow: Bool) async throws {
+        let flow = Intake(before: before)
+        flow.smoothGlucose = grouped
+        let times = Array(stride(from: 0, through: 3600, by: interval))
+        var previous = -before
+        var expected: [Date] = []
+        for t in times {
+            let item = row(t)
+            let inputs = grouped ? [item, row(previous - 1), row(t + 2, nil), item] : [item]
+            if t - previous > 210 {
+                previous = t
+                expected.append(Intake.at(t))
+            }
+            flow.hold = slow && t == 0
+            let arrival = flow.hold ? 30 : t + 1
+            try await flow.deliver(inputs, at: arrival)
+            if slow && t == 60 { flow.complete(at: Intake.at(64)) }
+        }
+        let store = flow.glucoseStorage
+        precondition(store.history == expected && store.sync == expected.last)
+        precondition(store.calibrationCount == (grouped ? times.count : 0))
+        precondition(store.backfills == (grouped ? times.count : 0))
+        let requests = Array(stride(from: 0, through: 3600, by: 300)).map { $0 == 0 && slow ? 30 : $0 + 1 }
+        precondition(flow.queryTimes == requests)
+        precondition(flow.localCalls == times.count && flow.link.status.ticks == 13)
+        precondition(flow.link.status.ignored == times.count - 13 && flow.link.status.phase == .running)
+    }
+
+    static func faults() async throws {
+        let empty = Intake()
+        try await empty.deliver([], at: 1)
+        try await empty.deliver([row(0, nil), row(-300)], at: 2)
+        try await empty.deliver([row(0)], at: 3, source: nil)
+        precondition(empty.queryTimes.isEmpty && empty.localCalls == 0 && empty.glucoseStorage.history.count == 1)
+
+        for failure in [Failure.history, .calibration, .backfill] {
+            let flow = Intake()
+            flow.glucoseStorage.failure = failure
+            do {
+                try await flow.deliver([row(0), row(-300), row(2, nil)], at: 3)
+                precondition(failure == .backfill && flow.backfillErrors == 1 && flow.link.status.fault == .sensor)
+                precondition(flow.glucoseStorage.history == [Intake.at(0)])
+            } catch let error as Failure {
+                precondition(error == failure && failure != .backfill && flow.localCalls == 0)
+            }
+            precondition(flow.queryTimes.isEmpty)
+        }
+
+        for inputs in [[row(0), row(0, 110)], [row(0, 38)], [row(0, 401)], [row(0), row(4)]] {
+            let flow = Intake()
+            try await flow.deliver(inputs, at: 3)
+            precondition(flow.queryTimes.isEmpty && !flow.link.status.active)
+        }
+
+        let old = Intake()
+        old.glucoseStorage.duringWrite = { [weak old] in old?.link.begin(at: Intake.at(2)) }
+        try await old.deliver([row(0)], at: 3)
+        precondition(old.queryTimes.isEmpty && old.link.status.phase == .sensor)
+
+        let disconnected = Intake()
+        disconnected.glucoseStorage.duringWrite = { [weak disconnected] in disconnected?.readiness = .signalLoss }
+        try await disconnected.deliver([row(0)], at: 2)
+        precondition(disconnected.queryTimes.isEmpty && disconnected.link.status.fault == .sensor)
+
+        let lost = Intake()
+        try await lost.deliver([row(0)], at: 1, source: .simulator)
+        try await lost.deliver([row(60)], at: 61, source: .plugin)
+        precondition(lost.queryTimes == [1] && lost.link.status.fault == .changed)
+    }
+
+    static func main() async throws {
+        var streams = 0
+        for interval in [60, 75, 100, 150, 300] {
+            for before in [60, 120, 180, 240, 300] {
+                for grouped in [false, true] {
+                    try await stream(interval: interval, before: before, grouped: grouped, slow: false)
+                    streams += 1
+                    if interval == 60 {
+                        try await stream(interval: interval, before: before, grouped: grouped, slow: true)
+                        streams += 1
+                    }
+                }
+            }
+        }
+        try await faults()
+        print("\(streams) one-hour streams, \(streams * 13) virtual ticks, storage, error and source checks passed.")
+        print("Isolated intake fixture only. No Apple SDK, real database, BLE stack or pump driver exercised.")
+    }
+}
