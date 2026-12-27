@@ -343,3 +343,17 @@ If access fails, preserve the commit locally and report the failure.
   common whole calendar against explicit ordered pairs. Separate
   own daily targets from daily original Trio. A shared first
   choice is necessary, never sufficient for a deployable policy.
+
+## TA-21 sequential model weighting
+
+- Read `Research/Study/POOLING.md` and `POOLING_EVALUATION.md`.
+  Preserve all five estimators and the chosen TA-01 planner.
+  Only the prospective scores of already issued forecasts may
+  change model weights. Reset both predictions and weights
+  on a break. Never use hidden truth, future samples, calendar
+  identity or a different arm's observations for learning.
+- No parameter selection. Compare the adaptive and uniform pool
+  in their own synthetic loops. Separate the auxiliary loss bound
+  from any glucose outcome. Recheck TA-01 and TA-03 per-history
+  digests and preserve all results, including the negative ones.
+  Do not edit the existing fingerprinted exporters or simulations.

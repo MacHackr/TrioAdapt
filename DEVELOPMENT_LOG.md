@@ -4648,3 +4648,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   c8e1758fb790306e2af73161b436a7dd633621df43003ec94e78979879723c2d.
   Jetzt die übrigen 15 Gruppen mit derselben Fassung rechnen.
   Die beiden späten Kontrollen für 010/5102 stehen noch aus.
+
+## 2026-12-27 10:59 · 335 · TA‑21 · Fünf Bedarfsschätzer mit lernender Gewichtung
+
+- Vor der ersten Simulation eine neue Konkurrenz zwischen fünf
+  bestehenden Schätzern festgelegt. Die Gewichtung lernt innerhalb
+  jedes Laufs, wie häufig der besser erklärende Schätzer wechselt.
+  Auch der Gegenversuch mit unverändert gleichen Gewichten wird
+  in seinem eigenen virtuellen Regelkreis berechnet.
+- Verlustfunktion und logarithmische Vergleichsgrenze hergeleitet.
+  Drei Literaturverweise zu Aggregation und Wechselmodellen per
+  Crossref abgeglichen. Die Aussage gilt nur für die nachträglich
+  beobachtete Bilanz, ohne Folgerung für Glukosezeiten.
+- Keine Parametersuche. Technische Vorprobe, neue Reizfolgen für
+  die sechs Entwicklungsprofile und getrennte Wiederholungen auf
+  TA‑01 und TA‑03 einschließlich aller bisherigen Endpunkte
+  festgehalten. Als Nächstes Implementierung und Gegenrechnung.
