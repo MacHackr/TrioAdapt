@@ -2544,3 +2544,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Originalvergleiche und zusätzlichen Terminfolgen noch nicht.
   Keine Änderung der früheren Kriterien oder der gesperrten
   Eingaben von TA‑10. Als Nächstes Rechen- und Gegenproben.
+
+## 2026-12-27 04:26 · 185 · TA‑12 · Paarweise Grenzen und Beweis der Vollständigkeit
+
+- Ganze Fünf-Minuten-Zähler für die drei Bedingungen,
+  nachgewiesene Unter- und Obergrenzen, ausdrücklich offene
+  und unerreichbare Ziele sowie disjunkte Klassen von
+  Terminmengen. Sekundäre Auswahl bei Gleichstand nach
+  Terminzahl, danach aufsteigender Bitmaske.
+- 229 Python-Studientests bestanden. In einem Extremtest mit
+  Änderung an jedem entsperrten Termin alle 32 Pläne und 13
+  möglichen Änderungsmuster erfasst. Überlappungen und Lücken
+  werden abgewiesen.
+- Bei 1.200 früheren prädiktiven Paaren die Reizfolge und
+  Tageszähler geprüft. Bei null ausgeführten Änderungen
+  stimmen alle Ergebnisgrößen des festen und des täglichen
+  Laufs überein. Das Ereignisprotokoll selbst unterscheidet
+  sich erwartungsgemäß. Noch keine gemeinsame Zielwertung.
