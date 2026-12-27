@@ -1,0 +1,23 @@
+{
+  "arm": "regime",
+  "groups": [
+    "offset-high",
+    "offset-low"
+  ],
+  "inputs": {
+    "TA11/offset-trio.csv": "ad1ecc406fcb089ae7a4d351ce90b7896679f598a2d110fce2ce7243de5ec93a",
+    "TA11/predictors.csv": "0b75a9048bb851e9569a2f834c8c32c65c6668eb56870429cf28c2df9b5efee2",
+    "TA13/Measurements/offset-controllers.json": "5b4a995adfbebeb6b92d13af85ef8a03ae9d4d1d0ea833cfc7f05b85f0dcbaac",
+    "TA13/Measurements/offset-trio.json": "f76b9ab23b1abcaa00c62f88da43d93c8ec6828719a6e22294d466ddaebc4b86",
+    "TA23/offset-trio.json": "05959e7c99b9d8c628f902ac43c268c159f817fc89e6397248dba7d4f513bedf"
+  },
+  "members": 8,
+  "outputs": {
+    "offset-trio-groups.csv": "79b93a9c8bd8ce5ad35c4bcf4a8c02e3745af71a9251653625b4a859b891d082",
+    "offset-trio-profiles.csv": "e0b6e22c9abf5f603c766513e165bc9eb46ed4ea92f862dfc3f75cfaad8396bc",
+    "offset-trio-summary.csv": "c41f8979d021c908d978d8625963ef10453744e5c5ba05924c6c8d7b2668adc4"
+  },
+  "plan": "offset",
+  "reference": "trio",
+  "rules": 81
+}

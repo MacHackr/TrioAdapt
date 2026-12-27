@@ -5530,3 +5530,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:34 · 493 · TA‑23 · Der Gleichstand bei Minderbedarf bleibt in beiden Startlagen
 
 - 40 Fallpaare und 3.240 Regelanwendungen erneut geprüft. Bei dauerhaften Änderungen sind alle Fälle durch die beobachteten Verläufe bestimmt. Beide Startlagen behalten den Gleichstand bei Rückgang über das gesamte Gitter. Für die kurze Erhöhung kehrt sich das Vorzeichen zwischen den Startlagen um.
+
+## 2026-12-27 17:34 · 494 · TA‑25b · Weder direkt noch nach Abzug der konstanten Vergleichsfälle
+
+- Beide getrennten Lagen mit jeweils 81 Regeln und zwei Zeitverläufen ergeben 324 Vergleiche der Richtungen und 1.296 Profilpaare. Für keine der beiden Lagen bleibt eine strikte gemeinsame Ersparnis möglich. Bei der Ausgangsregel beträgt der ungünstigere zusätzliche Abstand für die dauerhaften Änderungen +1 bzw. 0. Beide Rechnungen geprüft.

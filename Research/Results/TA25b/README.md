@@ -148,3 +148,25 @@ Für die zwei 24-Stunden-Wechsel gibt es 18 direkte Vorteile in
 beiden Richtungen. Auch hier liegen die Grenzen für die zusätzliche
 Bedingung stets über null. Keine der acht einfachen Verschiebungen
 und keine der übrigen Regeln erfüllt beide Bedingungen zugleich.
+
+## Weder direkt noch nach Abzug der konstanten Vergleichsfälle
+
+[Übersicht](offset-trio-summary.csv) · [Regeln](offset-trio-groups.csv) ·
+[Profile](offset-trio-profiles.csv) · [Prüfsummen](offset-trio.json)
+
+Für beide Startlagen lässt sich die gemeinsame Einsparung
+bei den dauerhaften Änderungen mit allen 81 Tagesregeln
+ausschließen. In der jeweils ungünstigeren Richtung bleibt
+die direkte Differenz genau null. Beim um 15 % zu niedrigen
+Start liegt der Abstand des Wechselfilters zum Original mit der
+ursprünglichen Regel im konstanten Fall bei −1 Änderung. Für
+den Rückgang bedeutet die Differenz nach Abzug dieses Vorteils
+**+1**, beim hohen Start **0**.
+
+Beim hohen Start gibt es in 54 von 81 Regeln einen exakten
+Gleichstand auch beim zusätzlichen Maß. Beim niedrigen Start
+erlauben die Grenzen in 27 Regeln noch einen Gleichstand.
+Selbst diese günstigsten Fortsetzungen reichen nicht für eine
+strikte Einsparung in beiden Richtungen. Die kurzen Störungen
+zeigen in beiden Startlagen direkt mindestens eine zusätzliche
+Änderung in der ungünstigeren Richtung.
