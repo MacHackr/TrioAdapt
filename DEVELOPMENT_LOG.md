@@ -2283,3 +2283,13 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   unterschiedliche äußere Aufgaben, zeitliche Vorwegnahme und
   unzulässige oder nicht endliche Rechenabweichungen.
   Vorgehen zur Wiederaufnahme im Studienindex ergänzt.
+
+## 2026-12-27 03:31 · 167 · TA‑10b · Berichtskriterien für den Rückkopplungstest
+
+- Vor Ende der Parametersuche und vor Öffnung von 10640–10703
+  die Darstellung der Einzelverluste, Vergleichsarme, Zeitfenster
+  und Teilgruppen festgehalten. Insbesondere Reaktionen nur bei
+  festen Profilen messen und Erholung nie auf erkannte Impulse
+  allein beschränken. Die Auswahlregel bleibt unverändert.
+- Aktuell 40 vollständige Auswahlgeschichten. Die technische
+  Probe ist von der Auswahl und der späteren Probe getrennt.
