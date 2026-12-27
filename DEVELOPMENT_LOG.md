@@ -3659,3 +3659,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Einzelbefunde. Dashboard und Darstellungstest vom Swift-Parser
   geprüft. Der 320-Punkt-Test mit großer Schrift benötigt Xcode.
   Nächster Schritt ist der Verbindungszustand der lokalen Treiber.
+
+## 2026-12-27 07:58 · 264 · Treiberbereitschaft vor und nach der Statusabfrage
+
+- Die simulierte LoopKit-Pumpe kann bei gemeldetem Signalverlust
+  im aktiven Zustand bleiben und einen neuen Zeitpunkt liefern.
+  Ergänzt sind die drei unabhängigen Treibermerkmale Einrichtung,
+  Signalverlust und Betriebsbereitschaft. Lokale Plugins brauchen
+  zusätzlich eine gültige Sensorsitzung außerhalb der Aufwärmphase.
+- Vor der Abfrage und bei ihrer Rückmeldung sowie in der Oberfläche
+  gilt dieselbe Prüfung. Sperrgründe je Gerät und Unterschiede der
+  eingebundenen Treiber in der Gerätematrix. Keine automatische
+  Abfrage, um eine fehlende Verbindung wiederherzustellen.
+- Sechs portable Tests einschließlich aller 128 Kombinationen sowie
+  zehn Python-Tests und die statische Prüfung über 962 App-Dateien
+  bestanden. Die Apple-Tests für MockKit und CGMManagerStatus sind
+  vorbereitet, die Hardwareprüfung bleibt offen. Als Nächstes den
+  Übergang über die asynchrone Glukosespeicherung absichern.

@@ -6,6 +6,7 @@ import Swinject
 
 struct AdaptDeviceView: View {
     private typealias Link = TrioAdapt.BenchLink
+    private typealias Readiness = TrioAdapt.BenchReadiness
     let resolver: Resolver
     @State private var acknowledged = false
     @State private var confirming = false
@@ -15,7 +16,8 @@ struct AdaptDeviceView: View {
     private struct Equipment {
         let cgm: String
         let pump: String
-        let ready: Bool
+        let sensorState, pumpState: Readiness
+        var ready: Bool { sensorState == .ready && pumpState == .ready }
     }
 
     /// Keep driver references in Trio. Neither a reference nor an identifier enters the test state.
@@ -23,29 +25,24 @@ struct AdaptDeviceView: View {
         let cgm = resolver.resolve(FetchGlucoseManager.self)
         let pump = resolver.resolve(DeviceDataManager.self)?.pumpManager
         let sensorLabel: String
-        let sensorReady: Bool
+        let sensorState: Readiness
         switch cgm?.cgmGlucoseSourceType {
         case .some(.simulator):
             sensorLabel = "Simulator"
-            sensorReady = cgm?.glucoseSource is GlucoseSimulatorSource
+            sensorState = cgm?.glucoseSource is GlucoseSimulatorSource ? .ready : .missing
         case .some(.plugin):
             sensorLabel = "Lokales Plugin"
-            if let status = cgm?.cgmManager?.cgmManagerStatus {
-                sensorReady = status.hasValidSensorSession && !status.inSensorWarmup && !status.isInoperable
-            } else {
-                sensorReady = false
-            }
+            sensorState = cgm?.glucoseSource is PluginSource ? .sensor(cgm?.cgmManager) : .missing
         case .some(.nightscout),
              .some(.xdrip):
             sensorLabel = "Externe Quelle"
-            sensorReady = false
+            sensorState = .external
         default:
             sensorLabel = "Nicht verbunden"
-            sensorReady = false
+            sensorState = .missing
         }
         let pumpLabel = pump == nil ? "Nicht verbunden" : pump is MockPumpManager ? "Simulator" : "Gerätetreiber"
-        let pumpReady = pump.map { BaseDeviceDataManager.eligibleForBench($0.status) } ?? false
-        return Equipment(cgm: sensorLabel, pump: pumpLabel, ready: sensorReady && pumpReady)
+        return Equipment(cgm: sensorLabel, pump: pumpLabel, sensorState: sensorState, pumpState: .pump(pump))
     }
 
     var body: some View {
@@ -118,6 +115,7 @@ struct AdaptDeviceView: View {
             }
             .frame(minHeight: 44)
             .disabled(active)
+            readiness(devices.sensorState, device: "Sensor")
             Divider()
             NavigationLink {
                 Screen.pumpConfig.view(resolver: resolver)
@@ -128,8 +126,31 @@ struct AdaptDeviceView: View {
             }
             .frame(minHeight: 44)
             .disabled(active)
+            readiness(devices.pumpState, device: "Pumpe")
             Text("Zuerst mit den Simulatoren prüfen. Externe Datenquellen wie Nightscout und xDrip liefern keinen Prüftakt.")
                 .font(.footnote).foregroundStyle(.secondary)
+        }
+    }
+
+    @ViewBuilder private func readiness(_ state: Readiness, device: String) -> some View {
+        if let message = statusMessage(state) {
+            Label(device + " · " + message, systemImage: "exclamationmark.circle")
+                .font(.footnote.weight(.medium))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func statusMessage(_ state: Readiness) -> String? {
+        switch state {
+        case .ready: return nil
+        case .missing: return "Lokale Verbindung fehlt."
+        case .external: return "Externe Quelle ohne Prüftakt."
+        case .incomplete: return "Einrichtung unvollständig."
+        case .unavailable: return "Der Treiber meldet das Gerät als nicht betriebsbereit."
+        case .signalLoss: return "Der Treiber meldet einen Signalverlust."
+        case .warming: return "Aufwärmphase läuft."
+        case .noSession: return "Keine gültige Sensorsitzung."
+        case .unstable: return "Kein eindeutiger, stabiler Pumpenstatus."
         }
     }
 

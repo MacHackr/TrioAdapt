@@ -34,6 +34,11 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   Abtastungen schneller Sensoren erzeugen keinen Takt. Das 5-Minuten-Raster
   erlaubt 45 Sekunden Abweichung vom ersten Messpunkt. Die Grenze driftet
   nicht mit jeder Einzelmessung weiter.
+- Die App prüft die vom Treiber gemeldete Einrichtung, den
+  Signalverlust und die Betriebsbereitschaft getrennt von der
+  letzten Messung. Die Ansicht zeigt die Sperre am jeweiligen
+  Gerät. Ein frischer Zeitstempel hebt sie nicht auf. Unterschiede
+  der Adapter sind in der [Gerätematrix](DEVICE_MATRIX.md) erfasst.
 - Die Messung darf höchstens 120 Sekunden alt sein. Der einzelne Takt
   erfordert eine Pumpenabfrage in derselben Sitzung. Der vom Treiber
   bestätigte letzte Synchronisationszeitpunkt darf nicht vor der

@@ -19,7 +19,7 @@ BOUNDARY = (
     "SettingsManager", "DeterminationStorage", "Nightscout", "AppIntent", "Swinject",
 )
 MEAL_STATE = re.compile(r"\b(?:MealPolicy|MealLevel|MealMemory|MealCoordinator|MealForest|ProfileMeals)\b")
-DEVICE_SIDE = {"BenchLink.swift", "BenchRuntime.swift", "BenchDiagnostic.swift"}
+DEVICE_SIDE = {"BenchLink.swift", "BenchRuntime.swift", "BenchDiagnostic.swift", "BenchReadiness.swift"}
 LOCAL_ONLY = {"BenchDiagnostic.swift", "TrioAdaptDiagnostic.swift"}
 MANAGER = SOURCES / "APS/DeviceDataManager.swift"
 ACTIVE_READ = re.compile(r"\.\s*ensureCurrentPumpData\b")
@@ -44,13 +44,13 @@ def scoped_status_read(text):
         "let runtime = TrioAdapt.BenchRuntime.shared",
         "guard let ticket = runtime.request() else { return }",
         "guard let pumpManager = self.pumpManager else { runtime.reject(ticket, reason: .missingPump)",
-        "guard Self.eligibleForBench(pumpManager.status) else { runtime.reject(ticket, reason: .unavailable)",
+        "guard TrioAdapt.BenchReadiness.pump(pumpManager) == .ready else { runtime.reject(ticket, reason: .unavailable)",
         "guard self.pumpManager === pumpManager, runtime.awaiting(ticket) else { return }",
         "pumpManager.ensureCurrentPumpData",
         "self?.processQueue.async { [weak self, weak pumpManager] in",
         "guard let self, let pumpManager, self.pumpManager === pumpManager, runtime.awaiting(ticket) else { return }",
         "let ready = runtime.confirm(",
-        "synchronized: lastSync, reliable: Self.eligibleForBench(pumpManager.status)",
+        "synchronized: lastSync, reliable: TrioAdapt.BenchReadiness.pump(pumpManager) == .ready",
         "if ready { self.recommendsLoop.send() }",
     )
     for clause in clauses:
@@ -90,15 +90,25 @@ def check():
         "APS/DeviceDataManager.swift": ["var automaticDosingEnabled: Bool { false }",
                                         "completion(TrioAdapt.BenchRestriction.noDelivery)",
                                         "func pumpManagerMustProvideBLEHeartbeat(_: PumpManager) -> Bool { false }"],
+        "APS/Devices/BenchDeviceReadiness.swift": [
+            "onboarded: connection.isOnboarded", "signalLoss: connection.inSignalLoss",
+            "inoperable: connection.isInoperable", "connection.applying(manager.cgmManagerStatus)",
+            "connection.pumpStatus(stable: BaseDeviceDataManager.eligibleForBench(manager.status))",
+            "valid: status.hasValidSensorSession", "warming: status.inSensorWarmup",
+            "inoperable: status.isInoperable",
+        ],
         "APS/FetchGlucoseManager.swift": ["TrioAdapt.BenchRuntime.shared.sample(",
                                          "intake(from: .simulator)", "intake(from: .plugin)"],
-        "APS/CGM/PluginSource.swift": ["activeSource === self", "self.glucoseManager?.cgmManager === manager",
+        "APS/CGM/PluginSource.swift": ["TrioAdapt.BenchReadiness.sensor(manager) != .ready",
+                                     "TrioAdapt.BenchReadiness.ready.applying(status) != .ready",
+                                     "activeSource === self", "self.glucoseManager?.cgmManager === manager",
                                      "event.type == .sensorStart || event.type == .sensorEnd",
                                      "event.type == .transmitterStart || event.type == .transmitterEnd",
                                      "$0.wasUserEntered || $0.isDisplayOnly",
                                      "TrioAdapt.BenchRuntime.shared.stop(.changed)"],
         "Modules/TrioAdapt/TrioAdaptDevices.swift": ["if !ready { runtime.stop(.unavailable) }",
-                                                    "AdaptDiagnosticCard()"],
+                                                    "sensorState = cgm?.glucoseSource is PluginSource ? .sensor(cgm?.cgmManager) : .missing",
+                                                    "pumpState: .pump(pump)", "AdaptDiagnosticCard()"],
         "Modules/TrioAdapt/TrioAdaptDiagnostic.swift": ["let latest = Demo.run()"],
         "APS/TrioAdapt/Bench/BenchDiagnostic.swift": ["private var link = BenchLink()"],
         "Application/TrioApp.swift": ["TrioAdapt.BenchRuntime.shared.stop(.interrupted)"],

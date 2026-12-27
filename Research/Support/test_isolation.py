@@ -30,7 +30,8 @@ class BoundaryTests(unittest.TestCase):
         self.assertTrue(self.detected("pumpManager?.setBLEHeartbeatRequest(request)"))
         self.assertTrue(ACTIVE_READ.search(code("other?.\n  ensureCurrentPumpData(callback)")))
         for clause in ("guard let ticket = runtime.request()", "runtime.awaiting(ticket)",
-                       "guard Self.eligibleForBench(pumpManager.status)", "runtime.confirm(",
+                       "guard TrioAdapt.BenchReadiness.pump(pumpManager) == .ready", "runtime.confirm(",
+                       "reliable: TrioAdapt.BenchReadiness.pump(pumpManager) == .ready",
                        "if ready { self.recommendsLoop.send() }"):
             self.assertFalse(scoped_status_read(source.replace(clause, "mutated")))
         self.assertFalse(scoped_status_read(source + "\n other.ensureCurrentPumpData(callback)"))

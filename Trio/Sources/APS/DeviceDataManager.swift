@@ -227,7 +227,7 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
                 runtime.reject(ticket, reason: .missingPump)
                 return
             }
-            guard Self.eligibleForBench(pumpManager.status) else {
+            guard TrioAdapt.BenchReadiness.pump(pumpManager) == .ready else {
                 runtime.reject(ticket, reason: .unavailable)
                 return
             }
@@ -241,7 +241,7 @@ final class BaseDeviceDataManager: DeviceDataManager, Injectable {
                     else { return }
                     let ready = runtime.confirm(
                         ticket, endpoint: pumpManager is MockPumpManager ? .simulator : .device,
-                        synchronized: lastSync, reliable: Self.eligibleForBench(pumpManager.status)
+                        synchronized: lastSync, reliable: TrioAdapt.BenchReadiness.pump(pumpManager) == .ready
                     )
                     if ready { self.recommendsLoop.send() }
                 }
@@ -393,7 +393,7 @@ extension BaseDeviceDataManager: PumpManagerDelegate {
             warning(.pump, "Pump delivery is uncertain")
         }
 
-        if !Self.eligibleForBench(status) {
+        if !Self.eligibleForBench(status) || TrioAdapt.BenchReadiness(connection: pumpManager) != .ready {
             TrioAdapt.BenchRuntime.shared.stop(.pump)
         }
 

@@ -166,8 +166,7 @@ extension PluginSource: CGMManagerDelegate {
             else { return }
             dispatchPrecondition(condition: .onQueue(self.processQueue))
 
-            let status = manager.cgmManagerStatus
-            if !status.hasValidSensorSession || status.inSensorWarmup || status.isInoperable {
+            if TrioAdapt.BenchReadiness.sensor(manager) != .ready {
                 TrioAdapt.BenchRuntime.shared.stop(.sensor)
             }
             switch readingResult {
@@ -266,7 +265,7 @@ extension PluginSource: CGMManagerDelegate {
 
     func cgmManager(_ manager: CGMManager, didUpdate status: CGMManagerStatus) {
         guard cgmManager === manager else { return }
-        if !status.hasValidSensorSession || status.inSensorWarmup || status.isInoperable {
+        if TrioAdapt.BenchReadiness.ready.applying(status) != .ready {
             TrioAdapt.BenchRuntime.shared.stop(.sensor)
         }
         debug(.cgm, "CGM status: valid sensor session \(status.hasValidSensorSession)")
@@ -275,6 +274,9 @@ extension PluginSource: CGMManagerDelegate {
 
             dispatchPrecondition(condition: .onQueue(self.processQueue))
 
+            if self.cgmManager === manager, TrioAdapt.BenchReadiness.sensor(manager) != .ready {
+                TrioAdapt.BenchRuntime.shared.stop(.sensor)
+            }
             if self.cgmHasValidSensorSession != status.hasValidSensorSession {
                 info(.cgm, status.hasValidSensorSession ? "Sensor session started" : "Sensor session ended")
                 self.cgmHasValidSensorSession = status.hasValidSensorSession

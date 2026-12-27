@@ -25,6 +25,32 @@ Ein echter Gerätetest bleibt bei **jeder** Zeile offen.
 | DanaKit · DanaKitPumpManager | Bei höchstens vier Minuten Alter oder in bestimmten Gerätephasen wird direkt das Datum des letzten Status zurückgegeben. | Auch eine synchrone Rückgabe kann für das aktuelle Signal zu alt sein. |
 | TandemKit · TandemPumpManager | Unter 4,5 Minuten bei bestehender Verbindung kann die letzte Abstimmung übernommen werden. Laufende Abfragen können denselben Rückrufwert teilen. | Mehrere Antworten erzeugen keine zusätzlichen Takte. |
 
+### Verbindungszustand und Zeitstempel getrennt prüfen
+
+Die drei öffentlichen Merkmale `isOnboarded`, `inSignalLoss` und
+`isInoperable` aus `LoopKit.DeviceManager` haben Vorrang. Ein
+unvollständig eingerichteter, als ausgefallen gemeldeter oder
+nicht betriebsbereiter Treiber bekommt im Prüfstand keinen
+Statusabruf. Dasselbe gilt für eine Freigabe nach dem Rückruf.
+Die Abfrage dient **nicht** der Wiederherstellung einer Verbindung.
+Einige Treiber melden bei länger zurückliegendem Kontakt einen
+Ausfall, auch wenn sie möglicherweise bei einer Abfrage wieder
+erreichbar wären. In diesem Fall gibt es kein verwertbares
+Testergebnis. Das ist eine gewollte Grenze dieses Prüfstands.
+
+- In `MockPumpManager` kann `ensureCurrentPumpData` trotz
+  `state.inSignalLoss` die Uhr auf jetzt setzen. Der Basalzustand
+  kann dabei aktiv bleiben. `BenchDeviceStatusTests.lostSignal`
+  prüft genau diese Kombination mit einer lokal gesetzten frischen
+  Uhrzeit. Es wird kein Treiberaufruf zur Abgabe ausgelöst.
+- OmniPumpManager, MinimedPumpManager und MedtrumPumpManager
+  verwenden in der eingebundenen Fassung eine Altersgrenze von zwölf
+  Minuten für den gemeldeten Signalverlust. DanaKit unterscheidet
+  zwischen dauerhafter und zeitweiliger Bluetooth-Verbindung.
+  TandemKit verwendet `sustainedConnectionIssue` und unterscheidet
+  nach Ursache. Diese Kriterien sind unabhängig von der Prüfung des
+  Antwortalters für einen einzelnen Fünfminutentakt.
+
 TrioAdapt plant keine dauerhaft wiederkehrenden Pumpenabfragen ein.
 Ein gewöhnlicher App-Start, die Rückkehr in den Vordergrund oder der
 Empfang eines zusätzlichen Sensorwertes reicht für `ensureCurrentPumpData`
@@ -69,6 +95,15 @@ der betreffende Treiber kontaktlose synthetische Laborsignale unterstützt.
 Benötigt ein Gerät einen tatsächlichen Träger, ist es für den Versuch
 ausgeschlossen. Der Simulator bleibt die reproduzierbare Alternative.
 
+- Bei einem Plugin muss neben der gültigen Sensorsitzung auch
+  der Treiber bereit sein. Gemeldeter Signalverlust sperrt den
+  Takt. Das Fehlen einer Meldung bestätigt keinen Empfang. G6 prüft
+  unter bestimmten Voraussetzungen ein Messalter von 20 Minuten,
+  AccuChek und Eversense verwenden jeweils 15 Minuten. LibreLoop
+  und Syai berücksichtigen Verbindungsobjekte. Bei G7 und
+  LibreTransmitter ist das Merkmal im untersuchten Manager mit
+  `false` vorbelegt. In allen Fällen bleiben die Anforderungen an
+  Messzeitpunkt, Herkunft und den nachfolgenden Pumpenbeleg gleich.
 - Sensor- und Senderwechsel können dieselbe Managerinstanz weiterverwenden.
   Start- oder Endereignisse beenden deshalb die Zeitmessung. Das gilt auch
   bei rückwirkenden, nicht sicher zuordenbaren Ereignissen.
