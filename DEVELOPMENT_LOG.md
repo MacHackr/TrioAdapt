@@ -5703,3 +5703,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Schwellenkombination `11_2_72_1` führt beim Original für 009/4104 und sinkenden Bedarf zu einer zusätzlichen vollständigen Rückkopplungsfolge mit drei Änderungen. Den geprüften komprimierten Einzelexport für den Wiederanlauf gesichert.
 - Das Ergebnis des gesamten Regelgitters bleibt offen. Der Lauf füllt weitere fehlende Verläufe.
+
+## 2026-12-27 18:47 · 531 · Website · Zeitgleiche Sensorverläufe und Modellbereiche
+
+- Die vier vollständigen Reihen sind je Profil, Startwert, Szenario, Prüfweise und Tag wählbar. Original und Lernverfahren erscheinen in derselben Versuchsuhr. Anzeige von Glukose, Modellklasse oder internem Faktor relativ zum Median vor dem Wechsel, dazu Einzelfall-CSV und lokale Verweise. Bei gegenläufiger Zeit unter 70 mg/dl werden beide Messgrößen ausdrücklich gegenübergestellt.
+- Lokale Browseraufnahmen bei 320, 390, 1.100, 1.366 und 1.400 Pixeln geprüft. Die 320-Pixel-Ansicht kürzte die Bezeichnung der täglichen Prüfung ab, deshalb die Profilpflege im Auswahlfeld vereinfacht. Haupttabelle und Einzelfall besitzen getrennte URL-Parameter. Skriptsyntax geprüft.

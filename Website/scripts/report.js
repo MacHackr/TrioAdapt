@@ -69,7 +69,7 @@
 
 (function outcomes() {
   const host = $("#results");
-  let scenario = choose("bedarf",scenarios,"down"), policy = choose("profil",["standard","fixed"],"standard");
+  let scenario = choose("bedarf",scenarios,"down"), policy = choose("pflege",["standard","fixed"],"standard");
   host.innerHTML = `<div class="controls">
     ${group(scenarios,"scenario","Verlauf des Insulinbedarfs")}
     ${group(["standard","fixed"],"policy","Manuelle Profilprüfung")}
@@ -102,7 +102,7 @@
         "In vier Paaren gab es weniger Änderungen, in 27 gleich viele und in einem mehr. Die mittlere Zielzeit nahm zu.",
       pulseUp: "Der höhere Bedarf endete nach 24 Stunden. Am Folgetag lag die Zeit unter 70 mg/dl um "+decimal(result[days].difference,3)+" Prozentpunkte höher.",
       pulseDown: "Am Tag nach der Rückkehr zum Ausgangsbedarf fehlten mit TrioAdapt im Mittel "+decimal(-result[days].difference*14.4,1)+" Minuten im Zielbereich.",
-      stable: "Obwohl der Bedarf gleich blieb, unterschieden sich die Regler. Der Abstand bei den Änderungen zeigt sich bereits ohne Bedarfswechsel."
+      stable: fixed ? "Der Bedarf blieb gleich und beide Profile waren fest. Auch hier können sich die Glukoseverläufe unterscheiden." : "Obwohl der Bedarf gleich blieb, unterschieden sich die Regler. Der Abstand bei den Änderungen zeigt sich bereits ohne Bedarfswechsel."
     };
     $("#resultData").innerHTML = `
       <div class="reading-key"><span class="a">TrioAdapt</span><span class="b">Trio 1.1.0</span>
@@ -121,7 +121,7 @@
         </div>
       </div>`;
   }
-  const changed = () => { draw(); storeState({bedarf:scenario, profil:policy}); };
+  const changed = () => { draw(); storeState({bedarf:scenario, pflege:policy}); };
   selectGroup(host,"scenario",scenario, value => { scenario=value; changed(); });
   selectGroup(host,"policy",policy, value => { policy=value; changed(); });
   draw();
