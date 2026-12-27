@@ -142,3 +142,15 @@ Regler als auch Prüfhäufigkeit**. Der Hauptvergleich verwendet
 die getrennten Profile 201–208.
 [Schätzungen](cadence-primary-reference.csv) ·
 [Bedingungen](cadence-primary-reference.json)
+
+## Zweites Modell mit zwei statt fünf Prüfzeitpunkten
+
+Bei den Profilen 101–108 führt die Kombination mit ausgedünntem
+Kalender gegenüber täglichem Trio zu fünf statt zwölf Änderungen
+bei Anstieg und elf statt zwanzig bei Rückgang. Gleichzeitig nimmt
+die Zeit unter 70 um 0,083 und 0,199 Prozentpunkte zu. Die Zielzeit
+ändert sich um +0,658 und −0,705 Punkte. Trotz weniger Änderungen
+sind damit vier von acht Bedingungen verfehlt. Beim ersten Entwurf
+sind es fünf. Regler und Kalender ändern sich gleichzeitig.
+[Alle fünf Szenarien](cadence-transfer-reference.csv) ·
+[Vergleich mit täglichem Trio](cadence-transfer-reference.json)

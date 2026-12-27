@@ -378,3 +378,13 @@ beiden Reihen ändern sich auch die künstlichen Personen und
 die exogenen Signale. Der Zeitabstand allein belegt daher
 keine Ursache. [40 Referenzverläufe](meal-validation-trio.csv) ·
 [Fenster je Szenario](meal-validation-trio-windows.csv)
+
+## Referenz für die Profile 101–108
+
+In [80 Verläufen ohne Nachstellen](meal-transfer-trio.csv) liegt
+das Fenster von 185 bis 300 Minuten nach einer Mahlzeit bei 24,76 %
+der 138.240 Messzeiten. Darin liegen 1.409 von 1.933 Messungen unter
+70 (72,89 %), 152 von 210 unter 54 (72,38 %) und 154 von 222
+simulierten Rettungen (69,37 %). Auch beim Original häufen sich die
+niedrigen Werte in diesem Modell nach Mahlzeiten. Das Zeitfenster
+belegt keine Kausalität. [Aufteilung nach Szenario](meal-transfer-trio-windows.csv)

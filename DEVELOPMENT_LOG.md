@@ -5946,3 +5946,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 22:16 · 572 · Vollständige Originalexporte für transfer-trio
 
 - 8 Profilarchive mit 160 separat neu ausgewerteten CSV-Verläufen und 368640 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
+
+## 2026-12-27 22:17 · 573 · TA‑05 und TA‑06c · Kalender und Abstand zur Mahlzeit im zweiten Modell
+
+- Beide Vergleiche der ausgedünnten Termine mit täglichem Trio vollständig berechnet. Die Kombination benötigt bei anhaltenden Änderungen 5 statt 12 und 11 statt 20 Änderungen. In beiden Richtungen steigt die Zeit unter 70.
+- 80 feste Referenzverläufe mit 138.240 Messungen nach Abstand zur Mahlzeit ausgewertet. Das Fenster 185 bis 300 Minuten enthält rund ein Viertel aller Messzeiten und knapp drei Viertel der niedrigen Werte. Der Befund betrifft auch die unveränderte Referenz.
