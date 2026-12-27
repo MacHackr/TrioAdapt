@@ -107,6 +107,26 @@
           <a class="text-link" data-doc="PROTOCOL.md">Vorab festgelegtes Protokoll ↗</a>
         </div>
       </details>
+      <details class="fold" id="modellvergleich">
+        <summary><span><b>Bleibt der Vorteil im zweiten Modell?</b><small>4 von 14 Kriterien · mehr Änderungen bei Rückgang</small></span><i aria-hidden="true"></i></summary>
+        <div class="model-comparison">
+          <div class="model-context">
+            <h3>Gleicher Regler, anderer Stoffwechsel</h3>
+            <p>Wir haben den ersten Entwurf unverändert in einem zweiten Modell nach Hovorka erprobt. Bei sinkendem Bedarf kehrt sich der Vorteil bei den Änderungen um. Auch die Zeit unter 70 mg/dl nimmt jetzt zu.</p>
+            <p>Beide Gruppen enthalten acht künstliche Profile. Sie unterscheiden sich auch in den Profilen und den äußeren Störungen. Die Rechnung isoliert daher keine einzelne Ursache.</p>
+            <div class="model-controls">
+              <label for="modelEvent">Bedarf<select id="modelEvent"></select></label>
+              <label for="modelPolicy">Profilpflege<select id="modelPolicy"></select></label>
+            </div>
+            <div class="seg" role="group" aria-label="Messkanal für beide Stoffwechselmodelle">
+              <button type="button" data-stream="sensor">Sensor</button>
+              <button type="button" data-stream="plasma">Modellplasma</button>
+            </div>
+          </div>
+          <div id="modelIntervals" aria-live="polite" aria-atomic="true"></div>
+        </div>
+        <p class="source">Minuten pro Sechstageverlauf. Punkt und Linie zeigen die mittlere Differenz und das 95-%-Intervall aus 10.000 Ziehungen ganzer Profile. Die Mitte bedeutet Gleichstand. Die Skala passt sich je Zielgröße an und gilt für beide Gruppen. Änderungen und simulierte Rettungen sind Summen für den ersten Entwurf / Trio 1.1.0, jeweils innerhalb einer Gruppe. <a data-doc="Results/TA03/README.md">Zweites Modell und Rechenweg ↗</a></p>
+      </details>
       <p class="source" id="resultSource">Acht virtuelle Profile mit je vier Startwerten. Zwei Tage Einlauf, sechs Tage Auswertung. <a data-doc="Results/Analysis/README.md">Vergleichstabelle und Methode ↗</a></p>
     </section>
     <section class="scenes" id="verlauf" aria-labelledby="tracesHeading">
@@ -447,6 +467,7 @@
   <script src="scripts/grid.js"></script>
   <script src="data/alternatives.js"></script>
   <script src="scripts/comparisons.js"></script>
+  <script src="scripts/models.js"></script>
   <script src="data/assignments.js"></script>
   <script src="scripts/assignments.js"></script>
   <script src="data/challenges.js"></script>

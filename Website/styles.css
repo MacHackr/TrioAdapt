@@ -846,3 +846,38 @@ footer .brand svg { width: 32px; height: 31px }
   .window-result { padding: 14px }
   .window-result dl > div + div { margin-top: 6px }
 }
+
+.model-comparison { padding-block: 20px; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0,1.2fr); gap: 5%; align-items: start }
+.model-context h3 { font-size: clamp(24px, 2.4vw, 35px); letter-spacing: -.04em; max-width: 20ch; line-height: 1.15 }
+.model-context p { margin: 18px 0; color: var(--muted); font-size: 16px }
+.model-context .seg { margin-top: 16px }
+.model-controls { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,180px),1fr)); gap: 12px }
+.model-controls label { display: grid; gap: 5px; font-size: 15px; font-weight: 610; min-width: 0 }
+.model-controls select { width: 100%; padding: 8px; min-height: 46px; background: white; border: 1px solid #8eaca1; border-radius: 9px; font-size: 16px; font-weight: 430 }
+.forest-title { font-size: 22px; margin-bottom: 16px; letter-spacing: -.03em }
+.forest { border-top: 1px solid var(--thin); padding: 12px 0 10px }
+.forest h4 { font-size: 16px; margin-bottom: 7px; letter-spacing: -.01em; font-weight: 670 }
+.forest-row { display: grid; grid-template-columns: 114px minmax(0,1fr) 150px; gap: 8px; align-items: center; font-size: 15px; font-variant-numeric: tabular-nums }
+.forest-row > span:last-of-type { text-align: right }
+.forest-row small, .forest-counts small { display: block; color: var(--muted); font-size: 13px; font-weight: 450; letter-spacing: -.015em }
+.forest-bar { position: relative; height: 100%; background: linear-gradient(90deg, transparent calc(50% - .5px), #859f96 calc(50% - .5px), #859f96 calc(50% + .5px), transparent calc(50% + .5px)) }
+.forest-bar i, .forest-bar b { position: absolute; background: currentColor; top: 50%; border-radius: 10px }
+.forest-bar i { height: 3px; margin-top: -1.5px }
+.forest-bar b { width: 11px; height: 11px; margin: -5.5px }
+.forest-counts { margin-top: 15px; table-layout: auto; font-size: 15px }
+.forest-counts caption { text-align: left; font-weight: 650; color: var(--ink); margin: 0 0 5px }
+.forest-counts td, .forest-counts th { padding-inline: 5px }
+#modellvergleich .source { margin: 12px 0 30px }
+@media (max-width: 940px) {
+  .model-comparison { grid-template-columns: minmax(0,1fr); gap: 27px }
+  .model-context h3 { max-width: none }
+}
+@media (max-width: 580px) {
+  .forest-row { grid-template-columns: minmax(0,1fr) minmax(108px,auto); column-gap: 6px; row-gap: 0; font-size: 14px; padding-block: 4px }
+  .forest-row > span:first-child { align-self: end }
+  .forest-row > span:last-child { grid-column: 2; grid-row: 1 / span 2 }
+  .forest-bar { grid-column: 1; grid-row: 2; height: 22px }
+  .forest-counts td, .forest-counts th { font-size: 13px; padding: 8px 2px; white-space: normal }
+  .forest-counts th:first-child { max-width: 9em }
+  .model-context .seg button { padding-inline: 11px }
+}

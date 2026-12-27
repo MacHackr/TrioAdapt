@@ -6072,3 +6072,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden vollständigen Gruppen mit den Startwerten 5101 und 5102 für Profil 008 ergänzen die Teiltabelle auf 192 von 256 Verläufen. Vor und nach der Auswertung haben alle 16 unabhängigen Kontrollen mit 5.534.572 verglichenen Bytes bestanden. SHA-256 `5209301e6a0875601819e1d62101cb19527bdff0a7e892d3af07bdffdd945d28`.
 - Zwei neue App-Pakete aus den Rohdaten erzeugt und alle zwölf gegen die Teiltabelle geprüft. Keine Auswertung der Gruppenmittel vor Abschluss der beiden weiteren Profile.
+
+## 2026-12-27 22:37 · 598 · Website · Direktvergleich der beiden Stoffwechselmodelle
+
+- Die erste Ergebnisansicht enthält einen eigenen Modellvergleich mit fünf Ereignissen, zwei Prüfregeln und Sensor oder Modellplasma. Die mittlere Differenz und das Profilintervall stehen als Minuten je Fall auf derselben Skala für beide Modelle. Änderungen und simulierte Rettungen haben getrennte Gruppengrößen.
+- Beide Webfassungen gegen die ursprünglichen Vergleichstabellen getestet. Alle 120 Punktschätzungen einschließlich beider Intervallgrenzen und 80 Ereignisfelder je Fassung stimmen überein. Alle 50 Webtests, die getrennten Prüfungen der Kurven und Zeitmaße, beide Serien mit 16 Breiten und vier automatische Barrierefreiheitskontrollen bestanden. Darstellung bei 330 und 1.290 Pixeln visuell geprüft.
+- Der aktuelle Referenzbestand umfasst 1.558 gesicherte von 1.856 geplanten Verläufen, darunter 942 App-Anzeigen in 90 Paketen. Noch unvollständige Versuchsgruppen sind von der Website ausgeschlossen. 60 technische Tests und 1.645 lokale Links geprüft.

@@ -89,6 +89,50 @@ def anchors(page):
     print("Document and local links", len(links[0]), flush=True)
 
 
+def cross_model(page):
+    # The browser reads the small web projection. The expected values here
+    # come separately from the paired v1.1.0 analysis files.
+    records = []
+    for group in ("primary", "transfer"):
+        f = SITE.parent / "Research" / "Results" / "Analysis" / (group + "-vs-trio.csv")
+        with f.open(encoding="utf-8") as file:
+            records.append({(r["scenario"], r["policy"], r["metric"]): r for r in csv.DictReader(file)})
+    fold = page.locator("#modellvergleich")
+    fold.evaluate("e => e.open=true")
+    seen = 0
+    for event in ("up", "down", "pulseUp", "pulseDown", "stable"):
+        page.locator("#modelEvent").select_option(event)
+        for policy in ("fixed", "standard"):
+            page.locator("#modelPolicy").select_option(policy)
+            for channel in ("sensor", "plasma"):
+                page.locator(f"[data-stream={channel}]").click()
+                values = page.locator(".forest-row").evaluate_all(
+                    """rows => rows.map(e => [e.querySelector('span b').innerText,
+                                             e.querySelector('span small').innerText])""")
+                check(len(values) == 6, "six model estimates")
+                for i, (mean, interval) in enumerate(values):
+                    metric = ("plasma_" if channel == "plasma" else "") + ("tir", "tbr70", "tbr54")[i//2]
+                    src = records[i%2][event,policy,metric]
+                    printed = [mean.removesuffix(" min"), *interval.split(" bis ")]
+                    check(len(printed)==3, "point and interval", printed)
+                    for text, key in zip(printed, ("difference", "lo", "hi")):
+                        number = float(text.replace("−","-").replace(".","").replace(",","."))
+                        check(abs(number - float(src[key])*6*1440/100) < .00501,
+                              "model estimate", event, policy, channel, i, key, number)
+                    seen += 1
+                counts = page.locator(".forest-counts tbody td").all_text_contents()
+                for i, src in enumerate(records):
+                    for j, metric in enumerate(("edits","rescues")):
+                        r = src[event,policy,metric]
+                        expected = " / ".join(str(round(float(r[key])*int(r["n_pairs"]))) for key in ("left","right"))
+                        if metric == "edits" and policy == "fixed":
+                            expected = "–"
+                        check(counts[2*i+j] == expected, "model total", event, policy, i, metric)
+    check(seen == 120, "all model estimates")
+    fold.evaluate("e => e.open=false")
+    print("Both models, 120 estimates with intervals and 80 totals verified", flush=True)
+
+
 def outputs(page):
     def content(selector):
         return page.locator(selector).inner_text().strip()
@@ -116,6 +160,7 @@ def outputs(page):
     page.locator("#speedToggle").click()
     check(page.locator("#speedExplanation").is_visible(), "explanation")
     check(page.locator("#criterionTable tbody tr").count() == 14, "criteria")
+    cross_model(page)
     for policy in ("fixed","standard"):
         page.locator(f"[data-policy={policy}]").click()
         for choice, edits in zip(("up","down","pulseUp","pulseDown","stable"),

@@ -119,6 +119,14 @@ auch `python3 -B Website/tools/outcomes.py --write` ausführen. Die
 Gesamtprüfung überwacht den Inhalt dieser Lesefassung zusammen mit
 den Dateien der Website.
 
+Der [direkte Modellvergleich](index.html#modellvergleich) benutzt
+denselben ersten Regler in TA‑01 und TA‑03. Die Intervalle aus den
+beiden ursprünglichen Vergleichen werden zusammen mit den Punktschätzungen
+von Prozentpunkten in Minuten über sechs Tage umgerechnet. Jede Gruppe
+behält ihren eigenen Nenner. Der Browsertest liest beide Quellen
+unabhängig ein und prüft bei allen 20 Einstellungen die 120 gezeigten
+Schätzungen mit Intervallgrenzen und die 80 Ereignisfelder.
+
 Die [kleinen Tabellen](tools/study.py) verwenden den Hauptvergleich,
 die Messung der Faktoren aus TA‑16, mögliche Prüftermine aus TA‑18,
 die gemeinsame Zeitaufteilung aus TA‑24 und die drei direkten
