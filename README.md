@@ -40,6 +40,37 @@ oder sank. Für die eingesparten Änderungen schließen beide
 95%-Modellintervalle Gleichstand ein. Eine Entlastung realer Nutzer
 lässt sich daraus nicht ableiten.
 
+**Wie schnell ist die Reaktion?** Der interne Faktor des ersten
+Entwurfs traf nach 24 Stunden bei Anstieg in 28 von 32 Fällen die
+festgelegte Schwelle, der von Trio in drei. Allerdings war die Schwelle
+für Trio in 15 Fällen [rechnerisch unerreichbar](Research/Results/TA16/README.md).
+In den übrigen 17 Fällen lautet der Vergleich 15 zu 3. Bei Rückgang
+lag nach zwölf Stunden noch Trio vorn (16 zu 3), nach einem Tag der
+erste Entwurf (29 zu 18). Nach 48 Stunden reagierte der erste Entwurf
+in allen 32 Fällen je Richtung. Der Faktor erfasst einen anderen
+Aspekt als die [virtuelle Abgabe](Research/Results/TA17/README.md)
+und die [Stabilisierung der Glukose](Research/Results/TA13/README.md).
+
+**Für wen fallen die Vorteile zusammen?** In der Hauptgruppe stammen
+alle drei eingesparten Änderungen bei Rückgang aus demselben Profil.
+Keiner der 32 Fälle spart unter beiden Bedarfsrichtungen Änderungen.
+Bei [profilweiser Auswahl unter sieben Lernverfahren](Research/Results/TA26/README.md)
+erreicht selbst mit Kenntnis der späteren Ergebnisse keine der
+5.764.801 Zuordnungen alle Ziele. Darf die Auswahl für einzelne
+Profile beim Original bleiben, gelingen alle 14 Bedingungen im
+Rückblick, aber höchstens 13 bei der Prüfung mit ausgeblendeten
+Startwerten.
+
+**Hält der Befund in einem zweiten Modell?** Beim
+[gleichen ersten Entwurf im Hovorka-Modell](Research/Results/TA03/README.md)
+bleiben vier von 14 Kriterien erfüllt. Bei Rückgang und täglicher
+Prüfung sind es über 16 Fälle 23 statt 20 Änderungen. Pro Fall
+fehlen im Mittel 159 Zielminuten, die Zeit unter 70 steigt um
+98 Minuten. Zugleich steigen die simulierten Rettungen von 85
+auf 125. Die Profile und Störungsverläufe unterscheiden sich zwischen
+den Modellen. Diese Gegenprobe begrenzt die Verallgemeinerung des
+Hauptbefunds.
+
 **Wie viel davon hängt am Bedarfswechsel?** Bei konstantem
 Bedarf zählt der erste Entwurf null Änderungen und Trio drei.
 Der Abstand von drei Änderungen besteht also schon ohne
