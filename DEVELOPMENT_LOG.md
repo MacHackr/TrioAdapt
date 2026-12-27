@@ -5328,3 +5328,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Erwartungsdateien stammen aus 547abe44b. Beim späteren Übergang 8d04b3341 zu b1361cea7 ändert sich genau eine der 73 Quelldateien des Rechenziels. Danach stimmen alle 73 Dateien mit der Basis v1.1.0 überein. Das in den Originaltests verwendete Raster erklärt für alle vier Dateien den Wert und den zugehörigen Text exakt, geprüft gegen die gespeicherten Diagnosebytes des Originalarchivs.
 - Drei Tests für vollständige Fallzahl, Fehlerstatus und exakte Abweichungen erfolgreich. Der neue Prüfer arbeitet ausschließlich mit separaten Git-Archiven der beiden historischen Stände. Das erste Archiv wird gerade unter derselben Linux-Werkzeugkette gebaut. Ein abschließender Vorher-Nachher-Befund folgt nach beiden Läufen.
 - Die Versuche selbst verwenden die andere, gemeinsame virtuelle Pumpe und führen weiter den vollständigen v1.1.0-Code aus. Kein Eingriff in Basis oder gespeicherte Erwartungen.
+
+## 2026-12-27 15:57 · 453 · TA‑03 · Die ersten vier Originalprofile der zweiten Modellfamilie
+
+- Beide Reizfolgen für Profil 104 vollständig. Transferprüfer erneut gegen alle 40 direkten Kontrollverläufe identisch. 80/160 zusammenhängende Referenzfälle mit SHA-256 93e5fe0082e6b9863acc59ad1b0ae16f5d49144662bd7c37f3c7ec0a8f92685d. Zwei iPhone-Dateien aus den Rohdaten erzeugt und alle acht mit den erwarteten Zeitpunkten und Kennzahlen geprüft.
+- Unabhängig davon den festen Stand 450 in ein frisches Verzeichnis ausgepackt. verify_results.py --profiles --reports bestätigt die bisher veröffentlichten 39 Vergleiche mit 22.049 Kennzahlen und den vorhandenen Datenbestand. Die Prüfung umfasst keine noch offenen vollständigen Vergleichsgruppen.
