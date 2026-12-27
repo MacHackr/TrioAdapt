@@ -6067,3 +6067,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Profilwahl erlaubt jetzt den Wechsel zwischen Anstieg und Rückgang, Zielzeit, Zeit unter 70 und 54 und der Zahl der Änderungen. Das günstigste Ergebnis je Profil wird nur für die gewählte Zielgröße ermittelt. Beide Modelle beginnen mit einer rechnerisch unerreichbaren Bedingung, wenn alle acht Profile ein Lernverfahren nutzen müssen.
 - Beide Webfassungen gegen die 224 ursprünglichen Profilwerte geprüft, einschließlich Minuten, getrennten Änderungszahlen und Vorzeichen der Grenze. Die transferierte Wahl mit Original ergibt 13 von 14 Punkten. Alle 50 Webtests, die Prüfung der 720 Paare und 16 Bildschirmbreiten je Fassung sowie vier automatische Barrierefreiheitsprüfungen bestanden. Zwei Ansichten zusätzlich visuell kontrolliert.
+
+## 2026-12-27 22:35 · 597 · TA‑01 · Drei Viertel der Belastungsfälle
+
+- Die beiden vollständigen Gruppen mit den Startwerten 5101 und 5102 für Profil 008 ergänzen die Teiltabelle auf 192 von 256 Verläufen. Vor und nach der Auswertung haben alle 16 unabhängigen Kontrollen mit 5.534.572 verglichenen Bytes bestanden. SHA-256 `5209301e6a0875601819e1d62101cb19527bdff0a7e892d3af07bdffdd945d28`.
+- Zwei neue App-Pakete aus den Rohdaten erzeugt und alle zwölf gegen die Teiltabelle geprüft. Keine Auswertung der Gruppenmittel vor Abschluss der beiden weiteren Profile.
