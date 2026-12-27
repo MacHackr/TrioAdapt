@@ -1805,3 +1805,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Kontrollregel bleibt unabhängig von den erlernten Gewichten.
   Als Nächstes Übertragung in die Swift-Simulation und Abgleich
   mit der täglichen Reglergeschichte.
+
+## 2026-12-27 02:02 · 131 · TA‑09 · Vorlauf und Sperre auf Profilen 301–308
+
+- 400 geschlossene Verläufe und 2.000 Prüfereignisse unabhängig
+  nachvollzogen. Zu 1.400 gepaarten Kennzahlen die ursprüngliche
+  Terminregel, den Vorlauf und die kurzfristige Erweiterung mit
+  der Sperrregel verglichen. Alle 80 Dreiergruppen der letzten
+  drei Verfahren stimmen bytegenau überein.
+- Mit Gedächtnis 35 bzw. 33 statt 40 Termine bei dauerhaftem
+  Anstieg bzw. Abfall, ohne zusätzlichen Nutzen der Prognose.
+  Die Zweitageregel lässt jeweils vier zulässige Anlässe aus.
+  Unverändertes Trio bleibt ein gesonderter Vergleich. Die
+  Wiederholung auf früheren Profilgruppen läuft.

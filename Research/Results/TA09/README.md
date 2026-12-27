@@ -63,3 +63,36 @@ Profilen 301–308 bleibt explorativ.
   Aus je 216 Eingangswerten wurden in Swift alle 1.108.800 Merkmale,
   50.400 Ränge und 25.200 Einladungsentscheidungen exakt bestätigt.
   Befehle in der [Studienanleitung](../../Study/README.md).
+
+## Fünf Terminpläne auf den Profilen 301–308
+
+[400 vollständige Reglerverläufe](coordination-trials.csv),
+[2.000 Prüftage](coordination-events.csv) und
+[1.400 gepaarte Kennzahlen](coordination-schedules.csv).
+Je Feld stehen **Termine / Änderungen / ausgelassene zulässige
+Änderungen** über acht Profile. Ein ausgelassener Anlass wird am
+betreffenden Tag auf der dann gültigen Geschichte geprüft. Er
+ist keine Schätzung der Gesamtzahl an späteren Änderungen.
+
+| Regler und Verlauf | Täglich | Nur entsperrt | Vorlauf | Zweitägig |
+| --- | ---: | ---: | ---: | ---: |
+| Gedächtnis, Anstieg | 40 / 6 / 0 | 35 / 6 / 0 | 35 / 6 / 0 | 16 / 3 / 4 |
+| Gedächtnis, Abfall | 40 / 8 / 0 | 33 / 8 / 0 | 33 / 8 / 0 | 16 / 5 / 4 |
+| Gedächtnis, Tagesanstieg | 40 / 4 / 0 | 36 / 4 / 0 | 36 / 4 / 0 | 16 / 1 / 4 |
+| Gedächtnis, Tagesabfall | 40 / 7 / 0 | 33 / 7 / 0 | 33 / 7 / 0 | 16 / 2 / 5 |
+| Gedächtnis, stabil | 40 / 4 / 0 | 37 / 4 / 0 | 37 / 4 / 0 | 16 / 2 / 2 |
+| Kombination, Anstieg | 40 / 6 / 0 | 35 / 6 / 0 | 35 / 6 / 0 | 16 / 3 / 4 |
+| Kombination, Abfall | 40 / 11 / 0 | 32 / 11 / 0 | 32 / 11 / 0 | 16 / 6 / 8 |
+| Kombination, Tagesanstieg | 40 / 5 / 0 | 36 / 5 / 0 | 36 / 5 / 0 | 16 / 2 / 3 |
+| Kombination, Tagesabfall | 40 / 10 / 0 | 30 / 10 / 0 | 30 / 10 / 0 | 16 / 5 / 5 |
+| Kombination, stabil | 40 / 4 / 0 | 37 / 4 / 0 | 37 / 4 / 0 | 16 / 3 / 1 |
+
+Bei identischem Regler waren die Messdateien für Vorlauf, Vorlauf
+mit später Ergänzung und reine Sperrregel in allen 80 Paargruppen
+bytegleich. Gegen die einfache Sperre scheitert die erlernte
+Terminregel daher an der [geforderten strikten Verringerung](coordination-schedules.json).
+Alle tatsächlich ausgelösten Änderungen und Messwerte stimmen in
+diesen drei Varianten mit dem täglichen Versuch überein. Nach
+einem Eingriff an der fünften Grenze existiert im Zeitraum kein
+weiterer Prüftermin. Auch deshalb entspricht die Zahl entfallener
+Termine nicht immer der Zahl der Änderungen.
