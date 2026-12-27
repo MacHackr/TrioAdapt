@@ -53,6 +53,16 @@
             <button data-dir="down" aria-pressed="false" aria-label="25 Prozent weniger Bedarf">−25 %</button>
           </div>
         </div>
+        <div class="speed-method">
+          <div role="group" aria-label="Zeitmessung der Reaktion">
+            <button data-clockmode="first" aria-pressed="true">Erster Treffer</button>
+            <button data-clockmode="hold" aria-pressed="false">Bis Ende gehalten</button>
+          </div>
+          <select id="speedModel" aria-label="Modell für die Reaktionszeit">
+            <option value="primary">Hauptgruppe</option>
+            <option value="transfer">Zweites Modell</option>
+          </select>
+        </div>
         <div class="speed-values" aria-live="polite" aria-atomic="true" id="speedValues">
           <div class="a"><span>TrioAdapt</span><strong>28</strong> <small>von 32</small></div>
           <div class="b"><span>Trio 1.1.0</span><strong>3</strong> <small>von 32</small></div>
@@ -61,13 +71,13 @@
           <svg id="speedGraph" role="img" aria-labelledby="speedTitle speedDesc"></svg>
           <input type="range" min="0" max="72" value="24" id="hour" aria-label="Stunden seit der Änderung" step="1">
         </div>
-        <div class="axis-caption"><span>Stunden seit der Änderung</span><span id="speedTime">Nach 24 h</span></div>
+        <div class="axis-caption"><span>Stunden seit der Änderung</span><span id="speedTime">Bis 24 h</span></div>
         <div class="speed-controls">
           <label><input id="common" type="checkbox"><span>Nur Fälle mit beidseitig erreichbarer Schwelle</span></label>
           <button class="hint" id="speedToggle" aria-expanded="false" aria-controls="speedExplanation" aria-label="Wie ist eine Reaktion definiert?"><svg class="ico" aria-hidden="true"><use href="#info"/></svg></button>
         </div>
-        <figcaption id="speedDesc">Gezählt wird die erste stabile Reaktion des internen Faktors bei festem Profil. 15-mal konnte Trio die Schwelle rechnerisch nicht erreichen.</figcaption>
-        <div id="speedExplanation" hidden>In einem Fenster von sechs Stunden müssen mindestens 58 der 72 Faktorwerte die halbe Bedarfsänderung gegenüber dem Vortag erreichen. Das misst die interne Schätzung. Die Glukose kann anders reagieren. <a data-doc="Results/TA16/README.md">Messgrenzen nachlesen ↗</a></div>
+        <figcaption id="speedDesc">Gezählt wird der erste Treffer des internen Faktors bei festem Profil. In 15 Fällen war die Schwelle für Trio unerreichbar.</figcaption>
+        <div id="speedExplanation" hidden>In einem Fenster von sechs Stunden müssen mindestens 58 der 72 Faktorwerte die halbe Bedarfsänderung gegenüber dem Vortag erreichen. „Bis Ende gehalten“ zählt Fälle, in denen ab der gewählten Stunde jedes Fenster bis Stunde 144 trifft. Das lässt sich erst im Rückblick beurteilen. Beide Gruppen enthalten je acht simulierte Profile mit vier bzw. zwei Startwerten. Die Glukose kann anders reagieren. <a data-doc="Results/TA16/README.md">Messgrenzen ↗</a> · <a data-doc="Results/TA27/README.md">Rückfälle ↗</a></div>
       </figure>
     </section>
     <aside class="frame status"><span><svg class="ico" aria-hidden="true"><use href="#info"/></svg> Ausschließlich Simulation · keine klinische Validierung</span><span>Trio v1.1.0 als Referenz</span></aside>

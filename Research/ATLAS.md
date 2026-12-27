@@ -91,6 +91,7 @@ wiederverwendete Verläufe werden nicht zusammengezählt.
 | TA‑25b | [Derselbe konstante Vergleich bei allen Tagesregeln](Study/STABLE_BOUNDS.md) | [Grenzen des zusätzlichen Abstands](Results/TA25b/README.md) |
 | TA‑25c | [Abweichende Rückkopplung neu simulieren](Study/RULE_COMPLETION.md) | [Vollständige Tagesregeln in der Hauptgruppe](Results/TA25c/README.md) |
 | TA‑26 | [Eine Wahl je Profil](Study/PROFILE_ASSIGNMENT.md) | [Vollständige Aufzählung und Wahl ohne den Prüfstart](Results/TA26/README.md) |
+| TA‑27 | [Erster Treffer und späterer Rückfall](Study/SIGNAL_PERSISTENCE.md) | [Halten in beiden Richtungen und Rückkehr nach Impulsen](Results/TA27/README.md) |
 
 ## Wie schnell ist die Anpassung?
 
@@ -102,7 +103,11 @@ Dafür gibt es drei verschiedene Uhren. Am Beispiel einer Störung
   anschließend wieder nahe am eigenen Ausgangswert? Die Schwelle
   bezieht sich bei Trio auf Autosens und bei TrioAdapt auf einen
   anderen Schätzer. Beide Faktoren haben unterschiedliche Grenzen.
-  Ein erster Treffer kann wieder verloren gehen.
+  Ein erster Treffer kann wieder verloren gehen. [TA‑27](Results/TA27/README.md)
+  prüft deshalb auch alle folgenden Fenster. Wer die Reaktion nach
+  48 Stunden beurteilen will, kann auf der [Website](../Website/index.html#ueberblick)
+  die Uhr auf 48 stellen und von „Erster Treffer“ zu „Bis Ende gehalten“
+  wechseln. Die zweite Messung braucht den gesamten Sechstageverlauf.
 - **Virtuelle Rückmeldung, TA‑17.** Wie stark weicht die Summe
   eines ganzen Tages vom gleichen Tag eines ungestörten Vergleichslaufs
   desselben Verfahrens ab? Die drei Komponenten können einander
@@ -153,10 +158,45 @@ haben. Deshalb werden verschiedene Fragen getrennt geprüft.
 | Ändert schon ein Messpunkt mehr oder weniger an der Tagesgrenze die Aussage? | TA‑23, alle 81 gemeinsamen Regeln und derselbe Glukoseverlauf nur bis zur abweichenden Änderung |
 | Entsteht der Vorteil erst beim Wechsel? | TA‑25 bis TA‑25c, gleiches Profil mit konstantem Bedarf als zusätzlicher Bezug |
 | Könnte für verschiedene Profile ein anderer Entwurf genügen? | TA‑26, alle Zuordnungen und davon getrennt vier Regeln für ausgeblendete Startwerte |
+| Wie oft geht eine schnelle Reaktion später verloren? | TA‑27, erster und letzter Übergang für dasselbe Profil unter allen fünf Bedingungen |
 
 Keine dieser Größen beobachtet Menschen, Bildschirmzeit oder die
 subjektive Belastung. Auch eine unveränderte TIR schließt zusätzliche
 Tiefs oder zusätzliche simulierte Rettungen nicht aus.
+
+## Welche Annahme lohnt sich als Nächstes?
+
+**Vorschlag für eine weitere, getrennte Modellstudie.** Der wichtigste
+offene Fall ist die Zeit unmittelbar nach dem Ende eines kurzen
+Minderbedarfs. Schon in der Hauptgruppe fehlen am Folgetag bei festem
+Profil im Mittel [3,722 Prozentpunkte Zielzeit](Results/Analysis/README.md).
+Das sind rund 54 Minuten an diesem Tag. Ein Verfahren kann die
+Änderung zutreffend erkennen und trotzdem zu lange mit ihrer Fortdauer
+rechnen. Die folgenden Fragen sind Hypothesen für künstliche Modelle.
+Sie begründen keine Änderung an einer Therapie.
+
+| Was wäre zu trennen? | Befund | Entscheidende Gegenprobe |
+|---|---|---|
+| Informationsmangel und Fehler des Schätzers | Bei entgegengesetzten Änderungen erzeugt ein konstruierter Sensorfehler in der Hauptgruppe im Median 130 Minuten lang identische Beobachtungen. Die Grenzen für dieses Beispiel sind 20 mg/dl Abweichung und 2 mg/dl Änderung je fünf Minuten. [TA‑06](Results/TA06/README.md) | Bei identischer Vorgeschichte müssen beide Welten bis zum ersten unterscheidbaren Eingang dieselbe Entscheidung erhalten. Den Fehler erst danach getrennt ausweisen. |
+| Änderung des Bedarfs und Nachwirkung früherer Entscheidungen | Gleiche Faktoren können mit verschiedener virtueller Abgabe und anderen Glukoseverläufen einhergehen. [TA‑13](Results/TA13/README.md), [TA‑17](Results/TA17/README.md), [TA‑27](Results/TA27/README.md) | Am bekannten Ende einer künstlichen Störung den vollständigen Simulationszustand kopieren. Nur im diagnostischen Zweig die Annahme über die Fortdauer zurücksetzen. Beide Zweige behalten ihre gesamte bisherige Wirkung. Diese Kenntnis der Zukunft disqualifiziert den Zweig als regulären Vergleichsarm. |
+| Prognosegüte und Regelwirkung | Bei 42 von 86 verbesserten Prognosen verschlechterte sich im getrennten Regelkreis mindestens eine der drei Sensorzeiten gegenüber den festen Prognosegrenzen. [TA‑22](Results/TA22/README.md) | Den neuen Schätzer zuerst auf identischen Beobachtungen mit festen Grenzen vergleichen. Danach dieselben Varianten mit eigener Rückkopplung, auch ohne Nachlernen, über alle Tage prüfen. |
+| Vermiedener Termin und vermiedene Arbeit | Bei 277 simulierten Auslassungen blieben nach Prüfung des Folgetags 46 günstige, 56 neutrale und 175 ungünstige Verläufe. [TA‑14](Results/TA14/README.md) | Für beide Regler dieselbe Terminregel anwenden. Termine, Änderungen, spätere Ersatztermine und Auswirkungen auf Glukose und Rettungen getrennt zählen. |
+
+Der zweite Test hätte Vorrang. Verschwindet der Verlust selbst mit
+Kenntnis des Endes kaum, erklärt eine zu lange angenommene Fortdauer
+das Problem nur unzureichend. Dann sind die bereits vor dem Ende
+getroffenen Entscheidungen der nächste Untersuchungsgegenstand.
+Verbessert sich die Zeit deutlich, wäre eine Schätzung des Endes aus
+den bis dahin verfügbaren Beobachtungen einen neuen Versuch wert.
+Die Gegenprobe selbst liefert keine umsetzbare Regel.
+
+Für eine spätere Bestätigung neue Profile, Startwerte und bisher
+unbekannte Störungsdauern reservieren. Hypothese, Auswertung und
+Kriterien vor der ersten Einsicht festschreiben. Die bekannten
+Gruppen dienen dann der Entwicklung und Gegenprüfung. Selbst
+[alle Profilzuordnungen](Results/TA26/README.md) mit Zugriff auf
+die Ergebnisse sagen nichts darüber aus, welches Verfahren für ein
+bisher ungesehenes Profil angemessen wäre.
 
 ## Welche Datei gehört zu welchem Experiment?
 

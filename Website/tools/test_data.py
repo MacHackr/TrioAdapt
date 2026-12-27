@@ -45,6 +45,19 @@ class DataTests(TestCase):
                 self.assertEqual([sum(p[a][0] is not None and p[a][0] <= h*12 for p in pairs)
                                   for a in ("adapt", "trio")], counts)
 
+    def test_sustained_signals_against_both_cohorts(self):
+        for data, direction, expected in [
+                ("responses", "up", (16, 0, 17, 0, 9, 0)),
+                ("responses", "down", (27, 2, 28, 6, 27, 2)),
+                ("secondResponses", "up", (4, 1, 7, 1, 2, 1)),
+                ("secondResponses", "down", (13, 2, 13, 2, 10, 2))]:
+            pairs = list(self.main[data][direction].values())
+            common = [p for p in pairs if p["adapt"][1] and p["trio"][1]]
+            counts = tuple(sum(p[a][2] is not None and p[a][2] <= h*12 for p in cohort)
+                           for cohort, h in ((pairs, 24), (pairs, 48), (common, 24))
+                           for a in ("adapt", "trio"))
+            self.assertEqual(counts, expected)
+
     def test_deadlines_and_changes_are_distinct(self):
         self.assertEqual(self.main["reviews"][15]["all"], [782, 776, 20, 28])
         self.assertEqual(self.main["reviews"][10]["all"], [23, 36, 20, 28])

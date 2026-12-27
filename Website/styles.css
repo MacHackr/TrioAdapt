@@ -86,6 +86,12 @@ h1 em, h2 em, .notice h3 em { font-family: Source, Georgia, serif; font-weight: 
 .speed-figure { min-width: 0; color: #eaf5f3; font-size: 14px; font-variant-numeric: tabular-nums }
 .speed-heading, .speed-values, .speed-controls, .axis-caption { display: flex; align-items: center; justify-content: space-between; gap: 16px }
 .speed-heading h2 { font-size: clamp(16px,1.34vw,21px); letter-spacing: -.033em; line-height: 1.18; font-weight: 620 }
+.speed-method { display: flex; align-items: center; justify-content: space-between; gap: 7px 14px; flex-wrap: wrap; margin-top: 16px; font-size: 13px; font-weight: 600 }
+.speed-method div { display: flex; gap: clamp(13px,1.4vw,25px) }
+.speed-method button { color: var(--muted); min-height: 36px; border-bottom: 2px solid transparent }
+.speed-method button[aria-pressed=true] { border-color: var(--mint); color: var(--mint) }
+.speed-method button:hover { color: white }
+.speed-method select { color-scheme: dark; background: var(--night); color: #eaf5f3; border: 1px solid #ffffff3a; border-radius: 7px; padding: 6px 6px 6px 10px; min-height: 36px }
 .speed-values { justify-content: flex-start; gap: clamp(34px,5.4vw,84px); margin: 24px 0 8px }
 .speed-values strong { font-size: 43px; font-weight: 555; letter-spacing: -.06em; line-height: 1.15 }
 .speed-values small { font-size: 14px; font-weight: 500 }
@@ -220,7 +226,9 @@ footer .brand svg { width: 32px; height: 31px }
   .status { font-size: 13px; align-items: start; flex-direction: column; gap: 4px }
   .status span + span { padding-left: 26px }
   .speed-heading h2 { font-size: 17px }
-  .speed-values { margin-top: 22px }
+  .speed-values { margin-top: 18px }
+  .speed-method { margin-top: 12px }
+  .speed-method select { flex-grow: 1 }
   .speed-controls { font-size: 13px }
   .speed-figure figcaption, #speedExplanation { font-size: 12.5px }
   .speed-values strong { font-size: 38px }

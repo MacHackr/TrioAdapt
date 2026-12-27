@@ -6115,3 +6115,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die weiteren fünf Verläufe für Profil 207 und Startwert 9101 ergeben 35/40 gegen die unveränderte Referenz. Zwischenstand `8d3c031aa891b87d806a7903681f933be4bce5039a1bb23bc1d8350e0f012c20`. Alle sieben bisherigen Pakete der iPhone-Ansicht unabhängig gegen die Tabelle geprüft.
 - Der letzte Block ist noch offen. Keine gemeinsame Effektaussage aus der Teilgruppe.
+
+## 2026-12-27 23:07 · 606 · Website · Erste und anhaltende Reaktion getrennt vergleichen
+
+- Im Einstieg sind beide Modelle, anhaltender Anstieg oder Rückgang, alle oder beidseitig erreichbare Vergleiche und erster oder bis zum Ende gehaltener Treffer auswählbar. Jede Fünfminutengrenze der Grafik stammt aus TA‑16 und TA‑27. Die zweite Messung braucht den gesamten Verlauf. Lesehinweise und Konsequenzen für künftige Gegenproben im Studienverzeichnis ergänzt.
+- Die erste Prüfung verwarf ihren Gesamtstatus nach einer gleichzeitigen Textkorrektur. Vollständige Wiederholung mit unveränderten Dateien erfolgreich. 51 Tests, 720 Paare, 72 Pakete, beide HTML-Formen in 16 Breiten, 120 Intervalle, 80 Ereigniswerte, je zwei automatisierte Prüfungen auf Barrieren ohne gemeldeten Verstoß. HTML `449c79cf34e8a36ccb1124dfb16eaef9f114f43c15058d79a7280887ae65c838`. Außerdem 60 Infrastrukturtests und 1.683 lokale Verweise geprüft.

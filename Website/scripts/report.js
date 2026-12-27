@@ -2,6 +2,9 @@
 
 (function speedChart() {
   const figure = $(".speed-figure"), slider = $("#hour"), common = $("#common");
+  const model = $("#speedModel");
+  model.value = choose("zeitmodell", ["primary","transfer"], "primary");
+  let mode = choose("zeitmass", ["first","hold"], "first");
   let scenario = choose("richtung", ["up","down"], "up");
   const initial = Number(pageState.get("stunde"));
   if (Number.isInteger(initial) && pageState.has("stunde") && initial >= 0 && initial <= 72) slider.value = initial;
@@ -12,12 +15,15 @@
   function draw() {
     const w = Math.max(220, Math.round(plot.getBoundingClientRect().width)), h = w > 470 ? 248 : 208;
     const hour = Number(slider.value), margin = 32, top = 14, end = h - 29;
-    const cohort = Object.values(TrioReport.responses[scenario]);
+    const data = model.value === "primary" ? TrioReport.responses : TrioReport.secondResponses;
+    const cohort = Object.values(data[scenario]);
+    const unavailable = cohort.filter(p => !p.trio[1]).length;
+    const held = mode === "hold";
     const pairs = common.checked ? cohort.filter(p => p.adapt[1] && p.trio[1]) : cohort;
     const n = pairs.length;
     const x = t => Math.round((margin + t/72 * (w - margin - 15))*10)/10;
     const y = count => Math.round((end - count/n * (end-top))*10)/10;
-    const tickList = arm => pairs.map(p => p[arm][0]).filter(t => t != null && t <= 864).sort((a,b) => a-b);
+    const tickList = arm => pairs.map(p => p[arm][held ? 2 : 0]).filter(t => t != null && t <= 864).sort((a,b) => a-b);
     const ticks = {adapt: tickList("adapt"), trio: tickList("trio")};
     const current = arm => ticks[arm].filter(t => t <= hour * 12).length;
     const path = arm => {
@@ -47,14 +53,20 @@
     $("#speedValues").innerHTML = ["adapt", "trio"].map((arm, i) =>
       `<div class="${i ? "b" : "a"}"><span>${name[arm]}</span><strong>${current(arm)}</strong> <small>von ${n}</small></div>`
     ).join("");
-    $("#speedTime").textContent = `Nach ${hour} h`;
-    slider.setAttribute("aria-valuetext", `Nach ${hour} Stunden, ${current("adapt")} von ${n} bei TrioAdapt und ${current("trio")} bei Trio`);
-    $("#speedDesc").textContent = "Gezählt wird die erste stabile Reaktion des internen Faktors bei festem Profil. "+
-      (scenario === "down" ? "Bei sinkendem Bedarf war die Schwelle für beide in allen 32 Fällen erreichbar."
-        : common.checked ? "17 der 32 Paare bleiben für diesen Vergleich." : "In 15 von 32 Fällen lag die Schwelle über der Obergrenze von Trio.");
+    $("#speedTime").textContent = `${held ? "Ab" : "Bis"} ${hour} h`;
+    slider.setAttribute("aria-valuetext", `${held ? "Durchgehend ab" : "Erstmals bis"} Stunde ${hour}, ${current("adapt")} von ${n} bei TrioAdapt und ${current("trio")} bei Trio`);
+    $("#speedDesc").textContent = (held
+      ? "Der Faktor trifft ab dieser Stunde in jedem Fenster bis zum Ende von Tag sechs. "
+      : "Gezählt wird der erste Treffer des internen Faktors bei festem Profil. ")+
+      (!unavailable ? `Die Schwelle war für beide in allen ${n} Fällen erreichbar.`
+        : common.checked ? `${n} der ${cohort.length} Paare bleiben für diesen Vergleich.`
+        : `In ${unavailable} von ${n} Fällen konnte Trio die Schwelle rechnerisch nicht erreichen.`);
   }
-  const save = () => storeState({richtung: scenario, stunde: slider.value, vergleichbar: common.checked ? "1" : "0"});
+  const save = () => storeState({richtung: scenario, stunde: slider.value, vergleichbar: common.checked ? "1" : "0",
+                                 zeitmodell: model.value, zeitmass: mode});
   selectGroup(figure, "dir", scenario, value => { scenario = value; draw(); save(); });
+  selectGroup(figure, "clockmode", mode, value => { mode = value; draw(); save(); });
+  model.addEventListener("change", () => { draw(); save(); });
   slider.addEventListener("input", draw);
   slider.addEventListener("change", save);
   common.addEventListener("change", () => { draw(); save(); });

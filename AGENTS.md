@@ -595,3 +595,7 @@ If access fails, preserve the commit locally and report the failure.
   separately identify sustained response, transient return, and stable
   false alarms for the first controller and the original. Never replace
   a glucose outcome or a changed setting with a signal count.
+- Recheck `python3 Research/Study/signal_report.py all`. This reuses the
+  archived TA-24 streams and cross-checks all 768 clocks against the
+  original timing and matched TA-15/16 observations. The same first and
+  sustained ticks drive the chart in `Website/tools/study.py`.

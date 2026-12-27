@@ -47,8 +47,12 @@ für Trio in 15 Fällen [rechnerisch unerreichbar](Research/Results/TA16/README.
 In den übrigen 17 Fällen lautet der Vergleich 15 zu 3. Bei Rückgang
 lag nach zwölf Stunden noch Trio vorn (16 zu 3), nach einem Tag der
 erste Entwurf (29 zu 18). Nach 48 Stunden reagierte der erste Entwurf
-in allen 32 Fällen je Richtung. Der Faktor erfasst einen anderen
-Aspekt als die [virtuelle Abgabe](Research/Results/TA17/README.md)
+in allen 32 Fällen je Richtung. Bei 17 von 32 blieb die Schwelle
+ab Stunde 48 bis zum Ende in beiden Richtungen durchgehend erreicht.
+Im zweiten Modell traf der Entwurf in beiden Richtungen bis Stunde 48
+bei 16 von 16, [durchgehend ab Stunde 48](Research/Results/TA27/README.md)
+bei sechs von 16. Der Faktor erfasst einen anderen Aspekt als die
+[virtuelle Abgabe](Research/Results/TA17/README.md)
 und die [Stabilisierung der Glukose](Research/Results/TA13/README.md).
 
 **Für wen fallen die Vorteile zusammen?** In der Hauptgruppe stammen

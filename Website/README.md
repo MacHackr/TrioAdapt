@@ -127,6 +127,15 @@ behält ihren eigenen Nenner. Der Browsertest liest beide Quellen
 unabhängig ein und prüft bei allen 20 Einstellungen die 120 gezeigten
 Schätzungen mit Intervallgrenzen und die 80 Ereignisfelder.
 
+Im [Einstieg](index.html#ueberblick) schaltet „Bis Ende gehalten“ von
+der ersten Erkennung zur letzten bis Stunde 144 ununterbrochen passenden
+Folge um. Für beide Modellfamilien und beide dauerhaften Richtungen sind
+die Messgrenze und alle Endpunkte durch [TA‑16](../Research/Results/TA16/README.md)
+und [TA‑27](../Research/Results/TA27/README.md) belegt. Der Regler kennt
+die Zukunft nicht. Die zweite Messung entsteht erst nach Abschluss
+des Modellverlaufs. Die Parameter `zeitmodell` und `zeitmass` erhalten
+die gewählte Ansicht beim Weitergeben des Links.
+
 Die [kleinen Tabellen](tools/study.py) verwenden den Hauptvergleich,
 die Messung der Faktoren aus TA‑16, mögliche Prüftermine aus TA‑18,
 die gemeinsame Zeitaufteilung aus TA‑24 und die drei direkten

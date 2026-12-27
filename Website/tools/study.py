@@ -69,21 +69,43 @@ def clocks():
     return data
 
 
-def speed():
+def speed(plan="primary"):
     responses = defaultdict(dict)
+    n = {"primary": 32, "transfer": 16}[plan]
+    evidence = json.loads(read(RESULTS / f"TA27/{plan}.json"))
+    clocks = RESULTS / f"TA27/{plan}-clocks.csv"
+    require(evidence["outputs"][clocks.name] == sha(read(clocks)), "Unverified persistence table")
+    persisted = {}
+    for row in rows(clocks):
+        if row["scenario"] in ("up", "down"):
+            key = row["arm"], row["scenario"], row["subject"], row["seed"]
+            require(key not in persisted and row["scenario"] == row["direction"], "Duplicate factor")
+            persisted[key] = row
     for source, arm in (("controllers", "adapt"), ("trio", "trio")):
-        for entry in rows(RESULTS / f"TA16/primary-{source}-signals.csv"):
+        path = f"TA16/{plan}-{source}-signals.csv"
+        require(evidence["inputs"][path] == sha(read(RESULTS / path)), "Different threshold table")
+        for entry in rows(RESULTS / path):
             if entry["policy"] != "fixed" or entry["scenario"] not in ("up", "down") or entry["arm"] != arm:
                 continue
             key = f'{int(entry["subject"]):03}/{entry["seed"]}'
             pair = responses[entry["scenario"]].setdefault(key, {})
             tick = int(entry["response_tick"]) if entry["response_tick"] else None
             accessible = bool(int(entry["accessible"]))
+            require(arm == "trio" or accessible, "Revisit the threshold description for this cohort")
             require(arm not in pair and (tick is None or accessible and 72 <= tick <= 1728), "Implausible signal")
             require(int(entry["by24"]) == int(tick is not None and tick <= 288), "Clock does not agree")
-            pair[arm] = [tick, accessible]
+            row = persisted.pop((arm, entry["scenario"], entry["subject"], entry["seed"]))
+            held = int(row["permanent_tick"]) if row["permanent_tick"] else None
+            require(row["first_tick"] == entry["response_tick"] and row["stimuli"] == entry["stimuli"]
+                    and (held is None or tick is not None and tick <= held <= 1728)
+                    and (held is not None) == bool(int(row["last"])), "Inconsistent persistence clock")
+            for h in (24, 48):
+                require(int(row[f"holds{h}toEnd"]) == int(held is not None and held <= h*12),
+                        "Disagreeing sustained response")
+            pair[arm] = [tick, accessible, held]
     require(set(responses) == {"up", "down"} and responses["up"].keys() == responses["down"].keys()
-            and len(responses["up"]) == 32 and all(len(p) == 2 for d in responses.values() for p in d.values()),
+            and len(responses["up"]) == n and not persisted
+            and all(len(p) == 2 for d in responses.values() for p in d.values()),
             "Not the two requested complete groups")
     return responses
 
@@ -135,7 +157,8 @@ def build():
             m = times[key]["sensor0"]
             require(isclose((sum(m[2::4])-sum(m[8:12]))/86.4, study[key]["tir"]["difference"], abs_tol=1e-10),
                     "Time budget disagrees with primary outcome")
-    return dict(results=study, clocks=times, responses=speed(), edits=edits, reviews=offers,
+    return dict(results=study, clocks=times, responses=speed(), secondResponses=speed("transfer"),
+                edits=edits, reviews=offers,
                 comparison=sha(read(ANALYSIS/"primary-vs-trio.csv")))
 
 
