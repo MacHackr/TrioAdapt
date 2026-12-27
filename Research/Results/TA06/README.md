@@ -360,3 +360,21 @@ Modellgruppe tritt damit auch bei Trio auf. Aufeinanderfolgende
 Messungen können zum selben Ereignis gehören.
 [160 Originalverläufe](meal-primary-trio.csv) ·
 [Fenster je Szenario](meal-primary-trio-windows.csv)
+
+### Originalreferenz auf den Profilen 201–208
+
+Im Hovorka-Modell fallen bei festem Profil **771 der 937**
+niedrigen Sensortakte (82,28 %) in die 185 bis 300 Minuten
+nach der letzten Meldung. Das sind 4,52 % der 17.065 Takte
+in diesem Fenster. Über alle Zeitfenster genommen wurden
+69.120 Takte gemessen. 115 der 141 Werte unter 54 und 85
+von 106 Rettungen entfallen auf das gleiche Fenster. Auch
+das Modellplasma zeigt dort eine Häufung (776 von 996 Takten
+unter 70).
+
+Die zeitliche Verteilung weicht deutlich von der früheren
+simglucose-Reihe mit demselben Referenzregler ab. Zwischen
+beiden Reihen ändern sich auch die künstlichen Personen und
+die exogenen Signale. Der Zeitabstand allein belegt daher
+keine Ursache. [40 Referenzverläufe](meal-validation-trio.csv) ·
+[Fenster je Szenario](meal-validation-trio-windows.csv)
