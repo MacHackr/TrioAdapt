@@ -6184,3 +6184,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 40 Paare zweimal aus den vollständigen Tabellen geprüft. Beim Rückgang 1.975 gegenüber 2.315 Sensorminuten unter 70. Unter den sechs Fällen mit weniger niedriger Zeit je einmal mehr Episoden, längster Abschnitt länger oder mehr Rettungen.
 - Profil 204 ist der einzige Fall mit einer eingesparten Änderung beim Rückgang. Die längste zusammenhängende niedrige Zeit wächst dort von 70 auf 100 Minuten.
+
+## 2026-12-27 23:48 · 620 · TA‑05 · Sensor und Modell im Original mit zwei Terminen
+
+- Acht archivierte Bereichsfolgen für die 40 Fälle des unveränderten Trio im Zweiterminkalender erzeugt und ohne Rohcache geprüft. Im Rückgang unterscheiden sich die Summen um 55 Minuten, während 1.405 Minuten auf nur einer Seite unter 70 liegen.
+- Alle 94 vorhandenen Sensorpakete haben eine entsprechende Modellprojektion. Die letzten zwei Belastungspakete fehlen noch.

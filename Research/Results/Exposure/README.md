@@ -290,3 +290,18 @@ Nachteilen in Einzelverläufen. Der [Kalendervergleich](../TA05/README.md)
 enthält den getrennten Kontrast mit fünf statt zwei Prüfzeitpunkten.
 
 [Gruppen](cadence-trio-groups.csv) · [Fälle](cadence-trio-cases.csv) · [Prüfbeleg](cadence-trio.json)
+
+## TA‑05 · Sensor und Modell im Original mit zwei Terminen
+
+Alle acht [iPhone-Pakete](../../../Trio/Resources/TrioAdaptPlasma)
+für die Vergleiche mit zwei Terminen sind jetzt auch mit den
+unabhängig ermittelten Modellbereichen verfügbar. Beim dauerhaften
+Anstieg fällt in diesen 8 × 8.640 Minuten keine Messung in eine
+niedrige Zone. Beim dauerhaften Rückgang liegen 1.585 Minuten
+gleichzeitig am Sensor und im Modell unter 70 mg/dl, 730 nur
+am Sensor und 675 nur im Modell. Der kleine Unterschied der
+Summen von 55 Minuten lässt 1.405 Minuten mit einseitiger
+Unterschreitung unberücksichtigt. Unterhalb von 54 liegen
+175 Minuten gemeinsam, 155 nur am Sensor und 225 nur im Modell.
+
+[Tabelle je Verlauf](cadence-plasma.csv) · [Prüfsummen](cadence-plasma.json)
