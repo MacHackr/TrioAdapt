@@ -5343,3 +5343,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die strengere und weniger strenge Modellregel haben bei 003 bis 009 je zwei Reizfolgen und beide dauerhaften Richtungen vollständig durchlaufen. 56/64 Originalverläufe in settings-trio.partial.csv mit SHA-256 8dbf96798499f810e0e8e2a0d9c4a93d799dba04b95454765b227cb8ed7c25dd.
 - Alle vier direkten Referenzkontrollen vor und nach dem Schreiben über 1.363.162 Bytes bestätigt. Profil 010 läuft. Auswertung und die exakte Gegenprobe von TA‑23 mit den veränderten Kalendern bleiben bis zum Abschluss offen.
+
+## 2026-12-27 16:01 · 456 · TA‑25 · Konstante Kontrollen und Veränderungen exakt verrechnen
+
+- Je sechs passende Ergebnisse ergeben drei direkte Vergleiche, drei Kontrollunterschiede und drei zusätzliche Unterschiede beim Wechsel. Alle Identitäten werden vor dem Addieren geprüft. Auswertung in ganzen Minuten oder Anzahlen, mit wechselseitigem Abgleich der Tageswerte und Summen. Sensitivität durch Auslassen jeweils eines vollständigen Profils.
+- Fünf Tests bestanden einschließlich aller 729 kleinen Kombinationen der sechs Eingaben, uneinheitlicher Vorgeschichte, ausgelassener Reizfolgen sowie eines positiven Wechselanteils trotz schlechterem direktem Ergebnis. Noch kein Gruppenwert berechnet.
