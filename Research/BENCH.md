@@ -38,7 +38,9 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   erfordert eine Pumpenabfrage in derselben Sitzung. Der vom Treiber
   bestätigte letzte Synchronisationszeitpunkt darf nicht vor der
   CGM-Messung, in der Zukunft oder mehr als 120 Sekunden zurück liegen.
-  Nach 60 Sekunden läuft eine unbeantwortete Abfrage ab. Ein alter
+  Bis einschließlich der Verarbeitung durch den APS-Takt dürfen
+  höchstens 60 Sekunden seit Eingang und 120 Sekunden seit der
+  Sensormessung vergangen sein. Ein alter
   Rückruf kann die nächste Sitzung nicht bestätigen.
 - Die seit dem Start verstrichene Zeit wird zusätzlich mit
   `ContinuousClock` gemessen. Weicht die Geräteuhr seit dem Start um
@@ -55,6 +57,29 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   Zeitüberschreitung oder Abbruch wird der interne Zustand verworfen.
   Erneuter Start ist eine bewusste Aktion. Ein fehlender Takt wird nie
   im Nachhinein mit angenommenen Abgaben ergänzt.
+
+### Zeitgrenzen nachvollziehen
+
+Vor der ersten Messung wartet der Prüfstand höchstens 465 Sekunden
+ab Sitzungsstart. Danach ist die nächste Sollzeit die erste Messung
+plus 300 Sekunden je verbrauchtem Takt. Ohne eingegangene Messung
+endet das Fenster 165 Sekunden nach dieser Sollzeit (45 Sekunden
+zulässige Verschiebung und 120 Sekunden maximales Messalter).
+Bei eingegangener Messung gelten sofort beide engeren Fristen oben.
+Die Grenze selbst ist eingeschlossen.
+
+Beispiel mit einem ersten Signal bei Sekunde null. Das zweite
+Signal bei 255 und das dritte bei 645 liegen jeweils 45 Sekunden
+von ihrer Sollzeit entfernt, einmal früher und einmal später.
+Trotz 390 Sekunden Abstand ist beides zulässig. Selbst bei
+Eingang des dritten Signals bei Sekunde 760 darf der APS-Takt
+bis einschließlich Sekunde 765 folgen. Bei 765,125 wäre der
+Wert zu alt. Eine ständig vom jüngsten Messwert aus neu
+berechnete Frist würde in diesem Beispiel 45 Sekunden zu früh
+abbrechen und nach einer späten Messung 45 Sekunden zu lange
+warten. [Grenztests](../TrioTests/TrioAdaptTests/BenchDeadlineTests.swift)
+prüfen alle 91 × 91 ganzzahligen Kombinationen der beiden
+Verschiebungen und den Verfall während einer laufenden Anfrage.
 
 ## Sperre im App-Code
 

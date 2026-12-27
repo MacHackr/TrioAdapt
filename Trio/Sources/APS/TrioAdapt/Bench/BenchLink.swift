@@ -118,12 +118,20 @@ extension TrioAdapt {
             guard status.active, let start else { return }
             guard now.timeIntervalSince1970.isFinite, now >= (lastClock ?? start) else { return stop(.clock) }
             lastClock = now
-            if let frame, now.timeIntervalSince(frame.received) > Self.syncTimeout {
-                return stop(.expired)
+            if let frame {
+                // Both windows remain in force through the APS tick, even after confirmation.
+                if now.timeIntervalSince(frame.received) > Self.syncTimeout ||
+                    now.timeIntervalSince(frame.time) > Self.maxAge
+                {
+                    stop(.expired)
+                }
+                return
             }
-            if now.timeIntervalSince(lastSensor ?? start) > Self.interval + Self.allowedJitter + Self.maxAge {
-                stop(.expired)
-            }
+            // Jitter is relative to the first sample, never the latest one. For example, a
+            // sample 45 s early followed by one 45 s late can be 390 s apart on a valid grid.
+            let expected = anchor?.addingTimeInterval(Self.interval * Double(status.ticks))
+                ?? start.addingTimeInterval(Self.interval)
+            if now.timeIntervalSince(expected) > Self.allowedJitter + Self.maxAge { stop(.expired) }
         }
 
         func intake(from source: Source) -> Intake? {

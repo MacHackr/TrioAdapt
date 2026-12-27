@@ -3382,3 +3382,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Vier neue Anzeigepakete für 009 und alle 28 bisher verfügbaren
   Pakete gegen die Tabellen geprüft. Noch kein Schlussvergleich.
   010 läuft mit unverändertem Einzelprogramm.
+
+## 2026-12-27 06:57 · 243 · Prüfstand Korrektur der verankerten Fristen und des Messalters
+
+- Vor der Korrektur schlugen alle drei neuen Grenztests fehl.
+  Der vorige Messpunkt verschob die Auslauffrist um bis zu
+  45 Sekunden. Ein Signal konnte bei gültiger Folge 0, 255,
+  645 und späterem Eingang zu früh verfallen. Der umgekehrte
+  Fall hielt die Sitzung zu lange offen. Zudem blieb ein
+  bestätigtes und inzwischen zu altes Feld bis zur APS-Prüfung
+  noch als wartend sichtbar.
+- Vor der nächsten Messung gilt jetzt dieselbe verankerte
+  Sollzeit wie bei der Aufnahme. Bis zum APS-Takt gelten sowohl
+  60 Sekunden seit Eingang als auch 120 Sekunden seit Messung.
+  Die Abgabegrenze des Prüfstands bleibt unverändert.
+- 13 Tests bestanden, darunter alle 8.281 Kombinationen von
+  zwei ganzzahligen Abweichungen zwischen −45 und +45 Sekunden.
+  Die Tests arbeiten mit lokalen Daten und virtueller Uhr.
+  Ein Hardware- oder Funknachweis steht weiterhin aus.
