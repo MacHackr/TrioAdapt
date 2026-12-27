@@ -5,7 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
-from campaign import CADENCE, ROOT, cases, write_atomic, write_summary
+from campaign import CADENCE, OFFSETS, ROOT, cases, write_atomic, write_summary
 from inference import (MAIN_ZONES, MEASURES, RANDOM_STATE, REPLICATES, describe_timing,
                        estimate, event_horizon, exact, grouped, load)
 
@@ -127,10 +127,10 @@ def compare(plan, values, left, right):
     report = {
         "plan": plan, "left": left, "right": right,
         "bootstrap": {"n": REPLICATES, "seed": RANDOM_STATE, "unit": "subject", "method": "paired percentile linear"},
-        "gate": gate(groups) if plan in ("primary", "pilot", "transfer", "validation", "coordination") else None,
+        "gate": gate(groups) if plan in ("primary", "pilot", "transfer", "validation", "coordination", *OFFSETS) else None,
         "timing": trends,
     }
-    if report["gate"] and (plan == "coordination" or left in MEAL_ARMS[1:]):
+    if report["gate"] and (plan == "coordination" or plan in OFFSETS or left in MEAL_ARMS[1:]):
         report["warnings"] = warnings(groups)
     return detail, report
 

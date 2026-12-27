@@ -24,11 +24,16 @@ PRODUCT = ROOT / "AlgorithmPackage/.build/release/trio-study"
 CHALLENGES = ("rampUp", "rampDown", "briefUp", "briefDown", "reverse", "gap", "bias", "compression",
               "peripheral", "hepatic", "slowAbsorption", "unannounced", "mildUp", "mildDown", "strongUp", "strongDown")
 CADENCE = {"cadence": "validation", "cadence-primary": "primary", "cadence-transfer": "transfer"}
+# TA-11 labels are controlled initial conditions of four profiles, never independent seeds.
+# Run only through the dedicated paired harness, not the general single-case CLI.
+OFFSETS = {"offset": (9301, 9302), "offset-low": (9301,), "offset-high": (9302,), "offset-neutral": (9300,)}
 PLANS = ("pilot", "primary", "stress", "settings", "model", "transfer", "validation", "development",
          "coordination", *CADENCE)
 
 
 def design(name):
+    if name in OFFSETS:
+        return range(401, 405), OFFSETS[name], SCENARIOS, ("fixed", "standard"), ("nominal",)
     if name in CADENCE:
         profiles, seeds, scenarios, _, options = design(CADENCE[name])
         return profiles, seeds, scenarios, ("spaced",), options

@@ -2421,3 +2421,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   für die 14 Hauptbedingungen ergänzen. Unveränderte Schwellen
   und keine Nachwahl. Erzeugung erst nach gesicherter Wahl
   des Rückkopplungsparameters.
+
+## 2026-12-27 03:58 · 177 · TA‑11 · Gemeinsame Wiederholungen und exakte Unsicherheitsrechnung
+
+- Um die vier Falllisten und die exakte Auszählung der 256
+  gleich wahrscheinlichen geordneten Profilziehungen ergänzt.
+  Die beiden Anfangsbedingungen bleiben in der Hauptauswertung
+  zusammen. Die späteren Modelle werden erst nach dem gesicherten
+  und geprüften Swift-Export generiert.
+- 206 Studientests bestanden. Je einen vollständigen bisherigen
+  Bericht für Pilot, Hauptreihe, Übertragung, Prognoseprüfung,
+  Mahlzeitenprüfung, Belastungen, Einstellungsregeln und
+  Modellvarianten aus den archivierten Zählern neu berechnet.
+  Alle acht CSV-Dateien bytegleich und zugehörige JSON-Berichte
+  inhaltsgleich. Keine bisherigen Fälle geändert.
