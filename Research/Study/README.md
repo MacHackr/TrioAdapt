@@ -4,6 +4,12 @@ Python 3.12. Im Repository-Stamm ausführen. Für lokale Rohdaten
 `Research/.build` nutzen. Die Messdaten stammen ausschließlich aus der
 Simulation. Keine Eingabemöglichkeit für externe Messwerte.
 
+Für die **Originalreferenz** in `stress` und `settings`
+gilt der [technische Zusatz](SENSITIVITY_EXECUTION.md)
+mit [gesonderten Befehlen](SENSITIVITY_RUN.md). Für
+TA‑14 siehe [Ablauf](DEFERRAL_RUN.md) und
+[Vergleichsregeln](DEFERRAL_EVALUATION.md).
+
 ```bash
 Research/swift.sh build -c release --product trio-study
 python3 -m unittest discover -s Research/Study -p 'test_*.py'

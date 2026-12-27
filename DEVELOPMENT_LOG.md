@@ -3344,3 +3344,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Technische Prüfungen der Anwendungsidentität und Isolation
   mit 951 Swift-Dateien bestanden. Der isolierte Releasebau von
   7c408bf46 ist fertig. Die zehn Zusatzkontrollen laufen.
+
+## 2026-12-27 06:49 · 240 · TA-01 Reproduktion und Trennung der Rohdatenbestände
+
+- Der archivierte Releasebau von 7c408bf46 ist unter
+  a22fc1182bbe6bd38d1f5bd98ad561b72018ccbb30436008b9c5cfb2666ea180
+  gebunden. Die Kontrolle bestätigte alle 73 Eingangsdaten
+  des unveränderten Algorithmus. Die vollständigen direkten
+  Verlaufsvergleiche stehen noch aus.
+- Reproduktionsweg der Kontroll- und Studienprogramme mit
+  getrennten Ordnern dokumentiert. Die unveränderte TA-10c-
+  Auswertung kann bei der späteren Prüfung der kurzzeitigen
+  Störungen eine isolierte Sicht des neuen Archivs verwenden.
+  Der Test für Ordnertrennung, veränderte Nachweise und
+  fehlende Stichproben bestand. Keine neuen Ergebniswerte.
