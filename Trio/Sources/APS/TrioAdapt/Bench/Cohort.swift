@@ -36,6 +36,7 @@ extension TrioAdapt {
         struct Counts: Equatable, Sendable {
             let key: Key
             let summary: Readout.Summary
+            let tape: ReviewSensitivity.Tape
             let response, recovery: Int?
             let falseShift: Bool
             let offers: Offers?
@@ -44,10 +45,11 @@ extension TrioAdapt {
 
             init(_ trace: Readout, key: Key) throws {
                 try trace.validate()
-                _ = try trace.inspections(key.policy)
+                let reviews = try trace.inspections(key.policy)
                 let result = trace.summary
                 guard result.measured == Readout.count else { throw Failure.incomplete }
                 self.key = key
+                tape = ReviewSensitivity.Tape(trace, reviews: reviews)
                 guard let low = trace.factors.min(), let high = trace.factors.max() else { throw Failure.incomplete }
                 prior = trace.preFactor
                 range = low ... high
@@ -173,6 +175,7 @@ extension TrioAdapt {
 
         let family: Family
         private let records: [Pair]
+        let rules: [ReviewSensitivity.Grid]?
 
         init(_ family: Family, records: [Pair]) throws {
             let expected = Self.keys(family)
@@ -185,6 +188,7 @@ extension TrioAdapt {
             else { throw Failure.mismatched }
             self.family = family
             self.records = records
+            rules = ReviewSensitivity.grids(family, pairs: records)
         }
 
         func contrast(

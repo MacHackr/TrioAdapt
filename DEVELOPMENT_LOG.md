@@ -5291,3 +5291,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 80 Paare der Kombination im Vergleich zum Original. Beide Messgrößen je Tag und gesamt in 1.120 Abschnitten und 140 Gruppensummen verifiziert. Die erzeugten Kurven sind mit den Rohdaten und nochmals offline abgeglichen.
 - Tägliche Prüfung, Minderbedarf. Sensorzeit unter 70 nur mit Trio 72,5 und nur mit der Kombination 63,125 Minuten im Mittel. In fünf von acht Paaren kommen beide Richtungen vor. Bei 202/9101 dreht sich auch die Zielzeit von +105 Minuten im Sensor zu −75 im Modellplasma.
+
+## 2026-12-27 15:41 · 446 · TA‑23 · Die 81 gemeinsamen Prüfregeln in Trio selbst berechnen
+
+- Die lokale Gruppenauswertung sammelt die nach Tag getrennten Sensorminuten der jeweils vier tatsächlich vorliegenden Verläufe pro Paar. Bei abweichendem Entscheidungsverlauf trennt sie beobachtete Tage von der noch möglichen Zahl der Änderungen. Die Swift-Fassung verwendet dafür eine geschlossene Zählformel. Getrennte Gruppen nach Startabweichung und erster abweichender Einzelfall je Szenario und Regel.
+- 17 Tests aus ReviewSensitivityTests und CohortTests bestanden. Der gemeinsame Kern mit 186 Dateien und 78 portablen Testdateien wurde auch ohne Paket-Schalter typgeprüft. Der Abgleich der Swift-Zahlen mit den archivierten Python-Ergebnissen läuft jetzt im optimierten Paket. Der archivierte Stand vor diesem Zusatz hatte bereits 13 Tests in sieben Gruppen bestanden.
+- Die technische Grenze zum Geräteeingang ist seit Zwischenstand 439 abgesichert. Die Darstellung wird getrennt gesichert. Dies ist ein rückblickender Vergleich. Aus den geänderten Schwellen entsteht kein neuer Glukoseverlauf.
