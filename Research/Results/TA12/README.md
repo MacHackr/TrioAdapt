@@ -61,3 +61,64 @@ dürfen nicht als eingesparte Eingriffe gezählt werden. Im
 simulierten Alltag mit täglicher Prüfung hätte es dort bereits
 keinen Eingriff gegeben. Die Zahl der Aufgaben ist keine Zahl
 unabhängiger Personen. Ein Profil kommt mehrfach vor.
+
+## Wie viele Änderungen hätten in TA‑01 genügt?
+
+Die [Hauptgruppe](Comparisons/primary-groups.csv) liefert zwei
+unterschiedliche Antworten, weil sich der Maßstab ändern kann.
+Für jedes der 32 Paare je Szenario erhält der erste Entwurf
+alle 32 im Voraus festgelegten Terminpläne. Für Trio stehen die
+beiden tatsächlichen Ausführungen mit festem und täglich geprüftem
+Profil zur Verfügung. Daraus folgen für Trio teils nur Schranken.
+
+### Eigenes Ergebnis wieder erreichen
+
+Ziel ist mindestens die eigene Zielzeit und höchstens die eigenen
+beiden Tiefzeiten bei täglicher Prüfung. Die strengere Spalte
+verlangt zusätzlich die drei Kriterien im Modellplasma, keine
+zusätzlichen Rettungen und den Erhalt der drei Sensorwerte für
+jeden der sechs Tage. Die Zahlen sind Summen der je Fall
+ermittelten Mindestzahlen bzw. Grenzen.
+
+| Situation | Änderungen täglich TrioAdapt / Trio | Minimum TrioAdapt Sensor | Minimum TrioAdapt strenger | Grenzen für Trio strenger |
+|---|---:|---:|---:|---:|
+| Dauerhafter Anstieg | 5 / 8 | 5 | 5 | 7–8 |
+| Dauerhafter Abfall | 6 / 9 | 4 | 5 | 4–9 |
+| Anstieg für 24 h | 7 / 4 | 5 | 6 | 4 |
+| Abfall für 24 h | 2 / 4 | 2 | 2 | 4 |
+
+Beim Anstieg wäre keine der fünf Änderungen des ersten Entwurfs
+vermeidbar gewesen, wenn sein eigenes Tagesergebnis erhalten
+bleiben soll. Beim Abfall wäre unter strenger Prüfung eine der
+sechs Änderungen vermeidbar gewesen. **Dabei kann das eigene
+Ergebnis schlechter als bei Trio sein.** Die beiden Spalten
+dürfen daher keinen Vorteil bei gleicher Leistung begründen.
+
+### Dasselbe Ergebnis wie das täglich geprüfte Trio erreichen
+
+Für diese Frage ist die Vorgabe in jedem Paar das Ergebnis
+von Trio mit täglicher Prüfung. Die folgende Tabelle betrachtet
+zunächst die drei Sensorzeitanteile über sechs Tage. Ein Vorteil
+setzt voraus, dass das Minimum von TrioAdapt sogar unter der
+unteren Grenze von Trio liegt. Ein nicht erreichbares Ziel
+wird getrennt gezählt und nie als eingesparte Änderung gewertet.
+
+| Situation | Weniger nötig | Gleich viele | Mehr nötig | Trotz aller 32 Pläne unerreichbar |
+|---|---:|---:|---:|---:|
+| Dauerhafter Anstieg | 4 | 18 | 0 | 10 |
+| Dauerhafter Abfall | 3 | 16 | 0 | 13 |
+| Anstieg für 24 h | 2 | 6 | 1 | 23 |
+| Abfall für 24 h | 3 | 6 | 0 | 23 |
+| Stabil | 3 | 10 | 0 | 19 |
+
+Unter den zusätzlichen Anforderungen an Modellplasma und
+Rettungen bleiben beim dauerhaften Anstieg vier und beim
+Abfall zwei Vorteile. Mit den drei Sensorbedingungen **an
+jedem einzelnen Tag** bleibt beim Anstieg einer und beim
+Abfall keiner. Dann sind 24 bzw. 18 Vorgaben unerreichbar,
+beim Abfall überschneiden sich die Grenzen in einem weiteren
+Fall. Dies ist ein rückblickender Vergleich. Die günstigen
+Pläne lassen sich daraus nicht im Voraus wählen.
+
+[Ergebnisse je Fall](Comparisons/primary-cases.csv) ·
+[Nachweis der Eingaben](Comparisons/primary.json)

@@ -4435,3 +4435,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Den Hinweis zur Vergleichbarkeit direkt zur Zeitmessung des
   Hauptberichts hinzugefügt. Im iPhone-Gruppenvergleich auch
   beidseitig erreichbare Fälle ausweisen.
+
+## 2026-12-27 10:19 · 318 · TA‑12 Mindestzahl an Änderungen in der Hauptgruppe
+
+- Die Ergebnisdateien für alle Verfahren der Hauptgruppe
+  sind geschrieben und erneut berechnet. Beim ersten Entwurf
+  gegenüber täglich geprüftem Trio sind die drei Sensorziele
+  in 10/32 Anstiegen und 13/32 Abfällen mit keinem der 32
+  zugelassenen Pläne gleichzeitig erreichbar.
+- In vier bzw. drei Fällen gelingt das gemeinsame Ziel mit
+  nachweisbar weniger Änderungen als die untere Trio-Grenze.
+  Bei zusätzlichen Kriterien für Plasma, Rettungen und einzelne
+  Tage verbleiben ein bzw. null Fälle. Keine Vorhersage des
+  persönlichen Prüfaufwands. Die weiteren Gruppen folgen.
