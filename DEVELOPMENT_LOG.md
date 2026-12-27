@@ -4883,3 +4883,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Gegenprüfung leitet die Impulsantwort aus der geschlossenen Formel für drei identische Verzögerungsstufen ab. Aufgrund der streng konvexen Kosten und der zusammenhängenden zulässigen Rasterpositionen genügt der Vergleich mit Grundvorschlag und beiden Nachbarn. Zusätzlich werden alle Sperren sowie Quittungen und Profile aus der jeweiligen virtuellen Welt berücksichtigt.
 - Vier weitere Tests bestanden. Bei 350 zufällig erzeugten Aufgaben ließ der unabhängige Prüfer unter allen Rasterpositionen jeweils genau das vollständige Suchminimum zu. Weitere Prüfungen betreffen Gleichstände, abgeänderte Zähler, zusätzliche Änderungen, Wiederaufbau des Eingangsbands und unerwartete Profile. Die spätere Prüfung aus dem Repository kann die Vorhersagen neu bilden. Für den vollständigen Suchnachweis benötigt sie den separaten Rohcache.
+
+## 2026-12-27 12:12 · 370 · TA‑22 · Reproduzierbare Laufsteuerung und kompaktes Signalarchiv
+
+- Die Falllisten enthalten genau 1.236 Tripel, darunter 20 rein technische Kontrollen. Der Läufer trennt die sechs Gruppen, bindet Quellen, Binärhash und historische Vergleichsdateien und prüft feste und täglich überprüfte Profile bei unveränderten Eingriffen gegeneinander. Zwischenergebnisse im Rohcache werden vor ihrer Wiederverwendung erneut geprüft.
+- 14 Python-Tests bestanden. Die Anleitung unterscheidet den vollständigen Nachweis einzelner Suchentscheidungen aus dem Rohcache von der Wiederholung der Prognoserechnung anhand des veröffentlichten komprimierten Eingangsbands. Nächster Schritt ist der technische Pilot mit dem isolierten Release-Build.
