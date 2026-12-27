@@ -6100,3 +6100,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die zusätzliche Frage gilt der Zuverlässigkeit des internen Signals in TA‑01 und TA‑03. Die bisherige Uhr misst den ersten Treffer. Der neue Vergleich fragt, ob spätere Fenster die Schwelle weiter erfüllen. Die ursprüngliche Uhr, die Verfahren, die klinisch nicht validierten Modellbedingungen und alle primären Kriterien bleiben unverändert.
 - Vor der Berechnung die Zeitgrenzen, die konstante Kontrolle, die notwendige erste Reaktion vor einer Rückkehr und die Gegenprüfung mit TA‑15 und TA‑16 festgelegt. Ausschließlich bereits archivierte Daten. Die frühe Archivprüfung bestätigt inzwischen alle 720 Fälle der fünf fertigen App-Gruppen, 256 Nachfenster und 280 Mahlzeitenverläufe.
+
+## 2026-12-27 22:55 · 603 · TA‑27 · Erster Ausschlag, erster Verlust und Halten
+
+- Separate Fensterauswertung im Fünfminutentakt. Getrennte Uhren für Anstieg, Rückgang, konstanten Bedarf und die Zeit nach jedem kurzen Impuls. Identische Medianwerte und der identische erste Tag je Richtung sind Voraussetzung. Der erste Treffer wird gegen die unveränderte Auswertung geprüft.
+- Acht Tests erfolgreich, darunter ein unabhängiger direkter Vergleich aller überlappenden Fenster mit der Summenmethode, die gemeinsamen Randzeiten 24 und 48 Stunden, fehlende Reaktion, fehlerhafte Vorgeschichte und numerische Grenzwerte. Noch keine neuen Studienzahlen.
