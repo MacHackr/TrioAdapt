@@ -3835,3 +3835,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   abgeleitet und alle sechs Pakete gegen die Tabelle geprüft.
   Profile 307 und 308 und abschließende Einzelkontrollen
   vor Interpretation erforderlich.
+
+## 2026-12-27 08:35 · 276 · TA‑17 zweite Nachrechnung und Gruppenberichte
+
+- Die Berichte machen pro Profil und Gruppe den Unterschied
+  zwischen erster Reaktion, Nähe nach Pulsende und erneutem
+  Verlassen sichtbar. Kennungen der drei binären Tests, Tage,
+  Nenner und Einheiten in ACTUATION_RUN.md dokumentiert.
+- Die zweite Implementierung summiert die Werte je Tag vor
+  dem Runden und rekonstruiert aus den dimensionslosen
+  Anteilen sämtliche Berichtsfelder ohne Import eines
+  TA‑17-Moduls. Beide nutzen dieselbe belegte TA‑13-Eingabe.
+- Vier zusätzliche Tests der Gruppenachse, getrennter
+  Startfehler, der Kontrollrechnung und der Ablehnung
+  verschiedener Eingänge bestanden. Nun 15 Tests. Nächster
+  Schritt ist die Messung der fünf vollständigen Gruppen.
