@@ -3590,3 +3590,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Keine vollständige Funkisolation behauptet. Bereits ausgelöste
   Operationen und interne Treiberabläufe bleiben außerhalb der
   App-Sperre. Apple-System und Hardware weiterhin ungeprüft.
+
+## 2026-12-27 07:37 · 259 · TA‑14 getrennte Auswahlreihe und zusätzliche Programmgrenzen
+
+- 384 weitere Aufgaben und 1.152 zusammengehörende Reglerpaare
+  mit der identischen ungewichteten Erhebungsfassung abgeschlossen.
+  Alle Paare nochmals aus dem Archiv geprüft. 178 geeignete
+  Gelegenheiten, 150 tatsächliche Änderungsanlässe.
+- Negativprüfungen der Aufrufgrenzen um 26 Fälle für Aufschub
+  und Sensitivitätsreihen erweitert. 56 unzulässige Eingaben mit
+  dem archivierten Programm 7c408bf46 ohne Verlauf abgelehnt.
+- Gewichte aus den 373 geeigneten Trainingspaaren bestimmen und
+  Schwellen nur an der abgeschlossenen zweiten Reihe vergleichen.
+  Reservierte Messungen noch nicht begonnen.

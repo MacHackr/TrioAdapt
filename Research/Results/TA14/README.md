@@ -50,3 +50,22 @@ verwertbaren Paaren. Modellfamilien und Regler werden nicht
 nachträglich umgewichtet. Diese Asymmetrie und die geringe Zahl
 künstlicher Profile begrenzen die Aussagekraft hinsichtlich neuer
 Systeme. Für die Wirksamkeitsfrage zählt diese Reihe nicht.
+
+## Reihe zur Wahl der Schwelle
+
+Weitere [384 Aufgaben](Measurements/select.json) mit neuen
+Startwerten 11128–11191. Die [2.304 Verläufe](Measurements/select.csv)
+bilden [1.152 Paare](Measurements/select-links.csv) aus derselben
+Programmversion. Sie gehen nicht in die Berechnung der Gewichte ein.
+
+| Modellfamilie | Paare | Geeignet | Davon mit tatsächlichem Anlass |
+|---|---:|---:|---:|
+| simglucose | 384 | 21 | 15 |
+| Hovorka | 768 | 157 | 135 |
+
+In 178 von 1.152 Paaren gibt es die zulässige Gelegenheit.
+113, 27, 25 und 13 davon entfallen auf die vier möglichen Tage.
+In 28 der 178 Fälle entfiele auch bei einem Verzicht auf die
+Prüfung keine tatsächlich anstehende Änderung. Die Auswahl der
+Schwelle stützt sich auf die im Voraus festgelegten Folgen für
+die Messungen und Änderungen.
