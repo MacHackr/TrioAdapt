@@ -4518,3 +4518,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   erreichen die dauerhafte CGM-Nähe. Bei Minderbedarf 31/16,
   31/29 und 0/0. Alle Nenner 32. Die ursprüngliche Uhr in TA‑01
   mit eigenem Vorwert bleibt unverändert.
+
+## 2026-12-27 10:29 · 324 · TA‑14 · Gesamtsystem gegenüber täglichem Trio
+
+- Die drei festgelegten Verfahren mit Terminwahl gegen die
+  tägliche Originalrechnung der TA‑01-Gruppe ausgewertet und
+  nochmals geprüft. Erster Entwurf 9/28 Änderungen, 10/800
+  Angebote. Bereits die reine Schranke lässt bei Trio 36 übrig.
+- 18/160 Fälle mit weniger Änderungen, elf davon erfüllen alle
+  zusätzlichen Sechs-Tage-Bedingungen. Der dauerhafte Anstieg
+  besteht im Mittel. Dauerhafter Abfall und beide kurzen Wechsel
+  verfehlen die Zielzeit. Kein Gesamterfolg der drei Systeme.

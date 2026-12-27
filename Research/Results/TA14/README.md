@@ -332,3 +332,36 @@ belastbare Auswahl für den Aufschub. Dass die rechnerische
 Schranke Termine sparen kann, gilt auch für Vergleichsregler.
 Die [symmetrische Prüfung mit gleicher Frist](../TA18/README.md)
 trennt diesen Anteil von Unterschieden der Regler selbst.
+
+## Kombination aus Regler und Terminwahl gegenüber Trio
+
+Wenn beim ersten Entwurf zur Zehn-Minuten-Schranke noch das
+gelernte einmalige Auslassen hinzukommt, bleiben in der
+simglucose-Hauptgruppe **zehn Angebote und neun Änderungen**.
+Das tägliche Trio hat 800 Termine und 28 Änderungen. Bereits
+die gleiche Schranke allein reduziert Trio auf 36 Angebote bei
+weiterhin 28 Änderungen. Deshalb darf die Differenz von 790
+Angeboten nicht als Wirkung des Lernverfahrens gelten.
+
+| Je 32 Fälle | Änderungen mit Aufschub / Trio | Δ TIR | Δ unter 70 | Δ unter 54 |
+|---|---:|---:|---:|---:|
+| Dauerhafter Anstieg | 1 / 8 | +0,736 | −0,049 | 0 |
+| Dauerhafter Abfall | 6 / 9 | −0,148 | −0,288 | −0,013 |
+| Eintägiger Anstieg | 0 / 4 | −0,481 | −0,139 | 0 |
+| Eintägiger Abfall | 2 / 4 | −0,689 | −0,190 | −0,029 |
+
+Die Differenzen beziehen sich auf die sechs Tage in
+Prozentpunkten, höhere Zielzeit und niedrigere Tiefzeiten sind
+günstiger. Nur der dauerhafte Anstieg unter diesen vier Störungen
+erfüllt alle Mittelwertbedingungen des Vergleichs. Über die
+160 Fälle einschließlich der stabilen Verläufe sinkt die
+Zielzeit um 0,240 Punkte. 18 Fälle haben weniger Änderungen,
+davon erfüllen elf die zusätzlichen Verlaufsanforderungen.
+
+Auch der kombinierte Regler und die Variante mit Gedächtnis
+bestehen in der Gesamtsicht nicht. Beim kombinierten Regler
+steigt die mittlere Sensorzielzeit um 0,027 Punkte, die
+Zielzeit im Modellplasma sinkt.
+[Paare](Analysis/primary-trio-pairs.csv) ·
+[Mittelwerte](Analysis/primary-trio-summary.csv) ·
+[Profile](Analysis/primary-trio-profiles.csv)
