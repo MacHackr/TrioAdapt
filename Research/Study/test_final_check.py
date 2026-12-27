@@ -1,11 +1,13 @@
+from collections import Counter
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Barrier, Event
 from unittest import TestCase
 from unittest.mock import patch
 
-from final_check import SEALS, audit, learning_reports, paired_reports, snapshot, temporary_reports, validate_copy
+from final_check import SEALS, audit, learning_reports, paired_reports, run_sections, snapshot, temporary_reports, validate_copy
 
 
 class FinalArchiveTests(TestCase):
@@ -118,3 +120,50 @@ class FinalArchiveTests(TestCase):
                 self.assertEqual(launch.call_args_list[1].args, expected)
                 self.assertEqual([x.args for x in launch.call_args_list].count(("original_projections", "all")),
                                  int(section == "all"))
+
+    def test_parallel_runs_the_same_commands_with_the_same_inputs(self):
+        def collect(jobs):
+            with patch("final_check.snapshot", side_effect=[{}, {}]) as guard, \
+                    patch("final_check.check") as launch, patch("final_check.validate_copy"), \
+                    redirect_stdout(StringIO()):
+                audit("all", jobs)
+            self.assertEqual(guard.call_count, 2)
+            events = [call.args for call in launch.call_args_list]
+            self.assertEqual(events[0], ("verify_results", "--strict", "--profiles", "--reports"))
+            return Counter(args[:-1] if "--output" in args else args for args in events)
+
+        serial = collect(1)
+        for jobs in (2, 3, 4):
+            self.assertEqual(collect(jobs), serial)
+
+    def test_parallel_propagates_errors_and_waits_for_running_checks(self):
+        ready, failed, finished = Barrier(2, timeout=60), Event(), Event()
+
+        def first():
+            ready.wait()
+            failed.set()
+            raise ValueError("unmatched input")
+
+        def second():
+            ready.wait()
+            if failed.wait(timeout=60):
+                finished.set()
+
+        with self.assertRaisesRegex(ValueError, "unmatched input"):
+            run_sections([first, second], 2)
+        self.assertTrue(finished.is_set())
+
+    def test_unsealed_or_out_of_range_never_launches_another_command(self):
+        with patch("final_check.snapshot", return_value={}), \
+                patch("final_check.check", side_effect=ValueError("incomplete")) as launch:
+            for n in (0, 5):
+                self.assertRaises(ValueError, audit, "all", n)
+            launch.assert_not_called()
+            self.assertRaisesRegex(ValueError, "incomplete", audit, "all", 4)
+            launch.assert_called_once_with("verify_results", "--strict", "--profiles", "--reports")
+
+    def test_parallel_rejects_a_modified_snapshot_even_when_all_subprocesses_succeed(self):
+        with patch("final_check.snapshot", side_effect=[{}, {self.sensor: b"altered"}]), \
+                patch("final_check.check") as launch:
+            self.assertRaisesRegex(ValueError, "Changed evidence", audit, "quick", 2)
+            self.assertEqual(launch.call_count, 5)

@@ -166,8 +166,18 @@ python3 -B Research/Study/final_check.py --scope all
 | `learning` | Zusätzlich zu `standard` beide Auswertungsreihen der Wechselfilter TA‑10c für sieben Gruppen sowie alle festgelegten Vergleiche und Prognoseprüfungen in TA‑21 und TA‑22 einschließlich beider technischer Pilotgruppen |
 | `all` | Alle vorgenannten Prüfungen, die erneute Berechnung aller Fallkennzahlen aus 1.856 CSV-Exporten des Originals sowie der [Neuaufbau der App-Daten und Zeitfenster](../Results/Originals/README.md#vom-originalexport-bis-zur-app) aus den Profilarchiven |
 
-Der Lauf ohne Umfang wählt `standard`. Auswertungen, die selbst
-Dateien erzeugen, schreiben in temporäre Ordner. Der Prüfer
+Der Lauf ohne Umfang wählt `standard`. Ohne weitere Optionen läuft
+jede Prüfung einzeln. Auf einem Rechner mit ausreichend Speicher
+und mehreren Kernen kann beispielsweise
+`python3 -B Research/Study/final_check.py --scope all --jobs 3`
+bis zu drei unabhängige Prüfprogramme gleichzeitig ausführen.
+Die beiden Indizes und die daraus abgeleiteten Vergleiche werden
+immer zuerst geprüft. Ein Fehler in einem Teilprogramm bricht die
+Gesamtprüfung ab. Bereits gestartete Prüfungen dürfen abschließen,
+bevor das Programm endet. Die Zahl der Vergleiche und die geforderten
+Nachweise ändern sich durch die Wahl der Parallelität nicht.
+
+Auswertungen, die selbst Dateien erzeugen, schreiben in temporäre Ordner. Der Prüfer
 vergleicht die Dateimengen und jedes Byte. Er kontrolliert die
 Ergebnisdateien, beide App-Verzeichnisse und die sieben Gegenproben vor und nach dem Lauf
 auf Veränderungen. Die zusätzlichen Auswertungen verwenden veröffentlichte

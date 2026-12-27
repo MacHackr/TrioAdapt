@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from functools import partial
 from hashlib import sha256
 import os
 from pathlib import Path
@@ -114,27 +116,46 @@ def learning_reports():
             check(prefix+"_analysis", plan, "--trio")
 
 
-def audit(section):
+def run_sections(sections, jobs):
+    # Workers launch read-only scripts. A legacy writer runs only with a private destination.
+    if jobs == 1:
+        for section in sections:
+            section()
+        return
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        pending = [pool.submit(section) for section in sections]
+        try:
+            for task in as_completed(pending):
+                task.result()
+        finally:
+            # Running subprocesses keep their temporary folders until the worker has joined.
+            for task in pending:
+                task.cancel()
+
+
+def audit(section, jobs=1):
+    if jobs not in (1, 2, 3, 4):
+        raise ValueError("Choose one to four independent checks")
     before = snapshot()
+    sections = []
     # verify_results also checks the strict reference inventory and its complete receipt.
     if section == "quick":
         check("verify_results", "--strict")
     else:
         check("verify_results", "--strict", "--profiles", "--reports")
-        # Match every raw reference export to its case before using its summary.
-        check("original_archive", "check", "all", *(["--rescore"] if section == "all" else []))
-    check("exposure", "all")
-    check("app_plasma", "all")
-    check("clock_report", "all")
-    # Recompare the previously recomputed app results. This check calls no Swift compiler or simulator.
-    check("../Support/phone_replay", "check")
+        sections.append(partial(check, "original_archive", "check", "all", *(["--rescore"] if section == "all" else [])))
     if section == "all":
-        check("original_projections", "all")
+        sections.append(partial(check, "original_projections", "all"))
     if section in ("pairs", "all"):
-        temporary_reports()
-        paired_reports()
+        sections.append(paired_reports)
     if section in ("learning", "all"):
-        learning_reports()
+        sections.append(learning_reports)
+    if section in ("pairs", "all"):
+        sections.append(temporary_reports)
+    sections.extend(partial(check, name, "all") for name in ("exposure", "app_plasma", "clock_report"))
+    sections.append(partial(check, "../Support/phone_replay", "check"))
+    # Validate both indexes before dispatch. The final snapshot is taken only after all checks return.
+    run_sections(sections, jobs)
     if snapshot() != before:
         raise ValueError("Changed evidence. Repeat on an immutable snapshot")
     print(f"Geprüft · {section} · {len(before)} unveränderte Datendateien einschließlich beider Verzeichnisse.")
@@ -143,4 +164,7 @@ def audit(section):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--scope", default="standard", choices=("quick", "standard", "pairs", "learning", "all"))
-    audit(parser.parse_args().scope)
+    parser.add_argument("--jobs", type=int, default=1, choices=range(1, 5),
+                        help="After the index checks, run up to this many independent subprocesses")
+    args = parser.parse_args()
+    audit(args.scope, args.jobs)
