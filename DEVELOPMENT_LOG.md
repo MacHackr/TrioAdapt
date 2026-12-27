@@ -3092,3 +3092,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Ergebnisse nach Modellannahme und Vergleichsregel getrennt.
   Für die ursprünglichen Trio-Reihen gilt die bestehende
   Bedingung vollständiger Daten weiterhin.
+
+## 2026-12-27 06:00 · 222 · TA-10b Rückkopplungstest mit 384 weiteren Störungsfolgen
+
+- Die festgelegten Verfahren in 6.144 geschlossenen Läufen
+  geprüft. 14.155.776 Takte, maximale Abweichung im nachgerechneten
+  Signal unter 3,89 × 10⁻¹⁵. Drei Tabellen und Auswertungsbeleg
+  in der erneuten Berechnung identisch.
+- Mehr Treffer als bei den beiden Vorgängern, aber bei simglucose
+  weniger Zielzeit und mehr Eingriffe. Bei Hovorka mehr Zielzeit
+  und weniger Eingriffe im Gruppenmittel. Beide Richtungen,
+  Gegenreaktionen, nicht erreichte Rückkehr und Einzelverluste
+  aufgeschlüsselt. P bleibt für alle drei Varianten positiv.
+- Keine neue Auswahl. Die Kontrollläufe hier sind TA-04 und TA-07
+  auf den Entwicklungsprofilen mit neuen Folgen. Für die
+  Originalvergleiche werden die gesonderten Reihen fortgeführt.

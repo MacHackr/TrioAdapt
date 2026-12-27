@@ -1,0 +1,67 @@
+{
+  "arms": [
+    [
+      "control",
+      -1
+    ],
+    [
+      "joint",
+      1
+    ],
+    [
+      "long",
+      1
+    ],
+    [
+      "zero",
+      1
+    ]
+  ],
+  "binary_sha256": "1c86b5af419c6266502c86a02e837329d00051acdadd46ffd0e108e77d8668b1",
+  "design_sha256": "a7a697726dadf2d987d6bfdec2bc3c9776c1154a40fdd8ad221b8b30a16751fc",
+  "group": "test",
+  "histories": 384,
+  "inputs": {
+    "PredictiveController.swift": "ffb10e2d6f9468509466f860b50b717e44ab72099bf8254db3cf013c7214157e",
+    "REGIME_FEEDBACK.md": "eec93a9b88bbd5727a83ebe6f2ee452bc7bc429c4fc2a8fef81b9201f66a00c9",
+    "RegimeController.swift": "c6ac498914cc74cfd3bbc7e8da22dc95f5dbfd29a034b86f2c4f54a96b3be92e",
+    "RegimeDevelopment.swift": "c9a5853641068656f4fba3bf3a5e4e9b4dc8ad0f2e1bd98113991cc9c5d40a97",
+    "RegimeFeedback.swift": "c3a564f04c03f18670ace0fb6b381c7d4bbabd3fd07786a6a64c89151ceb195f",
+    "RegimeLoop.swift": "4bb83431727e4d1aca3e6957112cb39877cbd7a0da92a7290f814bc1d2dfe127",
+    "RegimePosterior.swift": "07ff4f386a243aec6503d1d87647130df406de1672d8350d358915a0728e7a82",
+    "RegimeSelection.swift": "238303b3f653df12de16d2e51f2b4f8e100d340e98f8d2df07ba2b4f08ee56e9",
+    "RegimeWeights.swift": "cef43ef2cc60a3fb145b6f1a82ce5626caf02c5401240f39cb0dddbf10168b43",
+    "RegimeWindow.swift": "c4f85b61ca3f092534071b3d9444285bb48a6ad6618cda154ae61f44c325e6ad",
+    "calibration-parity.json": "0b62da8c59d56162dc9e0364a54130f08cb65fe609a8cfc98157e4a951088133",
+    "parameters.json": "a164a1fadb41f4eaad48c5845eb56b74778bd673f7e8f2fec9c40b6cfbc0a33f",
+    "regime_audit.py": "732bb82280b862ebcf77526f86ce8988d28ec60cb0dbcbf2b2b71d3f31bb8201",
+    "regime_feedback.py": "3d64349ec159a2e314467117fdce6518c2856b387edcbf8467611dbc2384fe88",
+    "regime_scan.py": "e3d629bfdf710462cceac58df3252d901d75ba71764b3f6a23f1bc647b25dc42"
+  },
+  "max_error": 3.885780586188048e-15,
+  "outputs": {
+    "test-audit.csv": "327f8ece96baf55ac21c7e41d02e705f67e260ff63583144a54d1cac749fb852",
+    "test-episodes.csv": "20443187339c8e8cfa6b8a037f839c684f71d3bfd90046895fe30769d8f30294",
+    "test.csv": "8c32ba580865acec8ba300dd3ee6f412cebdf710220b52d60af7e5ad36567f24"
+  },
+  "response": 1,
+  "selected": 31,
+  "steps": 14155776,
+  "trials": 6144,
+  "tz": "Europe/Berlin",
+  "verifiers": {
+    "audit.json": "1877ec2ddb950469c84ca4e0fc2151a625b2154be284b3cfc8f8eb265703dbb3",
+    "choice.json": "a3f8203cbc80981a1450d9e63da1d5dfd57d25f14600b24365446c1767685826",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "regime_check.py": "fc02367737c48f96b66da44588218762a85cc5cb8f606180f1fa7a9758109bf3",
+    "regime_episodes.py": "2223f73a21e6bdd057767ad77b81396b96b6ade71ec423d8d601cb55075743b9",
+    "regime_filter.py": "15207148e98c6bfad99c810121193b845b18372daed6c317753b68d9737ac05a",
+    "regime_freeze.py": "a905ce1043d8d81404b743b21ea78a13bad8afb0005b038144e66e9aa1930b6d",
+    "regime_portable.py": "ba9ba6850714baf5b8c06d14fce1dde6812448fbb1b20e8702baf434aaa7f800",
+    "regime_selection.py": "526cad3565cbd0bb263537e4897a252b1ee8766ebcbf6c2971e541d158d8fbf0",
+    "regime_tracking.py": "290c2b4ef095f053a52e28935d63a7fa2442117ab9637e7e90d26f6682a548f8",
+    "regime_verify.py": "e2182eb8f61a65c4b0603b68edd0b06ac7a2d79a2a595cff8514493a17f78f9a",
+    "search.json": "bc1b5352316d9330ac33ce5b99ce407a083f2050fead0168d67c124b9873563f",
+    "sensor_runner.py": "4508ca3b7066a0db5c7f6d5ecd851f0f7e7ff0fdc3d8a66535abbbcbde867f6b"
+  }
+}

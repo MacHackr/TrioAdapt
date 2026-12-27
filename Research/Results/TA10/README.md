@@ -322,6 +322,17 @@ Regel. Die oben beschriebenen Verfehlungen der Glukoseziele
 bleiben bestehen. Die getrennten Prüfgruppen verwenden die Auswahl
 unabhängig vom Ausgang der nachfolgenden Vergleiche.
 
+### Test mit 384 weiteren Störungsfolgen
+
+Im [Rückkopplungstest](Feedback/README.md) erfüllt keine
+der drei Varianten alle 48 Glukosebedingungen. Der ausgewählte
+Filter erkennt mehr Wechsel als die jeweiligen Vorgänger.
+Die mittlere Zielzeit sinkt in allen vier simglucose-Gruppen
+und steigt in allen vier Hovorka-Gruppen. Unter täglicher
+Prüfung folgen bei simglucose mehr und bei Hovorka weniger
+Eingriffe. Die 6.144 Verläufe stammen von sechs bereits
+verwendeten Entwicklungsprofilen mit neuen Störungsfolgen.
+
 ## TA‑10c · Übertragung auf die früheren Aufgaben
 
 Die [Auswertung der früheren Modellreihen](Reference/README.md)
