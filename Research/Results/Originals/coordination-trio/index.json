@@ -1,0 +1,19 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "301.tar.xz": "26e2c07a3e10616849664e7b3b1d5e4259903e6686724451a7058791adc343ed",
+    "302.tar.xz": "5ca560dab0510afad06cf7d075263fe97ce2c8b60e81ae50d0a78bfa839ec88e",
+    "303.tar.xz": "d0f9d37d719d304930db9474e72216fe421d6315964adb5c949152d58abf11a0",
+    "304.tar.xz": "ce065c8defa7639530289138d8f266fa9ffe4bd083cb8b4218dff278f98e78a4",
+    "305.tar.xz": "75eed60890c6de7dc706face0dd95bb225de9d41814b9cfa486bdce285f88e5f",
+    "306.tar.xz": "7e328ebdfe4d7c65bf67cd383ab8819064a931f139f7f304d54f1ff35142e135",
+    "307.tar.xz": "41b7313c5d58f2d68176ea1e2cce1f672bd9da809fc7c2026bf74aef95b1944a",
+    "308.tar.xz": "562d685a7659fef9073506443661c47bab277645dbbdb12a916471fd225ba305"
+  },
+  "profiles": 8,
+  "series": "coordination-trio",
+  "steps": 184320,
+  "table": "TA07/coordination-trio.csv",
+  "table_sha256": "09bbfe879e3e5edeacdc01fd580cee53b47f123f1f91fe1f6febdb284074eedf",
+  "traces": 80
+}

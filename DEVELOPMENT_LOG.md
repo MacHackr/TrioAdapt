@@ -5607,3 +5607,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:53 · 511 · Vollständige Originalexporte für validation-trio
 
 - 8 Profilarchive mit 80 separat neu ausgewerteten CSV-Verläufen und 184320 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
+
+## 2026-12-27 17:59 · 512 · Vollständige Originalexporte für coordination-trio
+
+- 8 Profilarchive mit 80 separat neu ausgewerteten CSV-Verläufen und 184320 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
