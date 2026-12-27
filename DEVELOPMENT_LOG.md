@@ -4976,3 +4976,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Prüfdatei übernimmt Trios asynchrone Eingangsverarbeitung bis auf den Empfänger der einzigen flüchtigen Stichprobe und extrahiert die tatsächliche Abstandsregel aus der mit SHA-256 geprüften Speicherdatei. Dienste, Glättung, Datenbank, Datentyp und Gerät sind örtliche Testkomponenten. Der Verarbeitungsweg bis zur virtuellen Bestätigung verwendet die ursprüngliche Zustandsmaschine.
 - Im isolierten Vorlauf mit eigener Kopie der aktuellen Zustandsmaschine bestanden 60 Stundenfolgen mit 780 Takten sowie Schreib-, Quellen- und Wiederanlauffehler. Die drei Quellprüfungen, insgesamt 20 Hilfstests und 1.027 Dokumentationsverweise bestanden. Der neue Aufruf hat den älteren Debug-Bau erwartungsgemäß verworfen. Gegenprobe direkt mit dem neu gebauten Paket nach dessen Fertigstellung.
 - Dies ist keine Prüfung des Apple-Betriebssystems, der Datenbank oder eines physischen Treibers. Die Kontrolle auf einem geeigneten Apple-Host bleibt offen.
+
+## 2026-12-27 13:05 · 387 · TA‑22 · Neue Reizfolgen im ersten Stoffwechselmodell
+
+- 160 Tripel, 737.280 nachgerechnete Entscheidungen, 1.459.380 bewertete Prognosen über beide Erweiterungen. Wiederholung der Auswertung ohne Rohcache bestanden. Manifest ebc3b5a647f4c915861d5e6cd7edb159bb2c806bd307570b954a2d2c832d7dff.
+- Im lernenden Arm 729.690 abgeschlossene Vorhersagen, annähernd die angestrebten Randhäufigkeiten, aber höherer Quantilverlust in allen 160 Fällen. 8/14 gegen die festen Grenzen, 12/14 gegen TA‑01. Keine eingesparte Profiländerung. Mehr Rettungen nach dem vorübergehenden Anstieg. Nur zwei bekannte Profile.
+- Die zweite neue Reizgruppe läuft mit denselben Parametern. Keine neue Originalgruppe für diese Reizfolgen.

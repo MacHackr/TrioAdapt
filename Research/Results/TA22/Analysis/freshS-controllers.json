@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "band_analysis.py": "08fd7a88d40f1d301fffe62f98ed23988395f674ef0987dbc7b74169836b0e46",
+    "band_runner.py": "069f4eb03497aea56be162047842b8d682b4c929065e45f95bf1b62759104bbf",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "measurements": "ebc3b5a647f4c915861d5e6cd7edb159bb2c806bd307570b954a2d2c832d7dff",
+    "pool_analysis.py": "c0bd00c030b3244aa76814e3400cf0dc3df65c90fd740b069c8430f24c77c598"
+  },
+  "outputs": {
+    "freshS-agreement.csv": "0b430d6632cd25b743a59aeb5bc8da6af64f12426263ab5f5b6a530bfffe1462",
+    "freshS-forecast.csv": "f8de81598761dfb49c11f16c432ba37ba16d07b307200a8536dbc74d500afc03",
+    "freshS-onlineBand-vs-adapt.csv": "e13530deb2a4e358a4e7f40b84dcdfbc722336198b87980b3961c9a8b7fd4dc6",
+    "freshS-onlineBand-vs-adapt.json": "b29e34733c0786c9330b61a1d2a4b07a7c0e1814b2cff905fd41745ba8e82935",
+    "freshS-onlineBand-vs-staticBand.csv": "307ba9ad94cb53ed85e787c293b356f0de309cc4f256473dc7aefcca0f7f6c0c",
+    "freshS-onlineBand-vs-staticBand.json": "98882261f16a73dd3e3b5db9f56db844b4033209116d8b88797670eadc1d580e",
+    "freshS-search.csv": "5cb8b4340114a251465f427cd9392922fd70134b7927081d36e73592f6b91932"
+  },
+  "plan": "freshS"
+}
