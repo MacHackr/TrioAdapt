@@ -5678,3 +5678,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die vorab ausgewählte Vergleichsfahrt TA04 202/9101 down-standard läuft im separat gebauten gemeinsamen Swift-Modul erneut durch. Alle 1.728 Messpunkte der sechs Auswertungstage liegen vor. Beide Prüfer stimmen für CGM und Modellklassen mit den ausgelieferten Daten überein. Das Original weist zwei Änderungen und fünf modellierte Rettungen aus.
 - Die serielle Wiederholung der betroffenen und benachbarten Gruppen im selben Debug-Programm besteht mit 35 Tests in sieben Gruppen. Der größere serielle Lauf ist noch offen. Keine Apple-Laufzeitprüfung.
+
+## 2026-12-27 18:39 · 526 · TA03 · Referenz bis einschließlich 105
+
+- Die durchgehende Teiltabelle umfasst 100 von 160 Fällen. Die Kontrollen für die gemeinsame Vorgeschichte bestehen erneut mit 40 vollständig identischen Einzelexporten. SHA-256 der Teiltabelle `e53d2ad721276c5e39c8ddbbf96d24bc646ed924d953831547f41d72ceb5637f`.
+- Beide App-Pakete für 105 aus dem Rohbestand erzeugt, danach alle zehn Pakete gegen die Tabelle geprüft. Keine Auswertung der unvollständigen Serie.
