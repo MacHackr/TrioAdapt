@@ -55,6 +55,7 @@ extension TrioAdapt.Replay {
         case .combined: return procedure == .regime ? "Kombination ohne Wechselfilter" : "Gewöhnliche Mahlzeitenregel"
         case .memory: return "Gedächtnis ohne Wechselfilter"
         case .commonRegime: return "Wechsel ohne Gedächtnis"
+        case .oppositeStart: return otherOffset.map { "Gleiches Verfahren · " + seedTitle($0) } ?? "Anderes Startprofil"
         case .zero: return "Ohne Startabweichung im Modell"
         case .long: return "Ohne kurzzeitige Zustände"
         case .constant: return "Konstante Stufe"

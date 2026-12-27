@@ -6,7 +6,7 @@ import Testing
     typealias TA = TrioAdapt
     typealias Replay = TA.Replay
 
-    @Test("The review study uses the daily reference in all four cohorts and isolates unrelated selectors")  func selection() throws {
+    @Test("The review study uses the daily reference in all four cohorts and isolates unrelated selectors") func selection() throws {
         var replay = Replay(policy: .spaced, method: .combined, dailyTrio: true)
         replay.procedureChoice = .notice
         #expect(replay.studyName == "TA‑09b")
@@ -16,7 +16,8 @@ import Testing
         #expect(replay.comparators == [.trio, .daily, .bound, .unlocked, .noticeOnly, .late, .spacedControl])
         let labels = replay.comparators.map { replay.title(for: $0) }
         #expect(Set(labels).count == labels.count)
-        for family in Replay.Family.allCases {
+        #expect(replay.families == [.primary, .transfer, .validation, .coordination])
+        for family in replay.families {
             replay.family = family
             #expect(replay.family == family && replay.seed == family.seeds.first)
             #expect(replay.referenceChoice.procedure == .first && replay.referenceChoice.policy == .standard)
@@ -41,7 +42,7 @@ import Testing
         #expect(replay.scenario == .up && replay.policy == .standard)
     }
 
-    @Test("All seven integrated schedules reproduce the audited timing and glucose results of 308 / 9201")  func history() async throws {
+    @Test("All seven integrated schedules reproduce the audited timing and glucose results of 308 / 9201") func history() async throws {
         var replay = Replay(scenario: .down)
         replay.procedureChoice = .notice
         replay.subject = 308
@@ -85,7 +86,7 @@ import Testing
         #expect(try separate.inspections(.standard).filter(\.locked).map(\.hour) == [96])
     }
 
-    @Test("A saved reference cannot inject invitations and the display checks every prefix anew")  func isolated() throws {
+    @Test("A saved reference cannot inject invitations and the display checks every prefix anew") func isolated() throws {
         let cgm = Array(repeating: 110, count: TA.Readout.count)
         let record: [String: Any] = [
             "cgm": cgm, "factors": Array(repeating: 1.0, count: TA.Readout.count), "preFactor": 1.0,

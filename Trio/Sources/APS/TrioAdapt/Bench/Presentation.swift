@@ -48,6 +48,7 @@ extension TrioAdapt.Replay {
         case transfer = "TA03"
         case validation = "TA04"
         case coordination = "TA07"
+        case offset = "TA11"
 
         var title: String {
             switch self {
@@ -55,6 +56,7 @@ extension TrioAdapt.Replay {
             case .transfer: return "Hovorka"
             case .validation: return "Hovorka II"
             case .coordination: return "Hovorka III"
+            case .offset: return "Startabweichung"
             }
         }
 
@@ -64,6 +66,7 @@ extension TrioAdapt.Replay {
             case .transfer: return "TA‑03"
             case .validation: return "TA‑04"
             case .coordination: return "TA‑07"
+            case .offset: return "TA‑11"
             }
         }
 
@@ -73,6 +76,7 @@ extension TrioAdapt.Replay {
             case .transfer: return 101 ... 108
             case .validation: return 201 ... 208
             case .coordination: return 301 ... 308
+            case .offset: return 401 ... 404
             }
         }
 
@@ -82,6 +86,7 @@ extension TrioAdapt.Replay {
             case .transfer: return TrioAdapt.TransferTrial.seeds
             case .validation: return [TrioAdapt.ForecastTrial.seed]
             case .coordination: return [TrioAdapt.MealTrial.seed]
+            case .offset: return [9301, 9302]
             }
         }
 
@@ -92,9 +97,10 @@ extension TrioAdapt.Replay {
         var revision: String {
             switch self {
             case .primary: return "40664087d1d816cb9a429cbafd20d9551df3af57"
-            case .transfer: return "d83535dabcc7ca1ba9946d0220156a3fa3bdbb06"
+            case .transfer: return "8972ad3096917365c084a48184013cb9dd38374e"
             case .validation: return "98ed190012c85233d633048f2e64aa2e45074fc4"
             case .coordination: return "8042d9fb17a4b80fc10c981b3ceecfb6018e652d"
+            case .offset: return "b1b3de15dc24db874079df4c22db8416c6995e63"
             }
         }
     }
@@ -119,6 +125,9 @@ extension TrioAdapt.Replay {
     }
 
     var startMinute: Int {
+        if let index = TrioAdapt.Hovorka.Parameters.offsetHoldout.firstIndex(where: { $0.number == subject }) {
+            return TrioAdapt.Hovorka.Parameters.offsetMinutes[index]
+        }
         if let index = TrioAdapt.Hovorka.Parameters.mealHoldout.firstIndex(where: { $0.number == subject }) {
             return TrioAdapt.Hovorka.Parameters.mealMinutes[index]
         }
@@ -129,6 +138,14 @@ extension TrioAdapt.Replay {
     }
 
     var startHour: Int { startMinute / 60 }
+
+    func seedTitle(_ value: UInt64) -> String {
+        if family == .offset {
+            if value == 9301 { return "Start −15 %" }
+            if value == 9302 { return "Start +15 %" }
+        }
+        return "Serie " + String(value)
+    }
 }
 
 extension TrioAdapt {

@@ -16,7 +16,8 @@ import Testing
         #endif
         return files.filter { url in
             let name = url.lastPathComponent
-            return url.pathExtension == "json" && ["TA01-", "TA03-", "TA04-", "TA05-", "TA07-"].contains { name.hasPrefix($0) }
+            return url.pathExtension == "json" && ["TA01-", "TA03-", "TA04-", "TA05-", "TA07-", "TA11-"]
+                .contains { name.hasPrefix($0) }
         }
         .sorted { $0.lastPathComponent < $1.lastPathComponent }
     }

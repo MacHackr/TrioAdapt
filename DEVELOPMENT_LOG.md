@@ -2769,3 +2769,23 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   stärkste Verzweigung außerhalb der Kontrollen auswählen,
   28 Aufgaben und 896 unabhängige Verläufe. Keine Auswahl
   anhand der Glukoseergebnisse, keine Änderung der Zielgrößen.
+
+## 2026-12-27 05:10 · 200 · TA‑11 · Zwei virtuelle Anfangsprofile im selben Diagramm
+
+- In beiden Wechselverfahren alle vier TA-11-Modelle mit
+  nominal −15 und +15 Prozent Anfangsabweichung integriert.
+  Ein zusätzlicher Vergleich berechnet denselben Regler mit
+  der jeweils anderen Anfangseinstellung. Der Wechsel der
+  Haupteinstellung vertauscht beide unabhängigen Kurven.
+  Geeignete Vergleiche bleiben beim Profilwechsel ausgewählt.
+- Reiter Beginn trennt die geschätzte Abweichung vom Startprofil
+  und den späteren Wechsel mit je eigener Bezugsgröße. Geometrische
+  Rücktransformation und Verteilungsgrenzen geprüft. Der neutrale
+  Eingang bleibt aus der App ausgeschlossen. Projektionsprüfung
+  für vier vollständige Profilblöcke und Referenzherkunft TA-03
+  und TA-11 angepasst.
+- 34 Swift-Tests und sieben Python-Tests bestanden. Identität,
+  943 Swift-Dateien, Befehlsgrenzen und Syntax der nativen
+  Ansichten geprüft. Neue Renderingprüfungen für drei Breiten
+  vorbereitet, Ausführung weiter nur auf einem Apple-Rechner.
+  Die zusätzliche Typprüfung ohne Paketbedingung läuft.

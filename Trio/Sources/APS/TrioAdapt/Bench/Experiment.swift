@@ -54,7 +54,13 @@ extension TrioAdapt.Replay {
     }
 
     var families: [Family] {
-        Family.allCases.filter { $0 != .coordination || procedure == .memory || procedure == .notice || procedure.infersChange }
+        Family.allCases.filter {
+            switch $0 {
+            case .coordination: return procedure == .memory || procedure == .notice || procedure.infersChange
+            case .offset: return procedure.infersChange
+            default: return true
+            }
+        }
     }
 
     var availableScenarios: [TrioAdapt.Scenario] {
@@ -73,11 +79,15 @@ extension TrioAdapt.Replay {
         }
     }
 
+    func continuing(_ previous: TrioAdapt.Arm, from old: Self) -> TrioAdapt.Arm {
+        old.procedure == procedure && comparators.contains(previous) ? previous : preferredComparator
+    }
+
     var studyName: String {
         switch procedure {
         case .memory: return family == .coordination ? "TA‑07" : "TA‑07 · Übertragung"
         case .regime,
-             .regimeMemory: return "TA‑10c"
+             .regimeMemory: return family == .offset ? family.code : "TA‑10c"
         case .gaps: return "TA‑08"
         case .notice: return "TA‑09b"
         default: return isStress ? "TA‑01 · Belastung" : policy == .spaced ? "TA‑05" : family.code

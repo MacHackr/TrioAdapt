@@ -203,7 +203,7 @@ weder die vollständige Gleichheit aller internen Zustände noch die
 Gleichheit von Linux und Apple in anderen Fällen. Die Daten bleiben
 in der Anzeige und sind keine Eingabe des Reglers.
 
-## Zwei Modellfamilien und vier Profilgruppen im selben Tab
+## Zwei Modellfamilien und fünf Profilgruppen im selben Tab
 
 Die Modellauswahl beschränkt die Aufrufe auf die zur Gruppe passenden
 Profile, Startwerte und Szenarien. **simglucose** unterstützt die
@@ -212,7 +212,9 @@ haben feste Einstellungen. **Hovorka** verwendet die fünf Situationen aus
 TA‑03, die Profile 101–108 und die Startwerte 8101 und 8102. **Hovorka II**
 bezeichnet die acht zusätzlichen Profile 201–208 mit Startwert 9101 in
 derselben Modellfamilie. **Hovorka III** mit Profilen 301–308 und
-Startwert 9201 ist für das Mahlzeitengedächtnis von TA‑07 vorgesehen.
+Startwert 9201 enthält die Testgruppe zum Mahlzeitengedächtnis.
+**Startabweichung** enthält vier neue Hovorka-Profile 401–404
+mit je zwei Anfangseinstellungen unter derselben äußeren Reizfolge.
 Die Tagesachse folgt der simulierten Uhr. Jeder
 der sechs Tage beginnt zur gleichen modellierten Uhrzeit wie der Wechsel
 am ersten Tag. Die neuen Fälle starten zu Minutenzeiten, etwa 22:40 Uhr
@@ -433,3 +435,39 @@ Der Code prüft die Stundengrenzen gegen den berechneten Faktor und
 die bearbeiteten Prüftermine. Es gibt keine Übernahme aus den
 Gerätemenüs, aus dem Archiv der Trio-Referenz oder aus einem
 vorangegangenen Durchlauf.
+
+### Den Startfehler vom späteren Wechsel trennen
+
+1. **Bedarfswechsel** wählen, dann unter **Modell** die Gruppe
+   **Startabweichung**. Ein virtuelles Profil und ein Szenario wählen.
+   Die beiden Startbedingungen sind nominal 15 Prozent zu niedrig
+   oder zu hoch. Durch das Pumpenraster kann die tatsächliche
+   Abweichung im Modell leicht anders ausfallen.
+2. Unter **Vergleich** das gleiche Verfahren mit dem jeweils
+   anderen Startprofil wählen. Die App startet dafür eine zweite
+   unabhängige Welt. Die Modellparameter, der physiologische
+   Ausgangszustand, Messfehler und Mahlzeiten sind paarweise
+   gleich. Ein Umschalten des Starts tauscht die beiden Kurven.
+   Bei einem Wechsel des virtuellen Profils bleibt ein weiterhin
+   zulässiger Vergleich ausgewählt.
+3. Im Diagramm den Zeitpunkt verschieben. Neben Richtung und
+   Dauer erklärt der Reiter **Beginn** die Aufteilung in
+   Startabweichung und späteren Wechsel. Für die Startabweichung
+   wird der geschätzte anfängliche Bedarf auf das angegebene
+   Startprofil bezogen. Der spätere Wechsel bezieht sich auf den
+   geschätzten Bedarf zu Beginn. Die Anzeige verwendet für jeden
+   Anteil `expm1` des jeweiligen mittleren Logarithmus.
+   Die beiden Zahlen dürfen daher nicht addiert werden.
+
+Ein rein rechnerisches Beispiel zur Bezugsgröße. Entspricht ein
+virtuelles Startprofil 85 Teilen eines Bedarfs von 100 Teilen,
+liegt der Bedarf 15/85 oder rund 17,65 Prozent über dem Profil.
+Eine echte Schätzung kann davon abweichen. Der Regler kennt
+weder den wahren Ausgangswert noch die ausgewählte Fehlerstufe.
+
+Für [TA‑11](Study/OFFSET.md) ist die Gegenprobe ohne modellierte
+Startabweichung auch in der unabhängigen Auswertung enthalten.
+Die zusätzliche Variante ohne kurze Zustände bleibt eine lokale
+Gegenprobe. Der neutrale Zusatzeingang 9300 ist der technischen
+Studie vorbehalten. Die App liest für TA‑11 nur vollständige
+Trio-Referenzpakete mit zehn Fällen aus den Gruppen 9301 und 9302.

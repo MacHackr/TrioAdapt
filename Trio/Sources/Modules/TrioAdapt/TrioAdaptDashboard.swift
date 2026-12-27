@@ -53,8 +53,8 @@ struct TrioAdaptDashboard: View {
         .toolbar(.hidden, for: .navigationBar)
         .onAppear { resumeComparison() }
         .onDisappear { model.stop() }
-        .onChange(of: selection) { _, choice in
-            comparator = choice.preferredComparator
+        .onChange(of: selection) { old, choice in
+            comparator = choice.continuing(comparator, from: old)
             model.prepare(choice)
         }
         .onChange(of: page) { _, next in

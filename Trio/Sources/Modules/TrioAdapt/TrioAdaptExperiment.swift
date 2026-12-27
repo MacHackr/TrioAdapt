@@ -156,18 +156,18 @@ struct AdaptExperimentSetup: View {
     }
 
     @ViewBuilder private var seedPicker: some View {
-        let name = "Serie " + String(selection.seed)
+        let name = selection.seedTitle(selection.seed)
         if selection.availableSeeds.count == 1 {
             Text(name).font(.subheadline).foregroundStyle(.secondary)
         } else {
             Menu {
-                Picker("Startwert", selection: $selection.seed) {
+                Picker(selection.family == .offset ? "Startabweichung" : "Messreihe", selection: $selection.seed) {
                     ForEach(selection.availableSeeds, id: \.self) { number in
-                        Text(String(number)).tag(number)
+                        Text(selection.seedTitle(number)).tag(number)
                     }
                 }
             } label: {
-                Label(name, systemImage: "shuffle")
+                Label(name, systemImage: selection.family == .offset ? "slider.horizontal.3" : "shuffle")
             }
             .frame(minHeight: 44)
             .accessibilityIdentifier("trioadapt.seed")
@@ -187,6 +187,9 @@ struct AdaptExperimentSetup: View {
             return "Acht weitere künstliche Hovorka-Profile. Tagesbeginn um " + time + " Uhr."
         case .coordination:
             return "Acht nach der Verfahrenswahl erzeugte Modellprofile. Tagesbeginn um " + time + " Uhr."
+        case .offset:
+            return "Vier Modelle mit je zwei Startprofilen vor Rundung. Mahlzeiten und Messfehler bleiben je Modell gleich. Tagesbeginn um " +
+                time + " Uhr."
         }
     }
 

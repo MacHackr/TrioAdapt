@@ -14,6 +14,7 @@ extension TrioAdapt {
         case combined
         case memory
         case commonRegime
+        case oppositeStart
         case zero
         case long
         case constant
@@ -57,8 +58,11 @@ extension TrioAdapt {
         }
 
         var predictiveArms: [Arm] {
-            if procedure == .regime { return [.adapt, .combined, .zero, .long] }
-            if procedure == .regimeMemory { return [.adapt, .memory, .commonRegime, .zero, .long] }
+            if procedure.infersChange {
+                var options: [Arm] = procedure == .regime ? [.adapt, .combined] : [.adapt, .memory, .commonRegime]
+                if family == .offset { options.append(.oppositeStart) }
+                return options + [.zero, .long]
+            }
             if procedure == .memory { return [.adapt, .combined, .constant, .current] }
             if procedure == .gaps { return [.adapt, .restart, .whole, .join] }
             if procedure == .notice { return [.adapt, .daily, .bound, .unlocked, .noticeOnly, .late, .spacedControl] }
@@ -80,6 +84,11 @@ extension TrioAdapt {
         enum Failure: Error { case invalidSubject, incomplete, invalidSample }
 
         func run(_ arm: Arm, progress: ((Int) -> Void)? = nil) throws -> Readout {
+            // The archive uses a .first reference choice for every ungapped method.
+            if family == .offset, !(procedure.infersChange || (procedure == .first && arm == .trio)) {
+                throw Failure.invalidSample
+            }
+            if family == .offset, !availableSeeds.contains(seed) { throw Failure.invalidSample }
             if procedure == .gaps || procedure == .memory || procedure == .notice || procedure.infersChange {
                 guard families.contains(family), family.subjects.contains(subject),
                       availableSeeds.contains(seed), availableScenarios.contains(scenario),
@@ -88,6 +97,12 @@ extension TrioAdapt {
             }
             if procedure == .notice, noticeController != .combined, noticeController != .memory {
                 throw Failure.invalidSample
+            }
+            if arm == .oppositeStart {
+                guard procedure.infersChange, let paired = otherOffset else { throw Failure.invalidSample }
+                var copy = self
+                copy.seed = paired
+                return try copy.run(.adapt, progress: progress)
             }
             if arm == .daily, procedure != .notice {
                 guard policy == .spaced else { throw Failure.invalidSample }
@@ -144,6 +159,10 @@ extension TrioAdapt {
             }
 
             let trace: [Trial.Sample] = try TrioAdapt.$replaying.withValue(true) {
+                if family == .offset {
+                    let trial = try OffsetTrial(number: subject, seed: seed, scenario: scenario, policy: policy)
+                    return try simulate(trial.world())
+                }
                 if family == .coordination {
                     let trial = try MealTrial(number: subject, seed: seed, scenario: scenario, policy: policy)
                     return try simulate(trial.world())

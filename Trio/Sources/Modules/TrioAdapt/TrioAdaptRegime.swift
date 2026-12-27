@@ -4,7 +4,8 @@ import SwiftUI
 struct AdaptRegimeDetail: View {
     let point: TrioAdapt.RegimeHistory.Point
     let day: TrioAdapt.DisplayDay
-    @State private var duration = false
+    private enum Lens: Hashable { case direction, duration, origin }
+    @State private var lens = Lens.direction
     @Environment(\.dynamicTypeSize) private var textSize
 
     private var clock: String {
@@ -36,22 +37,32 @@ struct AdaptRegimeDetail: View {
                 .font(.footnote).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             selector
-            if duration {
-                share("Kurze Änderung", weights.brief, color: AdaptPalette.reference)
-                share("Anhaltende Änderung", weights.sustained, color: AdaptPalette.adaptive)
+            if lens == .origin {
+                discrepancy("Bedarf zu Beginn gegenüber dem Startprofil", point.startDifference)
+                discrepancy("Späterer Wechsel gegenüber dem Beginn", point.laterDifference)
+                Text(
+                    "Beides sind Schätzungen im Modell. Die vermutete Abweichung zu Beginn hilft, spätere Wechsel zu erklären. Sie verändert den virtuellen Faktor nicht direkt."
+                )
+                .font(.footnote).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             } else {
-                share("Gesunkener Bedarf", weights.down, color: AdaptPalette.reference)
-                share("Gestiegener Bedarf", weights.up, color: AdaptPalette.adaptive)
+                if lens == .duration {
+                    share("Kurze Änderung", weights.brief, color: AdaptPalette.reference)
+                    share("Anhaltende Änderung", weights.sustained, color: AdaptPalette.adaptive)
+                } else {
+                    share("Gesunkener Bedarf", weights.down, color: AdaptPalette.reference)
+                    share("Gestiegener Bedarf", weights.up, color: AdaptPalette.adaptive)
+                }
+                share("Keine Änderung", weights.neutral, color: .secondary)
+                Text(
+                    lens == .duration
+                        ?
+                        "Die Dauer folgt aus dem bisherigen Verlauf und den zeitlichen Modellannahmen. Das tatsächliche Ende kennt der Filter nicht."
+                        : "Die Anteile sind Gewichte möglicher Erklärungen im Modell. Auch ein großer Anteil kann falsch liegen."
+                )
+                .font(.footnote).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
             }
-            share("Keine Änderung", weights.neutral, color: .secondary)
-            Text(
-                duration
-                    ?
-                    "Die Dauer folgt aus dem bisherigen Verlauf und den zeitlichen Modellannahmen. Das tatsächliche Ende kennt der Filter nicht."
-                    : "Die Anteile sind Gewichte möglicher Erklärungen im Modell. Auch ein großer Anteil kann falsch liegen."
-            )
-            .font(.footnote).foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -64,10 +75,25 @@ struct AdaptRegimeDetail: View {
     }
 
     private var picker: some View {
-        Picker("Modellanteile", selection: $duration) {
-            Text("Richtung").tag(false)
-            Text("Dauer").tag(true)
+        Picker("Modellschätzung", selection: $lens) {
+            Text("Richtung").tag(Lens.direction)
+            Text("Dauer").tag(Lens.duration)
+            Text("Beginn").tag(Lens.origin)
         }
+        .accessibilityIdentifier("trioadapt.regime.lens")
+    }
+
+    private func discrepancy(_ label: String, _ amount: Double) -> some View {
+        let value = abs(amount) < 0.0005 ? 0.0 : amount
+        let percent = (value > 0 ? "+" : "") + value.formatted(.percent.precision(.fractionLength(1)))
+        return VStack(alignment: .leading, spacing: 4) {
+            Text(label).font(.footnote)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(percent).font(.headline).monospacedDigit()
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(label)
+        .accessibilityValue(percent)
     }
 
     private func share(_ label: String, _ amount: Double, color: Color) -> some View {

@@ -18,6 +18,11 @@ extension TrioAdapt {
             let phase: Phase
             let factor: Double
 
+            /// Convert a mean log ratio to its geometric, relative difference for display.
+            /// Both quantities describe the original virtual world, not a change to its controls.
+            var startDifference: Double { expm1(estimate.bias) }
+            var laterDifference: Double { expm1(estimate.change) }
+
             var valid: Bool {
                 let x = estimate
                 let weights = [x.down, x.neutral, x.up, x.brief, x.sustained]
@@ -25,7 +30,8 @@ extension TrioAdapt {
                 return weights.allSatisfy { $0.isFinite && $0 >= 0 && $0 <= 1 + tolerance }
                     && abs(x.down + x.neutral + x.up - 1) < tolerance
                     && abs(x.neutral + x.brief + x.sustained - 1) < tolerance
-                    && x.bias.isFinite && x.change.isFinite && x.spread.isFinite && x.spread >= 0
+                    && abs(x.bias) <= 0.18 + tolerance && abs(x.change) <= 0.36 + tolerance
+                    && x.spread.isFinite && x.spread >= 0 && x.spread <= 0.54 + tolerance
                     && (0 ... TrioAdapt.hour).contains(observations)
                     && (phase != .updated || observations >= 8)
                     && (0.65 ... 1.45).contains(factor)

@@ -19,23 +19,30 @@ FAMILIES = {
     "validation": ("TA04", FORECAST_RELEASE, BUILD / "validation"),
     "cadence": ("TA05", FORECAST_RELEASE, BUILD / "cadence"),
     "coordination": ("TA07", "8042d9fb17a4b80fc10c981b3ceecfb6018e652d", BUILD / "coordination-reference"),
+    "offset": ("TA11", "b1b3de15dc24db874079df4c22db8416c6995e63", BUILD / "offset-reference"),
     "primary": ("TA01", "40664087d1d816cb9a429cbafd20d9551df3af57", BUILD / "confirm"),
     "stress": ("TA01", "40664087d1d816cb9a429cbafd20d9551df3af57", BUILD / "confirm"),
-    "transfer": ("TA03", "d83535dabcc7ca1ba9946d0220156a3fa3bdbb06", BUILD / "transfer"),
+    "transfer": ("TA03", "8972ad3096917365c084a48184013cb9dd38374e", BUILD / "transfer-reference"),
 }
 
 
 def indexes(plan):
     folder = STUDY / FAMILIES[plan][0]
-    predict = MEAL_ARMS if plan == "coordination" else ("adapt", "ablation")
-    adapt = load(folder / f"{plan}-{'-'.join(predict)}.csv", cases(plan, predict))
+    if plan == "offset":
+        from offset_runner import ARMS, expected
+        predict = ARMS
+        adapt = load(folder / "predictors.csv", expected())
+    else:
+        predict = MEAL_ARMS if plan == "coordination" else ("adapt", "ablation")
+        adapt = load(folder / f"{plan}-{'-'.join(predict)}.csv", cases(plan, predict))
     final = folder / f"{plan}-trio.csv"
     partial = final.with_suffix(".partial.csv")
     wanted = cases(plan, ["trio"])
     complete = final.exists()
     if not complete:
         line_count = len(partial.read_text().splitlines()) - 1
-        if not 0 < line_count <= len(wanted) or line_count % (len(wanted) // 8):
+        size = len(wanted) // len({item.subject for item in wanted})
+        if not 0 < line_count <= len(wanted) or line_count % size:
             raise ValueError("Partial export is not aligned with the complete profile blocks")
         wanted = wanted[:line_count]
     trio = load(final if complete else partial, wanted)

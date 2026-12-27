@@ -163,6 +163,37 @@ import UIKit
         #expect(rendered.size.height > 600)
     }
 
+    @Test("The paired offset and local explanation render together", arguments: [320, 393, 430])  func offset(width: Int) throws {
+        var choice = TrioAdapt.Replay(scenario: .pulseDown, policy: .standard)
+        choice.procedureChoice = width == 320 ? .regimeMemory : .regime
+        choice.family = .offset
+        choice.seed = width == 393 ? 9301 : 9302
+        let current = try choice.run(.adapt)
+        let control = try choice.run(.zero)
+        let note = try #require(choice.regimeNote(for: .zero))
+        let day = TrioAdapt.DisplayDay(1, startMinute: choice.startMinute)
+        let point = try #require(current.history?.point(at: day.start))
+        #expect(point.valid)
+        #expect(day.clockLabel(at: 0) == "01:35")
+        #expect(control.history?.point(at: day.start)?.estimate.bias == 0)
+        let view = VStack(alignment: .leading, spacing: 16) {
+            AdaptExperimentSetup(selection: .constant(choice))
+            AdaptCard {
+                Text(note).font(.footnote)
+                AdaptRegimeDetail(point: point, day: day)
+            }
+        }
+        .environment(\.dynamicTypeSize, width == 320 ? .accessibility2 : .large)
+        .environment(\.colorScheme, width == 393 ? .light : .dark)
+        .padding(.horizontal, 16)
+        .frame(width: CGFloat(width))
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        let image = try #require(renderer.uiImage)
+        #expect(image.size.width == CGFloat(width))
+        #expect(image.size.height > 600)
+    }
+
     @Test("Hourly model explanation follows a shifted clock at large text sizes", arguments: [
         320,
         393,
