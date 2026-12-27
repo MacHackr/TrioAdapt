@@ -137,3 +137,31 @@ Abgabe aus. Siehe [TA‑17](../TA17/README.md).
 [Einzelfälle](validation-trio-signals.csv) ·
 [Gruppen](validation-trio-groups.csv) ·
 [Beiträge](validation-trio-contrasts.csv)
+
+## Bei 401–404 verschwindet der Unterschied am Ende im gemeinsam erreichbaren Bereich
+
+Bei festem Profil liegen die Ausgangsfaktoren des ursprünglichen
+Trio in zwei der acht Anstiegsfälle bereits bei 1,17 bzw. 1,11.
+Mit der hier verwendeten Obergrenze von 1,20 können weder 403/9301
+noch 404/9301 relativ zum eigenen Vortag den halben Anstieg
+abbilden. Beim Rückgang liegt 401/9302 bereits an der Untergrenze
+von 0,70. Der Regler kann in all diesen Fällen weiterhin auf
+andere Weise reagieren.
+
+| Ereignis | Beide können die Schwelle erreichen | Bis Stunde 24 | Bis Stunde 144 |
+|---|---:|---:|---:|
+| Anstieg | 6 / 8 | 3 / 1 | 5 / 5 |
+| Rückgang | 7 / 8 | 4 / 3 | 7 / 7 |
+
+In den letzten beiden Spalten stehen die Treffer des
+Wechselfilters / Trio innerhalb der gemeinsamen Teilmenge.
+Am Ende liefert der Vergleich über alle acht Fälle jeweils
+einen Treffer mehr für den Filter. Innerhalb der gemeinsamen
+Teilmenge erreicht er am Ende in beiden Richtungen dieselbe
+Zahl. Beim Anstieg trifft er einen Fall, den Trio auch ohne
+die rechnerische Grenze verfehlt, und verfehlt einen, den
+Trio trifft. Die Auswahl der Teilmenge hängt vom jeweiligen
+Verlauf vor der Störung ab.
+
+[Einzelbelege](offset-trio-signals.csv) ·
+[Vergleich](offset-trio-contrasts.csv) · [Gruppen](offset-trio-groups.csv)
