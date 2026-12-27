@@ -5743,3 +5743,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Zusätzliche Rückkopplungsfolge des Originals für 009/4104, eintägiger Mehrbedarf und Schwellen `11_2_72_1`. Der neu gestartete vollständige Weltlauf enthält zwei Profiländerungen.
 - Export komprimiert geprüft und gegen Überschreiben bereits gesicherter Fahrten geschützt. Weitere fehlende Regelverläufe bleiben in Arbeit.
+
+## 2026-12-27 19:05 · 539 · TA26 · Vollständige Rückkopplungen und Vergleichsdaten
+
+- Die Hauptgruppe stellt für acht Profile, vier Startwerte und acht Regler einschließlich Trio jeweils 45 ganze Differenzen bereit. Die 315 Kennzahlen der sieben einheitlichen Zuordnungen bestätigen sämtliche vorliegenden Tabellen. Alle 98 Hauptbedingungen zusätzlich gegen die gleichnamigen Prüfungen validiert.
+- Vier Tests bestehen, darunter veränderte Einzelwerte in Sensor, Modell, Folgetag und Änderungen sowie unvollständige und doppelte Fälle. Keine Teilserie des zweiten Modells in die Analyse aufgenommen.
