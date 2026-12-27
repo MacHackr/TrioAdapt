@@ -124,3 +124,23 @@ in die Entscheidung ein. Positionsnummer und ausreichende
 Stützung kennzeichnen die Auswahl. Daten und erzeugten Quelltext
 gemeinsam sichern, **vor** dem Erstellen der Testversion und
 dem Öffnen der reservierten Messung.
+
+## Gegenrechnung vor der Öffnung des Tests
+
+```sh
+python3 Research/Study/deferral_verify.py --write
+python3 Research/Study/deferral_verify.py
+```
+
+Der zweite Rechenweg liest die beiden vollständigen Eingabetabellen
+paarweise erneut. Er leitet die Zielgrößen aus den tatsächlichen
+Prüfvermerken und den Zählern ab. Die Prüfung nutzt ein rechteckiges
+Ausgleichsproblem mit 14 zusätzlichen Zeilen der Höhe 200 zur
+Darstellung der Ridge-Strafe von 40.000. Die zulässige numerische
+Abweichung gegenüber der exakten Lösung beträgt 10⁻¹⁰ je Gewicht.
+Die Entscheidung fällt weiterhin anhand der gerundeten exakten
+Lösung. Die Schwellen werden durch Partition der Trainingswerte
+erneut ermittelt. Beide Nenner der CGM-Zeiten (1.728 und 1.440)
+werden auf das kleinste gemeinsame Vielfache 8.640 abgebildet.
+Die Zähler für alle acht Optionen, die exakten fünf Zielgrößen,
+Stützung und ausgewählte Schwelle müssen übereinstimmen.

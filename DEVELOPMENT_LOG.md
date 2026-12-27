@@ -3302,3 +3302,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Programmproben und der ganzzahligen Swift-Ausgabe. Weder
   Gewicht noch Schwelle sind bisher gewählt. Die laufende
   Datenerzeugung bleibt vom Auswahlprogramm unabhängig.
+
+## 2026-12-27 06:44 · 237 · TA-14 Getrennter mathematischer Prüfweg vor Auswahl
+
+- Unabhängige Rekonstruktion der Zielgrößen und ein zweiter
+  Gewichtsvergleich über ein rechteckiges Ausgleichsproblem.
+  Alternative Aggregation über 8.640 gemeinsame Zeiteinheiten
+  bei vollständiger oder lückenhafter Messreihe.
+- Drei Tests bestanden, einschließlich unterschiedlich großer
+  Domänen und strikter Beschränkung auf die zwei Entwicklungsserien.
+  Die eigentliche Gegenrechnung erfolgt erst nach deren Abschluss.
+  Datengruppen für die reservierte Untersuchung bleiben ungeöffnet.
