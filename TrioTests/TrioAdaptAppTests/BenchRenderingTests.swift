@@ -90,6 +90,29 @@ import UIKit
         }
     }
 
+    @Test("Segmented timing stays readable with two different ticks on a narrow device") func timingLegs() throws {
+        let start = Date(timeIntervalSince1970: 1_767_220_000)
+        var history = TrioAdapt.BenchTiming()
+        for (i, delay) in [58.0, 0.001].enumerated() {
+            let at = start.addingTimeInterval(Double(i * 300))
+            let stamp = TrioAdapt.BenchTiming.Intervals(
+                measured: at, admitted: at, claimed: at, confirmed: at,
+                advanced: at.addingTimeInterval(delay), maximumAge: 120, responseTimeout: 60
+            )
+            history.record(try #require(stamp))
+        }
+        let view = AdaptCard {
+            AdaptTimingDetail(history: history, expanded: true)
+        }
+        .environment(\.dynamicTypeSize, .accessibility2)
+        .padding(.horizontal, 16)
+        .frame(width: 320)
+        let renderer = ImageRenderer(content: view)
+        renderer.scale = 1
+        let image = try #require(renderer.uiImage)
+        #expect(image.size.width == 320 && image.size.height > 420)
+    }
+
     @Test("Local device examples render at large text sizes without device managers") func signalExamples() throws {
         for result in TrioAdapt.BenchDiagnostic.run() {
             let view = AdaptCard {

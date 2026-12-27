@@ -180,6 +180,7 @@ struct AdaptDeviceView: View {
             if let latency = state.latency {
                 LabeledContent("Letzte Latenz", value: latency.formatted(.number.precision(.fractionLength(2))) + " s")
             }
+            AdaptTimingDetail(history: state.timing)
             if let date = state.lastTick {
                 LabeledContent("Letzter Takt", value: date.formatted(date: .omitted, time: .standard))
             }

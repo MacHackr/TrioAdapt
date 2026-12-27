@@ -41,7 +41,8 @@ extension TrioAdapt {
             fileprivate(set) var ignored = 0
             fileprivate(set) var confirmation: Confirmation?
             fileprivate(set) var syncOffset: TimeInterval?
-            fileprivate(set) var latency: TimeInterval?
+            fileprivate(set) var timing = BenchTiming()
+            var latency: TimeInterval? { timing.latest?.intervals.elapsed }
             fileprivate(set) var lastTick: Date?
 
             var active: Bool { phase != .off && phase != .stopped }
@@ -62,6 +63,8 @@ extension TrioAdapt {
             let time: Date
             let value: Int
             let received: Date
+            var claimed: Date?
+            var confirmed: Date?
         }
 
         private static let profile = BenchProfile(VirtualAdult.all[0])
@@ -191,6 +194,7 @@ extension TrioAdapt {
             expire(at: now)
             guard let probe = invitation else { return nil }
             pending = probe
+            frame?.claimed = now
             return probe
         }
 
@@ -231,6 +235,7 @@ extension TrioAdapt {
             }
             guard status.confirmation == .current, let synchronized else { return stop(.pump) }
             status.pump = endpoint
+            self.frame?.confirmed = now
             lastSync = synchronized
             pending = nil
             status.phase = .awaitingLoop
@@ -243,6 +248,11 @@ extension TrioAdapt {
             expire(at: now)
             guard status.phase == .awaitingLoop, let frame, let anchor else { return }
             guard now.timeIntervalSince(frame.time) <= Self.maxAge else { return stop(.expired) }
+            guard let claimed = frame.claimed, let confirmed = frame.confirmed,
+                  let timing = BenchTiming.Intervals(
+                      measured: frame.time, admitted: frame.received, claimed: claimed, confirmed: confirmed, advanced: now,
+                      maximumAge: Self.maxAge, responseTimeout: Self.syncTimeout
+                  ) else { return stop(.clock) }
             let logicalTime = anchor.addingTimeInterval(Self.interval * Double(status.ticks))
             let input = Observation(
                 time: logicalTime, sensor: frame.value, announcedGrams: 0, rescueGrams: 0,
@@ -253,7 +263,7 @@ extension TrioAdapt {
                 _ = try endpoint.accept(result, profile: Self.profile, meal: 0)
                 status.ticks += 1
                 if result.state == .waiting { status.waiting += 1 }
-                status.latency = now.timeIntervalSince(frame.received)
+                status.timing.record(timing)
                 status.lastTick = now
                 status.phase = .running
                 self.frame = nil

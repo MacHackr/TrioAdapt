@@ -70,6 +70,9 @@ struct AdaptSignalTrace: View {
             if !result.passed {
                 Label("Abweichung im Selbsttest", systemImage: "exclamationmark.triangle").font(.headline)
             }
+            if let end = result.steps.last {
+                AdaptTimingDetail(history: end.status.timing)
+            }
             ForEach(result.steps.indices, id: \.self) { i in
                 row(result.steps[i])
             }

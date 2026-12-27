@@ -4036,3 +4036,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Klassedaten und eine manipulierte frühere Maske bestanden.
 - Nun die vollständigen internen Reihen erzeugen und
   ausschließlich aus den gespeicherten Klassen wiederholen.
+
+## 2026-12-27 09:15 · 290 · iPhone – Dauer und Restzeit jedes Prüfschritts
+
+- Der integrierte Geräteprüfstand unterscheidet Messalter,
+  Wartezeit bis zur Abfrage, Treiberantwort und Wartezeit bis
+  zum APS-Eingang. Die Übersicht behält nur den letzten und
+  den knappsten vollständigen Takt. Abbruch erhält die Diagnose,
+  bewusstes Beenden löscht sie. Keine Weitergabe an die Pumpe.
+- Alle 7.381 ganzzahligen Kombinationen aus Alter und Latenz
+  im Prüfraster sowie Bruchteile, Rücksprünge und Ablauf geprüft.
+  32 portable Tests in sechs Gruppen und 12 Isolationsprüfungen
+  bestanden. 168 gemeinsame Dateien und 56 Testdateien auch
+  ohne das Swift-Paketflag typgeprüft.
+- Apple-spezifische Darstellung mit 320 Punkten Breite als
+  Test ergänzt und geparst. Keine Ausführung im iOS-Simulator
+  oder auf einem iPhone möglich. Für den Geräteversuch weiter
+  strikt die Bedingungen in Research/BENCH.md beachten.

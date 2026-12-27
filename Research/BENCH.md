@@ -90,6 +90,43 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   Erneuter Start ist eine bewusste Aktion. Ein fehlender Takt wird nie
   im Nachhinein mit angenommenen Abgaben ergänzt.
 
+### Zeitanteile des letzten und des knappsten Takts
+
+**Zeiten pro Abschnitt** zeigt die letzte erfolgreiche Verarbeitung
+und, falls abweichend, die mit der kleinsten verbleibenden Zeit.
+Für jede davon erscheinen die Taktnummer und folgende Dauern.
+
+| Intervall | Bedeutung |
+|---|---|
+| Messalter bei Annahme | Zeitpunkt der Messung bis zur Annahme nach Speicherung in der App |
+| Bis zur Geräteabfrage | Annahme bis zur einmaligen Beanspruchung des Belegs auf der Gerätewarteschlange |
+| Abruf mit Statusprüfung | Beanspruchung bis zur geprüften Bestätigung, einschließlich der Freigaben, der Kommunikation des Treibers und der Rückkehr zur App-Warteschlange |
+| Bestätigung bis APS | Bestätigung bis zur Verarbeitung am APS-Eingang |
+| Annahme bis APS | Summe der drei vorigen Intervalle, ohne das anfängliche Messalter |
+| Verbleibende Zeit | Minimum aus den verbleibenden 120 Sekunden seit Messung und 60 Sekunden seit Annahme |
+
+Der APS-Eingang markiert den Endzeitpunkt der Messung. Die Zeit
+für die anschließende virtuelle Rechnung ist darin nicht enthalten.
+Der Abruf ist keine isolierte Messung der Funklatenz. Die App
+verwendet die vom Gerät angegebene Messzeit und ihre lokale Uhr,
+deren Verlauf zusätzlich mit `ContinuousClock` verglichen wird.
+
+Bei exakt gleicher Reserve bleibt der erste knappste Takt erhalten.
+Eine Reserve von null ist an der eingeschlossenen Grenze zulässig.
+Ein verspäteter oder anderweitig verworfener Versuch wird **nie**
+als erfolgreiche Messung mit Reserve null gezählt. Ein Abbruch
+lässt die beiden letzten Zusammenfassungen zur Fehlersuche stehen.
+Ein explizites Leeren oder ein neuer Start entfernt sie. Die
+zusätzlichen Zusammenfassungen enthalten weder absolute
+Zeitstempel noch Messwerte, Mengen, Seriennummern oder Kennungen.
+Sie verlassen den Arbeitsspeicher der App nicht.
+
+Die lokale Signalfolge **Wechselnde Verzögerungen** enthält als
+letzten Schritt eine Messung mit 115 Sekunden Anfangsalter
+und fünf Sekunden bis zum APS-Takt. Die Übersicht zeigt dort
+die 120-Sekunden-Grenze ohne verbleibende Zeit. Dazu ist keine
+Geräteverbindung erforderlich.
+
 ### Zeitgrenzen nachvollziehen
 
 Vor der ersten Messung wartet der Prüfstand höchstens 465 Sekunden
