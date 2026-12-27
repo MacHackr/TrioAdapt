@@ -5286,3 +5286,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Lernseite der sieben App-Vergleiche wird aus ihren Rohdateien abgeleitet und gegen die veröffentlichten Prüfsummen, Tageswerte und Gesamtwerte geprüft. Sensor- und Plasmaklassen des Originals kommen aus den vorhandenen iPhone-Ressourcen. Das neue Archiv enthält nur Darstellungsdaten. Kein Import in die App und kein Weg zu einer Regelentscheidung.
 - Ausführungsanleitung und Dateiformate in Research/Study/CLOCK_OVERLAP_RUN.md. Die Schlussprüfung enthält jetzt den erneuten Offline-Abgleich aller sieben Gruppen. 16 Tests bestanden. Erster Lauf über 80 Paare der Kombination, 1.120 Zeilen und 140 Summen erfolgreich aus den Rohdaten und nochmals ohne Rohdaten. Auswertungen je Datensatz gesondert sichern.
+
+## 2026-12-27 15:41 · 445 · TA‑24 · Kombination bei 201–208
+
+- 80 Paare der Kombination im Vergleich zum Original. Beide Messgrößen je Tag und gesamt in 1.120 Abschnitten und 140 Gruppensummen verifiziert. Die erzeugten Kurven sind mit den Rohdaten und nochmals offline abgeglichen.
+- Tägliche Prüfung, Minderbedarf. Sensorzeit unter 70 nur mit Trio 72,5 und nur mit der Kombination 63,125 Minuten im Mittel. In fünf von acht Paaren kommen beide Richtungen vor. Bei 202/9101 dreht sich auch die Zielzeit von +105 Minuten im Sensor zu −75 im Modellplasma.

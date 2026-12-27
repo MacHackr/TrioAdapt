@@ -15,3 +15,31 @@ ganzzahligen Summen. Alle Vergleiche verwenden dieselben äußeren
 Reize. Folgen früherer Entscheidungen können in beiden Welten
 unterschiedlich sein. Das ist eine nachträgliche Beschreibung der
 Simulation und keine weitere Prüfung eines klinischen Nutzens.
+
+## Kombination bei 201–208
+
+[Gruppen](validation-groups.csv) · [Paare](validation-pairs.csv) ·
+[Lernkurven](validation-learner.json.gz) · [Prüfsummen](validation.json)
+
+Bei dauerhaftem Rückgang und täglicher Prüfgelegenheit liegt die
+Kombination laut Sensor im Mittel 9,375 Minuten weniger unter 70 mg/dl.
+In **fünf von acht Paaren** gibt es jedoch sowohl Zeitabschnitte,
+die nur mit der Kombination niedrig sind, als auch andere, die nur
+mit Trio niedrig sind. Im Plasma liegt die Kombination im Mittel
+15,625 Minuten länger unter 70. Hier sind ebenfalls fünf der acht
+Paare in beiden Richtungen betroffen.
+
+| Sechs Tage mit Rückgang | Nur Trio | Nur Kombination | Beide | Differenz |
+|---|---:|---:|---:|---:|
+| Zielbereich, Sensor | 210,625 | 141,25 | 7.558,125 | −69,375 |
+| Zielbereich, Plasma | 230,625 | 123,125 | 7.538,125 | −107,5 |
+| Unter 70, Sensor | 72,5 | 63,125 | 156,25 | −9,375 |
+| Unter 70, Plasma | 54,375 | 70 | 164,375 | +15,625 |
+
+Im [Beispiel 202 / 9101](../Exposure/README.md) mit denselben
+Bedingungen betragen die niedrigen Sensorzeiten nur mit Trio
+95 Minuten, nur mit der Kombination 70 und gemeinsam 145.
+Im Modellplasma sind es 20, 150 und 125 Minuten. So entstehen beim
+selben Paar −25 Minuten laut Sensor und +130 Minuten im Modell.
+Auch das Vorzeichen der Zielzeit dreht sich von +105 auf −75.
+Das Modellplasma ist ein zusätzliches Signal der Simulation.
