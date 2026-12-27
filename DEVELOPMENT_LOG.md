@@ -5522,3 +5522,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:33 · 491 · TA‑11 · Eine günstige Sechstagebilanz kann einzelne Tage verdecken
 
 - Für den vorab bestimmten Wechselfilter alle 32 Kalender je Fall im Vergleich mit den täglichen Originalzielen geprüft. Bei Rückgang sind sechs von acht über die Gesamtzeit und acht von acht bei separaten Tagesbedingungen unerreichbar. Für das eigene Sensorziel steigt das rückblickende Minimum von fünf auf zehn Änderungen, sobald die Tage einzeln gelten. Erzeugung und zweite Prüfung abgeschlossen.
+
+## 2026-12-27 17:33 · 492 · TA‑11 · Schnellerer Faktor und eine lange Glukosespur
+
+- 80 Originalverläufe nach acht Reizgruppen ausgelesen und zusammen mit den gesicherten Verfahren erneut geprüft. Bei dauerhaften Änderungen sind jeweils 0/8 mit anhaltender Sensornähe bis Stunde 24 zu beobachten. Beim kurzen Rückgang im Mittel 26,60 gegenüber 58,85 Stunden ab Pulsende, zugleich 4,93 gegenüber 4,08 mg/dl mittlerer absoluter Abstand.

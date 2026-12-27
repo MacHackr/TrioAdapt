@@ -267,3 +267,33 @@ Die Annäherung misst daher nur einen Teil der Nachwirkung.
 [TrioAdapt](Analysis/validation-controllers-distances.csv) ·
 [Differenzen](Analysis/validation-trio-effects.csv) ·
 [Messnachweis](Measurements/validation-trio.json)
+
+## TA‑11 · Schnellerer Faktor und eine lange Glukosespur
+
+Bei festem Profil bleibt nach einem dauerhaften Wechsel **kein**
+Sensorverlauf mit dem Zehn-mg/dl-Kriterium schon bis Stunde 24
+dauerhaft nahe am eigenen Vergleich mit konstantem Bedarf. Das
+gilt für beide Richtungen und für beide Regler. Der Wechselfilter
+hat beim Rückgang innerhalb dieser Frist bereits in fünf von acht
+Fällen ein internes Signal, Trio in drei. Die Zahl der Fehlanzeigen
+beim konstanten Bedarf beträgt eins gegenüber zwei.
+
+| Ereignis | Zeit bis zur anhaltenden Nähe in h | Am Ende noch offen | Mittlerer Abstand in mg/dl |
+|---|---:|---:|---:|
+| Anstieg | 134,40 / 143,35 | 2 / 5 | 8,27 / 13,77 |
+| Rückgang | 140,79 / 144,00 | 4 / 8 | 12,64 / 17,84 |
+| Nach eintägigem Anstieg | 28,65 / 50,55 | 0 / 1 | 3,07 / 3,15 |
+| Nach eintägigem Rückgang | 26,60 / 58,85 | 0 / 2 | 4,93 / 4,08 |
+
+Jeweils Wechselfilter / Trio, acht Fälle aus vier Profilen mit zwei
+Startabweichungen. Die Zeit ist am Ende des Beobachtungsfensters
+begrenzt. Beim kurzen Rückgang beginnt sie am Pulsende. Hier ist
+der durchschnittliche Abstand beim Wechselfilter trotz früherer
+anhaltender Nähe größer. Die Differenz der begrenzten Zeiten
+beträgt −32,25 Stunden mit einem beschreibenden Intervall von
+−70,83 bis +3,17 Stunden. Ein kleinerer Abstand zum eigenen
+ungestörten Verlauf garantiert keine höhere Zielzeit.
+
+[Zeitmaße](Analysis/offset-trio-effects.csv) ·
+[Einzelmessungen](Measurements/offset-trio-distances.csv) ·
+[Rechenbeleg](Analysis/offset-trio.json)
