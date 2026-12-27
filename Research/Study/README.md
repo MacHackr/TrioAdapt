@@ -896,3 +896,13 @@ Der erste Befehl benötigt die ursprünglichen Rohdaten für die
 Rückkehrfenster. Der zweite reproduziert die Berichte aus den
 veröffentlichten Zählern und Kurvenprüfsummen. Mit `--raw`
 wieder auf die gespeicherten vollständigen Verläufe zurückgreifen.
+
+## TA‑11 · Gemeinsame Reizfolge und unterschiedliche Startabweichung
+
+[Studienplan](OFFSET.md) · [Ausführung und Datenschema](OFFSET_RUN.md)
+
+Vier neue Modellprofile nach der geprüften TA‑10b-Auswahl.
+Die Referenz umfasst 80 Verläufe. Der neutrale Zusatzeingang
+ist nur für die acht prädiktiven Arme definiert. Mehrere
+Anfangsbedingungen desselben virtuellen Modells müssen in der
+Unsicherheitsrechnung zusammenbleiben.

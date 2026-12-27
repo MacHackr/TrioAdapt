@@ -2465,3 +2465,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - 217 Studientests bestanden. Die gemeinsame Referenzklasse
   lokal byteidentisch mit 4b94387c0. Die neue Messung beginnt
   erst mit gesichertem Filter und gesondertem Release.
+
+## 2026-12-27 04:13 · 180 · TA‑11 · Auswertung der Startbedingungen und des Folgezeitraums
+
+- Die 24 internen und 15 ursprünglichen Paarungen getrennt
+  auswerten. Festgelegte Hauptbedingungen exakt nachrechnen.
+  Zusätzliche Tabellen für Schätzfehler, Prüftermine,
+  Einzelverschlechterungen und gepaarte Unterschiede bei
+  verändertem Profileingang. Dokumentation in OFFSET_RUN.md.
+- 223 Studientests bestanden. In einem reinen Auswertungstest
+  vier ältere TA‑07-Modelle mit identischen Repliken anstelle
+  unterschiedlicher Eingangslagen eingesetzt. Alle 2.800
+  Lagevergleiche einschließlich der ersten Tage nach einem Puls
+  ergaben wie gefordert null. Die 546 exakten Bedingungen der
+  39 Testvergleiche stimmten mit der Hauptrechnung überein.
+- Das ist ein Funktionstest ohne TA‑11-Ergebnisse. Er wurde
+  weder für die Reglerwahl noch für die Messung verwendet.
+  Als Nächstes Rückprüfung der laufenden Entwicklungsserie.
