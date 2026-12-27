@@ -3168,3 +3168,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Eingaben geprüft. Die direkten Zusatzprüfungen folgen
   nach Abschluss aller fünf Gruppentabellen. Bis zur
   vollständigen Originalreferenz kein Schlussvergleich.
+
+## 2026-12-27 06:15 · 228 · TA-12 Sämtliche Terminpläne der Gruppe 401–404
+
+- 240 Aufgaben, 7680 Terminmengen und 764
+  verschiedene Verläufe. 124 Aufgaben mit einer Klasse,
+  maximal 13 Klassen für eine Aufgabe. 480 frühere
+  Endpunkte vollständig überprüft.
+- Archiv erneut aus den gesicherten Tabellen und früheren
+  Eingaben geprüft. Die direkten Zusatzprüfungen folgen
+  nach Abschluss aller fünf Gruppentabellen. Bis zur
+  vollständigen Originalreferenz kein Schlussvergleich.
