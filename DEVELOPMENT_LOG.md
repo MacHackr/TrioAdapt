@@ -3371,3 +3371,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Tabellenformen, keine Nutzung reservierter Testergebnisse.
 - Auch die Typprüfung ohne Paketbedingung bestand mit 160
   geteilten und 46 Testdateien. Kein Nachweis eines Xcode-Baus.
+
+## 2026-12-27 06:56 · 242 · TA-01 Siebtes vollständiges Profil der direkten Originalserie
+
+- 280 von 320 Originalverläufen der Hauptstudie für 003–009
+  vollständig und ohne Lücken über alle vier Reizfolgen.
+  Erneute Auswertung der Rohdateien und Überprüfung der
+  Paarung. SHA-256 des Zwischenstands
+  366c1dd55cbd66824b4721b22a8bd35160d37a3079c3c1674a7061e438cdcff4.
+- Vier neue Anzeigepakete für 009 und alle 28 bisher verfügbaren
+  Pakete gegen die Tabellen geprüft. Noch kein Schlussvergleich.
+  010 läuft mit unverändertem Einzelprogramm.
