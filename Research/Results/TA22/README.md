@@ -56,3 +56,27 @@ Für die vorliegende Frage zählen die wirklich beobachteten Fehler,
 die Glukosezeiten, die Rettungen und die modellierten Änderungen.
 Ein besseres Ergebnis in einer dieser Größen ist keine Garantie
 für die anderen.
+
+## Technische Kontrolle
+
+Die 20 Pilotfälle der Profile 001 und 002 mit Startwert 101
+ergeben 60 geschlossene Läufe. In allen 20 Ausgangsläufen passt
+die Prüfsumme der vollständigen Rohdatei zum historischen ersten
+Entwurf. In den beiden Erweiterungen wurden 92.160 Entscheidungen
+mit dem unabhängigen Rechenweg kontrolliert. Das erneute Lesen des
+vollständigen Rohcaches ergab denselben Ergebnisstand.
+
+Von 184.160 ausgesprochenen Prognosen lagen für 182.480 die
+jeweils späteren Messwerte vor. Am Ende jeder der 40 Reihen
+fehlten die letzten 12 beziehungsweise 30 Rückmeldungen.
+Diese 1.680 offenen Prognosen gehen nicht in die Fehlerrechnung
+ein. Die zweite Prüfung kommt allein mit den veröffentlichten
+Messreihen, Zählern und Prüfsummen aus. Die Pilotgruppe dient
+der technischen Kontrolle. Beide Profile waren aus der Entwicklung
+bekannt.
+
+[Protokoll und Prüfsummen](pilot.json) ·
+[Glukose und Einstellungen](pilot-measurements.csv) ·
+[Entscheidungsgründe](pilot-audit.csv) ·
+[Prognosen](pilot-cells.csv) ·
+[Binärformat der Messreihen](../../Study/BANDS_RUN.md)

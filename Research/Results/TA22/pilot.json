@@ -1,0 +1,34 @@
+{
+  "binary": "f7fbdcbebd7ebe4d69d4bd5ee609dda8994bf75f1a283c5be3533fc7af9310a1",
+  "forecasts": 184160,
+  "historical": "54b0172825b6f6b5d32d9c66fdaaad7fac3d25a10cead4ca59e5259e2c2c59b1",
+  "inputs": {
+    "BANDS.md": "3243055f8ddaf0ef2ad3e8c6b56e86f75b29477e7a7f633a5d4b42a85bbd4aff",
+    "BANDS_EVALUATION.md": "17cba653b52820bd67d8f06cc89c3fb26eb533a08da02dcfa2b33b98b8f70f0b",
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "band_check.py": "43d69a45807c30049515514170e9895eb2b8f541a856ee00a30c5472dd6b7b9b",
+    "band_math.py": "6dfacb3226c186466feb6d2fcd8b59eb9c4cee8a0a6da812208326206401b2ef",
+    "band_runner.py": "069f4eb03497aea56be162047842b8d682b4c929065e45f95bf1b62759104bbf",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "fork_runner.py": "cb80e1014504d85c177b7d480864f19eb48172e08283ae0967738a7094a26f3c",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4",
+    "sensor_runner.py": "4508ca3b7066a0db5c7f6d5ecd851f0f7e7ff0fdc3d8a66535abbbcbde867f6b"
+  },
+  "matrix": "b2697304433675519d02f0f5d3520525ae49f8b955a86edc7b818509527fbb0b",
+  "outputs": {
+    "pilot-audit.csv": "30b37db955ca52267dac9cbdb3f34aecedfa61f049a4989c8effa7127bd92209",
+    "pilot-cells.csv": "7bd1c0ea0255b0444b0e069f164f4d05ed3134e68949c59eb7a5699d0d3c26f9",
+    "pilot-measurements.csv": "b1d23497e4ce41fdae2ed65aef62de9021cab8da3326bc2417464e890fb53ef1",
+    "pilot-signals.bin.gz": "e233425defb8cf608433e82630491b8512b265a9f44234e660479d7658ce7899"
+  },
+  "plan": "pilot",
+  "revision": "bc108aeaf366342a5e68abf3256641960dbf1c86",
+  "scored": 182480,
+  "segments": 40,
+  "steps": 92160,
+  "trials": 20,
+  "tz": "Europe/Berlin"
+}

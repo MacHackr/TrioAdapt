@@ -4923,3 +4923,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die iPhone-Ansicht verknüpft vier Paare je Profil und Reizfolge. Dauerhafte und eintägige Änderungen sind getrennt wählbar. Sichtbar sind gemeinsame, einseitige und ausbleibende Erfolge sowie die Grenze durch bereits null Änderungen. Unvollständige und doppelte Schlüssel werden verworfen.
 - 22 Swift-Tests in vier Suiten bestanden, darunter getrennte Erfolge in verschiedenen Reizfolgen und ungültige Gruppen. Die erweiterte optimierte Archivprüfung wird mit den vollständigen TA‑15-Tabellen ausgeführt. Die Apple-Darstellungsprobe verwendet bewusst identische Referenzseiten. Ihre Ausführung auf iOS steht aus.
+
+## 2026-12-27 12:39 · 378 · TA‑22 · Technische Kontrolle der verzögerten Prognosen
+
+- Archivstand bc108aeaf, Programm-SHA-256 f7fbdcbebd7ebe4d69d4bd5ee609dda8994bf75f1a283c5be3533fc7af9310a1. 20 Tripel, 20 von 20 historischen Rohdateien identisch und 92.160 Schritte beider Erweiterungen geprüft.
+- 184.160 Prognosen, davon 182.480 aufgelöst. Die Differenz von 1.680 entspricht genau 40 Enden mit jeweils 12 und 30 offenen Vorhersagen. Dreimal identischer Stand aa8f51ea5ad97fe07e3934aa82c6287398ebc44a8743481cfaacddca28459ef2 bei Erstlauf, Cacheprüfung und unabhängiger Auswertung ohne den Rohcache.
+- Nach bestandener technischer Kontrolle läuft die erste neue Reizgruppe. Parameter bleiben unverändert.
