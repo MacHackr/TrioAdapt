@@ -5795,3 +5795,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Der Generator bindet alle lokalen Daten, Skripte und Schriften samt Lizenzen in eine ohne Webserver benutzbare Datei ein. Die erneute Erzeugung wird byteweise geprüft. Die Nutzungs- und Testanleitung steht in Website/README.md.
 - Die Fassung mit vier vollständigen Versuchsgruppen enthält 5.141.310 Bytes, SHA-256 `8c68c24c720a3f92b9f384fdefb62f88edfac0ea9d280f7cb049478710dc6a16`. Alle 18 Tests und die Chromium-Prüfung mit gesperrtem Netzwerk, 16 Breiten, Tastatur, Berührung, CSV und zwei automatischen Barrierefreiheitstests bestehen.
 - Separat bestehen die 21 optimierten Swift-Tests in fünf Gruppen, auch für den minutengenauen Zeitvergleich und die Kontrolle mit konstantem Bedarf. Der vollständige strenge Vergleich ist erst mit allen Referenzdaten möglich.
+
+## 2026-12-27 19:41 · 549 · TA25c · Zweite Reaktion auf denselben kurzen Anstieg bei 009
+
+- Der vor der Unterbrechung abgeschlossene vollständige Originallauf für 009/4104 und einen Tag Mehrbedarf enthält für `13_2_72_1` eine Profiländerung. Bei den Grenzwerten `11_2_72_1` waren es zwei.
+- Der Entpacktest und der Vergleich aller elf vorhandenen Zusatz- und Kontrollkurven mit dem Rechenordner bestehen. Zur Bewertung der getrennten Einflüsse bleiben die vollständigen 81 Kombinationen abzuwarten.
