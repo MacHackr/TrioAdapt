@@ -2614,3 +2614,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Als Nächstes jede Maskenklasse unabhängig rekonstruieren
   und die vollständigen Einzelläufe aus beiden Modellfamilien
   als technische Vorbedingung prüfen.
+
+## 2026-12-27 04:33 · 190 · TA‑12 · Unabhängige Rekonstruktion der angebotenen Prüfungen
+
+- Die zweite Implementierung stellt aus den fünf zurückliegenden
+  Tagesfenstern alle hypothetischen und tatsächlichen Prüfungen
+  wieder her. Sie kontrolliert jeden Profilwechsel, jede virtuelle
+  Quittung, Rettung und Messung sowie die Betroffenheit der
+  Glukosebereiche und die äußere Reizfolge. Wirkungslos geänderte
+  Angebote dürfen lediglich den Ereigniseintrag ändern.
+- 232 Studientests bestanden. In einem konstanten Testfall alle
+  32 Bytefolgen rekonstruiert und Verfälschungen des Profils,
+  der Termine, des Messverlaufs und der Quittungsprüfung abgewiesen.
+  Die vollständigen numerischen Modellläufe der Kontrollen werden
+  erst mit gesichertem TA‑10b-Ausgang möglich.
