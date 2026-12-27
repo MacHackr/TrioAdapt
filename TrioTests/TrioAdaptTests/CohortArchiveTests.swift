@@ -22,7 +22,8 @@
             try #require(!data.contains("\""))
             let rows = data.split(whereSeparator: \.isNewline)
             let first = try #require(rows.first)
-            let fields = first.split(separator: ",").map(String.init)
+            let fields = first.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
+            guard !fields.contains(""), Set(fields).count == fields.count else { throw Group.Failure.mismatched }
             var records: Table = [:]
             for row in rows.dropFirst() {
                 let values = row.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
@@ -53,7 +54,8 @@
             try #require(!data.contains("\""))
             let rows = data.split(whereSeparator: \.isNewline)
             let first = try #require(rows.first)
-            let fields = first.split(separator: ",").map(String.init)
+            let fields = first.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
+            guard !fields.contains(""), Set(fields).count == fields.count else { throw Group.Failure.mismatched }
             var seen = Set<String>()
             for row in rows.dropFirst() {
                 let values = row.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
@@ -61,7 +63,9 @@
                 let columns = Dictionary(uniqueKeysWithValues: zip(fields, values))
                 guard columns["condition"] == plan, columns["arm"] == arm, columns["against"] == "trio" else { continue }
                 let label = try #require(columns["scenario"])
-                let scenario: TA.Scenario? = label == "all" ? nil : try #require(TA.Scenario(rawValue: label))
+                let scenario = TA.Scenario(rawValue: label)
+                guard label == "all" || scenario.map(TA.TransferTrial.scenarios.contains) == true
+                else { throw Group.Failure.mismatched }
                 let minutes = try #require(Int(columns["lead"] ?? ""))
                 let lead = try #require(TA.ReviewCertainty.Lead(rawValue: minutes))
                 let entry = try #require(group.deadline(lead, scenario: scenario))
@@ -78,7 +82,10 @@
                     return
                 }
             }
-            #expect(seen.count == 54)
+            let labels = TA.TransferTrial.scenarios.map(\.rawValue) + ["all"]
+            let required = Set(labels.flatMap { label in TA.ReviewCertainty.Lead.allCases.map { "\(label) \($0.rawValue)" } })
+            #expect(required.count == 54)
+            #expect(seen == required)
         }
 
         func checkOverlap(_ group: Group, arm: String, plan: String, strict: Bool) throws {
@@ -89,7 +96,8 @@
             try #require(!data.contains("\""))
             let rows = data.split(whereSeparator: \.isNewline)
             let first = try #require(rows.first)
-            let fields = first.split(separator: ",").map(String.init)
+            let fields = first.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
+            guard !fields.contains(""), Set(fields).count == fields.count else { throw Group.Failure.mismatched }
             var seen = Set<String>()
             for row in rows.dropFirst() {
                 let values = row.split(separator: ",", omittingEmptySubsequences: false).map(String.init)

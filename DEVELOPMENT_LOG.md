@@ -4929,3 +4929,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Archivstand bc108aeaf, Programm-SHA-256 f7fbdcbebd7ebe4d69d4bd5ee609dda8994bf75f1a283c5be3533fc7af9310a1. 20 Tripel, 20 von 20 historischen Rohdateien identisch und 92.160 Schritte beider Erweiterungen geprüft.
 - 184.160 Prognosen, davon 182.480 aufgelöst. Die Differenz von 1.680 entspricht genau 40 Enden mit jeweils 12 und 30 offenen Vorhersagen. Dreimal identischer Stand aa8f51ea5ad97fe07e3934aa82c6287398ebc44a8743481cfaacddca28459ef2 bei Erstlauf, Cacheprüfung und unabhängiger Auswertung ohne den Rohcache.
 - Nach bestandener technischer Kontrolle läuft die erste neue Reizgruppe. Parameter bleiben unverändert.
+
+## 2026-12-27 12:43 · 379 · Archivprüfung · Alle 54 Zeitfenster eindeutig zuordnen
+
+- Die optimierte Gruppenprobe prüft jetzt die Menge der sechs bekannten Szenariokennungen einschließlich der Gesamtzeile über alle neun Vorlaufzeiten. Unbekannte Kennungen können nicht mehr als Gesamtzeile erscheinen. Leere und doppelte Spalten werden vor dem Aufbau der Zuordnung abgewiesen.
+- Swift-Typprüfung aller drei Archivtests ohne Hinweis oder Fehler. Die vollständige numerische Prüfung folgt mit den restlichen Gruppen. Die statischen Prüfungen der Anwendung, alle 16 Hilfstests und 1.013 Verweise in 99 Markdown-Dateien bestanden.
