@@ -265,6 +265,34 @@ weder die vollständige Gleichheit aller internen Zustände noch die
 Gleichheit von Linux und Apple in anderen Fällen. Die Daten bleiben
 in der Anzeige und sind keine Eingabe des Reglers.
 
+### Beispiele im Modellvergleich
+
+**Beispiel auswählen** öffnet die reguläre Auswahl samt Gegenarm.
+Die Fälle sind bewusst wegen ihrer unterschiedlichen Ergebnisse
+ausgesucht. Sie dienen zum Nachvollziehen der Messregeln. Für die
+Häufigkeiten zählen immer alle vorab festgelegten Fälle. Der Hinweis
+verschwindet, sobald sich ein Parameter oder der Vergleich ändert.
+**Hinweis ausblenden** belässt alle Werte. Die Auswahl ist flüchtig.
+
+| Frage | Profil / Startwert | Was sich im Modell überprüfen lässt |
+| --- | --- | --- |
+| Faktor und Glukose | 003 / 4101 | Erster Entwurf bei Anstieg mit festem Profil. Im Vergleich zur eigenen ungestörten Kurve reagiert der Faktor nach 15 h. Erst ab 98 h 55 min bestehen alle weiteren Sechsstundenfenster den Abstandstest bei 10 mg/dl. |
+| Ein Tag mit weniger Bedarf | 303 / 9201 | Nach Ende des Pulses besteht der Wechselfilter ein erstes Fenster nach 12 h 15 min. Später überschreitet der Abstand die Grenze erneut. |
+| Beide Richtungen im selben Modell | 006 / 4104 | Der erste Entwurf erfüllt die sechs Glukosebedingungen und spart Änderungen gegen den Entwurf ohne Lernen in beiden Richtungen. Bei Abfall verliert er am zweiten Tag 45 Minuten im Zielbereich. |
+| Zwei Grenzen für Tiefs | 208 / 9101 | Bei Abfall ändert die Kombination das Profil zwei statt drei Mal gegenüber dem ersten Entwurf. Die Zeit unter 70 mg/dl sinkt von 665 auf 380 Minuten, die Zeit unter 54 mg/dl steigt von 15 auf 30 Minuten. |
+| Gedächtnis für Mahlzeiten | 305 / 9201 | Bei Abfall mit festem Profil sinkt die Zahl der Modellrettungen von 26 auf 10 gegenüber der Kombination. |
+| Fehlende Mahlzeitenmeldung | 003 / 5101 | Konstanter Bedarf, fehlende Meldung. Der erste Entwurf erfüllt die Bedingung für eine fälschliche Faktorverschiebung. |
+| Zwei verschiedene Startprofile | 403 / 9301 | Der geschätzte spätere Wechsel beträgt am Ende rund +34 % bei gleichbleibendem Bedarf. Der ausgegebene Faktor erfüllt hier trotzdem nicht die gesonderte Bedingung für eine Fehlverschiebung. |
+
+Bei den ersten beiden Beispielen unter der Kurve **Gegenprobe
+berechnen** wählen, beim dritten den zusätzlichen Vergleich beider
+Richtungen. Die beiden Zeitmessungen unterscheiden sich auch vom
+Vergleich mit dem historischen Faktor vor Beginn. Die UI berechnet
+die Kennzahlen aus dem Replay. Sie liest keine vorformulierten
+Ergebniswerte aus der Tabelle. Die Auswahl und die angegebenen
+Beobachtungen werden in `GuidedReplayTests` geprüft. Es sind
+keine Einstellungen für eine Person oder für eine Pumpe.
+
 ## Zwei Modellfamilien und fünf Profilgruppen im selben Tab
 
 Die Modellauswahl beschränkt die Aufrufe auf die zur Gruppe passenden

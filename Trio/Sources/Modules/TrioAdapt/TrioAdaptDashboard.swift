@@ -8,9 +8,10 @@ struct TrioAdaptDashboard: View {
     let resolver: Resolver
     @Environment(\.scenePhase) private var phase
     @State private var page: Page = .model
-    @State private var selection = TrioAdapt.Replay()
+    @State private var setup = TrioAdapt.ReplaySetup()
     @State private var model = TrioAdaptComparison()
-    @State private var comparator: TrioAdapt.Arm = .trio
+    private var selection: TrioAdapt.Replay { setup.trial }
+    private var comparator: TrioAdapt.Arm { setup.comparator }
 
     var body: some View {
         ScrollView {
@@ -22,7 +23,8 @@ struct TrioAdaptDashboard: View {
                 }
                 .pickerStyle(.segmented)
                 if page == .model {
-                    AdaptExperimentSetup(selection: $selection)
+                    AdaptGuidedReplay(setup: $setup)
+                    AdaptExperimentSetup(selection: $setup.trial)
                     if selection == model.choice, let adaptive = model.adaptive {
                         results(adaptive)
                     } else if model.working != nil {
@@ -56,8 +58,7 @@ struct TrioAdaptDashboard: View {
         .onChange(of: comparator) { _, value in
             if let current = model.jointArm, current != value { model.stop() }
         }
-        .onChange(of: selection) { old, choice in
-            comparator = choice.continuing(comparator, from: old)
+        .onChange(of: selection) { _, choice in
             model.prepare(choice)
         }
         .onChange(of: page) { _, next in
@@ -85,7 +86,7 @@ struct TrioAdaptDashboard: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             Menu {
-                Picker("Vergleich mit TrioAdapt", selection: $comparator) {
+                Picker("Vergleich mit TrioAdapt", selection: $setup.comparator) {
                     ForEach(selection.comparators, id: \.self) { arm in
                         Text(selection.title(for: arm)).tag(arm)
                     }
@@ -196,7 +197,7 @@ struct TrioAdaptDashboard: View {
                     .foregroundStyle(.secondary)
                 }
                 Button {
-                    comparator = .trio
+                    setup.comparator = .trio
                     model.recompute()
                 } label: {
                     Label("Trio lokal berechnen", systemImage: "arrow.triangle.2.circlepath")

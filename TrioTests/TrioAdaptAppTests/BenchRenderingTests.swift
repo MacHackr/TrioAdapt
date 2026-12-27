@@ -7,6 +7,22 @@ import UIKit
 /// In-process SwiftUI rendering of the actual comparison views. No UI automation,
 /// paired hardware, app screenshots or settings taken from a user.
 @MainActor @Suite("TrioAdapt · iPhone presentation", .serialized) struct BenchRenderingTests {
+    @Test("Guided experiments can be opened on a narrow phone at larger type sizes") func examples() throws {
+        for example in TrioAdapt.GuidedReplay.allCases {
+            var setup = TrioAdapt.ReplaySetup()
+            setup.open(example)
+            let view = AdaptGuidedReplay(setup: .constant(setup))
+                .environment(\.dynamicTypeSize, .accessibility2)
+                .environment(\.colorScheme, .dark)
+                .padding(.horizontal, 16)
+                .frame(width: 320)
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            let image = try #require(renderer.uiImage)
+            #expect(image.size.width == 320 && image.size.height > 200)
+        }
+    }
+
     @Test("The eight-world comparison uses the same archived reference for each direction") func joint() throws {
         let selection = TrioAdapt.Replay(scenario: .pulseDown)
         let result = try selection.joint(with: .trio, archived: true)

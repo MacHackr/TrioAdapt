@@ -3643,3 +3643,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Nächster Schritt ist der vorher festgelegte Test mit 576 neuen
   Aufgaben. Bis zum vollständigen Abschluss keine Wiederholung
   in den fünf früheren Messgruppen.
+
+## 2026-12-27 07:54 · 263 · Sieben nachvollziehbare iPhone-Beispiele
+
+- Im vorhandenen Prüfstand lädt ein Menü sieben bewusst
+  ausgewählte Experimente. Alle Bedienelemente und der passende
+  Gegenarm wechseln zusammen. Eine manuelle Änderung entfernt
+  den Hinweis. Kein Einfluss auf Gerätedaten oder Profile.
+- Die Fragen unterscheiden unter anderem die beiden Tiefschwellen,
+  eine frühe Reaktion von einer dauerhaften Annäherung sowie
+  gleichzeitigen Nutzen in beiden Richtungen vom Tagesergebnis.
+  Zahlen, Fallnummern und Quellen in Research/BENCH.md.
+- Acht portable Tests einschließlich der ausgewählten TA-14-Regel
+  bestanden. Die Fälle reproduzieren auch die ungünstigen
+  Einzelbefunde. Dashboard und Darstellungstest vom Swift-Parser
+  geprüft. Der 320-Punkt-Test mit großer Schrift benötigt Xcode.
+  Nächster Schritt ist der Verbindungszustand der lokalen Treiber.
