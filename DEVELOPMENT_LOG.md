@@ -5981,3 +5981,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 160 Referenzverläufe einschließlich der konstanten Zwillinge rekonstruiert und acht Ergebnistabellen samt Eingaben geprüft. Bei anhaltendem Bedarf erreicht keines der 16 Paare je Richtung bis Stunde 24 die dauerhafte Nähe im 10-mg/dl-Fenster.
 - Nach dem Ende beider Impulse gelangt der erste Entwurf 15-mal binnen 24 Stunden in dauerhafte Nähe, Trio neun- bzw. elfmal. Nach dem Anstieg verschlechtert sich bei 14 von 15 geringeren mittleren Abständen mindestens ein absoluter Endpunkt.
+
+## 2026-12-27 22:19 · 580 · Zweites Modell · Bilanz der verschobenen Termine
+
+- Die 240 festgelegten Vergleiche der Aufschubregel mit täglichem Trio geprüft. Über alle 80 Fälle pro Regler geht die mittlere Zielzeit bei jedem neuen Regler zurück.
+- Die Variante mit Gedächtnis erreicht 33 statt 67 Änderungen, aber in nur 13 Fällen alle Anforderungen. Die für die Vorprüfung asymmetrischen Prüftermine sind getrennt ausgewiesen.

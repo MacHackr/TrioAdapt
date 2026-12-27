@@ -455,3 +455,28 @@ Regler gilt. [TA‑18](../TA18/README.md) prüft beide Seiten gleich.
 [Paare](Analysis/offset-trio-pairs.csv) ·
 [Gruppenergebnisse](Analysis/offset-trio-summary.csv) ·
 [Profile](Analysis/offset-trio-profiles.csv)
+
+## Zweites Modell · Bilanz der verschobenen Termine
+
+Über 80 Fälle mit je fünf möglichen Prüfungen ergeben sich beim
+täglichen Trio 400 Termine und 67 Änderungen. Die folgenden Werte
+enthalten die Vorprüfung und die Entscheidung zum Aufschub nur auf
+Seiten des neuen Reglers. Glukosezeiten sind Differenzen in
+Prozentpunkten zum täglich geprüften Original.
+
+| Verfahren | Termine | Änderungen | Zielzeit | Unter 70 | Unter 54 |
+|---|---:|---:|---:|---:|---:|
+| Erster Entwurf | 77 | 65 | −0,987 | +0,610 | +0,035 |
+| Kombination | 55 | 45 | −0,268 | +0,038 | −0,037 |
+| Gedächtnis | 37 | 33 | −0,060 | −0,328 | −0,065 |
+
+Beim Gedächtnis sinkt die Zahl der Änderungen in 32 Fällen, bleibt
+in 45 gleich und steigt in drei. In 55 der 80 Fälle verschlechtert
+sich mindestens ein Verlaufsmaß. Nur 13 erfüllen alle Anforderungen
+einschließlich der Ersparnis. Bei einem eintägigen Anstieg sind es
+null von 16. Die zusätzliche Vorprüfung beider Seiten untersucht
+[TA‑18](../TA18/README.md).
+
+[Paare](Analysis/transfer-trio-pairs.csv) ·
+[Gruppenergebnisse](Analysis/transfer-trio-summary.csv) ·
+[Profile](Analysis/transfer-trio-profiles.csv)
