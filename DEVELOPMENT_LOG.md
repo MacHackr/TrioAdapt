@@ -4023,3 +4023,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Noch keine Aussagen über die Häufigkeit im Vergleich.
   Als Nächstes Uhr und Prüfsummen an die vollständigen
   Tagesverläufe und die frühere Richtungsprüfung binden.
+
+## 2026-12-27 09:14 · 289 · TA-18 – Tagesbelege an frühere Prüfungen binden
+
+- Aufnahme aus den Vollverläufen mit Rohprüfsumme, Abgleich
+  der fünf wirksamen Tagesentscheidungen und erneute Rechnung
+  aus den Messklassen allein vorbereitet. Die überlappenden
+  frühen und späten Prüfungen müssen mit TA-09b übereinstimmen.
+- Probelauf für alle vorgesehenen internen Regler in allen
+  fünf Gruppen einschließlich beider Startbedingungen im
+  Versuchsplan. Drei weitere Tests für Sperre, abweichende
+  Klassedaten und eine manipulierte frühere Maske bestanden.
+- Nun die vollständigen internen Reihen erzeugen und
+  ausschließlich aus den gespeicherten Klassen wiederholen.
