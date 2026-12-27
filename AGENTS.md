@@ -516,3 +516,11 @@ If access fails, preserve the commit locally and report the failure.
   and profile with the original TA-25 cases under
   `TRIOADAPT_COMPLETE_GROUPS=1`. Limit this display to the
   whole-controller contrast. Other app groups use other methods.
+
+## App replay across the seven reference families
+
+- Preserve the fixed choices and local-vs-archived direction in
+  `Research/PHONE_REPLAY.md`. The process producing a fresh local
+  readout must receive no archived inputs. Keep exact model-zone and
+  CGM comparisons separate. These checks cover the portable app event
+  stream, not native Apple compilation, hardware or clinical use.
