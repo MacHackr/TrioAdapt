@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394",
+    "stress.json": "0b62e703535540188547963cb1c379a6322b85a595afa8bcfde9d03eed9a39bf"
+  },
+  "outputs": {
+    "stress-regime-vs-combined-losses.csv": "09f606bc7ed5d39c4092d56ba7e9148abd48c784a1bd76ac3304c9af1aef8a4a",
+    "stress-regime-vs-combined.csv": "ecf9363bf870f6b8fa12afe459791b12bdbcb4a1f1fa9e2bc04d3316f74edc8a",
+    "stress-regime-vs-combined.json": "85b5900199443aa48dc59726380d3ec71001832f765825a53e0cc0f51641129b",
+    "stress-regimeMemory-vs-memory-losses.csv": "44993210deb9eea71ef04a931b5e8f340090be8c96477ba22d8f145951bc157d",
+    "stress-regimeMemory-vs-memory.csv": "daf67285cd5c3fbb4bcf34978b2e0cbe45adf49c9c8946ed5bd7d19d723f5e31",
+    "stress-regimeMemory-vs-memory.json": "ec79c39e3f4eefd84c2d7035714fba2b25eefe15d9e57b901ec21f9c725eae03",
+    "stress-regimeMemory-vs-regime-losses.csv": "7ddacbf7e928027dc801dab45a132fd092d53e1f867a36bf5ff133e65c9eccfb",
+    "stress-regimeMemory-vs-regime.csv": "a0921613689eab4c182002911281ce03ba37c330fb13097e659cbda903499759",
+    "stress-regimeMemory-vs-regime.json": "a096508521572dc9e87bde026f0cdc49c837dbb7e533fd0b36e8c07701ae1e3f"
+  },
+  "plan": "stress",
+  "scope": "controllers",
+  "source_sha256": "cd29ef2e1b474dd21f4c2f950aa5321d89775b7b8775e008fd48600dc383ab32"
+}

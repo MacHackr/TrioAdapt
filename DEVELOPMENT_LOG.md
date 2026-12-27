@@ -3022,3 +3022,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   die sigmoidale Serie sind lokal abgeschlossen. Der Vergleich
   ihrer vollständigen CSV-Bytes folgt nach Abschluss der
   jeweiligen gemeinsamen Referenzserie.
+
+## 2026-12-27 05:51 · 217 · TA-10c Mehr Tiefs in allen 16 Belastungsszenarien
+
+- Die 1.024 Kurven der vier Verfahren und zwölf Ausgabedateien
+  sind geprüft. Größter Signalfehler unter 5,3 × 10⁻¹⁵.
+- Gegenüber TA-04 steigt das Mittel unter 70 in allen 16
+  Aufgaben am Sensor und im Modellplasma. Zwei der 16
+  CGM-Differenzintervalle liegen vollständig über null.
+  232 statt 184 simulierte Rettungen.
+- Dasselbe Vorzeichen in allen 16 Aufgaben beim Vergleich
+  des neuen Filters mit Gedächtnis gegen TA-07. Geteilte
+  Profile und Messfehler als Einschränkung ausgewiesen.
+  Nächste Auswertung betrifft die geänderten Profilprüfregeln.

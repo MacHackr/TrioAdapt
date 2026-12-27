@@ -1,0 +1,652 @@
+{
+  "bootstrap": {
+    "method": "paired percentile linear",
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "gate": null,
+  "left": "regime",
+  "plan": "stress",
+  "right": "combined",
+  "timing": [
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "rampUp",
+      "time": {
+        "combined": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 16,
+            "by24": 1,
+            "by48": 2,
+            "by6": 0,
+            "by72": 8,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 72.0,
+            "restricted_mean": 72.875
+          }
+        },
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 13,
+            "by24": 1,
+            "by48": 1,
+            "by6": 0,
+            "by72": 3,
+            "censored": 3,
+            "events": 13,
+            "horizon_h": 144,
+            "median_responders": 84.83333333333333,
+            "restricted_mean": 97.80208333333333
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "rampDown",
+      "time": {
+        "combined": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 16,
+            "by24": 1,
+            "by48": 11,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 42.5,
+            "restricted_mean": 45.8125
+          }
+        },
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 1,
+            "by144": 16,
+            "by24": 1,
+            "by48": 2,
+            "by6": 0,
+            "by72": 11,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 68.83333333333333,
+            "restricted_mean": 62.08333333333333
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "briefUp",
+      "time": {
+        "combined": {
+          "detection": {
+            "at_risk": 16,
+            "by12": null,
+            "by144": null,
+            "by24": null,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 16,
+            "events": 0,
+            "horizon_h": 6,
+            "median_responders": null,
+            "restricted_mean": 6.0
+          },
+          "no_hit_but_off_by_10pct_at_end": 1,
+          "return_all": {
+            "at_risk": 16,
+            "by12": 16,
+            "by144": null,
+            "by24": 16,
+            "by48": 16,
+            "by6": 14,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 138,
+            "median_responders": 6.0,
+            "restricted_mean": 6.3125
+          },
+          "return_responders": {
+            "at_risk": 0,
+            "by12": 0,
+            "by144": null,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 0,
+            "events": 0,
+            "horizon_h": 138,
+            "median_responders": null,
+            "restricted_mean": null
+          }
+        },
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": null,
+            "by144": null,
+            "by24": null,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 16,
+            "events": 0,
+            "horizon_h": 6,
+            "median_responders": null,
+            "restricted_mean": 6.0
+          },
+          "no_hit_but_off_by_10pct_at_end": 1,
+          "return_all": {
+            "at_risk": 16,
+            "by12": 15,
+            "by144": null,
+            "by24": 16,
+            "by48": 16,
+            "by6": 15,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 138,
+            "median_responders": 6.0,
+            "restricted_mean": 6.427083333333333
+          },
+          "return_responders": {
+            "at_risk": 0,
+            "by12": 0,
+            "by144": null,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 0,
+            "events": 0,
+            "horizon_h": 138,
+            "median_responders": null,
+            "restricted_mean": null
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "briefDown",
+      "time": {
+        "combined": {
+          "detection": {
+            "at_risk": 16,
+            "by12": null,
+            "by144": null,
+            "by24": null,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 16,
+            "events": 0,
+            "horizon_h": 6,
+            "median_responders": null,
+            "restricted_mean": 6.0
+          },
+          "no_hit_but_off_by_10pct_at_end": 1,
+          "return_all": {
+            "at_risk": 16,
+            "by12": 14,
+            "by144": null,
+            "by24": 16,
+            "by48": 16,
+            "by6": 7,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 138,
+            "median_responders": 7.0,
+            "restricted_mean": 8.5
+          },
+          "return_responders": {
+            "at_risk": 0,
+            "by12": 0,
+            "by144": null,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 0,
+            "events": 0,
+            "horizon_h": 138,
+            "median_responders": null,
+            "restricted_mean": null
+          }
+        },
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": null,
+            "by144": null,
+            "by24": null,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 16,
+            "events": 0,
+            "horizon_h": 6,
+            "median_responders": null,
+            "restricted_mean": 6.0
+          },
+          "no_hit_but_off_by_10pct_at_end": 1,
+          "return_all": {
+            "at_risk": 16,
+            "by12": 14,
+            "by144": null,
+            "by24": 15,
+            "by48": 16,
+            "by6": 14,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 138,
+            "median_responders": 6.0,
+            "restricted_mean": 7.916666666666667
+          },
+          "return_responders": {
+            "at_risk": 0,
+            "by12": 0,
+            "by144": null,
+            "by24": 0,
+            "by48": 0,
+            "by6": 0,
+            "by72": 0,
+            "censored": 0,
+            "events": 0,
+            "horizon_h": 138,
+            "median_responders": null,
+            "restricted_mean": null
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "reverse",
+      "time": {
+        "combined": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": null,
+            "by24": 8,
+            "by48": 12,
+            "by6": 0,
+            "by72": 13,
+            "censored": 3,
+            "events": 13,
+            "horizon_h": 72,
+            "median_responders": 24.0,
+            "restricted_mean": 36.3125
+          }
+        },
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": null,
+            "by24": 2,
+            "by48": 8,
+            "by6": 0,
+            "by72": 11,
+            "censored": 5,
+            "events": 11,
+            "horizon_h": 72,
+            "median_responders": 32.833333333333336,
+            "restricted_mean": 48.44791666666667
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "gap",
+      "time": {
+        "combined": {
+          "shifts_without_global_change": 1
+        },
+        "regime": {
+          "shifts_without_global_change": 2
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "bias",
+      "time": {
+        "combined": {
+          "shifts_without_global_change": 7
+        },
+        "regime": {
+          "shifts_without_global_change": 2
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "compression",
+      "time": {
+        "combined": {
+          "shifts_without_global_change": 5
+        },
+        "regime": {
+          "shifts_without_global_change": 2
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "peripheral",
+      "time": {
+        "combined": {
+          "shifts_without_global_change": 11
+        },
+        "regime": {
+          "shifts_without_global_change": 9
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "hepatic",
+      "time": {
+        "combined": {
+          "shifts_without_global_change": 4
+        },
+        "regime": {
+          "shifts_without_global_change": 3
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "slowAbsorption",
+      "time": {
+        "combined": {
+          "shifts_without_global_change": 5
+        },
+        "regime": {
+          "shifts_without_global_change": 2
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "unannounced",
+      "time": {
+        "combined": {
+          "shifts_without_global_change": 4
+        },
+        "regime": {
+          "shifts_without_global_change": 3
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "mildUp",
+      "time": {
+        "combined": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 16,
+            "by24": 7,
+            "by48": 12,
+            "by6": 0,
+            "by72": 13,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 25.0,
+            "restricted_mean": 39.3125
+          }
+        },
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 1,
+            "by144": 14,
+            "by24": 2,
+            "by48": 4,
+            "by6": 1,
+            "by72": 7,
+            "censored": 2,
+            "events": 14,
+            "horizon_h": 144,
+            "median_responders": 69.33333333333333,
+            "restricted_mean": 82.61458333333333
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "mildDown",
+      "time": {
+        "combined": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 7,
+            "by144": 16,
+            "by24": 15,
+            "by48": 16,
+            "by6": 3,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 15.0,
+            "restricted_mean": 14.0625
+          }
+        },
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 1,
+            "by144": 16,
+            "by24": 3,
+            "by48": 11,
+            "by6": 0,
+            "by72": 15,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 35.833333333333336,
+            "restricted_mean": 41.020833333333336
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "strongUp",
+      "time": {
+        "combined": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 14,
+            "by24": 9,
+            "by48": 12,
+            "by6": 0,
+            "by72": 12,
+            "censored": 2,
+            "events": 14,
+            "horizon_h": 144,
+            "median_responders": 24.0,
+            "restricted_mean": 47.625
+          }
+        },
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 0,
+            "by144": 11,
+            "by24": 3,
+            "by48": 11,
+            "by6": 0,
+            "by72": 11,
+            "censored": 5,
+            "events": 11,
+            "horizon_h": 144,
+            "median_responders": 32.833333333333336,
+            "restricted_mean": 66.13541666666667
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regime",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "stress",
+      "policy": "fixed",
+      "right_arm": "combined",
+      "scenario": "strongDown",
+      "time": {
+        "combined": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 3,
+            "by144": 16,
+            "by24": 16,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 16.0,
+            "restricted_mean": 15.5625
+          }
+        },
+        "regime": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 1,
+            "by144": 15,
+            "by24": 14,
+            "by48": 15,
+            "by6": 0,
+            "by72": 15,
+            "censored": 1,
+            "events": 15,
+            "horizon_h": 144,
+            "median_responders": 17.833333333333332,
+            "restricted_mean": 25.90625
+          }
+        }
+      }
+    }
+  ]
+}

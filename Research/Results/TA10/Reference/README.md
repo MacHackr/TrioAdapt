@@ -193,3 +193,61 @@ dem Filter mit Gedächtnis neun Eingriffe nötig, gegenüber acht
 unter TA‑07. Diese Paarung erreicht 7 von 14 Kriterien.
 [Effekte](../Comparisons/coordination-regime-vs-combined.csv) ·
 [Einzelverluste](../Comparisons/coordination-regime-vs-combined-losses.csv).
+
+## simglucose · 16 Belastungsszenarien
+
+[512 neue Verläufe](stress.csv) · [1.024 Prüfbelege](stress-verification.csv) ·
+[Nachfenster](stress-recovery.csv) · [Herkunft](stress.json)
+
+Jeweils acht Modelle und zwei Reizfolgen, festes Profil. Beim
+Wechsel von TA‑04 zum Wechselfilter nimmt die mittlere Zeit
+unter 70 in **allen 16 Szenarien** zu. Das gilt sowohl für die
+CGM-Messung als auch für das simulierte Plasma. Unter 54 steigt
+der CGM-Anteil in fünf Szenarien und bleibt in elf gleich. Die
+Zielzeit verbessert sich in neun Szenarien und verschlechtert
+sich in sieben. Die simulierten Rettungen steigen über die
+256 Versuche je Verfahren von 184 auf 232. Die Richtungen der
+16 Mittelwerte sind wegen der gemeinsam verwendeten Profile
+und Reizfolgen keine 16 unabhängigen Bestätigungen.
+
+| Störung | Δ TIR | Δ unter 70 | Δ unter 54 | Rettungen neu / bisher |
+|---|---:|---:|---:|---:|
+| Anstieg über drei Tage | −0,463 | +0,101 | 0 | 2 / 1 |
+| Rückgang über drei Tage | +0,090 | +0,264 | +0,004 | 12 / 9 |
+| Sechs Stunden Mehrbedarf | +0,130 | +0,109 | 0 | 5 / 1 |
+| Sechs Stunden Minderbedarf | +0,253 | +0,090 | 0 | 7 / 3 |
+| Richtungswechsel | −0,264 | +0,109 | +0,011 | 12 / 9 |
+| Messlücke | −0,017 | +0,122 | 0 | 9 / 6 |
+| Sensorfehler nach oben | +0,119 | +0,018 | 0 | 5 / 4 |
+| Druckartefakt | +0,188 | +0,101 | +0,090 | 78 / 72 |
+| Periphere Änderung | +0,004 | +0,098 | 0 | 8 / 4 |
+| Hepatische Änderung | −0,159 | +0,054 | 0 | 2 / 1 |
+| Verzögerte Aufnahme | +0,409 | +0,069 | 0 | 17 / 13 |
+| Ausgelassene Meldung | +0,481 | +0,231 | +0,014 | 13 / 7 |
+| Anstieg um 12 % | −0,076 | +0,094 | 0 | 2 / 1 |
+| Rückgang um 12 % | +0,329 | +0,148 | 0 | 9 / 5 |
+| Anstieg um 40 % | −0,532 | +0,029 | 0 | 1 / 1 |
+| Rückgang um 40 % | −0,188 | +0,152 | +0,014 | 50 / 47 |
+
+Die Differenzintervalle für CGM unter 70 liegen bei Druckartefakten
+(+0,047 bis +0,159 Punkte) und starkem Rückgang (+0,036 bis
++0,289) vollständig über null. In den übrigen 14 Szenarien
+schließen sie null ein. Beim starken Rückgang nimmt zudem die
+Zeit unter 70 im Modellplasma zu (+0,145 Punkte, Intervall
++0,043 bis +0,260). Beim Druckartefakt können künstlich
+zu niedrige Messungen selbst zusätzliche virtuelle Rettungen
+auslösen. CGM-Tiefs entsprechen dann nicht zwingend Tiefs im Modellplasma.
+
+Am ersten Tag nach sechs Stunden Mehrbedarf steigt die Zeit
+unter 70 von 0,130 auf 0,282 %, nach sechs Stunden Minderbedarf
+von 0,087 auf 0,326 %. Bei der fehlenden Mittagsmeldung
+überschreitet der Filter in drei von 16 Fällen fälschlich
+die Schwelle für einen globalen Wechsel.
+
+Auch [mit Gedächtnis gegenüber TA‑07](../Comparisons/stress-regimeMemory-vs-memory.csv)
+steigt der mittlere Anteil unter 70 in allen 16 Szenarien.
+[Innerhalb des Wechselfilters](../Comparisons/stress-regimeMemory-vs-regime.csv)
+verringert das Gedächtnis diesen Anteil nur in drei Szenarien
+und lässt ihn in 13 unverändert.
+[Effekte mit Intervallen](../Comparisons/stress-regime-vs-combined.csv) ·
+[Verluste](../Comparisons/stress-regime-vs-combined-losses.csv).
