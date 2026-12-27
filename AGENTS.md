@@ -357,3 +357,17 @@ If access fails, preserve the commit locally and report the failure.
   from any glucose outcome. Recheck TA-01 and TA-03 per-history
   digests and preserve all results, including the negative ones.
   Do not edit the existing fingerprinted exporters or simulations.
+
+## TA-22 delayed quantiles
+
+- Read `Research/Study/BANDS.md` and `BANDS_EVALUATION.md` before
+  changing or reproducing this experiment. Keep TA-01 intact.
+  Only use independently reset synthetic worlds. No live input,
+  user settings, external actuation or parameter selection.
+- Score the forecast at its original horizon and context before
+  any replacement. Discard open labels across breaks and count
+  them. Never treat a bound on the number of online errors as a
+  guarantee about glucose or an unobserved alternative action.
+- Always run both fixed and updated limits and the original
+  predictive design. Check all historical SHA-256 values and keep
+  the two stimulus groups separate from the prior cohorts.
