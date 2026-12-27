@@ -207,6 +207,44 @@ Größe und welchen Abstand man verlangt.
 [Gepaarte Differenzen](Analysis/primary-trio-effects.csv) ·
 [Verlaufsprüfung](Measurements/primary-trio.json)
 
+### Fällt die Antwort bei strengerer Annäherung anders aus?
+
+**Nach einem vorübergehenden Wechsel ja.** Hier beginnen die
+120 Stunden mit der Rückkehr des Bedarfs zum Ausgangswert. Jede
+Änderung des Abstands betrifft ausschließlich die Auswertung.
+Sämtliche Regler, Sensorwerte und Vergleichsläufe bleiben gleich.
+10 mg/dl ist die Hauptgrenze dieser Zusatzanalyse. Bei 5 und
+20 mg/dl werden dieselben Paare noch einmal betrachtet.
+
+| Vorherige 24 h | Abstand bis | Mittlere Zeit in h, TrioAdapt / Trio | Differenz in h [95-%-Intervall] | Kürzer / gleich / länger | Am Ende offen |
+|---|---:|---:|---:|---:|---:|
+| +25 % | 5 mg/dl | 22,51 / 30,46 | −7,96 [−23,82 bis +5,36] | 10 / 0 / 22 | 0 / 2 |
+| +25 % | 10 mg/dl | 12,30 / 9,61 | +2,70 [−5,15 bis +10,14] | 12 / 3 / 17 | 0 / 0 |
+| +25 % | 20 mg/dl | 1,93 / 0,70 | +1,24 [−1,40 bis +4,42] | 2 / 24 / 6 | 0 / 0 |
+| −25 % | 5 mg/dl | 22,53 / 45,20 | −22,67 [−44,50 bis −4,10] | 16 / 0 / 16 | 0 / 3 |
+| −25 % | 10 mg/dl | 17,13 / 12,36 | +4,77 [−3,09 bis +9,71] | 4 / 0 / 28 | 0 / 0 |
+| −25 % | 20 mg/dl | 6,59 / 3,43 | +3,16 [−1,83 bis +7,34] | 5 / 11 / 16 | 0 / 0 |
+
+Je Zeile 32 Paare, bei acht Profilen mit je vier Startwerten.
+Kürzer, gleich und länger beziehen sich auf die begrenzte Zeit
+von TrioAdapt im Vergleich zum Original. Die Differenzen wurden
+vor dem Runden gebildet. Die Intervalle gelten je Vergleich
+einzeln. Die sechs Zeilen sind keine unabhängigen Wiederholungen.
+
+Nach dem eintägigen Minderbedarf liegt die mittlere Zeit bei der
+engsten Grenze gut 22 Stunden niedriger. Trotzdem ist die Zeit in
+genau **16 von 32 Paaren länger**. Bei 004/4104 stehen zum Beispiel
+21,5 Stunden einem offenen Verlauf mit 120 angerechneten Stunden
+gegenüber. Bei 009/4104 sind es umgekehrt 46 Stunden 25 Minuten
+gegenüber 21 Stunden 55 Minuten. Die Verteilung der Zeitunterschiede
+erklärt, wie sich Mittelwert und Zahl der früheren Annäherungen
+unterschiedlich entwickeln können. Der Vorzeichenwechsel zwischen
+5 und 10 mg/dl erlaubt keine allgemeine Rangfolge der Verfahren.
+
+[Abstände des lernenden Reglers](Measurements/primary-controllers-distances.csv) ·
+[Abstände des Originals](Measurements/primary-trio-distances.csv) ·
+[Paare und Intervalle](Analysis/primary-trio-effects.csv)
+
 ## Mahlzeitengedächtnis und Trio auf 301–308
 
 Das interne Signal reagiert bei festem Profil binnen 24 Stunden

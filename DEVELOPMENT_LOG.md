@@ -5887,3 +5887,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Vier Zählgrenzen, Zurücksetzen, Sensor und Modell. Jede der 81 Regeln zeigt beide Ereigniszahlen, fünf Szenarien und die mittleren Zeitdifferenzen über je 32 Paare. Die Differenz gegenüber konstantem Bedarf und der Wert aus den 14 ursprünglichen Kriterien bleiben getrennt.
 - Der Generator kontrolliert Prüfsummen, 410 Gruppeneinträge, 162 Gegenüberstellungen und alle Einzelbedingungen neu. 33 Python-Tests und vollständiger Offline-Browserlauf mit Tastatur, 16 Breiten und zwei unauffälligen axe-Prüfungen bestanden. Sichtproben bei 320, 390, 717 und 1.280 Pixeln einschließlich eines direkten Regel-Links.
 - Zuletzt Regelabstand ausgeschrieben, Minuteneinheit und Ausrichtung auf kleinen Geräten präzisiert. Einzeldatei neu erzeugt und bytegleich überprüft. Die lokale Browserwiederholung ist gestartet.
+
+## 2026-12-27 20:57 · 562 · TA‑13 · Einfluss des gewählten Sensorabstands
+
+- Die Simulationen bleiben unverändert. Die Ergebnistabelle stellt für die beiden 24-Stunden-Wechsel beim festen Profil alle drei vorher festgelegten Abstände gegenüber. Bei 5 mg/dl kehrt sich der mittlere Zeitunterschied gegenüber 10 mg/dl in beiden Richtungen um.
+- Die Cloud-Verbindung ist unterbrochen. Aus den veröffentlichten Hauptkurven auf GitHub unabhängig alle 1.161.984 vollständigen Sechsstundenfenster in V8 einzeln gezählt. Beginn und Dauer der Annäherung sowie erneute Abweichungen stimmen in 768 Kombinationen mit TA‑13 überein. Alle sechs Tabellenzeilen gegen die gepaarten Zeiten und veröffentlichten Intervalle geprüft.
+- Der lokale Wiederholungstest für das vorherige Regelraster bestand vor der Unterbrechung einschließlich der zwei axe-Prüfungen. Interaktive Darstellung der Annäherungszeiten und Wiederaufnahme der weiteren Referenzreihen folgen nach Wiederherstellung des Arbeitsrechners.
