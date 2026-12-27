@@ -2172,3 +2172,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Die zweite Gruppe bestimmt ausschließlich den gewählten
   Trainingsdurchgang. Vor Öffnung der nächsten Gruppe müssen
   alle ganzzahligen Ausgänge der Swift-Version geprüft sein.
+
+## 2026-12-27 03:11 · 159 · TA‑10 · Gewählte Klassifikation und vollständiger Swift-Abgleich
+
+- Beide Lernverfahren haben im 35. Durchgang den kleinsten
+  Verlust in der Gruppe für den Trainingsstopp. Absoluter
+  Fehler der geschätzten logarithmischen Größe 0,148753
+  bei reiner Häufigkeit, 0,118995 linear und 0,101163 mit
+  dem Netz. Fehler nach Störungsmuster separat dokumentiert.
+- Die Zunahme der Kreuzentropie durch Quantisierung liegt in
+  beiden Gruppen unter der festgelegten Grenze. Sämtliche
+  5.643.781 ganzzahligen Ausgaben der übertragenen Swift-Funktion
+  sind identisch. Auswahl und Parameter jetzt unverändert
+  lassen. Die nächste getrennte Gruppe stimmt die Erinnerung ab.

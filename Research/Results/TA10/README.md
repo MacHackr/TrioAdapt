@@ -61,3 +61,49 @@ Sie dürfen die Gewichte weder unmittelbar mitlernen noch eine
 unabhängige Prüfung ersetzen. Seltene Randwerte können in
 einzelnen Gruppen nahezu fehlen. Die sehr geringe Lernmasse
 dort begrenzt die Aussagekraft einer Randschätzung.
+
+## Wie informativ ist eine Stunde?
+
+Die beiden Lernverfahren erreichen ihr jeweiliges Minimum im
+**35. von 36 Durchgängen**. Alle [72 Zwischenwerte](Training/epochs.csv)
+und die [getrennten Fehler je Untergruppe](Training/indicators.csv)
+sind dokumentiert. Die Tabelle gilt für die Gruppe zum Trainingsstopp.
+Das Ziel ist die logarithmische Veränderung des simulierten
+Bedarfs **relativ zum zugehörigen Profil**, einschließlich des
+zusätzlich eingestellten Anfangsfehlers. Der mittlere absolute
+Fehler ist daher keine Anzahl von Glukoseeinheiten und keine
+unmittelbare Prozentangabe. Bei der Kreuzentropie und dem
+kumulierten Verteilungsfehler sind kleinere Werte günstiger.
+
+| Verfahren | Kreuzentropie | Absoluter Fehler | Gerichteter Fehler | Verteilungsfehler |
+| --- | ---: | ---: | ---: | ---: |
+| Häufigkeit allein | 1,887106 | 0,148753 | +0,001179 | 0,073916 |
+| Lineare Klassifikation | 1,687063 | 0,118995 | +0,001016 | 0,056620 |
+| Netz mit 24 verdeckten Einheiten | 1,539254 | 0,101163 | +0,002591 | 0,046406 |
+| Ganzzahlige Umsetzung | 1,539254 | 0,101163 | +0,002590 | 0,046406 |
+
+Beim ganzzahligen Modell beträgt der mittlere absolute Fehler
+0,108261 in simglucose und 0,094065 in Hovorka. Die gemeinsame
+Richtung nahe null verdeckt Fehler mit entgegengesetztem
+Vorzeichen. Bei häufiger ausgelassenen Essensmeldungen sind es
++0,025241, bei verstreuten Ausfällen +0,020591 und bei
+zeitlich begrenztem Messversatz −0,014837. Diese Teilgruppen
+enthalten auch verschiedene Störungsverläufe. Ein unmittelbarer
+Kausaleffekt der jeweiligen Störung ist daraus nicht ableitbar.
+
+Die [Übertragung](Training/fit-report.json) in ein
+[ganzzahliges Format](Training/classifier.json) erhöht die
+Kreuzentropie der Lerngruppe um rund 0,00000045. In der
+Stoppgruppe fällt sie um rund 0,00000017. Die größte Änderung
+einer einzelnen Klassenzuordnung beträgt rund 0,000139 auf
+einer Skala von null bis eins. Der Unterschied zum ungerundeten
+Modell und die Übereinstimmung der beiden ganzzahligen
+Implementierungen sind verschiedene Prüfungen.
+
+Für jede der 513.071 zulässigen Stunden wurden alle elf
+Ausgangswerte aus der [Swift-Rechnung](../../../Trio/Sources/APS/TrioAdapt/Control/RegimeEvidence.swift)
+mit dem unabhängigen ganzzahligen Python-Programm verglichen.
+[5.643.781 von 5.643.781 Werten](Training/parity.json)
+stimmen exakt überein. Das ist eine technische Übereinstimmung
+auf den dokumentierten Eingaben. Sie sagt noch nichts über die
+Erkennung von Wechseln oder die Glukosewirkung aus.

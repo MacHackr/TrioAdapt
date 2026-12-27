@@ -1,0 +1,16 @@
+{
+  "fit": {
+    "logits": 4837558,
+    "observations": 439778,
+    "payload_sha256": "5a6019b3afc89565694b4d930cc9d45235a0bcecf3d51ac1045319404405dbd0"
+  },
+  "method_sha256": "face8a84cea2e977a1589032984b8b320fc37882dbd721ba1e1b9f011d8d0a0c",
+  "report_sha256": "50002a8a07475e07ee9f7c1ffd570ce13a495716d3f4d7dc4f3afd6675dab775",
+  "stopping": {
+    "logits": 806223,
+    "observations": 73293,
+    "payload_sha256": "dc0f88538d58b6f3b165403bb631df3e319e6a0c64d09ad353ead60823ef46e1"
+  },
+  "swift_sha256": "cef43ef2cc60a3fb145b6f1a82ce5626caf02c5401240f39cb0dddbf10168b43",
+  "verifier_sha256": "bf1319540b2d5078f1a0c819813925bb62e7e88fb7987b21d19f13072b0120fc"
+}
