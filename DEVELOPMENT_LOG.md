@@ -3619,3 +3619,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Prüfsumme der Auswahl 90aa93df719686a98e0c5b601e480d0542a02c7762de2e7646241ad0eda0de88.
   Keine reservierten Fälle geöffnet. Erst nach diesem Push die neue
   Fassung aus diesem Git-Stand bauen und die Testreihe beginnen.
+
+## 2026-12-27 07:44 · 261 · TA-01 · Zehn direkte Hauptkurven als Rechenkontrolle
+
+- Die unveränderten zehn Einzelmessungen für 003/4101 stimmen mit
+  der gemeinsamen Berechnung überein. 3.422.450 Ausgabebytes,
+  8.624 ausgeführte und 14.416 gemeinsam genutzte Aufrufe.
+  Der Quellabgleich mit der festen Basis und der Vergleich des
+  Einzeleinstiegs gingen der Prüfung voraus.
+- Unabhängiger erneuter Aufruf ohne Schreibschalter bestätigt
+  8ed5d16d54828b531612ed1c7f2e2eddacb9fb1501e84af742baa3dbbceea8dc.
+  Hauptgruppe bleibt in ihrem eigenen Einzelmessordner.
+- Nächster Schritt sind die direkten Prüfungen je Zusatzgruppe.
+  Keine Freigabe der Störfälle vor allen 16 Direktvergleichen.
