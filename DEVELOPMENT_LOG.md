@@ -6036,3 +6036,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 160 Fallpaare und 2.240 Zeitabschnitte aus den Rohverläufen rekonstruiert. Die 140 Gruppen, komprimierten Lernkurven und Einzelpaare anschließend nur mit den gesicherten Artefakten erneut verifiziert.
 - Bei sinkendem Bedarf unter täglicher Prüfung verliert der erste Entwurf im Mittel 159,06 Zielminuten am Sensor und 158,75 im Modell. Die Zeit unter 70 steigt in beiden Kanälen.
+
+## 2026-12-27 22:23 · 591 · TA‑25 · Zweites Modell · Besser als der eigene Kontrollregler, schlechter als Trio
+
+- Alle 4.352 Vergleiche der sechs zusammengehörigen Modellwelten und 2.448 Zusammenfassungen aus 480 Verläufen überprüft. Die Variante mit Online-Lernen gewinnt bei Rückgang gegenüber dem Gegenversuch ohne Lernen über die konstante Differenz hinaus 110 Zielminuten pro Fall.
+- Am Endpunkt liegt das lernende System trotzdem 159,06 Zielminuten hinter Trio. Die Verbesserungen gegenüber der eigenen Kontrolle lassen keine positive Gesamtbewertung gegenüber dem Original zu.

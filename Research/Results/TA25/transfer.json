@@ -1,0 +1,19 @@
+{
+  "cases": 4352,
+  "groups": 2448,
+  "histories": 480,
+  "inputs": {
+    "TA03/transfer-adapt-ablation.csv": "16eeed42aa20305f391479b6e7a44b7ae7af356f36cc8483385b295d25da92ca",
+    "TA03/transfer-trio.csv": "837ab2740fe11efd5de4982e0ea3bb1fcb9a9133a8b5f60076a0c6b6d4ecd66f",
+    "TA13/Measurements/transfer-controllers.json": "ed02c5493afb37723d2e4c9e27bc89dc7f5c56f2b9ee07ac5f54309f17cb0a8a",
+    "TA13/Measurements/transfer-trio.json": "19316877b52eebb2f131f728aab275438b9b821d3834094b5dcae6e10c93eccf"
+  },
+  "outputs": {
+    "transfer-cases.csv": "44891ae7f652e82bd34fb91f500aac26480ec51a6afe0180d1f30c0593ec657b",
+    "transfer-groups.csv": "e300ac32f4c5249dc2b5776fb933717b9cb68615fe50f1f4daa52c127f3ba3a2",
+    "transfer-profiles.csv": "cb15fafa928513b059273b2171a2d9eaf5628b5f80704dcc6bafcbbe20a382ab"
+  },
+  "plan": "transfer",
+  "profiles": 2176,
+  "units": 16
+}

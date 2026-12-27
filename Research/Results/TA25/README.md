@@ -128,3 +128,37 @@ einen Anstieg. Nach Weglassen eines einzelnen Profils reicht der
 Mittelwert der anderen sieben von −29,29 bis +12,14 Minuten.
 Die [Kombination von TA‑04](../TA04/README.md) ist eine andere
 Methode und gehört nicht zu diesem Dreiervergleich.
+
+## Zweites Modell · Besser als der eigene Kontrollregler, schlechter als Trio
+
+[Gruppen](transfer-groups.csv) · [Profile](transfer-profiles.csv) ·
+[Fälle](transfer-cases.csv) · [Prüfsummen](transfer.json)
+
+Bei täglich geprüftem Profil sind die Änderungen über jeweils 16
+Fälle summiert. Der zusätzliche Lerneffekt zieht den Unterschied
+mit und ohne Nachlernen bei konstantem Bedarf vom Unterschied
+bei veränderlichem Bedarf ab.
+
+| Verlauf | Mit Lernen | Ohne Lernen | Trio | Zusätzlicher Lerneffekt |
+|---|---:|---:|---:|---:|
+| Konstant | 9 | 12 | 9 | — |
+| Anstieg | 10 | 8 | 12 | +5 |
+| Rückgang | 23 | 30 | 20 | −4 |
+| Ein Tag Anstieg | 13 | 11 | 10 | +5 |
+| Ein Tag Rückgang | 19 | 20 | 16 | +2 |
+
+Bei dauerhaftem Rückgang spart das Lernen sieben Änderungen
+gegenüber der ansonsten gleichen Regelung, davon drei schon bei
+konstantem Bedarf. Gegenüber Trio bleiben **drei zusätzliche
+Änderungen**. Bei Anstieg kehrt sich die Richtung um. Hier braucht
+die lernende Version zwei Änderungen mehr als ihre Kontrollversion,
+aber zwei weniger als Trio.
+
+Beim Rückgang gewinnt das Lernen je Fall 143,44 Zielminuten gegenüber
+der eigenen Kontrolle. Davon entfallen 33,44 auf den Unterschied
+bei konstantem Bedarf und 110,00 auf die zusätzliche Differenz.
+In allen acht Profilen ist die zusätzliche Differenz positiv.
+Trotzdem fehlen gegenüber Trio 159,06 Minuten, denn die Fassung
+ohne Lernen liegt bereits 302,50 Minuten zurück. Unter 70 verbessert
+das Lernen die zusätzliche Differenz um 146,56 Minuten. Auch hier
+bleiben gegenüber Trio 97,81 zusätzliche niedrige Minuten.
