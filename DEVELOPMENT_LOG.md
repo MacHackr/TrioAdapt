@@ -4893,3 +4893,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Der Prüfstand berechnet aus beiden täglichen Verläufen lokal, welche Prüftermine bei neun möglichen Fristen übrig bleiben. Trennung von Terminregel und Unterschied der Regler, Schnittmenge aus weniger Angeboten, weniger Änderungen und unveränderten oder günstigeren Glukosezeiten. Die Auswahl ist auf Gruppen-, Profil- und Ereignisebene möglich.
 - 27 Swift-Tests in sechs Gruppen bestanden, darunter der Richtungswechsel zwischen zehn und fünfzehn Minuten und die Vollständigkeit sämtlicher Gruppen. Die geteilten Typen sind ohne Paketschalter geprüft. Für die spätere Release-Gegenprobe wurden alle 54 Zeilen je Verfahren mit den TA‑18-Vergleichsfeldern verbunden. Die native Oberfläche benötigt weiterhin die Apple-Prüfung.
+
+## 2026-12-27 12:16 · 372 · TA‑22 · Getrennte Auswertung von Vorhersage, Suche und Glukoseverlauf
+
+- Die vorab festgelegten Vergleiche bleiben nach Modellfamilie und ursprünglichen Reizen getrennt. Die Studie verwendet die historische Paarung, exakte Ganzzahlanteile und das gemeinsame Ziehen ganzer Profile. Für alle 16 Störungen gilt nur die feste Regel. Die Tageszeiten berücksichtigen die tatsächliche Messabdeckung. Die Überschneidung zwischen geringerer Verlustsumme und schlechteren Glukosezeiten ist rein beschreibend.
+- Fünf weitere Tests mit bereits veröffentlichten Ersatzreihen bestanden, darunter der identische Hauptgruppenbericht beider Auswerter, alle Störfälle, die Beschränkung auf zwei Profile trotz acht Startwerten und eine absichtlich gegenläufige Prognoseverbesserung. Noch keine Messreihe des neuen Verfahrens geöffnet.

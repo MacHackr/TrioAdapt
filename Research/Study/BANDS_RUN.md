@@ -105,3 +105,42 @@ Fälligkeiten, Fehler und Verluste unabhängig nachrechnen. Die
 Entscheidungszähler werden dabei auf Konsistenz und die Dateien
 auf Prüfsummen geprüft. Zur erneuten **inhaltlichen** Prüfung
 jeder einzelnen Suchentscheidung sind die Rohläufe erforderlich.
+
+## Festgelegte Vergleiche
+
+Im Verzeichnis `Research/Results/TA22` müssen die veröffentlichten
+Messreihen und ihre Manifeste vollständig vorliegen. Das Skript
+wiederholt die Prognoseprüfung vor jedem Vergleich. Zum Erzeugen
+neuer Tabellen nur beim ersten Aufruf des jeweiligen Plans
+`--write` anhängen. Bei bereits vorhandenen abweichenden Dateien bricht es ab.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+for plan in freshS freshH primary transfer stress
+do
+    python3 Research/Study/band_analysis.py "$plan"
+done
+for plan in primary transfer stress
+do
+    python3 Research/Study/band_analysis.py "$plan" --trio
+done
+```
+
+Die Auswertung `*-forecast.csv` gibt je Ereignis, Prüfregel,
+Horizont und Kontext die Anzahl aller Prognosen und Verluste an.
+Die mittleren Quantilverluste sind Summen für die drei Quantile
+geteilt durch die dreifache Zahl tatsächlich aufgelöster Prognosen.
+Feste Vergleichsgrenzen gelten auf genau dem angegebenen Verlauf.
+Der feste geschlossene Arm liefert einen eigenen Verlauf.
+
+`*-search.csv` enthält dieselben Summen der Entscheidungsgründe
+wie die Einzelprotokolle, getrennt nach Versuchsbedingungen.
+Die deskriptive Tabelle `*-agreement.csv` zählt Fälle mit geringerem
+Verlust auf dem eigenen Verlauf und deren Überschneidung mit
+besseren oder schlechteren Glukosezeiten im geschlossenen Versuch.
+Diese Zusatzfrage folgt TA‑21 und ändert kein Urteil über die
+14 vorab festgelegten Anforderungen. Für die 16 Störungen mit
+ausschließlich festem Profil gibt es kein Gesamturteil. Bei den
+regelmäßigen Lücken werden je Tag nur die tatsächlich beobachteten
+20 Stunden für die Sensorzeiten berücksichtigt. Die Plasmaauswertung
+umfasst weiterhin alle 24 Stunden.
