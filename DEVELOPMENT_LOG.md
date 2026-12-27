@@ -5673,3 +5673,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 8 Profilarchive mit 320 separat neu ausgewerteten CSV-Verläufen und 737280 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
 - Zusammen mit Pilot, 201–208, 301–308, 401–404 und den alternativen Tagesregeln stehen damit die ersten sechs vollständigen Reihen als überprüfbare CSV-Originale bereit. Alle weiteren Reihen bleiben bis zum regulären Abschluss ausgeschlossen.
+
+## 2026-12-27 18:37 · 525 · Zweite Originalwiedergabe mit beiden Messkanälen
+
+- Die vorab ausgewählte Vergleichsfahrt TA04 202/9101 down-standard läuft im separat gebauten gemeinsamen Swift-Modul erneut durch. Alle 1.728 Messpunkte der sechs Auswertungstage liegen vor. Beide Prüfer stimmen für CGM und Modellklassen mit den ausgelieferten Daten überein. Das Original weist zwei Änderungen und fünf modellierte Rettungen aus.
+- Die serielle Wiederholung der betroffenen und benachbarten Gruppen im selben Debug-Programm besteht mit 35 Tests in sieben Gruppen. Der größere serielle Lauf ist noch offen. Keine Apple-Laufzeitprüfung.
