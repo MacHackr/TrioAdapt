@@ -4484,3 +4484,13 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   14 Hilfstests und 858 lokale Verweise bestanden. SwiftUI und
   Rendertests geparst. Keine Ausführung im iOS-SDK. Später
   TRIOADAPT_COMPLETE_GROUPS=1 nach allen fünf Originalgruppen.
+
+## 2026-12-27 10:28 · 321 · TA‑04 · Originalreferenz 207
+
+- Die unveränderte Trio-Einzelrechnung für 207/9101 ergänzt
+  zehn vollständige Acht-Tage-Verläufe. 70/80 Fälle aus den
+  Rohdaten nachbewertet, gegen Reize und früheren Tabellenanfang
+  geprüft. SHA-256 der Zwischenfassung
+  990e2cbf0e68dd9e1e98329a2e567c4f1704a9873c080462fac03505d0a5d187.
+- Das siebte iPhone-Paket wurde erzeugt. Alle sieben Pakete stimmen
+  mit den gemessenen Tabellen überein. 208 bleibt offen.
