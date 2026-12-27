@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "band_analysis.py": "08fd7a88d40f1d301fffe62f98ed23988395f674ef0987dbc7b74169836b0e46",
+    "band_runner.py": "069f4eb03497aea56be162047842b8d682b4c929065e45f95bf1b62759104bbf",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "measurements": "61c504ad8a9c4477ba2686cbe6cfa10467ea1870f9832eeedbe1eacd1d7f33b2",
+    "pool_analysis.py": "c0bd00c030b3244aa76814e3400cf0dc3df65c90fd740b069c8430f24c77c598"
+  },
+  "outputs": {
+    "stress-agreement.csv": "d737c9d3274b098b6a9a1525aa7bd8f278f7547fcfcaf63791408c676cbcfb2b",
+    "stress-forecast.csv": "df7a1e9133cb6a942fcc0282364d4f8fb4e0444dbe5f05e4b2e0e4f86dbf70c3",
+    "stress-onlineBand-vs-adapt.csv": "58d7b495dee28b262a62d4e593cb72521e312400172cd3c31a4abc603d41ccf9",
+    "stress-onlineBand-vs-adapt.json": "9ebb6f5163b8f5c90bac2b0de7b52c863848a61c900ca22c23564d1815f2cabd",
+    "stress-onlineBand-vs-staticBand.csv": "88d6c1c031b1f4680c0b1998fe8024eaac38525dd17b02d644949fe669265d57",
+    "stress-onlineBand-vs-staticBand.json": "dabab0839a731ebbfab359b5f2d41c2240d12c19f3932d681a39210218c69173",
+    "stress-search.csv": "e96fb428475a2cc75fab003482db1a9579bd509ed8590d503a3f86d582222d4d"
+  },
+  "plan": "stress"
+}

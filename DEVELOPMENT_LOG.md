@@ -5173,3 +5173,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die unveränderte Trio-Auswertung mit dem ausgedünnten Kalender liegt für 201/9101 vor. Fünf von 40 Verläufen als Teilstand gesichert. SHA-256 der Tabelle `225801886e7cfa41f0bf14d4de535d867a93f43bfb0488cfedacd80b806df37b`.
 - Die zugehörigen fünf mobilen Datensätze anhand der Rohverläufe erzeugt und gegen die Ergebnistabelle nachgeprüft. Keine Teilgruppenwertung.
+
+## 2026-12-27 14:35 · 424 · TA‑22 · Störungen und langsame Wechsel mit festen Profilen
+
+- 768 Versuche und 1.179.648 Entscheidungen beider Intervallverfahren, 2.308.480 auswertbare Vorhersagen. Die unabhängige Rechnung und der zweite Berichtsdurchlauf stimmen überein.
+- Auf eigener Messfolge 49/256 geringere Verluste, darunter 28 Verschlechterungen bei mindestens einer Glukosegröße im geregelten Vergleich. In 15/16 Szenarien weniger Zielzeit als bei festen Grenzen. Bei starkem Rückgang als einziger Ausnahme mehr niedrige Zeit unter beiden Grenzen.
+- Keine täglichen Eingriffe vorgesehen. Der getrennte Vergleich mit Trio folgt nach Abschluss der Originalreferenz.

@@ -342,3 +342,45 @@ Entwurf von TrioAdapt.
 [Gemeinsame Fälle](Analysis/transfer-agreement.csv) ·
 [Feste Grenzen](Analysis/transfer-onlineBand-vs-staticBand.csv) ·
 [Erster Entwurf](Analysis/transfer-onlineBand-vs-adapt.csv)
+
+## Störungen und langsame Wechsel mit festen Profilen
+
+Die 16 Störungen umfassen je 16 identische Ausgangssituationen pro
+Verfahren. Über alle drei Verfahren liegen 768 Läufe vor. Bei den
+beiden Verfahren mit Vorhersageintervallen konnten von 2.338.048
+Vorhersagen 2.308.480 anhand des später beobachteten Wertes beurteilt
+werden. Beide verwerfen je 4.608 Zeitpunkte und beginnen nach
+Unterbrechungen erneut mit einer Aufwärmphase. Die Suchprüfung zählt
+bei den lernenden Grenzen 16.010 ungeordnete Fälle.
+
+Auf der eigenen Beobachtungsfolge ist der mittlere Quantilverlust
+der lernenden Grenzen 7,587 gegenüber 7,373 bei festen Grenzen.
+Er fällt in 49 von 256 Verläufen kleiner aus. In 28 dieser 49 ist
+mindestens ein Glukosemaß im paarweisen Vergleich der geregelten
+Verläufe schlechter. Im gesamten Vergleich betrifft das 165 von 256.
+Die Profile bleiben durchgehend fest. Eine Einsparung manueller
+Eingriffe kann in dieser Gruppe nicht beobachtet werden.
+
+| Szenario | Zielzeit | Unter 70 | Unter 54 | Modellrettungen |
+|---|---:|---:|---:|---:|
+| Langsamer Anstieg | −0,669 | +0,011 | 0 | 1 / 1 |
+| Langsamer Rückgang | −0,152 | +0,090 | +0,014 | 8 / 9 |
+| Richtungswechsel | −0,336 | −0,072 | +0,004 | 10 / 11 |
+| Kurzer Anstieg | −0,452 | +0,033 | 0 | 2 / 3 |
+| Kurzer Rückgang | −0,416 | +0,036 | 0 | 4 / 5 |
+| Nicht angekündigte Mahlzeit | −0,651 | −0,036 | 0 | 7 / 9 |
+
+Die ersten drei Spalten nach dem Szenario zeigen Differenzen in
+Prozentpunkten, jeweils lernend gegenüber fest. Die letzte Spalte
+zählt Ereignisse in derselben Reihenfolge. In **15 von 16**
+Szenarien sinkt die mittlere Zielzeit. Die Ausnahme ist der starke
+Rückgang mit +0,047 Punkten. Dort steigen aber die Zeitanteile unter
+70 und unter 54 um 0,018 und 0,011 Punkte. Es ergibt sich auch in
+diesem Versuch kein gemeinsamer Vorteil.
+
+[Messwerte](stress-measurements.csv) · [Prüfung](stress.json) ·
+[Kontexte](Analysis/stress-forecast.csv) ·
+[Suche](Analysis/stress-search.csv) ·
+[Gemeinsame Fälle](Analysis/stress-agreement.csv) ·
+[Feste Grenzen](Analysis/stress-onlineBand-vs-staticBand.csv) ·
+[Erster Entwurf](Analysis/stress-onlineBand-vs-adapt.csv)
