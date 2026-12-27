@@ -208,6 +208,34 @@ def outputs(page):
     check(daily_row("up")[:2] == ["5 / 8","+104,84"], "rule reset")
     page.locator("#gridSignal [data-reading=sensor]").click()
     rules.evaluate("e => e.open=false")
+    recovery = page.locator("#annaeherung")
+    recovery.evaluate("e => e.open=true")
+    marks = page.locator("#recoveryRead strong")
+    means = page.locator("#recoveryMean dd:first-of-type")
+    choice = page.locator("#recoveryChoice")
+    hour = page.locator("#recoveryHour")
+    check(choice.input_value() == "pulseDown" and hour.input_value() == "24" and
+          marks.all_text_contents() == ["31 von 32"]*2, "recovery at one day")
+    check(means.all_text_contents() == ["17,13 h","12,36 h","+4,77 h"],
+          "return after temporary fall", means.all_text_contents())
+    page.locator("#recoveryLimit [data-limit='5']").click()
+    check(marks.all_text_contents() == ["23 von 32","16 von 32"] and
+          means.all_text_contents()[:2] == ["22,53 h","45,20 h"], "strict recovery definition")
+    check(page.locator("#recoveryMean p b").all_text_contents() == ["16","0","16"],
+          "mean shift despite equally frequent shorter and longer times")
+    hour.press("End")
+    check(hour.input_value()=="120" and marks.all_text_contents() == ["32 von 32","29 von 32"],
+          "open records after a temporary shift")
+    page.locator("#recoveryLimit [data-limit='20']").click()
+    choice.select_option("down")
+    hour.press("End")
+    check(hour.input_value()=="144" and marks.all_text_contents()==["18 von 32","9 von 32"],
+          "open records at day six")
+    page.locator("#recoveryLimit [data-limit='10']").click()
+    hour.evaluate("el=>{el.value=24;el.dispatchEvent(new Event('input'))}")
+    check(marks.all_text_contents()==["0 von 32"]*2 and
+          page.locator("#recoveryRead .once").count()==25, "first and lasting agreement")
+    recovery.evaluate("e => e.open=false")
     check(page.locator("#phoneView .mini-flow b").all_text_contents() ==
           ["215 min","240 min","275 min","145 min"], "device walk-through")
     page.locator("[data-panel=group]").click()

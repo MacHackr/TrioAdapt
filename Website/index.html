@@ -163,6 +163,36 @@
           </div>
         </div>
         <p class="source">Einzelfälle zeigen, wo ein Mittelwert täuschen kann. <a data-doc="Results/TA24/README.md">Minutengenauer Vergleich der Messzeitpunkte ↗</a></p>
+        <details id="annaeherung" class="fold recovery">
+          <summary><span><b>Wie lange wirkt ein Wechsel nach?</b><small>Sensorverlauf mit und ohne Störung</small></span><i aria-hidden="true"></i></summary>
+          <div class="recovery-intro">
+            <p>Ein früher Ausschlag des internen Faktors sagt wenig darüber aus, wann sich die Glukose wieder einpendelt. Deshalb vergleichen wir jeden Regler mit einem zweiten Lauf desselben Reglers bei konstantem Bedarf.</p>
+            <p>Für die Annäherung müssen in einem Zeitraum von sechs Stunden mindestens 58 der 72 Messungen nah genug am Kontrollverlauf liegen. Danach muss jedes weitere Sechsstundenfenster bis zum Ende bestehen. Das lässt sich erst im Rückblick beurteilen.</p>
+          </div>
+          <div class="recovery-controls">
+            <label for="recoveryChoice">Bedarf<select id="recoveryChoice"></select></label>
+            <div class="recovery-tolerance">
+              <span>Abstand in mg/dl, höchstens</span>
+              <div class="seg" id="recoveryLimit" role="group" aria-label="Erlaubter Abstand in Milligramm pro Deziliter">
+                <button type="button" data-limit="5">5</button>
+                <button type="button" data-limit="10">10</button>
+                <button type="button" data-limit="20">20</button>
+              </div>
+            </div>
+          </div>
+          <div class="recovery-panel">
+            <div class="recovery-axis">
+              <label id="recoveryOrigin" for="recoveryHour"></label><output id="recoveryMark" for="recoveryHour"></output>
+            </div>
+            <input id="recoveryHour" type="range" min="6" step="1" value="24">
+            <div class="recovery-scale" aria-hidden="true"><span>6 h</span><span id="recoveryEnd"></span></div>
+            <div class="recovery-key" aria-hidden="true"><span><i class="settled"></i>Durchgehend angenähert</span><span><i class="once"></i>Nur zeitweise nah genug</span><span><i></i>Noch kein passendes Fenster</span></div>
+            <div id="recoveryRead" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div id="recoveryMean"></div>
+          <p class="source" id="recoveryMethod"></p>
+          <p class="source">32 Paare mit festem Profil. Die Modellintervalle von 95 % stammen aus dem wiederholten Ziehen ganzer Profile. Die Annäherung ist kein Maß für Zielzeit oder Sicherheit. Auch zwei niedrige Verläufe können dicht beieinanderliegen. <a data-doc="Results/TA13/README.md">Zeitmaß und Gegenproben ↗</a></p>
+        </details>
       </div>
     </section>
     <section class="frame section" id="lernen" aria-labelledby="learningHeading">
@@ -383,6 +413,8 @@
   <script src="scripts/pair.js"></script>
   <script src="scripts/plot.js"></script>
   <script src="scripts/browser.js"></script>
+  <script src="data/recovery.js"></script>
+  <script src="scripts/recovery.js"></script>
   <script src="scripts/learning.js"></script>
   <script src="data/grid.js"></script>
   <script src="scripts/grid.js"></script>

@@ -772,6 +772,61 @@ footer .brand svg { width: 32px; height: 31px }
   #gridResult td:nth-child(n+3):not(:last-child)::before { margin: 0 }
 }
 
+.recovery { margin-top: 40px }
+.recovery[open] { padding-bottom: 30px }
+.recovery-intro, .recovery-controls, #recoveryRead { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 6% }
+.recovery-intro { color: var(--muted); line-height: 1.55 }
+.recovery-controls { margin: 28px 0 24px; align-items: end }
+.recovery-controls label, .recovery-tolerance { display: grid; gap: 7px; font-size: 15px; font-weight: 580; min-width: 0 }
+#recoveryChoice { min-height: 46px; border: 1px solid #86a79c; border-radius: 9px; font-size: 16px; padding: 8px 12px; background: white; width: 100% }
+#recoveryLimit { justify-self: start; max-width: 100%; gap: 0 }
+#recoveryLimit button { min-width: clamp(62px,8vw,95px); min-height: 38px }
+.recovery-panel { border-radius: 20px; padding: clamp(18px,3vw,34px); background: #e4eee6 }
+.recovery-axis, .recovery-scale, .recovery-arm > div:first-child, .recovery-key { display: flex; justify-content: space-between; gap: 8px 18px; align-items: baseline; flex-wrap: wrap }
+.recovery-axis { font-weight: 600 }
+#recoveryMark { font-size: 23px; line-height: 1.2; letter-spacing: -.03em }
+#recoveryHour { width: 100%; margin: 0; height: 36px; accent-color: var(--teal); cursor: ew-resize }
+.recovery-scale { color: var(--muted); font-size: 14px; margin-top: -6px }
+.recovery-key { margin: 21px 0; font-size: 14px; justify-content: flex-start }
+.recovery-key span { display: inline-flex; gap: 7px; align-items: center }
+.recovery-key i, .recovery-cells i { background: transparent; border: 1px solid #809992; border-radius: 4px; display: block }
+.recovery-key i { flex: 0 0 14px; height: 14px }
+.recovery-panel .settled { background: var(--teal); border-color: var(--teal) }
+.recovery-panel .once { background: repeating-linear-gradient(130deg,#a84f27 0 2px,#fbf2df 2px 6px); border-color: #a84f27 }
+.recovery-arm h4 { font-size: 19px; font-weight: 585; letter-spacing: -.025em }
+.recovery-arm strong { font-size: 23px; font-weight: 620; font-variant-numeric: tabular-nums; letter-spacing: -.035em }
+.recovery-cells { display: grid; grid-template-columns: repeat(16,minmax(0,1fr)); gap: 4px; margin: 10px 0 }
+.recovery-cells i { height: clamp(15px,2.1vw,26px) }
+.recovery-arm p { font-size: 14px; color: var(--muted); margin: 0 }
+#recoveryMean { margin-top: 26px }
+#recoveryMean h4 { font-size: 19px; letter-spacing: -.018em; margin: 0 0 16px }
+#recoveryMean dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px 4%; font-size: 15px }
+#recoveryMean dl > div { border-top: 1px solid var(--thin); padding-top: 12px }
+#recoveryMean dd:first-of-type { font-size: clamp(24px,3vw,34px); font-weight: 615; letter-spacing: -.045em; font-variant-numeric: tabular-nums }
+#recoveryMean dd:last-child { color: var(--muted) }
+.recovery .source { margin-top: 15px }
+@media (max-width: 740px) {
+  .recovery-intro, #recoveryRead { grid-template-columns: minmax(0,1fr) }
+  .recovery-axis { font-size: 15px }
+  .recovery-cells i { height: 22px }
+  .recovery-intro { gap: 12px }
+  .recovery-key { margin-block: 15px 20px; font-size: 13px }
+  .recovery-arm h4, .recovery-arm strong { font-size: 18px }
+  .recovery-panel { padding: 17px }
+}
+@media (max-width: 540px) {
+  .recovery-controls { grid-template-columns: minmax(0,1fr) }
+  #recoveryLimit { justify-self: stretch }
+  #recoveryLimit button { flex: 1 }
+  .recovery-axis label { width: 100% }
+  #recoveryMean dl { grid-template-columns: repeat(2,minmax(0,1fr)); font-size: 14px }
+  #recoveryMean dl > div:last-child { grid-column: 1/-1 }
+  .recovery-cells { gap: 3px }
+  .recovery-cells i { height: 19px }
+}
+
+#recoveryMean p { margin-top: 20px; font-size: 16px; max-width: 81ch }
+
 </style>
 </head>
 <body>
@@ -928,6 +983,36 @@ footer .brand svg { width: 32px; height: 31px }
           </div>
         </div>
         <p class="source">Einzelfälle zeigen, wo ein Mittelwert täuschen kann. <a data-doc="Results/TA24/README.md">Minutengenauer Vergleich der Messzeitpunkte ↗</a></p>
+        <details id="annaeherung" class="fold recovery">
+          <summary><span><b>Wie lange wirkt ein Wechsel nach?</b><small>Sensorverlauf mit und ohne Störung</small></span><i aria-hidden="true"></i></summary>
+          <div class="recovery-intro">
+            <p>Ein früher Ausschlag des internen Faktors sagt wenig darüber aus, wann sich die Glukose wieder einpendelt. Deshalb vergleichen wir jeden Regler mit einem zweiten Lauf desselben Reglers bei konstantem Bedarf.</p>
+            <p>Für die Annäherung müssen in einem Zeitraum von sechs Stunden mindestens 58 der 72 Messungen nah genug am Kontrollverlauf liegen. Danach muss jedes weitere Sechsstundenfenster bis zum Ende bestehen. Das lässt sich erst im Rückblick beurteilen.</p>
+          </div>
+          <div class="recovery-controls">
+            <label for="recoveryChoice">Bedarf<select id="recoveryChoice"></select></label>
+            <div class="recovery-tolerance">
+              <span>Abstand in mg/dl, höchstens</span>
+              <div class="seg" id="recoveryLimit" role="group" aria-label="Erlaubter Abstand in Milligramm pro Deziliter">
+                <button type="button" data-limit="5">5</button>
+                <button type="button" data-limit="10">10</button>
+                <button type="button" data-limit="20">20</button>
+              </div>
+            </div>
+          </div>
+          <div class="recovery-panel">
+            <div class="recovery-axis">
+              <label id="recoveryOrigin" for="recoveryHour"></label><output id="recoveryMark" for="recoveryHour"></output>
+            </div>
+            <input id="recoveryHour" type="range" min="6" step="1" value="24">
+            <div class="recovery-scale" aria-hidden="true"><span>6 h</span><span id="recoveryEnd"></span></div>
+            <div class="recovery-key" aria-hidden="true"><span><i class="settled"></i>Durchgehend angenähert</span><span><i class="once"></i>Nur zeitweise nah genug</span><span><i></i>Noch kein passendes Fenster</span></div>
+            <div id="recoveryRead" aria-live="polite" aria-atomic="true"></div>
+          </div>
+          <div id="recoveryMean"></div>
+          <p class="source" id="recoveryMethod"></p>
+          <p class="source">32 Paare mit festem Profil. Die Modellintervalle von 95 % stammen aus dem wiederholten Ziehen ganzer Profile. Die Annäherung ist kein Maß für Zielzeit oder Sicherheit. Auch zwei niedrige Verläufe können dicht beieinanderliegen. <a data-doc="Results/TA13/README.md">Zeitmaß und Gegenproben ↗</a></p>
+        </details>
       </div>
     </section>
     <section class="frame section" id="lernen" aria-labelledby="learningHeading">
@@ -1806,6 +1891,73 @@ function trialPlot(pair, day, view, minute, learner, tick) {
   });
   watchSize($("#trialGraph"),draw);
   loadPair(true);
+})();
+
+</script>
+  <script data-source="data/recovery.js">
+window.TrioRecovery = {"clocks":{"down":{"5":{"adapt":[[350,null,1],[337,null,1],[345,null,1],[345,null,1],[327,null,1],[328,null,1],[328,null,1],[329,null,1],[385,null,1],[385,null,1],[385,null,1],[390,null,1],[637,null,1],[335,null,1],[353,null,1],[344,null,1],[327,null,1],[330,null,1],[335,null,1],[329,1685,1],[362,null,1],[368,null,1],[926,null,1],[394,null,1],[null,null,0],[72,null,1],[null,null,0],[72,null,1],[378,null,1],[381,null,1],[381,null,1],[381,null,1]],"bounds":[-0.3359375,0],"trio":[[1213,null,1],[null,null,0],[null,null,0],[1520,null,1],[377,null,1],[1009,null,1],[927,null,1],[381,null,1],[387,null,1],[652,null,1],[396,null,1],[380,null,1],[942,null,1],[351,null,1],[357,null,1],[1514,null,1],[1222,null,1],[null,null,0],[1493,null,1],[null,null,0],[379,null,1],[673,null,1],[396,null,1],[635,null,1],[null,null,0],[72,null,1],[72,null,1],[72,null,1],[1529,null,1],[1256,null,1],[377,null,1],[386,null,1]]},"10":{"adapt":[[342,null,1],[326,null,1],[337,1720,1],[334,null,1],[320,null,1],[320,null,1],[321,null,1],[321,null,1],[72,null,1],[374,null,1],[72,null,1],[379,null,1],[347,null,1],[297,null,1],[342,null,1],[331,1707,1],[260,null,1],[260,609,1],[272,1472,1],[322,1466,1],[345,null,1],[339,1706,1],[386,null,1],[373,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1]],"bounds":[-12.919270833333334,-0.057291666666666664],"trio":[[341,null,1],[142,null,1],[348,null,1],[385,null,1],[369,null,1],[334,null,1],[914,null,1],[344,null,1],[72,null,1],[72,null,1],[72,null,1],[373,null,1],[342,null,1],[342,null,1],[159,null,1],[370,null,1],[340,null,1],[347,null,1],[1487,null,1],[349,null,1],[365,null,1],[354,null,1],[368,null,1],[372,null,1],[1529,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1]]},"20":{"adapt":[[181,null,1],[72,null,1],[102,1698,1],[72,null,1],[72,1115,1],[102,265,1],[72,1483,1],[96,1475,1],[72,null,1],[72,1492,1],[72,null,1],[72,null,1],[290,1124,1],[72,628,1],[72,null,1],[108,204,1],[153,153,0],[169,169,0],[163,163,0],[113,113,0],[72,260,1],[72,0,0],[72,358,1],[72,0,0],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,1409,1],[72,null,1]],"bounds":[-79.72916666666667,-15.346354166666666],"trio":[[104,null,1],[72,null,1],[72,1707,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,1709,1],[72,null,1],[72,null,1],[105,null,1],[72,null,1],[117,null,1],[103,1488,1],[102,null,1],[72,1690,1],[72,null,1],[142,1468,1],[72,1490,1],[72,1708,1],[72,null,1],[72,916,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,1702,1],[72,null,1]]}},"pulseDown":{"5":{"adapt":[[259,259,0],[263,263,0],[272,272,0],[253,253,0],[263,263,0],[269,269,0],[262,262,0],[258,258,0],[245,245,0],[251,251,0],[233,233,0],[243,243,0],[231,231,0],[225,225,0],[228,228,0],[225,225,0],[209,209,0],[274,274,0],[205,205,0],[273,273,0],[293,293,0],[308,308,0],[310,310,0],[306,306,0],[297,297,0],[323,323,0],[309,309,0],[177,557,1],[236,236,0],[302,302,0],[235,235,0],[234,234,0]],"bounds":[-44.49915364583333,-4.101497395833333],"trio":[[176,514,1],[250,250,0],[126,126,0],[124,124,0],[232,767,1],[155,null,1],[107,1343,1],[108,null,1],[136,136,0],[146,1368,1],[147,147,0],[173,173,0],[136,1062,1],[220,469,1],[128,459,1],[152,503,1],[116,116,0],[148,148,0],[249,540,1],[157,782,1],[265,446,1],[73,73,0],[253,253,0],[253,253,0],[259,1096,1],[296,null,1],[211,1083,1],[263,263,0],[97,97,0],[138,138,0],[150,150,0],[158,158,0]]},"10":{"adapt":[[191,191,0],[195,195,0],[174,174,0],[195,195,0],[195,195,0],[184,184,0],[183,183,0],[189,189,0],[77,215,1],[162,162,0],[79,79,0],[83,83,0],[218,218,0],[211,211,0],[215,215,0],[214,214,0],[186,186,0],[190,190,0],[191,191,0],[178,178,0],[245,245,0],[270,270,0],[276,276,0],[271,271,0],[215,215,0],[171,171,0],[114,253,1],[171,452,1],[72,174,1],[76,169,1],[76,215,1],[74,217,1]],"bounds":[-3.0885416666666665,9.711067708333333],"trio":[[100,100,0],[72,0,0],[108,108,0],[106,106,0],[198,198,0],[72,0,0],[72,0,0],[72,0,0],[77,77,0],[91,91,0],[81,81,0],[82,82,0],[129,129,0],[144,144,0],[118,118,0],[139,139,0],[110,110,0],[130,130,0],[101,101,0],[115,115,0],[207,207,0],[72,0,0],[77,223,1],[81,81,0],[236,236,0],[274,1398,1],[202,202,0],[248,248,0],[84,84,0],[78,78,0],[78,78,0],[81,81,0]]},"20":{"adapt":[[107,107,0],[72,0,0],[106,106,0],[109,109,0],[131,131,0],[135,135,0],[135,135,0],[117,117,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[158,158,0],[164,164,0],[160,160,0],[164,164,0],[148,148,0],[144,144,0],[141,141,0],[150,150,0],[72,0,0],[72,0,0],[72,0,0],[72,206,1],[72,0,0],[72,0,0],[92,92,0],[164,164,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0]],"bounds":[-1.8333333333333333,7.338541666666667],"trio":[[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[78,78,0],[72,0,0],[72,0,0],[116,116,0],[123,123,0],[72,0,0],[72,0,0],[72,0,0],[107,107,0],[72,0,0],[104,104,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[159,159,0],[231,231,0],[166,166,0],[233,233,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0]]}},"pulseUp":{"5":{"adapt":[[270,270,0],[267,267,0],[259,259,0],[269,269,0],[271,271,0],[272,272,0],[269,269,0],[265,265,0],[229,229,0],[224,224,0],[220,220,0],[226,226,0],[304,304,0],[294,294,0],[291,291,0],[292,292,0],[271,271,0],[270,270,0],[269,269,0],[263,263,0],[290,290,0],[287,287,0],[305,305,0],[333,333,0],[106,254,1],[101,309,1],[312,312,0],[310,310,0],[232,232,0],[237,237,0],[256,256,0],[222,222,0]],"bounds":[-23.8181640625,5.3646484375],"trio":[[76,76,0],[76,251,1],[76,76,0],[119,392,1],[89,null,1],[83,335,1],[371,1212,1],[74,617,1],[79,79,0],[85,85,0],[83,83,0],[87,87,0],[133,428,1],[131,131,0],[127,127,0],[127,null,1],[222,1170,1],[114,229,1],[108,108,0],[117,573,1],[163,163,0],[161,161,0],[160,160,0],[238,238,0],[225,225,0],[129,129,0],[273,273,0],[302,1075,1],[88,88,0],[80,80,0],[87,87,0],[79,79,0]]},"10":{"adapt":[[201,201,0],[149,149,0],[199,199,0],[196,196,0],[198,198,0],[193,193,0],[190,190,0],[193,193,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[111,221,1],[261,261,0],[264,264,0],[214,214,0],[181,181,0],[181,181,0],[176,176,0],[182,182,0],[229,229,0],[72,225,1],[72,225,1],[72,225,1],[88,88,0],[85,85,0],[83,231,1],[95,218,1],[72,0,0],[72,0,0],[72,0,0],[72,0,0]],"bounds":[-5.145833333333333,10.138020833333334],"trio":[[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[73,272,1],[112,264,1],[72,0,0],[72,0,0],[75,75,0],[75,75,0],[78,78,0],[117,117,0],[120,120,0],[118,118,0],[113,489,1],[119,119,0],[108,108,0],[103,103,0],[96,96,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[127,127,0],[108,108,0],[89,234,1],[184,1031,1],[78,78,0],[72,0,0],[77,77,0],[72,0,0]]},"20":{"adapt":[[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[115,115,0],[150,150,0],[72,0,0],[106,106,0],[106,106,0],[156,156,0],[110,110,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0]],"bounds":[-1.4036458333333333,4.424479166666667],"trio":[[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[100,100,0],[72,0,0],[72,0,0],[91,168,1],[72,0,0],[72,0,0],[72,0,0],[72,0,0]]}},"up":{"5":{"adapt":[[335,null,1],[335,null,1],[345,1709,1],[343,null,1],[326,1687,1],[325,null,1],[322,null,1],[322,null,1],[382,null,1],[379,null,1],[389,null,1],[381,null,1],[351,null,1],[282,null,1],[357,null,1],[239,1644,1],[333,828,1],[333,605,1],[326,null,1],[330,548,1],[345,null,1],[366,1694,1],[386,null,1],[381,1184,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[376,null,1],[371,null,1],[372,null,1],[373,null,1]],"bounds":[-26.854166666666668,-0.3671875],"trio":[[null,null,0],[null,null,0],[null,null,0],[null,null,0],[null,null,0],[null,null,0],[331,null,1],[null,null,0],[399,null,1],[null,null,0],[963,null,1],[null,null,0],[1522,null,1],[373,null,1],[1262,null,1],[null,null,0],[356,null,1],[346,null,1],[342,null,1],[412,null,1],[369,null,1],[384,null,1],[663,null,1],[1233,null,1],[72,null,1],[72,null,1],[72,null,1],[1574,null,1],[964,null,1],[381,null,1],[390,null,1],[970,null,1]]},"10":{"adapt":[[265,1187,1],[193,1059,1],[333,1685,1],[247,null,1],[196,1117,1],[314,899,1],[312,1476,1],[314,885,1],[72,null,1],[72,1491,1],[72,null,1],[72,null,1],[218,1707,1],[266,649,1],[219,null,1],[221,651,1],[195,195,0],[255,255,0],[262,262,0],[258,258,0],[286,286,0],[325,325,0],[354,354,0],[72,337,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,1711,1],[72,null,1]],"bounds":[-79.03404947916667,-16.768229166666668],"trio":[[675,null,1],[958,null,1],[952,null,1],[353,null,1],[318,null,1],[436,null,1],[326,null,1],[623,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[361,null,1],[363,null,1],[368,null,1],[366,null,1],[328,null,1],[152,1681,1],[295,null,1],[322,1478,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[1005,null,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1]]},"20":{"adapt":[[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,267,1],[72,0,0],[72,0,0],[72,0,0],[72,196,1],[72,633,1],[72,158,1],[126,637,1],[123,123,0],[131,131,0],[125,125,0],[131,131,0],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,null,1],[72,922,1],[72,936,1],[72,1204,1],[72,0,0],[72,0,0],[72,0,0],[72,268,1]],"bounds":[-118.56647135416667,-43.67630208333333],"trio":[[72,null,1],[72,null,1],[72,1695,1],[72,null,1],[72,1482,1],[72,null,1],[72,null,1],[72,1475,1],[72,null,1],[72,1486,1],[72,1511,1],[72,null,1],[72,1711,1],[72,1504,1],[72,null,1],[72,1441,1],[72,0,0],[72,0,0],[107,471,1],[72,0,0],[72,0,0],[72,0,0],[72,0,0],[72,261,1],[72,null,1],[72,null,1],[72,null,1],[72,null,1],[72,840,1],[72,1491,1],[72,1415,1],[72,1727,1]]}}},"pairs":["003/4101","003/4102","003/4103","003/4104","004/4101","004/4102","004/4103","004/4104","005/4101","005/4102","005/4103","005/4104","006/4101","006/4102","006/4103","006/4104","007/4101","007/4102","007/4103","007/4104","008/4101","008/4102","008/4103","008/4104","009/4101","009/4102","009/4103","009/4104","010/4101","010/4102","010/4103","010/4104"]};
+
+</script>
+  <script data-source="scripts/recovery.js">
+"use strict";
+
+(function recoveryClock() {
+  const {pairs, clocks} = window.TrioRecovery;
+  const source = $("#recoveryChoice"), slider = $("#recoveryHour");
+  const events = ["up","down","pulseUp","pulseDown"];
+  const arms = ["adapt","trio"];
+  const names = {adapt:"TrioAdapt", trio:"Trio 1.1.0"};
+  const duration = event => event.startsWith("pulse") ? 120 : 144;
+  const initial = choose("nachwirkung", events, "pulseDown");
+  let limit = choose("abstand", ["5","10","20"], "10");
+  const readHour = Number(pageState.get("naehe"));
+  source.innerHTML = options(events, initial);
+  slider.max = duration(initial);
+  slider.value = Number.isInteger(readHour) && readHour >= 6 && readHour <= +slider.max ? readHour : 24;
+  if (location.hash === "#annaeherung" || pageState.has("nachwirkung")) $("#annaeherung").open = true;
+
+  function show(save) {
+    const event = source.value, hours = duration(event);
+    const group = clocks[event][limit];
+    const pulse = hours === 120;
+    slider.max = hours;
+    const h = +slider.value, stop = 12*h;
+    if (save) storeState({nachwirkung:event,abstand:limit,naehe:h});
+    $("#recoveryOrigin").textContent = pulse ? "Zeit seit Ende der 24-stündigen Änderung" : "Zeit seit Beginn der Änderung";
+    $("#recoveryMark").textContent = h+" h";
+    $("#recoveryEnd").textContent = hours+" h";
+    slider.setAttribute("aria-valuetext", h+" Stunden");
+    const states = arm => group[arm].map(([first, last]) =>
+      last !== null && last <= stop ? "settled" : first !== null && first <= stop ? "once" : "");
+    const means = arms.map(arm => group[arm].reduce((s,[,time])=>s+(time ?? hours*12),0)/(12*pairs.length));
+    $("#recoveryRead").innerHTML = arms.map(arm => {
+      const current = states(arm);
+      const n = value => current.filter(x => x === value).length;
+      return `<article class="recovery-arm ${arm}">
+        <div><h4>${names[arm]}</h4><strong>${n("settled")} von 32</strong></div>
+        <div class="recovery-cells" aria-hidden="true">${current.map(cls=>`<i class="${cls}"></i>`).join("")}</div>
+        <p>${n("settled")} durchgehend · ${n("once")} zeitweise · ${n("")} noch nie</p>
+        </article>`;
+    }).join("");
+    const [lo,hi] = group.bounds;
+    const signs = group.adapt.map(([,a],i) =>
+      Math.sign((a ?? hours*12) - (group.trio[i][1] ?? hours*12)));
+    const count = sign => signs.filter(value => value === sign).length;
+    const durationFigures = arms.map((arm,i) => {
+      const missing = group[arm].filter(([,tick]) => tick === null).length;
+      return `<div><dt>${names[arm]}</dt><dd>${decimal(means[i],2)} h</dd>
+        <dd>${missing} am Ende noch offen</dd></div>`;
+    }).join("");
+    $("#recoveryMean").innerHTML = `<h4>Mittlere Zeit bis zur durchgehenden Annäherung</h4>
+      <dl>${durationFigures}<div><dt>TrioAdapt minus Trio</dt><dd>${delta(means[0]-means[1],2)} h</dd>
+        <dd>${delta(lo,2)} bis ${delta(hi,2)} h</dd></div></dl>
+      <p>TrioAdapt hat in <b>${count(-1)}</b> Paaren die kürzere Zeit, in <b>${count(0)}</b> die gleiche und in <b>${count(1)}</b> die längere. Auch zwei am Ende offene Verläufe zählen hier als gleich.</p>`;
+    $("#recoveryMethod").textContent = `Diese Mittelwerte gelten für die gesamten ${hours} Stunden, unabhängig vom Schieberegler. Fälle ohne Annäherung zählen mit ${hours} Stunden. Waren alle Fenster gültig, zählt die Zeit als null. Der normale Vergleichsabstand beträgt 10 mg/dl. 5 und 20 mg/dl sind Gegenproben.`;
+  }
+  selectGroup($("#recoveryLimit"),"limit",limit,value => {limit = value; show(true);});
+  source.addEventListener("change", () => show(true));
+  slider.addEventListener("input", () => show(true));
+  show(false);
 })();
 
 </script>

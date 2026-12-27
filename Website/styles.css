@@ -761,3 +761,58 @@ footer .brand svg { width: 32px; height: 31px }
   #gridResult td:nth-child(n+3):not(:last-child) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 5px }
   #gridResult td:nth-child(n+3):not(:last-child)::before { margin: 0 }
 }
+
+.recovery { margin-top: 40px }
+.recovery[open] { padding-bottom: 30px }
+.recovery-intro, .recovery-controls, #recoveryRead { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px 6% }
+.recovery-intro { color: var(--muted); line-height: 1.55 }
+.recovery-controls { margin: 28px 0 24px; align-items: end }
+.recovery-controls label, .recovery-tolerance { display: grid; gap: 7px; font-size: 15px; font-weight: 580; min-width: 0 }
+#recoveryChoice { min-height: 46px; border: 1px solid #86a79c; border-radius: 9px; font-size: 16px; padding: 8px 12px; background: white; width: 100% }
+#recoveryLimit { justify-self: start; max-width: 100%; gap: 0 }
+#recoveryLimit button { min-width: clamp(62px,8vw,95px); min-height: 38px }
+.recovery-panel { border-radius: 20px; padding: clamp(18px,3vw,34px); background: #e4eee6 }
+.recovery-axis, .recovery-scale, .recovery-arm > div:first-child, .recovery-key { display: flex; justify-content: space-between; gap: 8px 18px; align-items: baseline; flex-wrap: wrap }
+.recovery-axis { font-weight: 600 }
+#recoveryMark { font-size: 23px; line-height: 1.2; letter-spacing: -.03em }
+#recoveryHour { width: 100%; margin: 0; height: 36px; accent-color: var(--teal); cursor: ew-resize }
+.recovery-scale { color: var(--muted); font-size: 14px; margin-top: -6px }
+.recovery-key { margin: 21px 0; font-size: 14px; justify-content: flex-start }
+.recovery-key span { display: inline-flex; gap: 7px; align-items: center }
+.recovery-key i, .recovery-cells i { background: transparent; border: 1px solid #809992; border-radius: 4px; display: block }
+.recovery-key i { flex: 0 0 14px; height: 14px }
+.recovery-panel .settled { background: var(--teal); border-color: var(--teal) }
+.recovery-panel .once { background: repeating-linear-gradient(130deg,#a84f27 0 2px,#fbf2df 2px 6px); border-color: #a84f27 }
+.recovery-arm h4 { font-size: 19px; font-weight: 585; letter-spacing: -.025em }
+.recovery-arm strong { font-size: 23px; font-weight: 620; font-variant-numeric: tabular-nums; letter-spacing: -.035em }
+.recovery-cells { display: grid; grid-template-columns: repeat(16,minmax(0,1fr)); gap: 4px; margin: 10px 0 }
+.recovery-cells i { height: clamp(15px,2.1vw,26px) }
+.recovery-arm p { font-size: 14px; color: var(--muted); margin: 0 }
+#recoveryMean { margin-top: 26px }
+#recoveryMean h4 { font-size: 19px; letter-spacing: -.018em; margin: 0 0 16px }
+#recoveryMean dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px 4%; font-size: 15px }
+#recoveryMean dl > div { border-top: 1px solid var(--thin); padding-top: 12px }
+#recoveryMean dd:first-of-type { font-size: clamp(24px,3vw,34px); font-weight: 615; letter-spacing: -.045em; font-variant-numeric: tabular-nums }
+#recoveryMean dd:last-child { color: var(--muted) }
+.recovery .source { margin-top: 15px }
+@media (max-width: 740px) {
+  .recovery-intro, #recoveryRead { grid-template-columns: minmax(0,1fr) }
+  .recovery-axis { font-size: 15px }
+  .recovery-cells i { height: 22px }
+  .recovery-intro { gap: 12px }
+  .recovery-key { margin-block: 15px 20px; font-size: 13px }
+  .recovery-arm h4, .recovery-arm strong { font-size: 18px }
+  .recovery-panel { padding: 17px }
+}
+@media (max-width: 540px) {
+  .recovery-controls { grid-template-columns: minmax(0,1fr) }
+  #recoveryLimit { justify-self: stretch }
+  #recoveryLimit button { flex: 1 }
+  .recovery-axis label { width: 100% }
+  #recoveryMean dl { grid-template-columns: repeat(2,minmax(0,1fr)); font-size: 14px }
+  #recoveryMean dl > div:last-child { grid-column: 1/-1 }
+  .recovery-cells { gap: 3px }
+  .recovery-cells i { height: 19px }
+}
+
+#recoveryMean p { margin-top: 20px; font-size: 16px; max-width: 81ch }

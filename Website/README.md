@@ -73,6 +73,7 @@ python3 -B Website/tools/study.py
 python3 -B Website/tools/assignments.py
 python3 -B Website/tools/challenges.py
 python3 -B Website/tools/rule_grid.py
+python3 -B Website/tools/recovery.py
 python3 -B Website/tools/alternatives.py
 python3 -B Website/tools/curves.py primary validation coordination offset
 python3 -B -m unittest discover -s Website/tools -p 'test_*.py'
@@ -99,6 +100,12 @@ beide Messkanäle der jeweiligen Gruppe. Für jedes Ereignis werden
 die arithmetischen Mittel, Differenzen und Richtungshäufigkeiten aus
 16 Paaren mit der veröffentlichten Analyse abgeglichen. Die Seite
 rechnet mit ungerundeten Daten.
+
+Die [Annäherungszeiten](tools/recovery.py) benötigen die vorher erstellte
+Hauptreihe der Website. Für beide Verfahren werden sämtliche 768
+Zeitmessungen der TA‑13-Sensoranalyse mit festem Profil aus den
+Einzeldaten erneut berechnet und gegen die veröffentlichten Zeiten,
+Mittelwerte und Paarrichtungen geprüft.
 
 Die [81 Tagesregeln](tools/rule_grid.py) verwenden nur die später
 vollständig aufgelösten Verläufe aus TA‑25c. Vor dem Export werden
