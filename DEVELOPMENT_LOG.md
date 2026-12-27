@@ -3824,3 +3824,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   sechs Tage und der negativen Fälle für unzulässige Eingaben.
 - Als Nächstes Gruppenberichte und unabhängige Prüfung der
   gekürzten Beiträge vor der Auswertung der Kohorten.
+
+## 2026-12-27 08:34 · 275 · TA‑07 Originalgruppe bis Profil 306 sichern
+
+- Die erneute Prüfung aller historischen Vergleichsserien und
+  der ersten sechs vollständigen Profilgruppen bestätigt 60
+  von 80 Kurven. SHA-256 der Zwischentabelle
+  7deb1845231c2d33e399b6100f0edbf5a3def138fd9d81c026d0820eee8e1892.
+- Das iPhone-Paket 306/9201 wurde aus den Originalkurven
+  abgeleitet und alle sechs Pakete gegen die Tabelle geprüft.
+  Profile 307 und 308 und abschließende Einzelkontrollen
+  vor Interpretation erforderlich.
