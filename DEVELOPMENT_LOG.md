@@ -5442,3 +5442,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Ausführung verknüpft unveränderte Prüfnachweise, Quellen und Tagesabschnitte. Sie startet nur dann eine neue vollständige Simulation, wenn kein vorhandener Verlauf die fünf Entscheidungen reproduziert. Die beiden Kontrollkurven mit abweichenden Grenzen liegen separat und fließen niemals in die Auswahl ein.
 - 13 Tests zu Aufbau, Beleg und Auswahl bestanden. Änderungen von Quelle, Binärstand, Reihenfolge oder einem Kontrollverlauf werden erkannt. Noch keine neuen Studienergebnisse. Der Abgleich der ursprünglichen Verläufe und die getrennte Übersetzung laufen.
+
+## 2026-12-27 16:40 · 476 · TA‑25c · Minuten und Änderungen ohne Rundung bewerten
+
+- Die Auswertung prüft die tatsächliche Entscheidung je Tag gegen den bekannten Anfang aus TA‑23. Sie bildet die 32 vollständigen Paare jeder Regel, überprüft die Grenzen aus TA‑25b und trennt die sechs unveränderlichen von den acht täglich geprüften Kriterien. Keine Glukosebewertung auf Basis eines zuvor abgebrochenen Verlaufs.
+- 18 Tests zu Versuch, Rückkopplung und Auswertung bestanden, einschließlich einer ungünstigen Differenz von nur einer fünfminütigen Messung. Die vollständige Ergänzung setzt noch den Abschluss von Bau und Kontrollläufen voraus.
+- Unabhängig davon ist der vor dem iPhone-Ausbau von TA‑24 und TA‑25 angestoßene optimierte Swift-Paketlauf abgeschlossen. Zehn Tests in fünf Gruppen bestanden. Die damals vollständigen Gruppen umfassen 480 Paare. Ein weiterer Test reproduziert die 960 lokalen Prognoseverläufe. Kein iOS-Build.
