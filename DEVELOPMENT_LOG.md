@@ -2882,3 +2882,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Richtungen gegenüber TA-04. Kein Austausch des Verfahrens.
 - Vergleiche mit der später vollständigen Trio-Referenz und
   die anderen Gruppen werden unabhängig gesichert.
+
+## 2026-12-27 05:25 · 207 · TA‑13 · Gemeinsame Vorgeschichte und rückblickende Zeitmessung
+
+- Alle 960 prädiktiven TA-11-Verläufe aus dem Rohdatenbestand
+  unabhängig nachgerechnet. 120 von 120 Gruppen wiederverwendet,
+  archivierte Tabellen und Schätzpunkte ohne Abweichung.
+- TA-13 vergleicht pro Zeitschritt das gleiche Verfahren mit
+  und ohne Störung. Gleitende Sechsstundenfenster, späteste
+  Verletzung, wiederholte Abweichung, zu niedrige Messungen
+  und Ereignisse bei der Rückkehr eines Tagespulses implementiert.
+  Der erste unterschiedliche Messwert muss jeder abweichenden
+  Entscheidung vorausgehen oder mit ihr zusammenfallen.
+- Neun Tests einschließlich einer expliziten Fensterauszählung
+  und identischer stark zu niedriger Verläufe bestanden. Zwei
+  technische Proben mit je zehn bereits archivierten Kurven
+  aus TA-01 und TA-11 haben den Vergleich der Eingänge,
+  Ereignisse und alten Zeitmaße bestanden. Vollständige
+  Auswertung und Provenienz folgen getrennt.
