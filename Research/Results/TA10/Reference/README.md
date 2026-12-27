@@ -110,3 +110,43 @@ sind es bei geringerem Bedarf 14 gegenüber 10 Eingriffen und
 Paarung bleiben nur 5 von 14 Bedingungen erfüllt.
 [Effekte](../Comparisons/transfer-regime-vs-combined.csv) ·
 [Einzelverluste](../Comparisons/transfer-regime-vs-combined-losses.csv).
+
+## Hovorka · Prüfgruppe 201–208
+
+[160 neue Verläufe](validation.csv) · [320 Prüfbelege](validation-verification.csv) ·
+[Nachfenster](validation-recovery.csv) · [Herkunft](validation.json)
+
+Der Filter reagiert bei dauerhaft erhöhtem Bedarf bis Stunde 24
+in vier der acht Modelle, die Kombination aus TA‑04 in sieben.
+Bei geringerem Bedarf sind es sechs und acht. Bis Stunde 48
+erreichen beide Verfahren die Schwelle in beiden Richtungen
+bei allen acht Modellen. Die Reaktionszeit bei geringerem
+Bedarf steigt von 13,88 auf 19,33 Stunden. Das beschreibende
+Intervall der Änderung reicht von +2,96 bis +8,33 Stunden.
+Ein Fehlalarm bei konstantem Bedarf entfällt.
+
+| Dauerhafter Bedarf | Profil | Δ TIR | Δ unter 70 | Δ unter 54 | Eingriffe neu / bisher | Rettungen neu / bisher |
+|---|---|---:|---:|---:|---:|---:|
+| höher | fest | +0,839 | +0,007 | 0 | 0 / 0 | 0 / 0 |
+| höher | täglich geprüft | +0,810 | +0,007 | 0 | 2 / 2 | 0 / 0 |
+| niedriger | fest | −0,326 | 0 | +0,043 | 0 / 0 | 55 / 56 |
+| niedriger | täglich geprüft | +0,174 | −0,029 | +0,014 | 8 / 7 | 38 / 44 |
+
+Den Zugewinn an Zielzeit bei anhaltendem Mehrbedarf und festem
+Profil zeigen alle acht Modelle. Bei vorübergehendem Mehrbedarf
+steigt am Folgetag die mittlere Zeit unter 70 von 0,564 auf
+0,998 %. Die begrenzte Rückkehrzeit des Faktors steigt von 10,13
+auf 15,75 Stunden, nach vorübergehend geringerem Bedarf von 12,25
+auf 29,83 Stunden. Die Differenzen der Rückkehrzeiten streuen
+stark. Die Intervalle reichen von +0,04 bis +11,60 und von +6,21
+bis +31,96 Stunden.
+
+[Sieben Kriterien](../Comparisons/validation-regime-vs-combined.json)
+sind gegenüber TA‑04 erfüllt. Das [Gedächtnis im Filter](../Comparisons/validation-regimeMemory-vs-regime.json)
+verringert die Rettungen bei geringerem Bedarf mit festem Profil
+von 55 auf 18 und erreicht 9 von 14 Kriterien. Verglichen
+mit [TA‑07](../Comparisons/validation-regimeMemory-vs-memory.json)
+bleiben 5 von 14. Bei geringerem Bedarf mit täglicher Prüfung
+sind es sechs statt fünf Eingriffe und 24 statt 28 Rettungen.
+[Einzelne Maße](../Comparisons/validation-regime-vs-combined.csv) ·
+[Verluste](../Comparisons/validation-regime-vs-combined-losses.csv).

@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394",
+    "validation.json": "a3d22170f80d077af53490ffee0688ccd6e4b7881b75581baa0010ded2d03548"
+  },
+  "outputs": {
+    "validation-regime-vs-combined-losses.csv": "e66918fee04a0692982c4b5f514eb735e0a5488e22ba5aad5723a5af105f3629",
+    "validation-regime-vs-combined.csv": "cd22b734ef732222b95fbce951293a97519fd637416baef80bb42bc58d59cf69",
+    "validation-regime-vs-combined.json": "8fcbb62608c125b55e22b6ba0d80142de9f9488cf2b0e6b5098792cd2b0a6d4a",
+    "validation-regimeMemory-vs-memory-losses.csv": "2449953a8f004510db7df489d6c6b09b8303e6d0630ea39d4a4c4c6e6c0e43ff",
+    "validation-regimeMemory-vs-memory.csv": "b48e4bfbd745c14b01e401dcb073766b9fc9c079ff948eb84a72c26b4df0f39a",
+    "validation-regimeMemory-vs-memory.json": "502f50571b7bb44fa59d6ca77c39887f129b4500ad15e442e35ce04dd33ef766",
+    "validation-regimeMemory-vs-regime-losses.csv": "1a1f688f88c56a27c3c052cadb352371a2803653c29efc59f11ffe554ca15afb",
+    "validation-regimeMemory-vs-regime.csv": "650eac5b062a49e351c8fec815daeb36e0dd14867bcf32f9f7f5e7b98b7caa05",
+    "validation-regimeMemory-vs-regime.json": "8b734a17cdae5230126c9e29cbe6aeccc8c1bc9a64ded75368d8fd15bc76011f"
+  },
+  "plan": "validation",
+  "scope": "controllers",
+  "source_sha256": "ab500ce9f67ba5ed5847cf16be63a1d0ed6a6236d34b5cd41bc2af9050d6505e"
+}

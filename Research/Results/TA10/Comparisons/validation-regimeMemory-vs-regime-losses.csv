@@ -1,0 +1,15 @@
+plan,left_arm,right_arm,scenario,policy,option,n_pairs,n_subjects,window,scheduled,left_edits,left_rescues,right_edits,right_rescues,tir_worse,tbr70_worse,tbr54_worse,plasma_tir_worse,plasma_tbr70_worse,plasma_tbr54_worse,any_worse,listed
+validation,regimeMemory,regime,up,fixed,nominal,8,8,full,0,0,0,0,0,4,0,0,3,0,0,4,202/9101 203/9101 207/9101 208/9101
+validation,regimeMemory,regime,up,standard,nominal,8,8,full,40,2,0,2,0,4,1,0,3,0,0,4,202/9101 203/9101 207/9101 208/9101
+validation,regimeMemory,regime,down,fixed,nominal,8,8,full,0,0,18,0,55,0,0,0,1,0,0,1,201/9101
+validation,regimeMemory,regime,down,standard,nominal,8,8,full,40,6,24,8,38,3,0,0,2,0,0,4,201/9101 202/9101 207/9101 208/9101
+validation,regimeMemory,regime,pulseUp,fixed,nominal,8,8,full,0,0,1,0,2,1,1,0,2,0,0,2,202/9101 208/9101
+validation,regimeMemory,regime,pulseUp,fixed,nominal,8,8,post,0,0,1,0,1,0,0,0,0,0,0,0,
+validation,regimeMemory,regime,pulseUp,standard,nominal,8,8,full,40,2,1,2,1,3,1,0,3,0,0,3,202/9101 203/9101 208/9101
+validation,regimeMemory,regime,pulseUp,standard,nominal,8,8,post,8,1,1,1,1,0,0,0,0,0,0,0,
+validation,regimeMemory,regime,pulseDown,fixed,nominal,8,8,full,0,0,10,0,15,2,0,0,1,0,0,2,202/9101 208/9101
+validation,regimeMemory,regime,pulseDown,fixed,nominal,8,8,post,0,0,1,0,1,2,1,0,2,0,0,2,202/9101 208/9101
+validation,regimeMemory,regime,pulseDown,standard,nominal,8,8,full,40,5,12,5,14,2,0,0,0,0,0,2,202/9101 207/9101
+validation,regimeMemory,regime,pulseDown,standard,nominal,8,8,post,8,4,3,4,2,2,1,0,1,0,0,2,207/9101 208/9101
+validation,regimeMemory,regime,stable,fixed,nominal,8,8,full,0,0,1,0,3,1,0,0,2,0,0,2,202/9101 208/9101
+validation,regimeMemory,regime,stable,standard,nominal,8,8,full,40,1,1,2,2,1,0,0,2,0,0,2,202/9101 203/9101

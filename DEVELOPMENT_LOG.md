@@ -2926,3 +2926,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   im neuen Filter 20 auf 14 Eingriffe bei sinkendem Bedarf.
   TA-07 kommt hier mit zehn aus. Sämtliche Paarungen und beide
   Nachfenster separat dokumentiert.
+
+## 2026-12-27 05:36 · 210 · TA-10c Wiederholung auf den acht TA-04-Modellen
+
+- 320 Verläufe und alle zwölf Ausgangsdateien gegen die
+  Belege geprüft. Größter Unterschied in den nachgerechneten
+  Signalen unter 5,4 × 10⁻¹⁵.
+- Bei Mehrbedarf in allen acht Modellen mehr Zielzeit mit festem
+  Profil als unter TA-04, doch nur vier statt sieben Treffer in
+  24 Stunden. Nach eintägigem Mehrbedarf nimmt der Anteil
+  unter 70 am ersten Folgetag von 0,564 auf 0,998 % zu.
+- Alle drei Verfahrensvergleiche und Pulsfolgen archiviert.
+  Der Vergleich mit dem ursprünglichen Trio bleibt offen.
+  Nächste Gruppe sind die Profile 301–308.
