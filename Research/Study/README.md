@@ -87,8 +87,11 @@ Der zweite Aufruf ergänzt zwei unabhängige Prüfschritte.
   und müssen sie Byte für Byte bestätigen. Enthalten sind auch
   Zeitverläufe, Extremfälle, Warnungen und weitere Kenngrößen.
 
-Die ergänzenden Verzeichnisse TA‑03 bis TA‑21 haben eigene
-Nachprüfungen, unter anderem die [Kontrolle der ersten Prüfung](FIRST_REVIEW_RUN.md). Nicht jedes Ergebnis dieser Verzeichnisse wird
+Die ergänzenden Verzeichnisse TA‑03 bis TA‑22 haben eigene
+Nachprüfungen, unter anderem die [Kontrolle der ersten Prüfung](FIRST_REVIEW_RUN.md),
+die [Stundenrechnung für die Modellmischung](POOLING_RUN.md)
+und die [Rekonstruktion der Prognosegrenzen](BANDS_RUN.md).
+Nicht jedes Ergebnis dieser Verzeichnisse wird
 durch die beiden Optionen numerisch neu berechnet. Die
 Übereinstimmung von Prüfsummen allein ist kein unabhängiger
 Beleg für die Messverfahren. Für die Wiederholung der

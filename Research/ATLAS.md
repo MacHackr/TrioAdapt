@@ -45,6 +45,8 @@ auch wenn sehr viele Einzelmessungen vorliegen.
 | `combined` | Was leisten die reversible Bedarfsschätzung und die online angepasste Prognose zusammen? TA‑04 prüft beide auch einzeln. |
 | `memory` | Was ändert eine zusätzliche Entscheidung bei gemeldeten Mahlzeiten? Das verändert auch die Aufgabenverteilung im Vergleich zu Trio. |
 | `regime`, `regimeMemory` | Was bewirkt eine Verteilung über Ausgangslage und Dauer einer Störung anstelle einer einzelnen Bedarfsschätzung? Das zweite Verfahren bezieht die Mahlzeitenkomponente ein. |
+| `pool` gegen `equal` | Verbessern zeitabhängige Gewichte für fünf Schätzer ihren gemeinsamen Verlauf? |
+| `onlineBand` gegen `staticBand` | Verbessern aus späteren Messungen gelernte Prognosegrenzen eine sonst identische virtuelle Zusatzsuche? |
 
 Die Varianten entwickeln sich in mehreren Schritten. Eine spätere
 Auswertung mit bereits gesehenen Profilen bleibt explorativ. Ergebnisse
@@ -76,6 +78,7 @@ wiederverwendete Verläufe werden nicht zusammengezählt.
 | TA‑19 | [Ganze Profile neu gewichten](Study/PROFILE_WEIGHTS.md) | [Einfluss einzelner Profile](Results/TA19/README.md) |
 | TA‑20 | [Gemeinsamer erster Prüftermin](Study/FIRST_REVIEW.md) | [Folgen der anfangs unbekannten Dauer](Results/TA20/README.md) |
 | TA‑21 | [Gewichte für fünf Modelle lernen](Study/POOLING.md) | [Stundenprognose und Glukoseverlauf](Results/TA21/README.md) |
+| TA‑22 | [Zwei Horizonte und getrennte Prognosegrenzen](Study/BANDS.md) | [Fehler, Entscheidungen und Glukosezeiten](Results/TA22/README.md) |
 
 ## Wie schnell ist die Anpassung?
 
@@ -124,6 +127,7 @@ haben. Deshalb werden verschiedene Fragen getrennt geprüft.
 | Profitieren dieselben Fälle bei beiden Richtungen und allen Zielgrößen? | TA‑15 und TA‑19 |
 | Wann erzwingt die anfangs unbekannte Dauer einen Kompromiss? | TA‑20, mit TA‑12 und TA‑13 |
 | Hilft die laufende Umgewichtung des Schätzers? | TA‑21, Steuerung aus TA‑01 |
+| Was lernt ein Regler aus dem späteren Fehler seiner vorhergesagten Grenzen? | TA‑22, gesonderte Prüfung von Vorhersage und Zusatzsuche |
 
 Keine dieser Größen beobachtet Menschen, Bildschirmzeit oder die
 subjektive Belastung. Auch eine unveränderte TIR schließt zusätzliche

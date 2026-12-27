@@ -4908,3 +4908,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Bei der Vorbereitung der nativen Tests eine falsche Anforderung entdeckt. Der Apple-Prüfer zählte auch die beiden ausschließlich mit SwiftPM im optimierten Build vorhandenen Archivtests. Xcode konnte diese im Debug-Testhost nie ausführen. Die Auswahlliste und die Prüfung des Ergebnisbündels stammen jetzt aus derselben Funktion. Nur geschlossene, ausdrücklich paketgebundene Archivdateien werden ausgelassen. Gemischte oder unerwartete Quellen führen zum Abbruch.
 - Bash-Syntax, drei Python-Tests und die identische Auswahl von 68 nativen Suites mit 263 Testdeklarationen geprüft. Die zuvor zeitüberschrittene logarithmische Originalkurve 006/4101 Kurzabfall mit Tagesprüfung ist im Cache neu berechnet. Die vollständige Kampagne nach ihrem ersten Ende weiter zwingend wiederholen. Keine Behauptung über einen Apple-Build.
+
+## 2026-12-27 12:26 · 375 · Forschungsstand · Reichweite der beiden Prognoseverfahren
+
+- TA‑21 und TA‑22 in Übersicht und Studienwegweiser eingeordnet. Drei Quellen zur Mischung von Modellen über die Verlagsmetadaten bei Crossref und zwei Methoden zur zeitlichen Anpassung von Prognosebereichen anhand ihrer arXiv-Zusammenfassungen geprüft. Die eigene Zählaussage steht getrennt von den zitierten Arbeiten.
+- Für den längeren Horizont braucht die Worst-Case-Schranke mindestens 4.468 abgeschlossene Prognosen in einem Kontext und Abschnitt, um fünf Prozentpunkte Fehler zu garantieren. Ein ganzer Versuch umfasst höchstens 2.304 Zeitpunkte. Deshalb die mathematische Prüfung von Aussagen über die Güte der tatsächlichen Regelung getrennt. 1.007 lokale Verweise in 99 Markdown-Dateien kontrolliert.

@@ -144,6 +144,44 @@ Eingriff kann auf einen stabilen Verlauf, eine Sperre, einen
 Datenausfall oder einen ausgelassenen Termin zurückgehen.
 Aus der Zahl der Eingriffe allein folgt keine Entlastung.
 
+## Sich an veränderliche Prognosefehler anpassen
+
+Im fünffachen [Modellvergleich](Study/POOLING.md) spielen zwei
+unterschiedliche Lernaufgaben eine Rolle. Ein Modell lernt aus den
+Messungen. Die Mischung lernt anschließend, welchem Modell sie
+mehr Gewicht geben kann. Die Verknüpfung von Vorhersagen mit
+einer Schranke für ihre gemeinsame Verlustsumme geht auf
+[Vovk (1990)](https://doi.org/10.1016/B978-1-55860-146-8.50032-1)
+zurück. [Vovk und Zhdanov (2008)](https://doi.org/10.1145/1390156.1390295)
+behandeln die quadratische Bewertung im Brier-Spiel.
+[Herbster und Warmuth (1998)](https://doi.org/10.1023/A:1007424614876)
+entwickeln den Vergleich mit einer wechselnden Folge von Experten.
+In TA‑21 kann deshalb auch ein zeitweise schlechtes Modell wieder
+Gewicht gewinnen. Die Bewertung bezieht sich auf ein stündliches
+Hilfsziel. Die [neuen Versuche](Results/TA21/README.md) zeigen,
+wie oft ein kleinerer Verlust mit ungünstigeren Glukosezeiten
+zusammenfällt.
+
+Für [TA‑22](Study/BANDS.md) ist eine andere Frage wichtig.
+Wie oft liegt eine spätere Messung oberhalb oder unterhalb einer
+zuvor ausgegebenen Grenze, wenn sich die Verteilung mit der Zeit
+verschiebt? [Gibbs und Candès (2021)](https://arxiv.org/abs/2106.00170)
+untersuchen die langfristige Häufigkeit unter Verteilungswechseln.
+[Angelopoulos, Candès und Tibshirani (2023)](https://arxiv.org/abs/2307.16895)
+verbinden die fortlaufende Anpassung von Prognosebereichen mit
+Methoden der Regelungstechnik. Das dortige Regelproblem betrifft
+die **Prognosefehler**. Eine automatische Regelung der Glukose
+ist eine weitere, eigenständige Rückkopplung.
+
+In TrioAdapt werden die Ränder getrennt und mit fester Verzögerung
+aktualisiert. Die [diskrete Zählgrenze](Study/BANDS.md) wird direkt
+aus der eigenen Rekursion hergeleitet. Sie kann über einen Zeitraum
+von wenigen Tagen sehr weit sein. Sie liefert weder eine bedingte
+Wahrscheinlichkeit für die nächste Messung noch eine Zusicherung
+über niedrige Glukosebereiche. Die Ergebnisse auf demselben
+Messverlauf und die Ergebnisse getrennter Modellläufe beantworten
+verschiedene Fragen.
+
 ## Umfang der Recherche
 
 Gezielte methodische Einordnung am 27. Dezember 2026, keine
@@ -153,7 +191,9 @@ Sensormodellen, Variabilität, Belastungssituationen und
 Bedienerfahrung. Die Arbeiten von Shi und Battelino wurden im
 offen verfügbaren Volltext geprüft. Sonstige medizinische
 Arbeiten sind auf Grundlage der bibliografischen Angaben und
-der jeweiligen Zusammenfassung eingeordnet. Die beiden
-methodischen Bezüge verweisen auf eine allgemeine Einführung
-und einen Preprint. Die Auswahl ist nicht vollständig und belegt
+der jeweiligen Zusammenfassung eingeordnet. Für die neueren
+Prognoseversuche wurden zusätzlich die bibliografischen Angaben
+der drei Arbeiten zur Modellmischung über Crossref und die beiden
+Zusammenfassungen zur zeitlichen Anpassung von Prognosebereichen
+über arXiv geprüft. Die Auswahl ist nicht vollständig und belegt
 keine Priorität oder Neuheit im patentrechtlichen Sinn.
