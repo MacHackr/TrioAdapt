@@ -599,3 +599,12 @@ If access fails, preserve the commit locally and report the failure.
   archived TA-24 streams and cross-checks all 768 clocks against the
   original timing and matched TA-15/16 observations. The same first and
   sustained ticks drive the chart in `Website/tools/study.py`.
+
+## TA-28 · Retrospective estimator-state intervention
+
+- Follow `Research/Study/RETURN_STATE.md`. This counterfactual is told
+  the time of return and can never be treated as a candidate, a live
+  trigger or part of the app. Keep the unaltered control and every
+  interval before the diagnostic event byte-identical to the archived
+  reference for the first learned method. Keep the constant-control
+  intervention, fixed profiles, both model families and every seed.

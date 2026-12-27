@@ -6120,3 +6120,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Im Einstieg sind beide Modelle, anhaltender Anstieg oder Rückgang, alle oder beidseitig erreichbare Vergleiche und erster oder bis zum Ende gehaltener Treffer auswählbar. Jede Fünfminutengrenze der Grafik stammt aus TA‑16 und TA‑27. Die zweite Messung braucht den gesamten Verlauf. Lesehinweise und Konsequenzen für künftige Gegenproben im Studienverzeichnis ergänzt.
 - Die erste Prüfung verwarf ihren Gesamtstatus nach einer gleichzeitigen Textkorrektur. Vollständige Wiederholung mit unveränderten Dateien erfolgreich. 51 Tests, 720 Paare, 72 Pakete, beide HTML-Formen in 16 Breiten, 120 Intervalle, 80 Ereigniswerte, je zwei automatisierte Prüfungen auf Barrieren ohne gemeldeten Verstoß. HTML `449c79cf34e8a36ccb1124dfb16eaef9f114f43c15058d79a7280887ae65c838`. Außerdem 60 Infrastrukturtests und 1.683 lokale Verweise geprüft.
+
+## 2026-12-27 23:08 · 607 · TA‑28 · Plan für eine Gegenprobe am Ende eines kurzen Wechsels
+
+- Die offene Frage nach dem Gedächtnis des Schätzers auf einen einzelnen Eingriff begrenzt. Messzeitpunkte, Negativkontrolle, beide Familien und Auswertungsfenster vor der Zusatzrechnung festgelegt. Die Nachwirkung früherer Aktionen bleibt aktiv.
+- Diagnostische Kenntnis der Störungsdauer, keine Aufnahme in die Reglerauswahl, die App oder den primären Vergleich. Die weiter laufenden Originalrechnungen bleiben unverändert.
