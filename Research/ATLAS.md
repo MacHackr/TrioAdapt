@@ -82,6 +82,7 @@ wiederverwendete Verläufe werden nicht zusammengezählt.
 | TA‑23 | [Kleine Verschiebungen der Tagesregel](Study/REVIEW_SENSITIVITY.md) | [Grenzen der eingesparten Änderungen](Results/TA23/README.md) |
 | TA‑24 | [Dieselbe Modellminute in beiden Läufen](Study/CLOCK_OVERLAP.md) | [Was eine kleine Zeitdifferenz verdeckt](Results/TA24/README.md) |
 | TA‑25 | [Lernen bei konstantem und verändertem Bedarf](Study/LEARNING_CONTRAST.md) | [Was der Wechsel zusätzlich verändert](Results/TA25/README.md) |
+| TA‑25b | [Derselbe konstante Vergleich bei allen Tagesregeln](Study/STABLE_BOUNDS.md) | [Grenzen des zusätzlichen Abstands](Results/TA25b/README.md) |
 
 ## Wie schnell ist die Anpassung?
 

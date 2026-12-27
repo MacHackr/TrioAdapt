@@ -5373,3 +5373,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Auswertung bildet für jede der 81 Regeln und beide Dauern zuerst Gruppensummen über dieselben Profil- und Startwertpaare. Erst dann entscheidet die ungünstigere Richtung. Einzelprofilwerte werden separat gebildet. Die ursprüngliche Regel verlangt zwei vollständig bekannte Zählungen je Fall.
 - 17 Tests aus TA‑23 und TA‑25b bestanden. In 3.375 Kombinationen von Intervallen mit insgesamt 42.875 ganzzahligen Belegungen stimmen alle Grenzen exakt mit dem vollständigen Aufzählen überein. Das deckt auch die Gegenbeispiele einer reinen Annäherung an Trio und des vertauschten Maximums vor der Gruppenbildung ab. Die Prüfung der tatsächlichen Studienquellen folgt separat.
+
+## 2026-12-27 16:26 · 462 · TA‑25b · Reizfolgen und Regelgrenzen mit den Quellen verbinden
+
+- Die Rechnung wiederholt die Fall- und Gruppentabellen aus TA‑23 und prüft je Profil und Startwert die zehn Ursprungsverläufe je Regler anhand der TA‑13-Nachweise. Gemeinsame äußere Eingaben und innerhalb jedes Arms die Einlaufgeschichte müssen stimmen. Automatische Schlussprüfung und Atlas ergänzt.
+- 17 Tests aus TA‑25b und Schlussprüfung bestanden, darunter vertauschte Reizfolgen und fehlende Messreihen. Hauptgruppe zweimal mit vollständigem Quellabgleich ausgeführt. Die Ergebnisse folgen separat. Die beiden Startlagen und die dynamischen Referenzen bleiben eigene Gruppen.

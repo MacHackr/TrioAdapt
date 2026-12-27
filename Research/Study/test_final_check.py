@@ -72,6 +72,7 @@ class FinalArchiveTests(TestCase):
             self.assertIn(("review_checks", "all"), commands)
             self.assertIn(("review_sensitivity", "all"), commands)
             self.assertIn(("learning_report", "all"), commands)
+            self.assertIn(("stable_report", "all"), commands)
             self.assertIn(("band_analysis", "stress", "--trio"), commands)
             self.assertNotIn(("pool_analysis", "stress", "--trio"), commands)
             self.assertNotIn(("band_analysis", "freshS", "--trio"), commands)
