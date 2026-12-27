@@ -1591,3 +1591,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Hauptserie bestanden. Eingabeprüfung der drei laufenden Manifeste
   bestätigt 320, 320 und 80 Fälle. Noch keine zusätzliche Messung
   mit diesem Werkzeug. Die ursprüngliche Auswertung bleibt bindend.
+
+## 2026-12-27 01:24 · 115 · TA‑09 · Vorhersage des Prüfbedarfs sechs Stunden im Voraus
+
+- Studienplan vor Datenerzeugung und Schwellenwahl festgeschrieben.
+  Tägliche Prüfung, reine Sperrlogik, zwei feste Termine,
+  Vorhersage aus den ersten 18 Stunden und eine Variante mit
+  kurzfristiger Nachmeldung trennen. Ausgelassene zulässige Anlässe
+  und tatsächliche Änderungen werden gesondert berechnet.
+- 3.024 Verläufe für das Lernen und 2.016 für die Rangschwellen.
+  Geplanter geschlossener Vergleich mit 3.200 Verläufen auf den vier
+  bereits verwendeten Gruppen ist explorativ. Kein automatischer
+  menschlicher Kontakt oder Zugriff auf Geräte. Zuerst Erzeugung
+  und Prüfung der Entwicklungsfälle, dann Festschreibung.

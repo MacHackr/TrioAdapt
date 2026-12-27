@@ -109,3 +109,17 @@ If access fails, preserve the commit locally and report the failure.
   starting each new series. Existing single-case campaigns keep the
   original binary and cache. No controller state crosses an iPhone
   experiment, a device boundary or a simulation subject.
+
+## Review planning
+
+- Read `Research/Study/NOTICE.md` before TA-09. Do not mix the five
+  synthetic clock checks, simulated invitations, missed actionable
+  opportunities and real changes of the simulated profile. There are
+  no notifications or changes to a person's settings.
+- Fit only on development IDs with seeds 9070–9087. Thresholds use
+  9088–9099 and both controller histories per scenario. Use 9067–9069
+  only for workflow tests. The main rule sees 18 hours and no future
+  data. Only the separate late variant has an additional input.
+- Profiles 301–308 were used in TA-07. Report TA-09 on these and
+  the earlier cohorts as exploratory. The original controller
+  comparisons, including TA-05's missed events, stay unchanged.
