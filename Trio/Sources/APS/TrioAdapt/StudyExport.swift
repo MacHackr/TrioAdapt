@@ -12,6 +12,15 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "notice-training" {
+                guard arguments.count == 4, let subject = Int(arguments[1]), let seed = UInt64(arguments[2]),
+                      let scenario = TrioAdapt.Scenario(rawValue: arguments[3]) else { throw Usage.parameters }
+                let pair = try TrioAdapt.NoticeCapture.run(subject: subject, seed: seed, scenario: scenario)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                try FileHandle.standardOutput.write(contentsOf: encoder.encode(pair))
+                return
+            }
             if arguments.first == "coordinated" {
                 guard arguments.count == 5, let number = Int(arguments[1]), let seed = UInt64(arguments[2]),
                       let scenario = TrioAdapt.Scenario(rawValue: arguments[3]),

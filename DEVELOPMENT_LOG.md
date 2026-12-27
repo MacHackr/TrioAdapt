@@ -1664,3 +1664,22 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   20 Projektionen gegen die Falltabellen kontrolliert. Für die
   Auswertung weiter nur abgeschlossene Gruppen verwenden.
   Nächster Vollblock 203/9101.
+
+## 2026-12-27 01:36 · 121 · TA‑09 · kausale Merkmale und getrennte Rangschwellen
+
+- `notice-training` erzeugt synthetische Tagesfenster in zwei
+  geschlossenen Welten. Swift und Python rekonstruieren die
+  Vorgeschichte, Sperre und 44 Merkmale unabhängig. Bei Überlauf
+  oder Dimensionierungsfehler ist das Ergebnis unzulässig.
+- Zwei logistische Rangfolgen, getrennte Gruppenminima und
+  ganzzahlige Übertragung nach Swift festgelegt. Stand der
+  Erfassung mit SHA-256
+  `0cd3d165007f41c71491c9f2618f5e6111963d2367970e318d23d6b3f929bb93`.
+  Erster Swift-Build mit zu komplexem Ausdruck abgebrochen, nach
+  Zerlegung in Schleifen Release und Tests erfolgreich.
+- Fünf Swift-Tests, neun Python-Tests sowie 40 Gelegenheiten
+  aus vier Pilotpaaren bestanden. Getrennter Prüfer typgeprüft.
+  Vollständige Sammlung läuft, eine Anpassung gab es noch nicht.
+  Nächster Schritt ist der Abgleich der 25.200 Gelegenheiten und
+  der gelernten Rangwerte vor der geschlossenen Auswertung.
+- Reproduktionsbefehle für TA-07 bis TA-09 ergänzt.

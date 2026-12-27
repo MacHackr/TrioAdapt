@@ -498,3 +498,72 @@ identisch sein. Nach einer Unterbrechung kann der reguläre
 Hauptlauf allein fortfahren. Maßgeblich bleiben seine Fehlerliste
 und die unabhängige Prüfung durch `checkpoint.py`. Keine Anwendung
 in den Reihen mit gemeinsamer Vorgeschichte.
+
+### TA‑07 und TA‑08 nach der Auswahl
+
+`8042d9fb1` ist der Programmstand der vier prädiktiven Arme und der
+Trio-Referenz der dritten Hovorka-Gruppe. Mit der zu diesem Stand
+gehörenden Release-Datei und abgeschlossener Auswahl aus TA‑07
+für die Kohorten `coordination`, `primary`, `transfer`, `validation`
+und `stress` ausführen. Die Aufrufe mit `--cache-only` wiederholen
+die Rekonstruktion aus den vollständigen Rohdaten.
+Die Serie `coordination` enthält genau die neuen Profile 301–308.
+Für TA‑08 ist die zweite Modellfamilie auf 101–108 und 201–208
+beschränkt. Die Rohdaten der Sensormessungen TA‑06b sind dort
+als zusätzliche Kontrolle erforderlich.
+
+```bash
+export OPENBLAS_NUM_THREADS=1
+product=Research/.build/coordination
+python3 Research/Study/coordination_runner.py --cache "$product" --binary "$product/trio-study"
+python3 Research/Study/meal_followup.py
+for plan in coordination primary transfer validation stress; do
+    for other in combined constant current; do
+        python3 Research/Study/analyze.py "$plan" --arm memory --against "$other" --output Research/Results/Analysis
+    done
+done
+# Erst nach allen 30 Kontrollen pro Programm die Originalreferenz starten.
+cache=Research/.build/coordination-reference
+python3 Research/Study/prefix_controls.py --batch "$product" --build --output Research/Results/TA07/prefix-controls.json --write
+python3 Research/Study/prefix_series.py coordination run --product "$product" --cache "$cache"
+python3 Research/Study/prefix_series.py coordination finish --product "$product" --cache "$cache"
+python3 Research/Study/analyze.py coordination --arm memory --against trio --output Research/Results/Analysis
+python3 Research/Study/app_data.py --plan coordination --write
+python3 Research/Study/app_data.py --plan coordination
+product=Research/.build/gaps
+python3 Research/Study/gap_runner.py --cache "$product" --binary "$product/trio-study"
+python3 Research/Study/gap_report.py
+```
+
+Die Primärverfahren sind an [die Auswahl](FORK_SELECTION.md)
+und [die Lückendefinition](GAPS.md) gebunden. Die vorab festgehaltene
+Ausführung bleibt unverändert. `meal_followup.py` beschreibt die
+Verteilung der Eingriffe über die Tage und ihre Übereinstimmung mit
+den unveränderten Kontrollverläufen.
+
+### TA‑09 zum Vorlauf der Modellprüfung
+
+Der [Plan](NOTICE.md) unterscheidet die automatische Prüfung von
+der simulierten Einladung. In `Research/.build/notice-training` liegt
+das historische Studienprogramm für die Entwicklung dieser Regel.
+Es liefert je Aufruf beide täglich geprüften Reglerwelten und die
+fünf Tagesfenster samt Eingangsvektoren. Die vollständige
+Rekonstruktion überprüft vor jedem Zugriff der Regression die
+zeitliche Trennung und alle Ereignislabels erneut.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+product=Research/.build/notice-training
+python3 Research/Study/notice_capture.py --cache "$product" --binary "$product/trio-study" --pilot
+python3 Research/Study/notice_capture.py --cache "$product" --binary "$product/trio-study"
+python3 Research/Study/notice_fit.py --write
+Research/Support/notice_parity.sh
+```
+
+Nur für den ersten Erzeugungslauf ist `--write` notwendig.
+`notice_fit.py` vergleicht Gewichte, Schwellen, Gruppen und
+Quellcode mit dem festgeschriebenen Stand. Die letzte Überprüfung
+berechnet die Vektoren in Swift aus den jeweils ersten 216 Werten
+neu und kontrolliert 50.400 ganzzahlige Rangwerte. Als Versionen
+für die Reproduktion sind Python 3.12.14, NumPy 2.3.5,
+SciPy 1.17.0 und scikit-learn 1.8.0 vorgesehen.
