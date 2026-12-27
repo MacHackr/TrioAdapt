@@ -3734,3 +3734,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   bestanden. Der Swift-Parser deckt die nativen App-Änderungen ab.
   Keine Ausführung im iOS-Testhost oder mit Hardware. Nächster
   Schritt ist die Einordnung der internen Reaktionszeit.
+
+## 2026-12-27 08:10 · 269 · TA-16 · Vorab festgelegte Prüfung der Faktorskala
+
+- Fehlende Erkennung wird nach einer notwendigen Bedingung
+  aufgeteilt. Die äußere Grenze kann bereits relativ zum
+  Einlaufmedian jeden Treffer ausschließen. Eine offene Grenze
+  garantiert weder Erkennung noch Nutzen.
+- Auswertungsplan für 2.816 reguläre und 720 zusätzliche
+  gerichtete Paare. Die nominelle Originalreferenz und die
+  lernenden Verfahren werden anhand ihrer dokumentierten
+  Grenzen geprüft. Keine Veränderung der bisherigen Kriterien
+  oder der Nenner. Die Auswertung ist explorativ.
+- Quellstellen und Fallzahlen überprüft. Keine Teilvergleiche
+  mit Trio. Nächster Schritt ist der unabhängige Prüfer für
+  Ausschluss, Zeitgrenzen und die additiven Beiträge.

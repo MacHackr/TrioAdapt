@@ -282,3 +282,15 @@ If access fails, preserve the commit locally and report the failure.
 - Build a new release only after pushing the decision. Use that
   executable for the reserved test, then for all five exploratory
   groups. See `Research/Study/DEFERRAL_RUN.md`.
+
+## TA-16 limits of the response measure
+
+- Read `Research/Study/FACTOR_BOUNDS.md`. This is a diagnostic
+  for the internal clocks, never a new endpoint or tuning target.
+  Use the original division by the 24-hour pre-event median. Do
+  not apply this argument to the changing twin ratios in TA-13.
+- Include all cases in the primary denominator. An accessible
+  threshold is only a necessary condition. A mechanically excluded
+  response is neither a success nor evidence of clinical failure.
+  Keep the full contrast and its two additive components distinct
+  from conditional rates among accessible cases.
