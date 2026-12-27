@@ -174,3 +174,21 @@ die Referenz bei der Terminzahl, da dort noch alle fünf Gelegenheiten
 je Verlauf gezählt sind. [Gepaarte Daten](coordination-trio.csv) ·
 [Prüfergebnis](coordination-trio.json) ·
 [Symmetrische Vorprüfung](../TA18/README.md)
+
+### Profile 201–208 gegenüber dem täglich geprüften Trio
+
+Über alle fünf Szenarien bleiben bei der Kombination 184 von
+200 möglichen Terminen mit 18 Änderungen, mit Gedächtnis 188
+mit 14 Änderungen. Beim täglich geprüften Trio sind es 19
+Änderungen in 200 Terminen. Bei dauerhaftem Anstieg bleiben
+in beiden Entwürfen 38 von 40 Terminen und je zwei Änderungen
+wie bei Trio. Mit dauerhaftem Rückgang bleiben 35 Termine
+mit sieben Änderungen bzw. 37 mit fünf Änderungen gegenüber
+neun Änderungen in 40 Terminen. Die Zielzeit sinkt dabei um
+0,803 bzw. 0,282 Prozentpunkte. Der Anstieg erhöht in beiden
+Fällen die Zeit unter 70 um 0,014 Punkte. Damit erfüllt keiner
+der beiden Entwürfe alle Anforderungen.
+
+[Gepaarte Daten](validation-trio.csv) ·
+[Bedingungen](validation-trio.json) ·
+[Symmetrische Vorprüfung](../TA18/README.md)

@@ -5004,3 +5004,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 40 fest eingestellte Referenzverläufe mit 69.120 Takten. 82,28 % der Sensortakte unter 70 zwischen 185 und 300 Minuten nach der letzten Meldung. Anteil an allen Messungen des Fensters 4,52 %. Getrennte Nenner für Modellplasma und Rettungen.
 - Ergänzend zu den iPhone-Änderungen in 390 sind Isolation, Projektstruktur, 1.049 lokale Links und die 20 Supporttests bestanden.
+
+## 2026-12-27 13:17 · 392 · TA‑09 und TA‑09b · Referenzvergleich für die 200 Termine auf 201 bis 208
+
+- 440 bzw. 600 Historien, je 270 gepaarte Kennzahlen. Kombination 184 und Gedächtnis 188 von 200 Terminen. Mit hybrider Regel 88 und 87. 18 bzw. 14 Änderungen gegenüber 19 bei täglich geprüftem Trio.
+- Beim Anstieg behalten alle zwei Änderungen bei. Beim Abfall weniger, aber auch weniger Zielzeit. Die symmetrische Gegenprobe mit gleichem Vorlauf für Trio wird getrennt ausgewertet.

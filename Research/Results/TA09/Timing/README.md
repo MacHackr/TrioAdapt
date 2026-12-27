@@ -226,3 +226,19 @@ Zielzeitvorgabe. Beim Vergleich der Zahl der Termine mit Trio ist
 die [identische Vorprüfung](../../TA18/README.md) entscheidend.
 [Schätzungen](coordination-trio.csv) ·
 [Bedingungen](coordination-trio.json)
+
+### Profile 201–208 gegenüber dem täglich geprüften Trio
+
+Der hybride Zeitplan lässt über alle fünf Szenarien 88 der
+200 möglichen Termine für die Kombination und 87 für das
+Gedächtnis übrig. Kein kurzfristiger Zusatztermin. Davon
+entfallen 19 bzw. 19 Termine auf dauerhaften Anstieg, 20 bzw.
+19 auf dauerhaften Rückgang. Die 18 bzw. 14 ausgeführten
+Änderungen und die Unterschiede der Glukosezeiten bleiben im
+Vergleich zur [früheren Vorprüfung](../README.md) erhalten.
+Der Referenz sind hier noch alle 200 Termine mit 19 Änderungen
+zugeordnet. Die [gemeinsame Frist](../../TA18/README.md)
+trennt die Wirkung der Vorprüfung vom Reglerunterschied.
+
+[Schätzungen](validation-trio.csv) ·
+[Prüfergebnis](validation-trio.json)
