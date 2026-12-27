@@ -4822,3 +4822,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die technische Gruppe 001 und 002 mit Startwert 101 wurde vollständig ausgeführt. Alle 20 unveränderten Ausgaben des ersten Entwurfs stimmen mit den früheren Einzelprüfsummen überein. 7.632 Stunden beider Mischungen einschließlich der Einlaufzeit unabhängig aus dem archivierten Format nachgerechnet.
 - Release-Programm 6d372719a6d7a7a44c5c841a32f773002a78f74e6119ad6ec744d3010f1a7aa8 aus 3342fc7388107bf405da5ae18ee592c8a9166b61. Manifest 7b5dac4f1fafdc7587bc4cc36105ec28fcc2f53e593a37f4ae486d53d09b1cb5. Keine Pilotergebnisse in den Wirksamkeitsgruppen.
+
+## 2026-12-27 11:39 · 358 · TA‑11 · Zweites vollständiges Profil mit zwei Ausgangslagen
+
+- Die beiden ursprünglichen Startvarianten von Profil 402 abgeschlossen. Alle 40 vollständigen Verläufe der Profile 401 und 402 gesichtet und als vier iPhone-Pakete geprüft. Die ersten 20 Datenzeilen stimmen bytegenau mit dem vorigen Zwischenstand überein.
+- Teilprüfsumme ac820b2a354975e35a694951d170508016832493d0a0df1bd23be099e675eaab. Die Anfangsbedingungen je Profil bleiben abhängig. Keine vergleichende Auswertung vor Vollständigkeit der vier Profile.
