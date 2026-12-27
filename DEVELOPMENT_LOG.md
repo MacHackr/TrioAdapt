@@ -4163,3 +4163,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Weitere Profile separat fortsetzen. Nach Abschluss der
   Gruppe einschließlich der beiden direkten Nachprüfungen
   folgen die vorgesehenen Vergleiche.
+
+## 2026-12-27 09:32 · 299 · TA-04 – ergänzende Kontrolle des ersten Entwurfs
+
+- Bei der unabhängigen Nachrechnung für TA-19 fiel auf,
+  dass auf 201–208 die Läufe der ersten Fassung mit und
+  ohne Lernen vorlagen, aber noch kein eigener Vergleich
+  dieses Paars. Die fehlenden 549 Schätzungen mit dem
+  ursprünglichen Programm nachgetragen.
+- 12 von 14 Punktkriterien erfüllt. Bei Anstieg beide
+  Zeiten unter 70 erhöht. Alle 14 Mittel, Grenzen und
+  Urteile wurden unabhängig aus den Fällen reproduziert.
+- Explorative Ergänzung nach Kenntnis der übrigen Daten.
+  Keine Änderung der Auswahl, der anderen Vergleiche oder
+  der eingefrorenen Hauptkriterien.

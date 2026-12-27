@@ -207,3 +207,25 @@ Informationen seiner Schnittstelle.
 | Belastungen | [768](stress-reversible-calibrated-combined.csv) | [Kontraste](stress-factorial.csv) | [Gepaarte Effekte](../Analysis/stress-combined-vs-adapt.csv) |
 | Prüfregeln | [192](settings-reversible-calibrated-combined.csv) | [Kontraste](settings-factorial.csv) | [Gepaarte Effekte](../Analysis/settings-combined-vs-adapt.csv) |
 | Modellannahmen | [288](model-reversible-calibrated-combined.csv) | [Kontraste](model-factorial.csv) | [Gepaarte Effekte](../Analysis/model-combined-vs-adapt.csv) |
+
+## Zusätzliche Lernkontrolle auf 201–208
+
+Für die [ergänzende Gewichtungsanalyse](../../Study/PROFILE_WEIGHTS.md)
+wurde der [Vergleich](../Analysis/validation-vs-ablation.csv)
+des **ersten** Entwurfs mit seiner Fassung ohne Lernen aus
+[bereits vorhandenen Läufen](validation-adapt-ablation.csv)
+nachgetragen. Die Zusammenfassung desselben Entwurfs gegen
+die Kombination und die übrigen TA‑04-Vergleiche bleiben
+unverändert. Kein zusätzlicher Bestätigungstest.
+
+Die [14 Punktbedingungen](../Analysis/validation-vs-ablation.json)
+sind bis auf die beiden Zeiten unter 70 bei steigendem Bedarf
+erfüllt. Mit festem Profil nimmt die Zielzeit beim Anstieg
+um 6,453 Prozentpunkte zu. Die Zeit unter 70 steigt zugleich
+von 0,058 auf 0,434 % (Differenz +0,376 Punkte, Intervall
++0,079 bis +0,723). Die simulierten Rettungen nehmen von
+null auf fünf zu. Bei täglicher Prüfung steigt die Zeit
+unter 70 um 0,109 Punkte. Die Eingriffe sinken beim Anstieg
+von vier auf drei, beim Rückgang von 14 auf neun über je
+acht Verläufe. Im Rückgang bei fester Einstellung sinkt die
+Zeit unter 70 von 9,136 auf 3,979 %.
