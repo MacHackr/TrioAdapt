@@ -108,6 +108,8 @@ def record(plan, stage, receipt, size, content):
 
 
 def save(folder, stem, files, write):
+    if write:
+        folder.mkdir(parents=True, exist_ok=True)
     for suffix, data in files.items():
         name = stem+suffix
         if write:

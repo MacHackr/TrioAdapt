@@ -3850,3 +3850,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Startfehler, der Kontrollrechnung und der Ablehnung
   verschiedener Eingänge bestanden. Nun 15 Tests. Nächster
   Schritt ist die Messung der fünf vollständigen Gruppen.
+
+## 2026-12-27 08:40 · 277 · Neue TA‑17-Ausgabeordner vor der ersten Speicherung anlegen
+
+- Bei der ersten Speicherung nach Auslesen der Hauptgruppe
+  fehlte der übergeordnete Ordner. Der atomare Schreibvorgang
+  brach vor Erstellung der ersten Datei ab. Keine Datensätze
+  veröffentlicht. Die Quellkurven blieben unverändert.
+- `save` erzeugt das benötigte Verzeichnis nur bei `--write`.
+  Der neue Test prüft leere Verzeichnisse, spätere
+  Kontrolllesung und Zurückweisen abweichender Inhalte.
+  12 Tests der Tageswerte bestanden. Vollständiger Neustart
+  des Auslesens mit aktualisierter Prüfsumme.

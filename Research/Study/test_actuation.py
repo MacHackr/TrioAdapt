@@ -1,11 +1,13 @@
 """Synthetic edge cases for TA-17. No reading of the cohort outcomes in these tests."""
 from dataclasses import replace
 from fractions import Fraction
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from itertools import product
 import unittest
 
 from actuation_measure import (PERIOD, components, days, lattice,
-                               read_pair, relative)
+                               read_pair, relative, save)
 from actuation_tables import (Difference, clocks, daily, day_row, decode,
                               difference, series, summarize)
 from metrics import Case, DAY, LENGTH, START
@@ -28,6 +30,18 @@ def example(event, response, back, close, **extra):
 
 
 class ReceiptTests(unittest.TestCase):
+    def test_new_directory_is_created_only_on_request(self):
+        with TemporaryDirectory() as work:
+            folder = Path(work)/"TA17"/"Measurements"
+            with self.assertRaises(FileNotFoundError):
+                save(folder, "new", {".csv":b"1,2\n"}, False)
+            self.assertFalse(folder.exists())
+            save(folder, "new", {".csv":b"1,2\n"}, True)
+            save(folder, "new", {".csv":b"1,2\n"}, False)
+            with self.assertRaises(ValueError):
+                save(folder, "new", {".csv":b"1,3\n"}, True)
+            self.assertEqual((folder/"new.csv").read_bytes(), b"1,2\n")
+
     def test_booked_components(self):
         self.assertEqual(components(b"...ignored,1.2,0.05,0.1,0.25"), ((24, 12, 24), .25))
         self.assertEqual(components(b"8,0,0,0,0"), ((0, 0, 0), 0.))
