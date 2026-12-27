@@ -1,0 +1,322 @@
+import Foundation
+@testable import Trio
+
+// Signature checks for portable model use in the views. No SDK or runtime.
+// The result builder discards concrete layout types. Keep all data access strongly typed.
+@MainActor protocol View {
+    associatedtype Body: View
+    @ViewBuilder var body: Body { get }
+}
+
+@resultBuilder enum ViewBuilder {
+    @MainActor static func buildBlock(_ c: any View...) -> Leaf { Leaf() }
+    @MainActor static func buildEither<V: View>(first: V) -> Leaf { Leaf() }
+    @MainActor static func buildEither<V: View>(second: V) -> Leaf { Leaf() }
+    @MainActor static func buildOptional(_ c: Leaf?) -> Leaf { Leaf() }
+    @MainActor static func buildLimitedAvailability<V: View>(_ c: V) -> Leaf { Leaf() }
+}
+
+@MainActor struct Leaf: View { var body: Leaf { self } }
+@dynamicMemberLookup @propertyWrapper struct Binding<T> {
+    var wrappedValue: T { get { fatalError() } nonmutating set {} }
+    var projectedValue: Self { self }
+    init(get: @escaping () -> T, set: @escaping (T) -> Void) {}
+    subscript<U>(dynamicMember k: WritableKeyPath<T, U>) -> Binding<U> { fatalError() }
+}
+
+@propertyWrapper struct State<T> {
+    init(wrappedValue: T) {}
+    init(initialValue: T) {}
+    var wrappedValue: T { get { fatalError() } nonmutating set {} }
+    var projectedValue: Binding<T> { fatalError() }
+}
+
+extension State where T: ExpressibleByNilLiteral { init() {}}
+struct EnvironmentValues {
+    var scenePhase: ScenePhase
+    var dynamicTypeSize: DynamicTypeSize
+}
+
+enum ScenePhase { case active, background, inactive }
+enum DynamicTypeSize: Int, Comparable {
+    case xxLarge
+    var isAccessibilitySize: Bool { true }
+    static func < (a: Self, b: Self) -> Bool { false }
+}
+
+@propertyWrapper struct Environment<T> {
+    init(_ k: KeyPath<EnvironmentValues, T>) {}
+    var wrappedValue: T { fatalError() }
+}
+
+enum Weight { case medium, semibold, bold, regular }
+// Symbol names only. These tokens do not check eligibility for individual Apple modifiers.
+enum UI {
+    case ignore, leading, trailing, firstTextBaseline, center, top, bottom, topLeading, topTrailing, horizontal, vertical
+    case round, fit, combine, inline, segmented, menu, plain, borderedProminent, bordered, borderless, titleAndIcon, linear
+    case hidden, navigationBar, visible, cancel, destructive, isHeader, updatesFrequently, light, dark, contain
+}
+
+enum Font {
+    case title, title2, title3, largeTitle, caption, caption2, subheadline, headline, footnote, body, callout
+    func bold() -> Font { self }
+    func weight(_ w: Weight) -> Font { self }
+    func monospacedDigit() -> Font { self }
+}
+
+struct UIUserInterfaceTraits { var userInterfaceStyle: UI }
+struct UIColor {
+    init(red: Double, green: Double, blue: Double, alpha: Double) {}
+    init(_ dynamic: (UIUserInterfaceTraits) -> UIColor) {}
+    static var systemBackground: Self { fatalError() }
+    static var systemGroupedBackground: Self { fatalError() }
+    static var secondarySystemGroupedBackground: Self { fatalError() }
+}
+
+struct Color: View {
+    nonisolated init(red: Double, green: Double, blue: Double) {}
+    nonisolated init(uiColor: UIColor) {}
+    static var clear: Self { fatalError() }
+    static var primary: Self { fatalError() }
+    static var secondary: Self { fatalError() }
+    static var white: Self { fatalError() }
+    static var orange: Self { fatalError() }
+    static var green: Self { fatalError() }
+    static var red: Self { fatalError() }
+    func opacity(_ a: Double) -> Self { self }
+    func ignoresSafeArea() -> Self { self }
+    var body: Leaf { Leaf() }
+}
+
+struct StrokeStyle { init(lineWidth: CGFloat = 1, lineCap: UI = .round, dash: [CGFloat] = []) {}}
+struct Path {
+    mutating func move(to: CGPoint) {}
+    mutating func addCurve(to: CGPoint, control1: CGPoint, control2: CGPoint) {}
+}
+
+struct DrawingContext {
+    enum Source { case color(Color) }
+    func stroke(_ p: Path, with: Source, style: StrokeStyle) {}
+}
+
+struct GeometryProxy { var size: CGSize }
+struct ScrollProxy { func scrollTo<T: Hashable>(_ id: T, anchor: UI? = nil) {}}
+enum Schedule { case periodic(from: Date, by: TimeInterval) }
+struct ClockTick { var date: Date }
+struct HStackLayout { init(alignment: UI, spacing: CGFloat) {}}
+struct VStackLayout { init(alignment: UI, spacing: CGFloat) {}}
+@MainActor struct AnyLayout {
+    init<V>(_ layout: V) {}
+    func callAsFunction<V: View>(@ViewBuilder _ content: () -> V) -> Leaf { Leaf() }
+}
+
+@MainActor func Canvas(_ renderer: (inout DrawingContext, CGSize) -> Void) -> Leaf { Leaf() }
+@MainActor func Label(_ t: String, systemImage: String) -> Leaf { Leaf() }
+@MainActor func LabeledContent(_ t: String, value: String) -> Leaf { Leaf() }
+@MainActor func Divider() -> Leaf { Leaf() }
+@MainActor func Toggle(_ t: String, isOn: Binding<Bool>) -> Leaf { Leaf() }
+@MainActor func Spacer(minLength: CGFloat? = nil) -> Leaf { Leaf() }
+@MainActor func Text(_ t: String) -> Leaf { Leaf() }
+@MainActor func Text<F: FormatStyle>(_ n: F.FormatInput, format: F) -> Leaf where F.FormatOutput == String { Leaf() }
+@MainActor func Image(systemName: String) -> Leaf { Leaf() }
+@MainActor func RoundedRectangle(cornerRadius: CGFloat) -> Leaf { Leaf() }
+@MainActor func Rectangle() -> Leaf { Leaf() }
+@MainActor func Circle() -> Leaf { Leaf() }
+@MainActor func Capsule() -> Leaf { Leaf() }
+@MainActor func ProgressView(_ t: String, value: Double? = nil) -> Leaf { Leaf() }
+@MainActor func ProgressView(value: Double?, total: Double = 1) -> Leaf { Leaf() }
+@MainActor func ProgressView<V: View>(value: Double?, total: Double = 1, @ViewBuilder label: () -> V) -> Leaf { Leaf() }
+@MainActor func Button(_ t: String, role: UI? = nil, action: @escaping () -> Void) -> Leaf { Leaf() }
+@MainActor func Button<L: View>(role: UI? = nil, action: @escaping () -> Void, @ViewBuilder label: () -> L) -> Leaf { Leaf() }
+@MainActor func VStack<V: View>(alignment: UI = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> V) -> Leaf { Leaf()
+}
+
+@MainActor func HStack<V: View>(alignment: UI = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> V) -> Leaf { Leaf()
+}
+
+@MainActor func ZStack<V: View>(alignment: UI = .center, @ViewBuilder content: () -> V) -> Leaf { Leaf() }
+@MainActor func Group<V: View>(@ViewBuilder content: () -> V) -> Leaf { Leaf() }
+@MainActor func ScrollView<V: View>(_ a: UI = .vertical, @ViewBuilder content: () -> V) -> Leaf { Leaf() }
+@MainActor func ScrollViewReader<V: View>(@ViewBuilder content: (ScrollProxy) -> V) -> Leaf { Leaf() }
+@MainActor func ViewThatFits<V: View>(in axis: UI, @ViewBuilder content: () -> V) -> Leaf { Leaf() }
+@MainActor func NavigationLink<V: View, L: View>(@ViewBuilder destination: () -> V, @ViewBuilder label: () -> L) -> Leaf { Leaf()
+}
+
+@MainActor func Menu<V: View, L: View>(@ViewBuilder content: () -> V, @ViewBuilder label: () -> L) -> Leaf { Leaf() }
+@MainActor func Picker<S: Hashable, V: View>(
+    _ title: String,
+    selection: Binding<S>,
+    @ViewBuilder content: () -> V
+) -> Leaf { Leaf() }
+@MainActor func ForEach<D: RandomAccessCollection, V: View>(_ data: D, @ViewBuilder content: (D.Element) -> V) -> Leaf
+    where D.Element: Identifiable { Leaf() }
+@MainActor func ForEach<D: RandomAccessCollection, I: Hashable, V: View>(
+    _ data: D,
+    id: KeyPath<D.Element, I>,
+    @ViewBuilder content: (D.Element) -> V
+) -> Leaf { Leaf() }
+@MainActor func ForEach<V: View>(_ data: Range<Int>, @ViewBuilder content: (Int) -> V) -> Leaf { Leaf() }
+@MainActor func DisclosureGroup<V: View>(
+    _ title: String,
+    isExpanded: Binding<Bool>? = nil,
+    @ViewBuilder content: () -> V
+) -> Leaf { Leaf() }
+@MainActor func DisclosureGroup<V: View, L: View>(
+    isExpanded: Binding<Bool>? = nil,
+    @ViewBuilder content: () -> V,
+    @ViewBuilder label: () -> L
+) -> Leaf { Leaf() }
+@MainActor func GeometryReader<V: View>(@ViewBuilder content: (GeometryProxy) -> V) -> Leaf { Leaf() }
+@MainActor func TimelineView<V: View>(_ s: Schedule, @ViewBuilder content: (ClockTick) -> V) -> Leaf { Leaf() }
+@MainActor func Slider(value: Binding<Double>, in range: ClosedRange<Double>, step: Double) -> Leaf { Leaf() }
+@MainActor func Slider<V: View>(
+    value: Binding<Double>,
+    in range: ClosedRange<Double>,
+    step: Double,
+    @ViewBuilder label: () -> V
+) -> Leaf { Leaf() }
+extension View {
+    func font(_ font: Font) -> Self { self }
+    func fontWeight(_ w: Weight) -> Self { self }
+    func bold() -> Self { self }
+    func fixedSize(horizontal: Bool, vertical: Bool) -> Self { self }
+    func monospacedDigit() -> Self { self }
+    func multilineTextAlignment(_ a: UI) -> Self { self }
+    func padding(_ inset: CGFloat = 8) -> Self { self }
+    func padding(_ edge: UI, _ value: CGFloat? = nil) -> Self { self }
+    func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: UI = .center) -> Self { self }
+    func frame(
+        minWidth: CGFloat? = nil,
+        idealWidth: CGFloat? = nil,
+        maxWidth: CGFloat? = nil,
+        minHeight: CGFloat? = nil,
+        idealHeight: CGFloat? = nil,
+        maxHeight: CGFloat? = nil,
+        alignment: UI = .center
+    ) -> Self { self }
+    func foregroundStyle(_ color: Color) -> Self { self }
+    func foregroundColor(_ color: Color) -> Self { self }
+    func tint(_ color: Color) -> Self { self }
+    func fill(_ color: Color) -> Self { self }
+    func opacity(_ a: Double) -> Self { self }
+    func stroke(_ color: Color, lineWidth: CGFloat = 1) -> Self { self }
+    func strokeBorder(_ color: Color, lineWidth: CGFloat = 1) -> Self { self }
+    func background(_ color: Color) -> Self { self }
+    func background<V: View>(_ color: Color, in shape: V) -> Self { self }
+    func clipShape<V: View>(_ shape: V) -> Self { self }
+    func contentShape<V: View>(_ s: V) -> Self { self }
+    func overlay<V: View>(_ v: V, alignment: UI = .center) -> Self { self }
+    func overlay<V: View>(alignment: UI = .center, @ViewBuilder content: () -> V) -> Self { self }
+    func cornerRadius(_ r: CGFloat) -> Self { self }
+    func aspectRatio(_ v: CGFloat, contentMode: UI) -> Self { self }
+    func offset(x: CGFloat = 0, y: CGFloat = 0) -> Self { self }
+    func tag<T: Hashable>(_ val: T) -> Self { self }
+    func id<T: Hashable>(_ val: T) -> Self { self }
+    func onChange<T: Equatable>(of val: T, initial: Bool = false, _ action: @escaping (T, T) -> Void) -> Self { self }
+    func onAppear(perform f: @escaping () -> Void) -> Self { self }
+    func onDisappear(perform f: @escaping () -> Void) -> Self { self }
+    func disabled(_ v: Bool) -> Self { self }
+    func dynamicTypeSize(_ r: PartialRangeThrough<DynamicTypeSize>) -> Self { self }
+    func layoutPriority(_ p: Double) -> Self { self }
+    func minimumScaleFactor(_ f: CGFloat) -> Self { self }
+    func buttonStyle(_ style: UI) -> Self { self }
+    func labelStyle(_ style: UI) -> Self { self }
+    func pickerStyle(_ style: UI) -> Self { self }
+    func progressViewStyle(_ style: UI) -> Self { self }
+    func navigationTitle(_ t: String) -> Self { self }
+    func navigationBarTitleDisplayMode(_ style: UI) -> Self { self }
+    func toolbar(_ visibility: UI, for: UI) -> Self { self }
+    func accessibilityHidden(_ v: Bool) -> Self { self }
+    func accessibilityHint(_ hint: String) -> Self { self }
+    func accessibilityLabel(_ label: String) -> Self { self }
+    func accessibilityValue(_ value: String) -> Self { self }
+    func accessibilityIdentifier(_ id: String) -> Self { self }
+    func accessibilityElement(children: UI = .combine) -> Self { self }
+    func accessibilityAddTraits(_ attr: Traits) -> Self { self }
+    func alert<A: View, M: View>(
+        _ t: String,
+        isPresented: Binding<Bool>,
+        @ViewBuilder actions: () -> A,
+        @ViewBuilder message: () -> M
+    ) -> Self { self }
+    func confirmationDialog<A: View, M: View>(
+        _ t: String,
+        isPresented: Binding<Bool>,
+        titleVisibility: UI,
+        @ViewBuilder actions: () -> A,
+        @ViewBuilder message: () -> M
+    ) -> Self { self }
+    func lineStyle(_ s: StrokeStyle) -> Self { self }
+    func chartXScale<D: Comparable>(domain: ClosedRange<D>) -> Self { self }
+    func chartYScale<D: Comparable>(domain: ClosedRange<D>) -> Self { self }
+    func chartXSelection<T: Plottable>(value: Binding<T?>) -> Self { self }
+    func chartLegend(_ v: UI) -> Self { self }
+    func chartXAxis<V: View>(@ViewBuilder content: () -> V) -> Self { self }
+    func chartYAxis<V: View>(@ViewBuilder content: () -> V) -> Self { self }
+}
+
+// The chart callback receives the original series element. No chart is rendered.
+protocol Plottable {}
+extension Double: Plottable {}
+extension Int: Plottable {}
+extension String: Plottable {}
+struct AxisValue { func `as`<V>(_ type: V.Type) -> V? { nil }}
+struct Plot {
+    static func value<T: Plottable>(_ title: String, _ value: T) -> Self { Self() }
+}
+
+@MainActor func Chart<V: View>(@ViewBuilder content: () -> V) -> Leaf { Leaf() }
+@MainActor func Chart<D: RandomAccessCollection, V: View>(_ d: D, @ViewBuilder content: (D.Element) -> V) -> Leaf
+    where D.Element: Identifiable { Leaf() }
+@MainActor func RectangleMark(xStart: Plot, xEnd: Plot, yStart: Plot, yEnd: Plot) -> Leaf { Leaf() }
+@MainActor func BarMark(x: Plot, y: Plot) -> Leaf { Leaf() }
+@MainActor func RuleMark(y: Plot) -> Leaf { Leaf() }
+@MainActor func RuleMark(x: Plot) -> Leaf { Leaf() }
+@MainActor func LineMark(x: Plot, y: Plot, series: Plot? = nil) -> Leaf { Leaf() }
+@MainActor func AxisMarks(position: UI) -> Leaf { Leaf() }
+@MainActor func AxisMarks<V: View>(values: [Int], @ViewBuilder content: (AxisValue) -> V) -> Leaf { Leaf() }
+@MainActor func AxisGridLine() -> Leaf { Leaf() }
+@MainActor func AxisValueLabel<V: View>(@ViewBuilder content: () -> V) -> Leaf { Leaf() }
+
+// App shell and service boundaries. The production callbacks have separate checks.
+struct Onboarding {}
+struct OnboardingManager { func completeOnboarding() {}}
+struct Resolver { func resolve<T>(_ type: T.Type) -> T? { nil }}
+struct PluginSource {}
+struct GlucoseSimulatorSource {}
+struct MockPumpManager {}
+struct DeviceDataManager { var pumpManager: Any? }
+enum SourceType { case simulator, plugin, nightscout, xdrip, other }
+struct FetchGlucoseManager {
+    var cgmManager: Any?
+    var cgmGlucoseSourceType: SourceType?
+    var glucoseSource: Any?
+}
+
+extension TrioAdapt.BenchReadiness {
+    static func sensor(_ manager: Any?) -> Self { fatalError() }
+    static func pump(_ manager: Any?) -> Self { fatalError() }
+}
+
+enum Screen {
+    case cgm
+    case pumpConfig
+    @MainActor func view(resolver: Resolver) -> Leaf { Leaf() }
+}
+
+struct Traits: OptionSet {
+    let rawValue: Int
+    static let isHeader = Self(rawValue: 1), isSelected = Self(rawValue: 2), updatesFrequently = Self(rawValue: 4)
+}
+
+@MainActor func LabeledContent<V: View>(_ t: String, @ViewBuilder content: () -> V) -> Leaf { Leaf() }
+extension View {
+    func alert<A: View>(_ t: String, isPresented: Binding<Bool>, @ViewBuilder actions: () -> A) -> Self { self }
+}
+
+@MainActor func ProgressView<V: View, W: View>(
+    value: Double?,
+    total: Double = 1,
+    @ViewBuilder label: () -> V,
+    @ViewBuilder currentValueLabel: () -> W
+) -> Leaf { Leaf() }

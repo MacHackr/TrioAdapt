@@ -5620,3 +5620,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die alternative Regel 11/2/72/1 brauchte bei 009/4102 zusätzlich zum dauerhaften Rückgang den vollständigen kürzeren Puls mit anschließender Erholung. Zwei Modelländerungen im Originalarm. Fünfte neue Rückkopplung nach vollständigem Lauf und zwei getrennte Direktkontrollen gesichert.
 - Bereits gespeicherte Dateien stimmen bytegenau mit dem Messordner überein. Das Verfahren prüft weitere Fälle nach derselben Auswahlregel.
+
+## 2026-12-27 18:05 · 515 · Modellzugriffe in allen 27 nativen Ansichtsdateien prüfen
+
+- Den Ansichten im Prüfstand ausschließlich für den Typcheck vereinfachte Signaturen der externen Abhängigkeiten vorangestellt. Der übersetzte Rechenkern und alle Modellzugriffe bleiben echt. Keine Änderung der App oder des Xcode-Projekts.
+- 27 Dateien gegen das unabhängige Swift-Modul 350f580a2 geprüft. In einer zweiten Kopie wurden ein erfundenes Feld und ein ganzer Versuch statt des Vergleichsarms vom Compiler getrennt beanstandet. Vier Python-Tests und 1.431 lokale Links in 119 Dokumenten geprüft. Lauf mit frisch erzeugtem Modul zusätzlich begonnen.
+- Ein früher Versuch hat einen Formatierungsfehler in der Hilfssignatur für die periodische Uhr aufgedeckt. Diese Hilfsdefinition ist berichtigt. Apple-SDK-Typen, Layout, Geräte und Installation bleiben ausschließlich mit dem nativen Ablauf prüfbar.

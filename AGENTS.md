@@ -531,3 +531,13 @@ If access fails, preserve the commit locally and report the failure.
   rounded tables or from phone views. Never restore into a campaign cache.
   Use `check all --rescore` for the final 12 series. Restoring a recorded
   export is not an independent rerun of the controller.
+
+## Portable check of view data bindings
+
+- After changing the native views, run
+  `python3 -B Research/Support/check_view_bindings.py --controls` on
+  Linux with Swift 6.2. Keep the 27 files synchronized with the
+  inventory. Stub only external presentation and device signatures.
+  Do not replace the real shared model. Both deliberate bad reads in
+  the temporary dashboard must be rejected. This is supplementary to
+  the iOS SDK build and rendering checks in `apple.sh`.

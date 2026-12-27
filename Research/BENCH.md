@@ -1325,6 +1325,36 @@ die SwiftUI-Typen, Simulatoren und physischen Geräte. Dafür bleiben
 die vollständigen Tests im [Apple-Ablauf](Support/apple.sh)
 erforderlich.
 
+## Modellzugriffe in den Ansichten prüfen
+
+Ein [zusätzlicher Typcheck](Support/check_view_bindings.py) für Linux
+mit Swift 6.2 bearbeitet die 27 Swift-Dateien im Modul
+[TrioAdapt](../Trio/Sources/Modules/TrioAdapt) in einem temporären
+Verzeichnis. Das Rechenmodul wird aus dem aktuellen Quellstand für
+den App-Pfad ohne die beiden Paketschalter übersetzt.
+
+```bash
+python3 -B Research/Support/check_view_bindings.py --controls
+```
+
+Der Prüfer ersetzt ausschließlich die Importe der Ansichten und fügt
+[vereinfachte Signaturen](Support/ViewHarness/Signatures.swift.in) für
+Oberfläche, Darstellung von Diagrammen, Navigation und Geräte zur
+Typprüfung hinzu. Die Aufrufe, Schleifen, Datenbindungen und Texte
+bleiben im Quellcode erhalten. Die verwendeten Modelltypen und
+ihre Felder stammen aus dem tatsächlich übersetzten Modul. Mit
+`--controls` setzt der Prüfer anschließend in einer temporären Kopie
+des Dashboards ein fehlendes Feld und anstelle des Vergleichsarms
+einen ganzen Versuchsfall ein. Der Compiler muss **beide** Fehler melden.
+
+Es entsteht kein ausführbares Programm. Der Hilfscode vereinheitlicht
+die Rückgabetypen von Layouts und bildet weder Apples vollständige
+Überladungen noch die Verfügbarkeit auf einer bestimmten iOS-Version
+ab. Die Signaturen für den Gerätezugriff stehen stellvertretend für
+Abhängigkeiten außerhalb des Rechenmoduls. Für deren Prüfung gelten der
+[Geräteplan](DEVICE_MATRIX.md) und die Tests mit Xcode. Ein erfolgreicher
+Typcheck belegt weder ein gültiges SwiftUI-Layout noch einen App-Build.
+
 ## Xcode-Projekt und eingebundene Gerätebibliotheken
 
 Im experimentellen App-Ziel entfallen drei Schritte aus dem
