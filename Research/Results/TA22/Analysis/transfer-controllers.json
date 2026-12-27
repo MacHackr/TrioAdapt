@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "band_analysis.py": "08fd7a88d40f1d301fffe62f98ed23988395f674ef0987dbc7b74169836b0e46",
+    "band_runner.py": "069f4eb03497aea56be162047842b8d682b4c929065e45f95bf1b62759104bbf",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "measurements": "e00c28c7758005f4fd2a318c0439eea1443e36bd4b0e99d2d92cf75bc5390daa",
+    "pool_analysis.py": "c0bd00c030b3244aa76814e3400cf0dc3df65c90fd740b069c8430f24c77c598"
+  },
+  "outputs": {
+    "transfer-agreement.csv": "5d0673df5ecd017db7274443aaf2e6f8378d2cac0a3fcd14affc30f75586684a",
+    "transfer-forecast.csv": "204f266adcdc27b02cf9365e2034dd89bfd2fa6562c10d4664b62b8426062080",
+    "transfer-onlineBand-vs-adapt.csv": "91d39d65b370c378a43bd674fe886d1d8d1a69fb2ed2def597eba6a094b3bee8",
+    "transfer-onlineBand-vs-adapt.json": "62dac6f8621a4aa12e5f74e11124b7fd7c92497a7862a782031447fd604c12d4",
+    "transfer-onlineBand-vs-staticBand.csv": "9690a72e37f11bf661565bb53f8d7384de5b5f97120c00695272d674028cf117",
+    "transfer-onlineBand-vs-staticBand.json": "24527c709585c74854d0af03e9897952866c635d614f72410a9d1d1d05a288c3",
+    "transfer-search.csv": "adf02a82f8956fcab72207845a9f761f0e34501526dde8bfa309c4922cc2af94"
+  },
+  "plan": "transfer"
+}

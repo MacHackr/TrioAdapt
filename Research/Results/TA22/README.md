@@ -294,3 +294,51 @@ trotzdem Zielzeit verloren. Die mittlere Differenz beträgt
 [Erster Entwurf](Analysis/primary-onlineBand-vs-adapt.csv) ·
 [Gelernt gegen Trio](Analysis/primary-onlineBand-vs-trio.csv) ·
 [Fest gegen Trio](Analysis/primary-staticBand-vs-trio.csv)
+
+## Übertragung auf 101–108
+
+Auf der bereits bekannten Hovorka-Gruppe wurden 480 Verläufe
+gerechnet. Die Nachprüfung umfasst 737.280 Takte der Zusatzsuche
+und 1.452.664 aufgelöste Prognosen. Alle 160 Kontrollverläufe
+des ersten Entwurfs stimmen mit dem früheren Versuch überein.
+
+Auf der Messfolge der lernenden Variante sinkt der mittlere
+Quantilverlust von 14,257 auf 12,552. **106 von 160** Verläufen
+haben einen kleineren Fehler. Nach einer Meldung verringert sich
+der Anteil von Beobachtungen unter der unteren 150-Minuten-Grenze
+von 54,01 auf 20,67 %. Auch der zweite Wert liegt weit über den
+angestrebten 10 %. Die Zahl beschreibt eine Modellprognose. Sie
+ist keine Häufigkeit niedriger Glukose.
+
+In den getrennten Regelkreisen ist bei 76 dieser 106 Verläufe
+mindestens eine Sensorzeit ungünstiger als mit festen Grenzen.
+In zwei der 80 täglich geprüften Fälle gingen kleinere
+Prognosefehler mit weniger Änderungen einher, ohne dass
+sich eine Sensorzeit verschlechterte. Ein Fall betrifft
+einen dauerhaften Anstieg, der andere einen stabilen Bedarf.
+
+**Gegen feste Grenzen** sind 8/14 Bedingungen im Mittel erfüllt,
+davon vier durch Intervalle gestützt. Mit täglicher Prüfung
+sinken bei Anstieg die Änderungen von zwölf auf zehn, die
+Zielzeit um 0,260 Prozentpunkte und die Zeit unter 70 um
+0,061 Punkte. Beim Rückgang bleiben 23 Änderungen. Zielzeit
+und Zeit unter 70 sinken um jeweils 0,087 Punkte. Bei festem
+Profil steigt die Zeit unter 54 beim Rückgang um 0,061 Punkte.
+Am Tag nach einem kurzen Anstieg gewinnt der lernende Arm
+mit täglicher Prüfung 0,130 Punkte Zielzeit, nach einem kurzen
+Rückgang verliert er 0,174 Punkte.
+
+**Gegen den ersten Entwurf** sind nur 2/14 Bedingungen erfüllt.
+Bei täglicher Prüfung entfällt in keiner Richtung eine Änderung.
+Die Zielzeit sinkt bei Anstieg und Rückgang um 0,597 bzw.
+0,496 Punkte, die Zeit unter 70 steigt um 0,054 bzw. 0,242
+Punkte. Im Rückgang werden 142 statt 125 Modellrettungen gezählt.
+Das ist ein interner Vergleich mit dem ursprünglichen prädiktiven
+Entwurf von TrioAdapt.
+
+[Messwerte](transfer-measurements.csv) · [Prüfung](transfer.json) ·
+[Kontexte](Analysis/transfer-forecast.csv) ·
+[Suche](Analysis/transfer-search.csv) ·
+[Gemeinsame Fälle](Analysis/transfer-agreement.csv) ·
+[Feste Grenzen](Analysis/transfer-onlineBand-vs-staticBand.csv) ·
+[Erster Entwurf](Analysis/transfer-onlineBand-vs-adapt.csv)
