@@ -104,3 +104,28 @@ dem gemeinsamen Trio-Ziel. `equal` bedeutet dasselbe eindeutige
 Minimum. Bei `overlap` lassen die Grenzen mehrere Möglichkeiten
 zu. `impossible` und `open` dürfen weder mit Gleichständen noch
 mit fehlenden Eingriffen zusammengezählt werden.
+
+## Zusätzliche Kontrollen mit unterschiedlichen Profilverläufen
+
+[Plan und Anlass](NECESSITY_AUDIT.md). Erst nach den fünf vollständigen
+Terminmatrizen. Die Messung benötigt die ursprünglichen Steuerdaten
+und die Klassen im separaten Ordner `Research/.build/schedule-review`.
+Der Prüfer liest die Klassen ausschließlich aus diesem Bestand. Die
+neuen 896 direkten Verläufe liegen unter `branches` im selben Ordner.
+
+```sh
+python3 Research/Study/schedule_branches.py --write
+python3 Research/Study/schedule_branches.py --cache-only
+python3 Research/Study/schedule_branches.py
+```
+
+Der erste Befehl erzeugt die direkten Kontrollen und schreibt den
+verknüpften Nachweis in `TA12/Schedules/branches.json`. Der zweite
+wiederholt den vollständigen Bytevergleich ohne Neuberechnung.
+Der dritte benötigt nur das Repository. Er prüft anhand aller fünf
+Gruppen erneut die Auswahl, die vollständige Zuordnung der 32
+Terminpläne, ausgeführte Änderungen und die Übereinstimmung der
+Prüfsummen jedes Klassenvertreters mit einer direkten Berechnung.
+Die übrigen Einzelprüfsummen sind ohne die Verläufe nur formal
+prüfbar. Die Anzahl unterschiedlicher Verläufe pro Aufgabe ist ein
+Merkmal der Überprüfung. Sie ist kein Maß für die Güte der Regler.

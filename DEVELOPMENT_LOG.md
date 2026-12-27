@@ -2789,3 +2789,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Ansichten geprüft. Neue Renderingprüfungen für drei Breiten
   vorbereitet, Ausführung weiter nur auf einem Apple-Rechner.
   Die zusätzliche Typprüfung ohne Paketbedingung läuft.
+
+## 2026-12-27 05:12 · 201 · TA‑12 · Direkte Gegenproben mit vielen unterschiedlichen Eingriffen
+
+- Ergänzungsprüfung anhand der beibehaltenen Gruppen und
+  Auswahllogik 95c0aef83 implementiert. Die spätere Berechnung
+  liest alle ursprünglichen Klassen unverändert ein, verwendet
+  für die neuen Einzelverläufe einen anderen Ordner und prüft
+  jede Zuordnung, Eingriffsfolge und den vollständigen CSV-Inhalt.
+- Sechs gezielte Python-Tests bestanden. Auswahl bei Gleichstand,
+  Unabhängigkeit von Zielgrößen und Ablehnung von geänderten
+  Zuordnungen oder Prüfsummen erprobt. Eine der vorhandenen
+  32er-Gruppen in einer isolierten Kopie erneut verarbeitet.
+  Die Prüfsummen stimmen, die Gruppe allein deckt erwartungsgemäß
+  keine Verzweigung ab.
+- Die eigentlichen 28 Gegenproben setzen die fünf vollständigen
+  Terminmatrizen voraus. Der Vergleich der Rohdaten und die
+  eingeschränkte Prüfung aus dem Repository sind getrennt beschrieben.
