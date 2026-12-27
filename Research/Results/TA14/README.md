@@ -69,3 +69,51 @@ In 28 der 178 Fälle entfiele auch bei einem Verzicht auf die
 Prüfung keine tatsächlich anstehende Änderung. Die Auswahl der
 Schwelle stützt sich auf die im Voraus festgelegten Folgen für
 die Messungen und Änderungen.
+
+## Festgelegte Regel vor dem reservierten Test
+
+[Auswahl](Selection/choice.json) ·
+[Gewichte](Selection/coefficients.csv) ·
+[Schwellen](Selection/candidates.csv) ·
+[Modellgruppen](Selection/domains.csv) ·
+[Gegenrechnung](Selection/verification.json)
+
+**In der Auswahlreihe unterscheidet die erlernte Regel nicht
+zwischen geeigneten Gelegenheiten.** Nur die Grenze am unteren
+Ende der Trainingswerte erfüllt die vorab verlangte Mindestzahl
+von vier tatsächlich bevorstehenden, ausgelassenen Änderungen
+je Modellfamilie. Die fünf strengeren Grenzen erreichen bei
+simglucose nur 0, 1, 3, 3 und 3. Die festgelegte Grenze erreicht
+15 in simglucose und 135 in Hovorka.
+
+| Reihe | Geeignet | Vorteil | Neutral | Nachteil |
+|---|---:|---:|---:|---:|
+| [Training](Selection/fit-labels.csv) | 373 | 56 | 43 | 274 |
+| [Schwellenwahl](Selection/select-labels.csv) | 178 | 21 | 31 | 126 |
+
+Die Einteilung prüft die tatsächliche Wirkung eines Aufschubs
+gegenüber der täglichen Prüfung pro Paar. Schon ein zusätzlicher
+ungünstiger Fünf-Minuten-Schritt beim CGM oder im Modellplasma
+genügt für einen Nachteil. Zielzeit und beide Niedrigbereiche
+zählen für sechs Tage und den Folgetag. Mehr Änderungen oder
+mehr modellierte Rettungen sind weitere Ausschlussgründe.
+Die 21 günstigen Fälle sind keine Messung der Vorhersagegüte.
+
+Das Modell liefert in beiden Reihen ausschließlich negative
+Rechenwerte. Position 100 entspricht **−90.918.900** in der
+ganzzahligen Rechnung bzw. −90,918900 nach der Anzeigeskalierung.
+In der Auswahlreihe liegt jeder Wert darüber. Alle 178 geeigneten
+Termine entfallen, genau wie bei der einfachen Vergleichsregel
+„erste Gelegenheit immer auslassen“. Fünf der sechs
+Verfahrens- und Modellgruppen verlieren im Mittel CGM-Zielzeit.
+Der größte gewichtete Nachteil ist ein Verlust an Zielzeit im
+Modellplasma um 0,08635 Prozentpunkte bei simglucose mit
+Kombination oder Mahlzeitengedächtnis. Ein kleineres Gewicht
+dieser Gruppe wird nicht nachträglich verwendet.
+
+Die zweite Berechnung mit einer Singulärwertzerlegung weicht
+um höchstens 5 × 10⁻¹⁶ je Koeffizient von der exakten Berechnung
+ab. Alle acht Alternativen und fünf Auswahlgrößen stimmen überein.
+Die [Swift-Fassung](../../../Trio/Sources/APS/TrioAdapt/Generated/DeferralChoice.swift)
+enthält nur die 15 ganzzahligen Gewichte und diese eine Schwelle.
+Die Auswahl bleibt für den reservierten Test unverändert.

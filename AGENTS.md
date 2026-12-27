@@ -269,3 +269,16 @@ If access fails, preserve the commit locally and report the failure.
   fewer edits. Always account for the zero-edit comparison cases,
   temporary changes, unchanged controls, and both directions together.
   A simulation pair is never an independent additional patient.
+
+## TA-14 fixed decision
+
+- The threshold is −90918900, position 100. Verify the exact
+  weights and eight options with `deferral_fit.py` and
+  `deferral_verify.py`. Preserve the selection SHA-256
+  `90aa93df719686a98e0c5b601e480d0542a02c7762de2e7646241ad0eda0de88`.
+  It met the minimum case counts but duplicated the deliberately
+  simple rule in the selection set. Do not equate sufficient case
+  counts with evidence for benefit. Do not change the threshold.
+- Build a new release only after pushing the decision. Use that
+  executable for the reserved test, then for all five exploratory
+  groups. See `Research/Study/DEFERRAL_RUN.md`.

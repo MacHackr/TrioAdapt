@@ -1,0 +1,13 @@
+{
+  "calibration": 1152,
+  "candidates": 8,
+  "choice_sha256": "90aa93df719686a98e0c5b601e480d0542a02c7762de2e7646241ad0eda0de88",
+  "integer_grid": 8640,
+  "selected_position": 100,
+  "selected_threshold": -90918900,
+  "tolerance": 1e-10,
+  "training": 2304,
+  "training_opportunities": 373,
+  "verifier_sha256": "de55e7fcd0442585aa49a04f33fc70e11ce44f93179b1c844089bb2eb69d9723",
+  "within_tolerance": true
+}

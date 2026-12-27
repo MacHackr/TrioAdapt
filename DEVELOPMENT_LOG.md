@@ -3603,3 +3603,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Gewichte aus den 373 geeigneten Trainingspaaren bestimmen und
   Schwellen nur an der abgeschlossenen zweiten Reihe vergleichen.
   Reservierte Messungen noch nicht begonnen.
+
+## 2026-12-27 07:38 · 260 · TA‑14 Auswahl vor Testzugriff unveränderlich festlegen
+
+- 15 Gewichte aus 373 geeigneten Trainingspaaren mit exakter
+  Bruchrechnung bestimmt. Position 100 mit Grenze −90.918.900
+  erfüllt als einzige der sechs Grenzen die Mindestzahl tatsächlicher
+  Änderungsanlässe beider Modellfamilien. Die zweite Berechnung
+  bestätigt alle Alternativen und fünf Zielgrößen. Wiederholungen
+  beider Rechenwege reproduzieren die Dateien.
+- Die feste Regel verhält sich in der Auswahlreihe wie das Auslassen
+  jeder ersten Gelegenheit. 21 günstige und 126 ungünstige Fälle bei
+  31 neutralen. Fünf der sechs Gruppen verlieren mittlere CGM-Zielzeit.
+  Keine Anpassung an diesen Befund.
+- Prüfsumme der Auswahl 90aa93df719686a98e0c5b601e480d0542a02c7762de2e7646241ad0eda0de88.
+  Keine reservierten Fälle geöffnet. Erst nach diesem Push die neue
+  Fassung aus diesem Git-Stand bauen und die Testreihe beginnen.
