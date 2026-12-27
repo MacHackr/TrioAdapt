@@ -1,0 +1,6 @@
+# Python 3.12. Full study tests, optional model regeneration and fitting.
+-r requirements-audit.txt
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.5.3
+threadpoolctl==3.6.0

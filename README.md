@@ -115,10 +115,16 @@ Therapieentscheidung.
 
 ## Schneller lokaler Test
 
-Im Entwicklungsbranch mit Swift 6.2.3, Python 3.12 und NumPy 2.3.5.
+Im Entwicklungsbranch mit Swift 6.2.3 und Python 3.12. Die
+[Python-Pakete](Research/Study/README.md#lokale-python-umgebung)
+für die Tests in einer lokalen Umgebung installieren.
 
 ```bash
 git branch --show-current
+python3 -m venv Research/.build/python
+source Research/.build/python/bin/activate
+python -m pip install --only-binary=:all: -r Research/requirements-study.txt
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 Research/Support/check_docs.py
 python3 Research/Support/check_isolation.py
 Research/swift.sh test --filter TrioAdapt

@@ -7,6 +7,35 @@ Python 3.12. Im Repository-Stamm ausführen. Für lokale Rohdaten
 `Research/.build` nutzen. Die Messdaten stammen ausschließlich aus der
 Simulation. Keine Eingabemöglichkeit für externe Messwerte.
 
+### Lokale Python-Umgebung
+
+Die [Testumgebung](../requirements-study.txt) umfasst auch
+die Abhängigkeiten für Schätzungen und Modellanpassungen. Wer
+nur die archivierten Auswertungen mit `final_check.py` prüft,
+kann stattdessen die [kleinere Umgebung](../requirements-audit.txt)
+verwenden. Der Aufruf von TA‑13 lädt über die Prüfung von TA‑11
+auch die Tabellendefinitionen von TA‑10. Deshalb gehört pandas
+auch in die kleinere Umgebung.
+
+```bash
+python3 -m venv Research/.build/python
+source Research/.build/python/bin/activate
+python -m pip install --only-binary=:all: -r Research/requirements-study.txt
+python -m pip check
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+```
+
+Die Installationsbefehle brauchen Zugang zu den Paketen oder
+zu einer bereits vorbereiteten lokalen Quelle. Die anschließende
+Prüfung der gespeicherten Tabellen läuft offline. Beide Listen
+legen die tatsächlich genutzten numerischen Versionen fest.
+Abhängigkeiten etwa der Zeitzonendaten löst pip auf. Die
+[separate Referenzdatei für simglucose](../Model/README.md)
+wird nur zur erneuten Erzeugung der unabhängigen Modellwerte
+benötigt.
+
+### Einzelne Versuchsreihen
+
 Für die **Originalreferenz** in `stress` und `settings`
 gilt der [technische Zusatz](SENSITIVITY_EXECUTION.md)
 mit [gesonderten Befehlen](SENSITIVITY_RUN.md). Für
@@ -53,8 +82,8 @@ Rettung. Die ergänzenden Pläne verwenden eigene Startwerte.
 
 ## Veröffentlichte Ergebnisse ohne Simulation reproduzieren
 
-Aus einem festen Stand des Repositorys mit Python 3.12 und
-NumPy 2.3.5. Die beiden Befehle lesen ausschließlich vorhandene
+Aus einem festen Stand des Repositorys mit Python 3.12,
+NumPy 2.3.5 und pandas 2.2.3. Die beiden Befehle lesen ausschließlich vorhandene
 Dateien. Kein lokaler Swift-Build und kein Rohdatenverzeichnis
 erforderlich.
 
@@ -112,8 +141,10 @@ Nach Veröffentlichung beider Indizes prüft
 [niedrigen Abschnitte](EXPOSURE.md), die 96 Paare aus
 Sensorarchiv und Modellbereichen und die [zeitliche Aufteilung der
 1.016 direkten Vergleichspaare](CLOCK_OVERLAP_RUN.md). Ein vollständiger Lauf auf
-einem **festen Commit** braucht Python und NumPy, keinen Zugriff
-auf Apple-Dienste oder die Arbeitsordner der Simulationen.
+einem **festen Commit** verwendet Python 3.12 mit
+[NumPy und pandas](../requirements-audit.txt). Die Prüfung
+benötigt weder Apple-Dienste noch die Arbeitsordner der Simulationen.
+Die Python-Umgebung vor dem Wechsel in die Momentaufnahme aktivieren.
 
 ```bash
 set -eo pipefail

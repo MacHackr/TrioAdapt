@@ -5463,3 +5463,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die vier Startwerte für Profil 006 ergänzen den gesicherten Teilstand auf 160 von 320 Originalverläufen mit der sigmoidalen Option. SHA‑256 `7c154ebed943c623d48ff915beddf30063798b1056f21005ba69136d87334865`. Erneute Kontrollen der gemeinsamen Präfixe vor Aufnahme bestanden.
 - Die übrigen Profile und die logarithmische Vergleichsoption laufen weiter. Kein Vergleich mit unvollständiger Profilzusammensetzung.
+
+## 2026-12-27 16:51 · 480 · Zwei saubere Python-Umgebungen für Prüfung und Entwicklung
+
+- Die frühere Angabe nur mit NumPy war für die vollständige Offline-Prüfung unzureichend. Am archivierten Commit 10146cc08 wurde beim Import über die gepaarten Zeitvergleiche und TA‑10 auch pandas benötigt. In einer zweiten isolierten Umgebung mit NumPy 2.3.5 und pandas 2.2.3 lassen sich alle 25 Prüfskripte laden. Die beiden veröffentlichten Versionslisten trennen Prüfung und vollständige Test- und Modellumgebung.
+- Paketprüfung mit fünf beziehungsweise neun installierten Paketen bestanden, 1.316 interne Dokumentationslinks überprüft. Erneute Auswertungen auf dem Archiv und der volle Testlauf in der frischen Umgebung laufen. Die App-Typprüfung ohne Swift-Paketflag meldet 188 gemeinsame Swift- und 82 portable Testdateien erfolgreich, kein Apple-SDK.
