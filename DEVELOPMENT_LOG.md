@@ -3257,3 +3257,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Frühkontrollen mit der historischen Binärdatei gestartet.
   Die vollständigen Referenzserien sind noch gesperrt. Die
   TA-11-Messung 401/9301 läuft nach beiden Kontrollgruppen.
+
+## 2026-12-27 06:34 · 234 · TA-14 Unabhängige Kontrolle und abgeschlossene Programmproben
+
+- Release 905ff6dbd, SHA-256
+  e412625445f2edec028a727b17fea18a8d9aa084af1a4d2376d92cc930e18b18.
+  Drei reine Swift-Pakettests und sieben Python-Tests bestanden.
+  Die fünf gemeinsam verwendeten Swift-Tests waren bereits grün.
+- 48 Aufgaben mit 144 Paaren und 288 vollständigen Probeläufen.
+  Erneute Erzeugung der Reize und Entscheidungen aus den
+  Rohdaten und zweiter Abgleich der gespeicherten Tabellen.
+  Kein vorzeitiger Zugriff auf reservierte Testergebnisse.
+- Nächste Schritte sind die 768 Lern- und 384 Auswahlaufgaben.
+  Ihre Berechnungen verwenden die alte Definition ohne Gewichte.
+  Das neue Verfahren bleibt auf den virtuellen Prüfstand begrenzt.
