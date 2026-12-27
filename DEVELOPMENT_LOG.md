@@ -1338,3 +1338,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Exposition, künstlicher Ranggleichstand und gegenläufige Effekte.
   Die Messung soll mit dem Release aus `fdd7fc429` starten. Bis zur
   unabhängigen Prüfung der 672 Einzelverläufe bleibt die Wahl vorläufig.
+
+## 2026-12-27 00:36 · 99 · TA‑07 · Gegenprüfung von vollständigen Entscheidungsverläufen
+
+- Selektionslauf in `Research/.build/meal-selection` gestartet mit
+  Release `a01765ee936c127e512022d5515cd5781b70b323235040a993c039e3adfd22ff`
+  aus `fdd7fc429`. Bisher vollständige Kombination als Basis.
+- `meal_results.py` reproduziert alle Ränge direkt aus den Zählwerten.
+  `meal_decisions.py` rekonstruiert Modellgleichgewicht über eine
+  quadratische Gleichung, virtuelle Vorgabe, Gedächtnis, Baumdurchlauf,
+  Rettungen und Quittung. `meal_audit.py` vergleicht jeden Einzellauf
+  einschließlich Zeitfenstern mit der jeweiligen Selektionszeile.
+  `meal_freeze.py` verlangt alle 672 vorab festgelegten Kontrollen.
+- 98 Python-Tests erfolgreich. 96 zusätzliche technische Proben mit
+  allen sechs Entwicklungsprofilen, vier Szenarien und vier Methoden
+  bestanden. Die eigentliche Prüfung des später ausgewählten Index
+  folgt erst nach vollständiger Rangfolge.
