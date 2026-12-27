@@ -2018,3 +2018,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   für falsche Reihenfolge, fehlende Nachweise und abweichende
   Einzelkontrollen. 73 Quellen und 320 Hashwerte in der neuen
   Vorprüfung erneut bestätigt. Der 40er-Abgleich läuft weiter.
+
+## 2026-12-27 02:36 · 147 · TA‑10 · Kurze und anhaltende Veränderungen gemeinsam modellieren
+
+- Neuer Plan vor Datenerzeugung. Über 65 konkurrierende
+  Möglichkeiten werden Anfangsabweichung, Richtung und Dauer
+  gemeinsam verfolgt. Eine verdeckte Änderung kann nicht aus
+  einem einzelnen Messwert sicher erkannt werden.
+- Getrennte Gruppen zum Lernen, Festlegen der Gewichte, Prüfen
+  der Schätzung und für den späteren Regelkreis. Acht Formen
+  mit veränderlicher Stärke, Uhrzeit und Dauer. Bislang keine
+  TA‑10-Daten. Nächster Schritt ist der Abgleich der kausalen
+  Stundenbeobachtungen mit unabhängig ausgewerteten Verläufen.

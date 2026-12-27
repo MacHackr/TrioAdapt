@@ -147,3 +147,18 @@ If access fails, preserve the commit locally and report the failure.
   integrity and two further independent checks before the final
   report. The original TA-03 binary stays the direct control.
   Never overwrite a historical binary or mix trial series.
+
+## TA-10 competing explanations
+
+- Follow `Research/Study/REGIMES.md` before generating any TA-10
+  development data. Only 001, 002 and 901–904 are development
+  profiles. Preserve the seed splits and do not read held-out groups
+  for selection. The passive estimator is a diagnostic only.
+- Each completed hour ends with the current sensor observation and
+  the *previous* virtual receipt. Hidden change, profile dither,
+  subject, seed, scenario and synthetic plasma are never inputs to
+  the observation model. The relative change of an edited profile
+  may be used separately for accounting.
+- Preserve the original selections and all existing score tables.
+  No experiment may write preferences, enter the physical driver
+  command path or reuse a previous simulation's state.
