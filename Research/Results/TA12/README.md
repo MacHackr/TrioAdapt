@@ -29,6 +29,7 @@ Glukosekontrolle noch eine Entlastung im Vergleich mit Trio.
 | Versuchsgruppe | Aufgaben | Terminpläne | Unterschiedliche Verläufe | Aufgaben mit einer Klasse | Größte Klassenzahl je Aufgabe | Frühere Endpunkte geprüft |
 |---|---:|---:|---:|---:|---:|---:|
 | [Hauptgruppe](Schedules/primary.json) | 960 | 30.720 | 1.199 | 856 | 11 | [2.400](Schedules/primary-links.csv) |
+| [101–108](Schedules/transfer.json) | 480 | 15.360 | 1.376 | 248 | 13 | [1.200](Schedules/transfer-links.csv) |
 
 Bei 104 der 960 Aufgaben der Hauptgruppe entstehen unterschiedliche
 Profilverläufe je nach Terminplan. Das umfasst auch die beiden

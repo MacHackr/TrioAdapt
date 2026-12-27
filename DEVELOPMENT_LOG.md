@@ -3107,3 +3107,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Keine neue Auswahl. Die Kontrollläufe hier sind TA-04 und TA-07
   auf den Entwicklungsprofilen mit neuen Folgen. Für die
   Originalvergleiche werden die gesonderten Reihen fortgeführt.
+
+## 2026-12-27 06:05 · 223 · TA-12 Sämtliche Terminpläne der Gruppe 101–108
+
+- 480 Aufgaben, 15360 Terminmengen und 1376
+  verschiedene Verläufe. 248 Aufgaben mit einer Klasse,
+  maximal 13 Klassen für eine Aufgabe. 1200 frühere
+  Endpunkte vollständig überprüft.
+- Archiv erneut aus den gesicherten Tabellen und früheren
+  Eingaben geprüft. Die direkten Zusatzprüfungen folgen
+  nach Abschluss aller fünf Gruppentabellen. Bis zur
+  vollständigen Originalreferenz kein Schlussvergleich.
