@@ -4873,3 +4873,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Der zweite Rechenweg gewinnt die ganzzahligen Verschiebungen aus den gezählten Fehlern je Kontext und verwendet eine Warteschlange statt eines Ringspeichers. Er rekonstruiert Eingangsfilter, Kontext und offene Prognosen aus Sensorwerten, Meldungen und Profilwechseln.
 - Sechs Python-Tests bestanden. Die Fälle umfassen Gleichheit mit den Grenzen, vorübergehende Sprünge, wiederholte Werte, unterbrochene Folgen, fehlende Zeitpunkte, manipulierte Felder und die Gegenrechnung der Rekursion an Extremfolgen. Der separate Prüfer für die virtuelle Entscheidung folgt.
+
+## 2026-12-27 12:09 · 368 · TA‑01 · Hälfte der Referenz mit veränderten Prüfkriterien
+
+- Die Profile 003 bis 006 mit beiden Startwerten enthalten jetzt 32 von 64 vollständigen Originalverläufen für die strengere und die großzügigere Nachstellregel. Vier direkte Kontrollen über 1.363.162 Bytes stimmen weiterhin überein. Sämtliche vorherigen Zeilen blieben unverändert.
+- Prüfsumme des Zwischenstands 75ebe6aa30e8aeace6a55f8d8646c0a702d2b29672d9db78a6237a6f08c99f71. Der aggregierte Vergleich wartet auf alle acht Profile und die zurückgestellten Nachkontrollen.
