@@ -117,3 +117,75 @@ ab. Alle acht Alternativen und fünf Auswahlgrößen stimmen überein.
 Die [Swift-Fassung](../../../Trio/Sources/APS/TrioAdapt/Generated/DeferralChoice.swift)
 enthält nur die 15 ganzzahligen Gewichte und diese eine Schwelle.
 Die Auswahl bleibt für den reservierten Test unverändert.
+
+## Reservierte Reizfolgen
+
+**Ein Großteil der Termine ist nachweislich entbehrlich. Welche
+Profiländerung sich ohne Nachteil verschieben lässt, sagt das
+gelernte Verfahren in diesem Test nicht voraus.** Wir vergleichen
+hier die Terminwahl **innerhalb** desselben Reglers. Der
+[Versuchsplan](../../Study/DEFERRAL_EVALUATION.md) trennt dies
+vom späteren Vergleich mit Trio v1.1.0.
+
+Sechs bereits bekannte Entwicklungsprofile, 16 Szenarien und
+sechs neue Reizfolgen ergeben 576 Aufgaben. Drei Regler ergeben
+1.728 Fälle mit je vier vollständigen Abläufen. Die
+[Fallpaare](Analysis/test-scheduling-pairs.csv) verweisen auf
+die jeweiligen Prüfsummen. Kein Ergebnis floss in die Auswahl ein.
+
+| Terminregel | Angebotene Prüfungen | Tatsächliche Profiländerungen |
+|---|---:|---:|
+| Täglich | 8.640 | 1.013 |
+| Nur bei rechnerisch möglicher Änderung, zehn Minuten Vorlauf | 1.216 | 1.013 |
+| Zusätzlich die gelernte Auslassregel | 1.014 | 851 |
+| Zusätzlich immer die erste geeignete Gelegenheit auslassen | 1.014 | 851 |
+
+Die reine Erreichbarkeitsprüfung spart 7.424 Angebote (85,93 %).
+Sie lässt alle Eingriffe, Glukoseverläufe und simulierten Rettungen
+unverändert. Erst die Auslassregeln verändern die Verläufe.
+Sie entscheiden in allen 277 geeigneten Fällen gleich. Alle
+1.728 ausgewählten Kurven haben jeweils dieselbe Prüfsumme
+wie bei der einfachen Erstauslassung.
+
+Bei 49 ausgelassenen Terminen wäre nichts geändert worden.
+228 Erhöhungen unterbleiben zunächst. Im weiteren Verlauf kommen
+136 geänderte Entscheidungen neu hinzu und 70 entfallen
+(Richtungswechsel zählen auf beiden Seiten). In 118 der 228
+Fälle tritt später mindestens eine Erhöhung auf. Daraus lässt
+sich nicht bestimmen, welche Änderung nachgeholt wurde.
+Über sechs Tage ergeben sich 161 Fälle mit weniger, 1.561 mit
+gleich vielen und sechs mit mehr Änderungen. 53 der 161 erreichen
+die günstige Bilanz über sechs Tage. Mit der zusätzlichen
+Prüfung des Folgetags bleiben von 277 Auslassungen **46 günstig,
+56 neutral und 175 ungünstig**.
+
+### Wie verändert die Auslassung die Glukosezeiten?
+
+Auslassregel minus reine Erreichbarkeitsprüfung. Mittlere CGM-
+Differenz in Prozentpunkten über alle Fälle je Zeile, einschließlich
+der Fälle ohne Auslassung. Als absolute Zahlen stehen links die
+Änderungen und rechts die simulierten Rettungen.
+
+| Modell und Regler | Fälle | Änderungen | Zielzeit | Unter 70 | Unter 54 | Rettungen |
+|---|---:|---:|---:|---:|---:|---:|
+| Hovorka, erste Fassung | 384 | 368 → 338 | −0,03843 | −0,06149 | −0,02110 | 1.930 → 1.859 |
+| Hovorka, Kombination | 384 | 302 → 248 | +0,00754 | −0,13729 | −0,02833 | 1.489 → 1.371 |
+| Hovorka, Mahlzeitengedächtnis | 384 | 268 → 212 | +0,01808 | −0,11529 | −0,01462 | 1.127 → 1.036 |
+| simglucose, erste Fassung | 192 | 26 → 20 | +0,00603 | −0,00060 | 0 | 62 → 62 |
+| simglucose, Kombination | 192 | 25 → 17 | −0,07686 | −0,00301 | 0 | 45 → 45 |
+| simglucose, Mahlzeitengedächtnis | 192 | 24 → 16 | −0,07686 | −0,00301 | 0 | 39 → 39 |
+
+Drei der sechs Gruppen erfüllen die beschreibende Mittelwertregel
+einschließlich Modellplasma. Drei verlieren Zielzeit. Die
+[Einzelszenarien](Analysis/test-scheduling-summary.csv) und
+[Profilmittel](Analysis/test-scheduling-profiles.csv) zeigen die
+Streuung. Beim dauerhaften Anstieg sind 24 von 34 Auslassungen
+ungünstig, beim dauerhaften Rückgang eine von sechs. Bei
+vorübergehenden Änderungen sind es 19 von 31 bzw. zehn von 15.
+Auch bei konstantem Bedarf entstehen drei ungünstige Verläufe
+bei 13 Auslassungen. Die wenigen Fälle bei sinkendem Bedarf
+spiegeln die auf mögliche Erhöhungen beschränkte Auswahl wider.
+
+Die Zahlen beschreiben den simulierten Prüfablauf. Die
+tatsächliche Aufmerksamkeit, das Vertrauen oder das Handeln
+eines Menschen wurden nicht erfasst.

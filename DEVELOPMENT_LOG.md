@@ -3975,3 +3975,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Ergänzend die vier vorab festgelegten Vergleiche je
   Regler und Modellfamilie auswerten. Die Nachrechnung
   der fünf früheren Gruppen ist ebenfalls gestartet.
+
+## 2026-12-27 09:06 · 285 · TA-14 – Ergebnis der reservierten Terminwahl
+
+- 6.912 Vergleichspaare, 408 Gruppen und 306 Profilmittel aus den
+  vier Terminplänen geschrieben und mit einer erneuten Auswertung
+  vollständig abgeglichen. Die Schwelle blieb unverändert.
+- Die reine Zehn-Minuten-Prüfung spart 7.424 von 8.640 Angeboten
+  ohne geänderte Kurve. Die gelernte Auswahl unterscheidet sich
+  bei keinem der 1.728 Fälle von der einfachen Erstauslassung.
+  Aus 1.013 Eingriffen werden 851. Der strenge Vergleich der
+  277 Auslassungen ergibt 46 günstige und 175 ungünstige Fälle.
+- Keine Evidenz für zuverlässige individuelle Entlastung aus
+  der gelernten Terminwahl. Die Wiederholungen mit TA-12 und
+  die getrennten vollständigen Vergleiche mit Trio folgen.
