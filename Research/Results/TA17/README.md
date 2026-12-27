@@ -194,3 +194,31 @@ zu anderen Trefferzahlen führen.
 [Paarmessungen](Measurements/coordination-trio.csv) ·
 [Zusammenfassung](Analysis/coordination-trio-summary.csv) ·
 [Beiträge](Analysis/coordination-trio-contributions.csv)
+
+## Kombination und Trio auf 201–208
+
+Beim dauerhaften Anstieg erreichen beide Verfahren die Schwelle
+der virtuellen Tagesmenge in **allen acht** Fällen am ersten Tag.
+Bei Trio gelten vier dieser Fälle trotz ausbleibender
+Faktorreaktion. Beim Rückgang ändert sich bei fünf Profilen die
+virtuelle Tagesmenge ausreichend, ohne dass der Faktor in derselben
+Frist reagiert. Bezugsgröße ist jeweils die zeitgleiche stabile
+Gegenprobe desselben Reglers, bei festem Profil.
+
+| Erste 24 Stunden · je acht | Faktor | Tagesmenge | Beides | CGM-Abstand | Mittlere Tagesdifferenz |
+|---|---:|---:|---:|---:|---:|
+| Anstieg · Trio | 4 | 8 | 4 | 0 | +21,42 % |
+| Anstieg · Kombination | 8 | 8 | 8 | 0 | +22,17 % |
+| Abfall · Trio | 2 | 6 | 1 | 0 | −15,39 % |
+| Abfall · Kombination | 8 | 7 | 7 | 0 | −19,21 % |
+
+Am Tag nach einem kurzen Anstieg liegen die mittleren
+Abweichungen der Tagesmenge bei −1,31 % (Trio) und −0,47 %
+(Kombination), nach einem kurzen Rückgang bei +0,04 % und
+−0,26 %. Ein kleiner mittlerer Unterschied der Menge schließt
+eine andere zeitliche Verteilung und Unterschiede der
+[Glukosezeiten](../TA04/README.md) nicht aus.
+
+[Paarmessungen](Measurements/validation-trio.csv) ·
+[Zusammenfassung](Analysis/validation-trio-summary.csv) ·
+[Beiträge](Analysis/validation-trio-contributions.csv)

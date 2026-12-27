@@ -5071,3 +5071,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die drei zusätzlichen 24-Stunden-Treffer der Kombination beim Anstieg stammen vollständig aus durch Trios Faktorgrenze ausgeschlossenen Fällen 201, 205 und 206. Innerhalb der fünf offenen Paare vier zu vier.
 - Beim Abfall ist die Untergrenze für 208 relevant. Unter den sieben offenen Paaren bleiben sieben zu fünf nach 24 Stunden und sieben zu sechs nach sechs Tagen. Die ursprüngliche Auswertung bleibt unverändert. Drei Tabellen und Nachweis unabhängig neu geprüft.
+
+## 2026-12-27 13:34 · 405 · TA‑17 · Beobachtbare Reaktion der simulierten Tagesmenge auf 201 bis 208
+
+- 40 Referenzkurven, 192 gepaarte Tage und fünf Auswertungstabellen geprüft. Innerhalb des ersten Tages bei Anstieg acht von acht Reaktionen der Tagesmenge auf beiden Seiten, aber vier von acht Faktorreaktionen bei Trio relativ zur stabilen Gegenprobe.
+- Beim Abfall sechs bzw. sieben Mengenreaktionen, darunter fünf ohne gleichzeitigen Faktortreffer bei Trio. Die Glukosebedingung gelingt im ersten Tag keiner Variante. Getrennte Auswertung beider Folgetage nach kurzen Störungen.
+- Wiederholung aus einem isolierten Git-Archiv von Stand 400 bestätigt 509 Ausgaben mit 129 Manifesten in 952 Dateien, 39 Vergleiche mit 22.049 Kennzahlen und 58 Projektpakete. Seither hinzugekommene Daten werden erneut geprüft.
