@@ -5168,3 +5168,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Hauptgruppe unterscheidet sich um drei modellierte Änderungen je Richtung. Zusätzliche Frage nach der Robustheit dieser Einsparung gegenüber einer um einen Messpunkt verschobenen Anzahlgrenze. Alle 81 Kombinationen, davon acht mit genau einer Abweichung. Für jeden Vergleich dieselbe Regel auf beiden Seiten.
 - Die zwei eigenen Verläufe je Regler dürfen nur so lange als Beleg dienen, wie die ausgeführten Änderungen übereinstimmen. Danach nur Grenzen anhand der noch möglichen Eingriffe. Geplante Gegenproben mit allen 32 Kalendern von TA‑12 und den getrennt berechneten strengen und großzügigen Regeln.
 - Festlegung vor Implementierung und Berechnung der Varianten. Frühere Ergebnisse sind bekannt. Keine erneute Reglerauswahl, keine Änderung der Zielkriterien. Hinzu kommen Hinweise für die Treiberprüfung und den späteren Archivabschluss.
+
+## 2026-12-27 14:34 · 423 · TA‑05 · Erste fünf Referenzen mit größeren Prüfabständen
+
+- Die unveränderte Trio-Auswertung mit dem ausgedünnten Kalender liegt für 201/9101 vor. Fünf von 40 Verläufen als Teilstand gesichert. SHA-256 der Tabelle `225801886e7cfa41f0bf14d4de535d867a93f43bfb0488cfedacd80b806df37b`.
+- Die zugehörigen fünf mobilen Datensätze anhand der Rohverläufe erzeugt und gegen die Ergebnistabelle nachgeprüft. Keine Teilgruppenwertung.
