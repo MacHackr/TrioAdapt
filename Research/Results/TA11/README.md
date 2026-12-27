@@ -180,3 +180,14 @@ sechs Tage neun statt sieben Änderungen gezählt.
 [Vergleich der Ausgangseinstellungen](Comparisons/controllers-condition.csv) ·
 [Einzelbedingungen und Zeitmaße](Comparisons/controllers-details.json) ·
 [Herkunft](Comparisons/controllers.json)
+
+## Prüfung der Originalreferenz
+
+Die [Kontrollen vor dem ersten Originalvergleich](prefix-controls.json)
+umfassen je zehn frühere Einzelläufe aus beiden Modellfamilien.
+Die beiden Gruppen 003/4101 und 201/9101 ergeben 6.856.496
+bytegenau übereinstimmende Zeichen der Ergebnisdateien. In
+jeder Gruppe waren 8.624 Aufrufe für 23.040 Zeitpunkte erforderlich.
+Alle 73 Eingabedateien des ursprünglichen Algorithmuspakets wurden
+geprüft. Die zusätzlichen unabhängigen Einzelläufe innerhalb der
+Gruppe 401–404 gehören zur späteren Abschlussprüfung.

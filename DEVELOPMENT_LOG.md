@@ -3234,3 +3234,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   896 zusätzlichen Einzelläufe vollständig gleich. Die beiden
   vorab festgelegten TA-03-Zusatzkontrollen sind als getrennte
   Einzellaufdateien für den späteren Gesamtvergleich vorhanden.
+
+## 2026-12-27 06:29 · 232 · TA-11 Kontrolllauf vor dem Originalvergleich der Starteinstellungen
+
+- Alle 20 historischen Einzelverläufe stimmen vollständig
+  überein, insgesamt 6.856.496 Bytes für 003/4101 und 201/9101.
+  73 ursprüngliche Eingabedateien und die Referenzanbindung
+  gegen die vorab festgelegten Stände geprüft.
+- Die Messung der 80 Originalverläufe von 401–404 darf jetzt
+  beginnen. Zwei zusätzliche Gegenproben mit separatem
+  Einzelprogramm folgen nach der ersten Gruppe und vor dem
+  Abschluss. Die beiden Startbedingungen bleiben verbunden.
