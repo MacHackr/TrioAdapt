@@ -6170,3 +6170,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die letzten fünf unabhängigen Verläufe für 208/9101 schließen die Gruppe mit 40 von 40 ab. Alle acht Sensorpakete aus Rohdaten rekonstruiert und erneut geprüft. Die 35 Zeilen des vorherigen Zwischenstands bleiben identisch.
 - Endtabelle `e0fed1c64ef7c8ee02a3c02be6c6f6d6325074a68802ce35387048ab2eff9921`. Vergleich mit der täglichen Prüfung und derselben Terminregel auf beiden Seiten, Originalarchiv und Modellzeiten folgen.
+
+## 2026-12-27 23:47 · 617 · Vollständige Originalexporte für cadence-trio
+
+- 8 Profilarchive mit 40 separat neu ausgewerteten CSV-Verläufen und 92160 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.

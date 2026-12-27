@@ -1,0 +1,19 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "201.tar.xz": "3ee35d03dd0014223486a4d771be9ea89e945edfc25bec9537d29cc86ed6f546",
+    "202.tar.xz": "3d5d1a171d79aa88afa29614e1cc3352d9be23241591707fa930d78d9f8e874d",
+    "203.tar.xz": "9dee72552c0228bfcde7f71fb8f8fd6fca89c2b44cf4f0bee61980d25f861fc9",
+    "204.tar.xz": "7e69a6b0c67f47248d732878da83ce54065b2d53bcbcff282adbd13298bf09f6",
+    "205.tar.xz": "568280f2ab0059cad03573afaee343f4909038acc0cb50fa2b618020391b1956",
+    "206.tar.xz": "7e4885fb8be9ae9cbbd2db764c2d2ed38dc998f26325ee4ed6d8af1305e8968f",
+    "207.tar.xz": "2a5759a79460ce70756d11dea161c33c29ef7595fbd6be3a2053a2ac8ec64908",
+    "208.tar.xz": "dc879057a87a2a408b4b7d8db4eaf2c4c8c4f424d9c3320679dbe2e05852c1e4"
+  },
+  "profiles": 8,
+  "series": "cadence-trio",
+  "steps": 92160,
+  "table": "TA05/cadence-trio.csv",
+  "table_sha256": "e0fed1c64ef7c8ee02a3c02be6c6f6d6325074a68802ce35387048ab2eff9921",
+  "traces": 40
+}
