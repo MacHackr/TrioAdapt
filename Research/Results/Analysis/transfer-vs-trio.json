@@ -1,0 +1,483 @@
+{
+  "bootstrap": {
+    "method": "paired percentile linear",
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "gate": {
+    "checks": [
+      {
+        "difference": 0.8608217592592593,
+        "hi": 1.8373842592592593,
+        "interval": "uncertain",
+        "lo": -0.10850694444444445,
+        "metric": "tir",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": ">= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.6438078703703703,
+        "hi": 1.4612268518518519,
+        "interval": "contradicts",
+        "lo": 0.10127314814814815,
+        "metric": "tbr70",
+        "point_pass": false,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.010850694444444444,
+        "hi": 0.032552083333333336,
+        "interval": "uncertain",
+        "lo": 0.0,
+        "metric": "tbr54",
+        "point_pass": false,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.5208333333333334,
+        "hi": 1.3274016203703705,
+        "interval": "uncertain",
+        "lo": -0.3219039351851852,
+        "metric": "tir",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": ">= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.3472222222222222,
+        "hi": 0.9223090277777778,
+        "interval": "uncertain",
+        "lo": -0.03616898148148148,
+        "metric": "tbr70",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.010850694444444444,
+        "hi": 0.032552083333333336,
+        "interval": "uncertain",
+        "lo": 0.0,
+        "metric": "tbr54",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.125,
+        "hi": 0.0,
+        "interval": "uncertain",
+        "lo": -0.3125,
+        "metric": "edits",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "< 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.9837962962962963,
+        "hi": 0.32913773148148145,
+        "interval": "uncertain",
+        "lo": -2.365451388888889,
+        "metric": "tir",
+        "point_pass": false,
+        "policy": "fixed",
+        "rule": ">= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": 0.07233796296296297,
+        "hi": 1.8916377314814814,
+        "interval": "uncertain",
+        "lo": -1.3599537037037037,
+        "metric": "tbr70",
+        "point_pass": false,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.04701967592592592,
+        "hi": 0.22063078703703703,
+        "interval": "uncertain",
+        "lo": -0.2712673611111111,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -1.8410011574074074,
+        "hi": -0.05787037037037037,
+        "interval": "contradicts",
+        "lo": -3.6169885706018516,
+        "metric": "tir",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": ">= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": 1.1320891203703705,
+        "hi": 3.02734375,
+        "interval": "uncertain",
+        "lo": -0.5678530092592593,
+        "metric": "tbr70",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": 0.08680555555555555,
+        "hi": 0.4991319444444444,
+        "interval": "uncertain",
+        "lo": -0.2604166666666667,
+        "metric": "tbr54",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": 0.1875,
+        "hi": 0.875,
+        "interval": "uncertain",
+        "lo": -0.4375,
+        "metric": "edits",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": "< 0",
+        "scenario": "down"
+      }
+    ],
+    "interval_pass": false,
+    "point_pass": false
+  },
+  "left": "adapt",
+  "plan": "transfer",
+  "right": "trio",
+  "timing": [
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "transfer",
+      "policy": "fixed",
+      "right_arm": "trio",
+      "scenario": "up",
+      "time": {
+        "adapt": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 2,
+            "by144": 16,
+            "by24": 12,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 17.0,
+            "restricted_mean": 18.9375
+          }
+        },
+        "trio": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 3,
+            "by144": 13,
+            "by24": 7,
+            "by48": 10,
+            "by6": 2,
+            "by72": 11,
+            "censored": 3,
+            "events": 13,
+            "horizon_h": 144,
+            "median_responders": 16.5,
+            "restricted_mean": 54.8125
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "transfer",
+      "policy": "fixed",
+      "right_arm": "trio",
+      "scenario": "down",
+      "time": {
+        "adapt": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 5,
+            "by144": 16,
+            "by24": 15,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 144,
+            "median_responders": 14.5,
+            "restricted_mean": 14.75
+          }
+        },
+        "trio": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 2,
+            "by144": 11,
+            "by24": 6,
+            "by48": 9,
+            "by6": 0,
+            "by72": 10,
+            "censored": 5,
+            "events": 11,
+            "horizon_h": 144,
+            "median_responders": 22.0,
+            "restricted_mean": 68.1875
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "transfer",
+      "policy": "fixed",
+      "right_arm": "trio",
+      "scenario": "pulseUp",
+      "time": {
+        "adapt": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 2,
+            "by144": null,
+            "by24": 12,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 4,
+            "events": 12,
+            "horizon_h": 24,
+            "median_responders": 15.0,
+            "restricted_mean": 17.6875
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 16,
+            "by12": 6,
+            "by144": null,
+            "by24": 15,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 120,
+            "median_responders": 16.0,
+            "restricted_mean": 16.1875
+          },
+          "return_responders": {
+            "at_risk": 12,
+            "by12": 3,
+            "by144": null,
+            "by24": 11,
+            "by48": 12,
+            "by6": 0,
+            "by72": 12,
+            "censored": 0,
+            "events": 12,
+            "horizon_h": 120,
+            "median_responders": 19.0,
+            "restricted_mean": 17.5
+          }
+        },
+        "trio": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 3,
+            "by144": null,
+            "by24": 7,
+            "by48": null,
+            "by6": 2,
+            "by72": null,
+            "censored": 9,
+            "events": 7,
+            "horizon_h": 24,
+            "median_responders": 13.5,
+            "restricted_mean": 18.71875
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 16,
+            "by12": 7,
+            "by144": null,
+            "by24": 11,
+            "by48": 15,
+            "by6": 3,
+            "by72": 15,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 120,
+            "median_responders": 13.0,
+            "restricted_mean": 18.96875
+          },
+          "return_responders": {
+            "at_risk": 7,
+            "by12": 1,
+            "by144": null,
+            "by24": 3,
+            "by48": 6,
+            "by6": 0,
+            "by72": 6,
+            "censored": 0,
+            "events": 7,
+            "horizon_h": 120,
+            "median_responders": 24.5,
+            "restricted_mean": 29.714285714285715
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "transfer",
+      "policy": "fixed",
+      "right_arm": "trio",
+      "scenario": "pulseDown",
+      "time": {
+        "adapt": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 5,
+            "by144": null,
+            "by24": 15,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 1,
+            "events": 15,
+            "horizon_h": 24,
+            "median_responders": 14.0,
+            "restricted_mean": 14.6875
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 16,
+            "by12": 1,
+            "by144": null,
+            "by24": 15,
+            "by48": 16,
+            "by6": 0,
+            "by72": 16,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 120,
+            "median_responders": 16.5,
+            "restricted_mean": 17.0
+          },
+          "return_responders": {
+            "at_risk": 15,
+            "by12": 1,
+            "by144": null,
+            "by24": 14,
+            "by48": 15,
+            "by6": 0,
+            "by72": 15,
+            "censored": 0,
+            "events": 15,
+            "horizon_h": 120,
+            "median_responders": 16.0,
+            "restricted_mean": 16.8
+          }
+        },
+        "trio": {
+          "detection": {
+            "at_risk": 16,
+            "by12": 2,
+            "by144": null,
+            "by24": 6,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 10,
+            "events": 6,
+            "horizon_h": 24,
+            "median_responders": 16.5,
+            "restricted_mean": 20.84375
+          },
+          "no_hit_but_off_by_10pct_at_end": 3,
+          "return_all": {
+            "at_risk": 16,
+            "by12": 8,
+            "by144": null,
+            "by24": 12,
+            "by48": 14,
+            "by6": 6,
+            "by72": 14,
+            "censored": 0,
+            "events": 16,
+            "horizon_h": 120,
+            "median_responders": 10.0,
+            "restricted_mean": 21.8125
+          },
+          "return_responders": {
+            "at_risk": 6,
+            "by12": 0,
+            "by144": null,
+            "by24": 4,
+            "by48": 5,
+            "by6": 0,
+            "by72": 5,
+            "censored": 0,
+            "events": 6,
+            "horizon_h": 120,
+            "median_responders": 18.75,
+            "restricted_mean": 31.416666666666668
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 16,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "transfer",
+      "policy": "fixed",
+      "right_arm": "trio",
+      "scenario": "stable",
+      "time": {
+        "adapt": {
+          "false_shifts": 1
+        },
+        "trio": {
+          "false_shifts": 11
+        }
+      }
+    }
+  ]
+}

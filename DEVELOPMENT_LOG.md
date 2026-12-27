@@ -5937,3 +5937,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die 16 Gruppen liefern 368.640 Zeitschritte. 192.590 Funktionsaufrufe und 176.050 Wiederverwendungen vollständig identischer Vorgeschichten. Erneut 40/40 frühe und 2/2 spätere direkte Kontrollverläufe bytegenau bestätigt. SHA-256 der endgültigen Tabelle `837ab2740fe11efd5de4982e0ea3bb1fcb9a9133a8b5f60076a0c6b6d4ecd66f`.
 - Die sechs fehlenden Sensorpakete für 106 bis 108 ergänzt. Alle 16 App-Pakete neu aus den Rohdaten erzeugt, gegen die Tabelle und erneut gegen die vollständigen Rohdaten geprüft. Die Teiltabelle entfällt. Es folgen die gepaarten Ergebnisse und das unveränderte Roharchiv.
+
+## 2026-12-27 22:16 · 571 · Zweites Modell · Schnellere Erkennung trifft auf mehr niedrige Werte
+
+- Die drei vollständigen Vergleiche mit v1.1.0 ergeben 4, 10 und 11 von 14 erfüllten Punktkriterien, davon 0, 5 und 6 mit stützendem Profilintervall. Für jeden Vergleich wurden 160 Paare und 10.000 Wiederholungen mit gemeinsam gezogenen Profilen ausgewertet.
+- Bei Rückgang unter täglicher Prüfung braucht der erste Entwurf 23 statt 20 Änderungen. Gleichzeitig verliert er 1,841 Punkte Zielzeit und gewinnt 1,132 Punkte unter 70. Bei beiden eintägigen Impulsen sind mehr Änderungen nötig. Auch das Gedächtnis verfehlt die gemeinsame Anforderung. Die fehlenden fünf Minuten Zielzeit sind über 16 Fälle aufsummiert.

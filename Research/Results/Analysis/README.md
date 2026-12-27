@@ -232,3 +232,35 @@ Nur die externe Tagesregel wurde geändert. Die beiden Startwerte
 [Erster Entwurf](settings-vs-trio.csv) ·
 [Kombination](settings-combined-vs-trio.csv) ·
 [Versuchsreihen](../TA01/README.md)
+
+## Zweites Modell · Schnellere Erkennung trifft auf mehr niedrige Werte
+
+Im [zweiten Modell](../TA03/README.md) entfallen auf jede Zelle
+16 Fallpaare. Die Differenzen der Sensorzeiten sind Prozentpunkte über
+sechs Tage, die Einstellungen sind die Gesamtzahl simulierter Änderungen
+über alle 16 Fälle. Positiv bedeutet einen höheren Wert für den
+[ersten Entwurf](transfer-vs-trio.csv) als für das unveränderte Trio.
+
+| Bedarf | Prüfung | Zielzeit | Unter 70 | Unter 54 | Änderungen Entwurf / Trio |
+|---|---|---:|---:|---:|---:|
+| steigt | aus | +0,861 | +0,644 | +0,011 | — |
+| steigt | täglich | +0,521 | +0,347 | +0,011 | 10 / 12 |
+| sinkt | aus | −0,984 | +0,072 | −0,047 | — |
+| sinkt | täglich | −1,841 | +1,132 | +0,087 | 23 / 20 |
+
+Vier von 14 Kriterien sind im Punktwert erfüllt. Kein Intervall
+stützt eine Bedingung eindeutig. Zwei widersprechen ihr. Bei steigendem
+Bedarf ohne Nachstellen steigt die Zeit unter 70 um 0,644 Punkte
+(Profilintervall +0,101 bis +1,461). Bei sinkendem Bedarf unter täglicher
+Prüfung fällt die Zielzeit um 1,841 Punkte (−3,617 bis −0,058).
+Im letzten Feld sind 125 gegenüber 85 simulierten Rettungen nötig.
+
+Die [Kombination](transfer-combined-vs-trio.csv) erfüllt 10/14,
+das [Gedächtnis](transfer-memory-vs-trio.csv) 11/14.
+Mit Gedächtnis halbiert sich bei Rückgang unter täglicher Prüfung
+die Zahl der Änderungen von 20 auf 10. Die Zielzeit liegt insgesamt
+um **genau einen Fünfminutenwert** zurück (−0,00362 Punkte im
+Mittel). Der strikte Test bleibt auch an dieser Grenze unverändert.
+Außerdem nimmt bei Anstieg mit beiden Prüfregeln die Zeit unter 70
+zu. Beide Weiterentwicklungen wurden nach Einsicht in diese Modellfamilie
+untersucht. Die Fälle teilen sich die gleichen Störungen.

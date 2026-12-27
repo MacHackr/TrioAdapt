@@ -74,3 +74,21 @@ Zeitschritte war die bisherige Eingabehistorie vollständig gleich.
 Eine gemeinsame Berechnung endet bei der ersten Abweichung.
 Alle 16 App-Pakete enthalten die sechs Auswertungstage pro Fall.
 Die beiden vorangestellten Tage bleiben in den Rohverläufen enthalten.
+
+## Wie schnell reagiert welches System?
+
+Ohne externe Änderungen trifft der geschätzte Faktor das vorab
+definierte Kriterium bei Anstieg nach 24 Stunden in 12 statt 7,
+bei Rückgang in 15 statt 6 der 16 Fälle. Nach 48 Stunden sind es
+16 statt 10 und 16 statt 9. Bei gleichbleibendem Bedarf finden sich
+ein bzw. elf Fehlalarme. Auch hier beschränkt der Wertebereich von
+Trio den Faktorvergleich. Die [Sensordaten und Änderungen](../Analysis/transfer-vs-trio.csv)
+ergeben ein ungünstigeres Bild. Der erste Entwurf verfehlt zehn
+der 14 gemeinsamen Bedingungen.
+
+Nach einem eintägigen Anstieg liegt die Zielzeit am ersten Tag nach
+dem Ende des Impulses bei täglicher Prüfung um 2,28 Punkte niedriger.
+Die Zeit unter 70 liegt 1,54 Punkte höher. Nach eintägigem Rückgang
+sind es −0,78 und +0,41 Punkte. Über sechs Tage führen beide Impulse
+zu jeweils drei zusätzlichen Änderungen gegenüber dem Original.
+[Ergebnisse der drei Entwürfe](../Analysis/README.md)
