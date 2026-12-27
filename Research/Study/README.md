@@ -1,5 +1,8 @@
 # Reproduktion der Messungen
 
+Der [Wegweiser](../ATLAS.md) ordnet die Namen der Datensätze, die
+Reglervarianten und die unterschiedlichen Untersuchungen ein.
+
 Python 3.12. Im Repository-Stamm ausführen. Für lokale Rohdaten
 `Research/.build` nutzen. Die Messdaten stammen ausschließlich aus der
 Simulation. Keine Eingabemöglichkeit für externe Messwerte.

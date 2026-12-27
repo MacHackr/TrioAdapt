@@ -1,0 +1,174 @@
+# Orientierung in TrioAdapt
+
+**Nur isolierte Technikversuche.** Kein Einsatz an Menschen oder
+mit Insulin. Die Modelle beschreiben künstliche Organismen. Ein
+synthetischer Sensorwert, ein Zustand des Modells und eine technische
+Treiberantwort haben unterschiedliche Bedeutungen.
+
+## Drei Wege durch das Projekt
+
+1. **Die Forschungsfrage beantworten.** Mit den
+   [festgelegten Kriterien](PROTOCOL.md) beginnen. Dann die
+   [gepaarten Ergebnisse](Results/Analysis/README.md) mit den
+   [Einzelfällen](Results/TA01/README.md) abgleichen. Die Übertragung
+   auf die zweite Modellfamilie steht unter [TA‑03](Results/TA03/README.md).
+   Die Tabellen tragen Namen der Versuchsteile, keine Rangfolge.
+2. **Einen Verlauf auf dem iPhone untersuchen.** In Trios mittlerem
+   Tab *Prüfstand* ein [Beispiel](BENCH.md) öffnen. Bei einem Vergleich
+   zu Trio Quelle, Profil, Startwert, Szenario und Prüfregel beachten.
+   Die Messungen kommen aus getrennten simulierten Rückkopplungen.
+   [Gerätemenüs](DEVICE_MATRIX.md) braucht man dafür nicht.
+3. **Die Arbeit fortsetzen.** [Arbeitsregeln](../AGENTS.md) und die
+   jüngsten [Entwicklungsschritte](../DEVELOPMENT_LOG.md) lesen.
+   Zuerst [versionierte Ergebnisse nachrechnen](Study/README.md#veröffentlichte-ergebnisse-ohne-simulation-reproduzieren),
+   dann bei Bedarf [einzelne Originalrechnungen wiederholen](Study/README.md#originalrechnungen-einzeln-nachprüfen).
+   Ein Ergebnis aus einer `*.partial.csv` bleibt bis zum Abschluss
+   der vorgesehenen Gruppe von jeder Schlussfolgerung ausgeschlossen.
+
+## Was wird verglichen?
+
+Ein *Fall* ist eine Kombination aus virtuellem Profil, Startwert,
+Störung, Modelloption und Prüfregel. Für einen Vergleich laufen zwei
+eigene virtuelle Organismen mit denselben äußeren Reizen. Alle
+nachfolgenden Rückwirkungen bleiben im jeweiligen Arm. Daher dürfen
+auch die Glukoseverläufe auseinanderlaufen. Für die meisten Versuche
+folgen auf 48 Stunden Einlauf sechs Tage Auswertung in Fünf-Minuten-Schritten.
+Die kleinen Zahlen unabhängiger Profile bestimmen die Aussagekraft,
+auch wenn sehr viele Einzelmessungen vorliegen.
+
+| In den Dateien | Welche Frage beantwortet der Vergleich? |
+|---|---|
+| `trio` | Wie reagiert der [originale Algorithmus](README.md) von Trio 1.1.0 mit Autosens unter der beschriebenen Konfiguration? |
+| `logarithmic`, `sigmoid` | Wie abhängig ist das Ergebnis von zwei alternativen Funktionen des Originals? |
+| `adapt` gegen `trio` | Was ändert die **gesamte** erste neue Architektur gegenüber Trio? Das ist der Ausgangsvergleich in TA‑01. |
+| `adapt` gegen `ablation` | Welchen zusätzlichen Unterschied macht das Lernen innerhalb dieser neuen Architektur? |
+| `combined` | Was leisten die reversible Bedarfsschätzung und die online angepasste Prognose zusammen? TA‑04 prüft beide auch einzeln. |
+| `memory` | Was ändert eine zusätzliche Entscheidung bei gemeldeten Mahlzeiten? Das verändert auch die Aufgabenverteilung im Vergleich zu Trio. |
+| `regime`, `regimeMemory` | Was bewirkt eine Verteilung über Ausgangslage und Dauer einer Störung anstelle einer einzelnen Bedarfsschätzung? Das zweite Verfahren bezieht die Mahlzeitenkomponente ein. |
+
+Die Varianten entwickeln sich in mehreren Schritten. Eine spätere
+Auswertung mit bereits gesehenen Profilen bleibt explorativ. Ergebnisse
+über unterschiedliche Kohorten, Regelvarianten oder teilweise
+wiederverwendete Verläufe werden nicht zusammengezählt.
+
+## Von der Frage zu Protokoll und Messdaten
+
+| Teil | Gegenstand und Plan | Auswertung |
+|---|---|---|
+| TA‑01 | [Dauerhafte und eintägige Änderungen](PROTOCOL.md) mit [vorheriger Auswahl](Study/SEARCH.md) | [Pilot](Results/Pilot/README.md) · [Auswahl](Results/Search/README.md) · [Hauptfälle und Zusatzpläne](Results/TA01/README.md) |
+| TA‑02 | [Zwei dynamische Optionen von Trio](Study/DYNAMIC.md) | [Abhängigkeit von der Referenz](Results/TA02/README.md) |
+| TA‑03 | [Übertragung auf eine andere Modellfamilie](Study/TRANSFER.md) | [Hovorka](Results/TA03/README.md) |
+| TA‑04 | [Rückkehr und Prognose](Study/FORECAST.md) mit [eigener Auswahl](Study/FORECAST_SEARCH.md) | [Neue virtuelle Profile](Results/TA04/README.md) |
+| TA‑05 | [Seltenere feste Prüftermine](Study/CADENCE.md) | [Änderungen und Folgekosten](Results/TA05/README.md) |
+| TA‑06 | [Mehrdeutige Signale](Study/AMBIGUITY.md), [Messfehler](Study/SENSOR.md) und [Mahlzeitenabstand](Study/MEAL_TIMING.md) | [Drei Beobachtungsprobleme](Results/TA06/README.md) |
+| TA‑07 | [Parallele Verläufe ab einer Mahlzeit](Study/FORKS.md) und [Auswahl](Study/FORK_SELECTION.md) | [Gedächtnis und Vergleichsarme](Results/TA07/README.md) |
+| TA‑08 | [Position und Länge von Messlücken](Study/GAPS.md) | [Verlust des Lernzustands](Results/TA08/README.md) |
+| TA‑09 | [Gelernte Ankündigung](Study/NOTICE.md) und [erreichbare Entscheidungen](Study/REVIEW_BOUND.md) | [Vorhersage](Results/TA09/README.md) · [Garantierte Auslassungen](Results/TA09/Timing/README.md) |
+| TA‑10 | [Unbekannte Ausgangslage und Dauer](Study/REGIMES.md), [Beobachtung](Study/REGIME_TRACKING.md), [Rückkopplung](Study/REGIME_FEEDBACK.md), [Wiederholung](Study/REGIME_REFERENCE.md) | [Zustandsschätzung](Results/TA10/README.md) · [Eigene Wirkung](Results/TA10/Feedback/README.md) · [Frühere Aufgaben](Results/TA10/Reference/README.md) |
+| TA‑11 | [Gegenläufige Startabweichungen](Study/OFFSET.md) | [Gemeinsame Reizfolge](Results/TA11/README.md) |
+| TA‑12 | [Alle 32 Teilmengen von fünf Terminen](Study/NECESSITY.md) | [Rückblickende Untergrenze](Results/TA12/README.md) |
+| TA‑13 | [Parallelverlauf ohne Störung](Study/PAIRED_TIME.md) | [Anhaltende Abweichungen und Rückkehr](Results/TA13/README.md) |
+| TA‑14 | [Vorausschauendes Auslassen eines Eingriffs](Study/DEFERRAL.md) | [Prüfung der Folgen](Results/TA14/README.md) |
+| TA‑15 | [Kriterien im selben Einzelfall](Study/JOINT_CASES.md) | [Schnittmenge und Tagesverläufe](Results/TA15/README.md) |
+| TA‑16 | [Erreichbarkeit der Faktorschwelle](Study/FACTOR_BOUNDS.md) | [Strukturelle Grenzen](Results/TA16/README.md) |
+| TA‑17 | [Gegenüberstellung der virtuellen Rückmeldungen](Study/ACTUATION.md) | [Relative Tagesbilanz](Results/TA17/README.md) |
+| TA‑18 | [Gleicher Vorlauf für beide Verfahren](Study/CERTAINTY.md) | [Termine und ausgeführte Änderungen](Results/TA18/README.md) |
+| TA‑19 | [Ganze Profile neu gewichten](Study/PROFILE_WEIGHTS.md) | [Einfluss einzelner Profile](Results/TA19/README.md) |
+
+## Wie schnell ist die Anpassung?
+
+Dafür gibt es drei verschiedene Uhren. Am Beispiel einer Störung
+über 24 Stunden werden sie besonders gut sichtbar.
+
+- **Interner Faktor, TA‑01 und TA‑16.** Hat sich die Schätzung
+  während der Störung in die passende Richtung bewegt? Liegt sie
+  anschließend wieder nahe am eigenen Ausgangswert? Die Schwelle
+  bezieht sich bei Trio auf Autosens und bei TrioAdapt auf einen
+  anderen Schätzer. Beide Faktoren haben unterschiedliche Grenzen.
+  Ein erster Treffer kann wieder verloren gehen.
+- **Virtuelle Rückmeldung, TA‑17.** Wie stark weicht die Summe
+  eines ganzen Tages vom gleichen Tag eines ungestörten Vergleichslaufs
+  desselben Verfahrens ab? Die drei Komponenten können einander
+  aufheben. Das Ergebnis ist ein relatives Maß aus der Simulation.
+- **Glukose, TA‑13.** Wann bleibt der Abstand zum ungestörten
+  Vergleichslauf bis zum Beobachtungsende klein? Dafür müssen in jedem
+  späteren Sechsstundenfenster mindestens 58 von 72 Wertepaaren höchstens
+  10 mg/dl auseinanderliegen. Bei einem zu großen Abstand im letzten
+  Fenster bleibt die Rückkehr offen.
+  Der Rückblick bis zum Versuchsende ist dem Regler nicht zugänglich.
+
+Die Zeit von 70 bis 180 mg/dl einschließlich und die Zeiten unter
+70 sowie unter 54 mg/dl bleiben eigene Endpunkte. Zwei Verläufe
+können nahe beieinander und zugleich außerhalb des Zielbereichs liegen.
+Eine Differenz von einem Prozentpunkt entspricht bei vollständiger
+Beobachtung 14,4 Minuten am Tag. Die beiden niedrigen Bereiche
+überlappen. Ihre Zeiten werden nie addiert.
+
+## Was bedeutet weniger Aufwand?
+
+Fünf tägliche Gelegenheiten können zu null, einer oder mehreren
+Änderungen führen. In der Simulation verhindert eine Sperrfrist
+weitere Änderungen direkt nach einem Eingriff. Unter diesem Modell
+kann ein Verfahren mit weniger Eingriffen sogar mehr offene Termine
+haben. Deshalb werden verschiedene Fragen getrennt geprüft.
+
+| Fragestellung | Wo nachsehen? |
+|---|---|
+| Wie viele Änderungen führt dieselbe Regel wirklich aus? | TA‑01 mit täglicher Prüfung sowie die strengere und die weniger strenge Regel in `settings` |
+| Welche Folge hat ein vorab ausgedünnter Kalender? | TA‑05 |
+| Welche Termine kann man rechtzeitig streichen, ohne die Entscheidung zu verändern? | TA‑09b und TA‑18, beide Verfahren mit demselben Vorlauf |
+| Welcher Plan hätte im Nachhinein ausgereicht? | TA‑12, mit vollständiger Kenntnis der simulierten Folgen |
+| Was passiert, wenn eine Entscheidung bewusst verändert wird? | TA‑14, mit erneuter Simulation ab dem Eingriff |
+| Profitieren dieselben Fälle bei beiden Richtungen und allen Zielgrößen? | TA‑15 und TA‑19 |
+
+Keine dieser Größen beobachtet Menschen, Bildschirmzeit oder die
+subjektive Belastung. Auch eine unveränderte TIR schließt zusätzliche
+Tiefs oder zusätzliche simulierte Rettungen nicht aus.
+
+## Welche Datei gehört zu welchem Experiment?
+
+Die Plannamen sind Teil der Prüfschlüssel. Die Zahl bezeichnet
+vollständige Modellverläufe **je vorgesehenem Originalarm**. Sie
+beschreibt die Planung, keinen Fortschrittsstand.
+
+| Plan | Gruppe | Verläufe | Rolle |
+|---|---|---:|---|
+| `pilot` | 001–002 | 40 | Entwicklung und Fehlersuche |
+| `primary` | 003–010 | 320 | Hauptvergleich, vier Startwerte pro Profil, außerdem je 320 für zwei dynamische Optionen |
+| `stress` | 003–010 | 256 | 16 Störungen bei festem Profil |
+| `settings` | 003–010 | 64 | alternative Schwellen der täglichen Prüfung |
+| `model` | 003–010 | 96 | andere Anfangsannahmen oder keine simulierte Rettung |
+| `transfer` | 101–108 | 160 | zweite Modellfamilie |
+| `validation` | 201–208 | 80 | neue Profile für die Rückkehrschätzung und die Prognose |
+| `cadence` | 201–208 | 40 | Kalendervergleich zum täglichen Arm aus `validation` |
+| `coordination` | 301–308 | 80 | neue Profile für den Mahlzeitenvergleich |
+| `offset` | 401–404 | 80 | zwei Startabweichungen je Profil, gemeinsame äußere Reize |
+
+**1.856 vorgesehene Originalverläufe** in zwölf Gruppen einschließlich
+Pilot und beider dynamischer Optionen. Der [Bestandsprüfer](Study/reference_index.py)
+kontrolliert Gruppen, Stimuli und die in der App hinterlegten
+[Referenzpakete](../Trio/Resources/TrioAdapt/). In der App gibt es
+eine Teilmenge dieser Versuche. Die Studie enthält zusätzliche
+Belastungstests und Auswertungsvarianten.
+
+## Den Code entlang eines Falls lesen
+
+1. [Virtuelle Reize](../Trio/Sources/APS/TrioAdapt/Scenario.swift),
+   [erstes Modell](Model/README.md), [zweites Modell](Model/HOVORKA.md).
+2. [Versuchsablauf](../Trio/Sources/APS/TrioAdapt/Trial.swift),
+   [Trio-Adapter](../Trio/Sources/APS/TrioAdapt/Reference.swift) und
+   [prädiktiver Regler](../Trio/Sources/APS/TrioAdapt/Control/PredictiveController.swift).
+3. [Tagesbeobachtung](../Trio/Sources/APS/TrioAdapt/Control/DailyEstimate.swift),
+   [Rückkehr](Model/RETURN.md), [Prognosefehler](Model/CALIBRATION.md),
+   [Mahlzeit](Model/MEAL_MEMORY.md), [Zustandsfilter](Model/REGIME_INPUT.md).
+4. [Auswertung eines Laufs](Study/metrics.py),
+   [gepaarte Schätzung](Study/inference.py) und
+   [Datenprüfung](Study/verify_results.py).
+5. [Bestehende App](../Trio/Sources/Modules/TrioAdapt/TrioAdaptDashboard.swift),
+   [technische Geräteprüfung](../Trio/Sources/APS/TrioAdapt/Bench/BenchLink.swift)
+   und [Prüfung der App-Grenzen](Support/check_isolation.py).
+
+Die Algorithmen sind Modellversuche. Ein bestandener Swift-Test zeigt
+eine geprüfte Eigenschaft der Software. Ein erfolgreicher iOS-Build,
+eine Messung an physisch getrennter Hardware und eine klinische
+Untersuchung wären jeweils eigenständige Nachweise.

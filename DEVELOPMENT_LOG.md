@@ -4287,3 +4287,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Typprüfung nach Stand 306 ist abgeschlossen. 169 gemeinsame
   Quellen und 57 portable Testdateien ohne Paketflag bestanden.
   Dies schließt SwiftUI und Treiber aus.
+
+## 2026-12-27 09:56 · 308 · Wegweiser zu den Versuchen und Prüfung lokaler Links
+
+- Die Einstiegspunkte verweisen jetzt auf Research/ATLAS.md.
+  Alle 19 Versuche, zwölf geplante Originalgruppen, Vergleiche,
+  unterschiedliche Zeitmaße, Prüfangebote und modellierte
+  Eingriffe sind mit Plänen, Daten und Programmteilen verbunden.
+- Der lokale Prüfer findet 820 gültige Inline-Verweise in 88
+  Markdown-Dateien im Arbeitsbaum einschließlich der parallel
+  ergänzten Beschreibung der Geräteansicht. Er prüft einfache
+  lokale Links und die verwendeten Abschnittsanker ohne Netz.
+  14 Hilfstests bestanden, darunter zwei für die Linkprüfung.
+- Die Schreibweise der Abschnitte bei künftigen Erweiterungen
+  prüfen. Die Haupttabelle bleibt bis zum Abschluss der
+  Originalgruppe von der Auswertung ausgeschlossen.

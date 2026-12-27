@@ -33,7 +33,7 @@ If access fails, preserve the commit locally and report the failure.
 
 ## Resume a study
 
-- Start with the index in `README.md`, `Research/PROTOCOL.md` and the last
+- Start with `Research/ATLAS.md`, `Research/PROTOCOL.md` and the last
   entries of `DEVELOPMENT_LOG.md`. Check the immutable revision with
   `git rev-parse origin/baseline/v1.1.0` if the tracking ref is present.
 - The research entry points, cache ownership, exact case sets and resumption

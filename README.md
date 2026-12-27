@@ -17,6 +17,7 @@ niedrigen Bereichen zu erhöhen.
 
 | Ziel | Pfad |
 |---|---|
+| Die 19 Untersuchungen einordnen | [Wegweiser zu Methoden, Daten und Code](Research/ATLAS.md) |
 | Den Versuch in der bestehenden App nachvollziehen | [Prüfstand, iPhone-Build und Grenzen](Research/BENCH.md) |
 | Das Verfahren lesen | [Regler](Trio/Sources/APS/TrioAdapt/Control) · [Vergleichsarm](Trio/Sources/APS/TrioAdapt/Reference.swift) · [Ablauf](Trio/Sources/APS/TrioAdapt/Trial.swift) |
 | Die Forschungsfrage und Entscheidungsregel prüfen | [Hauptprotokoll](Research/PROTOCOL.md) · [dynamische Trio-Optionen](Research/Study/DYNAMIC.md) |
@@ -57,6 +58,7 @@ Im Entwicklungsbranch mit Swift 6.2.3, Python 3.12 und NumPy 2.3.5.
 
 ```bash
 git branch --show-current
+python3 Research/Support/check_docs.py
 python3 Research/Support/check_isolation.py
 Research/swift.sh test --filter TrioAdapt
 python3 -m unittest discover -s Research/Study -p 'test_*.py'
