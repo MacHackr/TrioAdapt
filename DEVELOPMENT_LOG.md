@@ -2448,3 +2448,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Sensorstörungen und Lücken auf 737.280 Schritten nachvollzogen.
 - Drei neue Swift-Tests und alle 213 Python-Studientests bestanden.
   Der spätere Export prüft Rohdaten und Zeitpunkte vor der Auswertung.
+
+## 2026-12-27 04:08 · 179 · TA‑11 · Referenzserie und Rückprüfung
+
+- Die Referenz benötigt vorab 20 vollständige, bytegleiche
+  historische Einzelverläufe, den Vergleich aller 73
+  Originalquellen und die gemeinsame Referenzklasse des
+  TA‑02-Standes 4b94387c0. Dort kam der optionale dynamische
+  Pfad hinzu. TA‑01 hatte noch den älteren Adapter. Der Aufruf
+  ohne Zusatzwerte bleibt durch die historischen Kontrollen
+  gegen beide Stände abgesichert.
+- Nur vollständige Paare von Anfangsprofilen zulassen. Je
+  Stapel die Entscheidungshistorien rekonstruieren, Reizfolgen
+  überprüfen und je Puls den Folgetag erfassen. Zwei zusätzliche
+  Einzelkontrollen nach Beginn sind vor dem Abschluss zwingend.
+- 217 Studientests bestanden. Die gemeinsame Referenzklasse
+  lokal byteidentisch mit 4b94387c0. Die neue Messung beginnt
+  erst mit gesichertem Filter und gesondertem Release.
