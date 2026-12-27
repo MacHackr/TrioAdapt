@@ -12,6 +12,16 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "prefix" {
+                guard arguments.count == 4, let subject = Int(arguments[2]), let seed = UInt64(arguments[3])
+                else { throw Usage.parameters }
+                let result = try TrioAdapt.ReferenceBatch.run(arm: arguments[1], subject: subject, seed: seed)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                try FileHandle.standardError.write(contentsOf: encoder.encode(result.evidence))
+                for trace in result.traces { try export(trace) }
+                return
+            }
             if arguments.first == "forks" {
                 guard arguments.count == 4, let subject = Int(arguments[1]), let seed = UInt64(arguments[2]),
                       let scenario = TrioAdapt.Scenario(rawValue: arguments[3]) else { throw Usage.parameters }

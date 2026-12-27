@@ -26,7 +26,7 @@ extension TrioAdapt {
 
     /// The complete information boundary of a causal controller.
     /// No sequence ID, scenario, future meals, hidden need or plasma truth.
-    struct Observation: Sendable {
+    struct Observation: Equatable, Sendable {
         let time: Date
         let sensor: Int?
         let announcedGrams: Double

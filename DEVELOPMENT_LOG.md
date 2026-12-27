@@ -1254,3 +1254,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Daten stammen nur aus der Entwicklung. Vier künftige
   Handlungsfolgen pro Meldung sind voneinander abhängig. Als Nächstes
   Fit gemäß dem festgeschriebenen Plan und Prüfung des Exports.
+
+## 2026-12-27 00:25 · 93 · Ausschließlich technische Bündelung identischer Vorgeschichten
+
+- `trio-study prefix` hält je Welt einen unabhängigen Modellzustand
+  und verwendet einen Aufruf des unveränderten Reglers nur für ein
+  identisches Paar aus Vorgängerknoten und aktueller Beobachtung.
+  Die Zuordnung wird für jeden Takt ausgegeben. Kein iPhone-Pfad.
+- 10 Swift-Tests in drei Suiten bestanden, darunter abweichende
+  Eingabefelder, keine Wiedervereinigung, vertauschte Reihenfolgen,
+  ungültige Aufrufe und zehn vollständige Modellzustände über 876 Takte.
+  `verify_sources.py` bestätigt alle 73 Originaleingaben. Kein Diff von
+  `Reference.swift` und `DynamicReference.swift` gegenüber `4b94387c0`.
+- Prüfbinärdatei `43b7b4edab54638258419bf88db4950cf2048ba50a46fceb49209d102523bdfb`
+  separat gebaut. Die 30 Kontrollen aus `PREFIX.md` laufen. Noch
+  keine Freigabe zur Verwendung in Ergebnisreihen.
