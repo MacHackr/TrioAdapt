@@ -2136,3 +2136,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Die eigentliche Abstimmungsgruppe ist weiterhin ungeöffnet.
   Der Vergleich wird mit den ausgewählten Werten und beiden
   vollständigen Gruppen wiederholt.
+
+## 2026-12-27 03:05 · 156 · TA‑10b · Versuchsplan für die Rückkopplung
+
+- Vor Auswahl der Stunden- und Zustandsmodelle die 36 zulässigen
+  Übertragungen auf den rein virtuellen Planer festgelegt. Jeweils
+  mit zwei Mahlzeitenpfaden und zwei Prüfregeln. Über acht Gruppen
+  gehen Zielzeit und beide Niedrigbereiche auf dem Sensor und im
+  Modell getrennt ein, zusätzlich Rettungen und Änderungen.
+- 56.832 Läufe für die Auswahl, danach vollständige Rückrechnung
+  der Kontrollen und des vorläufigen Gewinners. 6.144 neue
+  Rückkopplungsversuche erst nach deren Prüfung und Sicherung.
+  Keine Änderung der früheren Referenz oder ihrer Kriterien.

@@ -162,3 +162,16 @@ If access fails, preserve the commit locally and report the failure.
 - Preserve the original selections and all existing score tables.
   No experiment may write preferences, enter the physical driver
   command path or reuse a previous simulation's state.
+
+## TA-10 selection checkpoints
+
+- Preserve the original copies of `REGIMES.md`, `REGIME_FIT.md`,
+  `REGIME_TRACKING.md` and `REGIME_FEEDBACK.md` in Research/Study.
+  They define separate groups for learning, temporal selection,
+  and feedback. Keep manifest-bound inputs unchanged. Reproduce
+  earlier results from their commit if any input is later revised.
+- The scalar and vector implementations must agree before release
+  of either model. Use all 120 temporal choices and all 36 feedback
+  choices. The two prospective tests use different seed ranges.
+  Archive any failure of the harm criteria even if another endpoint
+  improves and do not change the TA-01 decision rule.
