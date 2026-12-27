@@ -154,7 +154,80 @@
         <h2 id="learningHeading">Was leistet<br><em>das Lernen?</em></h2>
         <p>Der erste Entwurf prüft viele mögliche Verläufe, bevor er sich für den nächsten virtuellen Schritt entscheidet. Eine Kontrollversion verwendet dieselbe Entscheidungslogik, hält Bedarfsschätzung und Unsicherheit auf ihrem Startwert.</p>
       </div>
-      <!-- LEARNING -->
+      <ol class="method">
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 202 73">
+            <g stroke="currentColor" fill="none" stroke-linecap="round">
+              <path d="M4 62H198M4 40H198M4 18H198" opacity=".23" stroke-dasharray="3 5"/>
+              <path d="M5 60C28 60 29 15 50 15S77 60 101 60H196" stroke-width="2.7"/>
+              <path d="M5 60C40 60 55 27 96 27S151 60 196 60" stroke-width="2.7" stroke-dasharray="6 6" stroke="#b6562e"/>
+            </g>
+          </svg>
+          <h3>Wirkung rekonstruieren</h3>
+          <p>Was wirkt noch nach? Der Regler schätzt die zeitversetzte Wirkung früherer virtueller Abgaben und Mahlzeiten aus der bekannten Vorgeschichte.</p>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 202 73">
+            <path d="M5 53H197" stroke="currentColor" opacity=".28"/>
+            <g fill="currentColor">
+              <rect x="5" y="23" width="48" height="27" rx="4"/>
+              <rect x="149" y="23" width="48" height="27" rx="4"/>
+            </g>
+            <rect x="57" y="23" width="88" height="27" rx="4" fill="currentColor" opacity=".13"/>
+            <path d="M29 19V9H173V19" fill="none" stroke="#b6562e" stroke-width="1.7" stroke-linecap="round"/>
+            <g fill="white" text-anchor="middle" font-weight="550" font-size="13"><text x="29" y="41">8 h</text><text x="173" y="41">8 h</text></g>
+          </svg>
+          <h3>Mit gestern vergleichen</h3>
+          <p>Nach 32 zusammenhängenden Stunden vergleicht der Regler die letzten acht Stunden mit derselben Zeit am Vortag. Der Vergleich hilft, wiederkehrende Muster zu erkennen.</p>
+        </li>
+        <li>
+          <svg aria-hidden="true" viewBox="0 0 202 73">
+            <path d="M7 17H197V55H7Z" fill="currentColor" opacity=".08"/>
+            <g stroke="currentColor" fill="none" stroke-linecap="round">
+              <path d="M6 48Q24 29 51 35T102 40T195 60M6 48Q24 28 51 29T102 23T195 8" stroke-dasharray="4 5" stroke-width="1.8" opacity=".6"/>
+              <path d="M6 48Q24 29 51 33T102 30T195 38" stroke-width="2.7"/>
+            </g>
+            <circle cx="7" cy="48" r="5" fill="#b6562e"/>
+          </svg>
+          <h3>Neu vorausrechnen</h3>
+          <p>Alle fünf Minuten vergleicht der Regler mögliche Entscheidungen für die nächsten 210 Minuten. Niedrige Prognosen wiegen besonders schwer. Er führt nur den ersten Schritt virtuell aus.</p>
+        </li>
+      </ol>
+      <p class="source">Schematische Darstellung. Beide Regler haben eigene virtuelle Pumpen und erhalten ihre eigenen Rückmeldungen. Auch Trio passt sich mit Autosens bereits an. Kein Verfahren kennt den künftigen Bedarf.</p>
+      <div class="experiment" id="kontrolle">
+        <h3>Änderungen mit und ohne Nachlernen</h3>
+        <p>Jeweils 32 Verläufe über sechs Tage, mit insgesamt fünf Prüfgelegenheiten pro Verlauf. Was bleibt vom Vorsprung gegenüber Trio, wenn man den Unterschied bei konstantem Bedarf abzieht?</p>
+        <div id="learningBars"></div>
+        <p class="source">Die Kontrollversion hält auch die Unsicherheit fest. Der Vergleich mit konstantem Bedarf ist eine nachträgliche Auswertung. <a data-doc="Results/TA25/README.md">Zerlegung auf Profilebene ↗</a></p>
+      </div>
+      <div class="notice" id="aufwand">
+        <div class="notice-edit">
+          <h3>Weniger Änderungen.<br><em>Auch weniger Termine?</em></h3>
+          <p>Angenommen, eine Person muss vorher wissen, ob sie eine Einstellung prüfen soll. Ein Termin entfällt nur, wenn die Prüfregel schon sicher keine Änderung mehr zulässt.</p>
+          <label for="noticeMinutes">Vorlauf <output id="noticeValue" for="noticeMinutes">15 Minuten</output></label>
+          <input type="range" min="0" max="8" value="3" id="noticeMinutes" list="minutes">
+          <datalist id="minutes"><option value="0"></option><option value="1"></option><option value="2"></option><option value="3"></option><option value="4"></option><option value="5"></option><option value="6"></option><option value="7"></option><option value="8"></option></datalist>
+          <div class="quick-notice" id="noticePresets" role="group" aria-label="Vorlauf in Minuten">
+            <button type="button" data-lead="0">0</button>
+            <button type="button" data-lead="5">5</button>
+            <button type="button" data-lead="10">10</button>
+            <button type="button" data-lead="15">15</button>
+            <button type="button" data-lead="30">30</button>
+            <button type="button" data-lead="60">60</button>
+            <button type="button" data-lead="120">120</button>
+            <button type="button" data-lead="140">140</button>
+            <button type="button" data-lead="360">360</button>
+          </div>
+        </div>
+        <div class="notice-result">
+          <label for="noticeChoice">Bedarfsverlauf</label>
+          <select id="noticeChoice"></select>
+          <div id="noticeContent" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="source">Die Terminzählung verändert die Regelung nicht. Sie beschreibt mögliche Prüfungen unter einer Modellannahme. Wie viel Arbeit Menschen tatsächlich sparen, ist unbekannt. <a data-doc="Results/TA18/README.md">Belege für den Vorlaufeffekt ↗</a></p>
+      <!-- RULE_GRID -->
+      <!-- FURTHER -->
       <p class="source">Der erste Entwurf stand vor der Hauptauswertung fest. Weitere Verfahren haben eigene Tests und Vergleichsgruppen. <a data-doc="ARCHITECTURE.md">Entwurf und Alternativen ↗</a></p>
     </section>
     <section class="dark bench" id="pruefstand">
@@ -187,5 +260,6 @@
   <script src="scripts/pair.js"></script>
   <script src="scripts/plot.js"></script>
   <script src="scripts/browser.js"></script>
+  <script src="scripts/learning.js"></script>
 </body>
 </html>

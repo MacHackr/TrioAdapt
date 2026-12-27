@@ -17,7 +17,7 @@ from playwright.sync_api import sync_playwright
 
 SITE = Path(__file__).resolve().parents[1]
 TIMEOUT = 180_000
-VIEWPORTS = [320, 375, 390, 580, 600, 768, 900, 1024, 1101, 1280, 1440, 1920]
+VIEWPORTS = [320, 360, 375, 390, 430, 580, 600, 701, 768, 851, 900, 1024, 1101, 1280, 1440, 1920]
 
 
 def check(value, *details):
@@ -61,7 +61,7 @@ def layouts(page):
         rendered(page)
         value = page.evaluate("""() => {
             const d = document.documentElement;
-            const crop = [...document.querySelectorAll("main,header,footer,.hero, .lab, .metric, .areas > div, .legend, .seg, table, .fold")]
+            const crop = [...document.querySelectorAll("main,header,footer,.hero, .lab, .metric, .areas > div, .legend, .seg, table, .fold, .quick-notice, .comparison-bar, .method, .notice")]
               .filter(e=>e.scrollWidth > e.clientWidth+2 && e.clientWidth)
               .map(e=>[e.id || e.className || e.tagName,e.scrollWidth,e.clientWidth]);
             const graphs = ["#speedGraph","#trialGraph"].map(q=>{
@@ -122,6 +122,24 @@ def outputs(page):
             page.locator(f"[data-scenario={choice}]").click()
             found = page.locator(".metric:first-child .two > *").all_text_contents()
             check(found == (["–","–"] if policy == "fixed" else list(map(str, edits))), choice, found)
+    for choice, counts, extra in [
+        ("up", ["5","11","8"],"0"), ("down", ["6","13","9"],"0"),
+        ("pulseUp", ["7","3","4"],"+6"), ("pulseDown", ["2","4","4"],"+1"),
+        ("stable", ["0","1","3"],"–"),
+    ]:
+        page.locator(f"[data-cause={choice}]").click()
+        check(page.locator(".comparison-bar b").all_text_contents() == counts and
+              content(".bar-text dl div:last-child dd") == extra, "learning contrast", choice)
+    for lead, first, second in [(10,"23","36"), (0,"20","28"), (15,"782","776")]:
+        page.locator(f"[data-lead='{lead}']").click()
+        numbers = page.locator("#noticeContent tbody td").all_text_contents()
+        check(numbers[:4] == [first,"20",second,"28"], "lead",lead,numbers)
+    page.locator("#noticeChoice").select_option("up")
+    check(page.locator("#noticeContent tbody td").all_text_contents()[:4] ==
+          ["155","5","153","8"], "up at 15 min")
+    page.locator("#noticeMinutes").press("ArrowLeft")
+    check(page.locator("#noticeContent tbody td").all_text_contents()[:4] ==
+          ["7","5","8","8"], "up at 10 min")
     check(totals() == ["−235 min","−25 min","−30 min","+260 min"], "day after", totals())
     slider = page.locator("#trialTick")
     slider.press("Home")

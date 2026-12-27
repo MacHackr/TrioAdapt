@@ -80,7 +80,7 @@ nav a:hover { color: var(--mint) }
 .pulse-dot { border-radius: 50%; width: 8px; height: 8px; background: var(--mint); box-shadow: 0 0 0 5px #85f3cb1c; margin-inline: 5px; flex: none }
 h1, h2 { font-weight: 575; letter-spacing: -.064em; line-height: 1.05 }
 h1 { margin: 32px 0 26px; font-size: clamp(64px, 6.15vw, 95px) }
-h1 em, h2 em { font-family: Source, Georgia, serif; font-weight: 450; letter-spacing: -.058em; color: var(--teal) }
+h1 em, h2 em, .notice h3 em { font-family: Source, Georgia, serif; font-weight: 450; letter-spacing: -.058em; color: var(--teal) }
 .dark em { color: var(--mint) }
 .intro p { font-size: clamp(18px, 1.42vw, 22px); line-height: 1.52; color: #cfdfdf; max-width: 485px; text-wrap: pretty; margin-bottom: 36px }
 .speed-figure { min-width: 0; color: #eaf5f3; font-size: 14px; font-variant-numeric: tabular-nums }
@@ -363,3 +363,85 @@ footer .brand svg { width: 32px; height: 31px }
 }
 .disagreement { padding: 15px 20px; margin-top: 21px; color: #773220; background: #faede2; font-size: 16px; max-width: 77ch; border-left: 3px solid #ba5a36; border-radius: 0 12px 12px 0 }
 .disagreement strong { white-space: nowrap; font-weight: 670 }
+
+/* From observation to a virtual decision. */
+.method { display: grid; grid-template-columns: repeat(3,1fr); list-style: none; padding: 0; margin: 0; gap: 5.2%; border-block: 1px solid var(--thin) }
+.method li { padding: 36px 0 }
+.method svg { color: var(--teal); margin-bottom: 15px; width: 188px; height: auto }
+.method h3 { font-weight: 650; letter-spacing: -.03em; font-size: clamp(21px,1.8vw,26px); line-height: 1.2 }
+.method p { max-width: 39ch; font-size: 16px; color: var(--muted); line-height: 1.56; margin-top: 12px }
+.experiment { margin-top: clamp(53px,6.7vw,100px) }
+.experiment h3, .notice h3 { font-size: clamp(29px,3.2vw,45px); line-height: 1.1; font-weight: 615; letter-spacing: -.045em; text-wrap: balance }
+.experiment > p:not(.source), .notice p { margin: 18px 0 29px; max-width: 71ch; color: var(--muted); line-height: 1.55 }
+#barResults { display: grid; grid-template-columns: 1.35fr 1fr; gap: 6%; align-items: start; padding: 35px 0; border-bottom: 1px solid var(--thin) }
+.bar-field { min-width: 0 }
+.bar-head, .comparison-bar { display: grid; grid-template-columns: 144px 1fr 76px; gap: 22px; align-items: center }
+.bar-head { color: var(--muted); font-size: 14px; padding: 0 0 10px; border-bottom: 1px solid var(--thin) }
+.bar-head span:last-child, .base-count { text-align: right }
+.comparison-bar { font-weight: 590; padding: 14px 0; color: var(--adapt); font-variant-numeric: tabular-nums }
+.comparison-bar dt { line-height: 1.28 }
+.comparison-bar dd:first-of-type { display: flex; align-items: center; gap: 14px }
+.meter { height: 14px; width: 100%; background: #e5e9e1; border-radius: 0 4px 4px 0 }
+.meter i { display: block; height: 100%; background: currentColor; border-radius: inherit }
+.comparison-bar b { font-size: 23px; font-weight: 660; min-width: 2ch; text-align: right; line-height: 1.2 }
+.base-count { font-size: 19px }
+.comparison-bar.off { color: #536e7b }
+.comparison-bar.trio { color: var(--trio) }
+.bar-text p { font-size: 18px; line-height: 1.42; font-weight: 540 }
+.bar-text dl { margin-top: 18px }
+.bar-text dl > div { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 7px 0; border-top: 1px solid var(--thin) }
+.bar-text dt { font-size: 15px; color: var(--muted) }
+.bar-text dd { font-weight: 680; font-size: 18px; font-variant-numeric: tabular-nums }
+.notice { margin-top: clamp(45px,5.6vw,82px); background: #e4efe8; border-radius: 24px; padding: clamp(32px,4vw,60px); display: grid; grid-template-columns: 1fr .93fr; align-items: center; gap: 9% }
+.notice-edit, .notice-result { min-width: 0 }
+.notice label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 7px; font-weight: 580; justify-content: space-between }
+.notice output { font-weight: 665; font-size: 24px; letter-spacing: -.025em; color: var(--teal); font-variant-numeric: tabular-nums }
+.notice input { width: 100%; min-height: 35px; margin: 8px 0 0; padding: 0; cursor: ew-resize }
+.quick-notice { display: grid; grid-template-columns: repeat(9,1fr); align-items: center; justify-items: center; margin-inline: calc(9px - 6.25%) }
+.quick-notice button { border-radius: 22px; min-height: 36px; font-weight: 565; font-size: 14px; min-width: 30px; padding: 4px 4px; font-variant-numeric: tabular-nums }
+.quick-notice button:hover { background: #d3e2d8 }
+.quick-notice button[aria-pressed=true] { color: white; background: var(--teal) }
+.notice select { padding: 9px 14px; font-weight: 575; width: 100%; margin-top: 7px; border-radius: 10px; border: 1px solid #9bb5aa; background: var(--salt); min-height: 46px; font-size: 16px }
+.notice-result > label { color: var(--muted); font-size: 14px }
+.notice-result p { font-size: 15px; margin: 0; min-height: 5.75em }
+.notice-result table { margin: 14px 0 16px; font-size: 18px }
+.notice-result th, .notice-result td { padding: 8px 0; border-color: #bed0c5 }
+.notice-result th:not(:first-child), .notice-result td { text-align: right }
+.notice-result td { font-weight: 600 }
+.notice-result tbody tr:last-child { color: var(--muted); font-size: 16px }
+.notice-result tbody tr:last-child > * { border-bottom: none }
+@media (max-width: 1050px) {
+  #barResults { grid-template-columns: 1.2fr 1fr; gap: 4% }
+  .bar-head, .comparison-bar { grid-template-columns: 122px 1fr 64px; gap: 15px }
+  .notice { gap: 5%; padding: 36px }
+  .notice-result p { min-height: 7em }
+}
+@media (max-width: 850px) {
+  .method { gap: 0 }
+  .method li { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 2.3fr; align-items: center; column-gap: 6%; padding: 24px 0 }
+  .method li + li { border-top: 1px solid var(--thin) }
+  .method svg { grid-row: 1 / 3; margin: 0 }
+  .method p { max-width: none }
+  #barResults { grid-template-columns: 1fr; gap: 26px; padding-block: 26px 17px }
+  .bar-head, .comparison-bar { grid-template-columns: 144px 1fr 76px }
+  .notice { grid-template-columns: 1fr; padding: 32px 28px; gap: 26px }
+  .notice-result p { min-height: 0 }
+}
+@media (max-width: 600px) {
+  .method li { display: block }
+  .method svg { width: 132px; margin-bottom: 12px }
+  .method p { margin-top: 8px }
+  .bar-head, .comparison-bar { grid-template-columns: 92px 1fr 52px; gap: 10px }
+  .bar-head { font-size: 12px }
+  .comparison-bar { font-size: 14px; padding: 11px 0 }
+  .comparison-bar b, .base-count { font-size: 17px }
+  .comparison-bar dd:first-of-type { gap: 3px }
+  .meter { height: 10px }
+  .bar-text p { font-size: 17px }
+  .notice { border-radius: 17px; margin-inline: calc(-1*var(--space)); padding: 32px var(--space) }
+  .notice h3 { font-size: clamp(27px,7vw,36px) }
+  .notice-result table { font-size: 16px }
+  .notice-result th { padding-right: 1px }
+  .notice-result thead th { font-size: 13px }
+  .quick-notice button { font-size: 13px; padding-inline: 3px; min-width: 26px }
+}

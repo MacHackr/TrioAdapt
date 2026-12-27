@@ -5713,3 +5713,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die lokale Browserprüfung hält Zugriffe auf andere Hosts an. Nach Korrektur des um sechs Pixel versetzten Informationsknopfs passen alle geprüften Inhalte in zwölf Breiten von 320 bis 1.920 Pixeln. Geöffnete Tabellen, Schriften, Sprungmarken und zehn Dokumentverweise geprüft.
 - Tastatur, simulierte Berührung, Direktlink, CSV und schneller Fallwechsel bestehen. Die Zusatzprüfung mit lokalem axe-core 4.14.1 findet in den beiden geprüften Ansichten keine automatisiert erkannten Verstöße. Die Werkzeuge belegen keine vollständige Barrierefreiheit.
+
+## 2026-12-27 18:54 · 533 · Website · Lernkontrolle und Prüftermine
+
+- Drei Schemata erklären Wirkungsgeschichte, Tagesvergleich und Vorhersage. Der Umschalter berechnet die Abstände der Änderungen mit und ohne Nachlernen sowie den Abstand zum unveränderten Trio abzüglich des konstanten Bedarfs. Die Terminprüfung macht den Wechsel von zehn auf 15 Minuten Vorlauf und die unveränderten Änderungen erlebbar.
+- Alle fünf Varianten, zehn Paarungen der Hauptstudie und die Terminwerte bei 0, 10 und 15 Minuten im Browser geprüft. Breitenprüfung auf 16 Größen erweitert. Beide automatischen Barrierefreiheitsdurchgänge ohne Treffer. Anschließend die Achsenbeschriftung des Vorlaufs an den Regler angepasst. Keine Übertragung der simulierten Termine auf Menschen.
