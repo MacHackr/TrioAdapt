@@ -1,0 +1,22 @@
+{
+  "arm": "adapt",
+  "groups": [
+    "transfer"
+  ],
+  "inputs": {
+    "TA03/transfer-adapt-ablation.csv": "16eeed42aa20305f391479b6e7a44b7ae7af356f36cc8483385b295d25da92ca",
+    "TA03/transfer-trio.csv": "837ab2740fe11efd5de4982e0ea3bb1fcb9a9133a8b5f60076a0c6b6d4ecd66f",
+    "TA13/Measurements/transfer-controllers.json": "ed02c5493afb37723d2e4c9e27bc89dc7f5c56f2b9ee07ac5f54309f17cb0a8a",
+    "TA13/Measurements/transfer-trio.json": "19316877b52eebb2f131f728aab275438b9b821d3834094b5dcae6e10c93eccf",
+    "TA23/transfer-trio.json": "7d7cab1bc382f5536d345b82b2b2051d629982bd5f8a54ba56902e14e863dcc8"
+  },
+  "members": 16,
+  "outputs": {
+    "transfer-trio-groups.csv": "57df7bc6d267b22587734dd31516ba56983ec5d42f10cf9913825bccb1ec1629",
+    "transfer-trio-profiles.csv": "24727538694703eaa284572f550281d8db1a7cb995902060f46bfe874d34a874",
+    "transfer-trio-summary.csv": "d609e1482aa49b6bdfa9196ef22c59eed29046aa80c2cfa074f257ec447d00ab"
+  },
+  "plan": "transfer",
+  "reference": "trio",
+  "rules": 81
+}

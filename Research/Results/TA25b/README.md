@@ -170,3 +170,27 @@ Selbst diese günstigsten Fortsetzungen reichen nicht für eine
 strikte Einsparung in beiden Richtungen. Die kurzen Störungen
 zeigen in beiden Startlagen direkt mindestens eine zusätzliche
 Änderung in der ungünstigeren Richtung.
+
+## Zweites Modell · Keine der 81 Regeln spart in beiden Richtungen
+
+[Übersicht](transfer-trio-summary.csv) · [Regeln](transfer-trio-groups.csv) ·
+[Profile](transfer-trio-profiles.csv) · [Prüfsummen](transfer-trio.json)
+
+Bei der ursprünglichen Tagesregel sind es bei konstantem Bedarf neun
+Änderungen in beiden Armen. Bei anhaltendem Anstieg spart der erste
+Entwurf zwei, bei Rückgang braucht er drei mehr. Auch bei den
+beiden kurzen Änderungen sind es jeweils drei mehr.
+
+Die Tabelle zeigt den Unterschied zum Original in der jeweils
+ungünstigeren Richtung über 16 Fälle. Die Grenzen umschließen
+alle 81 Regeln einschließlich der unbestimmten Fortsetzungen.
+
+| Dauer | Direkt | Nach Abzug der konstanten Differenz | Ungünstigerer der beiden Werte |
+|---|---:|---:|---:|
+| Anhaltend | +3 bis +4 | +1 bis +6 | +3 bis +6 |
+| Ein Tag | +1 bis +4 | +1 bis +4 | +2 bis +4 |
+
+Selbst der günstigste noch offene Verlauf erlaubt bei keiner
+Regel eine gemeinsame Ersparnis. Das gilt auch bei Abzug der
+Änderungen, die bereits bei konstantem Bedarf eingetreten wären.
+Die Aussage ist auf diese Regelumgebung beschränkt.

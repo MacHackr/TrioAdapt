@@ -6041,3 +6041,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Alle 4.352 Vergleiche der sechs zusammengehörigen Modellwelten und 2.448 Zusammenfassungen aus 480 Verläufen überprüft. Die Variante mit Online-Lernen gewinnt bei Rückgang gegenüber dem Gegenversuch ohne Lernen über die konstante Differenz hinaus 110 Zielminuten pro Fall.
 - Am Endpunkt liegt das lernende System trotzdem 159,06 Zielminuten hinter Trio. Die Verbesserungen gegenüber der eigenen Kontrolle lassen keine positive Gesamtbewertung gegenüber dem Original zu.
+
+## 2026-12-27 22:23 · 592 · TA‑25b · Zweites Modell · Keine der 81 Regeln spart in beiden Richtungen
+
+- Für 16 zusammengehörige Vorgeschichten, 162 Richtungspaare und 1.296 Profilpaare die direkten und bereinigten Grenzen zweimal geprüft. Beim ursprünglichen Kalender bleibt in der jeweils ungünstigeren Richtung ein Mehrbedarf von drei Änderungen.
+- Alle 81 benachbarten Regeln schließen eine direkte und eine zusätzliche Ersparnis in beiden Richtungen aus. Das gilt für die anhaltenden wie für die kurzen Störungen.
