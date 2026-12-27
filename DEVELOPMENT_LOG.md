@@ -5932,3 +5932,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die vier Startwerte je Profil sind durchgehend bis 008 vorhanden. Alle Präfixkontrollen erneut ausgeführt und die Teiltabelle für 240 von 320 vollständigen Verläufen neu erzeugt. SHA-256 `ae89d5900274b99937e7a6458a955378ac0ec01f10b2cf1ec2ae62266fddfd23`.
 - Die abschließenden Profile 009 und 010 laufen in getrennten Gruppen. Keine Schätzung aus Teilgruppen.
+
+## 2026-12-27 22:16 · 570 · TA‑03 · Alle 160 Originalverläufe im zweiten Modell
+
+- Die 16 Gruppen liefern 368.640 Zeitschritte. 192.590 Funktionsaufrufe und 176.050 Wiederverwendungen vollständig identischer Vorgeschichten. Erneut 40/40 frühe und 2/2 spätere direkte Kontrollverläufe bytegenau bestätigt. SHA-256 der endgültigen Tabelle `837ab2740fe11efd5de4982e0ea3bb1fcb9a9133a8b5f60076a0c6b6d4ecd66f`.
+- Die sechs fehlenden Sensorpakete für 106 bis 108 ergänzt. Alle 16 App-Pakete neu aus den Rohdaten erzeugt, gegen die Tabelle und erneut gegen die vollständigen Rohdaten geprüft. Die Teiltabelle entfällt. Es folgen die gepaarten Ergebnisse und das unveränderte Roharchiv.

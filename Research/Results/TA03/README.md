@@ -18,8 +18,9 @@ Vor Beginn der Messung stimmten alle [40 Einzelkontrollen](prefix-controls.json)
 mit den vier gemeinsam berechneten Gruppen überein. Das umfasst
 je zehn Verläufe von TA‑01, TA‑04, der sigmoidalen Variante und
 dem ersten TA‑03-Modell. Die beiden Softwarestände werden getrennt
-geführt. Die endgültige Auswertung erfordert darüber hinaus zwei
-weitere direkte Gegenproben nach Beginn der Messung.
+geführt. Auch beide späteren Einzelkontrollen stimmten bytegenau
+überein. Das betrifft 104/8102 mit ansteigendem Bedarf ohne Änderung
+sowie 108/8101 mit sinkendem Bedarf unter täglicher Prüfung.
 
 ## Beitrag des Lernens
 
@@ -61,5 +62,15 @@ Ein Fehlalarm in der konstanten Kontrolle. Erkennung des internen
 Faktors allein reicht offenkundig nicht aus.
 
 Diese Auswertung isoliert die Lernwirkung innerhalb der prädiktiven
-Architektur. Der direkte Vergleich mit Trio benötigt die gesonderte
-`transfer-trio.csv`.
+Architektur. Der direkte Vergleich mit Trio nutzt die
+[160 vollständigen Referenzverläufe](transfer-trio.csv).
+
+## Unveränderte Referenz
+
+Die [Prüfsummen und Zahl der Funktionsaufrufe](transfer-trio-history.json)
+belegen 368.640 Zeitschritte in 16 Gruppen mit je zehn Verläufen.
+192.590 Aufrufe der Originalfunktion waren nötig. Für 176.050 weitere
+Zeitschritte war die bisherige Eingabehistorie vollständig gleich.
+Eine gemeinsame Berechnung endet bei der ersten Abweichung.
+Alle 16 App-Pakete enthalten die sechs Auswertungstage pro Fall.
+Die beiden vorangestellten Tage bleiben in den Rohverläufen enthalten.
