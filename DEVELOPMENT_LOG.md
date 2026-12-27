@@ -5391,3 +5391,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 16:27 · 465 · TA‑25b · Regler mit Gedächtnis bei 301–308
 
 - In der Gruppe 301 bis 308 sind für dauerhafte Wechsel 72 direkte Vorteile gesichert. Gegenüber dem jeweiligen konstanten Verlauf fällt der ungünstigere Unterschied jedoch unter jeder der 81 Regeln positiv aus. Auch die 18 direkten Vorteile bei vorübergehenden Wechseln erfüllen die gemeinsame Bedingung nicht. Zweiter Lauf und Prüfung mit TA‑13 und TA‑23 bestanden.
+
+## 2026-12-27 16:27 · 466 · Originalstände vor und nach der historischen Rasteränderung
+
+- Die beiden archivierten Originalstände 8d04b3341 und b1361cea7 mit Swift 6.2.3 unter Linux separat gebaut. Beim Vorgänger alle 14 Fälle bestanden, beim Nachfolger vier Unterschiede in 70 unveränderten Erwartungsdateien. Von den 73 Rechenquellen unterscheidet sich genau eine.
+- Zweite Prüfung mit dem Archiv der unveränderten v1.1.0-Basis bestanden. Alle vier Diagnosedateien stimmen bytegenau mit dem späteren Stand überein. Der Fehlerstatus des historischen Tests bleibt unverändert. Kein Eingriff in die Vergleichssimulationen, keine Geräteprüfung.

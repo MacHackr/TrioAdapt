@@ -55,9 +55,18 @@ Alle vier Unterschiede der obigen Tabelle, einschließlich der Texte,
 werden durch die Zuordnung auf das im **Test** hinterlegte Raster
 bytegenau reproduziert.
 
-Der technische Vergleich der beiden benachbarten Originalstände
-lässt sich unter Linux gesondert ausführen. Dafür werden die genannten
-Git-Objekte sowie der direkte Vorgänger `8d04b3341` benötigt.
+Wir haben die beiden benachbarten Originalstände unter Linux
+mit Swift 6.2.3 separat gebaut und den unveränderten parametrisierten
+Test ausgeführt. Beim unmittelbaren Vorgänger `8d04b3341` stimmen
+alle 70 Erwartungsdateien der 14 Fälle. Bei `b1361cea7` weichen
+genau vier ab. Die vier Diagnosen stimmen **bytegenau** mit
+denjenigen der unabhängigen v1.1.0-Prüfung überein. Dieser
+Befund erklärt die Abweichung im historischen Testaufbau. Er ist
+keine Bestätigung des Verhaltens eines realen Geräts. In den
+Simulationsreihen gilt weiterhin das separate virtuelle Pumpenraster.
+
+Der Vergleich ist mit folgenden Git-Objekten wiederholbar, sofern
+beide Stände im lokalen Git-Verlauf enthalten sind.
 
 ```bash
 python3 Research/Support/history_parity.py
