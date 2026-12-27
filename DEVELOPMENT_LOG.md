@@ -1282,3 +1282,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   8.624 unterschiedliche Baumschritte von 23.040 möglichen nahe.
   Das ist eine Erwartung aus den Einzelläufen. Die Prüfung aller 30
   Kontrollen gegen die neue Binärdatei steht noch aus.
+
+## 2026-12-27 00:28 · 95 · TA‑07 · Export beider Vorhersagemodelle geprüft
+
+- Festgelegter Fit mit scikit-learn 1.8.0. Je 48 Bäume mit Tiefe bis
+  sieben. Nur aktuelle Situation mit 6.346 Knoten, Gedächtnis mit
+  5.910. Je 2.214.816 Blattzuordnungen kontrolliert. Höchster
+  Rundungsfehler 0,00015605 bzw. 0,00017970 unter der Grenze 0,0005001.
+- `Research/Support/meal_parity.sh` hat den Fit wiederholt und das
+  generierte Swift-Archiv `acf2a0feb261` exakt bestätigt. Für 46.142 Zeilen
+  stimmen alle 553.704 ganzzahligen Summen und 830.556 Entscheidungen
+  über beide Modelle und alle neun Gewichte.
+- Bestätigt die Übertragung des Modells. Ob dabei die geschlossene
+  Regelung besser wird, muss die getrennte Erprobung zeigen.
+  Nächster Schritt ist die Auswahl auf den Startwerten 9061–9066.
