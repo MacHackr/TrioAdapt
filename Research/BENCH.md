@@ -471,3 +471,52 @@ Die zusätzliche Variante ohne kurze Zustände bleibt eine lokale
 Gegenprobe. Der neutrale Zusatzeingang 9300 ist der technischen
 Studie vorbehalten. Die App liest für TA‑11 nur vollständige
 Trio-Referenzpakete mit zehn Fällen aus den Gruppen 9301 und 9302.
+
+### Wirkung einer Störung nachverfolgen
+
+[TA‑13](Results/TA13/README.md) lässt sich im selben Prüfstand
+an einem virtuellen Einzelfall nachvollziehen. Nur bei festem
+Profil, vollständiger Messreihe und den vier geplanten Wechseln
+über 24 Stunden oder dauerhaft. Die Verfahren sind Erster
+Entwurf, Kombination, Mahlzeitengedächtnis und die beiden
+Wechselfilter. Keine Gerätemessung und keine Bewertung einer
+Therapie.
+
+1. Im Modellvergleich **Erster Entwurf**, simglucose,
+   Profil 003, Serie 4101, dauerhaft +25 %, festes Profil
+   auswählen. Warten, bis die Simulation abgeschlossen ist.
+2. Unter der Tageskurve **Gegenprobe berechnen** auswählen.
+   Ein neuer virtueller Lauf verwendet dieselben äußeren
+   Bedingungen und hält den Bedarf konstant. Das Ergebnis
+   steht nur dem Auswertungsteil der App zur Verfügung.
+3. Der Abstand beschreibt den Unterschied zwischen den zwei
+   CGM-Kurven **desselben** Verfahrens. Die Auswahl der
+   Vergleichsvariante wechselt auch deren ungestörte Kurve.
+   Eine gespeicherte Trio-Berechnung wird nur mit ihrem
+   archivierten Gegenstück gepaart. Nach einer lokalen
+   Neuberechnung muss für die ungestörte Trio-Welt ein zweiter
+   lokaler Lauf über die zugehörige Schaltfläche gestartet
+   werden. Es werden keine Archivwerte mit lokalen Werten
+   vermischt.
+4. Über 24 Sechsstundenblöcke den Verlauf untersuchen.
+   Die kleine Zahl kann auch durch zwei identisch ungünstige
+   Glukoseverläufe entstehen. Die absoluten Zielzeiten und
+   Minuten unter 70 bzw. 54 für beide Welten stehen daher
+   dabei. Bei Pulsen beginnt die Auswertung nach Ende der
+   Störung. Rettungszahlen gelten stets für alle sechs Tage.
+5. Unter dem ersten Verfahren bleibt das letzte Fenster bei
+   5 mg/dl offen. Bei 10 mg/dl erfüllt die Simulation nach
+   98 h 55 min das Kriterium bis zum Ende. Bei 20 mg/dl erfüllt
+   sie es in jedem Fenster. Der Faktor relativ zum zeitgleichen
+   ungestörten Faktor reagiert bereits nach 15 Stunden.
+   Die erste Zusammenfassung oben verwendet
+   weiterhin den eigenen Vortagsmedian als Bezug.
+
+Die Kennzahlen werden aus den vollständigen Projektionen
+beider Kurven erzeugt. Eine unvollständige Paarung verwirft
+den Messdurchlauf. Wechsel der Auswahl, Abbruch sowie Wechsel
+in den Hintergrund beenden die Hintergrundarbeit. Die
+bekannten Resultate stammen vom Linux-Referenzlauf.
+`PairedGlucoseTests` prüft sechs Kombinationen aus allen fünf
+Gruppen, `ComparisonTests` den Lebenszyklus und der separate
+Apple-Hosttest das Rendern mit einem gespeicherten Trio-Paar.

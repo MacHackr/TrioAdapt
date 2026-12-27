@@ -975,3 +975,20 @@ Programmdatei einmalig nach
 prüfen ihre Identität vor der Wiederaufnahme. Eine abweichende
 Plattform oder Binärdatei benötigt eigene Messordner. Die
 Freigabeschritte der drei Studien bleiben voneinander unabhängig.
+
+## TA‑13 und die Auswertung auf dem iPhone
+
+Die [Zeitmessung mit ungestörter Parallelwelt](PAIRED_TIME.md)
+benötigt keinen weiteren Swift-Release. Vorhandene vollständige
+Rohdaten werden nach [diesem Ablauf](PAIRED_TIME_RUN.md) geprüft.
+Die [Ergebnistabellen](../Results/TA13/README.md) lassen sich
+auch ohne die lokal komprimierten Verläufe aus den gesicherten
+Messungen nachrechnen. Die [App-Gegenprobe](../BENCH.md#wirkung-einer-störung-nachverfolgen)
+erzeugt die prädiktiven Paarungen lokal. Die Tests vergleichen
+unter anderem sechs registrierte Einzelfälle mit den unabhängig
+berechneten Zeitpunkten.
+
+```sh
+Research/swift.sh test --filter 'PairedGlucoseTests|ComparisonTests'
+python3 -m unittest discover -s Research/Study -p 'test_paired*.py'
+```

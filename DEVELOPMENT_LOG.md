@@ -3047,3 +3047,21 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Innerhalb des Filters ergibt die Gedächtnisvariante in
   einer Paarung einen Eingriff weniger. Die Modellvarianten
   und alle ursprünglichen Trio-Vergleiche folgen gesondert.
+
+## 2026-12-27 05:57 · 219 · TA-13 Gegenprobe direkt im Modellvergleich von Trio
+
+- Die iPhone-Ansicht vergleicht auf Anforderung je Verfahren
+  zwei eigene geschlossene Welten. Die ungestörte Simulation
+  ist getrennt und erreicht den Regler nicht. Archivierte und
+  lokal berechnete Trio-Fälle werden niemals gemischt.
+- Sechs Swift-Tests einschließlich sechs Messbeispielen aus
+  allen fünf Gruppen, Schwellenwechsel, Abbruch, Neuaufbau und
+  Verwerfen unvollständiger Paare bestanden. 154 gemeinsame
+  Swift-Dateien und 45 Testdateien auch im App-Modus geprüft.
+  945 App-Dateien in der Isolationsprüfung, Identitätsprüfung
+  und Syntax der neuen Ansicht bestanden.
+- Eine während der Erstkompilation bearbeitete Datei und
+  die Formatierung einer Fehlertypangabe erforderten den
+  erneuten Build. Die abschließende Testserie ist grün.
+  Der Apple-Renderfall für drei Breiten ist ergänzt, mangels
+  Xcode bleibt die native Ausführung offen.

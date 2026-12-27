@@ -17,6 +17,9 @@ import Observation
     private(set) var working: TrioAdapt.Arm?
     private(set) var progress = 0.0
     private(set) var message: String?
+    private(set) var paired: [TrioAdapt.Arm: TrioAdapt.PairedGlucose] = [:]
+    private(set) var measuring = false
+    private(set) var pairedMessage: String?
     @ObservationIgnored private var work: Task<Void, Never>?
     @ObservationIgnored private var generation = 0
 
@@ -40,6 +43,8 @@ import Observation
         original = nil
         daily = nil
         controls.removeAll()
+        paired.removeAll()
+        pairedMessage = nil
         prepared = false
         launch(referenceOnly: false)
     }
@@ -49,12 +54,67 @@ import Observation
         launch(referenceOnly: true)
     }
 
+    /// Only after the selected histories have finished can the user request independent stable worlds.
+    /// Pair an on-device reference with another on-device calculation, never with an archive.
+    func measure(recomputeReference: Bool = false) {
+        guard working == nil, prepared, let stable = choice.undisturbed else { return }
+        let selection = choice
+        let arms = selection.pairedArms.filter { arm in
+            if recomputeReference { return arm == .trio && !fromArchive && reference != nil }
+            return arm != .trio || fromArchive
+        }
+        var earlier: [TrioAdapt.Arm: TrioAdapt.Readout] = [:]
+        for arm in arms {
+            guard let readout = result(arm) else { return }
+            earlier[arm] = readout
+        }
+        guard !earlier.isEmpty else { return }
+        let current = generation
+        pairedMessage = nil
+        measuring = true
+        working = recomputeReference ? .trio : .adapt
+        progress = 0
+        work = Task { [weak self, earlier] in
+            do {
+                var complete: [TrioAdapt.Arm: TrioAdapt.PairedGlucose] = [:]
+                for try await event in stable.events(recomputeReference: recomputeReference) {
+                    guard let self, !Task.isCancelled, self.generation == current else { return }
+                    switch event {
+                    case let .progress(_, step):
+                        self.progress = Double(step) / Double(TrioAdapt.length)
+                    case let .result(arm, projection, archived):
+                        guard let prior = earlier[arm] else { continue }
+                        guard complete[arm] == nil, archived == (arm == .trio && !recomputeReference) else {
+                            throw TrioAdapt.Replay.Failure.invalidSample
+                        }
+                        complete[arm] = try TrioAdapt.PairedGlucose(
+                            selection: selection, changed: prior, stable: projection
+                        )
+                    }
+                }
+                guard let self, !Task.isCancelled, self.generation == current else { return }
+                guard complete.keys.count == earlier.keys.count else { throw TrioAdapt.Replay.Failure.incomplete }
+                self.paired.merge(complete) { _, latest in latest }
+            } catch is CancellationError {
+                return
+            } catch {
+                guard let self, self.generation == current else { return }
+                self.pairedMessage = "Die beiden Verläufe konnten nicht gemeinsam geprüft werden."
+            }
+            guard let self, !Task.isCancelled, self.generation == current else { return }
+            self.measuring = false
+            self.working = nil
+            self.work = nil
+        }
+    }
+
     func stop() {
         generation += 1
         work?.cancel()
         work = nil
         progress = 0
         working = nil
+        measuring = false
     }
 
     private func launch(referenceOnly: Bool) {
@@ -97,6 +157,7 @@ import Observation
             case .original: original = readout
             case .daily: daily = readout
             case .trio:
+                paired.removeValue(forKey: .trio)
                 display.receive(readout, archived: archived)
             default: controls[arm] = readout
             }

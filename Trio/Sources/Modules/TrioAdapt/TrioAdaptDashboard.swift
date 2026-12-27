@@ -128,6 +128,10 @@ struct TrioAdaptDashboard: View {
         .id(
             "\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)-\(selection.procedure.rawValue)-\(selection.gapPattern.rawValue)-\(selection.noticeController.rawValue)"
         )
+        if selection.undisturbed != nil {
+            AdaptPairedView(model: model, comparator: comparator)
+                .id("\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.procedure.rawValue)")
+        }
     }
 
     private var noticeComparison: String {
@@ -158,7 +162,9 @@ struct TrioAdaptDashboard: View {
             if let audit = model.audit {
                 AdaptReferenceAudit(report: audit, startMinute: model.choice.startMinute)
             }
-            if model.working == .trio {
+            if model.measuring {
+                Text("Die Gegenprobe wird gerade berechnet.").font(.footnote).foregroundStyle(.secondary)
+            } else if model.working == .trio {
                 ProgressView(value: model.progress) {
                     Text("Trio auf diesem iPhone berechnen")
                 } currentValueLabel: {

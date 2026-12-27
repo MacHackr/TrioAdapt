@@ -7,6 +7,34 @@ import UIKit
 /// In-process SwiftUI rendering of the actual comparison views. No UI automation,
 /// paired hardware, app screenshots or settings taken from a user.
 @MainActor @Suite("TrioAdapt · iPhone presentation", .serialized) struct BenchRenderingTests {
+    @Test("The optional matched histories render with the bundled Trio pair")  func matched() async throws {
+        let model = TrioAdaptComparison()
+        model.prepare(TrioAdapt.Replay(scenario: .pulseDown))
+        let deadline = ContinuousClock.now.advanced(by: .seconds(90))
+        while model.working != nil, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        try #require(model.fromArchive && model.prepared)
+        model.measure()
+        while model.working != nil, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(50))
+        }
+        try #require(model.paired[.trio]?.begin == TrioAdapt.day)
+        try #require(model.paired[.adapt]?.blocks.count == 24)
+        for width in [320, 393, 430] {
+            let view = AdaptPairedView(model: model, comparator: .trio)
+                .environment(\.dynamicTypeSize, width == 320 ? .accessibility1 : .large)
+                .environment(\.colorScheme, width == 393 ? .light : .dark)
+                .padding(.horizontal, 16)
+                .frame(width: CGFloat(width))
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 1
+            let rendered = try #require(renderer.uiImage)
+            #expect(rendered.size.width == CGFloat(width))
+            #expect(rendered.size.height > 440)
+        }
+    }
+
     @Test("Paired readout fits compact and large iPhone widths", arguments: [320, 393, 430]) func layout(width: Int) throws {
         let request = TrioAdapt.Replay()
         let url = try #require(Bundle.main.url(forResource: request.resourceName, withExtension: "json"))
@@ -163,7 +191,7 @@ import UIKit
         #expect(rendered.size.height > 600)
     }
 
-    @Test("The paired offset and local explanation render together", arguments: [320, 393, 430])  func offset(width: Int) throws {
+    @Test("The paired offset and local explanation render together", arguments: [320, 393, 430]) func offset(width: Int) throws {
         var choice = TrioAdapt.Replay(scenario: .pulseDown, policy: .standard)
         choice.procedureChoice = width == 320 ? .regimeMemory : .regime
         choice.family = .offset
