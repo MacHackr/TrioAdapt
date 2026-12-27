@@ -5773,3 +5773,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die unveränderte Debug-Testdatei unter Linux besteht mit `--testing-library swift-testing --filter TrioAdapt --no-parallel` alle 342 Tests in 95 Gruppen in 3.137,388 Sekunden. Darunter konkurrierende und verspätete Rückmeldungen. Alle drei Fristprobleme der Abfragetests und die vier bei der Anzeige unter paralleler Last dokumentiert. Keine Änderung der Schutzfristen.
 - Kurzeinstieg und Entwicklerhinweis zur seriellen Testausführung ergänzt. Der zusätzliche Aufruf über den Swift-Paketmanager wartet hinter den Release-Prüfungen. Nicht mit einem iOS-Build verwechseln.
+
+## 2026-12-27 19:16 · 545 · TA11 · Ursprüngliche App-Berechnung bei versetztem Start
+
+- Die vierte vorab benannte Originalfahrt läuft im gemeinsam genutzten Swift-Modul ohne Paketbedingungen. Fall 401/9302, dauerhaft höherer Bedarf bei festem Profil. Alle 1.728 Messungen, Modellklassen und Originalfelder stimmen mit Swift- und Python-Prüfung überein, keine Änderung und keine simulierte Rettung.
+- Der erneute optimierte Linux-Bau ist abgeschlossen. Die 35 Tests aus sechs Gruppen für die Gerätezeitmessung, einschließlich der Rückmeldungen während eines laufenden Abrufs, bestehen.
