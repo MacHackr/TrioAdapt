@@ -5603,3 +5603,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Auch für 009/4102 bei Minderbedarf entstand durch die geänderte Tagesregel 11/2/72/1 eine neue Rückmeldung des Originalarms. Vollständigen Export mit zwei Änderungen gesichert, gzip geprüft und alle fünf bisherigen Dateien mit dem Messordner abgeglichen.
 - Die Fallauswahl folgt weiterhin ausschließlich der ersten abweichenden Entscheidung. Keine vorzeitige Auswertung einzelner Regeln.
+
+## 2026-12-27 17:53 · 511 · Vollständige Originalexporte für validation-trio
+
+- 8 Profilarchive mit 80 separat neu ausgewerteten CSV-Verläufen und 184320 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.

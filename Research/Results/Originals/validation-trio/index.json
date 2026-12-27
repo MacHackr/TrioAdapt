@@ -1,0 +1,19 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "201.tar.xz": "bcb323da3303ab69c0cff0a3778d4367248b111870f72a49a4285e07c0e52d7e",
+    "202.tar.xz": "011e2710c84363be47aa8dadce31e8db0ba022609ba9bc07a82b2e581b728d18",
+    "203.tar.xz": "9a68cf0aa31cba19628f36148cabe34363cc8f07c5d0a9742574454b4232f1c5",
+    "204.tar.xz": "525589fd5655b8540dfa61d0f8d1696f41fa9d48f4fc18ec6b4abe381f667993",
+    "205.tar.xz": "ab81b14ce89773b4f4655c92584c844d8580d7be4c87fe3f16b8a8484d9aebf7",
+    "206.tar.xz": "7274f09dd36b99286726400f42de695366117cc760dc46474b99c568d77527fd",
+    "207.tar.xz": "b143ed98c4196d92f04d1a5d75288ff787db606b0779b0247370b8ef6d568f7b",
+    "208.tar.xz": "dabbd0c555ad597f60ae52b603b532d39ccc636f424e2fc22ad705f89e2f3c4d"
+  },
+  "profiles": 8,
+  "series": "validation-trio",
+  "steps": 184320,
+  "table": "TA04/validation-trio.csv",
+  "table_sha256": "b971d029fdb3d4de141d10e6d2ccf20d388cc016867babd89c8a56a1414e28ed",
+  "traces": 80
+}
