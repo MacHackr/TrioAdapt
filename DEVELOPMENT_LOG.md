@@ -2572,3 +2572,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Rohverläufen erstellt.
 - 8e7e85fb944823c28b725cd898e79cb7b5c3ba4af5bda08d6ff15ed4c1757f2b.
   Keine Auswertung bis zum Abschluss der übrigen 40 Fälle.
+
+## 2026-12-27 04:30 · 187 · TA‑10b · Alle 56.832 Entwicklungsverläufe und die vorläufige Wahl
+
+- Von 36 Varianten erfüllt keine alle 48 Glukosebedingungen.
+  Index 1 hat mit P = 475/2064 die kleinste gewichtete
+  Verschlechterung. Die CGM-Zeit unter 54 steigt auf simglucose
+  trotz günstiger mittlerer TIR und günstiger Modellplasma-Werte.
+  Unter täglicher Prüfung außerdem mehr Eingriffe bei simglucose
+  und weniger bei Hovorka. Vergleich jeweils mit TA‑04 bzw. TA‑07.
+- Alle 1.536 Paarungen der erstplatzierten Variante zusätzlich
+  direkt aus den Auswahlzählern mit exakten Brüchen nachgerechnet.
+  Die unabhängige Wiederholung von 3.072 vollständigen Kurven
+  läuft. Vor erfolgreichem Abschluss kein endgültiger Swift-Export,
+  keine Erzeugung der neuen Modelle und keine erneute Auswahl.

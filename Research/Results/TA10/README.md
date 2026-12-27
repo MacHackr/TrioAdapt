@@ -241,3 +241,71 @@ Untergruppen unterscheiden sich auch in den eingestreuten
 Veränderungen. Ein ursächlicher Effekt einzelner Störungen
 lässt sich daraus nicht ableiten. Die Unsicherheit bleibt
 eine Eigenschaft des synthetischen Modells.
+
+## TA‑10b · Welche Reaktion funktioniert im geschlossenen Kreis?
+
+**In der Entwicklung erfüllt keine der 36 Varianten alle
+48 Glukosebedingungen.** Die geringste maximale Verschlechterung
+hat Index 1. Das Verfahren erhöht im Mittel die Zielzeit in
+allen acht Gruppen. Bei simglucose steigt jedoch in allen vier
+Gruppen auch die beobachtete Zeit unter 54 mg/dl. Eine bessere
+Zielzeit reicht deshalb nach dem [vorab festgelegten Verfahren](../../Study/REGIME_FEEDBACK.md)
+nicht aus.
+
+Dieser Abschnitt beschreibt die **Auswahlgruppe**, keine unabhängige
+Prüfung und keinen Vergleich mit dem ursprünglichen Trio. Jeweilige
+Kontrolle ist die bisherige Kombination aus TA‑04 bei gemeinsamer
+Mahlzeitenregel oder das Mahlzeitengedächtnis aus TA‑07. Die zwei
+bzw. vier bekannten Modelle wurden mit je 64 neuen Startwerten
+gerechnet. Die ersten 20 Stunden zählen nicht, dann folgen hier
+**172 Stunden** je Verlauf. Bei früheren Ergebnisgruppen sind es
+144 Stunden.
+
+| Modell, Mahlzeiten, Profil | Δ TIR | Δ <70 | Δ <54 | Eingriffe neu / vorher | Rettungen neu / vorher |
+|---|---:|---:|---:|---:|---:|
+| simglucose, gemeinsam, fest | +0,256 | −0,025 | +0,014 | 0 / 0 | 187 / 197 |
+| simglucose, gemeinsam, täglich | +0,242 | −0,005 | +0,023 | 62 / 59 | 183 / 185 |
+| simglucose, Gedächtnis, fest | +0,269 | −0,026 | +0,015 | 0 / 0 | 187 / 196 |
+| simglucose, Gedächtnis, täglich | +0,249 | −0,005 | +0,023 | 62 / 58 | 183 / 184 |
+| Hovorka, gemeinsam, fest | +0,488 | −0,141 | −0,075 | 0 / 0 | 1.119 / 1.207 |
+| Hovorka, gemeinsam, täglich | +0,500 | −0,121 | −0,059 | 199 / 203 | 1.183 / 1.263 |
+| Hovorka, Gedächtnis, fest | +0,425 | −0,120 | −0,050 | 0 / 0 | 857 / 929 |
+| Hovorka, Gedächtnis, täglich | +0,558 | −0,169 | −0,040 | 178 / 189 | 910 / 1.033 |
+
+Alle drei Differenzen sind Mittel gepaarter **Sensoranteile in
+Prozentpunkten**, Index 1 minus jeweiliger Vorgänger. Ereignisse
+sind Summen in 128 simglucose- oder 256 Hovorka-Paaren je Zeile.
+Eine Rettung ist eine zusätzliche virtuelle Kohlenhydratgabe.
+Dieselben Geschichten treten in mehreren Zeilen auf. Bei einer
+Prüfung pro Tag gibt es fünf Gelegenheiten für eine Änderung.
+
+Der entscheidende Anstieg unter 54 in der zweiten Zeile ist
+exakt 95/4.128 Prozentpunkte. Mit dem vorab festgelegten
+Gewicht 10 ergibt sich P = 475/2.064. Die unverrauschte
+Modellglukose zeigt in dieser Gruppe eine leichte Abnahme unter
+54 um 0,0038 Punkte. Dass sich die beiden Messgrößen unterscheiden,
+macht eine getrennte Bewertung wichtig. In jeder der vier
+simglucose-Gruppen nimmt die mittlere Modellzeit unter 54 um
+denselben Betrag ab. Bei Hovorka sinkt sie um 0,043 bis 0,077 Punkte.
+
+Die erste Position der [Rangliste](Feedback/ranking.csv)
+verwendet keinen direkten Beitrag der geschätzten Anfangsabweichung
+und keinen zusätzlichen Abzug der Unsicherheit im Ausgang.
+Das Modell schätzt dennoch beide Größen. Die Anfangsannahme kann
+die Schätzung späterer Wechsel beeinflussen, und die Unsicherheit
+wirkt weiterhin im virtuellen Planer. Ob diese Trennung nützt, prüfen
+die späteren Ablationen und [TA‑11](../../Study/OFFSET.md).
+Die gewählte Variante verfehlt das vorab gesetzte Glukoseziel
+und bleibt eine experimentelle Vergleichsbedingung.
+
+### Prüfpfad der Suche
+
+Die 56.832 Zeilen der [Auswahlmatrix](Feedback/search.csv) bestehen
+aus 1.536 Kontrollen und 55.296 Kandidatenläufen. Die
+[gepaarten Mittel](Feedback/paired.csv) enthalten auch die
+Plasmabereiche und die verhinderten Eingriffe. Die
+[Falleingänge](Feedback/sources.csv) und der
+[Herkunftsnachweis](Feedback/search.json) binden die Auswahl an den
+gesonderten Swift-Release. Vor der endgültigen Festlegung sind
+alle 3.072 vollständigen Verläufe der Kontrollen und von Index 1
+unabhängig zu rekonstruieren.

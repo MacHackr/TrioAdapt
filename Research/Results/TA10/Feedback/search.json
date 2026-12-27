@@ -1,0 +1,34 @@
+{
+  "binary_sha256": "1c86b5af419c6266502c86a02e837329d00051acdadd46ffd0e108e77d8668b1",
+  "design_sha256": "04c12d1a0e8b08b8eab2f26b9eff5b807ed0789f37c50f86fe2978f313ca55c5",
+  "group": "search",
+  "histories": 384,
+  "inputs": {
+    "PredictiveController.swift": "ffb10e2d6f9468509466f860b50b717e44ab72099bf8254db3cf013c7214157e",
+    "REGIME_FEEDBACK.md": "eec93a9b88bbd5727a83ebe6f2ee452bc7bc429c4fc2a8fef81b9201f66a00c9",
+    "RegimeController.swift": "c6ac498914cc74cfd3bbc7e8da22dc95f5dbfd29a034b86f2c4f54a96b3be92e",
+    "RegimeDevelopment.swift": "c9a5853641068656f4fba3bf3a5e4e9b4dc8ad0f2e1bd98113991cc9c5d40a97",
+    "RegimeFeedback.swift": "c3a564f04c03f18670ace0fb6b381c7d4bbabd3fd07786a6a64c89151ceb195f",
+    "RegimeLoop.swift": "4bb83431727e4d1aca3e6957112cb39877cbd7a0da92a7290f814bc1d2dfe127",
+    "RegimePosterior.swift": "07ff4f386a243aec6503d1d87647130df406de1672d8350d358915a0728e7a82",
+    "RegimeSelection.swift": "238303b3f653df12de16d2e51f2b4f8e100d340e98f8d2df07ba2b4f08ee56e9",
+    "RegimeWeights.swift": "cef43ef2cc60a3fb145b6f1a82ce5626caf02c5401240f39cb0dddbf10168b43",
+    "RegimeWindow.swift": "c4f85b61ca3f092534071b3d9444285bb48a6ad6618cda154ae61f44c325e6ad",
+    "calibration-parity.json": "0b62da8c59d56162dc9e0364a54130f08cb65fe609a8cfc98157e4a951088133",
+    "parameters.json": "a164a1fadb41f4eaad48c5845eb56b74778bd673f7e8f2fec9c40b6cfbc0a33f",
+    "regime_audit.py": "732bb82280b862ebcf77526f86ce8988d28ec60cb0dbcbf2b2b71d3f31bb8201",
+    "regime_feedback.py": "3d64349ec159a2e314467117fdce6518c2856b387edcbf8467611dbc2384fe88",
+    "regime_scan.py": "e3d629bfdf710462cceac58df3252d901d75ba71764b3f6a23f1bc647b25dc42"
+  },
+  "outputs": {
+    "paired.csv": "ba4006ddf603b61485fc820046c83c2840138bc4065884f32d82b62dfdbcad9f",
+    "ranking.csv": "08b35bc00af97edb3ecba0993f5622f122e51e1cfcbd328c360cba4a6ec0efa3",
+    "search.csv": "39eb524a22d734eabcbb4b4aa9488c3c07a208024b1e6df6e1725795e0436707",
+    "sources.csv": "9b19d65c79b7edc26ae0a3d136060124b5490f7d50e58ff3d9d33060b110ffbb"
+  },
+  "provisional": 1,
+  "selected": 31,
+  "trials": 56832,
+  "tz": "Europe/Berlin",
+  "within_bounds": 0
+}
