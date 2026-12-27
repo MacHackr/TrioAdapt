@@ -3808,3 +3808,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Therapieziel und kein nachträgliches Erfolgskriterium.
 - Nächste Schritte sind Ausleser, separate Nachrechnung,
   Grenztests und danach ausschließlich vollständige Gruppen.
+
+## 2026-12-27 08:31 · 274 · Tagesquittungen im virtuellen Regelkreis rekonstruieren
+
+- `actuation_measure.py` liest aus den von TA‑13 geprüften
+  Kurven die verbuchten Anteile einer Rate, der Mikroabgaben
+  und des Mahlzeitenanteils aus. Drei ganze Differenzen und
+  ein gemeinsamer positiver Nenner pro Störung und Tag.
+  Quellhash, Mittelwert, Raster, Einzelsummen und gemeinsame
+  erste 24 Stunden werden vor der Ausgabe kontrolliert.
+- `actuation_tables.py` definiert relative Tageswerte, die
+  getrennten Uhren und die gemeinsamen Zählungen. Keine
+  Änderung einer Simulation. Elf synthetische Tests bestanden,
+  inklusive aller 96 möglichen Trefferfolgen über fünf bzw.
+  sechs Tage und der negativen Fälle für unzulässige Eingaben.
+- Als Nächstes Gruppenberichte und unabhängige Prüfung der
+  gekürzten Beiträge vor der Auswertung der Kohorten.
