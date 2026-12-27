@@ -92,6 +92,7 @@ def paired_reports():
         check("first_review_report", *COHORTS, "--target", target)
     check("review_checks", "all")
     check("review_sensitivity", "all")
+    check("learning_report", "all")
 
 
 def learning_reports():

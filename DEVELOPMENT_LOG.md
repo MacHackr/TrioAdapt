@@ -5348,3 +5348,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Je sechs passende Ergebnisse ergeben drei direkte Vergleiche, drei Kontrollunterschiede und drei zusätzliche Unterschiede beim Wechsel. Alle Identitäten werden vor dem Addieren geprüft. Auswertung in ganzen Minuten oder Anzahlen, mit wechselseitigem Abgleich der Tageswerte und Summen. Sensitivität durch Auslassen jeweils eines vollständigen Profils.
 - Fünf Tests bestanden einschließlich aller 729 kleinen Kombinationen der sechs Eingaben, uneinheitlicher Vorgeschichte, ausgelassener Reizfolgen sowie eines positiven Wechselanteils trotz schlechterem direktem Ergebnis. Noch kein Gruppenwert berechnet.
+
+## 2026-12-27 16:04 · 457 · TA‑25 · Je Vergleich sechs passende Messreihen nachweisen
+
+- Die Auswertung bindet alle drei Regler an die ursprünglichen TA‑13-Prüfungen. Zusätzliche Kontrollen je Fall betreffen das Reizmuster über alle sechs Welten, die vollständigen Reize je Bedarfsverlauf sowie die jeweilige Vorgeschichte innerhalb desselben Verfahrens. Beobachtungen, Profile und Summen bleiben getrennt. Der Offline-Abgleich ist jetzt Teil der Schlussprüfung.
+- 14 Tests bestanden, einschließlich der beiden neuen Vergleichsskripte und der Schlussprüfung. Hauptgruppe und 201 bis 208 über alle vorhandenen Messreihen zweimal gerechnet. Die Ergebnisse werden je Gruppe gesichert. Die zweite Modellfamilie 101 bis 108 folgt nach Abschluss ihrer Originalreferenz und TA‑13.
