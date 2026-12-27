@@ -9,6 +9,8 @@ extension TrioAdapt.Replay {
 
     var reviewChoices: [TrioAdapt.ReviewPolicy] {
         if isStress { return [.fixed] }
+        if procedure == .gaps, family != .validation { return [.fixed] }
+        if procedure == .gaps || procedure == .memory { return [.fixed, .standard] }
         if method == .calibrated || method == .reversible { return [.fixed, .standard] }
         return [.fixed, .standard, .spaced]
     }
@@ -16,7 +18,7 @@ extension TrioAdapt.Replay {
     var scenarioChoice: TrioAdapt.Scenario {
         get { scenario }
         set {
-            guard family.scenarios.contains(newValue) else { return }
+            guard availableScenarios.contains(newValue) else { return }
             scenario = newValue
             if !availableSeeds.contains(seed) { seed = availableSeeds[0] }
             if !reviewChoices.contains(policy) { policy = .fixed }
@@ -26,8 +28,7 @@ extension TrioAdapt.Replay {
     var methodChoice: TrioAdapt.ForecastMode? {
         get { method }
         set {
-            method = newValue
-            if !reviewChoices.contains(policy) { policy = .fixed }
+            procedureChoice = Procedure(newValue)
         }
     }
 
@@ -50,6 +51,12 @@ extension TrioAdapt.Replay {
         case .ablation: return "Ohne Lernen"
         case .original: return "Erster Entwurf"
         case .daily: return "Fünf Termine"
+        case .combined: return "Gewöhnliche Mahlzeitenregel"
+        case .constant: return "Konstante Stufe"
+        case .current: return "Ohne Mahlzeitengedächtnis"
+        case .restart: return "Neustart bei jeder Lücke"
+        case .whole: return "Nur vollständige Stunden"
+        case .join: return "Messungen aneinanderreihen"
         }
     }
 }

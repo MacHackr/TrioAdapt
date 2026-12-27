@@ -46,14 +46,15 @@ extension TrioAdapt.Replay {
     enum Family: String, Sendable, CaseIterable {
         case primary = "TA01"
         case transfer = "TA03"
-
         case validation = "TA04"
+        case coordination = "TA07"
 
         var title: String {
             switch self {
             case .primary: return "simglucose"
             case .transfer: return "Hovorka"
             case .validation: return "Hovorka II"
+            case .coordination: return "Hovorka III"
             }
         }
 
@@ -62,6 +63,7 @@ extension TrioAdapt.Replay {
             case .primary: return "TA‑01"
             case .transfer: return "TA‑03"
             case .validation: return "TA‑04"
+            case .coordination: return "TA‑07"
             }
         }
 
@@ -70,6 +72,7 @@ extension TrioAdapt.Replay {
             case .primary: return 3 ... 10
             case .transfer: return 101 ... 108
             case .validation: return 201 ... 208
+            case .coordination: return 301 ... 308
             }
         }
 
@@ -78,6 +81,7 @@ extension TrioAdapt.Replay {
             case .primary: return [4101, 4102, 4103, 4104]
             case .transfer: return TrioAdapt.TransferTrial.seeds
             case .validation: return [TrioAdapt.ForecastTrial.seed]
+            case .coordination: return [TrioAdapt.MealTrial.seed]
             }
         }
 
@@ -90,6 +94,7 @@ extension TrioAdapt.Replay {
             case .primary: return "40664087d1d816cb9a429cbafd20d9551df3af57"
             case .transfer: return "d83535dabcc7ca1ba9946d0220156a3fa3bdbb06"
             case .validation: return "98ed190012c85233d633048f2e64aa2e45074fc4"
+            case .coordination: return "8042d9fb17a4b80fc10c981b3ceecfb6018e652d"
             }
         }
     }
@@ -98,10 +103,11 @@ extension TrioAdapt.Replay {
     var family: Family {
         get { Family.allCases.first { $0.subjects.contains(subject) } ?? .primary }
         set {
-            guard newValue != family else { return }
+            guard newValue != family, families.contains(newValue) else { return }
             subject = newValue.subjects.lowerBound
-            seed = newValue.seeds[0]
-            if !newValue.scenarios.contains(scenario) { scenario = .up }
+            if !availableScenarios.contains(scenario) { scenario = .up }
+            seed = availableSeeds[0]
+            if !reviewChoices.contains(policy) { policy = .fixed }
         }
     }
 
@@ -113,6 +119,9 @@ extension TrioAdapt.Replay {
     }
 
     var startMinute: Int {
+        if let index = TrioAdapt.Hovorka.Parameters.mealHoldout.firstIndex(where: { $0.number == subject }) {
+            return TrioAdapt.Hovorka.Parameters.mealMinutes[index]
+        }
         if let index = TrioAdapt.Hovorka.Parameters.forecastHoldout.firstIndex(where: { $0.number == subject }) {
             return TrioAdapt.Hovorka.Parameters.changeMinutes[index]
         }

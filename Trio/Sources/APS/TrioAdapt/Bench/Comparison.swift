@@ -9,6 +9,7 @@ import Observation
     private(set) var reference: TrioAdapt.Readout?
     private(set) var original: TrioAdapt.Readout?
     private(set) var daily: TrioAdapt.Readout?
+    private var controls: [TrioAdapt.Arm: TrioAdapt.Readout] = [:]
     private(set) var fromArchive = false
     private(set) var prepared = false
     private(set) var working: TrioAdapt.Arm?
@@ -24,6 +25,7 @@ import Observation
         case .ablation: return fixed
         case .original: return original
         case .daily: return daily
+        default: return controls[arm]
         }
     }
 
@@ -35,6 +37,7 @@ import Observation
         reference = nil
         original = nil
         daily = nil
+        controls.removeAll()
         fromArchive = false
         prepared = false
         launch(referenceOnly: false)
@@ -88,7 +91,7 @@ import Observation
             switch arm {
             case .adapt:
                 adaptive = readout
-                working = .ablation
+                working = choice.predictiveArms.dropFirst().first
             case .ablation: fixed = readout
             case .original: original = readout
             case .daily: daily = readout
@@ -100,6 +103,7 @@ import Observation
                 }
                 reference = readout
                 fromArchive = archived
+            default: controls[arm] = readout
             }
         }
     }

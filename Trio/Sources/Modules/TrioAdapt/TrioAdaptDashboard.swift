@@ -54,7 +54,7 @@ struct TrioAdaptDashboard: View {
         .onAppear { resumeComparison() }
         .onDisappear { model.stop() }
         .onChange(of: selection) { _, choice in
-            comparator = .trio
+            comparator = choice.preferredComparator
             model.prepare(choice)
         }
         .onChange(of: page) { _, next in
@@ -119,7 +119,9 @@ struct TrioAdaptDashboard: View {
             primary: adaptive, comparison: other, otherName: name, scenario: selection.scenario,
             startMinute: selection.startMinute
         )
-        .id("\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)")
+        .id(
+            "\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)-\(selection.procedure.rawValue)-\(selection.gapPattern.rawValue)"
+        )
     }
 
     private var referenceControl: some View {
@@ -161,6 +163,10 @@ struct TrioAdaptDashboard: View {
                 .buttonStyle(.borderedProminent)
                 .disabled(model.working != nil)
                 .accessibilityIdentifier("trioadapt.computeReference")
+                if selection.procedure == .gaps {
+                    Text("Für diesen Versuch wird nur eine lokal berechnete Referenz mit denselben Messausfällen verwendet.")
+                        .font(.footnote).foregroundStyle(.secondary)
+                }
                 Text(
                     "Der Originalalgorithmus rechnet 2 304 Schritte. Das kann mehrere Minuten dauern. Beim Verlassen des Tabs oder Wechsel in den Hintergrund wird die Berechnung beendet."
                 )

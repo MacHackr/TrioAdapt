@@ -181,7 +181,7 @@ ein Banner auf den experimentellen Modus hin und führt zum Prüfstand zurück.
    gesperrt. Kein automatischer Wiederanlauf. Die Ansichten der Treiber
    können eigene Befehle enthalten und liegen außerhalb der App-Sperre.
 
-## Zwei Modellfamilien und drei Profilgruppen im selben Tab
+## Zwei Modellfamilien und vier Profilgruppen im selben Tab
 
 Die Modellauswahl beschränkt die Aufrufe auf die zur Gruppe passenden
 Profile, Startwerte und Szenarien. **simglucose** unterstützt die
@@ -189,13 +189,15 @@ Hauptserie 4101–4104 und die Belastungsfälle mit 5101 und 5102. Letztere
 haben feste Einstellungen. **Hovorka** verwendet die fünf Situationen aus
 TA‑03, die Profile 101–108 und die Startwerte 8101 und 8102. **Hovorka II**
 bezeichnet die acht zusätzlichen Profile 201–208 mit Startwert 9101 in
-derselben Modellfamilie. Die Tagesachse folgt der simulierten Uhr. Jeder
+derselben Modellfamilie. **Hovorka III** mit Profilen 301–308 und
+Startwert 9201 ist für das Mahlzeitengedächtnis von TA‑07 vorgesehen.
+Die Tagesachse folgt der simulierten Uhr. Jeder
 der sechs Tage beginnt zur gleichen modellierten Uhrzeit wie der Wechsel
 am ersten Tag. Die neuen Fälle starten zu Minutenzeiten, etwa 22:40 Uhr
 bei Profil 208. Die letzte Achsenbeschriftung bezeichnet den Beginn des
 nächsten Tages. Der letzte wählbare Messwert liegt fünf Minuten davor.
 
-### Zwei Reglergenerationen
+### Erster Entwurf und Prognosekorrektur
 
 Der **erste Entwurf** ist der vorab festgelegte Regler von TA‑01. Die
 **Kombination** ist das Ergebnis der getrennten Auswahl für TA‑04. Ihr
@@ -271,3 +273,51 @@ Die einmalig gebundene Datei liegt zur Nachvollziehbarkeit in
 [Support/apple-check.example.yml](Support/apple-check.example.yml)
 außerhalb aktiver Workflows. Ihre Auslösebedingung ist historisch.
 Für einen neuen lokalen Test wird ausschließlich `apple.sh` benötigt.
+
+### Mahlzeitengedächtnis und die drei direkten Kontrollen
+
+Das Verfahren **Mahlzeitengedächtnis** öffnet Hovorka III. Auf Wunsch
+sind die vorherigen Modellgruppen für Übertragungsversuche verfügbar.
+Alle vier prädiktiven Verfahren beginnen mit einer eigenen leeren
+Historie. Der Menüpunkt **Gewöhnliche Mahlzeitenregel** zeigt
+die festgehaltene Kombination von TA‑04. **Konstante Stufe**
+verwendet immer dieselbe Veränderung. **Ohne Mahlzeitengedächtnis**
+nutzt den Wald mit drei aktuellen Merkmalen. Erst mit Erinnerung sind
+frühere Meldungen und Reaktionen Teil der 41 Merkmale. Die Stufen
+werden nur im mathematischen Modell verwendet. Die App zeigt weder
+Mengen noch Empfehlungen.
+
+Als Kontrolle Profil 308, dauerhafter Rückgang, fünf Termine wählen.
+Der erste Modelltag beginnt um 21:55 Uhr. Von 1.728 Messungen liegen
+1.204 im Ziel und 76 unter 70 mg/dl, darunter 5 unter 54. Bei der
+gewöhnlichen Mahlzeitenregel sind es 1.188, 85 und 7. Beide erreichen
+zwei Änderungen und zehn modellierte Rettungen. Die beiden anderen
+Kontrollen haben jeweils eigene Verläufe. Das Verfahren ändert auch
+die simulierte Mahlzeitenregel. Den Systemvergleich mit Trio daher
+getrennt vom Vergleich mit identischer Mahlzeitenvorgabe lesen.
+
+### Unterbrochene Messfolgen
+
+**Lernen mit Messlücken** öffnet den gewählten Taktversuch mit
+13 Mustern einschließlich fehlerfreier Messung. Die fünf Kernfälle
+unterstützen in simglucose und Hovorka I nur feste Profile. Bei
+Hovorka II sind zusätzlich fünf Prüftermine verfügbar. Alle
+Modellarme erhalten dieselben Ausfälle. Der Menüpunkt **Trio 1.1.0**
+muss dafür lokal berechnet werden. Auch wenn ein vollständiger Lauf
+auf dem Telefon vorliegt, ist seine Verwendung bei diesem Verfahren
+gesperrt. Die virtuelle Vergleichswelt berücksichtigt die Zeitpunkte
+des jeweiligen Modells.
+
+Zur Kontrolle simglucose 003, Startwert 4101, dauerhafter Anstieg
+und **Zweimal 15 Minuten täglich** wählen. An sechs Tagen fehlen
+36 von 1.728 Messungen. Die erste anhaltende Reaktion der gewichteten
+Stunden tritt nach 24 Stunden ein. Mit **Nur vollständige Stunden**
+sind es 27 Stunden und mit **Messungen aneinanderreihen**
+23 Stunden 20 Minuten. **Neustart bei jeder Lücke** erreicht die
+Schwelle nie. Dieser Einzelfall erklärt, warum eine vollständige
+Stundenuhr und die Zahl aktualisierter Schätzungen getrennt zu
+untersuchen sind. Die erste Reaktion allein entscheidet die
+Vergleichsfrage nicht.
+
+[Gemeinsame Swift-Tests der beiden Fälle](../TrioTests/TrioAdaptTests/ExperimentTests.swift) ·
+[Versuchsplan TA‑07](Study/FORKS.md) · [Versuchsplan TA‑08](Study/GAPS.md)

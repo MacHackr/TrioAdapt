@@ -16,12 +16,12 @@ import Testing
         #endif
         return files.filter { url in
             let name = url.lastPathComponent
-            return url.pathExtension == "json" && ["TA01-", "TA03-", "TA04-", "TA05-"].contains { name.hasPrefix($0) }
+            return url.pathExtension == "json" && ["TA01-", "TA03-", "TA04-", "TA05-", "TA07-"].contains { name.hasPrefix($0) }
         }
         .sorted { $0.lastPathComponent < $1.lastPathComponent }
     }
 
-    @Test("Every bundled case agrees with the reconstructed review decisions and expected cohort")  func packs() throws {
+    @Test("Every bundled case agrees with the reconstructed review decisions and expected cohort") func packs() throws {
         let files = try resources()
         #expect(files.count >= 12)
         for file in files {
@@ -38,7 +38,7 @@ import Testing
         }
     }
 
-    @Test("A plausible time alone is insufficient to authenticate an edit")  func rejectChangedDecision() throws {
+    @Test("A plausible time alone is insufficient to authenticate an edit") func rejectChangedDecision() throws {
         let files = try resources()
         let url = try #require(files.first)
         let raw = try JSONSerialization.jsonObject(with: Data(contentsOf: url))

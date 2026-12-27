@@ -1560,3 +1560,22 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   mit allen vier Armen. Zwei Projektionstests bestanden. Es liegen
   noch keine Trio-Referenzen der neuen Gruppe vor. Als Nächstes
   die Anzeige in der bestehenden App und die früheren Gruppen.
+
+## 2026-12-27 01:20 · 113 · iPhone-Prüfstand · Mahlzeitengedächtnis und Messlücken
+
+- Zwei zusätzliche Verfahren im vorhandenen Trio-Tab. Auswählbare
+  Gruppe 301–308, drei Mahlzeitenkontrollen, drei Uhren und 13
+  Lückenmuster mit der jeweils richtigen Tagesphase. Alte Verläufe
+  werden beim Wechsel verworfen. In TA-08 bekommt auch die lokal
+  ausgeführte Referenz alle Ausfälle, das Archiv bleibt gesperrt.
+  Der Hardwarepfad hat keinen Zugang zu dieser Auswahl.
+- 20 Swift-Tests in sieben Suiten bestanden. Alle vier Anzeigen für
+  308/9201 mit fünf Prüfterminen entsprechen den separat berechneten
+  TA-07-Zahlen. Für 003/4101 stimmen 36 fehlende Messungen und die
+  vier Erkennungszeiten einschließlich Nichtreaktion. Beispiele in
+  `Research/BENCH.md`.
+- 124 gemeinsame Quellen und 31 portable Testdateien ohne Paketflag
+  typgeprüft, acht Supporttests sowie Identität und Isolationsprüfung
+  von 912 App-Dateien bestanden. Native SwiftUI-Quellen geparst.
+  Neue Rendertests bei 320, 393 und 430 Punkten benötigen Xcode.
+  Ein echter iPhone-Build und ein Geräteversuch stehen weiter aus.

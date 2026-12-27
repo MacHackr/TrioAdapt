@@ -11,6 +11,12 @@ extension TrioAdapt {
         case trio
         case original
         case daily
+        case combined
+        case constant
+        case current
+        case restart
+        case join
+        case whole
     }
 
     /// The app uses a closed selection of virtual inputs. No therapy settings or device stores.
@@ -19,10 +25,30 @@ extension TrioAdapt {
         var seed: UInt64 = 4101
         var scenario: Scenario = .up
         var policy: ReviewPolicy = .fixed
-        var method: ForecastMode?
+        var procedure: Procedure
+        var gapPattern: GapSchedule = .pair
         var dailyTrio = false
 
+        init(
+            subject: Int = 3, seed: UInt64 = 4101, scenario: Scenario = .up,
+            policy: ReviewPolicy = .fixed, method: ForecastMode? = nil, dailyTrio: Bool = false
+        ) {
+            self.subject = subject
+            self.seed = seed
+            self.scenario = scenario
+            self.policy = policy
+            procedure = Procedure(method)
+            self.dailyTrio = dailyTrio
+        }
+
+        var method: ForecastMode? {
+            get { procedure.forecast }
+            set { procedure = Procedure(newValue) }
+        }
+
         var predictiveArms: [Arm] {
+            if procedure == .memory { return [.adapt, .combined, .constant, .current] }
+            if procedure == .gaps { return [.adapt, .restart, .whole, .join] }
             var arms: [Arm] = [.adapt, .ablation]
             if method != nil { arms.append(.original) }
             if policy == .spaced { arms.append(.daily) }
@@ -34,13 +60,19 @@ extension TrioAdapt {
             var copy = self
             if policy == .spaced, dailyTrio { copy.policy = .standard }
             copy.dailyTrio = false
-            copy.method = nil
+            if procedure != .gaps { copy.procedure = .first }
             return copy
         }
 
         enum Failure: Error { case invalidSubject, incomplete, invalidSample }
 
         func run(_ arm: Arm, progress: ((Int) -> Void)? = nil) throws -> Readout {
+            if procedure == .gaps || procedure == .memory {
+                guard families.contains(family), family.subjects.contains(subject),
+                      availableSeeds.contains(seed), availableScenarios.contains(scenario),
+                      reviewChoices.contains(policy), arm == .trio || predictiveArms.contains(arm)
+                else { throw Failure.invalidSample }
+            }
             if arm == .daily {
                 guard policy == .spaced else { throw Failure.invalidSample }
                 var copy = self
@@ -49,6 +81,19 @@ extension TrioAdapt {
             }
 
             func simulate<P: VirtualPlant>(_ world: VirtualWorld<P>) throws -> [Trial.Sample] {
+                if procedure == .gaps {
+                    let observed = try gapPattern.applying(
+                        to: world, subject: subject, seed: seed, clock: startMinute / 5
+                    )
+                    if arm == .trio { return try observed.run(Reference(), progress: progress) }
+                    return try observed.run(
+                        PredictiveController(experiment: .combined, options: .selected, continuity: arm.continuity()),
+                        progress: progress
+                    )
+                }
+                if procedure == .memory, arm != .trio {
+                    return try arm.coordination().simulate(world, progress: progress)
+                }
                 switch arm {
                 case .adapt:
                     if let method {
@@ -59,14 +104,17 @@ extension TrioAdapt {
                     return try world.run(PredictiveController(learning: true), progress: progress)
                 case .ablation:
                     return try world.run(PredictiveController(learning: false), progress: progress)
-                case .daily:
-                    throw Failure.invalidSample
                 case .trio:
                     return try world.run(Reference(), progress: progress)
+                default: throw Failure.invalidSample
                 }
             }
 
             let trace: [Trial.Sample] = try TrioAdapt.$replaying.withValue(true) {
+                if family == .coordination {
+                    let trial = try MealTrial(number: subject, seed: seed, scenario: scenario, policy: policy)
+                    return try simulate(trial.world())
+                }
                 if family == .validation {
                     let trial = try ForecastTrial(number: subject, seed: seed, scenario: scenario, policy: policy)
                     return try simulate(trial.world())

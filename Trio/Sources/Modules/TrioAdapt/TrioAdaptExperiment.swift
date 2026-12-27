@@ -9,12 +9,25 @@ struct AdaptExperimentSetup: View {
             HStack(alignment: .firstTextBaseline) {
                 Text("Versuchsaufbau").font(.headline)
                 Spacer(minLength: 4)
-                Text(selection.isStress ? "TA‑01 · Belastung" : selection.policy == .spaced ? "TA‑05" : selection.family.code)
+                Text(selection.studyName)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(AdaptPalette.adaptive)
             }
             .accessibilityElement(children: .combine)
             experimentPicker
+            if selection.procedure == .memory {
+                Text(
+                    "Die Simulation nutzt frühere Mahlzeiten und die aktuelle Messfolge. Die Vergleichsregeln trennen den Beitrag der Erinnerung von einer pauschalen Änderung."
+                )
+                .font(.footnote).foregroundStyle(.secondary)
+            }
+            if selection.procedure == .gaps {
+                gapPicker
+                Text(
+                    "Alle Regler sehen dieselben Lücken. TrioAdapt gewichtet unvollständige Stunden nach den vorliegenden Messungen. Fehlende Werte bleiben leer."
+                )
+                .font(.footnote).foregroundStyle(.secondary)
+            }
             modelPicker
             scenarioPicker
             ViewThatFits(in: .horizontal) {
@@ -45,31 +58,34 @@ struct AdaptExperimentSetup: View {
 
     private var experimentPicker: some View {
         Menu {
-            Picker("Lernverfahren", selection: $selection.methodChoice) {
-                Text("Erster Entwurf").tag(TrioAdapt.ForecastMode?.none)
-                Text("Kombination").tag(Optional(TrioAdapt.ForecastMode.combined))
-                Text("Nur Rückkehrschätzung").tag(Optional(TrioAdapt.ForecastMode.reversible))
-                Text("Nur Prognosekorrektur").tag(Optional(TrioAdapt.ForecastMode.calibrated))
+            Picker("Lernverfahren", selection: $selection.procedureChoice) {
+                ForEach(TrioAdapt.Replay.Procedure.allCases, id: \.self) { item in
+                    Text(item.title).tag(item)
+                }
             }
         } label: {
-            AdaptPickerLabel(title: "Verfahren", value: methodName)
+            AdaptPickerLabel(title: "Verfahren", value: selection.procedure.title)
         }
         .accessibilityIdentifier("trioadapt.method")
     }
 
-    private var methodName: String {
-        switch selection.method {
-        case nil: return "Erster Entwurf"
-        case .combined: return "Kombination"
-        case .calibrated: return "Nur Prognosekorrektur"
-        case .reversible: return "Nur Rückkehrschätzung"
+    private var gapPicker: some View {
+        Menu {
+            Picker("Messausfälle", selection: $selection.gapPattern) {
+                ForEach(TrioAdapt.GapSchedule.allCases, id: \.self) { item in
+                    Text(item.title).tag(item)
+                }
+            }
+        } label: {
+            AdaptPickerLabel(title: "Messausfälle", value: selection.gapPattern.title)
         }
+        .accessibilityIdentifier("trioadapt.gapPattern")
     }
 
     private var modelPicker: some View {
         Menu {
             Picker("Modellgruppe", selection: $selection.family) {
-                ForEach(TrioAdapt.Replay.Family.allCases, id: \.self) { family in
+                ForEach(selection.families, id: \.self) { family in
                     Text(family.title + " · " + family.code).tag(family)
                 }
             }
@@ -82,7 +98,7 @@ struct AdaptExperimentSetup: View {
     private var scenarioPicker: some View {
         Menu {
             Picker("Simulierte Änderung", selection: $selection.scenarioChoice) {
-                ForEach(selection.family.scenarios, id: \.self) { item in
+                ForEach(selection.availableScenarios, id: \.self) { item in
                     Text(item.title).tag(item)
                 }
             }
@@ -136,11 +152,13 @@ struct AdaptExperimentSetup: View {
             return "Veränderte Insulinelimination. Tagesbeginn um " + time + " Uhr."
         case .validation:
             return "Acht weitere künstliche Hovorka-Profile. Tagesbeginn um " + time + " Uhr."
+        case .coordination:
+            return "Acht nach der Verfahrenswahl erzeugte Modellprofile. Tagesbeginn um " + time + " Uhr."
         }
     }
 
     @ViewBuilder private var reviewPicker: some View {
-        if selection.isStress {
+        if selection.reviewChoices.count == 1 {
             Label("Festes Profil", systemImage: "lock")
         } else {
             Menu {

@@ -17,12 +17,13 @@ extension TrioAdapt.Replay {
     }
 
     private func reference() throws -> TrioAdapt.Readout? {
-        guard !isStress, policy != .spaced || family == .validation else { return nil }
+        guard procedure != .gaps, !isStress, policy != .spaced || family == .validation else { return nil }
         guard let url = Bundle.main.url(forResource: resourceName, withExtension: "json") else { return nil }
         return try readPack(Data(contentsOf: url))
     }
 
     func readPack(_ data: Data) throws -> TrioAdapt.Readout? {
+        guard procedure != .gaps else { throw Failure.invalidSample }
         let group = try JSONDecoder().decode(Pack.self, from: data)
         let expected = TrioAdapt.TransferTrial.scenarios.flatMap { item in
             let key = item.rawValue
