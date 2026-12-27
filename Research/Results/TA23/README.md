@@ -155,3 +155,25 @@ zwei bis vier Änderungen in der Gruppe.
 [Szenarien](coordination-trio-groups.csv) ·
 [Beide Richtungen](coordination-trio-joint.csv) ·
 [Nachweis](coordination-trio.json)
+
+## Der Gleichstand bei Minderbedarf bleibt in beiden Startlagen
+
+Bei 15 % zu niedrigem Startprofil liegen die Änderungen des
+Wechselfilters beim Anstieg unter **jeder** der 81 Regeln um zwei
+unter der Zahl von Trio. Bei 15 % zu hohem Startprofil ist es
+jeweils eine weniger. In beiden Startlagen lassen sich bei
+anhaltendem Minderbedarf alle vier Paare vollständig verfolgen.
+Der Unterschied bleibt unter allen 81 Regeln exakt null. Damit
+ist eine Ersparnis in beiden dauerhaften Richtungen für dieses
+Verfahren in beiden Startlagen ausgeschlossen.
+
+Beim eintägigen Anstieg hängt sogar die Richtung vom Start ab.
+Bei zu niedrigem Ausgangsprofil ist es eine Änderung weniger,
+bei zu hohem Profil eine mehr. Nach dem kurzen Rückgang ist
+es in der ersten Lage eine Änderung mehr, in der zweiten eine
+bis zwei mehr. Es bleiben dieselben vier Profile.
+
+[Einzelfälle](offset-trio-cases.csv) ·
+[Szenarien](offset-trio-groups.csv) ·
+[Beide Richtungen](offset-trio-joint.csv) ·
+[Nachweis](offset-trio.json)

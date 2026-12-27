@@ -5526,3 +5526,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:33 · 492 · TA‑11 · Schnellerer Faktor und eine lange Glukosespur
 
 - 80 Originalverläufe nach acht Reizgruppen ausgelesen und zusammen mit den gesicherten Verfahren erneut geprüft. Bei dauerhaften Änderungen sind jeweils 0/8 mit anhaltender Sensornähe bis Stunde 24 zu beobachten. Beim kurzen Rückgang im Mittel 26,60 gegenüber 58,85 Stunden ab Pulsende, zugleich 4,93 gegenüber 4,08 mg/dl mittlerer absoluter Abstand.
+
+## 2026-12-27 17:34 · 493 · TA‑23 · Der Gleichstand bei Minderbedarf bleibt in beiden Startlagen
+
+- 40 Fallpaare und 3.240 Regelanwendungen erneut geprüft. Bei dauerhaften Änderungen sind alle Fälle durch die beobachteten Verläufe bestimmt. Beide Startlagen behalten den Gleichstand bei Rückgang über das gesamte Gitter. Für die kurze Erhöhung kehrt sich das Vorzeichen zwischen den Startlagen um.

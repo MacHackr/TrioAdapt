@@ -1,0 +1,17 @@
+{
+  "arm": "regime",
+  "default": "12_3_73_2",
+  "inputs": {
+    "TA11/offset-trio.csv": "ad1ecc406fcb089ae7a4d351ce90b7896679f598a2d110fce2ce7243de5ec93a",
+    "TA11/predictors.csv": "0b75a9048bb851e9569a2f834c8c32c65c6668eb56870429cf28c2df9b5efee2"
+  },
+  "outputs": {
+    "offset-trio-cases.csv": "95ec1d054d40a9965eb7f377cf554408ceaa42a76ff75052a16e4b9d4e390371",
+    "offset-trio-groups.csv": "3e7e96c6ab90248f0c2193674256c02dd6f81b96aaa0ecfddf9568b549a531eb",
+    "offset-trio-joint.csv": "62b238646e890f418adbedfb8db43b371b47849811749b883d263b984255f2ae"
+  },
+  "pairs": 40,
+  "plan": "offset",
+  "reference": "trio",
+  "rules": 81
+}
