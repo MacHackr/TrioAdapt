@@ -52,3 +52,48 @@ Glukosewerte ändern, obwohl die Zahl der Änderungen feststeht.
 [Nachweis](check-calendars.json) ·
 [Streng und großzügig](check-settings-internal-groups.csv) ·
 [Nachweis](check-settings-internal.json)
+
+## Erster Entwurf gegen Trio bei 003 bis 010
+
+**In beiden dauerhaften Richtungen bleiben unter allen 81
+Tagesregeln weniger Änderungen.** Beim eintägigen Anstieg sind
+es unter allen 81 Regeln mehr. Die ursprüngliche Auswertung mit
+drei eingesparten Änderungen pro dauerhafter Richtung hängt damit
+in diesem kleinen Bereich der Tagesregel nicht an einer einzigen
+Grenzentscheidung. Die genaue Anzahl kann sich sehr wohl ändern.
+
+| Bedarf | Tägliche Ausgangsregel, Entwurf / Trio | Kleinste untere bis größte obere Differenz | Mindestens vollständig belegte Paare |
+|---|---:|---:|---:|
+| Anstieg | 5 / 8 | −4 bis −1 | 29 / 32 |
+| Rückgang | 6 / 9 | −5 bis −1 | 30 / 32 |
+| Eintägiger Anstieg | 7 / 4 | +1 bis +3 | 30 / 32 |
+| Eintägiger Rückgang | 2 / 4 | −6 bis −2 | 30 / 32 |
+| Konstant | 0 / 3 | −3 | 32 / 32 |
+
+Die Spanne je Zeile umschließt die 81 einzelnen Bereiche. Ihre
+beiden Extremwerte müssen nicht zur selben Regel gehören. Die
+gemeinsame Wertung prüft jedes Mal dieselbe Regel in beiden
+Richtungen. Angegeben sind Summen über 32 Sechstageversuche
+mit acht unterschiedlichen virtuellen Profilen.
+
+| Nur diese Grenze geändert | Anstieg | Rückgang |
+|---|---:|---:|
+| Unter 70 ab 11 Werten | −3 | −5 bis −1 |
+| Unter 70 ab 13 Werten | −3 bis −2 | −5 |
+| Unter 54 ab 2 Werten | −3 | −3 |
+| Unter 54 ab 4 Werten | −3 | −3 |
+| Über 180 ab 72 Werten | −4 bis −2 | −3 |
+| Über 180 ab 74 Werten | −3 | −3 |
+| Aufwärts nur bei höchstens 1 Wert unter 70 | −3 | −3 |
+| Aufwärts bei bis zu 3 Werten unter 70 | −3 | −3 |
+
+Alle Zahlen der zweiten Tabelle sind Differenzen der Anzahl
+ausgeführter Änderungen. Keine der Tabellen macht eine Aussage
+über eine andere Prüfhäufigkeit. Der bekannte Verlust an Zielzeit
+bei dauerhaftem Rückgang unter der unveränderten Regel bleibt
+bestehen. Das gemeinsame Ziel der Hauptauswertung ist verfehlt.
+
+[Einzelfälle](primary-trio-cases.csv) ·
+[Szenarien](primary-trio-groups.csv) ·
+[Beide Richtungen](primary-trio-joint.csv) ·
+[Nachweis](primary-trio.json)

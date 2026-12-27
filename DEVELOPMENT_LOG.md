@@ -5196,3 +5196,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Kalenderprüfung kennt im ersten Schritt lediglich zwei Ausgangsverläufe je virtuellem Fall. Der anschließende Abgleich mit den vollständig ausgeführten Alternativen bestätigt alle 66.560 Fälle, davon 59.701 mit vollständiger Folge und 63.768 mit exakter Zahl der Änderungen. Insgesamt 322.530 Entscheidungen und 382.231 Tagesbilanzen bis zum jeweiligen Ende der Belege verglichen.
 - Bei den 128 Wechseln zwischen strenger und großzügiger Tagesregel der internen Verfahren stimmt jede Schranke, 88 Folgen sind vollständig und 93 Änderungszahlen exakt. Beide Kontrollen anhand der archivierten Messungen erneut verifiziert. Die gesonderte Kontrolle für die Trio-Referenz der Einstellungsreihe folgt nach deren Abschluss.
 - Paarweises Auswertungsprogramm mit gemeinsamer Tagesregel für beide Seiten. Drei Zielzustände, getrennte Startabweichungen, nur vollständige Eingabereihen und keine Fortsetzung nach einem unbelegten Eingriff. 17 Tests bestanden. Noch keine neuen Grenzvarianten an den Hauptdaten berechnet.
+
+## 2026-12-27 14:44 · 428 · TA‑23 · Erster Entwurf gegen Trio bei 003 bis 010
+
+- 12.960 Varianten aus 160 gepaarten Szenarien und 81 vorab festgelegten Tagesregeln erneut exakt berechnet. In beiden dauerhaften Richtungen garantieren alle 81 einschließlich der acht einzelnen Verschiebungen weniger Eingriffe. Die äußeren Differenzgrenzen über die Regeln betragen −4 bis −1 und −5 bis −1.
+- Beim eintägigen Anstieg +1 bis +3, beim eintägigen Rückgang −6 bis −2. Bei konstantem Bedarf immer −3. Kein Schluss auf geänderte Glukoseverläufe oder reale Prüfhäufigkeit.
