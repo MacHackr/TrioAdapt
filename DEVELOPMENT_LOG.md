@@ -3706,3 +3706,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Ein zusätzlicher neuer Einzellauf aus f5d3dd7e0 für den ersten
   Pilotfall läuft separat. Noch kein Ergebnis dieser Neuberechnung.
   Die direkte Prüfung ersetzt keine Chargenfreigabe.
+
+## 2026-12-27 08:08 · 267 · TA-04 · Sechs von acht vollständigen Referenzprofilen
+
+- Die unveränderte Trio-Einzelrechnung für 206/9101 ergänzt
+  zehn vollständige Acht-Tage-Verläufe. 60/80 Fälle aus den
+  Rohdaten nachbewertet, gegen Reize und früheren Tabellenanfang
+  geprüft. SHA-256 der Zwischenfassung
+  36fe13163ba381ad3e23164282868538d779d6fb822b1f51e9277ddb44c0d1b3.
+- Das sechste iPhone-Paket wurde erzeugt. Alle sechs Pakete stimmen
+  mit den gemessenen Tabellen überein. 207 und 208 bleiben offen.
+  Keine Auswertung gegen die Teilgruppe.
