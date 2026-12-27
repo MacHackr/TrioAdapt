@@ -6135,3 +6135,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Rechenprobe baut aus dem unveränderten Stand `350f580a2` eine lokale Kopie des Reglers mit genau einer Speicherung und einer bedingten Rücknahme des Schätzerzustands. Den Quelltext von Controller und CSV-Ausgabe per SHA‑256 gebunden. An der App, am Paket und an den ursprünglichen Entscheidungen ändert sich nichts.
 - Für den ersten Fall aus jeder Familie reproduziert die Kontrollrechnung den vollständigen ursprünglichen Verlauf bytegenau. Alle Schritte bis vor der Gegenprobe, die Messung am Abzweig und die äußeren Einflüsse bleiben identisch. Faktor und Unsicherheit stammen am Abzweig aus dem gesicherten Zustand. Sieben Tests erfolgreich, einschließlich veränderter Vorgeschichte, verändertem Messwert und falscher Unsicherheit. Die restliche Prüfung läuft.
+
+## 2026-12-27 23:14 · 610 · TA‑28 · Messung zum Störungsende und über die fünf verbleibenden Tage
+
+- Die Gesamtprüfung umfasst nun den Vergleich zum unveränderten Lernen, zu Trio und zur gleichzeitigen Wiederherstellung bei konstantem Bedarf. Gemeinsame Zeitachse und vollständige Gruppe für jedes Fenster. Die Bewertung trennt nicht verschlechterte Sensorzeiten, Modellzeiten und Rettungen von der reinen Faktorannäherung.
+- Die 144 Kontrollrechnungen sind vollständig bytegleich zu ihren ursprünglich archivierten Lernläufen. Alle Gegenproben haben die identische Vorgeschichte. 24 Tests zum Wiederaufbau, zur Auswertung und zur Einbindung in die Gesamtprüfung erfolgreich. Die gespeicherten Tabellen werden zusätzlich ohne lokale Rechendateien geprüft.

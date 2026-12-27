@@ -101,6 +101,7 @@ def paired_reports():
     check("assignment_report", "all")
     check("assignment_bounds", "all")
     check("signal_report", "all")
+    check("return_report", "all")
 
 
 def learning_reports():

@@ -71,3 +71,46 @@ Entscheidungslogik. Er ist kein isoliertes Maß für die physiologische
 Verzögerung. Auch der gespeicherte Zustand kann die frühere Lage
 unzutreffend beschreiben. **Kein Echtzeitverfahren und kein Beleg für
 eine sinnvolle Anwendung am Menschen.**
+
+## Nachrechnen
+
+Zum erneuten Auswerten der gespeicherten Projektionen und des
+Originalarchivs reichen die [Abhängigkeiten der Nachprüfung](README.md).
+Der folgende Befehl erzeugt keine neuen Ergebnisse.
+
+```sh
+python3 -B Research/Study/return_report.py all
+```
+
+Für die erneute Swift-Simulation den **erhaltenen Git-Verlauf** und die
+[gleiche Werkzeugkette wie für die App-Rechenprobe](../PHONE_REPLAY.md)
+verwenden. Der erste Befehl im folgenden Block ist nur einmal zum Bau des
+gemeinsamen Moduls nötig. Bei bereits gebautem Modul stattdessen
+`python3 Research/Support/build_phone_module.py --check` ausführen.
+
+```sh
+python3 Research/Support/build_phone_module.py
+python3 -B Research/Study/return_replay.py all --probe
+python3 -B Research/Study/return_replay.py all
+python3 -B Research/Study/return_report.py all --raw
+```
+
+Die Probe prüft je einen Fall aus beiden Familien. Der anschließende Lauf
+wiederholt auch diese Fälle. Das Programm nutzt die gehashte Vorlage
+[ReturnProbe.swift.in](ReturnProbe.swift.in), den archivierten
+[Reglertext und Export](return_replay.py) und das optimierte Modul ohne
+SwiftPM-Schalter. Nur in einer temporären Kopie wird der Typ umbenannt,
+ein Schrittzähler ergänzt und der oben beschriebene Eingriff nach dem
+Lernschritt vor Berechnung des Handlungsplans eingesetzt. Bei der
+Kontrolle ist ausschließlich das Zurückkopieren deaktiviert. Der neue
+Typ ist nicht Teil der ausgelieferten iPhone-Quellen.
+
+Der vollständige Vergleich jeder Kontroll-CSV mit ihrer ursprünglichen
+Prüfsumme umfasst 2.304 Zeilen. Die beiden Kontroll- und Eingriffspfade
+müssen bis Schritt 863 bytegleich sein. Zusätzlich prüft das Programm die
+präzisen Zustandswerte zu Beginn des nächsten Intervalls, die Gleichheit
+der äußeren Ereignisse bis zum Ende und die Übernahme von Faktor und
+Unsicherheit. Die Dateien in `Research/.build/return-state` sind
+reproduzierbare lokale Zwischenprodukte. Nur die erstmalige Erzeugung
+der Ergebnisdateien verwendet zusätzlich `--write` am letzten Befehl.
+Bereits bestehende abweichende Ergebnisse werden abgelehnt.
