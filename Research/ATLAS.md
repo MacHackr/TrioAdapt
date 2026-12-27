@@ -79,6 +79,7 @@ wiederverwendete Verläufe werden nicht zusammengezählt.
 | TA‑20 | [Gemeinsamer erster Prüftermin](Study/FIRST_REVIEW.md) | [Folgen der anfangs unbekannten Dauer](Results/TA20/README.md) |
 | TA‑21 | [Gewichte für fünf Modelle lernen](Study/POOLING.md) | [Stundenprognose und Glukoseverlauf](Results/TA21/README.md) |
 | TA‑22 | [Zwei Horizonte und getrennte Prognosegrenzen](Study/BANDS.md) | [Fehler, Entscheidungen und Glukosezeiten](Results/TA22/README.md) |
+| TA‑23 | [Kleine Verschiebungen der Tagesregel](Study/REVIEW_SENSITIVITY.md) | [Grenzen der eingesparten Änderungen](Results/TA23/README.md) |
 
 ## Wie schnell ist die Anpassung?
 
@@ -128,6 +129,7 @@ haben. Deshalb werden verschiedene Fragen getrennt geprüft.
 | Wann erzwingt die anfangs unbekannte Dauer einen Kompromiss? | TA‑20, mit TA‑12 und TA‑13 |
 | Hilft die laufende Umgewichtung des Schätzers? | TA‑21, Steuerung aus TA‑01 |
 | Was lernt ein Regler aus dem späteren Fehler seiner vorhergesagten Grenzen? | TA‑22, gesonderte Prüfung von Vorhersage und Zusatzsuche |
+| Ändert schon ein Messpunkt mehr oder weniger an der Tagesgrenze die Aussage? | TA‑23, alle 81 gemeinsamen Regeln und derselbe Glukoseverlauf nur bis zur abweichenden Änderung |
 
 Keine dieser Größen beobachtet Menschen, Bildschirmzeit oder die
 subjektive Belastung. Auch eine unveränderte TIR schließt zusätzliche

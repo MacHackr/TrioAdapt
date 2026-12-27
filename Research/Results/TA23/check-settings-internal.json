@@ -1,0 +1,8 @@
+{
+  "contrasts": 128,
+  "outputs": {
+    "check-settings-internal-groups.csv": "62f6bd7c0cf6ab01a3b1077a87f15ddbdccae873e9728c6c4d5518f89b420862"
+  },
+  "source": "settings-adapt-ablation.csv",
+  "source_sha256": "b8a0e0e84c27a76490f1a2a8811441441e546b46af32ff97818b4990840f1dfa"
+}

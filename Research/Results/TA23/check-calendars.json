@@ -1,0 +1,13 @@
+{
+  "manifests": {
+    "coordination": "c5979839531335f2b7471512b4d67313cba74e0dd0ecb19f2179bf4198ead125",
+    "offset": "f6b2fe231fe6754b2ec8bee66bbe978e8cdeef4e73d200d5816e91bf655b2e89",
+    "primary": "3035e775dbab11706f9ffc408ef0aea397bb2cf3c780c59f7344872a3358fc7c",
+    "transfer": "60b581cf4f302d81e60f3f89b6b399ec435dd309c6d99058fd71795829600b82",
+    "validation": "0853c98abebbb98db05fc678d51520d64c0c92921bb6aa227ee149a4e9dca024"
+  },
+  "outputs": {
+    "check-calendars-groups.csv": "970df174756a37abf2d3f58ede6e41d21303f3144bb3eeca0fb0777506156f07"
+  },
+  "schedules": 66560
+}

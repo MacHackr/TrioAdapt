@@ -1,0 +1,5 @@
+group,target,n,complete,count_exact,identified_days,identified_decisions,lower,realized,upper
+adapt,strict,32,26,27,166,140,6,10,15
+adapt,lenient,32,26,26,166,140,0,0,11
+ablation,strict,32,18,21,136,118,14,19,32
+ablation,lenient,32,18,19,136,118,0,6,24
