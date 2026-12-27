@@ -3427,3 +3427,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Research/BENCH.md dokumentiert Bedienung, Beispiele und Grenzen.
   Die Terminplanung aus TA‑14 wird als nächstes getrennt in den
   virtuellen Modellvergleich eingebunden.
+
+## 2026-12-27 07:10 · 246 · TA‑03 Referenz für das erste vollständige Profil
+
+- Zum zweiten Stoffwechselmodell liegen 20 von 160 Trio-Verläufen vor.
+  Beide Gruppen des Profils 101 neu ausgewertet, die 40 früheren
+  Vergleichsverläufe erneut bytegenau bestätigt. Stand der Teiltabelle
+  7089c3827e57d3ed02e12c8fb13d95e33aaae59a18ff7b9972cb1fbe6f230a42.
+- Zwei iPhone-Archive mit je zehn Darstellungen aus den Rohdaten erzeugt
+  und gegen die Tabelle geprüft. Keine Auswertung der Teilgruppe.
+  Weiter mit sieben Profilen und der abschließenden Gegenprobe.
+- Die Typprüfung ohne Paketflag für den vorigen Selbsttest erfasste
+  161 gemeinsame Dateien und 48 portable Testdateien. Ohne Apple-SDK.
