@@ -5547,3 +5547,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:36 · 497 · TA‑11 · Das gemeinsame Mittel erfüllt Bedingungen, die in jeder Startlage scheitern
 
 - 120 Paarungen, 54 Gruppen und 216 Profilzeilen bestätigt. Mit Gedächtnis erfüllt der Mittelwert über 40 Fälle die Vorgaben, aber keine der beiden Startlagen oder der fünf Szenariogruppen. 21 Einzelfälle mit mindestens einer schlechteren Verlaufsgröße.
+
+## 2026-12-27 17:36 · 498 · Strengere und großzügigere Tagesregel mit der Originalreferenz
+
+- Alle 16 Gruppen der zwei alternativen Tagesregeln abgeschlossen und neu bewertet. 64 Fälle, 147.456 Takte, 77.110 Aufrufe, vier direkte Vorkontrollen und eine unabhängige Gegenprobe für 010. SHA-256 `60bd702aeb97133a1cd9afd46d6bf735d906f25a179b102bd420490848b02fd5`. Gepaarte Vergleiche und die zusätzliche Grenzprüfung folgen.

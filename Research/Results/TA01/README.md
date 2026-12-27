@@ -99,3 +99,19 @@ externen Reizen. Ohne Profileingriffe wurde der halbe dauerhafte Sprung bei
 Bedarf wurden in 3/32 Fällen Fehlreaktionen beobachtet. Die TIR lag in der
 stabilen Kontrolle im Mittel bei 95,83 % mit und 96,51 % ohne Nachlernen.
 Diese Zahlen betreffen allein die beiden prädiktiven Arme.
+
+## Strengere und großzügigere Tagesregel mit der Originalreferenz
+
+Die [64 vollständigen Verläufe](settings-trio.csv) bilden je
+acht Profile, zwei Reizfolgen, zwei dauerhafte Bedarfsänderungen
+und zwei Prüfregeln ab. Die Prüfregel gehört zur nachgebildeten
+Profilprüfung außerhalb des Reglers. Der Algorithmus von Trio
+v1.1.0 bleibt in beiden Varianten unverändert.
+
+Vorab stimmen die [vier Kontrollläufe](settings-controls.json)
+über 1.363.162 Byte mit der direkten Rechnung überein. Nach
+der Zusammenfassung gleicher Vorgeschichten umfasst der
+[Rechenbeleg](settings-trio-history.json) 77.110 Aufrufe für
+147.456 Fünf-Minuten-Schritte. Die zusätzliche direkte
+Gegenprobe für Profil 010, Startwert 6102, Abfall und
+großzügigere Regel stimmt über 337.413 Byte überein.
