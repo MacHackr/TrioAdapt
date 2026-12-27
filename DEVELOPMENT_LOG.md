@@ -1239,3 +1239,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Option ist eine ergänzende Referenz. Die Teilmenge erlaubt noch
   keine Aussage über den Effekt relativ zu Trio. Die Hauptreferenz und
   die unabhängigen Kontrollen der sigmoidalen Option laufen weiter.
+
+## 2026-12-27 00:24 · 92 · TA‑07 · vollständige Grundlage für die zwei Vorhersagemodelle
+
+- Alle 2.016 Ausgangsverläufe mit Binärdatei `53c4e03189f9`
+  abgeschlossen, 46.142 Meldungen mit jeweils vier Fortsetzungen und
+  11.074.080 beobachteten Simulationstakten. Bei 1.378 weiteren Meldungen
+  war das Nachfenster unvollständig. Sie bleiben im Quellenverzeichnis
+  als ausgeschlossen gezählt.
+- Integritätsprüfung in `fork_runner.py` erfolgreich. Quellen, ungerundete
+  ganzzahlige Merkmale und Zählwerte für die Ziele sind unter
+  `Research/Results/TA07/Training` gesichert. Eine zweite Auswertung
+  sämtlicher lokaler Zwischendaten mit `--cache-only` läuft.
+- Die Daten stammen nur aus der Entwicklung. Vier künftige
+  Handlungsfolgen pro Meldung sind voneinander abhängig. Als Nächstes
+  Fit gemäß dem festgeschriebenen Plan und Prüfung des Exports.

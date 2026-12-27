@@ -1,0 +1,20 @@
+{
+  "continuations": 184568,
+  "decisions": 46142,
+  "excluded": 1378,
+  "followup_ticks": 11074080,
+  "inputs": {
+    "FORKS.md": "cfcbdc730fb30744cb35dbbb4e0dab65a6fc4188e1963907f513b3e91c4d2842",
+    "MEAL_MEMORY.md": "1bc539da0e541cdb439be8cea8efb47b035258d7ca043a0ff02ed9211bd70f3a",
+    "fork_runner.py": "cb80e1014504d85c177b7d480864f19eb48172e08283ae0967738a7094a26f3c",
+    "meal_forks.py": "3caf043907fa5940a3a1e136e3321f30bcad7ee20085af4747ab6b5b74a4ab2c",
+    "meal_memory.py": "8a834070532c684039133430a47af87e8fab26aa0a089c579a94d76833f68883",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "sensor_runner.py": "4508ca3b7066a0db5c7f6d5ecd851f0f7e7ff0fdc3d8a66535abbbcbde867f6b",
+    "trio-study": "53c4e03189f9de1f4fa0c99cf12e40c811dfe1faa2767ec8783f7e980371c53c"
+  },
+  "sources": 2016,
+  "sources_sha256": "098e1e372a80832690a57695afcb046778aee56ca6a1e58b014b4c4d895eec0f",
+  "tz": "Europe/Berlin",
+  "uncompressed_sha256": "bb3555b2653d83c4d0f51d9a518c1226922f938124d3da9957694d0f0befb154"
+}
