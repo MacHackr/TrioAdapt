@@ -145,3 +145,43 @@ erneut ermittelt. Beide Nenner der CGM-Zeiten (1.728 und 1.440)
 werden auf das kleinste gemeinsame Vielfache 8.640 abgebildet.
 Die Zähler für alle acht Optionen, die exakten fünf Zielgrößen,
 Stützung und ausgewählte Schwelle müssen übereinstimmen.
+
+## Reservierte Messung und Schlussauswertung
+
+Erst mit einem neuen Release **nach** Sicherung des ausgewählten
+Quelltexts und seiner Gegenprüfung. Die neue Datei gehört unter
+`Research/.build/deferral-selected/trio-study`.
+
+```bash
+python3 Research/Study/deferral_runner.py test --write
+python3 Research/Study/deferral_archive.py test
+python3 Research/Study/deferral_analysis.py test --write
+python3 Research/Study/deferral_analysis.py test
+for group in primary transfer validation coordination offset; do
+  python3 Research/Study/deferral_runner.py "$group" --write
+  python3 Research/Study/deferral_archive.py "$group"
+  python3 Research/Study/deferral_analysis.py "$group" --write
+  python3 Research/Study/deferral_analysis.py "$group"
+done
+```
+
+Der zweite Satz Anforderungen betrifft die **jeweils vollständige**
+Originalserie. Hier beispielhaft für die Hauptgruppe.
+
+```bash
+python3 Research/Study/deferral_analysis.py primary --trio --write
+python3 Research/Study/deferral_analysis.py primary --trio
+```
+
+Die Auswertung der Wiederholungen setzt die archivierten
+Terminpläne von TA‑12 voraus. Alle 25 Zähler pro Terminplan, die
+tatsächlichen Änderungen und die Prüfsumme des täglichen Ablaufs
+müssen bei der erneuten Berechnung übereinstimmen. In
+`Analysis` enthalten die Dateien mit `-pairs` Einzelunterschiede,
+`-summary` die Gruppen und `-profiles` die nach Profil getrennten
+Hauptvergleiche. Der jeweilige neue Ablauf steht in `after`.
+`next_delta` ist **nur** für wirklich aufgeschobene Gelegenheiten
+definiert, ausgehend von der sonst gleichen Prüfmethode. Die
+Gesamtwirkung gegenüber Trio besitzt kein derartiges Gegenpaar
+und wird separat ausgewiesen. Nicht berechenbare Felder bleiben
+leer. Alle Gruppenregeln werden vor der Dezimalrundung geprüft.

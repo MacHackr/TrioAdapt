@@ -3358,3 +3358,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Störungen eine isolierte Sicht des neuen Archivs verwenden.
   Der Test für Ordnertrennung, veränderte Nachweise und
   fehlende Stichproben bestand. Keine neuen Ergebniswerte.
+
+## 2026-12-27 06:53 · 241 · TA-14 Paarweise Auswertung und gesonderter Systemvergleich
+
+- Vier interne Vergleiche und ein eigener Weg für den späteren
+  Vergleich mit jeweils vollständigem Trio. Einzelwirkungen,
+  Ausführungen, ausgefallene und zusätzliche Folgetermine,
+  Profilspannweiten, Glukosezeiten und Rettungen getrennt.
+- Vier Auswertungstests bestanden, darunter eine sehr kleine
+  Verschlechterung vor Rundung, spätere Gegenänderungen und
+  eine abweichende Reizfolge. Nur Programmproben und künstliche
+  Tabellenformen, keine Nutzung reservierter Testergebnisse.
+- Auch die Typprüfung ohne Paketbedingung bestand mit 160
+  geteilten und 46 Testdateien. Kein Nachweis eines Xcode-Baus.
