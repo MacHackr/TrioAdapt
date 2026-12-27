@@ -5056,3 +5056,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Kombination auf 201–208 erfüllt beim dauerhaften Abfall für ein Profil die Einsparung und alle sechs Sensorbedingungen. Kein Erfolg für beide Richtungen. Unter zusätzlichen Bedingungen an Modellplasma und Rettungen bleibt kein Erfolg im Abfall.
 - Profil 202/9101 bei täglicher Prüfung hat 25 Minuten weniger unter 70 am Sensor und 130 Minuten mehr im Modellplasma. Vier auf sieben Sensorabschnitte ab 15 Minuten, fünf auf sieben Rettungen. Beide Rohdateien getrennt nachgerechnet. 165 bzw. 115 Minuten gleichzeitig unter 70 an beiden Messorten.
 - 240 Einzelfälle in sechs TA‑15-Vergleichen und 80 deskriptive Paare samt Quellen und Summen erneut geprüft. Alle negativen Verläufe bleiben erhalten.
+
+## 2026-12-27 13:32 · 402 · TA‑01 · 24 vollständige Originalfälle der Modellvarianten
+
+- Die zwölf Fälle von 004 ergänzen die feste Vergleichsbasis der Varianten von Ausgangsprofil und Rettungsannahme. 24/96 geprüft. Zwischenstand `79239b123c6857dc6ce71dae6d7a09401684a4fc36577b74c76a2817767f077f`.
+- Die Zeitüberschreitung der ursprünglichen Ausführung bei 004/7101 stabil, `quest`, wurde mit demselben Programm und identischen Argumenten neu gerechnet. Nach der ersten Serie wird der komplette Satz nochmals durch das ursprüngliche Kampagnenprogramm geprüft. Kein Ausschluss.
