@@ -20,6 +20,7 @@ niedrigen Bereichen zu erhöhen.
 | Den Versuch in der bestehenden App nachvollziehen | [Prüfstand, iPhone-Build und Grenzen](Research/BENCH.md) |
 | Das Verfahren lesen | [Regler](Trio/Sources/APS/TrioAdapt/Control) · [Vergleichsarm](Trio/Sources/APS/TrioAdapt/Reference.swift) · [Ablauf](Trio/Sources/APS/TrioAdapt/Trial.swift) |
 | Die Forschungsfrage und Entscheidungsregel prüfen | [Hauptprotokoll](Research/PROTOCOL.md) · [dynamische Trio-Optionen](Research/Study/DYNAMIC.md) |
+| Die Methoden einordnen | [Forschungsstand und Grenzen der Vergleichbarkeit](Research/RELATED_WORK.md) |
 | Die Modellannahmen bewerten | [Virtueller Stoffwechsel](Research/Model/README.md) · [Referenzprüfung](Research/README.md) |
 | Den Reglervergleich reproduzieren | [Studienwerkzeuge](Research/Study/README.md) · [Auswahl des Reglers](Research/Results/Search/README.md) |
 | Die Evidenz prüfen | [Gepaarte Auswertung](Research/Results/Analysis/README.md) · [Einzelfälle](Research/Results/TA01/README.md) · [Pilot](Research/Results/Pilot/README.md) |

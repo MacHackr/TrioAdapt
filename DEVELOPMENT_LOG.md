@@ -1927,3 +1927,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   vier bzw. sechs kurzfristige Termine. Der mögliche Zusatznutzen
   des Vorlaufs hängt damit vom Wert kurzfristiger Zeit ab und
   ist keine gemessene Verringerung menschlichen Aufwands.
+
+## 2026-12-27 02:19 · 140 · Forschungsstand und Grenzen der Vergleichbarkeit
+
+- Methodische Einordnung mit 15 medizinisch-technischen Arbeiten
+  und zwei allgemeinen Methodenquellen ergänzt. Gezielte
+  Recherche über Europe PMC. Arbeiten von Shi und Battelino
+  im Volltext geprüft, andere medizinische Arbeiten anhand der
+  bibliografischen Angaben und Abstracts eingeordnet.
+- Alle 30 Verweise auf lokale Dateien bzw. Nachweise geprüft.
+  Unterscheidung zwischen wiederkehrenden Mustern und Wechseln,
+  Glukoseendpunkten und beobachtbarer Entlastung präzisiert.
+  Keine Änderung der früheren Auswahl oder Auswertung. Nächste
+  Frage ist die Behandlung konkurrierender zeitlicher Erklärungen.
