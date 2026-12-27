@@ -2806,3 +2806,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die eigentlichen 28 Gegenproben setzen die fünf vollständigen
   Terminmatrizen voraus. Der Vergleich der Rohdaten und die
   eingeschränkte Prüfung aus dem Repository sind getrennt beschrieben.
+
+## 2026-12-27 05:15 · 202 · TA‑07 · Referenzprofil 303 und gemeinsame Typprüfung
+
+- 30 von 80 vollständigen Trio-Verläufen auf den Modellen
+  301–303. Letzte Gruppe mit 12.935 eindeutigen Regleraufrufen
+  für zehn unabhängige Welten geprüft. Die Teiltabelle bleibt
+  von der vergleichenden Auswertung ausgeschlossen.
+- Drittes iPhone-Paket direkt gegen die Verläufe überprüft,
+  alle drei gegen die archivierten Tabellen. Die Typprüfung
+  zu cd70074e1 ist abgeschlossen. 153 gemeinsame Swift-Dateien
+  und 44 portable Testdateien ohne Paketbedingung bestanden.
+  Linux mit Protokollierungsersatz, kein Apple-SDK.
