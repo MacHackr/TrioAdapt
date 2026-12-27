@@ -1,0 +1,56 @@
+# TA‑13 reproduzieren
+
+Die [Fragestellung und Maße](PAIRED_TIME.md) sind getrennt von
+der technischen Ausführung festgelegt. Die Programme arbeiten
+ausschließlich mit synthetischen Daten und verwenden keine
+Verbindung zur App oder zu Geräten.
+
+## Messungen aus vollständigen Rohdaten
+
+Alle Befehle im Repository-Stamm. Die folgenden Beispiele
+setzen frühere **abgeschlossene** Messreihen und die
+zugehörigen lokalen Rohdaten voraus. Für einen einzelnen
+Versuch nur dessen Gruppennamen einsetzen. Eine vollständige
+Stufe ist auch vor Vorliegen der anderen Stufe überprüfbar.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 Research/Study/paired_runner.py primary transfer validation coordination offset
+python3 Research/Study/paired_runner.py primary transfer validation coordination offset --stage trio
+python3 Research/Study/paired_runner.py primary --stage dynamic
+```
+
+Ohne `--write` müssen die neuen Dateien vollständig mit den
+gesicherten Dateien in `Research/Results/TA13/Measurements`
+übereinstimmen. Zum erstmaligen Aufbau in einem neuen Messordner
+`--write --output PFAD` anfügen. `--cache` erlaubt einen anderen
+Rohdatenbestand mit derselben Verzeichnisstruktur wie
+`Research/.build`. Es werden keine neuen Reglerläufe erzeugt.
+
+Die Stufe `controllers` bezieht die ursprünglichen TA‑01-Arme
+aus den Ordnern `confirm`, `transfer` und `validation`. Die
+anderen Arme stammen aus den vierteiligen Exporten von TA‑10c.
+Für TA‑11 werden sechs der acht Verfahren aus dem gesonderten
+achtteiligen Export von `offset/predictors` verwendet. Bei
+`trio` und `dynamic` dienen nur die bestätigten Originalverläufe
+als Quelle. Die Prüfsumme jedes einzelnen CSV-Inhalts muss mit
+der jeweiligen früheren Studie übereinstimmen. Weder die
+Dateinamen noch die Zugehörigkeit zu einem Archiv genügen.
+
+## Dateien je Gruppe und Stufe
+
+Die Basis ist die Kombination aus Verfahren, virtuellem Modell
+und Startwert mit zehn Verläufen. Die Zeitwerte in den folgenden
+Dateien sind Fünf-Minuten-Schritte. Leere Zeitangaben stehen für
+nicht beobachtete Ereignisse. Eine Dauer von null hat eine andere
+Bedeutung und darf nicht anstelle eines leeren Werts eingesetzt werden.
+
+| Datei | Zeilen pro Kombination | Bedeutung |
+|---|---:|---|
+| `*-sources.csv` | 10 | einzelne Kurven- und Reizprüfsummen, zusätzlich Signatur der identischen äußeren Reize ohne Bedarfssprung und der Einlaufphase |
+| `*-forks.csv` | 4 | Puls gegen dauerhaften Wechsel, gemeinsame Vorgeschichte, erste ungleiche Beobachtung und Ausgaben ab Pulsende, je Richtung und Prüfregel |
+| `*-reviews.csv` | 2 | tägliche gegen feste Regel beim Puls, erste Prüfung und nächste Änderung nach Versuchstagen sowie Zähler bis zur zweiten Prüfung |
+| `*-factors.csv` | 4 | Faktorzeiten bezogen auf den vorherigen Median und auf die ungestörte Parallelwelt |
+| `*-distances.csv` | 24 | drei Distanzmaßstäbe für CGM und Modellglukose bei zwei Richtungen und zwei Dauern, nach Pulsende relativ zum Rückkehrzeitpunkt |
+| `*-blocks.csv` | 96 | 24 Blöcke von jeweils sechs Stunden für vier Störungen, absolute Zähler beider Welten und Abstände |
+| `*.json` | eine Datei je Stufe | Versionen der Prüfer, Quell- und Tabellenidentität, Zeilenzahlen und Ausgabeprüfsummen |

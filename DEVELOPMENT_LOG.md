@@ -2900,3 +2900,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   aus TA-01 und TA-11 haben den Vergleich der Eingänge,
   Ereignisse und alten Zeitmaße bestanden. Vollständige
   Auswertung und Provenienz folgen getrennt.
+
+## 2026-12-27 05:27 · 208 · TA‑13 · Vollständige Zehnergruppen aus früheren Studien rekonstruieren
+
+- Messverfahren, Datenschema und Archivzuordnung für die fünf
+  Modellgruppen und beide zusätzlichen dynamischen Vergleichsarme.
+  Jeder Verlauf muss an die frühere Einzelprüfung gebunden sein.
+  Eine Kombination aus Profil, Startwert und Regler wird nur mit
+  allen zehn erforderlichen Verläufen ausgewertet.
+- Zwölf Tests bestanden. Fallzahlen, Wiederherstellung einzelner
+  Exportbestandteile, falsche Gruppen, fehlende Fälle und veränderte
+  Verläufe geprüft. Technische Verarbeitung jeweils erst nach dem
+  vollständigen Vorliegen einer Gruppe und Verfahrensstufe.
