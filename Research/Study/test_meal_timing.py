@@ -1,6 +1,12 @@
+from hashlib import sha256
+import gzip
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 from unittest import TestCase
+from unittest.mock import patch
 
-from meal_timing import N, WINDOWS, partition, summarize, verify, window
+from meal_timing import N, WINDOWS, load_trace, partition, summarize, verify, window
 from metrics import START, LENGTH
 
 
@@ -14,6 +20,18 @@ def original():
 
 
 class MealTimingTests(TestCase):
+    def test_transfer_separates_reference_and_both_predictive_archives(self):
+        with TemporaryDirectory() as directory, patch("meal_timing.parse", side_effect=lambda raw: raw):
+            root = Path(directory)
+            for arm, folder in (("adapt", "transfer"), ("combined", "retrospective"), ("trio", "transfer-reference")):
+                traces = root / folder / "traces"
+                traces.mkdir(parents=True)
+                raw = arm.encode("ascii")
+                (traces / "probe.csv.gz").write_bytes(gzip.compress(raw))
+                item = SimpleNamespace(arm=arm, key="probe")
+                self.assertEqual(load_trace(root, "transfer", item, {"sha256": sha256(raw).hexdigest()}), raw)
+                self.assertRaises(ValueError, load_trace, root, "transfer", item, {"sha256": "0"*64})
+
     def test_strictly_prior_and_nonoverlapping(self):
         for lag, i in ((1, 0), (12, 0), (13, 1), (36, 1), (37, 2), (60, 2), (61, 3), (None, 3)):
             self.assertEqual(window(lag), WINDOWS[i])

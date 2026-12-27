@@ -9,13 +9,17 @@ Identische Parameter des Reglers wie in der Hauptauswertung. Pro Feld
 16 Fallpaare aus acht künstlichen Profilen und zwei Startwerten. Alle
 Ergebnisse sind Simulationen. Kein Einsatz an Menschen.
 
-Für die noch getrennt zu prüfende Referenz gilt die
+Für den ursprünglichen Trio-Algorithmus gilt die
 [Ergänzung zur Ausführung](../../Study/TRANSFER_EXECUTION.md).
 Der zweite Softwarestand `8972ad3096917365c084a48184013cb9dd38374e`
 (SHA-256 `251f6161831362591715d17f35293e90204503690ee7cba80990a6022826991a`)
-hat alle 320 adaptiven Verläufe bytegenau reproduziert. Vor jeder
-eigentlichen Referenzmessung müssen zusätzlich die 40 Einzelkontrollen
-übereinstimmen. Die beiden Softwarestände werden getrennt geführt.
+hat alle 320 adaptiven Verläufe bytegenau reproduziert.
+Vor Beginn der Messung stimmten alle [40 Einzelkontrollen](prefix-controls.json)
+mit den vier gemeinsam berechneten Gruppen überein. Das umfasst
+je zehn Verläufe von TA‑01, TA‑04, der sigmoidalen Variante und
+dem ersten TA‑03-Modell. Die beiden Softwarestände werden getrennt
+geführt. Die endgültige Auswertung erfordert darüber hinaus zwei
+weitere direkte Gegenproben nach Beginn der Messung.
 
 ## Beitrag des Lernens
 

@@ -21,6 +21,8 @@ COUNTS = ("ticks", *METRICS, "rescues")
 
 def load_trace(cache, plan, case, expected):
     folder = DIRECTORY[plan]
+    if plan == "transfer" and case.arm == "trio":
+        folder = "transfer-reference"
     if case.arm == "combined" and plan != "validation":
         folder = "retrospective"
     raw = gzip.decompress((cache / folder / "traces" / (case.key + ".csv.gz")).read_bytes())

@@ -2738,3 +2738,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Befehlssperren, Projektidentität und 22 lokalisierte Namen
   geprüft. Kein Apple-SDK oder physischer Prüfstand vorhanden.
   Die vier neuen Startprofile folgen als eigener Schritt.
+
+## 2026-12-27 05:06 · 198 · TA‑03 · Alle vier Kontrollgruppen bestätigt
+
+- Vor Serienbeginn alle 40 vollständigen Verläufe bytegenau
+  verglichen, einschließlich der zehn gesondert berechneten
+  Fälle 101/8101. 37.371 tatsächliche und 54.789 nachweislich
+  identische wiederholte Aufrufe. Zusätzlich 320 gesicherte
+  prädiktive Verläufe und 73 Quelldateien bestätigt.
+- Die 16 getrennten Gruppen der TA-03-Referenz sind gestartet.
+  Nach der ersten vollständig geprüften Gruppe folgen die
+  zwei vorgeschriebenen Einzelproben. Kein vorzeitiger Mittelwert.
+- Für die spätere Mahlzeitenanalyse die drei Rohdatenquellen
+  getrennt zugeordnet und die Prüfsummenpflicht je Pfad getestet.
+  Sieben Projektions- und Auswertungstests bestanden. Die neue
+  Zuordnung der Referenz für die App folgt mit der nächsten
+  Erweiterung der Modellgruppen.
