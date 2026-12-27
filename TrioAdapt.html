@@ -610,15 +610,19 @@ footer .brand svg { width: 32px; height: 31px }
 #assignConclusion { margin: 27px 0 }
 #assignConclusion b { display: block; margin-bottom: 5px; font-weight: 620; color: var(--ink); font-size: 19px }
 .assign-deep { border-block: 1px solid var(--thin); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6%; padding: 34px 0; align-items: center }
-#boundPolicies { margin: 20px 0 }
+.bound-caption { display: block; font-size: 15px; margin: 20px 0 7px; color: var(--ink); font-weight: 610 }
+#boundGoal { display: block; width: 100%; max-width: 24rem; min-height: 46px; border-radius: 9px; background: white; font-size: 16px; border: 1px solid #8eaca1; padding: 8px 11px }
+#boundPolicies { margin: 14px 0 20px }
+#boundPolicies[hidden] { display: none }
+#boundNet { margin-top: 20px }
 #boundNet b { color: var(--ink) }
 #boundUnits { margin-bottom: 15px; font-size: 15px }
-.assign-bound { display: grid; grid-template-columns: 2em 1fr 3em; font-size: 15px; gap: 14px; align-items: center; font-variant-numeric: tabular-nums }
+.assign-bound { display: grid; grid-template-columns: 2em 1fr 4em; font-size: 15px; gap: 14px; align-items: center; font-variant-numeric: tabular-nums }
 .assign-bound b { text-align: right; font-weight: 610 }
 .assign-bound > div { height: 34px; position: relative; background: linear-gradient(90deg, transparent calc(50% - .5px), #859f96 calc(50% - .5px), #859f96 calc(50% + .5px), transparent calc(50% + .5px)) }
 .assign-bound i { position: absolute; top: 10px; height: 14px; background: currentColor }
-.assign-bound .loss { right: 50%; border-radius: 4px 0 0 4px }
-.assign-bound .gain { left: 50%; border-radius: 0 4px 4px 0 }
+.assign-bound .left { right: 50%; border-radius: 4px 0 0 4px }
+.assign-bound .right { left: 50%; border-radius: 0 4px 4px 0 }
 .assign-held { padding-top: 32px }
 #assignHeld table { margin-top: 15px }
 #assignHeld th:not(:first-child), #assignHeld td { text-align: right }
@@ -1185,8 +1189,19 @@ footer .brand svg { width: 32px; height: 31px }
         <div id="assignConclusion"></div>
         <div class="assign-deep">
           <div>
-            <h4>Wie viel Zielzeit lässt sich höchstens gewinnen?</h4>
-            <p>Angenommen, für jedes Profil wäre vorab bekannt, welches der sieben Lernverfahren bei sinkendem Bedarf die meiste Zeit im Ziel erreicht. Wie viel bliebe gegenüber Trio 1.1.0 übrig?</p>
+            <h4>Was ist selbst im besten Fall möglich?</h4>
+            <p>Für jedes Profil wählen wir rückblickend das beste der sieben Lernverfahren für ein einziges Ziel. In dieser Rechnung wechseln alle acht Profile, unabhängig vom Schieberegler oben. Alle Werte zeigen den Unterschied zu Trio 1.1.0.</p>
+            <label for="boundGoal" class="bound-caption">Bedarf und Zielgröße</label>
+            <select id="boundGoal">
+              <option value="up-tir">Anstieg · Zielzeit</option>
+              <option value="up-tbr70">Anstieg · Unter 70 mg/dl</option>
+              <option value="up-tbr54">Anstieg · Unter 54 mg/dl</option>
+              <option value="up-edits">Anstieg · Änderungen</option>
+              <option value="down-tir" selected>Rückgang · Zielzeit</option>
+              <option value="down-tbr70">Rückgang · Unter 70 mg/dl</option>
+              <option value="down-tbr54">Rückgang · Unter 54 mg/dl</option>
+              <option value="down-edits">Rückgang · Änderungen</option>
+            </select>
             <div id="boundPolicies"></div>
             <p id="boundNet" aria-live="polite"></p>
           </div>
@@ -2451,7 +2466,7 @@ window.TrioComparisons = {"coordination":[{"data":{"down-fixed":{"edits":[0,0,0,
 
 </script>
   <script data-source="data/assignments.js">
-window.profileAssignments = {"primary":{"bounds":{"down-fixed":[225,-710,35,25,-5,0,370,-305],"down-standard":[225,-710,35,25,-5,0,690,-305],"up-fixed":[440,470,110,2685,640,80,1280,545],"up-standard":[440,470,110,1875,640,80,2155,545]},"counts":[{"draws":1,"fewer":0,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":1},{"draws":56,"fewer":3,"main":2,"main_all":0,"main_each_profile":2,"main_model":1,"main_return":0,"main_stable":0,"sensor":16},{"draws":1372,"fewer":173,"main":79,"main_all":0,"main_each_profile":24,"main_model":31,"main_return":0,"main_stable":6,"sensor":284},{"draws":19208,"fewer":4179,"main":1279,"main_all":0,"main_each_profile":78,"main_model":408,"main_return":0,"main_stable":191,"sensor":2903},{"draws":168070,"fewer":55125,"main":10749,"main_all":0,"main_each_profile":56,"main_model":2878,"main_return":0,"main_stable":2280,"sensor":16947},{"draws":941192,"fewer":430465,"main":47649,"main_all":0,"main_each_profile":0,"main_model":10877,"main_return":0,"main_stable":12555,"sensor":60266},{"draws":3294172,"fewer":1995231,"main":99778,"main_all":0,"main_each_profile":0,"main_model":17675,"main_return":0,"main_stable":29714,"sensor":117424},{"draws":6588344,"fewer":5092521,"main":64631,"main_all":0,"main_each_profile":0,"main_model":1666,"main_return":0,"main_stable":17094,"sensor":64631},{"draws":5764801,"fewer":5529503,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":0}],"held":{"profile":[10,-3,-4],"profile_or_trio":[12,0,-4],"uniform":[10,-3,-1],"uniform_or_trio":[12,0,0]},"profiles":["003","004","005","006","007","008","009","010"],"starts":4},"transfer":{"bounds":{"down-fixed":[680,10,610,60,410,95,-185,-10],"down-standard":[245,-55,315,-30,305,95,-300,45],"up-fixed":[360,735,15,350,200,-30,-25,780],"up-standard":[360,360,15,65,200,-30,-125,780]},"counts":[{"draws":1,"fewer":0,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":1},{"draws":56,"fewer":0,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":11},{"draws":1372,"fewer":74,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":268},{"draws":19208,"fewer":3800,"main":22,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":2220},{"draws":168070,"fewer":55662,"main":623,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":10528},{"draws":941192,"fewer":408602,"main":6226,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":30791},{"draws":3294172,"fewer":1745125,"main":25126,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":46616},{"draws":6588344,"fewer":3934756,"main":35166,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":35166},{"draws":5764801,"fewer":3698765,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":0}],"held":{"profile":[9,-2,-5],"profile_or_trio":[12,0,-5],"uniform":[9,-1,-10],"uniform_or_trio":[12,0,0]},"profiles":["101","102","103","104","105","106","107","108"],"starts":2}};
+window.profileAssignments = {"primary":{"bounds":{"down-edits-standard":[0,0,0,0,0,0,-5,0],"down-tbr54-fixed":[0,0,0,0,0,0,-260,0],"down-tbr54-standard":[0,0,0,0,0,0,-60,0],"down-tbr70-fixed":[-260,-5,-35,-15,-5,0,-925,-75],"down-tbr70-standard":[-260,-5,-35,-15,-5,0,-625,-75],"down-tir-fixed":[225,-710,35,25,-5,0,370,-305],"down-tir-standard":[225,-710,35,25,-5,0,690,-305],"up-edits-standard":[0,0,0,-3,0,0,-1,0],"up-tbr54-fixed":[0,0,0,0,0,0,0,0],"up-tbr54-standard":[0,0,0,0,0,0,0,0],"up-tbr70-fixed":[0,0,0,0,0,0,-150,0],"up-tbr70-standard":[0,0,0,0,0,0,-110,0],"up-tir-fixed":[440,470,110,2685,640,80,1280,545],"up-tir-standard":[440,470,110,1875,640,80,2155,545]},"counts":[{"draws":1,"fewer":0,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":1},{"draws":56,"fewer":3,"main":2,"main_all":0,"main_each_profile":2,"main_model":1,"main_return":0,"main_stable":0,"sensor":16},{"draws":1372,"fewer":173,"main":79,"main_all":0,"main_each_profile":24,"main_model":31,"main_return":0,"main_stable":6,"sensor":284},{"draws":19208,"fewer":4179,"main":1279,"main_all":0,"main_each_profile":78,"main_model":408,"main_return":0,"main_stable":191,"sensor":2903},{"draws":168070,"fewer":55125,"main":10749,"main_all":0,"main_each_profile":56,"main_model":2878,"main_return":0,"main_stable":2280,"sensor":16947},{"draws":941192,"fewer":430465,"main":47649,"main_all":0,"main_each_profile":0,"main_model":10877,"main_return":0,"main_stable":12555,"sensor":60266},{"draws":3294172,"fewer":1995231,"main":99778,"main_all":0,"main_each_profile":0,"main_model":17675,"main_return":0,"main_stable":29714,"sensor":117424},{"draws":6588344,"fewer":5092521,"main":64631,"main_all":0,"main_each_profile":0,"main_model":1666,"main_return":0,"main_stable":17094,"sensor":64631},{"draws":5764801,"fewer":5529503,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":0}],"held":{"profile":[10,-3,-4],"profile_or_trio":[12,0,-4],"uniform":[10,-3,-1],"uniform_or_trio":[12,0,0]},"profiles":["003","004","005","006","007","008","009","010"],"starts":4},"transfer":{"bounds":{"down-edits-standard":[-3,1,-2,-2,-2,0,-1,-2],"down-tbr54-fixed":[-195,0,-50,-270,-95,0,-105,-65],"down-tbr54-standard":[-25,0,-5,-205,-65,0,40,-65],"down-tbr70-fixed":[-975,110,-745,-855,-525,-110,-650,-340],"down-tbr70-standard":[-400,125,-340,-505,-380,-110,60,-270],"down-tir-fixed":[680,10,610,60,410,95,-185,-10],"down-tir-standard":[245,-55,315,-30,305,95,-300,45],"up-edits-standard":[0,-1,0,-1,0,0,-1,0],"up-tbr54-fixed":[0,0,0,0,0,0,0,0],"up-tbr54-standard":[0,0,0,0,0,0,0,0],"up-tbr70-fixed":[0,0,0,0,0,0,135,0],"up-tbr70-standard":[0,35,0,-125,0,0,205,0],"up-tir-fixed":[360,735,15,350,200,-30,-25,780],"up-tir-standard":[360,360,15,65,200,-30,-125,780]},"counts":[{"draws":1,"fewer":0,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":1},{"draws":56,"fewer":0,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":11},{"draws":1372,"fewer":74,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":268},{"draws":19208,"fewer":3800,"main":22,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":2220},{"draws":168070,"fewer":55662,"main":623,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":10528},{"draws":941192,"fewer":408602,"main":6226,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":30791},{"draws":3294172,"fewer":1745125,"main":25126,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":46616},{"draws":6588344,"fewer":3934756,"main":35166,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":35166},{"draws":5764801,"fewer":3698765,"main":0,"main_all":0,"main_each_profile":0,"main_model":0,"main_return":0,"main_stable":0,"sensor":0}],"held":{"profile":[9,-2,-5],"profile_or_trio":[12,0,-5],"uniform":[9,-1,-10],"uniform_or_trio":[12,0,0]},"profiles":["101","102","103","104","105","106","107","108"],"starts":2}};
 
 </script>
   <script data-source="scripts/assignments.js">
@@ -2471,8 +2486,12 @@ window.profileAssignments = {"primary":{"bounds":{"down-fixed":[225,-710,35,25,-
   };
   let plan = choose("wahlgruppe",plans,"primary");
   let policy = choose("wahlprofil",buttons,"standard");
+  const goalField = $("#boundGoal");
+  const defaultGoal = () => plan === "transfer" ? "up-tbr70" : "down-tir";
+  goalField.value = choose("wahlziel",[...goalField.options].map(option => option.value),defaultGoal());
+  goalField.addEventListener("change",() => { boundsChart(); storeState({wahlziel:goalField.value}); });
   slider.value = choose("anzahl",groups[plan].counts.map((_,i) => String(i)),"8");
-  if (location.hash === "#auswahl" || pageState.has("anzahl")) section.open = true;
+  if (location.hash === "#auswahl" || ["anzahl","wahlziel","wahlgruppe","wahlprofil"].some(k => pageState.has(k))) section.open = true;
 
   function redrawCounts() {
     const k = Number(slider.value);
@@ -2493,27 +2512,36 @@ window.profileAssignments = {"primary":{"bounds":{"down-fixed":[225,-710,35,25,-
       row("main","Beides zusammen") +
       row("main_return","Auch nach beiden kurzen Wechseln");
     $("#assignConclusion").innerHTML = `<p><b>Über alle neun Stufen hinweg</b></p>
-      <p>${decimal(total("main"))} Zuordnungen erfüllen die 14 Hauptbedingungen. Bei ${decimal(total("main_each_profile"))}
-      davon halten auch alle acht Profile einzeln die zwölf Zeitbedingungen ein. ${total("main_return") === 0 ?
+      <p>${decimal(total("main"))} Zuordnungen erfüllen die 14 Hauptbedingungen. ${total("main_each_profile") ?
+        "Bei " + decimal(total("main_each_profile")) + " davon halten auch alle acht Profile einzeln die zwölf Zeitbedingungen ein." :
+        "Bei keiner davon halten alle acht Profile einzeln die zwölf Zeitbedingungen ein."} ${total("main_return") === 0 ?
         "Keine der " + decimal(total("main")) + " Zuordnungen erfüllt auch die Bedingungen nach beiden kurzen Wechseln." :
         decimal(total("main_return")) + " der " + decimal(total("main")) + " erfüllen auch die Bedingungen nach beiden kurzen Wechseln."}</p>`;
   }
 
   function boundsChart() {
     const data = groups[plan];
-    const values = data.bounds["down-"+policy];
+    const goal = $("#boundGoal").value;
+    const edits = goal.endsWith("edits");
+    const more = goal.endsWith("tir");
+    const slots = edits ? ["standard"] : buttons;
+    const values = data.bounds[`${goal}-${edits ? "standard" : policy}`];
     const total = values.reduce((a,b) => a+b,0);
-    const limit = Math.max(1,...buttons.flatMap(k => data.bounds["down-"+k].map(Math.abs)));
+    const limit = Math.max(1,...slots.flatMap(k => data.bounds[`${goal}-${k}`].map(Math.abs)));
     const n = data.starts*8;
-    $("#boundUnits").textContent = `Beste Differenz je Profil in Minuten, über ${data.starts} Startwerte summiert`;
+    const units = edits ? "Änderungen" : "Minuten";
+    $("#boundPolicies").hidden = edits;
+    $("#boundUnits").textContent = `Beste Differenz je Profil in ${units}, über ${data.starts} Startwerte summiert. ${more ? "Mehr Zielzeit ist günstiger." : edits ? "Weniger Änderungen sind günstiger." : "Weniger Zeit unter der Grenze ist günstiger."}`;
     $("#boundChart").innerHTML = values.map((value,i) =>
       `<div class="assign-bound"><span>${data.profiles[i]}</span>
-        <div aria-hidden="true"><i class="${value < 0 ? "loss" : "gain"}" style="width:${50*Math.abs(value)/limit}%"></i></div>
+        <div aria-hidden="true"><i class="${value < 0 ? "left" : "right"} ${(more ? value > 0 : value < 0) ? "gain" : "loss"}" style="width:${50*Math.abs(value)/limit}%"></i></div>
         <b>${delta(value,0)}</b></div>`).join("");
-    $("#boundNet").innerHTML = `<b>${delta(total,0)} Minuten</b> über ${n} Fälle. Im Mittel sind das höchstens
-      ${delta(total/n,2)} Minuten je Sechstageverlauf.
-      ${total < 0 ? "Schon für die Zielzeit allein reicht keine Zuordnung ohne das Original." :
-        "Diese Grenze bezieht sich allein auf die Zielzeit. Sie sagt nichts über die Einhaltung der übrigen Bedingungen."}`;
+    const impossible = more ? total < 0 : edits ? total >= 0 : total > 0;
+    const unit = edits && Math.abs(total) === 1 ? "Änderung" : units;
+    $("#boundNet").innerHTML = `<b>${delta(total,0)} ${unit}</b> über ${n} Fälle${edits ? " bei täglicher Prüfung" : ""}.
+      Im Mittel sind das ${more ? "höchstens" : "mindestens"} ${delta(total/n,2)} ${units} je Sechstageverlauf.
+      ${impossible ? "Schon diese Bedingung lässt sich ohne das Original nicht erfüllen." :
+        "Dieses Einzelziel wäre erreichbar. Für alle anderen Bedingungen könnte eine andere Zuordnung nötig sein."}`;
   }
 
   function renderGroup() {
@@ -2538,12 +2566,15 @@ window.profileAssignments = {"primary":{"bounds":{"down-fixed":[225,-710,35,25,-
     host.innerHTML = `<div class="seg" role="group" aria-label="Profile für die Verfahrenswahl">${plans.map(name =>
       `<button type="button" data-choice="${name}">${name === "primary" ? "Hauptgruppe" : "Übertragung"}</button>`).join("")}</div>`;
     selectGroup(host,"choice",plan,value => {
-      plan = value;
-      renderGroup();
-      storeState({wahlgruppe:plan});
+      if (value !== plan) {
+        plan = value;
+        goalField.value = defaultGoal();
+        renderGroup();
+        storeState({wahlgruppe:plan, wahlziel:goalField.value});
+      }
     });
   }
-  $("#boundPolicies").innerHTML = group(buttons,"bound","Profilpflege für die obere Grenze");
+  $("#boundPolicies").innerHTML = group(buttons,"bound","Profilpflege für die Einzelgrenze");
   selectGroup($("#boundPolicies"),"bound",policy,value => {
     policy = value;
     boundsChart();

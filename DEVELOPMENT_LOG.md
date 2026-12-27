@@ -6062,3 +6062,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Aussage in Schritt 593 zur besten Gesamtzahl war falsch. Die Zeilen für die zweite Modellfamilie enthielten nur den Zähler der zwölf Zeitbedingungen. Zu diesem kommen die beiden getrennten Aufwandspunkte hinzu. Damit ergeben sich 11, 13, 11 und 12 von 14. Bei profilweiser Wahl mit zugelassenem Original fehlen nur die eingesparten Änderungen bei Anstieg. Bei Rückgang sind es fünf weniger.
 - Die veröffentlichten CSV, die Auszählung der 16.777.216 Zuordnungen und die schon ausgelieferte Website enthalten die richtigen Werte. Ein neuer Vergleichstest der Browseransicht hat den Unterschied offengelegt. Nun werden auch die acht deutschen Tabellenzeilen automatisch gegen die Auswertungen für zurückgehaltene Fälle sowie die Wechsel der Auswahl geprüft. Alle acht stimmen überein.
+
+## 2026-12-27 22:32 · 596 · Website · Alle Einzelgrenzen in beiden Modellfamilien
+
+- Die Profilwahl erlaubt jetzt den Wechsel zwischen Anstieg und Rückgang, Zielzeit, Zeit unter 70 und 54 und der Zahl der Änderungen. Das günstigste Ergebnis je Profil wird nur für die gewählte Zielgröße ermittelt. Beide Modelle beginnen mit einer rechnerisch unerreichbaren Bedingung, wenn alle acht Profile ein Lernverfahren nutzen müssen.
+- Beide Webfassungen gegen die 224 ursprünglichen Profilwerte geprüft, einschließlich Minuten, getrennten Änderungszahlen und Vorzeichen der Grenze. Die transferierte Wahl mit Original ergibt 13 von 14 Punkten. Alle 50 Webtests, die Prüfung der 720 Paare und 16 Bildschirmbreiten je Fassung sowie vier automatische Barrierefreiheitsprüfungen bestanden. Zwei Ansichten zusätzlich visuell kontrolliert.

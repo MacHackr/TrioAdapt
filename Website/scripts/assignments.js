@@ -14,8 +14,12 @@
   };
   let plan = choose("wahlgruppe",plans,"primary");
   let policy = choose("wahlprofil",buttons,"standard");
+  const goalField = $("#boundGoal");
+  const defaultGoal = () => plan === "transfer" ? "up-tbr70" : "down-tir";
+  goalField.value = choose("wahlziel",[...goalField.options].map(option => option.value),defaultGoal());
+  goalField.addEventListener("change",() => { boundsChart(); storeState({wahlziel:goalField.value}); });
   slider.value = choose("anzahl",groups[plan].counts.map((_,i) => String(i)),"8");
-  if (location.hash === "#auswahl" || pageState.has("anzahl")) section.open = true;
+  if (location.hash === "#auswahl" || ["anzahl","wahlziel","wahlgruppe","wahlprofil"].some(k => pageState.has(k))) section.open = true;
 
   function redrawCounts() {
     const k = Number(slider.value);
@@ -36,27 +40,36 @@
       row("main","Beides zusammen") +
       row("main_return","Auch nach beiden kurzen Wechseln");
     $("#assignConclusion").innerHTML = `<p><b>Über alle neun Stufen hinweg</b></p>
-      <p>${decimal(total("main"))} Zuordnungen erfüllen die 14 Hauptbedingungen. Bei ${decimal(total("main_each_profile"))}
-      davon halten auch alle acht Profile einzeln die zwölf Zeitbedingungen ein. ${total("main_return") === 0 ?
+      <p>${decimal(total("main"))} Zuordnungen erfüllen die 14 Hauptbedingungen. ${total("main_each_profile") ?
+        "Bei " + decimal(total("main_each_profile")) + " davon halten auch alle acht Profile einzeln die zwölf Zeitbedingungen ein." :
+        "Bei keiner davon halten alle acht Profile einzeln die zwölf Zeitbedingungen ein."} ${total("main_return") === 0 ?
         "Keine der " + decimal(total("main")) + " Zuordnungen erfüllt auch die Bedingungen nach beiden kurzen Wechseln." :
         decimal(total("main_return")) + " der " + decimal(total("main")) + " erfüllen auch die Bedingungen nach beiden kurzen Wechseln."}</p>`;
   }
 
   function boundsChart() {
     const data = groups[plan];
-    const values = data.bounds["down-"+policy];
+    const goal = $("#boundGoal").value;
+    const edits = goal.endsWith("edits");
+    const more = goal.endsWith("tir");
+    const slots = edits ? ["standard"] : buttons;
+    const values = data.bounds[`${goal}-${edits ? "standard" : policy}`];
     const total = values.reduce((a,b) => a+b,0);
-    const limit = Math.max(1,...buttons.flatMap(k => data.bounds["down-"+k].map(Math.abs)));
+    const limit = Math.max(1,...slots.flatMap(k => data.bounds[`${goal}-${k}`].map(Math.abs)));
     const n = data.starts*8;
-    $("#boundUnits").textContent = `Beste Differenz je Profil in Minuten, über ${data.starts} Startwerte summiert`;
+    const units = edits ? "Änderungen" : "Minuten";
+    $("#boundPolicies").hidden = edits;
+    $("#boundUnits").textContent = `Beste Differenz je Profil in ${units}, über ${data.starts} Startwerte summiert. ${more ? "Mehr Zielzeit ist günstiger." : edits ? "Weniger Änderungen sind günstiger." : "Weniger Zeit unter der Grenze ist günstiger."}`;
     $("#boundChart").innerHTML = values.map((value,i) =>
       `<div class="assign-bound"><span>${data.profiles[i]}</span>
-        <div aria-hidden="true"><i class="${value < 0 ? "loss" : "gain"}" style="width:${50*Math.abs(value)/limit}%"></i></div>
+        <div aria-hidden="true"><i class="${value < 0 ? "left" : "right"} ${(more ? value > 0 : value < 0) ? "gain" : "loss"}" style="width:${50*Math.abs(value)/limit}%"></i></div>
         <b>${delta(value,0)}</b></div>`).join("");
-    $("#boundNet").innerHTML = `<b>${delta(total,0)} Minuten</b> über ${n} Fälle. Im Mittel sind das höchstens
-      ${delta(total/n,2)} Minuten je Sechstageverlauf.
-      ${total < 0 ? "Schon für die Zielzeit allein reicht keine Zuordnung ohne das Original." :
-        "Diese Grenze bezieht sich allein auf die Zielzeit. Sie sagt nichts über die Einhaltung der übrigen Bedingungen."}`;
+    const impossible = more ? total < 0 : edits ? total >= 0 : total > 0;
+    const unit = edits && Math.abs(total) === 1 ? "Änderung" : units;
+    $("#boundNet").innerHTML = `<b>${delta(total,0)} ${unit}</b> über ${n} Fälle${edits ? " bei täglicher Prüfung" : ""}.
+      Im Mittel sind das ${more ? "höchstens" : "mindestens"} ${delta(total/n,2)} ${units} je Sechstageverlauf.
+      ${impossible ? "Schon diese Bedingung lässt sich ohne das Original nicht erfüllen." :
+        "Dieses Einzelziel wäre erreichbar. Für alle anderen Bedingungen könnte eine andere Zuordnung nötig sein."}`;
   }
 
   function renderGroup() {
@@ -81,12 +94,15 @@
     host.innerHTML = `<div class="seg" role="group" aria-label="Profile für die Verfahrenswahl">${plans.map(name =>
       `<button type="button" data-choice="${name}">${name === "primary" ? "Hauptgruppe" : "Übertragung"}</button>`).join("")}</div>`;
     selectGroup(host,"choice",plan,value => {
-      plan = value;
-      renderGroup();
-      storeState({wahlgruppe:plan});
+      if (value !== plan) {
+        plan = value;
+        goalField.value = defaultGoal();
+        renderGroup();
+        storeState({wahlgruppe:plan, wahlziel:goalField.value});
+      }
     });
   }
-  $("#boundPolicies").innerHTML = group(buttons,"bound","Profilpflege für die obere Grenze");
+  $("#boundPolicies").innerHTML = group(buttons,"bound","Profilpflege für die Einzelgrenze");
   selectGroup($("#boundPolicies"),"bound",policy,value => {
     policy = value;
     boundsChart();

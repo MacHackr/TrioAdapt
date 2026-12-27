@@ -59,8 +59,8 @@ def bounds(table, profiles):
         values = [int(row[f"{i:03}"]) for i in profiles]
         total = int(row["total"])
         require(sum(values) == total and str(feasible(key[2], total)) == row["feasible"], "Invalid bound")
-        if key[2] == "tir":
-            result["-".join(key[:2])] = [v * 5 for v in values]
+        scenario, policy, metric = key
+        result[f"{scenario}-{metric}-{policy}"] = [v * (1 if metric == "edits" else 5) for v in values]
     require(len(seen) == 14, "Missing bound")
     return result
 

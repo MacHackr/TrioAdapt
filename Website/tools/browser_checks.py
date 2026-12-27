@@ -170,6 +170,39 @@ def outputs(page):
     check("−365 Minuten" in content("#boundNet") and "−11,41" in content("#boundNet"), "fixed bound")
     check(page.locator("#assignHeld tbody tr").nth(1).locator("td").all_text_contents() ==
           ["12/12","0","−4","13/14"], "held-out totals")
+    goal = page.locator("#boundGoal")
+    for group in ("primary", "transfer"):
+        page.locator(f"[data-choice={group}]").click()
+        if group == "transfer":
+            check(counts() == ["3.698.765","0","0","0"] and goal.input_value() == "up-tbr70",
+                  "transfer default", counts(), goal.input_value())
+            check("+115 Minuten" in content("#boundNet") and "+7,19" in content("#boundNet"),
+                  "transfer daily bound")
+            page.locator("[data-bound=fixed]").click()
+            check("+135 Minuten" in content("#boundNet") and "+8,44" in content("#boundNet"),
+                  "transfer bound")
+            check(page.locator("#assignHeld tbody tr").nth(1).locator("td").all_text_contents() ==
+                  ["12/12","0","−5","13/14"], "held-out transfer")
+        limits = SITE.parent / "Research" / "Results" / "TA26" / (group + "-limits.csv")
+        with limits.open(encoding="utf-8") as file:
+            table = list(csv.DictReader(file))
+        check(len(table) == 14, "number of bounds", group)
+        for record in table:
+            metric, policy = record["metric"], record["policy"]
+            goal.select_option(record["scenario"] + "-" + metric)
+            check(page.locator("#boundPolicies").is_visible() == (metric != "edits"),
+                  "bound policy", metric)
+            if metric != "edits":
+                page.locator(f"[data-bound={policy}]").click()
+            factor = 1 if metric == "edits" else 5
+            text_num = lambda n: str(n).replace("−","-").replace(".","")
+            expected = [int(value)*factor for label,value in record.items() if label.isdigit()]
+            bars = [int(text_num(t)) for t in page.locator("#boundChart b").all_text_contents()]
+            net = int(text_num(content("#boundNet b").split()[0]))
+            check(len(bars) == 8 and bars == expected and net == sum(bars), "all eight bounds", record)
+            check(("nicht erfüllen" in content("#boundNet")) == (record["feasible"] == "False"),
+                  "correct direction", record)
+    page.locator("[data-choice=primary]").click()
     assignments.evaluate("e => e.open=false")
     extra = page.locator("#belastung")
     extra.evaluate("e => e.open=true")

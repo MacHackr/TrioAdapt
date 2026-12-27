@@ -600,15 +600,19 @@ footer .brand svg { width: 32px; height: 31px }
 #assignConclusion { margin: 27px 0 }
 #assignConclusion b { display: block; margin-bottom: 5px; font-weight: 620; color: var(--ink); font-size: 19px }
 .assign-deep { border-block: 1px solid var(--thin); display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6%; padding: 34px 0; align-items: center }
-#boundPolicies { margin: 20px 0 }
+.bound-caption { display: block; font-size: 15px; margin: 20px 0 7px; color: var(--ink); font-weight: 610 }
+#boundGoal { display: block; width: 100%; max-width: 24rem; min-height: 46px; border-radius: 9px; background: white; font-size: 16px; border: 1px solid #8eaca1; padding: 8px 11px }
+#boundPolicies { margin: 14px 0 20px }
+#boundPolicies[hidden] { display: none }
+#boundNet { margin-top: 20px }
 #boundNet b { color: var(--ink) }
 #boundUnits { margin-bottom: 15px; font-size: 15px }
-.assign-bound { display: grid; grid-template-columns: 2em 1fr 3em; font-size: 15px; gap: 14px; align-items: center; font-variant-numeric: tabular-nums }
+.assign-bound { display: grid; grid-template-columns: 2em 1fr 4em; font-size: 15px; gap: 14px; align-items: center; font-variant-numeric: tabular-nums }
 .assign-bound b { text-align: right; font-weight: 610 }
 .assign-bound > div { height: 34px; position: relative; background: linear-gradient(90deg, transparent calc(50% - .5px), #859f96 calc(50% - .5px), #859f96 calc(50% + .5px), transparent calc(50% + .5px)) }
 .assign-bound i { position: absolute; top: 10px; height: 14px; background: currentColor }
-.assign-bound .loss { right: 50%; border-radius: 4px 0 0 4px }
-.assign-bound .gain { left: 50%; border-radius: 0 4px 4px 0 }
+.assign-bound .left { right: 50%; border-radius: 4px 0 0 4px }
+.assign-bound .right { left: 50%; border-radius: 0 4px 4px 0 }
 .assign-held { padding-top: 32px }
 #assignHeld table { margin-top: 15px }
 #assignHeld th:not(:first-child), #assignHeld td { text-align: right }

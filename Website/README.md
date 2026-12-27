@@ -125,7 +125,15 @@ die gemeinsame Zeitaufteilung aus TA‑24 und die drei direkten
 Vergleiche aus TA‑25. Der [Profilvergleich](tools/assignments.py) prüft
 die ursprünglichen Prüfsummen aus TA‑26, die Größen der neun
 Teilgruppen, alle 14 Einzelgrenzen und die Summen der vier
-Auswahlregeln über zurückgehaltene Startwerte.
+Auswahlregeln über zurückgehaltene Startwerte. Im Abschnitt
+[Profilwahl](index.html#auswahl) lassen sich alle 14 Grenzen je Gruppe
+einzeln prüfen. Für die Zielzeit gilt das erreichbare Maximum, für
+die niedrigen Minuten und die Änderungen das Minimum. Die acht
+Profilwerte sind über Startwerte summiert. Ein negativer Balken ist
+bei niedrigen Minuten und Änderungen günstig. Der Browsertest prüft
+alle 224 Profilwerte, die Einheiten und das Vorzeichen des Urteils
+gegen beide ursprünglichen Tabellen. Beim Wechsel der Gruppe startet
+die Ansicht jeweils an einer nicht erfüllbaren Bedingung.
 Die [Zusatzversuche](tools/challenges.py) prüfen alle Reizpaare und
 beide Messkanäle der jeweiligen Gruppe. Für jedes Ereignis werden
 die arithmetischen Mittel, Differenzen und Richtungshäufigkeiten aus

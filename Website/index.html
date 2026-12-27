@@ -339,8 +339,19 @@
         <div id="assignConclusion"></div>
         <div class="assign-deep">
           <div>
-            <h4>Wie viel Zielzeit lässt sich höchstens gewinnen?</h4>
-            <p>Angenommen, für jedes Profil wäre vorab bekannt, welches der sieben Lernverfahren bei sinkendem Bedarf die meiste Zeit im Ziel erreicht. Wie viel bliebe gegenüber Trio 1.1.0 übrig?</p>
+            <h4>Was ist selbst im besten Fall möglich?</h4>
+            <p>Für jedes Profil wählen wir rückblickend das beste der sieben Lernverfahren für ein einziges Ziel. In dieser Rechnung wechseln alle acht Profile, unabhängig vom Schieberegler oben. Alle Werte zeigen den Unterschied zu Trio 1.1.0.</p>
+            <label for="boundGoal" class="bound-caption">Bedarf und Zielgröße</label>
+            <select id="boundGoal">
+              <option value="up-tir">Anstieg · Zielzeit</option>
+              <option value="up-tbr70">Anstieg · Unter 70 mg/dl</option>
+              <option value="up-tbr54">Anstieg · Unter 54 mg/dl</option>
+              <option value="up-edits">Anstieg · Änderungen</option>
+              <option value="down-tir" selected>Rückgang · Zielzeit</option>
+              <option value="down-tbr70">Rückgang · Unter 70 mg/dl</option>
+              <option value="down-tbr54">Rückgang · Unter 54 mg/dl</option>
+              <option value="down-edits">Rückgang · Änderungen</option>
+            </select>
             <div id="boundPolicies"></div>
             <p id="boundNet" aria-live="polite"></p>
           </div>
