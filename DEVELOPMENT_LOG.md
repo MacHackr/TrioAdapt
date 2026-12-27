@@ -1517,3 +1517,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Bis zu diesem Commit keine Erzeugung der acht neuen künstlichen
   Prüfprofile. Erst im folgenden Schritt `meal_design.py --write`
   aufrufen. Keine neue Auswahl anhand dieser Ergebnisse.
+
+## 2026-12-27 01:08 · 110 · TA‑07 · acht neue synthetische Prüfprofile
+
+- Nach festgeschriebener Auswahl in `cbbac8d17` die acht unabhängigen
+  Hovorka-Prüfprofile 301–308 gemäß Plan erzeugt. Latin-Hypercube
+  mit Seed 20261228, Wechsel nach 35, 205, 385, 585, 760, 935, 1120
+  bzw. 1315 Minuten des Wechseltags. Simulationsseed 9201.
+- `meal_design.py --write` und unabhängiger Prüflauf ohne Schreiboption
+  bestätigen die Trennung von Auswahl und Prüfung, Verteilung und
+  Zeitpunkte. SHA-256 der Tabelle
+  `7e0c859cb7d7100e9f245dc12fa73538917f337b9ef22f0c4fac5e0c5aacbcb9`.
