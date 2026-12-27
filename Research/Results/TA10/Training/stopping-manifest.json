@@ -1,0 +1,32 @@
+{
+  "binary_sha256": "a0675fddac951bf1989f476bbbb101559b093f06c022d3eecbb70dae09d698f9",
+  "blocks": 73344,
+  "blocks_sha256": "7f86f3092ae1f52e95d31d23961ef77924a5c892912e1e8469b8f4d3a13acff1",
+  "design_sha256": "c0c32d044c5622e9e18f60649ff40cdd6a87686fcf425ca7f41b8b8b0624f69f",
+  "eligible": 73293,
+  "feature_scale": 10000,
+  "group": "stopping",
+  "histories": 384,
+  "inputs": {
+    "REGIMES.md": "dcabf49ebd2abef8506a019a8ebf82919a3618799d718751b49185f26e25c971",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "regime_audit.py": "732bb82280b862ebcf77526f86ce8988d28ec60cb0dbcbf2b2b71d3f31bb8201",
+    "regime_runner.py": "de5edc8f25715923d62ec702278c136abbdc2082d02abc554c19bf0690844ddc",
+    "sensor_runner.py": "4508ca3b7066a0db5c7f6d5ecd851f0f7e7ff0fdc3d8a66535abbbcbde867f6b"
+  },
+  "log_scale": 100000000,
+  "seeds": [
+    10384,
+    10448
+  ],
+  "sources_sha256": "5f1a89466938cfc01cd7281eeaa65e2eb40cf7a1feff60d3bcdbd389b091629f",
+  "subjects": [
+    1,
+    2,
+    901,
+    902,
+    903,
+    904
+  ],
+  "tz": "Europe/Berlin"
+}

@@ -48,3 +48,16 @@ Werte auch ohne Ausfall zur Ablehnung führen. In den Häufigkeiten
 steckt daher keine Aussage über die Korrektheit einer Schätzung.
 Für die beiden Modellfamilien gelten getrennte Gewichte. Die
 vielen Stunden desselben Verlaufs sind zeitlich abhängig.
+
+## Getrennte Gruppe für den Trainingsstopp
+
+Die [384 weiteren Geschichten](Training/stopping-sources.csv)
+verwenden ausschließlich 10384–10447. Von ihren 73.344
+[Stunden](Training/stopping-hours.csv.gz) waren 73.293 nutzbar.
+Der vollständige Abgleich entspricht dem der Lerngruppe.
+[Manifest](Training/stopping-manifest.json). Diese Daten bestimmen
+den Zeitpunkt, an dem die gespeicherten Gewichte entnommen werden.
+Sie dürfen die Gewichte weder unmittelbar mitlernen noch eine
+unabhängige Prüfung ersetzen. Seltene Randwerte können in
+einzelnen Gruppen nahezu fehlen. Die sehr geringe Lernmasse
+dort begrenzt die Aussagekraft einer Randschätzung.

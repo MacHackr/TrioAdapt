@@ -2160,3 +2160,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   gesichert. Archiv und zulässige Felder nach dem Export
   erneut kontrolliert. Der Trainingsstopp benutzt eine andere
   Gruppe und die beiden späteren Tests bleiben getrennt.
+
+## 2026-12-27 03:08 · 158 · TA‑10 · Gruppe für den Trainingsstopp vollständig
+
+- Die 384 getrennten Folgen mit 10384–10447 ergeben 73.344
+  Stunden. 73.293 Stunden unterstützen die Klassifikation.
+  Die vollständigen Aufzeichnungen und die Integritätsprüfung
+  entsprechen exakt demselben Studienprogramm wie in der
+  Lerngruppe. Alle Spalten nach dem Entpacken geprüft.
+- Beide Lernverfahren auf der ersten Gruppe gestartet.
+  Die zweite Gruppe bestimmt ausschließlich den gewählten
+  Trainingsdurchgang. Vor Öffnung der nächsten Gruppe müssen
+  alle ganzzahligen Ausgänge der Swift-Version geprüft sein.
