@@ -12,6 +12,15 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "forks" {
+                guard arguments.count == 4, let subject = Int(arguments[1]), let seed = UInt64(arguments[2]),
+                      let scenario = TrioAdapt.Scenario(rawValue: arguments[3]) else { throw Usage.parameters }
+                let result = try TrioAdapt.MealForks.run(subject: subject, seed: seed, scenario: scenario)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                try FileHandle.standardError.write(contentsOf: encoder.encode(result.evidence))
+                return try export(result.samples)
+            }
             if arguments.first == "sensor" {
                 guard arguments.count == 5, let subject = Int(arguments[2]), let seed = UInt64(arguments[3]),
                       let scenario = TrioAdapt.Scenario(rawValue: arguments[4]) else { throw Usage.parameters }

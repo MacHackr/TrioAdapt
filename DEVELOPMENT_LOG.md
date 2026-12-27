@@ -1126,3 +1126,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Bei zeitlich verschobenem Start bleiben trotz der beiden Lücken
   einige Treffer erhalten. Die zeitliche Folge der Faktoränderungen
   ab dem ersten Ausfall anhand der gespeicherten Reihen prüfen.
+
+## 2026-12-27 00:06 · 84 · TA‑07 · Geprüfte Verzweigungen am selben Ausgangszustand
+
+- Der Swift-Paketbefehl `forks` erzeugt zu jeder geeigneten
+  Entwicklungsmeldung alle vier Fortsetzungen. Die tatsächlich
+  zugeteilte Variante muss in sämtlichen Zustandsausgaben des
+  Basisverlaufs übereinstimmen, auch bei überlappenden Fenstern.
+  Unabhängige Python-Prüfung aller 41 Merkmale, jeder Beobachtung des
+  gewählten Arms, aller simulierten Rettungen und der Zuweisung.
+- Neun gezielte Swift- und 78 Python-Studientests bestanden. 898
+  Swift-Dateien statisch geprüft. Vier technische Probeläufe mit 87
+  vollständigen Meldungen bzw. 348 Fortsetzungen geprüft und aus dem
+  Cache wiederholt. Keine Veröffentlichung dieser Teilmenge.
+- Release SHA‑256
+  `53c4e03189f9de1f4fa0c99cf12e40c811dfe1faa2767ec8783f7e980371c53c`.
+  Nun 2.016 Basisverläufe mit diesem Programm erzeugen. Keine neue
+  Prüfgruppe öffnen und keinen Fit vor Festschreibung der Auswahl.

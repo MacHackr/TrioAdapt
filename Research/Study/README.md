@@ -305,3 +305,47 @@ Eingabe `--cache` bezeichnet den gemeinsamen übergeordneten Ordner.
 gesicherten Hashes, rekonstruiert alle acht Zeitanteile und zählt
 die Rettungen erneut. `--trio --plans primary` erzeugt entsprechend nur
 die vollständige ursprüngliche Referenzserie dieser Gruppe.
+
+## TA‑07 · Fortsetzungen ab einer Mahlzeitenmeldung
+
+[Plan und Fallmatrix](FORKS.md) · [Merkspeicher](../Model/MEAL_MEMORY.md).
+Die zusätzliche Planung betrifft ausschließlich die numerische Strecke
+und ändert die abgesicherten Vergleiche der älteren Verfahren nicht.
+
+```bash
+Research/swift.sh test --filter 'EvolutionTests|MealMemoryTests|MealForkTests|ForecastDesignTests'
+Research/swift.sh build -c release --product trio-study
+work=Research/.build/forks-replication
+python3 Research/Study/fork_runner.py --cache "$work" --pilot
+python3 Research/Study/fork_runner.py --cache "$work" --output "$work/tables"
+python3 Research/Study/fork_runner.py --cache "$work" --cache-only --output "$work/tables"
+```
+
+Der technische Vorlauf prüft je eine Fallkombination pro Vorgeschichte
+und veröffentlicht keine Lerntabelle. Das Tagesmodell, die gesamte
+Rückkopplung, die 41 Eingangswerte und alle vier möglichen
+Fortsetzungen bleiben auf die sechs Entwicklungsprofile begrenzt.
+Für den Einzelfall `trio-study forks 901 9033 gap` liefert die
+Standardausgabe die acht Tage lange tatsächlich für das Training
+verwendete simulierte Vorgeschichte. Auf dem Diagnosekanal stehen
+die Merkmale vor jeder Aktion und die jeweiligen späteren
+Messfolgen. Diese Schnittstelle besitzt keine Option zum Einlesen
+eines Patientenverlaufs.
+
+Die Zuordnung der Stufen hängt nur von Profil, Startwert und Takt ab.
+Die beiden Mischungen verwenden einen separaten SplitMix64-Zähler
+wie in `meal_forks.action` und `MealForks.schedule`. Erste Mischung
+mit Restklasse modulo vier, zweite mit Restklasse modulo sechs
+und dreifachem Gewicht für Stufe 0. Der Zähler läuft auch an Takten
+ohne Meldung. Die Zuordnung künftiger Takte wird den Merkmalen nie
+hinzugefügt.
+
+Pro Ausgangslauf eine atomar gesicherte Datei. Nach Unterbrechung
+denselben Aufruf wiederholen. Die Manifestprüfung bindet das Programm,
+beide Plandateien, die Liste aller 2.016 Fälle sowie die Auswertung.
+Eine andere ausführbare Datei mit `--binary` erfordert einen neuen
+Speicherordner. Die Endausgabe enthält Quellenreferenzen, nicht
+verwendete späte Meldungen, verlustfrei verdichtete Merkmale und
+Ereigniszahlen sowie eine Prüfsumme über die **entpackte** Tabelle.
+Nur vollständige, über alle vier Kopien gepaarte Daten gehen in diese
+Tabelle ein. Die Rohverläufe bleiben wie bisher im lokalen Cache.

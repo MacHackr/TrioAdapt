@@ -35,16 +35,28 @@
                 return phases[(number + Int(seed) * 3) % phases.count]
             }
 
+            func run<C: VirtualController>(_ controller: C, steps: Int = length) throws -> [Trial.Sample] {
+                switch world() {
+                case let .original(model): return try model.run(controller, steps: steps)
+                case let .additional(model): return try model.run(controller, steps: steps)
+                }
+            }
+
+            enum World {
+                case original(VirtualWorld<Metabolism>)
+                case additional(VirtualWorld<Hovorka>)
+            }
+
             /// Dither only the two original development profiles. The four additional models
             /// already carry distinct profile errors and absorption delays.
-            func run<C: VirtualController>(_ controller: C, steps: Int = length) throws -> [Trial.Sample] {
+            func world() -> World {
                 let raw = stimuli(subject: number, seed: seed, scenario: scenario)
                 let tape = TransferTrial.rotateMeals(raw, by: startMinute / 5)
                 if let profile = Self.additional.first(where: { $0.number == number }) {
                     let world = TransferTrial.makeWorld(
                         subject: profile, tape: tape, minutes: startMinute, policy: policy, scenario: scenario
                     )
-                    return try world.run(controller, steps: steps)
+                    return .additional(world)
                 }
                 let index = (number + Int(seed)) % 6
                 let subject = VirtualAdult.all[number - 1]
@@ -59,7 +71,7 @@
                         return Perturbation(d.peripheral, hepatic: d.hepatic, absorption: absorption)
                     }
                 )
-                return try world.run(controller, steps: steps)
+                return .original(world)
             }
         }
     }
