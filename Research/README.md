@@ -107,7 +107,27 @@ direkt den unveränderten v1.1.0-Code.
 ## Differenzieller Referenztest
 
 ```bash
-Research/swift.sh test --filter TrioAdapt
+Research/swift.sh test --filter TrioAdapt --no-parallel
+```
+
+Der vollständige Debug-Durchgang unter Linux soll die Testfälle
+nacheinander ausführen. Die einzelnen Fälle erzeugen weiterhin echte
+konkurrierende Rückmeldungen. Ohne explizite serielle Ausführung
+blockierten lange Modellläufe auf dem stark ausgelasteten Testrechner
+den Fortschritt der zeitgebundenen Oberflächentests und Abfragen. Sieben
+von 342 Tests meldeten zusammen 13 Probleme. Die 13 Abfragetests allein
+bestanden auch parallel. Die sieben betroffenen und benachbarten
+Testgruppen bestanden anschließend seriell mit 35 Tests. Im selben
+unveränderten Testprogramm bestanden seriell alle 342 Tests in 95 Gruppen.
+Der Parallelfehler ist damit als beobachtete Grenze dokumentiert. Die
+Echtzeitgrenzen im Prüfstand und die Testfristen blieben unverändert.
+
+Unter Linux lässt sich der serielle Lauf nach einem erfolgreichen
+Debug-Bau auch direkt starten.
+
+```bash
+AlgorithmPackage/.build/debug/TrioAlgorithmPackageTests.xctest \
+  --testing-library swift-testing --filter TrioAdapt --no-parallel
 ```
 
 [Reference.swift](../Trio/Sources/APS/TrioAdapt/Reference.swift) führt Trios

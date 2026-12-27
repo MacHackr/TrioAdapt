@@ -5768,3 +5768,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Nach Sichtung der Zählung alle 14 Einzelgrenzen separat mit Dezimalarithmetik aus den Ausgangstabellen bestimmt. Selbst die jeweils günstigste Wahl für jedes Profil erreicht bei Rückgang über die 32 Fälle höchstens −73 Schritte mit festem und −9 mit täglich geprüftem Profil. Somit fehlen selbst im günstigsten Fall 365 bzw. 45 Minuten in der Summe.
 - Die zweite Berechnung reproduziert das Archiv. Die Schranken betreffen ausschließlich die sieben Verfahren mit einer festen Wahl pro Profil. 28 Tests einschließlich getrennter Auswertung aller Startwerte, Gleichstand und unabhängiger Ganzzahlprobe bestehen. Verzeichnis und Gesamtprüfung erweitert.
+
+## 2026-12-27 19:14 · 544 · App · 342 Tests im vollständigen seriellen Durchlauf
+
+- Die unveränderte Debug-Testdatei unter Linux besteht mit `--testing-library swift-testing --filter TrioAdapt --no-parallel` alle 342 Tests in 95 Gruppen in 3.137,388 Sekunden. Darunter konkurrierende und verspätete Rückmeldungen. Alle drei Fristprobleme der Abfragetests und die vier bei der Anzeige unter paralleler Last dokumentiert. Keine Änderung der Schutzfristen.
+- Kurzeinstieg und Entwicklerhinweis zur seriellen Testausführung ergänzt. Der zusätzliche Aufruf über den Swift-Paketmanager wartet hinter den Release-Prüfungen. Nicht mit einem iOS-Build verwechseln.

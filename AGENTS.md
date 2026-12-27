@@ -42,6 +42,11 @@ If access fails, preserve the commit locally and report the failure.
 - The project website comes last. Its figures must trace to recorded runs.
   Distinguish Swift package checks, iOS builds and physical bench tests.
 
+- For a full portable Debug run use the serial test invocation in
+  `Research/README.md`. Full simulations and concurrent lifecycle tests can
+  compete for the same cooperative executor. Preserve real callback
+  deadlines. Do not mask failures by increasing time limits.
+
 ## Resume a study
 
 - Start with `Research/ATLAS.md`, `Research/PROTOCOL.md` and the last

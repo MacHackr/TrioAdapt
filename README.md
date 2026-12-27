@@ -129,7 +129,7 @@ python -m pip install --only-binary=:all: -r Research/requirements-study.txt
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 Research/Support/check_docs.py
 python3 Research/Support/check_isolation.py
-Research/swift.sh test --filter TrioAdapt
+Research/swift.sh test --filter TrioAdapt --no-parallel
 python3 -m unittest discover -s Research/Study -p 'test_*.py'
 python3 -m unittest discover -s Research/Support -p 'test_*.py'
 python3 Research/Study/freeze.py
