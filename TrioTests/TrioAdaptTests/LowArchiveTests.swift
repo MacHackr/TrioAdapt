@@ -37,6 +37,10 @@
                 let haveZones = FileManager.default.fileExists(atPath: extra.path)
                 if strict, !haveZones { throw F.missingArchive }
                 var cross = try haveZones ? overlapRows(extra, expected: expected) : [:]
+                let clockFile = root.appendingPathComponent("Research/Results/TA24/\(group)-pairs.csv")
+                let haveClock = FileManager.default.fileExists(atPath: clockFile.path)
+                if (strict && !haveClock) || (haveClock && !haveZones) { throw F.missingArchive }
+                var clocks = try haveClock ? clockRows(clockFile, group: group, expected: expected) : [:]
                 for line in lines.dropFirst() {
                     let values = line.split(separator: ",", omittingEmptySubsequences: false).map(String.init)
                     guard columns.count == values.count else { throw F.incomplete }
@@ -65,10 +69,12 @@
                     if haveZones {
                         guard let zones = supplements[name]?[key] else { throw F.missingArchive }
                         try checkModel(trace, zones, row, &cross)
+                        if haveClock { try checkClock(trial, trace, zones, row, &clocks) }
                     }
                 }
                 try #require(store.values.reduce(0, { $0 + $1.count }) == expected)
-                try #require(cross.isEmpty)
+                try #require(cross.isEmpty && clocks.isEmpty)
+                if haveClock { print("\(group) · \(expected * 42) time comparisons verified") }
                 print("\(group) · \(expected) low-run displays verified")
             }
             if strict { try #require(seen.count == 1016 && loaded.count == 96) }

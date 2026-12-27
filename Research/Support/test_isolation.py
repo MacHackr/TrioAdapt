@@ -38,7 +38,8 @@ class BoundaryTests(unittest.TestCase):
         interface = SOURCES / "Modules/TrioAdapt"
         for name in ("ForecastPool", "PoolController", "PoolStudy", "PoolObserver", "PoolComparison",
                      "ForecastBands", "BandController", "BandStudy", "BandComparison", "RegimeController",
-                     "RegimeTracker", "RegimePosterior", "RegimeEvidence", "ReviewSensitivity", "VirtualWorld",
+                     "RegimeTracker", "RegimePosterior", "RegimeEvidence", "ReviewSensitivity", "ClockAgreement",
+                     "StableContrast", "VirtualWorld",
                      "TrioAdaptComparisonRun", "TrioAdaptSupplement"):
             reference = f"let sample = TrioAdapt.{name}"
             with self.subTest(name=name):

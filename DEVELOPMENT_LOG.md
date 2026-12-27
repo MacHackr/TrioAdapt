@@ -5406,3 +5406,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Der Bauablauf extrahiert die festgeschriebene TA‑01-Fassung und den festen Trio-Stand in zwei neue Verzeichnisse. Eine einzelne, durch Prüfsumme und exakten Text gebundene Ersetzung betrifft die vier Vergleichsgrenzen des synthetischen Beobachters. Die Regler und die Projektdateien der App bleiben unberührt.
 - SwiftPM meldet 73 unveränderte Originalquellen neben 14 zusätzlichen TA‑01-Dateien. Drei Tests bestanden, darunter sämtliche ganzzahligen Tagesanzahlen für die ursprünglichen Prozentschwellen und die Priorität der Entscheidungen in allen 81 Varianten. Der Bau der optimierten Fassung läuft. Vor Einsatz müssen die historischen Kontrollläufe stimmen.
+
+## 2026-12-27 16:31 · 469 · TA‑24 · Gleiche Modellminuten im gemeinsamen Swift-Kern
+
+- Die Auswertung vergleicht Sensor oder Modellplasma zweier fertiger Verläufe in drei Bereichen je Tag und über sechs Tage. Die Einteilung unterscheidet beide, nur einen, keinen und gemeinsame Ausfälle. Einseitige Lücken und ungültige Auswahl werden abgewiesen. Sprünge bleiben im gewählten Zeitraum.
+- Vier Swift-Tests im separaten Linux-Aufbau bestanden, einschließlich chronologischer Grenzen und des sechstägigen Beispiels mit Messlücke. Archivprüfer gegen das portable Modul typgeprüft. Er berechnet die experimentelle Seite neu und vergleicht bis zu 42 Einteilungen je Versuch mit den TA‑24-Tabellen. Vollständiger optimierter Lauf folgt nach den noch offenen Referenzgruppen.
+- Die Quellprüfung untersagt den Zugriff der Gerätestrecke auf diese Auswertung und die neue Gegenrechnung bei konstantem Bedarf.

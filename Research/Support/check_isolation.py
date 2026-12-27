@@ -25,7 +25,7 @@ SYNTHETIC_ONLY = re.compile(
     r"\b(?:ForecastPool|PoolObserver|PoolController|PoolStudy|PoolComparison|"
     r"ForecastBands|BandController|BandStudy|BandComparison|"
     r"TrioAdaptPoolRun|TrioAdaptBandRun|TrioAdaptComparisonRun|TrioAdaptSupplement|RegimeController|RegimeTracker|"
-    r"RegimePosterior|RegimeEvidence|ReviewSensitivity|VirtualWorld)\b"
+    r"RegimePosterior|RegimeEvidence|ReviewSensitivity|ClockAgreement|StableContrast|VirtualWorld)\b"
 )
 DEVICE_LINKS = re.compile(
     r"\b(?:BenchLink|BenchRuntime|BenchReadiness|BenchDiagnostic|BenchDeviceReadiness|BenchReading|"
