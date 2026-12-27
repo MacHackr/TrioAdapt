@@ -5034,3 +5034,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die bei TA‑04 beobachtete Differenz zwischen niedrigen Sensorzeiten und Rettungszahl motiviert eine ausdrücklich nachträgliche Auswertung bereits erfasster Größen. Elf vordefinierte Vergleiche mit 1.816 Paaren, getrennt nach Versuchsbedingungen. Auch Gleichstände und Überschneidungen werden erfasst.
 - Keine neue Reglerauswahl, keine Umdeutung der bisherigen Ziele. Die Auswertung nutzt die unveränderten Definitionen in `metrics.py`. Der zugehörige iPhone-Entwurf wird noch außerhalb der laufenden Paketkompilierung geprüft.
+
+## 2026-12-27 13:28 · 398 · Getrennte Zähler und Paarprüfungen für niedrige Werte
+
+- `exposure.py` liest je Gruppe alle vorab festgelegten Zellen, rekonstruiert ganzzahlige Minuten und verlangt identische Reize, Beobachtungszeit und die vollständige Tabelle. Drei Dateien je Gruppe mit Summen, allen Einzelfällen, Überlappungen und Prüfsummen. Getrennte Gruppen pro TA‑11-Startwert.
+- Sechs Tests bestanden. Alle 1.816 linken Eingangszeilen überprüft. Grenzfälle für kurze Abschnitte, mehrere tiefe Folgen innerhalb einer längeren, gemeinsame Gründe, ungleiche Beobachtungszeit, fehlende Eindeutigkeit und Manipulation einer Ausgabedatei. Ergebnisse folgen jeweils erst nach Abschluss beider Seiten.
