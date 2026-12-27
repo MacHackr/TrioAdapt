@@ -2818,3 +2818,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   zu cd70074e1 ist abgeschlossen. 153 gemeinsame Swift-Dateien
   und 44 portable Testdateien ohne Paketbedingung bestanden.
   Linux mit Protokollierungsersatz, kein Apple-SDK.
+
+## 2026-12-27 05:15 · 203 · TA‑13 · Zeitvergleich mit ungestörten Parallelverläufen festlegen
+
+- Ergänzungsplan für eine gemeinsame Messgröße unabhängig
+  von der internen Bedeutung der Reglerfaktoren. Dieselbe
+  Modellwelt je Verfahren mit und ohne Störung zum gleichen
+  Zeitpunkt vergleichen. Ausschließlich bereits definierte
+  Rohdaten, keine neue Parameterwahl oder Prospektivbehauptung.
+- Identische Vorgeschichte bis zum ersten prüfbaren Unterschied,
+  Glukoseabstand mit drei technischen Maßstäben, erneutes
+  Abweichen, Zeitgrenze, absolute Zielzeiten und die
+  Nachwirkung der ersten Profilprüfung nach einem Puls
+  vor Ausführung der neuen Analyse festgelegt.
+- Nur vollständige Gruppen auswerten. Kein Ergebnis einer
+  ungestörten Welt darf in eine Entscheidung zurückfließen.

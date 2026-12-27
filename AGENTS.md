@@ -213,3 +213,16 @@ If access fails, preserve the commit locally and report the failure.
   28 other cells by branching alone. Require 896 direct, full-byte
   comparisons and report the remaining single-class cells, if any.
   Do not treat this targeted verification set as an outcome cohort.
+
+## TA-13 matched unperturbed trajectories
+
+- Read `Research/Study/PAIRED_TIME.md`. This is a retrospective
+  measurement of sensitivity and persistence. The stable twin and
+  knowledge of future events must never be supplied to a controller.
+- Compare all ten raw histories per controller, initial state and seed.
+  Require the same clock, stimulus tape and pre-change history plus the
+  full common first day of a pulse and its matching persistent change.
+  Never count a missed observation or an unfinished series as a return.
+- Keep absolute glucose outcomes alongside all distances. Two identical
+  adverse curves are a counterexample to interpreting proximity as
+  good control. Retain the original TA-01 analysis and criterion.
