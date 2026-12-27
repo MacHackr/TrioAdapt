@@ -1,0 +1,48 @@
+{
+  "module": {
+    "compiler": [
+      "Swift version 6.2.3 (swift-6.2.3-RELEASE)",
+      "Target: x86_64-unknown-linux-gnu"
+    ],
+    "files": {
+      "CoreGraphics.o": "651c215764949fc832c0f0648055693ede314d224e818d060688b1cd448b6043",
+      "CoreGraphics.swiftdoc": "4cd7ae39961e69911797183ab731b3cf7d8d3864721ec3eecf396056e0fb07e1",
+      "CoreGraphics.swiftmodule": "669e42fac344423f012b7edcdafc0aa1220ecae8e7419164a411ea52fac4798d",
+      "CoreGraphics.swiftsourceinfo": "9b19c9a97e98fd244e01572c120c4515babd7c8eff4ae14649231af10015c737",
+      "LinuxLocalization.o": "6c7397d63059b372bfd46f57188166e101294f3058e0d39fda53bca86ed49467",
+      "LinuxLocalization.swiftdoc": "5e4950a2ba74f7f5b8a21d91c9c588f2f8d306c05994977ae689ad9348711f4b",
+      "LinuxLocalization.swiftmodule": "e7c81c7e451a4522190381751eea9732b8cd32ec69072360e4bc22057ed4a764",
+      "LinuxLocalization.swiftsourceinfo": "45f5cca9cffec0544f83bc99964bf514ba8409d3e385bd27fe18e73a68aad657",
+      "Logger.swift": "db2a4bc292a852ebd2ba7df3b4549e98d4b1996998ae4e56b3b335fcd8d795b0",
+      "Trio.o": "8f5dba3e32b19780449323011d4c327a0db45828605e9ae36ad037922dc4bcd0",
+      "Trio.swiftdoc": "3b04a555d82a8ee68b80f2fc3ab9ef01825117df52ed1229136112bd0a88cd3b",
+      "Trio.swiftmodule": "b5cda4983278148632969c40ab5a87337fc6aa4b3c951d68bd1e844731232849",
+      "Trio.swiftsourceinfo": "dab440f9769837ff65c76c316a512691a7c6d1e56149ae4ecdf94b4df56f1b43"
+    },
+    "flags": [
+      "swiftc",
+      "-swift-version",
+      "5",
+      "-I",
+      "@module",
+      "-parse-as-library",
+      "-whole-module-optimization",
+      "-O",
+      "-Xfrontend",
+      "-import-module",
+      "-Xfrontend",
+      "LinuxLocalization"
+    ],
+    "objects": [
+      "CoreGraphics.o",
+      "LinuxLocalization.o",
+      "Trio.o"
+    ],
+    "originalSources": 73,
+    "reference": "3491b2b12894cabc5701f9b036be00e25c685485",
+    "shared": "350f580a22412e235d803f17d90c2e5af0a737bc",
+    "sharedFiles": 188
+  },
+  "program": "618e8dda266df5168b34f81003ee513cb5a50306295df65e687322f071ddda62",
+  "source": "c7fdaae98269c566746ef1b85ea72625f11607dea68ffb4614100c1b87730044"
+}

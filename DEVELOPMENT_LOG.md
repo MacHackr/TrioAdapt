@@ -5647,3 +5647,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Originalkurven zu 007 sind nun in beiden Modellvarianten bis zum Ende geprüft. 60/96 Fälle, 138.240 Schritte, SHA-256 der Teiltabelle be8b8229fb34bfb419619502af296d149e16ba97842a2f734e5db1d59dc96d87.
 - Einzelne bereits gerechnete Fälle des folgenden Profils bleiben außerhalb der Teiltabelle. Regulärer Abschluss weiterhin erst nach allen acht Profilen.
+
+## 2026-12-27 18:14 · 520 · App-Gegenprobe · Erste lokale Berechnung bestätigt
+
+- Die ausführbare Gegenprobe 618e8dda266df5168b34f81003ee513cb5a50306295df65e687322f071ddda62 hat 009/4104 bei eintägigem Minderbedarf mit festem Profil im leeren Arbeitsordner ohne archivierte Eingangsdaten neu berechnet. 192 Stundenfortschritte und 1.728 Messzeitpunkte ohne Lücken.
+- Originalprojektion einschließlich Sensordaten, Faktoren, null Eingriffen, acht simulierten Rettungen und sämtlichen Modellbereichen in Python und mit der Swift-Ansicht geprüft. Sechs weitere Fälle laufen getrennt. Kein Apple-SDK- oder Gerätetest.
