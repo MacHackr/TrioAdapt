@@ -17,22 +17,27 @@ VALUES = ("left", "right", "difference", "lo", "hi", "lower", "equal", "higher")
 
 def comparison(file="primary-vs-trio"):
     meta = json.loads(read(ANALYSIS / (file+".json")))
+    return checked_comparison(meta, rows(ANALYSIS / (file+".csv")), "primary", "adapt", "trio", 8, 32)
+
+
+def checked_comparison(meta, data, plan, left, right, subjects, pairs, selected=METRICS):
+    require((meta["plan"], meta["left"], meta["right"]) == (plan,left,right), "Different comparison")
     result, checks = {}, {}
     for item in meta["gate"]["checks"]:
         category = (item["scenario"], item["policy"], item["metric"])
         require(category not in checks, "Duplicated criterion")
         checks[category] = item
     require(len(checks) == 14, "Incomplete permanent comparison")
-    for row in rows(ANALYSIS / (file+".csv")):
+    for row in data:
         scenario, policy, metric = [row[k] for k in ("scenario", "policy", "metric")]
-        if metric not in METRICS:
+        if metric not in selected:
             continue
         key = scenario+"-"+policy
         stats = {k: number(row[k]) for k in VALUES}
-        require(row["plan"] == "primary" and row["option"] == "nominal" and row["n_pairs"] == "32"
-                and row["n_subjects"] == "8" and row["left_arm"] == "adapt" and row["right_arm"] == "trio",
-                "Changed primary comparison")
-        require(stats["lower"]+stats["equal"]+stats["higher"] == 32, "Unpaired sample")
+        require(row["plan"] == plan and row["option"] == "nominal" and row["n_pairs"] == str(pairs)
+                and row["n_subjects"] == str(subjects) and row["left_arm"] == left and row["right_arm"] == right,
+                "Changed comparison")
+        require(stats["lower"]+stats["equal"]+stats["higher"] == pairs, "Unpaired sample")
         require(isclose(stats["left"]-stats["right"], stats["difference"], abs_tol=1e-10), "Wrong direction")
         item = checks.get((scenario, policy, metric))
         if item:
@@ -42,7 +47,7 @@ def comparison(file="primary-vs-trio"):
         require(metric not in group, "Repeated entry")
         group[metric] = stats
     require(set(result) == {s+"-"+p for s in SCENARIOS for p in POLICIES}, "Missing scenario")
-    require(all(set(group) == set(METRICS) for group in result.values()), "Missing metric")
+    require(all(set(group) == set(selected) for group in result.values()), "Missing metric")
     tested = [m for group in result.values() for m in group.values() if "point" in m]
     require(len(tested) == 14 and all(i["point"] for i in tested) == meta["gate"]["point_pass"]
             and all(i["interval"] == "meets" for i in tested) == meta["gate"]["interval_pass"],
