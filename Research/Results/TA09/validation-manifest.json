@@ -1,0 +1,36 @@
+{
+  "binary_sha256": "d780d606bf78646744158a49a37b268a17fab144636c972604d40a519ac7accc",
+  "design_sha256": "1df2afb9affe8595f07a1d7bd311ea75d7fc1f9d5cbf88a1300aeea3672416b4",
+  "events_sha256": "3dfe908644f378e4f19d1c15cebd9a89946d1fb739b9792d60a62239b3a4a4b1",
+  "inputs": {
+    "ForecastSelection.swift": "f19c0e6b9c5069a45241d6f11970ac6491d4eabc999eab876f003e05a18df5d3",
+    "MealSelection.swift": "063d72fe22b52277fa3d303d6c50a5476dca2e8705c862976390740af2312164",
+    "MealTrees.swift": "acf2a0feb26100626d56790c75b162b29275df125d8b94296d30819a639bff00",
+    "NOTICE.md": "f02baaaef941c48296f7c39a66d2d5d82bd7764ab898fa7e5d44e6fcca8398f5",
+    "NoticeRanks.swift": "d5d815a851c1aa54aa0fbfbb4c674e60cf9e471368ec0465caed8387157eff84",
+    "cadence-combined.csv": "c90a8533a950e8bf9b0d766fcdc86c7321d55d42ff48cd2825da6794b6f57baa",
+    "cadence.py": "df33859354addfaa9a301a1e5492a84656f82b2e2d5ba62cae26a32ddbd069be",
+    "capture.json": "19b779285e8f613f6ab2b01d3bf7eb8f8acf2ba17f72076ac7e592529c383d9c",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "notice.py": "6a0fbedc17c0b11f99f44b66b7fe41396880d7f169316eef732ce41d8ba46233",
+    "notice_audit.py": "67940629577c236a1f7f304d5e1f57d958194ed4159a6c54ea3e172b21c89ac2",
+    "notice_model.py": "aca7e63917956aa5a046f6588361fa7a73ca8d8dc52649fd9a9409bd0e70f805",
+    "notice_runner.py": "8a695003cfa0c2b42a2a0fa10ed3942336d37a66356573b2ea2fb75ec0ae8213",
+    "parity.json": "94edcd2a458e4d48955bcfa0efb6abfe03b7e150d01046afcf50c644bc61201c",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "ranking.json": "785fa260e66de2cd01e2ba2e21f881c47e68c9d50e5970310f453978398d447a",
+    "validation-combined-constant-current-memory.csv": "2c309ef45e175ba52c98f6acf224b5cf083320da62266c54dfe9356e720e4e39"
+  },
+  "plan": "validation",
+  "policies": [
+    "daily",
+    "unlocked",
+    "spaced",
+    "notice",
+    "late"
+  ],
+  "runs": 400,
+  "trials_sha256": "a0401927c9e61830734aea11a8cb41d89070391aed7ed49d33c8088ebabe0456",
+  "tz": "Europe/Berlin"
+}

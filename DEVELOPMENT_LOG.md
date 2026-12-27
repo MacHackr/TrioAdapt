@@ -1966,3 +1966,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Lückenmuster, in keiner sämtliche Bedingungen erfüllt. Das
   Verfahren bleibt ein eigener Vergleichsarm. Keine Ersetzung
   der bisherigen Wahl von TA‑04 oder TA‑07.
+
+## 2026-12-27 02:28 · 143 · TA‑09 · Vorlauf auf 101–108 und 201–208
+
+- Die letzten 1.200 geschlossenen Verläufe der ursprünglichen
+  Prüfung und beide Terminanalysen gespeichert. Die drei
+  gleichwertigen Verfahren bleiben über alle 640 Fallgruppen
+  identisch. Nur die Sperre spart Termine.
+- Bei TA‑09b unterscheidet der Vergleich mit der reinen Schranke
+  zusätzliche frühe Termine und gewonnene Vorlaufzeit. Das
+  Gedächtnis braucht auf 101–108 bei steigendem Bedarf 40 statt
+  elf Termine für sechs Stunden Vorlauf. Die elf Änderungen
+  bleiben gleich. Beim Abfall ohne Gedächtnis war eine kurzfristige
+  Ergänzung nötig. Die Vergleiche mit dem Original folgen
+  gruppenweise nach dessen vollständigen Reihen.

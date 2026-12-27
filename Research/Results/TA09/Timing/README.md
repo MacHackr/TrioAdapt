@@ -162,3 +162,36 @@ Wegen der geringen Zahl kurzfristiger Termine in der Vergleichsgruppe
 schließt das Intervall ihrer Verringerung in beiden Richtungen null
 ein. Gerade bei stabilem Bedarf zeigt die hohe Zahl leerer Termine
 die geringe Trennschärfe der frühen Prognose in dieser Modellfamilie.
+
+## Früh planen oder erst zehn Minuten vorher entscheiden
+
+Für [101–108](transfer-schedules.json) und [201–208](validation-schedules.json)
+bleiben in allen Vergleichen die Tagesverläufe und Änderungen der
+täglichen Prüfung erhalten. Die Tabelle gilt für den Regler mit
+Mahlzeitengedächtnis. In diesen vier Zeilen waren sämtliche
+hybriden Termine schon sechs Stunden im Voraus bekannt.
+
+| Profile und Bedarf | Sperre | Hybrid | Nur 10 min | Mehr Termine für Vorlauf | Änderungen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 101–108 Anstieg | 71 | 40 | 11 | 29 | 11 |
+| 101–108 Abfall | 72 | 44 | 11 | 33 | 10 |
+| 201–208 Anstieg | 38 | 19 | 2 | 17 | 2 |
+| 201–208 Abfall | 37 | 19 | 6 | 13 | 5 |
+
+Die beiden Zielgrößen sind weniger Termine als bei der einfachen
+Sperre und weniger kurzfristige Termine als bei der reinen
+Schranke. Bei 101–108 schließen die Profilintervalle in beiden
+Richtungen und für beide Regler null aus. Bei 201–208 trifft das
+nur für den Abfall zu. Für den Anstieg reicht das Intervall der
+eingesparten kurzfristigen Termine von null bis 0,75 je Fall.
+
+Beim Regler ohne Mahlzeitengedächtnis zeigt sich auf 101–108
+auch die Grenze der frühen Entscheidung. Bei dauerhaftem Abfall
+entstehen 46 frühe Termine und eine späte Ergänzung. 18 Änderungen
+waren früh erfasst, die 19. brauchte den späten Termin. Der
+[zugehörige Verlauf](short.json) erscheint bei dauerhaftem und
+eintägigem Abfall am ersten Tag zweimal, da beide Anfänge gleich
+sind. Die reine Schranke benötigt hier 23 Termine bei dauerhaftem
+Abfall. Aus den eingesparten Terminen gegenüber einer täglichen
+Prüfung lässt sich kein Rückgang der tatsächlichen Änderungen
+durch die Zeitplanung ableiten.

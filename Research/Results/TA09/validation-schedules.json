@@ -1,0 +1,71 @@
+{
+  "bootstrap": {
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "profile"
+  },
+  "directions": [
+    {
+      "against": "unlocked",
+      "arm": "combined",
+      "checks": {
+        "fewer_invitations": false,
+        "no_missed": true,
+        "same_history": true,
+        "unchanged_edits": true
+      },
+      "comparator": "combined",
+      "passed": false,
+      "policy": "notice",
+      "scenario": "up"
+    },
+    {
+      "against": "unlocked",
+      "arm": "combined",
+      "checks": {
+        "fewer_invitations": false,
+        "no_missed": true,
+        "same_history": true,
+        "unchanged_edits": true
+      },
+      "comparator": "combined",
+      "passed": false,
+      "policy": "notice",
+      "scenario": "down"
+    },
+    {
+      "against": "unlocked",
+      "arm": "memory",
+      "checks": {
+        "fewer_invitations": false,
+        "no_missed": true,
+        "same_history": true,
+        "unchanged_edits": true
+      },
+      "comparator": "memory",
+      "passed": false,
+      "policy": "notice",
+      "scenario": "up"
+    },
+    {
+      "against": "unlocked",
+      "arm": "memory",
+      "checks": {
+        "fewer_invitations": false,
+        "no_missed": true,
+        "same_history": true,
+        "unchanged_edits": true
+      },
+      "comparator": "memory",
+      "passed": false,
+      "policy": "notice",
+      "scenario": "down"
+    }
+  ],
+  "passed_both": {
+    "combined": false,
+    "memory": false
+  },
+  "plan": "validation",
+  "scope": "schedules"
+}

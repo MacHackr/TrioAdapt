@@ -114,3 +114,32 @@ die Änderungen aller Glukoseendpunkte und Folgetage für die
 unterschiedlichen Zeitpläne. Eine eigene Frage ist, ob der
 [zusätzliche späte Kontrollpunkt](Timing/README.md) die frühe
 Planung selektiver machen kann.
+
+## Zwei weitere Wiederholungen mit dem Hovorka-Modell
+
+Auf [101–108](transfer-schedules.json) und [201–208](validation-schedules.json)
+sind weitere 800 und 400 Experimente abgeschlossen. Erneut sind
+alle 240 Dreiergruppen aus Sperre, Vorlauf und kurzfristiger
+Erweiterung identisch. Die frühe Regel erfüllt bei keinem Regler
+die zusätzliche Bedingung für eingesparte Termine.
+
+Die folgende Tabelle zeigt das Mahlzeitengedächtnis. Jede Zelle
+mit zwei Zahlen nennt angebotene Termine und tatsächliche
+Änderungen in der Simulation. „Ausgelassen“ zählt separat, an wie
+vielen Tagen der jeweilige Verlauf unter dem starren Zweitagesplan
+einen zulässigen Anlass ohne Termin hat. Wegen des anschließend
+abweichenden Verlaufs ist das keine Differenz der Änderungen.
+
+| Profile und Bedarf | Täglich | Sperre oder Vorlauf | Zweitagesplan | Ausgelassen |
+| --- | ---: | ---: | ---: | ---: |
+| 101–108 Anstieg | 80 / 11 | 71 / 11 | 32 / 5 | 5 |
+| 101–108 Abfall | 80 / 10 | 72 / 10 | 32 / 4 | 10 |
+| 201–208 Anstieg | 40 / 2 | 38 / 2 | 16 / 0 | 2 |
+| 201–208 Abfall | 40 / 5 | 37 / 5 | 16 / 2 | 6 |
+
+Die [Prüfereignisse der ersten](transfer-events.csv) und
+[zweiten Gruppe](validation-events.csv) enthalten auch die
+eintägigen Wechsel und den stabilen Verlauf. Alle vier bisher
+untersuchten Gruppen sprechen gegen einen zusätzlichen Nutzen
+der ursprünglichen Vorlaufregel. Eine spätere, exakt berechenbare
+Ergänzung wird [getrennt ausgewertet](Timing/README.md).
