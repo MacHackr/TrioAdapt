@@ -6011,3 +6011,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Fünf Verfahren, je acht Auslassungen und vollständige Auszählung der geordneten Profilziehungen. Alle 70 Intervallentscheidungen bestätigt.
 - Einzig das Entfernen von Profil 107 beim Wechselfilter mit Gedächtnis führt für eine Auslassung zu 14/14. Die vollständige Gruppe mit 107 bleibt maßgeblich. Für drei Verfahren erreicht keine erneute Gewichtung durch die betrachteten Ziehungen alle 14 Bedingungen.
+
+## 2026-12-27 22:21 · 586 · Zweites Modell · Gegensätzliche erste Entscheidung bei Profil 105
+
+- 192 Vergleiche mit gemeinsamer Vorgeschichte und unterschiedlichen zukünftigen Störungsdauern gegen die Tagesziele des Originals geprüft.
+- Für 105/8102 bei Rückgang mit dem ersten Entwurf legen die erfolgreichen Pläne gegensätzliche erste Schritte fest. Keine der 256 mit Vorwissen erfolgreichen Kombinationen ist mit gemeinsamer erster Entscheidung erreichbar.

@@ -1,0 +1,28 @@
+{
+  "answers": 576,
+  "comparisons": 589824,
+  "goal_sha256": "372d47169296b7f9c501b48c496b1cfc2e8a1d694aeedf9c6d2a3ab7a0ad672f",
+  "groups": 36,
+  "inputs": {
+    "FIRST_REVIEW.md": "c4029721c2931b606fdef726a7d805be1f3d20f32c24f1dfda9d5a1f59cff27e",
+    "first_review.py": "402f5c3dad28caaae8f42722fc1b62164931c016f04123e1ce5414ae7d9c6bf9",
+    "first_review_report.py": "26d2bfdb07b7d4c8d2986c15c34b35260e7c0274f40e147f1b87a512b381d0db",
+    "necessity.py": "cec9cfb763ca1d8c5718e9afc876f03d55ea52c4b0344fa60a3eb21619157b99",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "paired_time.py": "54b2c9d42f739e2b1e1385a495bc200b888b2e0f0219cc939b1cb01f92253dea",
+    "paired_trace.py": "2ff796d80be030cb4caebad5ead346e39a9ef22cc77cfd37260d7cc55bbf6371",
+    "schedule_analysis.py": "ca4c96da0e2b5add9133e21b3d33dd2d7874d5d26c0ba7f1b4a25717ec74c0b2",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4",
+    "schedule_runner.py": "a8db8f8a853e3247817360c08906c0dd139db4ce275b5d8cb467f483e6067adb"
+  },
+  "matched": "ed02c5493afb37723d2e4c9e27bc89dc7f5c56f2b9ee07ac5f54309f17cb0a8a",
+  "outputs": {
+    "transfer-trio-groups.csv": "5da1a50bb11dbcabba7da3e8867bc5a3404fd8950cacbac62f360addd47f0c9e",
+    "transfer-trio-pairs.csv": "371877ad75e37e702b7e7e8a1ad83e58eb70c48ee838fb43996f49d1fdb5bc22"
+  },
+  "pairs": 192,
+  "plan": "transfer",
+  "schedules": "60b581cf4f302d81e60f3f89b6b399ec435dd309c6d99058fd71795829600b82",
+  "target": "trio"
+}

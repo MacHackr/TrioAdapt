@@ -222,3 +222,29 @@ allgemeine Unmöglichkeit für andere Regler oder Regeln.
 [Einzelentscheidungen](offset-trio-pairs.csv) ·
 [Gruppenergebnisse](offset-trio-groups.csv) ·
 [Nachweis](offset-trio.json)
+
+## Zweites Modell · Gegensätzliche erste Entscheidung bei Profil 105
+
+Für 105/8102 ist beim ersten Prüftermin noch nicht erkennbar,
+ob der Bedarf anhaltend oder nur für einen Tag fällt. Der erste
+Entwurf sieht in beiden Fällen dieselbe Vorgeschichte. Als Ziel
+gelten die drei Sensorzeiten des jeweils täglich geprüften Trio.
+
+- **Anhaltender Rückgang**. Genau 16 der 32 Terminpläne erreichen
+  das Ziel. Alle erfordern den ersten Termin, mindestens eine
+  Änderung ist nötig. Trio hat zwei Änderungen.
+- **Eintägiger Rückgang**. Die übrigen 16 Terminpläne erreichen
+  das Ziel. Alle lassen den ersten Termin aus, das Minimum liegt
+  bei null Änderungen. Trio hat eine Änderung.
+
+Mit Vorwissen gäbe es 256 Kombinationen erfolgreicher Pläne, alle
+mit weniger Änderungen. Keine davon hat dieselbe erste Entscheidung.
+Auch eine spätere perfekte Kenntnis der Störungsdauer löst diesen
+Konflikt nach dem ersten Schritt nicht mehr. Die Aussage gilt für
+diese Regel, diesen Fall und die festgelegten Ziele. Bei Anstieg
+verfehlt der erste Entwurf in allen 16 Paaren mindestens eines der
+beiden Ziele bereits bei bekannter Dauer.
+
+[Einzelentscheidungen](transfer-trio-pairs.csv) ·
+[Gruppenergebnisse](transfer-trio-groups.csv) ·
+[Nachweis](transfer-trio.json)
