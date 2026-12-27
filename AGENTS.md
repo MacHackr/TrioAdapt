@@ -393,3 +393,10 @@ If access fails, preserve the commit locally and report the failure.
   consecutive low readings, but the longest low run includes shorter
   spans. Missing observations split runs even if the next value
   is low. A date change alone is not an interruption.
+- `app_plasma.py` generates only retrospective model zone changes,
+  separately from the original sensor projections. Run it with
+  `--write` for each complete app-data plan after verifying its
+  original pack. Keep the unrounded state at the start of the step
+  separate from the within-step minimum. Run the read-only `all`
+  audit after all seven plans, plus `all --raw` on a full cache.
+  A model state must never enter a controller or a hardware adapter.

@@ -5097,3 +5097,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die niedrige Sensorzeit sinkt beim täglichen Rückgang in sechs der acht Paare, bei 306 aber mit einem zusätzlichen Abschnitt und weniger Zielzeit. In den beiden Paaren mit weniger Änderungen und günstigen oder gleichen Sensoranteilen keine zusätzliche Zunahme von Abschnitten oder Rettungen.
 - Bei 308 sind im Anstieg 30 Minuten niedrig, davon 20 am Stück. Alle 80 Paare und zehn Gruppen gegen die Quellen geprüft.
+
+## 2026-12-27 13:39 · 410 · Sensor und Modellplasma nach dem Abschluss eines virtuellen Versuchs
+
+- `app_plasma.py` erzeugt zu einem vollständig geprüften Sensorpaket nach dem Lauf eine getrennte Liste der Bereichswechsel des Modellplasmas. Jede Projektion verlangt die Identität des vollständigen Rohverlaufs und aller 1.728 Sensorwerte. Keine Abgaben oder Modellparameter in der Ergänzung.
+- Eigene Zählung für zeitgleiche Unterschreitung, einseitige Unterschreitung, beidseitige Nichtunterschreitung und zwei Fälle mit Sensorlücke. Die ungerundeten Punktwerte werden getrennt vom späteren Tiefstwert behandelt. Die sechs Kategorien müssen je Schwelle exakt 8.640 Minuten ergeben.
+- Fünf Tests bestanden, darunter 5.460 mögliche kurze Bereichsfolgen, exakte Grenzen, Lücken, eine verwechselt zugeordnete Quelle und unzulässige Übergänge. Archivierung der bereits geprüften Gruppen läuft.

@@ -84,3 +84,64 @@ Der letzte Aufruf verlangt alle vollständigen Tabellen und die
 Prüfsummen unter `Research/Results/Exposure/`. Kein Rohcache
 oder Zugriff auf ein Gerät ist nötig. Eine fehlende vollständige
 Tabelle wird nie durch den aktuellen Zwischenstand ersetzt.
+
+## Wenn Sensor und Modell voneinander abweichen
+
+Die zweite Ansicht stellt zwei Signale aus **demselben** virtuellen
+Regelkreis gegenüber. Der Regler sieht nur erlaubte Beobachtungen
+einschließlich der simulierten Sensormessung. Alle Angaben zum
+inneren Zustand des Modells werden **nach Abschluss** eines
+synthetischen Versuchs ausgewertet. Das sind keine Blutmessungen.
+Die Kategorisierung verwendet den Wert `plasma` am Anfang eines
+Takts, nicht den tiefsten Wert innerhalb der folgenden fünf Minuten.
+
+Für jede Schwelle werden die 1.728 ausgewerteten Takte in sechs
+disjunkte Kategorien aufgeteilt. Die Tabelle gibt Minuten an.
+
+| Spalte | In diesem Takt unter der Grenze |
+|---|---|
+| `both` | Sensor und Modellplasma |
+| `sensor_only` | Sensor, Modellplasma an oder über der Grenze |
+| `model_only` | Modellplasma, Sensor an oder über der Grenze |
+| `missing_low` | Modellplasma, Sensorwert fehlt |
+| `missing_other` | Modellplasma an oder über der Grenze, Sensorwert fehlt |
+| `neither` | Beide an oder über der Grenze |
+
+Die Summe jeder Zeile beträgt 8.640 Minuten. Bei fehlenden
+Sensorwerten zählen die beiden Lückenkategorien nur für die
+Modellauswertung. Diese Unterteilung bestimmt **keine** Ursache
+für die Abweichung. Sensorverzögerung, Störungen und die Modellwahl
+beeinflussen beide Verläufe.
+
+### Anzeigeprojektion und Nachrechnung
+
+`app_plasma.py` ergänzt die bestehenden synthetischen
+Referenzpakete um getrennte, kompakte Bereichswechsel in
+`Trio/Resources/TrioAdaptPlasma`. Das Originalpaket bleibt byteweise
+unverändert. Zu jedem Fall sind nur der bekannte SHA-256-Wert des
+Rohverlaufs und die Wechsel gespeichert. Jedes Paar aus Takt und
+neuem Bereich gilt bis zum nächsten Wechsel. Der erste Eintrag
+gehört zu Takt 0 der Auswertung. Codes 0 bis 3 stehen für
+unter 54, mindestens 54 und unter 70, 70 bis 180 einschließlich
+sowie über 180 mg/dl. Die Einordnung geschieht vor jeder Rundung.
+Weder der Einlauf noch Stoffwechselparameter oder Abgaben stehen
+in diesen Ergänzungen.
+
+```sh
+# Nach Freigabe der Glukosetabellen und der zugehörigen Sensorpakete
+python3 Research/Study/app_plasma.py validation --write
+# Prüfung anhand von Messdatei, Prüfsummen und vorhandenen Paketen
+python3 Research/Study/app_plasma.py validation
+# Vollständige Rekonstruktion aus den historischen Verlaufsdateien
+python3 Research/Study/app_plasma.py validation --raw
+# Am Ende alle sieben Gruppen ohne Rohcache prüfen
+python3 Research/Study/app_plasma.py all
+```
+
+Der vollständige Abgleich erfordert 96 Paare von Anzeigedateien
+und 1.016 Verläufe in den Gruppen `primary`, `stress`, `transfer`,
+`validation`, `cadence`, `coordination` und `offset`. Die
+Prüfung ohne Rohcache bestätigt Dateizusammenhang, Bereiche,
+Beobachtungszeiten und Überlappungen anhand der veröffentlichten
+Zeitreihen. Erst mit `--raw` wird jeder einzelne Wechsel nochmals
+direkt aus den ungerundeten Modellwerten bestimmt.
