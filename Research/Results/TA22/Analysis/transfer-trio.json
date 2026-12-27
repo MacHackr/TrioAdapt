@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "band_analysis.py": "08fd7a88d40f1d301fffe62f98ed23988395f674ef0987dbc7b74169836b0e46",
+    "band_runner.py": "069f4eb03497aea56be162047842b8d682b4c929065e45f95bf1b62759104bbf",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "measurements": "e00c28c7758005f4fd2a318c0439eea1443e36bd4b0e99d2d92cf75bc5390daa",
+    "pool_analysis.py": "c0bd00c030b3244aa76814e3400cf0dc3df65c90fd740b069c8430f24c77c598",
+    "trio": "837ab2740fe11efd5de4982e0ea3bb1fcb9a9133a8b5f60076a0c6b6d4ecd66f"
+  },
+  "outputs": {
+    "transfer-onlineBand-vs-trio.csv": "367afea61883aad1a5710cc677f391144305214ffc19889705d0425e7c91ff1d",
+    "transfer-onlineBand-vs-trio.json": "b3c9c94dbb831dd7679692df2a991267f6471187da5520b00836ce1dc4b4dd6a",
+    "transfer-staticBand-vs-trio.csv": "c3e4b2830f8ae9bb54211b28f3707e471de32ce93d2c263edc660f9092c6ad53",
+    "transfer-staticBand-vs-trio.json": "bdf96d322bdf86a733d58e8294fd341143abdabcb64226b27de112b387865f57"
+  },
+  "plan": "transfer"
+}

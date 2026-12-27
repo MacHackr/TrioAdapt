@@ -6021,3 +6021,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Zu den 480 bestätigten Simulationen und 60.992 erneut berechneten Stunden beide Vergleiche mit der Referenz erzeugt und geprüft. Die gelernte Mischung erfüllt sechs statt vier der 14 Punkte.
 - Unter täglicher Prüfung sinkt die Zielzeit bei beiden Störungsrichtungen. Beim Rückgang bleibt die Zahl der Änderungen gleich.
+
+## 2026-12-27 22:22 · 588 · TA‑22 · Lernende Vorhersagegrenzen gegenüber Trio auf 101–108
+
+- 480 Simulationen und 1.452.664 Prognosen überprüft. Die Vergleiche beider Varianten mit der unveränderten Referenz liegen vollständig vor.
+- Das lernende Verfahren unterschreitet die Zielzeit bei beiden dauerhaften Änderungen mit und ohne Nachstellen. Die Zeit unter 70 steigt in allen vier Feldern. Bei Rückgang unter täglicher Prüfung entstehen 57 zusätzliche simulierte Rettungen.

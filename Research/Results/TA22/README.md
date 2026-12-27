@@ -384,3 +384,22 @@ diesem Versuch kein gemeinsamer Vorteil.
 [Gemeinsame Fälle](Analysis/stress-agreement.csv) ·
 [Feste Grenzen](Analysis/stress-onlineBand-vs-staticBand.csv) ·
 [Erster Entwurf](Analysis/stress-onlineBand-vs-adapt.csv)
+
+## Lernende Vorhersagegrenzen gegenüber Trio auf 101–108
+
+Beim Anstieg fehlen ohne Nachstellen im Mittel 0,007 Punkte
+Zielzeit. Trotz des geringen Unterschieds steigt die Zeit unter
+70 um 0,691 Prozentpunkte. Bei täglicher Prüfung werden zwei
+Änderungen eingespart, die Zeit unter 70 liegt 0,401 Punkte höher.
+
+Bei Rückgang mit täglicher Prüfung verfehlt das Verfahren alle
+vier Bedingungen in diesem Feld. Die Zielzeit fällt um 2,337
+Punkte, die Zeiten unter 70 und 54 steigen um 1,374 und 0,094
+Punkte. Die Zahl der Änderungen steigt von 20 auf 23, die Zahl
+der simulierten Rettungen von 85 auf 142. Insgesamt werden vier
+von 14 Punktkriterien erfüllt. Die feste Variante erreicht fünf.
+Beide verfehlen die gemeinsame Anforderung.
+
+[Lernende Grenzen](Analysis/transfer-onlineBand-vs-trio.csv) ·
+[Feste Grenzen](Analysis/transfer-staticBand-vs-trio.csv) ·
+[Prüfbeleg](Analysis/transfer-trio.json)
