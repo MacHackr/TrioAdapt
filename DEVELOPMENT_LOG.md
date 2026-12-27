@@ -5184,3 +5184,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden weiteren Gruppen 403/9301 und 403/9302 ergänzen die feste Vergleichsbasis auf 60/80 vollständige Verläufe. Erneut beide Direktauswertungen mit insgesamt 17.248 Referenzaufrufen abgeglichen.
 - SHA-256 der Teiltabelle `881ea02dc96467a9161106b64b853c54ea2caead88f4bab63aca6de0a8b13027`. Die zwei zusätzlichen iPhone-Pakete aus den Rohverläufen erstellt. Alle sechs Pakete gegen die Tabelle geprüft. Die gemeinsame Auswertung folgt mit 404.
+
+## 2026-12-27 14:38 · 426 · TA‑23 · Entscheidungsfolgen und exakte Restgrenzen
+
+- Die Tagesgrenzen für drei historische Prüfregeln als Stückzahlen abgebildet. Der neue Auswerter filtert die zulässigen Vergleichsverläufe bei jeder tatsächlichen Änderung. Gleiche Änderungsfolgen erfordern identische Tageswerte bis zur nächsten Entscheidung einschließlich der sechsten Tagesbilanz am Ende.
+- Nach dem Verlassen aller belegten Verläufe wird nur noch das Maximum möglicher weiterer Änderungen berechnet. Unabhängige vollständige Aufzählung aller 243 Richtungsfolgen je Kalender, aller 32 Kalender und aller zulässigen Präfixe bestätigt Unter- und Obergrenzen.
+- Neun Tests bestanden, darunter unbekannte Glukose bei bereits feststehender Änderungszahl, Abzweigen in den festen Verlauf und eine durch Sperre wirkungslose Änderung der Auslösebedingung. Die Gegenproben an den Simulationen folgen getrennt.
