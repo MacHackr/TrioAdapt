@@ -6174,3 +6174,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 23:47 · 617 · Vollständige Originalexporte für cadence-trio
 
 - 8 Profilarchive mit 40 separat neu ausgewerteten CSV-Verläufen und 92160 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
+
+## 2026-12-27 23:47 · 618 · Zwei Termine für beide Verfahren in der zweiten Modellfamilie
+
+- Die vier Ergebnistabellen zweimal erzeugt und bytegenau abgeglichen. In 27 von 40 Paaren ändert sich außer den Prüfvermerken nichts. Unter 120 entfallenen Gelegenheiten wären 17 Änderungen rechnerisch möglich gewesen. Die ausgeführten Änderungen von Trio sinken von 19 auf 8.
+- Die Kombination mit zweimaliger Prüfung gegen Trio mit gleichem Kalender ergibt 0/0 bei Mehrbedarf und 4/5 bei Minderbedarf. Beim Rückgang fehlen 0,984 Prozentpunkte Zielzeit. Gegen tägliches Trio 4/9 Änderungen und 47/40 Rettungen, gegen gleich häufig geprüftes Trio 47/54 Rettungen. Je sechs von acht Bedingungen, aus verschiedenen Gründen.

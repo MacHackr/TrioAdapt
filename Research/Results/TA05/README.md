@@ -154,3 +154,52 @@ sind damit vier von acht Bedingungen verfehlt. Beim ersten Entwurf
 sind es fünf. Regler und Kalender ändern sich gleichzeitig.
 [Alle fünf Szenarien](cadence-transfer-reference.csv) ·
 [Vergleich mit täglichem Trio](cadence-transfer-reference.json)
+
+## Zwei Termine für beide Verfahren in der zweiten Modellfamilie
+
+Hier werden ausschließlich die Profile 201–208 mit Startwert 9101
+verglichen. In jeder Zeile steht der Versuch mit zwei Terminen links.
+Ein Pluszeichen bedeutet einen größeren Zeitanteil in der jeweiligen
+Sensorzone, angegeben in Prozentpunkten über sechs Tage. Änderungen
+und synthetische Rettungen sind Summen über jeweils acht Fälle.
+
+| Verfahren links / rechts | Bedarf | Änderungen | Δ Ziel | Δ unter 70 | Δ unter 54 | Rettungen |
+|---|---|---:|---:|---:|---:|---:|
+| Kombination / Trio täglich | +25 % | 0 / 2 | +1,685 | 0 | 0 | 0 / 0 |
+| | −25 % | 4 / 9 | −0,969 | +0,210 | −0,152 | 47 / 40 |
+| Kombination / Trio ebenfalls zweimal | +25 % | 0 / 0 | +2,112 | 0 | 0 | 0 / 0 |
+| | −25 % | 4 / 5 | −0,984 | −0,492 | −0,260 | 47 / 54 |
+| Trio / Trio täglich | +25 % | 0 / 2 | −0,427 | 0 | 0 | 0 / 0 |
+| | −25 % | 5 / 9 | +0,014 | +0,702 | +0,109 | 54 / 40 |
+
+**Wer verglichen wird, ändert die Antwort.** Gegenüber täglichem Trio
+hat die Kombination bei Rückgang fünf Änderungen weniger und sieben
+Rettungen mehr. Bei identischen Kalendern spart sie nur eine Änderung
+und benötigt sieben Rettungen weniger. In beiden Vergleichen fehlt
+Zielzeit. Bei Anstieg ändern beide mit dem ausgedünnten Kalender gar
+nichts. Gleichstand bei null zählt nicht als Einsparung. Die Kombination
+erfüllt in beiden Vergleichen sechs von acht Bedingungen, jeweils aus
+anderen Gründen. Auch allein durch den Kalender änderte sich das
+Verhalten des Originals deutlich.
+
+### Wofür wären die ausgelassenen Termine beim Original relevant gewesen?
+
+Von 200 ursprünglichen Gelegenheiten entfallen planmäßig 120. Auf den
+tatsächlichen Verläufen mit zwei Terminen hätte die Regel an 17 dieser
+Stellen eine Änderung erlaubt, an zwei war sie gesperrt und an 101 lag
+kein entsprechender Anlass vor. Die 17 Möglichkeiten werden nicht
+verkettet. Über alle 40 Paare sinkt die Zahl tatsächlich ausgeführter
+Änderungen von 19 auf 8. In 27 Paaren stimmen alle Zeitreihen abgesehen
+von den Prüfvermerken vollständig überein.
+
+| Bedarf | Änderungen zwei / fünf | identischer Verlauf | zulässige Änderung an einem ausgelassenen Termin |
+|---|---:|---:|---:|
+| Anstieg | 0 / 2 | 7/8 | 2/24 |
+| Rückgang | 5 / 9 | 3/8 | 7/24 |
+| Ein Tag höher | 1 / 2 | 6/8 | 2/24 |
+| Ein Tag niedriger | 1 / 5 | 4/8 | 5/24 |
+| Konstant | 1 / 1 | 7/8 | 1/24 |
+
+[Alle Unterschiede mit Modellintervallen](cadence-reference.csv) ·
+[Prüfbeleg](cadence-reference.json) · [Jeder Termin](cadence-trio-events.csv) ·
+[Entfallene Termine](cadence-trio-missed.csv)
