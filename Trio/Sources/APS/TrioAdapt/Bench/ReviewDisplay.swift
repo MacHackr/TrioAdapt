@@ -8,7 +8,7 @@ extension TrioAdapt.Replay {
     var availableSeeds: [UInt64] { isStress ? [5101, 5102] : family.seeds }
 
     var reviewChoices: [TrioAdapt.ReviewPolicy] {
-        if procedure == .notice { return [.standard] }
+        if procedure == .notice || procedure == .deferral { return [.standard] }
         if isStress { return [.fixed] }
         if procedure == .gaps, family != .validation { return [.fixed] }
         if procedure == .gaps || procedure == .memory || procedure.infersChange { return [.fixed, .standard] }
@@ -63,7 +63,8 @@ extension TrioAdapt.Replay {
         case .restart: return "Neustart bei jeder Lücke"
         case .whole: return "Nur vollständige Stunden"
         case .join: return "Messungen aneinanderreihen"
-        case .bound: return "Nur zehn Minuten Vorlauf"
+        case .bound: return procedure == .deferral ? "Jede mögliche Änderung prüfen" : "Nur zehn Minuten Vorlauf"
+        case .firstOpportunity: return "Erste Gelegenheit auslassen"
         case .unlocked: return "Nur Sperrfrist beachten"
         case .noticeOnly: return "Erste Vorlaufregel"
         case .late: return "Erste Regel mit Zusatzprüfung"
@@ -113,6 +114,7 @@ extension TrioAdapt.Readout {
     func inspections(_ policy: TrioAdapt.ReviewPolicy) throws -> [TrioAdapt.DisplayReview] {
         guard cgm.count == Self.count else { throw TrioAdapt.Replay.Failure.incomplete }
         if appointments != nil, policy != .standard { throw TrioAdapt.Replay.Failure.invalidSample }
+        try appointments?.verifyDeferrals(cgm: cgm, edits: edits)
         guard policy != .fixed else {
             guard edits.isEmpty else { throw TrioAdapt.Replay.Failure.invalidSample }
             return []

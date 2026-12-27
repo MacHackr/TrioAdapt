@@ -334,6 +334,45 @@ bezieht sich die Rückkehranzeige nur auf vorher erfolgreich erkannte
 Änderungen. Ergebnisse ohne diese Einschränkung stehen gesondert in den
 Auswertungstabellen.
 
+### TA‑14 · Eine mögliche Änderung einmal auslassen
+
+Im Modellvergleich ist **Einmaliger Prüfaufschub** nur sichtbar,
+wenn das Programm den fest ausgewählten Regressionswert samt
+Schwelle enthält. In der ersten Erhebungsfassung fehlen beide.
+Ein Benutzer kann keine eigenen Koeffizienten eingeben. Die
+Auswahl deckt die 1.040 explorativen Wiederholungen in fünf
+Profilgruppen ab. Die Entwicklungs- und reservierten Testfolgen
+von TA‑14 sind im iPhone-Menü nicht enthalten.
+
+Für einen gültigen Fall bleiben Profil, Startwert, äußere Ereignisse
+und gewählter TrioAdapt-Regler bei den ersten drei Vergleichen gleich.
+Der Standard ist **Kombination**. Bei 301–308 entfällt der erste
+Reglerentwurf wie in der Studie.
+
+| Auswahl | Was läuft neben der erlernten Regel? |
+|---|---|
+| Jede mögliche Änderung prüfen | Zehn Minuten vor der Tagesgrenze wird ein Termin genau dann vorgesehen, wenn eine Ergänzung der beiden fehlenden Messungen noch eine Profiländerung ermöglichen kann. |
+| Fünf Termine | Dieselbe Modellregel prüft an allen fünf Tagesgrenzen. |
+| Erste Gelegenheit auslassen | Unabhängig vom Regressionswert wird die erste geeignete Gelegenheit ausgelassen. |
+| Trio 1.1.0 | Der ursprüngliche Regler mit täglicher Prüfung. Regler und Terminwahl können sich gleichzeitig unterscheiden. |
+
+Die lernende Variante darf höchstens einmal bewusst auf eine noch
+mögliche Profiländerung verzichten. Sie benötigt dafür an einem
+der ersten vier Tage 286 lückenlose Messungen ohne Werte unter
+70 mg/dl. Eine Anhebung muss noch möglich und eine Absenkung
+ausgeschlossen sein. Die erste geeignete Gelegenheit verbraucht
+die Entscheidung auch dann, wenn der Termin bestehen bleibt.
+Die letzten beiden Messungen des Tages sind zu diesem Zeitpunkt
+unbekannt. In der Anzeige werden alle fünf Entscheidungen nochmals
+aus den bis dahin sichtbaren Werten und früheren Änderungen berechnet.
+
+Ein ausgelassener Termin kann rückblickend ohne Anlass geblieben
+sein. Eine entfallene Änderung kann am nächsten Tag nachgeholt werden.
+Deshalb sind Termine, ausgelassene Anlässe und tatsächlich vorgenommene
+Änderungen getrennt zu lesen. Das ist ein virtueller Versuch ohne
+Erinnerungen, Empfehlungen oder Änderungen an einem Therapieprofil.
+Details im [Protokoll](Study/DEFERRAL.md).
+
 ## Was ohne Apple-SDK prüfbar ist
 
 ```bash

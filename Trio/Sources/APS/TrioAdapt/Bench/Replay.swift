@@ -23,6 +23,7 @@ extension TrioAdapt {
         case join
         case whole
         case bound
+        case firstOpportunity
         case unlocked
         case noticeOnly
         case late
@@ -38,6 +39,7 @@ extension TrioAdapt {
         var procedure: Procedure
         var gapPattern: GapSchedule = .pair
         var noticeController: Coordination = .memory
+        var deferralController: DeferralController = .combined
         var dailyTrio = false
 
         init(
@@ -65,6 +67,7 @@ extension TrioAdapt {
             }
             if procedure == .memory { return [.adapt, .combined, .constant, .current] }
             if procedure == .gaps { return [.adapt, .restart, .whole, .join] }
+            if procedure == .deferral { return [.adapt, .daily, .bound, .firstOpportunity] }
             if procedure == .notice { return [.adapt, .daily, .bound, .unlocked, .noticeOnly, .late, .spacedControl] }
             var arms: [Arm] = [.adapt, .ablation]
             if method != nil { arms.append(.original) }
@@ -85,11 +88,13 @@ extension TrioAdapt {
 
         func run(_ arm: Arm, progress: ((Int) -> Void)? = nil) throws -> Readout {
             // The archive uses a .first reference choice for every ungapped method.
-            if family == .offset, !(procedure.infersChange || (procedure == .first && arm == .trio)) {
+            if family == .offset, !(procedure.infersChange || procedure == .deferral || (procedure == .first && arm == .trio)) {
                 throw Failure.invalidSample
             }
             if family == .offset, !availableSeeds.contains(seed) { throw Failure.invalidSample }
-            if procedure == .gaps || procedure == .memory || procedure == .notice || procedure.infersChange {
+            if procedure == .gaps || procedure == .memory || procedure == .notice || procedure == .deferral || procedure
+                .infersChange
+            {
                 guard families.contains(family), family.subjects.contains(subject),
                       availableSeeds.contains(seed), availableScenarios.contains(scenario),
                       reviewChoices.contains(policy), arm == .trio || predictiveArms.contains(arm)
@@ -98,13 +103,14 @@ extension TrioAdapt {
             if procedure == .notice, noticeController != .combined, noticeController != .memory {
                 throw Failure.invalidSample
             }
+            if procedure == .deferral, !deferralControllers.contains(deferralController) { throw Failure.invalidSample }
             if arm == .oppositeStart {
                 guard procedure.infersChange, let paired = otherOffset else { throw Failure.invalidSample }
                 var copy = self
                 copy.seed = paired
                 return try copy.run(.adapt, progress: progress)
             }
-            if arm == .daily, procedure != .notice {
+            if arm == .daily, procedure != .notice, procedure != .deferral {
                 guard policy == .spaced else { throw Failure.invalidSample }
                 var copy = self
                 copy.policy = .standard
@@ -122,6 +128,12 @@ extension TrioAdapt {
                     let loop = try regimeLoop(for: arm)
                     let result = try RegimeHistory.simulate(loop, world: world, progress: progress)
                     history = result.history
+                    return result.samples
+                }
+                if procedure == .deferral, arm != .trio {
+                    let rule = try deferralRule(for: arm)
+                    let result = try DeferralLoop(controller: deferralController, rule: rule).simulate(world, progress: progress)
+                    appointments = .deferral(rule, result.reviews)
                     return result.samples
                 }
                 if procedure == .notice, arm != .trio {

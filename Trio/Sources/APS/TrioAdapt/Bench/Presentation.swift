@@ -111,6 +111,7 @@ extension TrioAdapt.Replay {
         set {
             guard newValue != family, families.contains(newValue) else { return }
             subject = newValue.subjects.lowerBound
+            if !deferralControllers.contains(deferralController) { deferralController = .combined }
             if !availableScenarios.contains(scenario) { scenario = .up }
             seed = availableSeeds[0]
             if !reviewChoices.contains(policy) { policy = reviewChoices[0] }

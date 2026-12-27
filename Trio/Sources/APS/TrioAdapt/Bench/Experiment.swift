@@ -12,6 +12,7 @@ extension TrioAdapt.Replay {
         case regimeMemory
         case gaps
         case notice
+        case deferral
 
         var infersChange: Bool { self == .regime || self == .regimeMemory }
 
@@ -29,7 +30,8 @@ extension TrioAdapt.Replay {
             case .combined: return .combined
             case .reversible: return .reversible
             case .calibrated: return .calibrated
-            case .first,
+            case .deferral,
+                 .first,
                  .gaps,
                  .memory,
                  .notice,
@@ -49,6 +51,7 @@ extension TrioAdapt.Replay {
             case .regimeMemory: return "Bedarfswechsel mit Gedächtnis"
             case .gaps: return "Lernen mit Messlücken"
             case .notice: return "Prüftermine mit Vorlauf"
+            case .deferral: return "Einmaliger Prüfaufschub"
             }
         }
     }
@@ -56,15 +59,17 @@ extension TrioAdapt.Replay {
     var families: [Family] {
         Family.allCases.filter {
             switch $0 {
-            case .coordination: return procedure == .memory || procedure == .notice || procedure.infersChange
-            case .offset: return procedure.infersChange
+            case .coordination: return procedure == .memory || procedure == .notice || procedure == .deferral || procedure
+                .infersChange
+            case .offset: return procedure.infersChange || procedure == .deferral
             default: return true
             }
         }
     }
 
     var availableScenarios: [TrioAdapt.Scenario] {
-        procedure == .gaps || procedure == .notice ? TrioAdapt.TransferTrial.scenarios : family.scenarios
+        procedure == .gaps || procedure == .notice || procedure == .deferral ? TrioAdapt.TransferTrial.scenarios : family
+            .scenarios
     }
 
     /// Keep a stored reference out of a comparison with missing data, including after a picker change.
@@ -75,6 +80,7 @@ extension TrioAdapt.Replay {
         case .regimeMemory: return .memory
         case .gaps: return .restart
         case .notice: return .daily
+        case .deferral: return .bound
         default: return .trio
         }
     }
@@ -90,6 +96,7 @@ extension TrioAdapt.Replay {
              .regimeMemory: return family == .offset ? family.code : "TA‑10c"
         case .gaps: return "TA‑08"
         case .notice: return "TA‑09b"
+        case .deferral: return "TA‑14 · Wiederholung"
         default: return isStress ? "TA‑01 · Belastung" : policy == .spaced ? "TA‑05" : family.code
         }
     }
@@ -101,6 +108,7 @@ extension TrioAdapt.Replay {
             procedure = newValue
             if procedure == .memory || procedure == .notice { family = .coordination }
             if !families.contains(family) { family = .validation }
+            if !deferralControllers.contains(deferralController) { deferralController = .combined }
             if !availableScenarios.contains(scenario) { scenario = .up }
             if !availableSeeds.contains(seed) { seed = availableSeeds[0] }
             if !reviewChoices.contains(policy) { policy = reviewChoices[0] }

@@ -91,7 +91,7 @@ struct TrioAdaptDashboard: View {
                 AdaptPickerLabel(title: "Vergleich", value: name)
             }
             .accessibilityIdentifier("trioadapt.comparator")
-            if let note = selection.regimeNote(for: comparator) {
+            if let note = selection.regimeNote(for: comparator) ?? selection.deferralNote(for: comparator) {
                 Text(note).font(.footnote).foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             } else if selection.procedure == .notice {
@@ -126,7 +126,7 @@ struct TrioAdaptDashboard: View {
             startMinute: selection.startMinute
         )
         .id(
-            "\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)-\(selection.procedure.rawValue)-\(selection.gapPattern.rawValue)-\(selection.noticeController.rawValue)"
+            "\(selection.subject)-\(selection.seed)-\(selection.scenario.rawValue)-\(selection.policy.rawValue)-\(selection.procedure.rawValue)-\(selection.gapPattern.rawValue)-\(selection.noticeController.rawValue)-\(selection.deferralController.rawValue)"
         )
         if selection.undisturbed != nil {
             AdaptPairedView(model: model, comparator: comparator)

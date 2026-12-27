@@ -18,7 +18,11 @@ struct AdaptInspectionView: View {
             DisclosureGroup("Einzelne Entscheidungen", isExpanded: $expanded) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Stunden seit Versuchsbeginn nach dem Einlauf. Jeder Termin sieht nur den vorausgegangenen Tag.")
-                    if primary.appointments != nil {
+                    if let records = primary.appointments?.deferralEvidence, !records.isEmpty {
+                        Text(
+                            "„Kurzfristig“ bedeutet zehn Minuten vor der Tagesgrenze. Ein Strich markiert eine ausgelassene Prüfung. Nur eine Markierung mit Ausrufezeichen bezeichnet eine tatsächlich ausgelassene Änderungsmöglichkeit."
+                        )
+                    } else if primary.appointments != nil {
                         Text(
                             "Früh geplante Termine bleiben bestehen. „Kurzfristig“ bedeutet beim Vorlaufversuch zehn Minuten vor der Tagesgrenze. Ein Strich markiert eine ausgelassene Prüfung."
                         )

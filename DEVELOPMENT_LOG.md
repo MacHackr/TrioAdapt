@@ -3439,3 +3439,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Weiter mit sieben Profilen und der abschließenden Gegenprobe.
 - Die Typprüfung ohne Paketflag für den vorigen Selbsttest erfasste
   161 gemeinsame Dateien und 48 portable Testdateien. Ohne Apple-SDK.
+
+## 2026-12-27 07:12 · 247 · TA‑14 Auswahl und Nachrechnung im vorhandenen iPhone-Modellvergleich
+
+- Der Prüfaufschub ist als weiteres Verfahren im Trio-Tab eingebunden.
+  Fünf frühere Profilgruppen und ihre zulässigen Regler ergeben 1.040
+  Kombinationen. Die ursprüngliche tägliche Trio-Referenz bleibt getrennt.
+  Keine Übernahme von Studien- oder Gerätewerten für die Terminentscheidung.
+- Vor der Anzeige rekonstruiert der Prüfstand alle fünf Angebote aus
+  den jeweiligen 286 Messplätzen und vorigen Änderungen. Der unabhängige
+  Tagesprüfer überprüft danach ausgeführte und ausgelassene Anlässe.
+- Zehn Swift-Tests in drei Suiten bestanden, einschließlich zu kurzer,
+  doppelter und vertauschter Verläufe. SwiftUI-Syntax und Anwendungsgrenze
+  über 954 Swift-Dateien geprüft. Kein Apple-SDK. Ohne eingebettete
+  Auswahl ist der Eintrag unsichtbar und der gelernte Arm gesperrt.
+  Bis zum Einfrieren der Auswahl bleiben die Testfälle geschlossen.

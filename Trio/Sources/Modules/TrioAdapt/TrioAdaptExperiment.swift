@@ -26,6 +26,14 @@ struct AdaptExperimentSetup: View {
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             }
+            if selection.procedure == .deferral {
+                deferralControllerPicker
+                Text(
+                    "Zehn Minuten vor der Tagesgrenze prüft das Modell, ob eine Profiländerung noch möglich ist. Einmal darf es eine solche Prüfung auslassen. Die Entscheidung verwendet nur die bisherigen Messwerte."
+                )
+                .font(.footnote).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            }
             if selection.procedure == .notice {
                 noticeControllerPicker
                 Text(
@@ -77,7 +85,7 @@ struct AdaptExperimentSetup: View {
     private var experimentPicker: some View {
         Menu {
             Picker("Lernverfahren", selection: $selection.procedureChoice) {
-                ForEach(TrioAdapt.Replay.Procedure.allCases, id: \.self) { item in
+                ForEach(availableProcedures, id: \.self) { item in
                     Text(item.title).tag(item)
                 }
             }
@@ -85,6 +93,31 @@ struct AdaptExperimentSetup: View {
             AdaptPickerLabel(title: "Verfahren", value: selection.procedure.title)
         }
         .accessibilityIdentifier("trioadapt.method")
+    }
+
+    private var availableProcedures: [TrioAdapt.Replay.Procedure] {
+        TrioAdapt.Replay.Procedure.allCases.filter { $0 != .deferral || TrioAdapt.DeferralScore.selected != nil }
+    }
+
+    private var deferralControllerPicker: some View {
+        Menu {
+            Picker("Regler für den Prüfaufschub", selection: $selection.deferralController) {
+                ForEach(selection.deferralControllers, id: \.self) { item in
+                    Text(controllerTitle(item)).tag(item)
+                }
+            }
+        } label: {
+            AdaptPickerLabel(title: "Regler", value: controllerTitle(selection.deferralController))
+        }
+        .accessibilityIdentifier("trioadapt.deferralController")
+    }
+
+    private func controllerTitle(_ controller: TrioAdapt.DeferralController) -> String {
+        switch controller {
+        case .adapt: return "Erster Entwurf"
+        case .combined: return "Kombination"
+        case .memory: return "Mahlzeitengedächtnis"
+        }
     }
 
     private var noticeControllerPicker: some View {
@@ -194,7 +227,7 @@ struct AdaptExperimentSetup: View {
     }
 
     @ViewBuilder private var reviewPicker: some View {
-        if selection.procedure == .notice {
+        if selection.procedure == .notice || selection.procedure == .deferral {
             Label("Fünf mögliche Prüfzeitpunkte", systemImage: "calendar.badge.clock")
         } else if selection.reviewChoices.count == 1 {
             Label("Festes Profil", systemImage: "lock")
@@ -221,6 +254,9 @@ struct AdaptExperimentSetup: View {
     }
 
     private var reviewNote: String {
+        if selection.procedure == .deferral {
+            return "Die erste geeignete Gelegenheit verbraucht die Entscheidung, auch wenn der Termin stattfindet. Erst am Ende der sechs Tage lässt sich zählen, ob eine Änderung entfiel."
+        }
         if selection.procedure == .notice {
             return "Die Tagesregel bleibt gleich. Der Versuch zählt eingeplante und kurzfristige Termine. Alle Angaben gelten nur im Modell. Es werden keine Mitteilungen versendet."
         }

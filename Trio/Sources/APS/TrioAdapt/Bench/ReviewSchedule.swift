@@ -5,6 +5,7 @@ extension TrioAdapt {
     enum ReviewSchedule: Equatable, Sendable {
         case first(NoticePlan, [NoticePlan.Evaluation])
         case timed(ReviewTiming, [ReviewTiming.Evaluation])
+        case deferral(DeferralRule, [DeferralLoop.Evaluation])
 
         static func simulate<P: VirtualPlant>(
             _ arm: Arm, world: VirtualWorld<P>, controller: Coordination, progress: ((Int) -> Void)?
@@ -57,6 +58,16 @@ extension TrioAdapt {
                 else { throw Replay.Failure.invalidSample }
                 offer = result.invitation
                 observed = actual.actual
+            case let .deferral(rule, records):
+                guard records.count == 5 else { throw Replay.Failure.incomplete }
+                let record = records[number - 1]
+                let choice = record.decision
+                guard choice.number == number, choice.locked == locked, record.potential == potential.rawValue,
+                      choice.scheduled || potential != .down,
+                      choice.scheduled || potential != .up || choice.deferred
+                else { throw Replay.Failure.invalidSample }
+                offer = choice.scheduled ? (rule == .daily ? .calendar : .short) : .omitted
+                observed = record.actual
             }
             let expected: ReviewEvent = offer == .omitted ? .none : potential
             guard expected.rawValue == observed else { throw Replay.Failure.invalidSample }
