@@ -120,3 +120,26 @@ Tag die Zeit unter 70 im Mittel gleich. Trotzdem sind je Seite
 Diese Aufteilung erklärt die [ursprünglichen Anteile](../Analysis/README.md)
 rechnerisch. Sie identifiziert keine einzelne verantwortliche
 Entscheidung.
+
+## Einzelfall 401 mit hohem Startprofil und sinkendem Bedarf
+
+[Gruppen](offset-groups.csv) · [Paare](offset-pairs.csv) ·
+[Lernkurven](offset-learner.json.gz) · [Prüfsummen](offset.json)
+
+Bei täglicher Profilprüfung und Startwert 9302 stimmen im
+Sensor 100 Minuten unter 70 mg/dl zeitlich überein. 35 Minuten
+treten nur bei Trio auf, **355 nur beim Wechselfilter**. Im
+Modellplasma sind es 70 gemeinsame, 70 nur bei Trio und 610
+nur beim Wechselfilter. Aus 320 zusätzlichen niedrigen
+Sensorminuten werden 540 zusätzliche niedrige Modellminuten.
+
+| Zielzeit in Minuten | Nur bei Trio | Nur beim Wechselfilter | Bei beiden | Differenz |
+|---|---:|---:|---:|---:|
+| Sensor | 465 | 210 | 6.235 | −255 |
+| Modellplasma | 725 | 250 | 6.015 | −475 |
+
+Diese Bilanz betrifft den Einzelfall mit dem größten Anstieg
+niedriger Sensorminuten unter den vier Profilen dieser Startlage.
+Über alle vier ist die Sensorzielzeit im Mittel 77,5 Minuten
+kürzer. Bei 15 % zu niedrigem Startprofil beträgt der mittlere
+Verlust 28,75 Minuten.
