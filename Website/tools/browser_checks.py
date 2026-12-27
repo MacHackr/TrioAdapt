@@ -170,6 +170,24 @@ def outputs(page):
     check(page.locator("#assignHeld tbody tr").nth(1).locator("td").all_text_contents() ==
           ["12/12","0","−4","13/14"], "held-out totals")
     assignments.evaluate("e => e.open=false")
+    extra = page.locator("#belastung")
+    extra.evaluate("e => e.open=true")
+    challenge = page.locator("#challengeCase")
+    check(challenge.input_value() == "lenient-down", "changed settings starting case")
+    check(page.locator("#challengeResults dd").all_text_contents()[-2:] ==
+          ["0 / 4","12 / 27"], "lenient setting and rescue totals")
+    check("−0,123" in content("#challengeResults"), "lenient sensor")
+    check(content("#challengeContext b") == "Weitere Schwellen · Dauerhaft −25 %", "full visible condition")
+    page.locator("#challengeSignal [data-channel=plasma]").click()
+    check("−0,058" in content("#challengeResults"), "lenient model")
+    challenge.select_option("strict-up")
+    check("+1,034" in content("#challengeResults") and
+          page.locator("#challengeResults dd").all_text_contents()[-2:] ==
+          ["4 / 7","0 / 1"], "strict up model")
+    page.locator("#challengeSignal [data-channel=sensor]").click()
+    check("+0,966" in content("#challengeResults") and
+          page.locator("#challengeResults .challenge-dots i").count()==48, "strict sensor")
+    extra.evaluate("e => e.open=false")
     check(page.locator("#phoneView .mini-flow b").all_text_contents() ==
           ["215 min","240 min","275 min","145 min"], "device walk-through")
     page.locator("[data-panel=group]").click()

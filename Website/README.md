@@ -71,6 +71,7 @@ der komprimierten Kurven mit den versionierten Dateien verglichen.
 ```bash
 python3 -B Website/tools/study.py
 python3 -B Website/tools/assignments.py
+python3 -B Website/tools/challenges.py
 python3 -B Website/tools/alternatives.py
 python3 -B Website/tools/curves.py primary validation coordination offset
 python3 -B -m unittest discover -s Website/tools -p 'test_*.py'
@@ -92,7 +93,11 @@ Vergleiche aus TA‑25. Der [Profilvergleich](tools/assignments.py) prüft
 die ursprünglichen Prüfsummen aus TA‑26, die Größen der neun
 Teilgruppen, alle 14 Einzelgrenzen und die Summen der vier
 Auswahlregeln über zurückgehaltene Startwerte.
-Die Seite rechnet mit ungerundeten Daten.
+Die [Zusatzversuche](tools/challenges.py) prüfen alle Reizpaare und
+beide Messkanäle der jeweiligen Gruppe. Für jedes Ereignis werden
+die arithmetischen Mittel, Differenzen und Richtungshäufigkeiten aus
+16 Paaren mit der veröffentlichten Analyse abgeglichen. Die Seite
+rechnet mit ungerundeten Daten.
 `Website/data/*.js` sind erzeugte Dateien. Bei absichtlich
 aktualisierten Ausgangsdaten den jeweiligen Generator mit
 `--write` aufrufen und die Kontrolle ohne diesen Schalter wiederholen.

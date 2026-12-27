@@ -680,6 +680,47 @@ footer .brand svg { width: 32px; height: 31px }
   #chapterChoice { padding-inline: 1px }
 }
 
+.challenges[open] { padding-bottom: 28px }
+.challenges p { max-width: 75ch; color: var(--muted) }
+.challenges p.source { max-width: 111ch }
+.challenge-tools { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px; margin: 26px 0 16px }
+.challenge-tools label { display: grid; min-width: 0; gap: 6px; font-size: 15px; font-weight: 580 }
+#challengeCase { max-width: 100%; min-width: 0; width: min(475px,100%); background: white; border: 1px solid #9bb5aa; font-size: 16px; padding: 9px; border-radius: 9px; min-height: 46px; text-overflow: ellipsis }
+#challengeContext { font-size: 16px }
+#challengeResults { padding: clamp(18px,2.7vw,34px); border-radius: 19px; margin-top: 21px; background: #e6eee6; font-variant-numeric: tabular-nums }
+#challengeResults p { font-size: 15px }
+.challenge-columns { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6%; margin-bottom: 27px }
+.challenge-columns h4 { margin: 0 0 15px; font-size: 21px; font-weight: 590; line-height: 1.24; letter-spacing: -.025em }
+.challenge-columns dl { margin: 15px 0 }
+.challenge-columns dl > div, .challenge-counts > div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 14px; justify-content: space-between }
+.challenge-columns dt { font-size: 16px }
+.challenge-columns dd { font-weight: 580 }
+.challenge-difference { font-size: clamp(25px,2.5vw,36px); letter-spacing: -.04em; font-weight: 625; line-height: 1.18; margin-bottom: 4px }
+.challenge-difference small { font-size: 15px; letter-spacing: -.01em; font-weight: 525 }
+.challenge-dots { display: grid; grid-template-columns: repeat(16,minmax(0,1fr)); gap: 3px; margin-bottom: 7px }
+.challenge-dots i { display: block; border-radius: 3px; height: 13px; background: #c1d3cb }
+.challenge-dots i.better { background: var(--teal) }
+.challenge-dots i.worse { background: var(--negative) }
+.challenge-counts { margin-top: 8px; border-top: 1px solid #b9c9c0; padding-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 7% }
+.challenge-counts dd { font-weight: 630 }
+@media (max-width: 1000px) {
+  .challenge-columns { gap: 4% }
+  .challenge-difference small { display: block; margin-top: 3px }
+  #challengeResults p { font-size: 14px }
+}
+@media (max-width: 780px) {
+  .challenge-columns, .challenge-counts { grid-template-columns: minmax(0,1fr) }
+  .challenge-columns { gap: 20px }
+  .challenge-columns article + article { padding-top: 20px; border-top: 1px solid #bccdc4 }
+  .challenge-difference small { display: inline }
+  .challenge-columns h4 { margin-bottom: 9px }
+  .challenge-columns dl { margin: 12px 0 }
+  .challenge-tools label { width: 100% }
+  .challenge-counts { font-size: 16px }
+}
+
+#challengeContext b { display: block; color: var(--ink); margin-bottom: 4px; text-wrap: balance }
+
 </style>
 </head>
 <body>
@@ -966,6 +1007,22 @@ footer .brand svg { width: 32px; height: 31px }
           <div id="assignHeld"></div>
         </div>
         <p class="source">Alle Kombinationen sind nachträgliche Modellrechnungen. Ihre Häufigkeit ist keine Erfolgswahrscheinlichkeit. Die Ergebnisse begrenzen diese Verfahren für diese Profile. Daraus lässt sich keine Auswahl für Menschen ableiten. <a data-doc="Results/TA26/README.md">Profilwahl und Rechenweg ↗</a></p>
+      </details>
+      <details class="fold challenges" id="belastung">
+        <summary><span><b>Wie stabil bleibt der Vergleich?</b><small id="challengeSize">Weitere Versuche</small></span><i aria-hidden="true"></i></summary>
+        <p>Hier tritt immer der erste festgelegte Entwurf gegen Trio 1.1.0 an. In jedem Test laufen beide Regler mit denselben äußeren Einflüssen. Jeder trifft seine eigenen Entscheidungen und erlebt deren Folgen.</p>
+        <div class="challenge-tools">
+          <label for="challengeCase">Versuch
+            <select id="challengeCase"></select>
+          </label>
+          <div class="seg" id="challengeSignal" role="group" aria-label="Messung im Zusatzversuch">
+            <button type="button" data-channel="sensor">Sensor</button>
+            <button type="button" data-channel="plasma">Modell</button>
+          </div>
+        </div>
+        <p id="challengeContext"></p>
+        <div id="challengeResults" aria-live="polite"></div>
+        <p class="source">Acht virtuelle Profile mit je zwei Startwerten. Die Werte in Klammern zeigen das 95-%-Intervall der Differenz beim wiederholten Ziehen ganzer Profile. Die Ergebnisse sind für jeden Versuch separat zu lesen. Aus zwei verschiedenen Startwertreihen lässt sich keine Wirkung der geänderten Annahme allein berechnen. <a data-doc="Results/Analysis/README.md">Gepaarte Auswertung ↗</a></p>
       </details>
       <p class="source">Der erste Entwurf stand vor der Hauptauswertung fest. Weitere Verfahren haben eigene Tests und Vergleichsgruppen. <a data-doc="ARCHITECTURE.md">Entwurf und Alternativen ↗</a></p>
     </section>
@@ -2007,6 +2064,102 @@ window.profileAssignments = {"primary":{"bounds":{"down-fixed":[225,-710,35,25,-
   });
   slider.addEventListener("input",() => { redrawCounts(); storeState({anzahl:slider.value}); });
   renderGroup();
+})();
+
+</script>
+  <script data-source="data/challenges.js">
+window.TrioChallenges = {"settings":[{"option":"nominal","policy":"strict","scenario":"up","values":{"edits":{"higher":1,"left":4,"lower":3,"right":7},"plasma_tbr54":{"hi":0,"higher":0,"left":0,"lo":0,"lower":0,"right":0},"plasma_tbr70":{"hi":0,"higher":0,"left":0,"lo":-0.20616319444444445,"lower":1,"right":0.06872106481481481},"plasma_tir":{"hi":2.466724537037037,"higher":10,"left":93.3738425925926,"lo":-0.29296875,"lower":4,"right":92.33940972222223},"rescues":{"higher":0,"left":0,"lower":1,"right":1},"tbr54":{"hi":0,"higher":0,"left":0,"lo":0,"lower":0,"right":0},"tbr70":{"hi":0,"higher":0,"left":0,"lo":-0.09765625,"lower":1,"right":0.032552083333333336},"tir":{"hi":2.3112883391203702,"higher":8,"left":93.00853587962963,"lo":-0.33275462962962965,"lower":8,"right":92.04282407407408}}},{"option":"nominal","policy":"lenient","scenario":"up","values":{"edits":{"higher":0,"left":0,"lower":0,"right":0},"plasma_tbr54":{"hi":0,"higher":0,"left":0,"lo":0,"lower":0,"right":0},"plasma_tbr70":{"hi":0,"higher":0,"left":0,"lo":-0.20616319444444445,"lower":1,"right":0.06872106481481481},"plasma_tir":{"hi":3.096064814814815,"higher":12,"left":92.96875,"lo":0.15552662037037038,"lower":2,"right":91.46412037037037},"rescues":{"higher":0,"left":0,"lower":1,"right":1},"tbr54":{"hi":0,"higher":0,"left":0,"lo":0,"lower":0,"right":0},"tbr70":{"hi":0,"higher":0,"left":0,"lo":-0.10850694444444445,"lower":1,"right":0.03616898148148148},"tir":{"hi":2.228009259259259,"higher":10,"left":92.47323495370371,"lo":-0.13020833333333334,"lower":6,"right":91.47135416666667}}},{"option":"nominal","policy":"strict","scenario":"down","values":{"edits":{"higher":0,"left":6,"lower":3,"right":9},"plasma_tbr54":{"hi":0,"higher":0,"left":0,"lo":-0.010850694444444444,"lower":1,"right":0.003616898148148148},"plasma_tbr70":{"hi":0,"higher":1,"left":0.6365740740740741,"lo":-0.6474247685185185,"lower":3,"right":0.8861400462962963},"plasma_tir":{"hi":0.5497685185185185,"higher":4,"left":98.07942708333333,"lo":-0.8936451099537037,"lower":5,"right":98.20240162037037},"rescues":{"higher":0,"left":9,"lower":4,"right":23},"tbr54":{"hi":0,"higher":0,"left":0.003616898148148148,"lo":-0.021701388888888888,"lower":1,"right":0.010850694444444444},"tbr70":{"hi":-0.06148726851851852,"higher":0,"left":0.44126157407407407,"lo":-0.7233796296296297,"lower":7,"right":0.7667824074074074},"tir":{"hi":0.3363715277777778,"higher":6,"left":98.25303819444444,"lo":-0.7993344907407407,"lower":5,"right":98.40133101851852}}},{"option":"nominal","policy":"lenient","scenario":"down","values":{"edits":{"higher":0,"left":0,"lower":2,"right":4},"plasma_tbr54":{"hi":0,"higher":0,"left":0,"lo":-0.032552083333333336,"lower":1,"right":0.010850694444444444},"plasma_tbr70":{"hi":0,"higher":0,"left":0.6040219907407407,"lo":-1.171875,"lower":4,"right":1.07421875},"plasma_tir":{"hi":0.7233796296296297,"higher":5,"left":98.20601851851852,"lo":-0.8971715856481481,"lower":4,"right":98.26388888888889},"rescues":{"higher":0,"left":12,"lower":5,"right":27},"tbr54":{"hi":0,"higher":0,"left":0,"lo":-0.0759548611111111,"lower":2,"right":0.02531828703703704},"tbr70":{"hi":-0.06510416666666667,"higher":0,"left":0.4810474537037037,"lo":-1.0308159722222223,"lower":7,"right":0.9512442129629629},"tir":{"hi":0.4955150462962963,"higher":5,"left":98.40494791666667,"lo":-0.8211263020833334,"lower":5,"right":98.52792245370371}}}]};
+
+</script>
+  <script data-source="scripts/challenges.js">
+"use strict";
+
+(function challenges() {
+  const datasets = window.TrioChallenges;
+  const labels = {
+    settings:"Andere Schwellen für Profiländerungen",
+    model:"Andere Modellannahmen",
+    stress:"Zusätzliche Störungen"
+  };
+  const names = {
+    strict:"Engere Schwellen",
+    lenient:"Weitere Schwellen",
+    quest:"Andere Ausgangsempfindlichkeit",
+    noRescue:"Ohne Rettungsereignisse"
+  };
+  const contexts = {
+    strict:"Die simulierte Tagesprüfung reagiert bereits auf kleinere Zeitanteile außerhalb des Zielbereichs.",
+    lenient:"Die simulierte Tagesprüfung verlangt größere Zeitanteile außerhalb des Zielbereichs. Dadurch können Änderungen bei beiden Reglern ganz ausbleiben.",
+    quest:"Die Anfangsempfindlichkeit stammt direkt aus dem virtuellen Profil. Das Profil bleibt während des gesamten Laufs fest.",
+    noRescue:"Das Profil bleibt fest. Die Simulation unterdrückt die sonst modellierte Gabe von Rettungskohlenhydraten. Das ist eine rechnerische Gegenprobe ohne praktische Anwendung.",
+    stress:"Diese Störung gehört zur Belastungsreihe. Für beide Verfahren bleibt das eingegebene Profil über sechs Tage unverändert."
+  };
+  const picker = $("#challengeCase");
+  const cells = {};
+  for (const [plan, list] of Object.entries(datasets)) {
+    const group = document.createElement("optgroup");
+    group.label = labels[plan];
+    for (const item of list) {
+      const mode = plan === "stress" ? "stress" : plan === "settings" ? item.policy : item.option;
+      const name = (names[mode] ? names[mode] + " · " : "") + labelFor[item.scenario];
+      const key = mode+"-"+item.scenario;
+      const compact = {strict:"Enger", lenient:"Weiter", quest:"Profil", noRescue:"Ohne Rettung"}[mode];
+      cells[key] = {...item, mode, plan, name};
+      const sign = {up:"+25 %", down:"−25 %", stable:"Stabil"}[item.scenario];
+      group.append(new Option(compact && sign ? compact + " · " + sign : name, key));
+    }
+    picker.append(group);
+  }
+  $("#challengeSize").textContent = Object.keys(cells).length + " Zusatzversuche mit je 16 Paaren";
+  picker.value = choose("zusatz",Object.keys(cells),"lenient-down");
+  let signal = choose("zusatzsignal",["sensor","plasma"],"sensor");
+  if (location.hash === "#belastung" || pageState.has("zusatz")) $("#belastung").open = true;
+
+  function show() {
+    const cell = cells[picker.value];
+    let detail = contexts[cell.mode];
+    if (cell.scenario === "gap") detail += " Täglich fehlen vier Stunden Sensordaten. Sensorzeiten beziehen sich nur auf die übrigen 20 Stunden, Modellzeiten auf den ganzen Tag.";
+    const caption = document.createElement("b");
+    caption.textContent = cell.name;
+    $("#challengeContext").replaceChildren(caption, " ", detail);
+    const values = cell.values;
+    const sensor = signal === "sensor";
+    const metric = key => {
+      const v = values[(sensor ? "" : "plasma_")+key];
+      const d = v.left-v.right;
+      const good = key === "tir" ? v.higher : v.lower;
+      const bad = key === "tir" ? v.lower : v.higher;
+      const color = d === 0 ? "" : (key === "tir" ? d > 0 : d < 0) ? "gain" : "loss";
+      const names = {tir:"70 bis 180 mg/dl", tbr70:"Unter 70 mg/dl", tbr54:"Unter 54 mg/dl"};
+      return `<article>
+        <h4>${names[key]}</h4>
+        <div class="challenge-difference ${color}">${delta(d)} <small>Prozentpunkte</small></div>
+        <p>(${delta(v.lo)} bis ${delta(v.hi)})</p>
+        <dl><div><dt>TrioAdapt</dt><dd>${decimal(v.left,3)} %</dd></div>
+        <div><dt>Trio 1.1.0</dt><dd>${decimal(v.right,3)} %</dd></div></dl>
+        <div class="challenge-dots" aria-hidden="true">${Array.from({length:16},(_,i)=>
+          `<i class="${i < good ? "better" : i >= 16-bad ? "worse" : ""}"></i>`).join("")}</div>
+        <p>${good} besser · ${16-good-bad} gleich · ${bad} schlechter</p></article>`;
+    };
+    const count = (metric,label,explanation) => {
+      const v = values[metric];
+      return `<div><dt>${label}</dt><dd>${explanation || `${v.left} / ${v.right}`}</dd></div>`;
+    };
+    $("#challengeResults").innerHTML =
+      `<div class="challenge-columns">${["tir","tbr70","tbr54"].map(metric).join("")}</div>
+       <p>Über 16 Paare · TrioAdapt / Trio 1.1.0</p>
+       <dl class="challenge-counts">
+         ${count("edits","Profiländerungen",cell.policy === "fixed" ? "Festes Profil" : "")}
+         ${count("rescues","Simulierte Rettungen",cell.mode === "noRescue" ? "Ausgeschaltet" : "")}
+       </dl>`;
+  }
+  selectGroup($("#challengeSignal"),"channel",signal,value => {
+    signal = value;
+    show();
+    storeState({zusatz:picker.value,zusatzsignal:signal});
+  });
+  picker.addEventListener("change",() => { show(); storeState({zusatz:picker.value}); });
+  show();
 })();
 
 </script>

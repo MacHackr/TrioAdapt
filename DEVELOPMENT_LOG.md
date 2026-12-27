@@ -5875,3 +5875,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die unveränderte Referenz ist für 003 bis 008 mit 72 von 96 Modellfällen und 165.888 Fünfminutenschritten im versionierten Zwischenstand gesichert. SHA-256 der Teiltabelle 8fea8c95cee7465a0e37e94033150d0112a175dd3b2e275233d2af5d97a6113b.
 - Die beiden übrigen Profile sind weiter in Arbeit. Kein vorgezogener Gesamtvergleich.
+
+## 2026-12-27 20:36 · 560 · Website · Zusatzversuche und Richtung der Unterschiede
+
+- Die vier veröffentlichten Kombinationen aus engeren und weiteren Prüfschwellen und beiden dauerhaften Bedarfsänderungen sind jetzt einzeln auswählbar. Jede Ansicht zeigt beide Regler, die Differenz, Intervall, 16 Paarrichtungen und die modellierten Ereignisse. Zwischen Sensor und Modell lässt sich umschalten.
+- Der Datenexport prüft Zuordnung, Vollständigkeit, Abdeckung, Mittelwerte, Vorzeichen und Ereignisse. 28 Python-Tests bestanden. Browserprüfungen für den lokalen Server einschließlich zweier axe-Läufe ohne Befund und die Interaktionen in der gesperrten Einzeldatei bestanden.
+- Für 320 Pixel sind die Optionsnamen gekürzt und die gewählte Bedingung darunter ausgeschrieben. Die HTML-Datei wurde nach dem Ausgleich des Zeilenumbruchs neu erzeugt und nochmals byteweise geprüft.

@@ -294,6 +294,22 @@
         </div>
         <p class="source">Alle Kombinationen sind nachträgliche Modellrechnungen. Ihre Häufigkeit ist keine Erfolgswahrscheinlichkeit. Die Ergebnisse begrenzen diese Verfahren für diese Profile. Daraus lässt sich keine Auswahl für Menschen ableiten. <a data-doc="Results/TA26/README.md">Profilwahl und Rechenweg ↗</a></p>
       </details>
+      <details class="fold challenges" id="belastung">
+        <summary><span><b>Wie stabil bleibt der Vergleich?</b><small id="challengeSize">Weitere Versuche</small></span><i aria-hidden="true"></i></summary>
+        <p>Hier tritt immer der erste festgelegte Entwurf gegen Trio 1.1.0 an. In jedem Test laufen beide Regler mit denselben äußeren Einflüssen. Jeder trifft seine eigenen Entscheidungen und erlebt deren Folgen.</p>
+        <div class="challenge-tools">
+          <label for="challengeCase">Versuch
+            <select id="challengeCase"></select>
+          </label>
+          <div class="seg" id="challengeSignal" role="group" aria-label="Messung im Zusatzversuch">
+            <button type="button" data-channel="sensor">Sensor</button>
+            <button type="button" data-channel="plasma">Modell</button>
+          </div>
+        </div>
+        <p id="challengeContext"></p>
+        <div id="challengeResults" aria-live="polite"></div>
+        <p class="source">Acht virtuelle Profile mit je zwei Startwerten. Die Werte in Klammern zeigen das 95-%-Intervall der Differenz beim wiederholten Ziehen ganzer Profile. Die Ergebnisse sind für jeden Versuch separat zu lesen. Aus zwei verschiedenen Startwertreihen lässt sich keine Wirkung der geänderten Annahme allein berechnen. <a data-doc="Results/Analysis/README.md">Gepaarte Auswertung ↗</a></p>
+      </details>
       <p class="source">Der erste Entwurf stand vor der Hauptauswertung fest. Weitere Verfahren haben eigene Tests und Vergleichsgruppen. <a data-doc="ARCHITECTURE.md">Entwurf und Alternativen ↗</a></p>
     </section>
     <section class="dark bench" id="pruefstand">
@@ -354,6 +370,8 @@
   <script src="scripts/comparisons.js"></script>
   <script src="data/assignments.js"></script>
   <script src="scripts/assignments.js"></script>
+  <script src="data/challenges.js"></script>
+  <script src="scripts/challenges.js"></script>
   <script src="scripts/tour.js"></script>
   <script src="scripts/chapters.js"></script>
 </body>
