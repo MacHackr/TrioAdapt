@@ -3945,3 +3945,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Sitzungen, derselbe frühere Takt, verschiedene Instanzen,
   100 konkurrierende Sensoraufnahmen, Abrufe und Antworten
   jeweils geprüft. iOS-Testhost und echte Funkstrecke offen.
+
+## 2026-12-27 08:58 · 283 · Referenztabellen und die iPhone-Daten ohne Rohcache prüfen
+
+- `reference_index.py` unterscheidet ausstehende,
+  teilweise und endgültige Reihen. Die erste Prüfung las
+  620 gespeicherte Fälle aus zwölf geplanten Gruppen und
+  rekonstruierte die Anzeigen in 42 Paketen mit 420 Fällen.
+  Externe Reize passen zu den zugeordneten Vergleichsreihen.
+- Fünf Tests insbesondere für vertauschte Fälle, unvollständige
+  Profile, geänderte Gerätepakete und frühzeitigen Abschluss
+  bestanden. Die Übersicht prüft auch den Nenner 1.856
+  Referenzverläufe und 1.016 geplante iPhone-Projektionen.
+- Bei vollständigem Stand `--strict`, danach einmalig
+  `--seal`. Erst dann die JSON-Übersicht sichern. Die
+  Einzelwiederholung der Rohkurven bleibt davon getrennt.

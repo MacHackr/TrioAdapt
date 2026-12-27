@@ -42,6 +42,46 @@ Die Fälle und Eingriffsschwellen sind in [TA‑01](../PROTOCOL.md) beschrieben.
 Prüfschwellen und `model` die Wahl der Ausgangs-ISF bzw. der simulierten
 Rettung. Die ergänzenden Pläne verwenden eigene Startwerte.
 
+## Referenzgruppen und iPhone-Bestand offline prüfen
+
+```bash
+OPENBLAS_NUM_THREADS=1 python3 Research/Study/reference_index.py
+```
+
+Der Befehl liest ausschließlich den gesicherten Stand aus
+`Research/Results` und `Trio/Resources/TrioAdapt`. Er kennzeichnet
+ausstehende Reihen, ganze veröffentlichte Profilblöcke und
+abgeschlossene Gruppen getrennt. Auch eine Zwischendatei mit
+der vollen Zeilenzahl bleibt eine Zwischendatei. Alle Fälle
+werden mit den festgelegten Profilen, Startwerten, Szenarien,
+Prüfregeln und Modelloptionen abgeglichen. Der Kontrolllauf prüft
+zudem die übereinstimmenden äußeren Reize über die zugeordneten
+Verfahren und rekonstruiert die angezeigten Kennzahlen aus
+jedem zum Prüfstand gehörenden App-Paket. Die Prüfung deckt alle
+ursprünglich geplanten zwölf Referenzreihen mit insgesamt 1.856
+Verläufen ab. Darin sind Pilot, wiederholte Bedingungen und die
+beiden zusätzlichen dynamischen Vergleichsarme enthalten.
+Die Anzahl bezeichnet weder unabhängige Profile noch Teilnehmende.
+
+- `--json` schreibt den verifizierten Stand einschließlich
+  Prüfsummen auf die Standardausgabe.
+- `--strict` erwartet zwölf vollständige Tabellen und 1.016
+  projizierte Originalverläufe aus den sieben in der App
+  eingebundenen Gruppen. Für eine Prüfung der gespeicherten
+  Ergebnisse ist kein lokaler Simulationscache erforderlich.
+- `--seal` erstellt nach vollständigem Abschluss erstmals
+  `Research/Results/ReferenceIndex.json`. Ein vorhandenes
+  Verzeichnis der Prüfsummen wird bei jedem Aufruf geprüft.
+  Eine abweichende Datei wird nie überschrieben. Das ist eine
+  Konsistenzprüfung gegen den gewählten Git-Stand. Sie ersetzt
+  weder die Überprüfung der ursprünglichen Quelltexte noch
+  eine erneute Simulation.
+
+Die Projektion enthält nur die für die Ansicht benötigten Daten.
+Die Zusammenfassungen und ihre Hashes allein können die übrigen
+Schritte einer Rohkurve nicht wiederherstellen. Dafür dient die
+folgende Neuberechnung.
+
 ## Originalrechnungen einzeln nachprüfen
 
 [`original_replay.py`](original_replay.py) ist die von den historischen
