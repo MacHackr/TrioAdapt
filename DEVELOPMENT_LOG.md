@@ -2672,3 +2672,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Noch keine neuen Ergebnisse der Modellsuche. Als Nächstes
   die laufende Verifikation von TA‑10b abschließen und den
   gesicherten Quellstand für alle drei Studienprogramme nutzen.
+
+## 2026-12-27 04:46 · 194 · TA‑02 und TA‑07 · Weitere Einzelkontrollen nach Freigabe
+
+- Die zusätzliche Prüfung aus PREFIX.md konkretisiert, bevor
+  die betreffenden Stapel vorliegen. Feste und täglich geprüfte
+  Variante auf jeweils zwei weiteren Profilen. Direkte Aufrufe
+  der dokumentierten Binärdateien ohne gemeinsame Historien.
+  Die Originalmessordner und ihre Programme bleiben unverändert.
+- 246 Studientests bestanden. In jeder Gruppe die ursprüngliche
+  Freigabe mit allen 30 Kontrollen und die Unabhängigkeit
+  der neuen Fallkennungen geprüft. Auch abweichende
+  Dezimalschreibweisen werden abgewiesen. Der abschließende
+  Beleg setzt die vollständige Tabelle und Rohdaten voraus.

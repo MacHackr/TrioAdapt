@@ -922,3 +922,27 @@ retrospektive Untergrenze unter allen 32 Terminmengen. Das
 ursprüngliche Trio behält seine eigenen gesicherten Grenzen.
 Die Auswahl eines Plans anhand künftiger Ergebnisse bleibt
 außerhalb der App.
+
+## Zusätzliche Einzelproben zu TA‑02 und TA‑07
+
+Die [Kontrollvorgabe](PREFIX.md) verlangt auch nach der ersten
+Freigabe weitere Stichproben. Vor der Berechnung der betreffenden
+Stapel wurden 008/4103/Anstieg/fest, 010/4104/Abfall/täglich für
+die sigmoidale Variante sowie 306/9201/Tagesabfall/fest und
+308/9201/Anstieg/täglich für die ursprüngliche TA‑07-Referenz
+festgelegt. Die vier Einzelläufe entstehen außerhalb der Messordner
+über den normalen Einzelaufruf. Bei TA‑02 dient auch hier die
+historische Vorläuferdatei aus `4b94387c0` als Gegenprobe.
+Bei TA‑07 werden Einzel- und Stapelpfad desselben Builds verglichen.
+
+```sh
+# Nach Freigabe und Beginn der jeweiligen Serie in eigenem Ordner rechnen
+python3 Research/Study/prefix_spots.py primary --build
+python3 Research/Study/prefix_spots.py coordination --build
+# Nach dem vollständigen Abschluss die Bytes vergleichen und den Beleg sichern
+python3 Research/Study/prefix_spots.py primary --write
+python3 Research/Study/prefix_spots.py coordination --write
+```
+
+Ohne Option prüft das Programm die archivierten Belege gegen
+die endgültigen Serien und die drei ursprünglichen Kontrollstapel.
