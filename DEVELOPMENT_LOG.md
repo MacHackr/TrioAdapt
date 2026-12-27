@@ -5396,3 +5396,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden archivierten Originalstände 8d04b3341 und b1361cea7 mit Swift 6.2.3 unter Linux separat gebaut. Beim Vorgänger alle 14 Fälle bestanden, beim Nachfolger vier Unterschiede in 70 unveränderten Erwartungsdateien. Von den 73 Rechenquellen unterscheidet sich genau eine.
 - Zweite Prüfung mit dem Archiv der unveränderten v1.1.0-Basis bestanden. Alle vier Diagnosedateien stimmen bytegenau mit dem späteren Stand überein. Der Fehlerstatus des historischen Tests bleibt unverändert. Kein Eingriff in die Vergleichssimulationen, keine Geräteprüfung.
+
+## 2026-12-27 16:28 · 467 · TA‑25c · Die offenen Verläufe in einem eigenen Versuch schließen
+
+- Die 18 offenen Regeln der Hauptgruppe betreffen fünf verschiedene Verläufe. Vor der ersten Neuberechnung ist die vollständige Ergänzung des Gitters festgelegt. Sie umfasst auch Fälle mit bekannter Anzahl bei unbekanntem Verlauf sowie beide vorübergehenden Änderungen.
+- Zwei ursprüngliche Läufe müssen bytegenau passen, zwei weitere Kontrollen prüfen die Wiederverwendung. Die zusätzliche Rechnung verlangt die ursprünglichen Glukosekriterien und einen Nachweis je abweichendem Entscheidungsweg. Die bekannten konservativen Grenzen und die ursprüngliche Hauptprüfung bleiben unverändert.

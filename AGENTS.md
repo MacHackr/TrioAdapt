@@ -488,3 +488,12 @@ If access fails, preserve the commit locally and report the failure.
   `Research/Study/STABLE_BOUNDS.md`. This study reuses the same
   stable comparator for both directions. The added contrast
   concerns the complete controllers, not learning in isolation.
+
+## TA-25c · Close the primary rule grid in simulation
+
+- Keep `Research/Study/RULE_COMPLETION.md` separate from TA-23 and
+  TA-25b. The only modified source in the temporary historical build
+  may be the threshold comparisons of the synthetic observer.
+  Before replaying alternatives, verify both original control runs.
+  Complete all 81 rules including temporary and stable demand. Keep
+  a record of every extra full simulation and the original bounds.
