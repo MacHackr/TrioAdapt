@@ -1,0 +1,593 @@
+{
+  "bootstrap": {
+    "method": "paired percentile linear",
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "gate": {
+    "checks": [
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": 0.0,
+        "metric": "tir",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": ">= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": 0.0,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": 0.0,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.00904224537037037,
+        "hi": 0.0,
+        "interval": "uncertain",
+        "lo": -0.027126736111111112,
+        "metric": "tir",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": ">= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": 0.0,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": 0.0,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "contradicts",
+        "lo": 0.0,
+        "metric": "edits",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": "< 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.20435474537037038,
+        "hi": -0.06329571759259259,
+        "interval": "contradicts",
+        "lo": -0.3562644675925926,
+        "metric": "tir",
+        "point_pass": false,
+        "policy": "fixed",
+        "rule": ">= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.056061921296296294,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": -0.146484375,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.010850694444444444,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": -0.032552083333333336,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.16456886574074073,
+        "hi": -0.01808449074074074,
+        "interval": "contradicts",
+        "lo": -0.32913773148148145,
+        "metric": "tir",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": ">= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.03616898148148148,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": -0.08680555555555555,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.007233796296296296,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": -0.021701388888888888,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "contradicts",
+        "lo": 0.0,
+        "metric": "edits",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": "< 0",
+        "scenario": "down"
+      }
+    ],
+    "interval_pass": false,
+    "point_pass": false
+  },
+  "left": "regimeMemory",
+  "plan": "primary",
+  "right": "regime",
+  "timing": [
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 32,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "primary",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "up",
+      "time": {
+        "regime": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 0,
+            "by144": 32,
+            "by24": 2,
+            "by48": 16,
+            "by6": 0,
+            "by72": 26,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 144,
+            "median_responders": 49.833333333333336,
+            "restricted_mean": 55.239583333333336
+          }
+        },
+        "regimeMemory": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 0,
+            "by144": 32,
+            "by24": 2,
+            "by48": 16,
+            "by6": 0,
+            "by72": 26,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 144,
+            "median_responders": 49.833333333333336,
+            "restricted_mean": 55.239583333333336
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 32,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "primary",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "down",
+      "time": {
+        "regime": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 3,
+            "by144": 32,
+            "by24": 22,
+            "by48": 32,
+            "by6": 0,
+            "by72": 32,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 144,
+            "median_responders": 21.833333333333332,
+            "restricted_mean": 21.145833333333332
+          }
+        },
+        "regimeMemory": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 3,
+            "by144": 32,
+            "by24": 22,
+            "by48": 32,
+            "by6": 0,
+            "by72": 32,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 144,
+            "median_responders": 21.833333333333332,
+            "restricted_mean": 21.114583333333332
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 32,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "primary",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "pulseUp",
+      "time": {
+        "regime": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 0,
+            "by144": null,
+            "by24": 2,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 30,
+            "events": 2,
+            "horizon_h": 24,
+            "median_responders": 22.333333333333332,
+            "restricted_mean": 23.895833333333332
+          },
+          "no_hit_but_off_by_10pct_at_end": 4,
+          "return_all": {
+            "at_risk": 32,
+            "by12": 22,
+            "by144": null,
+            "by24": 30,
+            "by48": 32,
+            "by6": 18,
+            "by72": 32,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 120,
+            "median_responders": 6.0,
+            "restricted_mean": 11.020833333333334
+          },
+          "return_responders": {
+            "at_risk": 2,
+            "by12": 0,
+            "by144": null,
+            "by24": 2,
+            "by48": 2,
+            "by6": 0,
+            "by72": 2,
+            "censored": 0,
+            "events": 2,
+            "horizon_h": 120,
+            "median_responders": 16.333333333333332,
+            "restricted_mean": 16.333333333333332
+          }
+        },
+        "regimeMemory": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 0,
+            "by144": null,
+            "by24": 2,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 30,
+            "events": 2,
+            "horizon_h": 24,
+            "median_responders": 22.333333333333332,
+            "restricted_mean": 23.895833333333332
+          },
+          "no_hit_but_off_by_10pct_at_end": 4,
+          "return_all": {
+            "at_risk": 32,
+            "by12": 22,
+            "by144": null,
+            "by24": 30,
+            "by48": 32,
+            "by6": 18,
+            "by72": 32,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 120,
+            "median_responders": 6.0,
+            "restricted_mean": 11.020833333333334
+          },
+          "return_responders": {
+            "at_risk": 2,
+            "by12": 0,
+            "by144": null,
+            "by24": 2,
+            "by48": 2,
+            "by6": 0,
+            "by72": 2,
+            "censored": 0,
+            "events": 2,
+            "horizon_h": 120,
+            "median_responders": 16.333333333333332,
+            "restricted_mean": 16.333333333333332
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 32,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "primary",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "pulseDown",
+      "time": {
+        "regime": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 3,
+            "by144": null,
+            "by24": 22,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 10,
+            "events": 22,
+            "horizon_h": 24,
+            "median_responders": 20.833333333333332,
+            "restricted_mean": 20.572916666666664
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 32,
+            "by12": 1,
+            "by144": null,
+            "by24": 11,
+            "by48": 26,
+            "by6": 0,
+            "by72": 29,
+            "censored": 2,
+            "events": 30,
+            "horizon_h": 120,
+            "median_responders": 31.333333333333332,
+            "restricted_mean": 39.34375
+          },
+          "return_responders": {
+            "at_risk": 22,
+            "by12": 0,
+            "by144": null,
+            "by24": 7,
+            "by48": 16,
+            "by6": 0,
+            "by72": 19,
+            "censored": 2,
+            "events": 20,
+            "horizon_h": 120,
+            "median_responders": 31.333333333333332,
+            "restricted_mean": 45.484848484848484
+          }
+        },
+        "regimeMemory": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 3,
+            "by144": null,
+            "by24": 22,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 10,
+            "events": 22,
+            "horizon_h": 24,
+            "median_responders": 20.333333333333332,
+            "restricted_mean": 20.541666666666664
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 32,
+            "by12": 1,
+            "by144": null,
+            "by24": 11,
+            "by48": 26,
+            "by6": 0,
+            "by72": 29,
+            "censored": 2,
+            "events": 30,
+            "horizon_h": 120,
+            "median_responders": 31.333333333333332,
+            "restricted_mean": 39.4375
+          },
+          "return_responders": {
+            "at_risk": 22,
+            "by12": 0,
+            "by144": null,
+            "by24": 7,
+            "by48": 16,
+            "by6": 0,
+            "by72": 19,
+            "censored": 2,
+            "events": 20,
+            "horizon_h": 120,
+            "median_responders": 31.333333333333332,
+            "restricted_mean": 45.62121212121212
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "regimeMemory",
+      "n_pairs": 32,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "primary",
+      "policy": "fixed",
+      "right_arm": "regime",
+      "scenario": "stable",
+      "time": {
+        "regime": {
+          "false_shifts": 5
+        },
+        "regimeMemory": {
+          "false_shifts": 5
+        }
+      }
+    }
+  ],
+  "warnings": [
+    {
+      "difference": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "metric": "plasma_tbr70",
+      "policy": "fixed",
+      "scenario": "up",
+      "warning": false
+    },
+    {
+      "difference": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "metric": "plasma_tbr54",
+      "policy": "fixed",
+      "scenario": "up",
+      "warning": false
+    },
+    {
+      "difference": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "metric": "rescues",
+      "policy": "fixed",
+      "scenario": "up",
+      "warning": false
+    },
+    {
+      "difference": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "metric": "plasma_tbr70",
+      "policy": "standard",
+      "scenario": "up",
+      "warning": false
+    },
+    {
+      "difference": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "metric": "plasma_tbr54",
+      "policy": "standard",
+      "scenario": "up",
+      "warning": false
+    },
+    {
+      "difference": 0.0,
+      "hi": 0.0,
+      "lo": 0.0,
+      "metric": "rescues",
+      "policy": "standard",
+      "scenario": "up",
+      "warning": false
+    },
+    {
+      "difference": -0.09946469907407407,
+      "hi": 0.0,
+      "lo": -0.2730758101851852,
+      "metric": "plasma_tbr70",
+      "policy": "fixed",
+      "scenario": "down",
+      "warning": false
+    },
+    {
+      "difference": -0.014467592592592593,
+      "hi": 0.0,
+      "lo": -0.043402777777777776,
+      "metric": "plasma_tbr54",
+      "policy": "fixed",
+      "scenario": "down",
+      "warning": false
+    },
+    {
+      "difference": -0.125,
+      "hi": 0.0,
+      "lo": -0.3125,
+      "metric": "rescues",
+      "policy": "fixed",
+      "scenario": "down",
+      "warning": false
+    },
+    {
+      "difference": -0.02531828703703704,
+      "hi": 0.0,
+      "lo": -0.06329571759259259,
+      "metric": "plasma_tbr70",
+      "policy": "standard",
+      "scenario": "down",
+      "warning": false
+    },
+    {
+      "difference": -0.016276041666666668,
+      "hi": 0.0,
+      "lo": -0.048828125,
+      "metric": "plasma_tbr54",
+      "policy": "standard",
+      "scenario": "down",
+      "warning": false
+    },
+    {
+      "difference": -0.09375,
+      "hi": 0.0,
+      "lo": -0.21875,
+      "metric": "rescues",
+      "policy": "standard",
+      "scenario": "down",
+      "warning": false
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "inputs": {
+    "primary.json": "64f5c5e409653408d8486d1f54cc4ffde70eb7f3e56c904478db5c48efb3ba76",
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394"
+  },
+  "outputs": {
+    "primary-regime-vs-combined-losses.csv": "8e0c8e0dc6af72a925500953c2f4f85c1d59a67b221292b43bbd6ebad93897ea",
+    "primary-regime-vs-combined.csv": "89a5cc7a44f49849f478b9c5f770f6fdca8fa31234d281dcb483d2525fedb3c2",
+    "primary-regime-vs-combined.json": "91ee24c9bddde0c13f5b7d454e226006c16aa34d387c1b4d845e315b1534b404",
+    "primary-regimeMemory-vs-memory-losses.csv": "ed319acc2be567496f16e12fce50cee71953c134d425c6de2c2b313a4f13aa0b",
+    "primary-regimeMemory-vs-memory.csv": "bd0a25dca4cc18d626a403b70ef0da163870ec4ba7c78d4fa49e37ec3e82ad7d",
+    "primary-regimeMemory-vs-memory.json": "8fd77bffc741ff5e446b9e61e4dbda111e2a5870711235d0597671b33aa433df",
+    "primary-regimeMemory-vs-regime-losses.csv": "bfc8755c8c68acbd55e72b6332fca803612ed6a717ff146311866782fe1e8d85",
+    "primary-regimeMemory-vs-regime.csv": "16b5ae56ef9cdbad620309410ff9f1efccaca686f0a8342899574a1fbe5b8ec5",
+    "primary-regimeMemory-vs-regime.json": "79338a9033a40cfefd40a461dd71f860730b49d601f0c143027ca446153da153"
+  },
+  "plan": "primary",
+  "scope": "controllers",
+  "source_sha256": "e15b09d735f683654d584dfd2d2c5a8b33a2671997aa01433b786ca40e8f4c20"
+}

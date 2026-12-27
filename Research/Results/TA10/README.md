@@ -321,3 +321,11 @@ Diese technische Prüfung bestätigt die Ausführung der gewählten
 Regel. Die oben beschriebenen Verfehlungen der Glukoseziele
 bleiben bestehen. Die getrennten Prüfgruppen verwenden die Auswahl
 unabhängig vom Ausgang der nachfolgenden Vergleiche.
+
+## TA‑10c · Übertragung auf die früheren Aufgaben
+
+Die [Auswertung der früheren Modellreihen](Reference/README.md)
+trennt die Vergleiche mit den jeweiligen TrioAdapt-Vorgängern
+von den Vergleichen mit dem unveränderten Trio 1.1.0.
+[TA‑11](../TA11/README.md) untersucht vier weitere Profile mit
+unterschiedlichen Anfangseinstellungen.

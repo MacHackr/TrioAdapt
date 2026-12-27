@@ -2867,3 +2867,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   begrenzte Rückkehrzeit im Mittel 20,35 Stunden länger als
   beim Vorgänger. Keine neue Auswahl. Die Originalreferenz
   ist ein gesonderter Schritt.
+
+## 2026-12-27 05:23 · 206 · TA‑10c · Hauptgruppe und die früheren TrioAdapt-Verfahren
+
+- 640 neue Verläufe und 640 bestätigte frühere Kontrollen
+  auf 003–010 mit je vier Reizfolgen. 1.280 Prüfbelege,
+  512 Pulsnachfenster und drei gepaarte Vergleiche. Alle
+  zwölf Nutzdatendateien gegen die beiden Manifeste geprüft.
+- Der Wechselfilter verfehlt mehrere Bedingungen beider
+  Richtungen. Bei Mehrbedarf nach 24 Stunden zwei von 32
+  Faktortreffern gegenüber 19 bei TA-04. Bei Tagesabfall
+  39,34 gegenüber 15,63 Stunden begrenzte Rückkehrzeit.
+  Die Zahl der Eingriffe steigt bei beiden dauerhaften
+  Richtungen gegenüber TA-04. Kein Austausch des Verfahrens.
+- Vergleiche mit der später vollständigen Trio-Referenz und
+  die anderen Gruppen werden unabhängig gesichert.
