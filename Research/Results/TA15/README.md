@@ -78,3 +78,40 @@ Rechenwege geprüft und aus den zusammengefassten Messungen
 reproduziert. Dieselben Verläufe gehen in mehrere Gegenüberstellungen
 ein. Die Zahl ist kein Stichprobenumfang. Diese Vergleiche ersetzen
 keinen Test gegen Trio 1.1.0.
+
+## Der erste Entwurf gegenüber Trio 1.1.0
+
+**Kein einziges der 32 Paare aus Profil und Startwert erfüllt
+das gemeinsame Ziel bei dauerhaft steigendem und sinkendem Bedarf
+zugleich.** Nur in drei Paaren löst die tägliche Modellregel für
+Trio in beiden Richtungen überhaupt eine Änderung aus. In den
+übrigen 29 Paaren wäre eine strikte Einsparung in beiden
+Richtungen schon aus diesem Grund ausgeschlossen.
+
+Die folgenden Fallzahlen enthalten je Richtung 32 vollständige
+Paare. „Weniger und alle sechs“ erfordert zugleich, dass beide
+Prüfregeln die drei Glukosebedingungen erfüllen. Die Spalten
+zu niedrigen Werten werden einzeln beurteilt.
+
+| Verlauf | Beide ohne Änderung | Gleich viele positive Änderungen | Mehr Änderungen | Weniger, aber Glukoseziel verfehlt | Weniger und alle sechs |
+|---|---:|---:|---:|---:|---:|
+| Dauerhafter Anstieg | 24 | 3 | 1 | 0 | 4 |
+| Dauerhafter Abfall | 28 | 1 | 0 | 0 | 3 |
+| Anstieg für 24 h | 27 | 1 | 3 | 0 | 1 |
+| Abfall für 24 h | 28 | 2 | 0 | 2 | 0 |
+| Stabil | 29 | 0 | 0 | 2 | 1 |
+
+Beim dauerhaften Anstieg sind es 006/4102–4104 und 009/4104,
+beim dauerhaften Abfall 009/4101–4103. Beim Anstieg erfüllen
+alle vier zusätzlich die Bedingungen für Plasma und Rettungen,
+beim Abfall zwei von drei. Fordert man auch für jeden
+Einzeltag die drei Sensorbedingungen, bleibt beim Anstieg
+ein Paar und beim Abfall keines. Dies ist eine Prüfung
+tatsächlich ausgeführter Änderungen. Die [nachträgliche
+Suche über alle Terminpläne](../TA12/README.md) beantwortet
+eine andere Frage.
+
+[Fälle](Analysis/primary-trio-cases.csv) ·
+[Zusammenfassung](Analysis/primary-trio-summary.csv) ·
+[Beide Richtungen](Analysis/primary-trio-directions.csv) ·
+[Profile](Analysis/primary-trio-profiles.csv)

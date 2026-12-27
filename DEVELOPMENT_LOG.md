@@ -4448,3 +4448,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Bei zusätzlichen Kriterien für Plasma, Rettungen und einzelne
   Tage verbleiben ein bzw. null Fälle. Keine Vorhersage des
   persönlichen Prüfaufwands. Die weiteren Gruppen folgen.
+
+## 2026-12-27 10:20 · 319 · TA‑15 Vergleich der Entlastung im selben Fall
+
+- Die Berechnung und erneute Prüfung über 960 Fälle in sechs
+  Vergleichen sind abgeschlossen. Beim ersten Entwurf gegenüber
+  Trio haben vier Paare beim Anstieg und drei beim Abfall
+  weniger Änderungen bei mindestens erhaltenen Sensorzeiten.
+  Ihre Schnittmenge ist leer. Trio löst nur in drei Paaren
+  bei beiden dauerhaften Änderungen einen Eingriff aus.
+- Auch die beiden vorübergehenden Änderungen und die stabile
+  Kontrolle sind dokumentiert. Die Prüfung aller 32 möglichen
+  Terminpläne im Nachhinein bleibt eine andere Fragestellung.

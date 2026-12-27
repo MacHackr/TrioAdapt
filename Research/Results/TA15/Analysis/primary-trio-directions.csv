@@ -1,0 +1,13 @@
+plan,method,reference,group,duration,n,profiles,up_and_down,up_only,down_only,neither,reference_active_both,reverse_both,guarded_both,daily_both,signal_both,signal_and_goal_both,reference_signal_both,mean_profiles,all_profiles,cohort
+primary,adapt,trio,primary,sustained,32,8,0,4,3,25,3,0,0,0,25,0,1,0,0,0
+primary,adapt,trio,primary,pulse,32,8,0,1,0,31,3,0,0,0,22,0,1,0,0,0
+primary,ablation,trio,primary,sustained,32,8,0,1,0,31,3,2,0,0,0,0,1,0,0,0
+primary,ablation,trio,primary,pulse,32,8,1,0,0,31,3,0,1,0,0,0,1,0,0,0
+primary,combined,trio,primary,sustained,32,8,0,4,2,26,3,0,0,0,18,0,1,1,0,0
+primary,combined,trio,primary,pulse,32,8,0,0,1,31,3,0,0,0,16,0,1,0,0,0
+primary,memory,trio,primary,sustained,32,8,0,4,2,26,3,0,0,0,18,0,1,0,0,0
+primary,memory,trio,primary,pulse,32,8,0,0,1,31,3,0,0,0,16,0,1,0,0,0
+primary,regime,trio,primary,sustained,32,8,0,3,3,26,3,0,0,0,1,0,1,0,0,0
+primary,regime,trio,primary,pulse,32,8,0,1,0,31,3,0,0,0,0,0,1,0,0,0
+primary,regimeMemory,trio,primary,sustained,32,8,0,3,2,27,3,0,0,0,1,0,1,0,0,0
+primary,regimeMemory,trio,primary,pulse,32,8,0,1,0,31,3,0,0,0,0,0,1,0,0,0
