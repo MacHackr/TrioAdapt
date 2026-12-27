@@ -5044,3 +5044,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Kombination mit einmaliger Auslassung ergibt 15 statt 19 Änderungen über 40 Fälle, das Gedächtnis elf. In beiden Fällen günstige Mittelwerte über alle Szenarien, dagegen nur ein bzw. zwei Einzelfälle mit allen Bedingungen, 24 bzw. 20 mit mindestens einer schlechteren Verlaufsgröße.
 - Der dauerhafte Abfall bleibt bei der Zielzeit ungünstig. Der erste Entwurf mit Aufschub benötigt 24 statt 19 Änderungen. 120 Paare, Gruppierung und Profilanalyse nach dem Schreiben bestätigt.
+
+## 2026-12-27 13:29 · 400 · Niedrige Werte in den 320 Hauptpaaren
+
+- Die erneute Berechnung ohne Schreibzugriff bestätigt alle 320 Vergleiche. Bei täglicher Prüfung und dauerhaftem Rückgang 1.365 statt 2.160 Minuten unter 70, 26 statt 41 Abschnitte ab 15 Minuten, 25 statt 41 Rettungen.
+- 009/4103 spart eine Änderung bei günstigeren Sensoranteilen und dennoch mehr einzelnen niedrigen Abschnitten. 009/4101 bei konstantem Bedarf hat weniger niedrige Minuten und mehr simulierte Rettungen.
+- Typprüfung der inzwischen gesicherten 183 gemeinsamen Swift-Dateien mit 72 portablen Testdateien ohne Paketflag bestanden. Keine Gleichsetzung mit einem Xcode-Build.
