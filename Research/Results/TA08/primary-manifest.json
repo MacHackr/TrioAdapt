@@ -1,0 +1,21 @@
+{
+  "design_sha256": "e94942be9b5177ccc1c71f0dbfe638d927df0b30acdf1bea0ec53eeea9924e64",
+  "inputs": {
+    "GAPS.md": "7f431c79a676c14d0900d33a5b0e0aedaa9ef34aa08e0236a493537822543496",
+    "gap_runner.py": "68d900c114e3e9ec3c43903c818d5a0788736712c1d6c8383d57c05ccb37bb58",
+    "gaps.py": "1eb28065b1ab67f8f550f321795e64dc4e2303a8791a55267b31df1373baff63",
+    "meal_forks.py": "3caf043907fa5940a3a1e136e3321f30bcad7ee20085af4747ab6b5b74a4ab2c",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "primary-reversible-calibrated-combined.csv": "725b6285f3da4dfa2481d7140b65a8260ae0277577ebaa7b8a266cc1cb98146a",
+    "sensor-primary.csv": "798fd5133502a5f2dabf98a52ba7b586d34b6e778fe85c74c2d2bb4c2676c12b",
+    "sensor.py": "72209dae956cbac7503ee47e43111dc6c0166c9af7942fded73ae462b663eaa9",
+    "sensor_runner.py": "4508ca3b7066a0db5c7f6d5ecd851f0f7e7ff0fdc3d8a66535abbbcbde867f6b",
+    "trio-study": "916dd6356b2696000145eb072324fc517241c0a2d65716a04036051632ab1859"
+  },
+  "plan": "primary",
+  "sources": 160,
+  "trials": 8320,
+  "tz": "Europe/Berlin",
+  "uncompressed_sha256": "6c1763a5c255adf9fad0dac912d12e9ae95fc1f4d896cc5829d01f23861fa4c9"
+}

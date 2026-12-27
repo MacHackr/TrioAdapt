@@ -1696,3 +1696,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Der starke Abfall verbessert sich im Mittel, drei Paare zeigen
   mindestens einen ungünstigeren Sensoranteil. Direkte Original-
   referenzen bleiben eigene, laufende Vergleiche.
+
+## 2026-12-27 01:46 · 123 · TA‑08 · Messlücken in 8.320 simglucose-Läufen
+
+- Die vier Zeitgeber über alle 13 Ausfallmuster und 160
+  Ausgangsverläufe geprüft. Bei zweimal 15 Minuten Ausfall
+  reagierte die neue Uhr in 25 bzw. 31 von 32 Fällen bis zur
+  72. Stunde, die bisherige in keinem. 13 von 16 Punktbedingungen
+  und 12 von 16 Intervallen erfüllt.
+- Bei Anstieg höhere TBR70 und eine zusätzliche Rettung, bei
+  Abfall geringere Zielzeit. Vier Fehlverschiebungen bei stabilem
+  Bedarf. Unter stündlichen Ausfällen trotz ausbleibender
+  Schätzung einzelne scheinbare Treffer. Weitere Gruppen laufen.
