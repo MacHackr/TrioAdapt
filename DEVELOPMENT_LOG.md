@@ -5029,3 +5029,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Kombination liegt bei beiden dauerhaften Bedarfsänderungen in allen acht Paaren näher an ihrer stabilen Kurve. Trotzdem liegt in den ersten 24 Stunden keine dauerhafte Annäherung vor. Zwei bzw. vier Fälle haben mindestens einen ungünstigeren absoluten Sensoranteil.
 - Nach kurzem Rückgang acht statt fünf Rückkehrer binnen 24 Stunden, aber schlechtere absolute Zielzeit am ersten Folgetag. 80 Rohverläufe und acht Analysetabellen mit Eingangsprüfung und erneutem Rechenlauf bestätigt.
+
+## 2026-12-27 13:25 · 397 · Ergänzende Aufschlüsselung der niedrigen Zeiten
+
+- Die bei TA‑04 beobachtete Differenz zwischen niedrigen Sensorzeiten und Rettungszahl motiviert eine ausdrücklich nachträgliche Auswertung bereits erfasster Größen. Elf vordefinierte Vergleiche mit 1.816 Paaren, getrennt nach Versuchsbedingungen. Auch Gleichstände und Überschneidungen werden erfasst.
+- Keine neue Reglerauswahl, keine Umdeutung der bisherigen Ziele. Die Auswertung nutzt die unveränderten Definitionen in `metrics.py`. Der zugehörige iPhone-Entwurf wird noch außerhalb der laufenden Paketkompilierung geprüft.

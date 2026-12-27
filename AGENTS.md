@@ -384,3 +384,12 @@ If access fails, preserve the commit locally and report the failure.
   draw an ordered strip for crossed estimates. After all three
   archive groups are available run the strict 1,472-trajectory
   check in `Research/Study/BANDS_RUN.md`, then the Apple target.
+
+## Retrospective low values
+
+- `Research/Study/EXPOSURE.md` fixes a descriptive breakdown of
+  existing metrics. Preserve the original decision rules. Compare
+  complete matrices only. A 15-minute episode requires three
+  consecutive low readings, but the longest low run includes shorter
+  spans. Missing observations split runs even if the next value
+  is low. A date change alone is not an interruption.
