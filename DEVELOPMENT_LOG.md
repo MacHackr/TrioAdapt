@@ -2111,3 +2111,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Die Hauptmessung im geschlossenen Kreis bleibt unverändert.
   Die Hälfte der Lerngeschichten ist geprüft, keine Ergebnisse
   aus den beiden späteren Gruppen wurden erzeugt.
+
+## 2026-12-27 02:57 · 154 · TA‑04 · Originalreferenz vollständig bis Profil 203
+
+- Die ersten 30 von 80 vollständigen Originalfällen anhand der
+  Rohdaten nachgerechnet. Hash des Zwischenstands
+  `51db1fe8a3859f85272f5e82b8364407a9a62ccfd94d7f2ba1da582c8a2d60af`.
+  Die frühere Teilmenge und die jeweiligen externen Einflüsse
+  stimmen überein. Zehn Referenzverläufe für 203 als
+  reine Anzeigedaten exportiert, drei App-Pakete geprüft.
+- Kein vorgezogener Gruppenvergleich. Die historische
+  Einzelberechnung wird auf 204–208 fortgesetzt.
