@@ -2148,3 +2148,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   der Kontrollen und des vorläufigen Gewinners. 6.144 neue
   Rückkopplungsversuche erst nach deren Prüfung und Sicherung.
   Keine Änderung der früheren Referenz oder ihrer Kriterien.
+
+## 2026-12-27 03:06 · 157 · TA‑10 · 2.304 vollständige Lerngeschichten gesichert
+
+- Die Lerngruppe mit 10000–10383 ist abgeschlossen.
+  440.064 vollständige Stunden, davon 439.778 mit jeweils
+  25 unabhängig reproduzierten ganzzahligen Merkmalen. Unter
+  den 286 unverwertbaren Stunden gehören 220 zum Muster zufällig
+  verteilter Messausfälle. Keine Ersetzung fehlender Felder.
+- Herkunftstabellen, Hashwerte und komprimierte Stundentabelle
+  gesichert. Archiv und zulässige Felder nach dem Export
+  erneut kontrolliert. Der Trainingsstopp benutzt eine andere
+  Gruppe und die beiden späteren Tests bleiben getrennt.
