@@ -6057,3 +6057,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Profile 101–108 stehen mit allen 160 Paaren, beiden Messkanälen, sieben Verfahren und der vollständigen Profilwahl zur Verfügung. Auch die Ergebnisübersicht im Repository umfasst jetzt 28 Vergleiche. Keine der 28 Auswertungen erfüllt alle 14 Bedingungen.
 - Alle 48 Webtests und die Gesamtprüfung mit 720 Paaren aus 72 App-Paketen sowie den 768 Zeitmaßen bestanden. Die neue Einzeldatei ist bytegenau bestätigt. SHA-256 `d5824d5bfe7ac8b42871d63955a76e31668f8806a3e04ea15a4b502d11ff2cc1`. Es folgen die Einzelgrenzen für niedrige Werte im zweiten Modell.
+
+## 2026-12-27 22:29 · 595 · TA‑26 · Korrektur der gedruckten Gesamtzahlen für die zweite Gruppe
+
+- Die Aussage in Schritt 593 zur besten Gesamtzahl war falsch. Die Zeilen für die zweite Modellfamilie enthielten nur den Zähler der zwölf Zeitbedingungen. Zu diesem kommen die beiden getrennten Aufwandspunkte hinzu. Damit ergeben sich 11, 13, 11 und 12 von 14. Bei profilweiser Wahl mit zugelassenem Original fehlen nur die eingesparten Änderungen bei Anstieg. Bei Rückgang sind es fünf weniger.
+- Die veröffentlichten CSV, die Auszählung der 16.777.216 Zuordnungen und die schon ausgelieferte Website enthalten die richtigen Werte. Ein neuer Vergleichstest der Browseransicht hat den Unterschied offengelegt. Nun werden auch die acht deutschen Tabellenzeilen automatisch gegen die Auswertungen für zurückgehaltene Fälle sowie die Wechsel der Auswahl geprüft. Alle acht stimmen überein.

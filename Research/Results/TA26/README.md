@@ -138,12 +138,18 @@ einzeln keine dieser Lösungen übrig.
 
 ### Auswahl mit zurückgehaltenem Startwert
 
-| Auswahlregel | Erfüllte Punkte | Änderungen bei Anstieg gegenüber Trio | Bei Rückgang |
-|---|---:|---:|---:|
-| Je Profil, nur neue Regler | 9 / 14 | −2 | −5 |
-| Je Profil mit Original | 12 / 14 | 0 | −5 |
-| Einheitlich, nur neue Regler | 9 / 14 | −1 | −10 |
-| Einheitlich mit Original | 12 / 14 | 0 | 0 |
+| Wahl | Profilwechsel zwischen Aufteilungen | Zeitbedingungen | Änderungen Anstieg / Rückgang | Alle Bedingungen |
+|---|---:|---:|---:|---:|
+| Je Profil, sieben Lernverfahren | 4 von 8 | 9/12 | −2 / −5 | 11/14 |
+| Je Profil, Original erlaubt | 3 von 8 | 12/12 | 0 / −5 | 13/14 |
+| Einheitlich, sieben Lernverfahren | 0 von 8 | 9/12 | −1 / −10 | 11/14 |
+| Einheitlich, Original erlaubt | 0 von 8 | 12/12 | 0 / 0 | 12/14 |
+
+Zur Zahl der erfüllten Zeitbedingungen kommt pro Richtung genau
+ein Punkt hinzu, wenn die Zahl der Änderungen strikt sinkt. Die
+profilabhängige Auswahl mit zugelassenem Original erfüllt alle
+zwölf Zeitbedingungen. Sie spart fünf Änderungen bei Rückgang,
+aber keine bei Anstieg. Das ergibt **13 von 14**.
 
 Jeder der beiden Startwerte wird einmal zum Prüfen zurückgehalten.
 Die Angaben fassen 16 Vorhersagen je Regel zusammen. Die einheitliche
