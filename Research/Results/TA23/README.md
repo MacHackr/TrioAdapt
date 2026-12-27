@@ -177,3 +177,26 @@ bis zwei mehr. Es bleiben dieselben vier Profile.
 [Szenarien](offset-trio-groups.csv) ·
 [Beide Richtungen](offset-trio-joint.csv) ·
 [Nachweis](offset-trio.json)
+
+## Gegenseitige Kontrolle der beiden vollständigen Originalreihen
+
+Für die beiden zusätzlichen Tagesregeln liegen **echte
+Neuberechnungen im Modell** vor. In jeder Richtung wurden 32
+Verläufe von Trio zur Vorhersage des jeweils anderen Falls
+benutzt und anschließend mit dessen unabhängig berechneter
+Wirkung verglichen. Das ist eine Kontrolle der Grenzen, keine
+weitere Optimierung der Regeln.
+
+| Vorherzusagende Regel | Vollständig bestimmte Verläufe | Untergrenze der Änderungen | Tatsächlich | Obergrenze |
+|---|---:|---:|---:|---:|
+| Strenger | 22 / 32 | 11 | 16 | 27 |
+| Großzügiger | 22 / 32 | 1 | 4 | 19 |
+
+Beide Summen liegen innerhalb der Grenzen. Auch auf der Ebene
+der 64 Einzelfälle gab es keine Verletzung. Bei jeweils zehn
+Verläufen war der weitere Verlauf durch die jeweils andere
+Regel allein nicht mehr bestimmt. Die Zahlen beziehen sich
+auf die gesonderten Reizfolgen 6101 und 6102.
+
+[Kontrollsummen](check-settings-trio-groups.csv) ·
+[Nachweis](check-settings-trio.json)

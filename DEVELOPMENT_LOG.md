@@ -5567,3 +5567,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:38 · 502 · Bei strengerer Regel kann die längste niedrige Folge wachsen
 
 - 64 Paare und vier Regelgruppen bestätigt. Bei strengerer Regel und Rückgang sind in sieben von 16 Fällen weniger niedrige Minuten zu sehen. Bei 009/6102 steigt zugleich die längste Folge um zehn Minuten.
+
+## 2026-12-27 17:38 · 503 · Gegenseitige Kontrolle der beiden vollständigen Originalreihen
+
+- Je 32 unabhängig beobachtete Alternativen mit den Identifikationsgrenzen aus der jeweils anderen Tagesregel verglichen. Alle 64 tatsächlichen Anzahlen innerhalb der Grenzen. Zweimal 22 vollständig bekannte Rückkopplungen, mit der echten Summe 16 in 11–27 bzw. 4 in 1–19.

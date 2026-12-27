@@ -1,0 +1,8 @@
+{
+  "contrasts": 64,
+  "outputs": {
+    "check-settings-trio-groups.csv": "4d26931d109b064f1c139442532e80b96a55721ab3fe20b22b69925ee9d2514d"
+  },
+  "source": "settings-trio.csv",
+  "source_sha256": "60bd702aeb97133a1cd9afd46d6bf735d906f25a179b102bd420490848b02fd5"
+}
