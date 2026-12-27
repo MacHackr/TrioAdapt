@@ -3524,3 +3524,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   als gemeinsamer Erfolg gewertet. Zwei Startbedingungen eines
   TA‑11-Profils bleiben ein Profil. Eine dritte wird verworfen.
 - Vor der Anwendung auf Messreihen folgt der zweite Rechenweg.
+
+## 2026-12-27 07:24 · 254 · TA‑15 Gegenprüfung und unveränderliche Ergebnistabellen
+
+- Zweiter Rechenweg direkt aus den vier nominellen Messzeilen.
+  Unabhängige Rekonstruktion mit Dezimalzahlen, Masken der
+  ungünstigen Vergleichsrichtungen und Mengen gemeinsamer Fälle.
+  Prüfung jeder Zelle vor Veröffentlichung. Kein Ersetzen einer
+  bestehenden abweichenden Tabelle.
+- Alle 14 Python-Tests bestanden. Auch jede einzeln manipulierte
+  Tabellenspalte, zusätzliche Zeilen und fehlende Werte führen
+  zum Abbruch. Vorgehen in JOINT_CASES_RUN.md beschrieben.
+- Nun zuerst die bereits veröffentlichten eigenen Verfahren auswerten.
+  Direkte Originalvergleiche benötigen jeweils die vollständige Reihe.
