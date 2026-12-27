@@ -1,0 +1,37 @@
+{
+  "binary_sha256": "bb7060ef84307f66db848823922116ceb64675f7809ff9cfc20e704ba883978c",
+  "design_sha256": "c3ca352d5d6fa65ffaec5632cdb31bb9fbe2ff02e12226ff2367a82df1bb4e5c",
+  "events_sha256": "ae5bbb68229cc1982d2a40e6d1937a7fd53334055d681a1057ef4160689b3f53",
+  "inputs": {
+    "NoticePlan.swift": "2aebd4b1db65566273a74ae94ea1fe518400a6478523cfe362f62140e10a1851",
+    "NoticeRanks.swift": "d5d815a851c1aa54aa0fbfbb4c674e60cf9e471368ec0465caed8387157eff84",
+    "REVIEW_BOUND.md": "ffeb06ac893368f04999d8a515361418a13ade6da859fd1d6f2c477f7314cdaf",
+    "ReviewPriority.swift": "b99629aca14f01f164ccd804d9a816dc1079affa91eb914f68d6872c99a1c0a2",
+    "ReviewTiming.swift": "1f0fd4f5420d3754204c1aebf8ca612c1d9c2380a9a64b4e9898b97af356bd01",
+    "Scenario.swift": "82d569d5d3032f88fc466a44d8d0d866f0651dfa8a302a122896c81a0809ff3c",
+    "TimingTrial.swift": "448dbfadf8facae0589a1820d6471f219b2855e9bd52fcdea78bb51e31e93088",
+    "bound.json": "673f0186c9d0ba6aa4e581a50004cc34e73636da6fc3dc34a41458d64cd7123e",
+    "cadence.py": "df33859354addfaa9a301a1e5492a84656f82b2e2d5ba62cae26a32ddbd069be",
+    "groups.csv": "738de48fd17208cf4eec3175b40cca7ca81fd9459f6d9f3aace83dda6d21e1dd",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "notice.py": "6a0fbedc17c0b11f99f44b66b7fe41396880d7f169316eef732ce41d8ba46233",
+    "notice_audit.py": "67940629577c236a1f7f304d5e1f57d958194ed4159a6c54ea3e172b21c89ac2",
+    "notice_model.py": "aca7e63917956aa5a046f6588361fa7a73ca8d8dc52649fd9a9409bd0e70f805",
+    "notice_runner.py": "8a695003cfa0c2b42a2a0fa10ed3942336d37a66356573b2ea2fb75ec0ae8213",
+    "parity.json": "94edcd2a458e4d48955bcfa0efb6abfe03b7e150d01046afcf50c644bc61201c",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "primary-combined-constant-current-memory.csv": "02e42d8832150f1f38b4bf9c134feb58607e9b0fb12f5b3b869ab71847d8dab1",
+    "ranking.json": "785fa260e66de2cd01e2ba2e21f881c47e68c9d50e5970310f453978398d447a",
+    "review_bound.py": "5e4384b3dfe9a030502b5705630d29955b4f690b4a2419b9823272a5a989b2cf",
+    "timing_audit.py": "060042728979efae8ad6a251b8418c4c5de4eeb1fd8fe4c93177acf210ee7a3d",
+    "timing_runner.py": "4dd4dca97fa97c22e2da9a7aeb365e30203819872f46dcaa0e0a9265610cd603"
+  },
+  "plan": "primary",
+  "policies": [
+    "bound",
+    "hybrid"
+  ],
+  "runs": 640,
+  "trials_sha256": "96988f54f0b72cefa66f06c39f37501b0302cb3ea83348cd8ea98d096f2695a9",
+  "tz": "Europe/Berlin"
+}

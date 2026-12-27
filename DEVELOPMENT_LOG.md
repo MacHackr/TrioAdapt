@@ -1873,3 +1873,15 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   sigmoidale Erhebung ist jetzt freigegeben, beginnend mit
   den Profilen 003–007. Die logarithmische Serie bleibt in
   ihrer ursprünglichen Einzelausführung.
+
+## 2026-12-27 02:12 · 136 · TA‑09b · Simulationsgruppe 003–010 vollständig
+
+- Zwei Terminvarianten für 320 Ausgangsverläufe nachgerechnet.
+  640 geschlossene Verläufe und 3.200 Tagesprüfungen kontrolliert.
+  Der Vergleich des gesamten Exports mit der täglichen Variante
+  ist nach Normalisierung der fünf Ereignisfelder immer exakt.
+- Die frühe Auswahl löst bei stabilem Bedarf und Gedächtnis
+  105 von 160 möglichen Einladungen aus, sämtliche ohne Änderung.
+  Mit der reinen Schranke entfallen in dieser Situation alle
+  Termine. Die gepaarten Berichte folgen nach Abschluss der
+  getrennt laufenden fünf TA‑09-Kontrollen für diese Gruppe.
