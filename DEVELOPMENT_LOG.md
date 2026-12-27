@@ -5693,3 +5693,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die lokale Berechnung entpackt nur ein Paar, trennt Sensorlücken von den vier beobachteten Modellklassen und vergleicht dieselben Fünf-Minuten-Schritte beider Regler. Export als CSV mit Modellklasse, internem Faktor und Quellhash.
 - `node Website/tools/test_pair.cjs primary validation coordination offset` prüft 560 Paare und alle 7.840 Tabellen der beiden Signale, je sechs Tage und Gesamtlauf. Alle Einträge, gemeinsame, getrennte und fehlende Minuten stimmen mit TA24 überein. Grenzwerte, ungültige Daten und Export separat geprüft.
+
+## 2026-12-27 18:43 · 529 · TA02 · Weitere vierzig logarithmische Vergleiche
+
+- Alle 200 Originalfälle für Profile 003–007 erneut aus den Rohdaten bewertet und mit den jeweiligen Störgrößen der Lernversuche abgeglichen. Der Teilstand hat SHA-256 `10e7a695753df0a8a93e59ee1e958d5e6884b4c11ced15ebba74dda3169effe9`.
+- Die erste Kampagnenprüfung ist wegen der früher wiederholten drei Zeitüberschreitungen noch nicht der abschließende Nachweis. Die letzten drei Profile sind weiter in Arbeit.
