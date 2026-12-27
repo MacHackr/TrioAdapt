@@ -149,3 +149,27 @@ Modellwert zu Beginn des Fünf-Minuten-Takts.
 [Alle Werte 201–208](validation-plasma.csv) ·
 [Alle Werte 301–308](coordination-plasma.csv) ·
 [Herleitung und Format](../../Study/EXPOSURE.md#wenn-sensor-und-modell-voneinander-abweichen)
+
+## Zeitgleiche Sensor- und Plasmakategorien der Hauptreferenz
+
+Über 32 tägliche Prüfverläufe je Richtung mit Trio 1.1.0.
+Jede Zeile enthält 276.480 Minuten der sechs Auswertungstage
+aller 32 Verläufe. Die vier Kategorien ergeben zusammen die
+Beobachtungsdauer, jeweils ohne Sensorlücke.
+
+| Bedarf | Grenze | Beide darunter | Nur Sensor | Nur Modellplasma | Beide darüber oder gleich |
+|---|---:|---:|---:|---:|---:|
+| Anstieg | 70 | 25 | 135 | 90 | 276.230 |
+| Anstieg | 54 | 0 | 0 | 0 | 276.480 |
+| Rückgang | 70 | 1.190 | 970 | 495 | 273.825 |
+| Rückgang | 54 | 20 | 85 | 55 | 276.320 |
+
+Im Rückgang fallen 1.190 der 2.160 niedrigen Sensorminuten
+mit niedrigen Plasmawerten zusammen. Weitere 495 Minuten sind
+nur im Modellplasma niedrig. Der Vergleich benutzt bewusst
+keine nachträgliche Zeitverschiebung zwischen den Signalen.
+Die Minuten sind zeitlich abhängig und geben keine Zahl
+unabhängiger Ereignisse an.
+
+[Alle 320 Referenzfälle mit beiden Schwellen](primary-plasma.csv) ·
+[Prüfsummen](primary-plasma.json)

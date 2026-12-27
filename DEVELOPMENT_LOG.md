@@ -5108,3 +5108,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Modellbereiche von 160 vollständigen Trio-Verläufen direkt aus den archivalisch gebundenen Rohdaten bestimmt. 16 separate Projektdateien und 320 Zeilen mit sechs Kategorien. Abgleich ohne Rohdaten erfolgreich.
 - Bei 301–308 und täglicher Kontrolle im Rückgang unterscheiden sich die beiden Summen unter 70 um lediglich zehn Minuten, die Seite der Grenze aber in insgesamt 1.200 Minuten. Die spätere Darstellung wird nie als Eingang des Reglers verwendet.
+
+## 2026-12-27 13:45 · 412 · Zeitgleiche Sensor- und Plasmakategorien der Hauptreferenz
+
+- 320 vollständige virtuelle Originalreferenzen für 003–010 mit den 32 unveränderten Sensorpaketen abgeglichen. Zusätzliche Bereichswechsel ohne Modellparameter. Die 640 Schwellenzeilen und 32 Projektdateien aus den Rohwerten sowie ohne Cache bestätigt.
+- Bei täglicher Prüfung und Rückgang 1.190 Minuten gleichzeitig unter 70, 970 nur im Sensor, 495 nur im Modellplasma. Drei isolierte Swift-Tests der Klassifizierung und Fallbindung bestanden.
