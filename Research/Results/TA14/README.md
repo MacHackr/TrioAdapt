@@ -284,3 +284,51 @@ sind alle fünf, bei eintägigem Rückgang fünf von sechs ungünstig.
 Mit Mahlzeitengedächtnis steigt zudem die mittlere Zeit unter
 54 beim CGM und im Modellplasma. [Gruppenergebnisse](Analysis/coordination-scheduling-summary.csv) ·
 [Profilmittel](Analysis/coordination-scheduling-profiles.csv).
+
+### Profile 401–404 bei Startabweichung
+
+| Regler | Angebote | Änderungen | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Ungünstig je Auslassung |
+|---|---:|---:|---:|---:|---:|---:|
+| Erste Fassung | 38 → 33 | 38 → 33 | +0,027 | −0,012 | 0 | 3/3 |
+| Kombination | 34 → 29 | 32 → 27 | −0,122 | −0,061 | −0,001 | 6/7 |
+| Gedächtnis | 31 → 27 | 30 → 26 | −0,084 | −0,062 | 0 | 6/7 |
+
+[120 Fälle](Analysis/offset-scheduling-pairs.csv). Bei allen
+17 Auslassungen wäre eine Erhöhung erfolgt und in allen
+17 Fällen findet später eine Erhöhung statt. Dennoch sinkt
+die Gesamtzahl der Änderungen von 100 auf 86. Beim ersten
+Entwurf sind die mittleren CGM-Zeiten günstiger, die Zahl der
+simulierten Rettungen steigt aber von 103 auf 104.
+
+Bei niedrigem Ausgangsprofil sind alle 13 Auslassungen ungünstig,
+bei hohem Ausgangsprofil zwei von vier. Eine ist günstig und eine
+neutral. Beide [Startbedingungen](Analysis/offset-scheduling-summary.csv)
+werden an denselben vier [Modellprofilen](Analysis/offset-scheduling-profiles.csv)
+untersucht. Keine Gruppe erfüllt alle Mittelwertbedingungen.
+
+## Bilanz der fünf Wiederholungen
+
+Die 1.040 Fälle der fünf früheren Serien umfassen 4.160 Abläufe.
+Sie sind getrennt von den reservierten Entwicklungsreizfolgen
+zu lesen. Das Zusammenzählen hier dokumentiert die
+Programmausführung. Es gewichtet die unterschiedlichen
+Modellfamilien und Profilgruppen nicht gleich.
+
+- Täglich 5.200 Termine. Die reine Zehn-Minuten-Schranke
+  lässt 515 Angebote übrig und bewahrt alle 461 Änderungen.
+- Die gelernte Regel entscheidet in sämtlichen Wiederholungen
+  wie die einfache Erstauslassung. Von 117 Auslassungen sind
+  neun leer und 108 betreffen eine sonst folgende Erhöhung.
+  Später treten 51 Änderungen neu auf und 57 entfallen.
+  Damit bleiben 405 Angebote mit 347 Änderungen.
+- Bei 97 Fällen sinkt die Änderungszahl, bei 943 bleibt sie
+  gleich. Nur 20 Fälle erfüllen mit der Verringerung alle
+  Anforderungen an den Sechs-Tage-Verlauf. Unter Einbezug
+  des Folgetags sind von 117 Auslassungen **15 günstig, elf
+  neutral und 91 ungünstig**.
+
+Die Zielfunktion und die feste Schwelle liefern damit keine
+belastbare Auswahl für den Aufschub. Dass die rechnerische
+Schranke Termine sparen kann, gilt auch für Vergleichsregler.
+Die [symmetrische Prüfung mit gleicher Frist](../TA18/README.md)
+trennt diesen Anteil von Unterschieden der Regler selbst.

@@ -4244,3 +4244,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Simulationen selbst wurden dabei nicht wiederholt.
   Erst nach Fertigstellung aller Gruppen den Referenzindex
   und danach den vollständigen Ergebnisindex erstellen.
+
+## 2026-12-27 09:42 · 305 · TA-14 – 401 bis 404 und Bilanz der Wiederholungen
+
+- Alle 120 Fälle mit je vier Abläufen aus der Gruppe mit
+  Startabweichungen gegen die früheren Terminpläne geprüft.
+  Die Auswertung einschließlich beider Startbedingungen
+  aus den abgespeicherten Messreihen reproduziert.
+- In den 1.040 Wiederholungsfällen bleibt die Auslasswahl
+  stets gleich der einfachen ersten Gelegenheit. Insgesamt
+  461 auf 347 Änderungen. Von 117 Auslassungen sind nur
+  15 günstig und 91 ungünstig. Gruppen getrennt erhalten.
+- Der experimentelle Aufschub bleibt auf die Simulation
+  begrenzt. Je vollständiger Gruppe die Vergleiche mit
+  dem anderen Regler und täglichem Trio ergänzen.
