@@ -3960,3 +3960,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Bei vollständigem Stand `--strict`, danach einmalig
   `--seal`. Erst dann die JSON-Übersicht sichern. Die
   Einzelwiederholung der Rohkurven bleibt davon getrennt.
+
+## 2026-12-27 08:59 · 284 · TA‑14 reservierte Testreihe nach gesicherter Regelwahl
+
+- Release df48d171…, ohne Zwischenspeicher alle 576
+  festgelegten Testaufgaben berechnet. 1.728 Fallpaare
+  bei drei Reglern und vier Abläufen je Kombination.
+  Insgesamt 6.912 Kurven. Die Nachprüfung aus test.csv
+  und test-links.csv hat alle Paare bestätigt.
+- Die 16 Szenarien und die neuen externen Reizfolgen
+  betreffen sechs bereits zur Entwicklung verwendete
+  Modellprofile. Keine neuen unabhängigen Personen.
+  Alle Ergebnisse der Schwellenwahl sind unverändert.
+- Ergänzend die vier vorab festgelegten Vergleiche je
+  Regler und Modellfamilie auswerten. Die Nachrechnung
+  der fünf früheren Gruppen ist ebenfalls gestartet.
