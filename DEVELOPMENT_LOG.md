@@ -5922,3 +5922,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Lesefassung im Ergebnisordner zeigt für jede der 21 vollständig eingebundenen Gegenüberstellungen beide Richtungen mit Profiländerungen und den drei Zeitmaßen bei festem und täglich geprüftem Profil. Fettdruck folgt den ungerundeten Grenzen. Kein Vergleich erfüllt derzeit alle 14 Bedingungen. Die Anzahl ist wegen der geteilten Verläufe keine Erfolgswahrscheinlichkeit.
 - Erzeugung und Gesamtprüfung greifen auf dieselben veröffentlichten Auswertungen zurück. Fünf neue Tests sichern Reihenfolge, Differenzen auch nahe null, Vollständigkeit, Intervallzählung und strikte Prüfung der Ereignisse. Alle 48 Webtests und die vollständige Kontrolle der vier vorhandenen Kurvengruppen bestanden. Die Übersicht wird bei der Ergänzung der beiden noch fehlenden Gruppen erneut erzeugt.
 - Nach Wiederanlauf zusätzlich 546 Studientests in der isolierten Umgebung, 60 technische Tests, die Prüfung der 18 Workspace-Mitglieder und der 30 lokalen Frameworks sowie 22 Tests der Modelldaten für die nativen Ansichten bestanden. Kein erfolgreicher Apple-Build belegt.
+
+## 2026-12-27 22:13 · 568 · TA‑05 · Sechstes vollständiges Profil im ausgedünnten Kalender
+
+- Die fünf Fälle 206/9101 wurden aus den unabhängigen Originalverläufen neu bewertet. Mit 30 von 40 vollständigen Verläufen beträgt die SHA-256 der Teiltabelle `be8d403c874db5c857eb036eac145c0dccf3900e3233ea8199d31360b0a8608c`.
+- Die neue App-Projektion aus den Rohdaten und anschließend alle 30 Anzeigeverläufe gegen die Tabelle geprüft. Zwei Profile stehen aus.
