@@ -5151,3 +5151,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die frühere Fassung mit lokalen, absichtlich verzögerten Rückrufen geprüft. Zwölf Prüfbedingungen schlugen fehl. Alte Zustände konnten eine neue Sensorauswahl überschreiben oder beim nächsten Start eine ältere Pumpe wiederherstellen. Eine verspätete Löschmeldung konnte den Nachfolger entfernen. Mehrere der Befunde sind Folgen derselben Meldungen.
 - Die App prüft die Identität des aktuellen Treibers für Zustand, Austausch, Zeitkorrektur, Fehler und Entfernung. Beim CGM zählt auch die aktuelle Quelle. Doppelte Entfernungen werden ignoriert. Prüfung und Entfernen der Sensorquelle nach Wechsel zum Hauptaktor ohne weitere Unterbrechung.
 - Die neun direkt übernommenen Methoden bestanden im isolierten Wiederholungstest. Ein zunächst mehrdeutiger Rückgabetyp der Pumpenfortsetzung wurde explizit festgelegt. Alle 28 Supporttests, Quell- und Syntaxprüfungen erfolgreich. Keine Prüfung physischer Geräte. Bereits begonnene Schreibvorgänge sind von diesem Nachweis ausgenommen.
+
+## 2026-12-27 14:22 · 420 · TA‑01 · Sechstes vollständiges Profil mit abweichenden Prüfregeln
+
+- Die beiden Versuchsfolgen 6101 und 6102 von Profil 008 abgeschlossen. 48/64 Verläufe in zusammenhängenden Profilblöcken gesichert. Prüfsumme `b1bb385d3657b01b83744f07623a0b1992af64a5821137ca41c3557a1201a4a7`.
+- Die vier direkten Überprüfungen stimmen vor und nach der Messwertprüfung über alle 1.363.162 Bytes überein. Auswertung erst nach Profil 010.
