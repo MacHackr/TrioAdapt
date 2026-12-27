@@ -212,3 +212,17 @@ Zielzeit um 0,432 bzw. 0,720 Prozentpunkte. Für die
 muss auch Trio dieselbe Gelegenheit zur Absage erhalten.
 [Schätzungen](primary-trio.csv) ·
 [Bedingungen](primary-trio.json)
+
+### Profile 301–308 gegenüber dem täglich geprüften Trio
+
+Mit Gedächtnis bleiben beim dauerhaften Anstieg 18 und beim Abfall
+23 von je 40 Terminen im hybriden Plan. Ohne Gedächtnis sind es
+18 und 25. Kein kurzer Zusatztermin in diesen vier Gruppen.
+Die Zahl der tatsächlichen Änderungen entspricht dem täglichen
+Versuch des jeweiligen Reglers. Beim Anstieg bleibt daher auch die
+höhere Zeit unter 70 mg/dl (+0,043 Prozentpunkte) in beiden Armen
+erhalten. Ohne Gedächtnis verfehlt der Abfall zusätzlich die
+Zielzeitvorgabe. Beim Vergleich der Zahl der Termine mit Trio ist
+die [identische Vorprüfung](../../TA18/README.md) entscheidend.
+[Schätzungen](coordination-trio.csv) ·
+[Bedingungen](coordination-trio.json)

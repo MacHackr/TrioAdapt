@@ -4759,3 +4759,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Beide Filter gegen unverändertes Trio mit 12/14 Punktbedingungen und 7 bzw. 9 passenden Intervallen. Mit täglicher Prüfung bei Mehrbedarf etwas mehr Zeit unter 70 und bei Minderbedarf weniger Zielzeit.
 - Bei eintägigem Minderbedarf 10 bzw. 9 Änderungen gegenüber 7. Der Filter allein erreicht bei festem Profil in allen acht Fällen die Richtungsschwelle, braucht nach der Rückkehr mit begrenzter Beobachtungszeit im Mittel aber 45,38 statt 20,88 Stunden.
 - Alle sieben Ausgaben und die zugehörigen Quellnachweise geprüft. Die Ergebnisse bleiben von der primären Gruppe und dem vorher festgelegten TA‑07-Vergleich getrennt.
+
+## 2026-12-27 11:25 · 346 · TA‑09 · Vorlauf und spätere Absage auf 301–308 gegen tägliches Trio
+
+- Die Vorlaufregel mit Gedächtnis bietet bei Anstieg und Abfall 35 bzw. 33 von je 40 Prüfterminen an. Die hybride Vorprüfung benötigt 18 bzw. 23 mit denselben tatsächlichen Änderungen. Referenz hier jeweils 40 Termine.
+- Der Unterschied bei der Zeit unter 70 im Anstieg bleibt bestehen. Für die Zählung mit identischer Gelegenheit zur Absage auf beiden Seiten folgt TA‑18. 440 bzw. 600 vollständige Verläufe in den beiden Auswertungen.

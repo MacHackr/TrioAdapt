@@ -160,3 +160,17 @@ täglichem Trio erklärt also keinen eigenständigen Nutzen der
 Vorhersage. [Schätzungen](primary-trio.csv) ·
 [Bedingungen](primary-trio.json) ·
 [Gleiche Vorprüfung auf beiden Seiten](../TA18/README.md)
+
+### Profile 301–308 gegenüber dem täglich geprüften Trio
+
+Bei Anstieg lädt die Vorlaufregel mit Gedächtnis zu 35 von 40
+Terminen ein, beim Abfall zu 33. Sechs statt sieben Änderungen
+beim Anstieg und acht statt zwölf beim Abfall. Der Anstieg
+verfehlt die gemeinsame Vorgabe wegen 0,043 Prozentpunkten
+mehr Zeit unter 70 mg/dl. Beim Abfall sind alle Mittelwertziele
+für diese Richtung erreicht. Ohne Gedächtnis fehlen beim Abfall
+zusätzlich 0,926 Prozentpunkte Zielzeit. Der Vergleich benachteiligt
+die Referenz bei der Terminzahl, da dort noch alle fünf Gelegenheiten
+je Verlauf gezählt sind. [Gepaarte Daten](coordination-trio.csv) ·
+[Prüfergebnis](coordination-trio.json) ·
+[Symmetrische Vorprüfung](../TA18/README.md)
