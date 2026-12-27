@@ -3065,3 +3065,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   erneuten Build. Die abschließende Testserie ist grün.
   Der Apple-Renderfall für drei Breiten ist ergänzt, mangels
   Xcode bleibt die native Ausführung offen.
+
+## 2026-12-27 05:57 · 220 · TA-12 Hauptgruppe mit 30.720 Terminplänen
+
+- 960 Aufgaben und 1.199 verschiedene Verläufe. Alle
+  30.720 Terminmengen vollständig und ohne Überschneidung
+  erfasst. Bei 104 Aufgaben treten mindestens zwei Klassen
+  auf. Zwei Aufgaben erreichen elf.
+- Alle 2.400 zuvor ausgewerteten Endpunkte aus den jeweiligen
+  Verfahren wurden verglichen. Die Nachprüfung aus dem
+  Archiv stimmt mit den früheren Ergebniszählern überein.
+- Keine Interpretation einer rückblickend ausgewählten Regel
+  als real umsetzbare Terminplanung. Vier Gruppen und die
+  gezielten direkten Zusatzkontrollen folgen noch.

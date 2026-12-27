@@ -1,0 +1,45 @@
+# TA‑12 · Wie viele Eingriffe wären überhaupt nötig gewesen?
+
+[Versuchsplan](../../Study/NECESSITY.md) ·
+[Rechenweg und Dateiformate](../../Study/NECESSITY_RUN.md) ·
+[Ergänzende Softwareprüfung](../../Study/NECESSITY_AUDIT.md)
+
+Fünf mögliche Prüfzeitpunkte ergeben 32 Terminpläne. Für jeden
+prüfen wir, wie sich die virtuelle Folge der Profiländerungen
+und der Glukoseverlauf entwickelt. Ein geänderter früher Termin
+kann auch alle späteren Entscheidungen verändern. Deshalb
+berechnet jeder geänderte Verlauf die nächsten Entscheidungen
+wieder aus seiner eigenen Vergangenheit.
+
+**Die günstigste Terminfolge kennt man erst nach dem Versuch.**
+Sie ist eine rückblickende Untergrenze innerhalb der simulierten
+Regel. Sie misst keinen Zeitaufwand und gibt weder der App noch
+den Anwendern eine Empfehlung, einen Termin zu überspringen.
+
+## Vollständigkeit der Terminpläne
+
+Die kleinste Einheit ist ein Verfahren mit einem Profil, einer
+Reizfolge und einem Szenario. Bei identischen Änderungen lassen
+sich mehrere Terminpläne durch eine Rechnung abdecken. Jede
+Terminmenge ist genau einmal enthalten. Eine einzige Klasse
+bedeutet, dass auch eine Prüfung an allen fünf Tagen zu keiner
+Profiländerung führt. Das belegt allein weder ausreichende
+Glukosekontrolle noch eine Entlastung im Vergleich mit Trio.
+
+| Versuchsgruppe | Aufgaben | Terminpläne | Unterschiedliche Verläufe | Aufgaben mit einer Klasse | Größte Klassenzahl je Aufgabe | Frühere Endpunkte geprüft |
+|---|---:|---:|---:|---:|---:|---:|
+| [Hauptgruppe](Schedules/primary.json) | 960 | 30.720 | 1.199 | 856 | 11 | [2.400](Schedules/primary-links.csv) |
+
+Bei 104 der 960 Aufgaben der Hauptgruppe entstehen unterschiedliche
+Profilverläufe je nach Terminplan. Das umfasst auch die beiden
+Aufgaben mit elf Klassen. Die [vollständigen Zähler](Schedules/primary.csv)
+enthalten neben den Messungen alle sechs einzelnen Auswertungstage.
+Sie werden im Abgleich der früheren Kurven sowohl gegen die
+feste als auch die tägliche Modellregel geprüft. In den bereits
+zuvor untersuchten Fällen kommt der Zwei-Termin-Plan hinzu.
+
+Die [ersten 384 direkten Vergleichsläufe](Schedules/controls.json)
+stimmen bytegenau mit der Rekonstruktion überein. Alle zwölf
+Kontrollaufgaben gehören zu den Fällen mit nur einer Klasse.
+Die getrennte zusätzliche Prüfung der stärker verzweigten
+Verläufe ist daher für die Interpretation wichtig.
