@@ -1,0 +1,19 @@
+{
+  "cases": 8704,
+  "groups": 2448,
+  "histories": 960,
+  "inputs": {
+    "TA01/primary-adapt-ablation.csv": "34beaa3096ebc0a64385e71ed0dd8cf9033c7ff9ade996d2c9f0a81e5cb1f4b1",
+    "TA01/primary-trio.csv": "eb6b46c9f21d0f102c2d5b676ca045a1b35ab09f5e618e35b89f17f2269ae8ee",
+    "TA13/Measurements/primary-controllers.json": "2478140c4532e035e9d46641bff148fbb338283c73b48ec41573a52e53770250",
+    "TA13/Measurements/primary-trio.json": "7ef174a05b8935cc8084f3be0209ceb0ff5a3af5d412e16fe929d67d2d63e3b9"
+  },
+  "outputs": {
+    "primary-cases.csv": "1074b94130ce1a3d242e8ced6315c8c8f2773339d0fc53a94efc9c6fb6dc6d20",
+    "primary-groups.csv": "e324cdb3b7646ae233e2ce25f97c7659a1623877b97a6440fb29a73395a05a34",
+    "primary-profiles.csv": "6a01b17b248858118f33721b345053bdb5f085687884a80235e26a4207d7db22"
+  },
+  "plan": "primary",
+  "profiles": 2176,
+  "units": 32
+}

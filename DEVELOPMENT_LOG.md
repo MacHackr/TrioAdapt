@@ -5353,3 +5353,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Auswertung bindet alle drei Regler an die ursprünglichen TA‑13-Prüfungen. Zusätzliche Kontrollen je Fall betreffen das Reizmuster über alle sechs Welten, die vollständigen Reize je Bedarfsverlauf sowie die jeweilige Vorgeschichte innerhalb desselben Verfahrens. Beobachtungen, Profile und Summen bleiben getrennt. Der Offline-Abgleich ist jetzt Teil der Schlussprüfung.
 - 14 Tests bestanden, einschließlich der beiden neuen Vergleichsskripte und der Schlussprüfung. Hauptgruppe und 201 bis 208 über alle vorhandenen Messreihen zweimal gerechnet. Die Ergebnisse werden je Gruppe gesichert. Die zweite Modellfamilie 101 bis 108 folgt nach Abschluss ihrer Originalreferenz und TA‑13.
+
+## 2026-12-27 16:05 · 458 · TA‑25 · Erster Entwurf in der Hauptgruppe
+
+- 960 Verläufe in 8.704 sechsteiligen Gegenrechnungen, zweimal aus den ursprünglichen Tabellen abgeglichen. In der Hauptgruppe ergeben sich mit / ohne Lernen / Trio bei konstantem Bedarf 0/1/3, bei Anstieg 5/11/8 und bei Rückgang 6/13/9 Änderungen. Der Abstand zum Original bleibt bei −3, obwohl der interne Lernvergleich von −1 auf −6 bzw. −7 wechselt.
+- Zusätzliche Zielzeit mit gegenüber ohne Nachlernen bei täglichem Prüfen und Anstieg +476,25 Minuten, in allen acht Profilen positiv. Erster Tag nach kurzem Rückgang −42,03125 Minuten und in allen acht Profilen negativ. Interpretation im Projekteinstieg ergänzt. Die ursprüngliche Erfolgsentscheidung bleibt bestehen.

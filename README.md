@@ -35,6 +35,15 @@ oder sank. Für die eingesparten Änderungen schließen beide
 95%-Modellintervalle Gleichstand ein. Eine Entlastung realer Nutzer
 lässt sich daraus nicht ableiten.
 
+**Wie viel davon hängt am Bedarfswechsel?** Bei konstantem
+Bedarf zählt der erste Entwurf null Änderungen und Trio drei.
+Der Abstand von drei Änderungen besteht also schon ohne
+Bedarfswechsel. Gegenüber demselben Entwurf ohne Nachlernen
+spart das Lernen bei konstantem Bedarf eine Änderung, bei
+Anstieg sechs und bei Rückgang sieben. Die
+[Gegenrechnung mit konstanten Verläufen](Research/Results/TA25/README.md)
+trennt diese beiden Vergleiche.
+
 **Wo bleibt die Zielzeit bei sinkendem Bedarf?** Bei täglicher
 Prüfgelegenheit liegen die Sensorwerte des ersten Entwurfs pro
 Sechstagesverlauf im Mittel 24,8 Minuten weniger unter 70 mg/dl
