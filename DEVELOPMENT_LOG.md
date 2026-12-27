@@ -1739,3 +1739,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Änderungen sowie strengere Kriterien bei gleicher Physiologie.
   Als Nächstes Lerndaten prüfen, Gewichte bestimmen und die exakte
   Übertragung aller Rangwerte vor jedem Vergleich absichern.
+
+## 2026-12-27 01:51 · 126 · TA‑09 · Rekonstruierbare Tagesfenster
+
+- Mit dem Studienprogramm zu 5b645024c insgesamt 5.040 getrennte
+  tägliche Reglerverläufe auf den sechs Entwicklungsprofilen
+  abgeschlossen. Die 25.200 möglichen Tagesereignisse sind als
+  komprimiertes Archiv mit Identitätsprüfung gesichert.
+- 12.974 von 15.120 Lerntagen und 8.651 von 10.080 Tagen zur
+  Grenzwertbestimmung erfüllen die Bedingungen für die Rangregel.
+  Vorhersagedaten, Sperren, Messabdeckung und alle beobachteten
+  Ereignisse aus den Messreihen rekonstruiert und nach erneutem
+  Einlesen bestätigt. Die Terminregel wird im nächsten Schritt
+  festgeschrieben. Hier noch kein Vergleich ihrer Wirkung.

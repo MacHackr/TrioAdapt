@@ -1,0 +1,74 @@
+{
+  "binary_sha256": "0cd3d165007f41c71491c9f2618f5e6111963d2367970e318d23d6b3f929bb93",
+  "calibration": [
+    9088,
+    9089,
+    9090,
+    9091,
+    9092,
+    9093,
+    9094,
+    9095,
+    9096,
+    9097,
+    9098,
+    9099
+  ],
+  "calibration_rows": {
+    "by_event": {
+      "blocked": 384,
+      "down": 408,
+      "inadequate": 720,
+      "stable": 8151,
+      "up": 417
+    },
+    "days": 10080,
+    "eligible": 8651,
+    "insufficient": 720,
+    "locked": 709
+  },
+  "design_sha256": "e139797a4829511fc6db34802c46e313a0e10780a075230619233805c8db11a6",
+  "inputs": {
+    "ForecastSelection.swift": "f19c0e6b9c5069a45241d6f11970ac6491d4eabc999eab876f003e05a18df5d3",
+    "MealSelection.swift": "063d72fe22b52277fa3d303d6c50a5476dca2e8705c862976390740af2312164",
+    "MealTrees.swift": "acf2a0feb26100626d56790c75b162b29275df125d8b94296d30819a639bff00",
+    "NOTICE.md": "f02baaaef941c48296f7c39a66d2d5d82bd7764ab898fa7e5d44e6fcca8398f5",
+    "notice.py": "6a0fbedc17c0b11f99f44b66b7fe41396880d7f169316eef732ce41d8ba46233",
+    "notice_capture.py": "894b40bc9f44609b7444114933b0742d05790f32592eedd50bd7cb5d8462b9f2"
+  },
+  "train": [
+    9070,
+    9071,
+    9072,
+    9073,
+    9074,
+    9075,
+    9076,
+    9077,
+    9078,
+    9079,
+    9080,
+    9081,
+    9082,
+    9083,
+    9084,
+    9085,
+    9086,
+    9087
+  ],
+  "train_rows": {
+    "by_event": {
+      "blocked": 602,
+      "down": 615,
+      "inadequate": 1080,
+      "stable": 12173,
+      "up": 650
+    },
+    "days": 15120,
+    "eligible": 12974,
+    "insufficient": 1080,
+    "locked": 1066
+  },
+  "tz": "Europe/Berlin",
+  "uncompressed_sha256": "41d6db1447e2590dbd7a1d680705c405c74454e99ca368a4d51d33cb12e55f2d"
+}
