@@ -4878,3 +4878,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Profile 003 bis 006 mit beiden Startwerten enthalten jetzt 32 von 64 vollständigen Originalverläufen für die strengere und die großzügigere Nachstellregel. Vier direkte Kontrollen über 1.363.162 Bytes stimmen weiterhin überein. Sämtliche vorherigen Zeilen blieben unverändert.
 - Prüfsumme des Zwischenstands 75ebe6aa30e8aeace6a55f8d8646c0a702d2b29672d9db78a6237a6f08c99f71. Der aggregierte Vergleich wartet auf alle acht Profile und die zurückgestellten Nachkontrollen.
+
+## 2026-12-27 12:10 · 369 · TA‑22 · Zweite Rechenmethode für die diskrete Suche
+
+- Die Gegenprüfung leitet die Impulsantwort aus der geschlossenen Formel für drei identische Verzögerungsstufen ab. Aufgrund der streng konvexen Kosten und der zusammenhängenden zulässigen Rasterpositionen genügt der Vergleich mit Grundvorschlag und beiden Nachbarn. Zusätzlich werden alle Sperren sowie Quittungen und Profile aus der jeweiligen virtuellen Welt berücksichtigt.
+- Vier weitere Tests bestanden. Bei 350 zufällig erzeugten Aufgaben ließ der unabhängige Prüfer unter allen Rasterpositionen jeweils genau das vollständige Suchminimum zu. Weitere Prüfungen betreffen Gleichstände, abgeänderte Zähler, zusätzliche Änderungen, Wiederaufbau des Eingangsbands und unerwartete Profile. Die spätere Prüfung aus dem Repository kann die Vorhersagen neu bilden. Für den vollständigen Suchnachweis benötigt sie den separaten Rohcache.
