@@ -1229,3 +1229,13 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Nachweis der Übereinstimmung aller 30 Kontrollverläufe.
 - Als Nächstes zehn unabhängige sigmoidale Einzelläufe aus der
   ursprünglichen TA‑02-Binärdatei als technische Kontrollen starten.
+
+## 2026-12-27 00:23 · 91 · Erster Block der logarithmischen Trio-Option
+
+- TA‑02 für Profil 003 vollständig über vier Saatwerte, fünf Verläufe und
+  beide Prüfregeln gesichert. 40 von 320 Durchläufen, alle Rohkurven
+  nachgerechnet. SHA‑256 der Teiltabelle
+  `f73091071117fdd7f46940e4ccd1f4f1b6816bfb56a0195e33f34cdf8750570b`.
+- Die Option ist eine ergänzende Referenz. Die Teilmenge erlaubt noch
+  keine Aussage über den Effekt relativ zu Trio. Die Hauptreferenz und
+  die unabhängigen Kontrollen der sigmoidalen Option laufen weiter.
