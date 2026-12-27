@@ -380,11 +380,28 @@ final class BaseFetchGlucoseManager: FetchGlucoseManager, Injectable {
         if let benchIntake,
            let latest = filtered.max(by: { $0.dateString < $1.dateString }), let value = latest.sgv
         {
-            TrioAdapt.BenchRuntime.shared.sample(benchIntake, value: value, measured: latest.dateString)
-            deviceDataManager.heartbeat(date: Date())
+            // The driver or source may have changed while awaiting storage and smoothing.
+            let state = readiness(afterStorageFor: benchIntake.source)
+            if TrioAdapt.BenchRuntime.shared.sample(
+                benchIntake, value: value, measured: latest.dateString, readiness: state
+            ) {
+                deviceDataManager.heartbeat(date: Date())
+            }
         }
 
         endBackgroundTaskSafely(&backgroundTaskID, taskName: "Glucose Store and Heartbeat Decision")
+    }
+
+    private func readiness(afterStorageFor source: TrioAdapt.BenchLink.Source) -> TrioAdapt.BenchReadiness {
+        switch source {
+        case .simulator:
+            return cgmGlucoseSourceType == .simulator && glucoseSource is GlucoseSimulatorSource ? .ready : .missing
+        case .plugin:
+            guard cgmGlucoseSourceType == .plugin, let plugin = glucoseSource as? PluginSource,
+                  let sensor = cgmManager, plugin.cgmManager === sensor
+            else { return .missing }
+            return .sensor(sensor)
+        }
     }
 
     func sourceInfo() -> [String: Any]? {

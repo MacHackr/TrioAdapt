@@ -65,8 +65,11 @@ extension TrioAdapt {
             }
         }
 
-        func sample(_ token: BenchLink.Intake, value: Int, measured: Date) {
-            update { $0.receive(token, value: value, measured: measured, now: $1) }
+        /// An old storage completion must not start a query or stop a later connection.
+        @discardableResult  func sample(
+            _ token: BenchLink.Intake, value: Int, measured: Date, readiness: BenchReadiness = .ready
+        ) -> Bool {
+            update { $0.receive(token, value: value, measured: measured, now: $1, readiness: readiness) }
         }
 
         func request() -> BenchLink.Probe? {

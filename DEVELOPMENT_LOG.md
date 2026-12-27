@@ -3717,3 +3717,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Das sechste iPhone-Paket wurde erzeugt. Alle sechs Pakete stimmen
   mit den gemessenen Tabellen überein. 207 und 208 bleiben offen.
   Keine Auswertung gegen die Teilgruppe.
+
+## 2026-12-27 08:09 · 268 · Erst nach gültiger Speicherung die Zeitprüfung fortsetzen
+
+- Die lokale Zuordnung von Sensorquelle und CGM-Manager wird
+  nach Speicherung und Glättung erneut geprüft. Die Sitzung
+  verwirft veraltete Rückrufe vor der Prüfung des Treiberstatus.
+  Nur die Annahme eines neuen Messpunkts benachrichtigt aus diesem
+  Pfad die Gerätewarteschlange.
+- 20 portable Tests für Sitzung, Freigabe und Diagnose bestanden.
+  Bei 100 nebenläufigen gleichen Speicherantworten genau eine
+  Annahme, 99 übersprungen. Acht nicht verfügbare Zustände
+  verhindern die Abfrage. Eine alte Antwort mit Verbindungsverlust
+  kann die neue Sitzung nicht beenden.
+- Statischer Quellen- und Identitätsabgleich sowie elf Python-Tests
+  bestanden. Der Swift-Parser deckt die nativen App-Änderungen ab.
+  Keine Ausführung im iOS-Testhost oder mit Hardware. Nächster
+  Schritt ist die Einordnung der internen Reaktionszeit.

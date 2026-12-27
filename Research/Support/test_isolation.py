@@ -2,7 +2,8 @@
 import re
 import unittest
 
-from check_isolation import ACTIVE_READ, DEVICE_ACCESS, ENDPOINTS, MANAGER, MEAL_STATE, code, scoped_status_read
+from check_isolation import (ACTIVE_READ, DEVICE_ACCESS, ENDPOINTS, FETCHER, MANAGER, MEAL_STATE,
+                             code, scoped_sensor_input, scoped_status_read)
 
 
 class BoundaryTests(unittest.TestCase):
@@ -23,6 +24,17 @@ class BoundaryTests(unittest.TestCase):
         self.assertFalse(self.detected("state.cancelBolus()"))
         self.assertFalse(self.detected("// Avoid pump.enactTempBasal()"))
         self.assertTrue(self.detected("pump?.cancelBolus()"))
+
+    def test_only_accepted_storage_notifies(self):
+        source = FETCHER.read_text()
+        self.assertTrue(scoped_sensor_input(source))
+        for clause in ("try await glucoseStorage.storeGlucose(filtered)", "readiness(afterStorageFor: benchIntake.source)",
+                       "if TrioAdapt.BenchRuntime.shared.sample(", "readiness: state", "plugin.cgmManager === sensor",
+                       "return .sensor(sensor)", "deviceDataManager.heartbeat(date: Date())"):
+            with self.subTest(clause=clause):
+                self.assertFalse(scoped_sensor_input(source.replace(clause, "mutated")))
+        self.assertFalse(scoped_sensor_input(source + "\n deviceDataManager.heartbeat(date: Date())"))
+        self.assertFalse(scoped_sensor_input(source + "\n TrioAdapt.BenchRuntime.shared.sample()"))
 
     def test_pump_query_scope(self):
         source = MANAGER.read_text()

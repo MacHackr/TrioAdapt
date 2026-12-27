@@ -50,7 +50,7 @@ extension TrioAdapt {
         /// Tokens bind asynchronous work to a single, deliberately started session.
         struct Intake: Equatable, Sendable {
             fileprivate let epoch: UInt64
-            fileprivate let source: Source
+            let source: Source
         }
 
         struct Probe: Equatable, Sendable {
@@ -140,29 +140,32 @@ extension TrioAdapt {
 
         /// A 1-minute CGM may send extra samples. Only one sample per logical 5-minute
         /// interval is admitted. Jitter is bounded relative to the first sample, so it cannot drift.
-        mutating func receive(_ token: Intake, value: Int, measured: Date, now: Date) {
-            guard status.active, token.epoch == epoch else { return }
+        @discardableResult  mutating func receive(
+            _ token: Intake, value: Int, measured: Date, now: Date, readiness: BenchReadiness = .ready
+        ) -> Bool {
+            guard status.active, token.epoch == epoch else { return false }
             expire(at: now)
-            guard status.active, let start else { return }
-            guard status.sensor == nil || status.sensor == token.source else { return stop(.changed) }
-            guard measured.timeIntervalSince1970.isFinite, measured <= now else { return stop(.clock) }
+            guard status.active, let start else { return false }
+            guard readiness == .ready else { return rejectSample(.sensor) }
+            guard status.sensor == nil || status.sensor == token.source else { return rejectSample(.changed) }
+            guard measured.timeIntervalSince1970.isFinite, measured <= now else { return rejectSample(.clock) }
             if measured < start || measured <= (lastSensor ?? .distantPast) {
                 status.ignored += 1
-                return
+                return false
             }
             guard now.timeIntervalSince(measured) <= Self.maxAge, (39 ... 400).contains(value) else {
-                return stop(.sensor)
+                return rejectSample(.sensor)
             }
             if let anchor {
                 let elapsed = measured.timeIntervalSince(anchor)
                 let expected = Double(status.ticks) * Self.interval
                 if elapsed < expected - Self.allowedJitter {
                     status.ignored += 1
-                    return
+                    return false
                 }
-                guard elapsed <= expected + Self.allowedJitter else { return stop(.expired) }
+                guard elapsed <= expected + Self.allowedJitter else { return rejectSample(.expired) }
             }
-            guard frame == nil else { return stop(.interrupted) }
+            guard frame == nil else { return rejectSample(.interrupted) }
             if anchor == nil { anchor = measured }
             frame = Frame(time: measured, value: value, received: now)
             lastSensor = measured
@@ -170,6 +173,12 @@ extension TrioAdapt {
             status.confirmation = nil
             status.syncOffset = nil
             status.phase = .refresh
+            return true
+        }
+
+        private mutating func rejectSample(_ fault: Fault) -> Bool {
+            stop(fault)
+            return false
         }
 
         mutating func request(at now: Date) -> Probe? {

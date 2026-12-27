@@ -22,6 +22,7 @@ MEAL_STATE = re.compile(r"\b(?:MealPolicy|MealLevel|MealMemory|MealCoordinator|M
 DEVICE_SIDE = {"BenchLink.swift", "BenchRuntime.swift", "BenchDiagnostic.swift", "BenchReadiness.swift"}
 LOCAL_ONLY = {"BenchDiagnostic.swift", "TrioAdaptDiagnostic.swift"}
 MANAGER = SOURCES / "APS/DeviceDataManager.swift"
+FETCHER = SOURCES / "APS/FetchGlucoseManager.swift"
 ACTIVE_READ = re.compile(r"\.\s*ensureCurrentPumpData\b")
 DEVICE_ACCESS = re.compile(
     r"\b(?:shared|resolver|BenchRuntime|PumpManager|DeviceDataManager|FetchGlucoseManager|"
@@ -31,6 +32,27 @@ DEVICE_ACCESS = re.compile(
 
 def code(text):
     return re.sub(r"//[^\n]*|/\*.*?\*/", "", text, flags=re.DOTALL)
+
+
+def scoped_sensor_input(text):
+    """Only a successful post-storage admission may notify the device queue from this source."""
+    source = " ".join(code(text).split())
+    clauses = (
+        "try await glucoseStorage.storeGlucose(filtered)",
+        "if let benchIntake,",
+        "let state = readiness(afterStorageFor: benchIntake.source)",
+        "if TrioAdapt.BenchRuntime.shared.sample( benchIntake, value: value, measured: latest.dateString, "
+        "readiness: state ) { deviceDataManager.heartbeat(date: Date()) }",
+        "case .simulator: return cgmGlucoseSourceType == .simulator && glucoseSource is GlucoseSimulatorSource",
+        "case .plugin: guard cgmGlucoseSourceType == .plugin, let plugin = glucoseSource as? PluginSource,",
+        "let sensor = cgmManager, plugin.cgmManager === sensor else { return .missing } return .sensor(sensor)",
+    )
+    body = source
+    for clause in clauses:
+        _, found, body = body.partition(clause)
+        if not found:
+            return False
+    return source.count("deviceDataManager.heartbeat(") == 1 and source.count("BenchRuntime.shared.sample(") == 1
 
 
 def scoped_status_read(text):
@@ -84,6 +106,8 @@ def check():
                         failures.append(f"{path}: unexpected {word}")
             elif re.search(r"\bBenchDecision\b", text) or MEAL_STATE.search(text):
                 failures.append(f"{path}: virtual output escapes the isolated module")
+    if not scoped_sensor_input(FETCHER.read_text()):
+        failures.append("Expected one post-storage admission check before the device heartbeat")
     if not scoped_status_read(MANAGER.read_text()):
         failures.append("Expected one session-gated status query before the APS notification")
     required = {

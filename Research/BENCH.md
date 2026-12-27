@@ -34,6 +34,11 @@ Rückrufpfade, ohne während eines Geräteaufrufs zu sperren.
   Abtastungen schneller Sensoren erzeugen keinen Takt. Das 5-Minuten-Raster
   erlaubt 45 Sekunden Abweichung vom ersten Messpunkt. Die Grenze driftet
   nicht mit jeder Einzelmessung weiter.
+- Nach der asynchronen Speicherung wird die Quelle erneut geprüft.
+  Ein Plugin muss weiter zum aktiven CGM-Manager gehören. Erst ein
+  von der laufenden Sitzung angenommener Messpunkt löst die Meldung
+  an die Gerätewarteschlange aus. Eine alte Speicherantwort mit
+  verlorenem Signal darf eine neu gestartete Sitzung nicht beenden.
 - Die App prüft die vom Treiber gemeldete Einrichtung, den
   Signalverlust und die Betriebsbereitschaft getrennt von der
   letzten Messung. Die Ansicht zeigt die Sperre am jeweiligen
