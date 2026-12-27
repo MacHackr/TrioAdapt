@@ -15,6 +15,7 @@ export CI=true TZ=Europe/Berlin
 xcodebuild -version
 python3 Research/Support/check_isolation.py
 python3 Research/Support/check_identity.py
+python3 Research/Support/check_xcode_project.py --workspace
 if git submodule status --recursive | grep -Eq '^[-+U]'; then
     echo "Submodules missing, mismatched or conflicted." >&2
     exit 1

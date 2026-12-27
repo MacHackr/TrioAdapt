@@ -5222,3 +5222,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Vorbereitungen der vier nativen Darstellungsgruppen direkt aus den Testdateien übernommen. Asynchrone Eingaben, parametrisierte Breiten, die reine Beschriftung der laufenden Frist und die tatsächliche Bündelsuche bleiben erhalten. Die Kopie endet vor dem Zeichnen durch SwiftUI.
 - Erster Lauf mit dem Debug-Modul und nach Ergänzung der Fristbeschriftung erneuter Lauf mit dem Release-Modul. Alle 22 Tests in vier Gruppen bestanden. 31 Hilfstests einschließlich drei neuer Eingabeprüfungen, 992 App-Quellen, 109 mobile Dateien und 1.196 interne Verweise geprüft.
 - Keine Aussage über die Darstellung selbst, den Apple-Compiler oder die physische Geräteverbindung. Apple-Prüfung bleibt offen.
+
+## 2026-12-27 14:58 · 433 · iPhone · Lokaler Build ohne Neuformatierung und Symbolversand
+
+- Die reguläre lokale Xcode-Konfiguration konnte den Quellbaum umformatieren, GitHub-Releaseinformationen laden und den Crashlytics-Symbolupload starten. Alle drei Phasen aus dem experimentellen App-Ziel entfernt. Lokale Build-Informationen bleiben erhalten. Auflösung von Abhängigkeiten und Integrationen der Hersteller sind getrennt zu prüfen.
+- Der vollständige semantische Projektvergleich mit 3491b2b1 bestätigt ausschließlich diese drei entfernten Phasen und die zwei früheren Icon-Flags. Alle 18 Mitglieder des Workspace vorhanden. Erste Kontrolle fand doppelte Dateinamen bei sechs Frameworks. Auswertung nach wirksamer Zielplattform ergänzt. Für jedes der 30 lokalen iPhone-Frameworks genau ein Herstellerziel mit iOS-Build.
+- 35 Hilfstests bestanden und Apple-Skript auf Shellsyntax geprüft. Der Strukturtest läuft auf Apple künftig vor der Paketauflösung. Auch damit liegt kein kompilierter oder signierter iPhone-Build vor.

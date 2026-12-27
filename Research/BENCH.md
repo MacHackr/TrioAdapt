@@ -1251,3 +1251,36 @@ Er überprüft weder die Sichtbarkeit auf kleinen Bildschirmen noch
 die SwiftUI-Typen, Simulatoren und physischen Geräte. Dafür bleiben
 die vollständigen Tests im [Apple-Ablauf](Support/apple.sh)
 erforderlich.
+
+## Xcode-Projekt und eingebundene Gerätebibliotheken
+
+Im experimentellen App-Ziel entfallen drei Schritte aus dem
+regulären lokalen Xcode-Build von 1.1.0. Damit formatiert ein Build
+keine signierten Referenzquellen um, lädt keine Versionshinweise
+von GitHub und sendet keine dSYM-Dateien an Crashlytics. Nur die
+lokale Erfassung der Build-Informationen bleibt im App-Projekt als
+Skriptphase eingerichtet. Die früheren Skripte und die originale
+Vergleichsbasis bleiben im Repository verfügbar. Die Auflösung
+von Projektabhängigkeiten kann weiterhin Netzwerkzugriff benötigen.
+An den herstellereigenen Treiberprojekten wurde nichts geändert.
+
+```bash
+python3 Research/Support/check_xcode_project.py --workspace --baseline
+```
+
+Dazu werden der vollständige Baseline-Commit, die ausgecheckten
+Submodule und `plutil` von Apple oder aus der Linux-Swift-Distribution
+benötigt. [Das Programm](Support/check_xcode_project.py) liest die
+Xcode-Projektobjekte direkt. Es überprüft 18 Workspace-Einträge
+und ermittelt je lokaler Framework-Datei die vorhandenen iOS-Ziele.
+Dabei zählen die wirksamen Plattformangaben von Debug und Release.
+Sechs Dateinamen werden auch von jeweils einem eigenen watchOS-Ziel
+erzeugt. Beide Zielarten müssen getrennt werden.
+
+Mit `--baseline` wird jedes Projektobjekt mit der Baseline verglichen.
+Erlaubt sind genau die drei entfallenen Skriptphasen und die zwei
+bereits dokumentierten Änderungen beim Einpacken der App-Symbole.
+Die Strukturprüfung kann weder die tatsächliche Auflösung durch Xcode
+noch die Kompatibilität der APIs oder die Erreichbarkeit von Geräten
+bestätigen. Der Apple-Lauf prüft den Workspace ohne die optionale
+Git-Vorgeschichte, damit er auch bei einem flachen Checkout funktioniert.
