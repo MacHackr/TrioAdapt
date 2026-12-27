@@ -1653,3 +1653,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Getrennte Prüfung der neuen TA-02-Gruppenausführung für Profil
   201 bestand auch im zweiten Zehnerblock. Noch keine Freigabe
   bis zum Abschluss der sigmoidalen Direktkontrolle.
+
+## 2026-12-27 01:35 · 120 · TA‑04 · 20 von 80 direkten Trio-Referenzen
+
+- Für 201 und 202 je zehn vollständige Einzelläufe von Trio
+  1.1.0 erneut bewertet. Exogene Reize und frühere Teilergebnisse
+  bestätigt. SHA-256 der Teiltabelle
+  `a6f328ab85bda1425e84b9c75989d9ec5151fbb4214363a43eddcd2aa1885a38`.
+- Zehn weitere geprüfte Projektionen für die App erzeugt, alle
+  20 Projektionen gegen die Falltabellen kontrolliert. Für die
+  Auswertung weiter nur abgeschlossene Gruppen verwenden.
+  Nächster Vollblock 203/9101.
