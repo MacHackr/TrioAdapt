@@ -1,6 +1,7 @@
 # TA‑14 reproduzieren
 
-[Fragestellung, Design und Auswertung](DEFERRAL.md) ·
+[Fragestellung und Design](DEFERRAL.md) ·
+[Vergleiche und Zählregeln](DEFERRAL_EVALUATION.md) ·
 [Ergebnisse](../Results/TA14/README.md)
 
 ## Herkunft und Zugriffsgrenzen

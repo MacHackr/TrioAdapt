@@ -3329,3 +3329,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   erwarteten Abbruch dieses Bauversuchs. Kein Versuchsergebnis
   aus diesem Programm. Der überprüfbare Referenzbau erfolgt
   separat mit vollständig aus Git extrahierten Paketquellen.
+
+## 2026-12-27 06:48 · 239 · TA-14 Zählregeln für spätere Eingriffe und Richtungswechsel
+
+- Vor Abschluss der Lernreihe und vor der Auswahl die
+  Auswertung für die reservierten Reizfolgen und früheren
+  Gruppen konkretisiert. Eigene Vergleiche für die
+  Erreichbarkeitsregel, erste Gelegenheit, Auswahl, tägliche
+  Prüfung und Kombination mit unverändertem Trio.
+- Spätere Änderungen, entfallene Termine ohne Eingriff,
+  ungünstige Einzelpaare und Glukosezeiten der beiden Quellen
+  getrennt ausweisen. Keine zusätzliche zählbare Person durch
+  Mehrfachausführung desselben virtuellen Profils.
+- Technische Prüfungen der Anwendungsidentität und Isolation
+  mit 951 Swift-Dateien bestanden. Der isolierte Releasebau von
+  7c408bf46 ist fertig. Die zehn Zusatzkontrollen laufen.
