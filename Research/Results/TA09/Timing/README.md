@@ -53,3 +53,51 @@ python3 -m unittest discover -s Research/Study -p test_review_bound.py
 Der erste Befehl überprüft auch die Quellstände, den Prüfvermerk
 der Swift-Übertragung und die [neuen Grenzwerte](../../../../Trio/Sources/APS/TrioAdapt/Generated/ReviewPriority.swift).
 Für eine erstmalige Erzeugung dient `--write`.
+
+## Vorlauf und Gesamttermine auf 301–308
+
+[160 neue Verläufe](coordination-trials.csv) mit
+[800 Prüftagen](coordination-events.csv) und
+[1.540 gepaarten Kennzahlen](coordination-schedules.csv)
+einschließlich der fünf ursprünglichen Kontrollen.
+Zu jedem Verfahren gehören acht Profile je Zeile, 40 mögliche
+Termine. Die letzte Spalte zählt die unverändert übernommenen
+Profiländerungen, die anderen Spalten zählen Einladungen.
+
+| Regler und Verlauf | Entsperrt | Früh geplant | Kurz ergänzt | Nur 10 min | Änderungen |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Gedächtnis, Anstieg | 35 | 18 | 0 | 6 | 6 |
+| Gedächtnis, Abfall | 33 | 23 | 0 | 11 | 8 |
+| Gedächtnis, Tagesanstieg | 36 | 16 | 0 | 5 | 4 |
+| Gedächtnis, Tagesabfall | 33 | 18 | 0 | 9 | 7 |
+| Gedächtnis, stabil | 37 | 16 | 0 | 5 | 4 |
+| Kombination, Anstieg | 35 | 18 | 0 | 6 | 6 |
+| Kombination, Abfall | 32 | 25 | 0 | 11 | 11 |
+| Kombination, Tagesanstieg | 36 | 19 | 0 | 6 | 5 |
+| Kombination, Tagesabfall | 30 | 17 | 0 | 10 | 10 |
+| Kombination, stabil | 37 | 19 | 0 | 6 | 4 |
+
+In allen 160 Verläufen ergab sich nach Wiederherstellung der fünf
+Prüfmarken exakt die jeweilige tägliche Datei. **Alle Änderungen
+blieben erhalten.** Messwerte, Rettungen und der Glukoseverlauf
+lassen sich hier also durch die Terminwahl selbst nicht verbessern.
+
+Bei dauerhaft steigendem Bedarf plant der Hybrid mit Gedächtnis
+im Mittel 2,125 Termine weniger als die Sperrregel (Profilintervall
+−3,500 bis −0,875), bei sinkendem 1,250 weniger (−2,500 bis −0,375).
+Gegenüber der reinen Zehnminutenprüfung kostet der Vorlauf in
+beiden Richtungen je zwölf zusätzliche Termine über acht Verläufe.
+Der Hybrid benötigt in dieser Gruppe keinen kurzfristigen Zusatz,
+während alle Termine der späten Regel kurzfristig entstehen.
+Der Unterschied an kurzfristigen Terminen beim Anstieg ist
+−0,750 pro Verlauf mit einem [Intervall](coordination-schedules.json)
+bis genau null. Der vorab geforderte Rückgang beider Kennzahlen
+ist als Punktwert für beide Richtungen erfüllt, im Intervall nur
+beim Abfall.
+
+Beispiel Profil 308, Abfall. Beide Regler haben je zwei Änderungen.
+Der Hybrid plant vier Prüfungen, zwei davon ohne Änderung.
+Die reine Schranke führt zu zwei kurzfristigen Prüfungen. Daraus
+lässt sich keine persönliche Präferenz für den einen oder anderen
+Aufwand ableiten. Ob ein früher geplanter leerer Termin erträglicher
+wäre als eine kurzfristige Prüfung, wurde nicht gemessen.

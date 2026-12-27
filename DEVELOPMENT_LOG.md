@@ -1846,3 +1846,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   und alle 151 Studienprüfungen in Python erfolgreich. Der
   vollständige Vergleich läuft. Gepaarte Berichte setzen je Gruppe
   zusätzlich die ursprünglichen TA‑09-Kontrollarme voraus.
+
+## 2026-12-27 02:08 · 134 · TA‑09b · Tatsächlicher Preis des Vorlaufs auf 301–308
+
+- Alle 160 zusätzlichen Verläufe einschließlich der virtuellen
+  Ausgaben entsprechen nach Abgleich der fünf Prüfmarken
+  bytegenau der jeweiligen täglichen Reihe. 800 Prüftage,
+  1.540 gepaarte Kennzahlen und die gemeinsamen Kriterien gesichert.
+- Mit Gedächtnis bei dauerhaftem Anstieg 18 statt 35 Termine
+  gegenüber der Sperrregel, bei Abfall 23 statt 33. Rein
+  kurzfristig genügen sechs bzw. elf Termine. Hier geht keine
+  Änderung verloren. Der Vorlauf kostet in beiden Richtungen
+  zwölf zusätzliche Termine. Das Intervall für weniger kurzfristige
+  Anlässe berührt beim Anstieg null. Übertragung und Vergleich
+  mit der täglichen Trio-Referenz stehen separat an.
