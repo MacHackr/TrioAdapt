@@ -3454,3 +3454,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   über 954 Swift-Dateien geprüft. Kein Apple-SDK. Ohne eingebettete
   Auswahl ist der Eintrag unsichtbar und der gelernte Arm gesperrt.
   Bis zum Einfrieren der Auswahl bleiben die Testfälle geschlossen.
+
+## 2026-12-27 07:16 · 248 · TA‑14 vollständige Messung für die Regressionsgewichte
+
+- 768 Aufgaben, 4.608 vollständige Verläufe mit der vorab
+  gesicherten Erhebungsfassung 905ff6dbd. Alle 2.304 Paare nach
+  Veröffentlichung der Messdateien nochmals mit deferral_archive.py
+  geprüft. 373 mögliche Lernbeispiele, davon 43 aus simglucose.
+- 338 dieser Termine hätten nach Abschluss der Tagesmessung
+  tatsächlich einen Änderungsanlass ergeben. Keine Auswahl aus diesen
+  Trefferzahlen. Die nachfolgenden 384 Aufgaben zur Schwellenwahl
+  laufen getrennt. Test- und Wiederholungsreihen bleiben geschlossen.
