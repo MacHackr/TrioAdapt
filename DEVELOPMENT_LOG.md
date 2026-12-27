@@ -1143,3 +1143,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   `53c4e03189f9de1f4fa0c99cf12e40c811dfe1faa2767ec8783f7e980371c53c`.
   Nun 2.016 Basisverläufe mit diesem Programm erzeugen. Keine neue
   Prüfgruppe öffnen und keinen Fit vor Festschreibung der Auswahl.
+
+## 2026-12-27 00:07 · 85 · TA‑06b · Alle drei Messmatrizen vollständig
+
+- In der Abschlussgruppe 80 Quellen, 1.760 Verläufe und 3.906 Effekte
+  geprüft. SHA‑256 der Einzelmatrix
+  `a79a4b01f160eb6cf624bce2e3b10445e4c23f4608e548296442e382715e8752`.
+- Erneut mehr Modellzeit unter 70 bei weniger Sensortiefs durch
+  positive Abweichung. Hier tritt in der Kombination kein Modellwert
+  unter 54 auf. Bei täglichem Druck größere Zunahme von weniger
+  Ausgangsereignissen aus, trotz insgesamt geringerer Rettungszahl
+  als im ersten Entwurf.
+- Insgesamt 12.320 vollständige Verläufe aus 560 Quellen. Die zweite
+  Prüfung aller Rohdaten und die zusätzliche Untersuchung der
+  Faktorhistorie nach dem ersten Ausfall laufen noch.

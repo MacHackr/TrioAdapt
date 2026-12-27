@@ -201,6 +201,55 @@ Abfällen. Ohne Zusatzfehler waren es jeweils alle 16. Beim ersten
 Entwurf bleibt je ein Treffer. Die Zahl der Treffer allein beschreibt
 nicht, wie lange nach der ersten Unterbrechung noch gelernt wird.
 
+### Hovorka 201–208
+
+[1.760 vollständige Verläufe](sensor-validation.csv) ·
+[3.906 Effektschätzungen mit Intervallen](sensor-validation-effects.csv)
+
+Je acht Paare mit der Ausgangsserie der TA‑04-Prüfgruppe. Es handelt
+sich hier um eine nachträgliche Mechanismusanalyse. Wieder **stabiler
+Bedarf in der Kombination**, 11 minus 00, Zeitanteile in Prozentpunkten.
+
+| Störung | Δ Sensorzielzeit | Δ Sensor unter 70 | Δ Modellzielzeit | Δ Modell unter 70 | Δ Rettungen | Δ Anteil mit Ausschlag |
+|---|---:|---:|---:|---:|---:|---:|
+| Druck 10 | −0,007 | 0 | 0 | +0,007 | 0 | 0 |
+| Druck 24 | −0,058 | 0 | −0,029 | 0 | 0 | 0 |
+| Druck 48 | −0,694 | +0,188 | −0,499 | +0,022 | +0,625 | −12,50 |
+| Täglicher Druck 55 | −2,279 | +0,738 | −1,685 | +0,014 | +2,125 | 0 |
+| Abweichung −25 | −0,181 | +0,268 | −3,306 | −0,065 | +0,500 | +25,00 |
+| Abweichung +25 | −0,145 | −0,166 | +1,555 | +0,427 | −0,250 | +12,50 |
+| Zweimal täglich 15 min Lücke | −0,101 | −0,021 | −0,347 | −0,022 | 0 | −12,50 |
+
+**Die mittlere Modellzeit unter 70 steigt bei positiver Abweichung
+erneut um 0,427 Prozentpunkte**, Intervall [+0,022, +0,962]. In dieser
+Gruppe fällt die Modellglukose der Kombination dabei allerdings nie
+unter 54. Im ersten Entwurf liegen 39 Takte unter 54, davon 36 bei
+einem Sensorwert von mindestens 70. Die Ergebnisse sind modell-
+und profilabhängig.
+
+**Wiederholter Druck.** Die Rettungen steigen in der Kombination von
+3 auf 20. Der mittlere Beitrag des Rettungskanals beträgt +2,188,
+der des Reglerkanals −0,063. Im ersten Entwurf steigt die Zahl von
+15 auf 24. Die Kombination hat also mit Störung insgesamt vier
+Rettungen weniger, obwohl ihre Zunahme gegenüber der eigenen
+Ausgangslage um eine Rettung je Verlauf größer ist.
+
+**Erkennung bei Lücken.** Nur einer von acht Anstiegen und vier von
+acht Abfällen werden in der Kombination noch erkannt. Das betrifft
+jeweils sowohl anhaltende als auch eintägige Veränderungen.
+
+### Reproduktion der Messkanäle
+
+Die drei unter [TA‑06](../../Study/README.md)
+aufgeführten Schritte für Messung, Nachprüfung und Effektschätzung
+verwenden die gespeicherten Tabellen als Referenz. Messprogramm aus
+`5739f6d1c`, SHA‑256
+`2e525a7d8d687621879a71859ac422f4c89160233a696edc9dfc5e0c2fc54aa0`.
+Mehrere Störungen derselben Ausgangsserie verwenden denselben
+ungestörten Verlauf. Auch innerhalb eines Profils sind Wiederholungen
+abhängig. Daher beruhen die Intervalle auf ganzen Profilen. Die
+Gruppen werden weder gepoolt noch als unabhängige Studien gezählt.
+
 ## C · Die Tiefs liegen je nach Modell in anderen Zeitfenstern
 
 [Auswertungsplan](../../Study/MEAL_TIMING.md) ·
