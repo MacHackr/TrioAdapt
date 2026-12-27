@@ -2950,3 +2950,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Trotz 10 von 14 Punkten gegenüber TA-04 bleibt die Zahl der
   modellierten Profiländerungen für beide Richtungen gleich.
   Die Belastungsfälle laufen weiter.
+
+## 2026-12-27 05:37 · 212 · TA-13 Prüfer für die gepaarten Zeitverläufe und erste 480 Kurven
+
+- Die vier TA-11-Modelle mit je zwei Profilbedingungen und
+  sechs Verfahren liefern 48 vollständige Zehnergruppen.
+  Jeweils die Anfangsphase, beide störungsfreien Gegenläufe,
+  192 Abzweigungen und 96 erste Tagesprüfungen verglichen.
+- Die erneute Prüfung über das gesicherte Archiv rekonstruiert
+  auch die späteren Eingriffe aus den Tageszählern der früheren
+  Auswertung. Vier weitere Tests einschließlich beschädigter
+  Zeitfenster, falscher Reihenfolgen und Prüfsummen bestanden.
+- Die übrigen vier prädiktiven Serien werden getrennt
+  nachgerechnet. Danach Auswertung für jedes Verfahren und
+  jede Startbedingung. Keine erneute Auswahl.

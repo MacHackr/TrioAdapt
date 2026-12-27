@@ -54,3 +54,24 @@ Bedeutung und darf nicht anstelle eines leeren Werts eingesetzt werden.
 | `*-distances.csv` | 24 | drei Distanzmaßstäbe für CGM und Modellglukose bei zwei Richtungen und zwei Dauern, nach Pulsende relativ zum Rückkehrzeitpunkt |
 | `*-blocks.csv` | 96 | 24 Blöcke von jeweils sechs Stunden für vier Störungen, absolute Zähler beider Welten und Abstände |
 | `*.json` | eine Datei je Stufe | Versionen der Prüfer, Quell- und Tabellenidentität, Zeilenzahlen und Ausgabeprüfsummen |
+
+## Prüfung der gesicherten Messreihen
+
+`paired_evidence.evidence(plan, stage)` verlangt die vollständigen
+früheren Ergebniszahlen, die richtige Reihenfolge aller Gruppen
+und die zugehörigen Quell-, Rohdaten- und Tabellenprüfsummen.
+Die Prüfung benötigt dazu keine lokalen Kurvenarchive. Sie
+vergleicht auch die täglichen Sensorzähler, die absoluten
+Plasmawerte über sechs Tage und die Summe der Rettungen mit
+den früheren Experimenten. Aus den veröffentlichten Tageswerten
+berechnet sie die fünf Profilentscheidungen des Pulsszenarios
+unabhängig nach. Die Sperrfrist von zwei Tagen bleibt wirksam.
+Die Grenze von drei Schritten je Richtung kann bei fünf
+Terminen nie überschritten werden.
+
+Zur Auswertung der gleitenden Zeitfenster prüft dieses Programm
+die Konsistenz zwischen den einzelnen Maßstäben und den
+unabhängig aufsummierten Abständen in den Sechsstundenblöcken.
+Die vollständige Nachrechnung einzelner Fenster und der
+inhaltliche Vergleich der bytegleichen Vorgeschichte benötigen
+weiterhin die oben beschriebenen Rohdateien.
