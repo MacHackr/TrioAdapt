@@ -5383,3 +5383,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 32 Startwertpaare, 162 Gegenüberstellungen für beide Dauern und 1.296 je Profil, mit zweiter Ausführung verifiziert. Bei dauerhaftem Wechsel direkt 81 von 81 Regeln gesichert. Zusätzlich bei keiner gesichert, bei 63 ausgeschlossen und bei 18 offen. Bei vorübergehenden Wechseln sind alle drei Bedingungen für jede Regel ausgeschlossen.
 - Die nicht entschiedenen Zählungen stammen aus wenigen verschiedenen abweichenden Entscheidungen. Eine erneute Simulation dieser Alternativen ist daher technisch aussichtsreich und muss als eigene Zusatzrechnung von diesen Grenzen getrennt werden.
+
+## 2026-12-27 16:27 · 464 · TA‑25b · Kombination bei 201–208
+
+- Die Kombination aus TA‑04 ergibt bei dauerhaftem Wechsel unter 81 Regeln 27 gesicherte direkte und 63 zusätzliche Vorteile, davon 27 gemeinsam. Bei den vorübergehenden Wechseln sind trotz 54 zusätzlicher Vorteile null gemeinsame gesichert. Jeweils doppelte Ausführung und Quellenprüfung.

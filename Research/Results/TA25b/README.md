@@ -104,3 +104,25 @@ Die ungünstigere Richtung liegt je nach Regel und Fortsetzung
 um eine bis drei Änderungen über Trio, um vier bis sechs
 über dem jeweiligen konstanten Abstand. Pro Richtung gibt es
 32 Paare.
+
+## Kombination bei 201–208
+
+[Übersicht](validation-trio-summary.csv) · [Regeln](validation-trio-groups.csv) ·
+[Profile](validation-trio-profiles.csv) · [Prüfsummen](validation-trio.json)
+
+Für die **Kombination aus TA‑04** ist in der ursprünglichen
+Regel der ungünstigere direkte Unterschied null. Der zusätzliche
+Unterschied beträgt −1. Diese Verbesserung allein bedeutet
+keine direkte Einsparung in beiden Richtungen.
+
+| Wechsel | Direkt gesichert | Zusätzlich gesichert | Gemeinsam gesichert |
+|---|---:|---:|---:|
+| Dauerhaft | 27 | 63 | 27 |
+| Ein Tag | 0 | 54 | 0 |
+
+Jeweils 81 Regeln mit acht Paaren pro Richtung. Hier sind sämtliche
+übrigen Fälle ausgeschlossen. Nur eine der acht einzelnen
+Grenzverschiebungen erreicht für die dauerhaften Wechsel beide
+Bedingungen. Bei den vorübergehenden Wechseln ist der ungünstigere
+direkte Unterschied bei allen Regeln exakt null. Es reicht
+also nicht, nur den zusätzlichen Unterschied zu untersuchen.

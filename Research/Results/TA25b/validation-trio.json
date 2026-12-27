@@ -1,0 +1,22 @@
+{
+  "arm": "combined",
+  "groups": [
+    "validation"
+  ],
+  "inputs": {
+    "TA04/validation-reversible-calibrated-combined.csv": "616a46923840caa8d6e0703804d57ce6175bfb7f08bc3bfbff570448e0e602b8",
+    "TA04/validation-trio.csv": "b971d029fdb3d4de141d10e6d2ccf20d388cc016867babd89c8a56a1414e28ed",
+    "TA13/Measurements/validation-controllers.json": "e78273a99e417f8c8f55f2d42211ebab2488b15262bdff6c30cbd1b4bcd08839",
+    "TA13/Measurements/validation-trio.json": "386fce1847e9bdb8760dfde2e9b8c367a1735e7db4cf3ca8e63f55314f192b17",
+    "TA23/validation-trio.json": "0455b91e184d5a2a6b9e56d610fa8825e738d8af9af9f7b965fa9c9c266d1a36"
+  },
+  "members": 8,
+  "outputs": {
+    "validation-trio-groups.csv": "6740758ddde06c96c520b1b9cbac7aaee305577269aada1c7cf91236df45dd80",
+    "validation-trio-profiles.csv": "c87ae863d8b9c68866d58b241f886fd94e9ec2fc4d698d65677d2eb978241868",
+    "validation-trio-summary.csv": "fe24535df6cbebb067b54a2ba53db9950d8fec12a8023973ca2f4ffb52cda427"
+  },
+  "plan": "validation",
+  "reference": "trio",
+  "rules": 81
+}
