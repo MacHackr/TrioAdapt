@@ -1,0 +1,19 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "003.tar.xz": "2e8c0c891af49048be1dd2e4a569cb0a5cf07c8196f3d6e711a7efd9aeb76274",
+    "004.tar.xz": "2b9da0b732167d56eba57e49394172e74c3dd916cce9ace3ae43330adc300a2a",
+    "005.tar.xz": "733caf09542a4b3d50daefaab4e8d63015b40f0337dbd1f5d8c2a61a20acfd65",
+    "006.tar.xz": "7949ec551a6218043c24bdb39b207391045fc6577b0bb55bb6e51a0c48b0f339",
+    "007.tar.xz": "715d6d558b2d63a8d5370ecca4e1ece5c85fc54c010edc2c92b71ef73548d346",
+    "008.tar.xz": "60b2ae9d75642c46ceae5c873e16ed4e61d979f5e469f981accc32e9a23d08a9",
+    "009.tar.xz": "f3195dd9bb7baaa5c4ca11d093c398413988ea454ac6bcc3aa6d9a4d8e49a417",
+    "010.tar.xz": "4773d2c646176b1200d8c94c0622d2ba1c3aa3a64175ef080d59733520e442e6"
+  },
+  "profiles": 8,
+  "series": "primary-trio",
+  "steps": 737280,
+  "table": "TA01/primary-trio.csv",
+  "table_sha256": "eb6b46c9f21d0f102c2d5b676ca045a1b35ab09f5e618e35b89f17f2269ae8ee",
+  "traces": 320
+}

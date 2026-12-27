@@ -5668,3 +5668,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Tagesgrenzen 13/2/72/1 erfordern eine weitere Rückmeldung, diesmal beim dauerhaften Anstieg mit 009/4104 und Trio. Acht Tage des eigenen simulierten Verlaufs mit einer ausgeführten Profiländerung gesichert.
 - Diese Datei und alle sieben früheren Exporte einschließlich der Kontrollfälle stimmen mit dem Arbeitsarchiv überein. Direkten Vergleich und Gegenrechnung mit konstantem Bedarf erst nach vollständiger Abdeckung abschließen.
+
+## 2026-12-27 18:27 · 524 · Vollständige Originalexporte für primary-trio
+
+- 8 Profilarchive mit 320 separat neu ausgewerteten CSV-Verläufen und 737280 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
+- Zusammen mit Pilot, 201–208, 301–308, 401–404 und den alternativen Tagesregeln stehen damit die ersten sechs vollständigen Reihen als überprüfbare CSV-Originale bereit. Alle weiteren Reihen bleiben bis zum regulären Abschluss ausgeschlossen.
