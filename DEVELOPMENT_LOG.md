@@ -3892,3 +3892,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   mangels Apple-SDK offen. Die letzte Formulierung der
   Frage in der Beispielauswahl wird mit der folgenden
   Swift-Prüfung erneut abgedeckt.
+
+## 2026-12-27 08:48 · 280 · TA‑17 gegenläufige Anzeichen am ersten Tag
+
+- Die Tagesrechnung und unabhängige Kontrolle der Hauptgruppe
+  bestätigen 960 Kurven, 4.608 gepaarte Tage und 528 Zeilen.
+  Erster Entwurf bei steigendem Bedarf 29 von 32 Faktortreffern
+  gegen die parallele Kontrolle, Wechselfilter 2 von 32.
+  Beide überschreiten die Mengenschwelle in 30 von 32 Fällen.
+  Beim Filter liegt nur ein Treffer in beiden Kategorien.
+- Einen Tag nach vorübergehendem Minderbedarf mit Wechselfilter
+  30 von 32 Mengen innerhalb des Kontrollbereichs, 11 von 32
+  mit in der Folge dauerhaft kleinem CGM-Abstand.
+  Unter 70 mg/dl 48 von 9.216 statt 16 von 9.216 Messwerten
+  gegenüber derselben stabilen Welt. Keine therapeutische
+  Interpretation und kein Vergleich mit unvollständigem Trio.
+- Siehe Results/TA17/README.md. Die unabhängige Kontrolle der
+  vier weiteren Gruppen folgt getrennt.
