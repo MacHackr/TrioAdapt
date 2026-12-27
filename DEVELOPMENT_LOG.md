@@ -2200,3 +2200,14 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Stundenwerten und die Beschränkungen aller 36 Varianten.
   Vollständige Wiederholung der früheren Kurven ist vor
   Freigabe der nächsten Studienfassung noch ausstehend.
+
+## 2026-12-27 03:15 · 161 · TA‑10a · Getrennte Gruppe zur Abstimmung der Erinnerung
+
+- Die festgelegten 384 Geschichten mit 10448–10511 ergeben
+  73.344 Stunden. Für 73.305 liegt ein gültiges Eingabefeld
+  vor. Bei 39 Stunden läuft statt einer neuen Beobachtung
+  ausschließlich die zeitliche Fortschreibung.
+- Kontrolle aus den vollständigen Quittungen durchgeführt,
+  archivierte Matrix vor dem Beginn der 120 Versuche geprüft.
+  Die folgenden 384 Testgeschichten bleiben bis zur gesicherten
+  Auswahl und zum Abgleich mit Swift ungeöffnet.

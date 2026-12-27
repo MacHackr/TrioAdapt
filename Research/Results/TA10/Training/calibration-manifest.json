@@ -1,0 +1,32 @@
+{
+  "binary_sha256": "a0675fddac951bf1989f476bbbb101559b093f06c022d3eecbb70dae09d698f9",
+  "blocks": 73344,
+  "blocks_sha256": "bc406668252842ce315995bb80d29b9262e3071c9d1e58f29b2341a49d3a7720",
+  "design_sha256": "9286a6fd06069371c414241fa54e85cff3b32409b08fb69de72571c972965770",
+  "eligible": 73305,
+  "feature_scale": 10000,
+  "group": "calibration",
+  "histories": 384,
+  "inputs": {
+    "REGIMES.md": "dcabf49ebd2abef8506a019a8ebf82919a3618799d718751b49185f26e25c971",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "regime_audit.py": "732bb82280b862ebcf77526f86ce8988d28ec60cb0dbcbf2b2b71d3f31bb8201",
+    "regime_runner.py": "de5edc8f25715923d62ec702278c136abbdc2082d02abc554c19bf0690844ddc",
+    "sensor_runner.py": "4508ca3b7066a0db5c7f6d5ecd851f0f7e7ff0fdc3d8a66535abbbcbde867f6b"
+  },
+  "log_scale": 100000000,
+  "seeds": [
+    10448,
+    10512
+  ],
+  "sources_sha256": "62074fe2f34738393ec2a5fe48bff34ff275123ec134775fc96037a530fe2460",
+  "subjects": [
+    1,
+    2,
+    901,
+    902,
+    903,
+    904
+  ],
+  "tz": "Europe/Berlin"
+}
