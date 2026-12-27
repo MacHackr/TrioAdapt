@@ -34,3 +34,33 @@ Die unveränderten variablen WOFF2-Dateien liegen lokal unter
 |---|---|---|
 | DM Sans, Latin, aufrecht | [@fontsource-variable/dm-sans 6.0.0](https://www.npmjs.com/package/@fontsource-variable/dm-sans/v/6.0.0) | [SIL OFL 1.1](assets/fonts/dm-sans-OFL.txt) |
 | Source Serif 4, Latin, kursiv | [@fontsource-variable/source-serif-4 6.0.1](https://www.npmjs.com/package/@fontsource-variable/source-serif-4/v/6.0.1) | [SIL OFL 1.1](assets/fonts/source-serif-4-OFL.txt) |
+
+## Wie lassen sich die Kurven prüfen?
+
+Alle Befehle beginnen im Repository-Stamm. Die Generatoren benötigen
+Python 3.12 mit Standardbibliothek. Sie lesen nur Daten des
+Arbeitsstands. Ohne `--write` wird jeder ausgegebene Wert einschließlich
+der komprimierten Kurven mit den versionierten Dateien verglichen.
+
+```bash
+python3 -B Website/tools/study.py
+python3 -B Website/tools/curves.py primary validation coordination offset
+python3 -B -m unittest discover -s Website/tools -p 'test_*.py'
+```
+
+Der [Datenabgleich](tools/curves.py) prüft Eingangstabellen,
+Sensorpakete, Modellbereiche und Ausgaben gegen das
+zugehörige TA‑24-Verzeichnis der Prüfsummen. Für jeden Tag und für
+sechs Tage zusammen werden alle 16 Kombinationen aus vier
+Glukosebereichen und die fehlenden Minuten mit der Falltabelle
+abgeglichen. Die Abschnitte einer unveränderten Schätzung werden
+verlustfrei zusammengefasst. Die Zeit bezieht sich auf den
+Störungsbeginn, die lokale Uhr folgt der Rotation der App.
+
+Die [kleinen Tabellen](tools/study.py) verwenden den Hauptvergleich,
+die Messung der Faktoren aus TA‑16, mögliche Prüftermine aus TA‑18,
+die gemeinsame Zeitaufteilung aus TA‑24 und die drei direkten
+Vergleiche aus TA‑25. Die Seite rechnet mit ungerundeten Daten.
+`Website/data/*.js` sind erzeugte Dateien. Bei absichtlich
+aktualisierten Ausgangsdaten den jeweiligen Generator mit
+`--write` aufrufen und die Kontrolle ohne diesen Schalter wiederholen.

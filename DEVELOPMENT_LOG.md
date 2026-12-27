@@ -5657,3 +5657,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die fünf Szenarien von 204/9101 vervollständigen den vierten Block. 20/40 Verläufe in der Teiltabelle, SHA-256 15f0980bda5e1b72a926275892a9be0ddba6c8cb8389152409f2f2f1aafb6ce9. Viertes Sensorpaket aus den Rohdaten hergestellt und gegen den Tabellenstand geprüft.
 - Keine Hochrechnung aus den ersten vier Profilen. 526 Auswertungstests der unabhängigen Python-Umgebung bestanden.
+
+## 2026-12-27 18:20 · 522 · Website · 560 vollständige Kurvenpaare mit Zeitvergleich
+
+- Die Hauptgruppe, 201–208, 301–308 und die beiden Startabweichungen je Modell bei 401–404 für den Browser aufbereitet. Je Paar 1.728 Zeitschritte je Arm. Unterbrechungen bleiben erhalten. Alle Zellen beider Bereichsmatrizen je Tag und insgesamt gegen TA‑24 geprüft.
+- Sensor- und Modellpakete stammen direkt aus Trio, Lernkurven aus TA‑24. Erzeugte Dateien nochmals ohne Schreiben bytegleich bestätigt. Neun Tests einschließlich der gegenläufigen Beobachtung 202/9101 und des Verlusts von 235 Minuten bei 009/4104 bestanden.
+- Offener Befund im überlasteten parallelen Debuglauf der App-Tests. Der separate Lauf aller 13 Prüfungen der Anfragen, auch mit je 100 gleichzeitigen Aufgaben, ist im identischen Testprogramm ohne Änderungen erfolgreich. Weitere isolierte Prüfungen laufen.
