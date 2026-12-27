@@ -71,11 +71,31 @@ und die Wiederaufnahme nach einem Abbruch beschreibt die
 den jeweiligen vollständigen Verlauf. `stimuli` muss bei gleichem Plan, Profil,
 Startwert, Szenario, Prüfregel und Modelloption über alle Arme übereinstimmen.
 
-## Zwischenstand der kontrollierten Ausschaltung des Lernens
+## Vollständiger Hauptvergleich
+
+[320 direkte Originalrechnungen](primary-trio.csv), acht Profile
+003–010, vier Startwerte pro Profil, fünf Situationen und zwei
+Prüfregeln. 737.280 simulierte Schritte einschließlich Einlauf im
+Originalarm. Kein Rückgriff auf eine Ersatzentscheidung, kein
+Wartezustand während der sechs Auswertungstage, vollständige
+Messabdeckung in beiden Armen. Die byteweise neu berechnete
+Tabelle stimmt mit dem direkten Export und allen früheren
+Zwischenständen überein. SHA‑256
+`eb6b46c9f21d0f102c2d5b676ca045a1b35ab09f5e618e35b89f17f2269ae8ee`.
+Die äußeren Reize aller 320 Paare stimmen überein.
+
+Zum [Ergebnis](../Analysis/README.md) gehören die
+[gepaarten Schätzungen](../Analysis/primary-vs-trio.csv) und
+[14 Kriterien samt Faktorzeiten](../Analysis/primary-vs-trio.json).
+Das Ergebnis ist auf die Gruppe `primary` bezogen. Die drei
+Zusatzpläne, die dynamischen Konfigurationen von Trio und die
+zweite Modellfamilie bleiben davon getrennt.
+
+## Kontrollierte Ausschaltung des Lernens
 
 1 472 vollständige Läufe in `*-adapt-ablation.csv`. 736 Paare mit identischen
 externen Reizen. Ohne Profileingriffe wurde der halbe dauerhafte Sprung bei
 32/32 Anstiegen und 32/32 Abfällen binnen 48 Stunden erreicht. Bei konstantem
 Bedarf wurden in 3/32 Fällen Fehlreaktionen beobachtet. Die TIR lag in der
 stabilen Kontrolle im Mittel bei 95,83 % mit und 96,51 % ohne Nachlernen.
-Eine Auswertung gegenüber Trio 1.1.0 erfordert die separate Referenzserie.
+Diese Zahlen betreffen allein die beiden prädiktiven Arme.

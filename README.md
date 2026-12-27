@@ -13,6 +13,34 @@ lernendes Verfahren unter diesen Bedingungen weniger Änderungen am Profil
 auslöst und zugleich die Zeit im Zielbereich erhält, ohne die Zeit in
 niedrigen Bereichen zu erhöhen.
 
+## Antwort der Hauptstudie
+
+**Weniger modellierte Änderungen bei dauerhaftem Mehr- und Minderbedarf,
+aber das gemeinsame Ziel wurde verfehlt.** In der
+[Hauptgruppe](Research/Results/Analysis/README.md) mit acht virtuellen
+Profilen erfüllte der erste festgelegte Regler 12 von 14 Kriterien.
+Bei Minderbedarf ging die Zeit im Zielbereich etwas zurück. Zugleich
+sank die Zeit unter 70 mg/dl. Die Unterschiede betreffen simulierte
+Sensorwerte und eine definierte Konfiguration von Trio 1.1.0.
+
+| Dauerhafte Änderung | Profiländerungen TrioAdapt / Trio | Δ Zielzeit fest / täglich | Δ Zeit unter 70 fest / täglich |
+|---|---:|---:|---:|
+| +25 % | 5 / 8 | +1,226 / +1,204 | −0,052 / −0,040 |
+| −25 % | 6 / 9 | −0,275 / −0,148 | −0,411 / −0,288 |
+
+Je Zeile 32 Paare mit sechs Auswertungstagen pro Prüfregel. Differenzen
+in Prozentpunkten, TrioAdapt minus Trio. Die Änderungen sind Summen bei
+täglicher Modellprüfung. Die Zeit unter 54 mg/dl blieb im Mittel gleich
+oder sank. Für die eingesparten Änderungen schließen beide
+95%-Modellintervalle Gleichstand ein. Eine Entlastung realer Nutzer
+lässt sich daraus nicht ableiten.
+
+**Bei nur einem Tag Mehrbedarf** führte der lernende Regler über
+sechs Tage zu sieben statt vier Änderungen. **Am Tag nach einem
+eintägigen Minderbedarf** betrug der Verlust an Zielzeit bei festem
+Profil 3,722 Prozentpunkte. Ein schnell reagierender Faktor allein
+reicht als Erfolgsmaß nicht aus.
+
 ## Einstieg
 
 | Ziel | Pfad |

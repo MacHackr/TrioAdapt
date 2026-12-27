@@ -7,6 +7,136 @@ Die [Spaltenerklärung](../../Study/README.md#gepaarte-auswertung) enthält das
 Vorgehen für die Unsicherheitsintervalle. Die gemeinsame Entscheidungsregel
 ist im [Protokoll](../../PROTOCOL.md) festgelegt.
 
+## Vergleich des festgelegten Reglers mit Trio 1.1.0
+
+**Das gemeinsame Ziel ist verfehlt.** Der erste festgelegte
+Regler (`adapt`) löst bei beiden dauerhaften Veränderungen
+weniger Profiländerungen aus. Der mittlere Anteil niedriger
+Sensorwerte nimmt in beiden Bereichen unter beiden Prüfregeln
+nie zu. Bei dauerhaftem Minderbedarf fällt jedoch die Zielzeit
+unter beiden Regeln. **12 von 14** Punktschätzungen erfüllen
+das vor dem Vergleich festgelegte Kriterium. Sieben der 14
+Intervalle erfüllen es ebenfalls, sieben lassen mehrere
+Schlüsse zu. Keine nachträgliche Toleranz.
+
+[549 gepaarte Kennzahlen](primary-vs-trio.csv) ·
+[Kriterien und Zeiten](primary-vs-trio.json) ·
+[Originalfälle](../TA01/primary-trio.csv) ·
+[TrioAdapt mit und ohne Lernen](../TA01/primary-adapt-ablation.csv)
+
+Je Zeile und Regler 32 Verläufe aus acht Modellprofilen mit
+je vier Startwerten. Vor den sechs Auswertungstagen liegen zwei
+Einlauftage. Gleiche äußere Einflüsse, eigener Stoffwechsel je
+Arm. Alle Zahlenpaare in der folgenden Tabelle bedeuten
+**TrioAdapt / Trio 1.1.0**. Die Zeitanteile sind Mittelwerte in
+Prozent, Änderungen und simulierte Rettungen sind Summen.
+
+| Bedarf | Prüfung | 70–180 | Unter 70 | Unter 54 | Änderungen | Rettungen |
+|---|---|---:|---:|---:|---:|---:|
+| +25 % | fest | 91,893 / 90,667 | 0,004 / 0,056 | 0 / 0 | – | 0 / 0 |
+| +25 % | täglich | 92,426 / 91,222 | 0,018 / 0,058 | 0 / 0 | 5 / 8 | 0 / 1 |
+| −25 % | fest | 98,367 / 98,642 | 0,481 / 0,892 | 0,027 / 0,099 | – | 25 / 54 |
+| −25 % | täglich | 98,427 / 98,575 | 0,494 / 0,781 | 0,025 / 0,038 | 6 / 9 | 25 / 41 |
+
+### Weniger Änderungen sind nicht gleichmäßig verteilt
+
+Bei Mehrbedarf ändern sich die Einstellungen in 27 statt
+25 der 32 Verläufe **keinmal**. Vier Paare haben weniger
+Änderungen, 27 gleich viele und eines mehr (009/4102).
+Bei Minderbedarf bleiben bei beiden Reglern je 28 Verläufe
+ohne Änderung. Alle drei eingesparten Änderungen stammen aus
+Profil 009, je eine bei 4101, 4102 und 4103. In keinem der
+32 Paare aus Profil und Startwert gibt es in **beiden** Richtungen
+eine Einsparung. Die Häufigkeit modellierter Änderungen sinkt
+je Richtung um 0,094 pro Sechs-Tage-Verlauf. Das 95%-Intervall
+reicht jeweils von −0,281 bis 0.
+
+### Zielzeit und Tiefs
+
+Die folgenden Intervalle betreffen Differenzen in Prozentpunkten,
+TrioAdapt minus Trio. Angegeben ist die gepaarte Neugewichtung der
+acht vollständigen Profile mit 10.000 Ziehungen. Die Intervalle
+gelten einzeln, ohne gemeinsame Absicherung aller 14 Kriterien.
+
+| Bedarf und Prüfung | Δ Zielzeit [95 %] | Δ unter 70 [95 %] | Δ unter 54 [95 %] |
+|---|---:|---:|---:|
+| +25 % fest | +1,226 [−0,201 bis +3,183] | −0,052 [−0,163 bis +0,005] | 0 [0 bis 0] |
+| +25 % täglich | +1,204 [−0,121 bis +2,687] | −0,040 [−0,119 bis 0] | 0 [0 bis 0] |
+| −25 % fest | −0,275 [−1,051 bis +0,360] | −0,411 [−0,998 bis −0,033] | −0,072 [−0,217 bis 0] |
+| −25 % täglich | −0,148 [−1,016 bis +0,678] | −0,288 [−0,631 bis −0,033] | −0,013 [−0,038 bis 0] |
+
+Beim Abfall mit festem Profil entspricht der Verlust an
+Zielzeit im Mittel knapp vier Minuten am Tag. Die Zeit unter
+70 sinkt um etwa sechs Minuten, die Zeit über 180 steigt
+um etwa zehn Minuten. Die Signalrichtung der Zielzeit zeigt
+sich auch im berechneten Modellplasma (−0,447 Punkte fest und
+−0,383 Punkte täglich). Bei einzelnen Profilen gibt es
+Gegenbeispiele. 007/4103 hat beim Abfall mit festem Profil
+fünf Minuten mehr unter 70 über sechs Tage. Die größte
+TIR-Abnahme beim Anstieg trifft 010/4102 mit −3,299 Punkten,
+der größte Zuwachs 006/4102 mit +10,012 Punkten.
+
+### Wie schnell reagiert der Faktor?
+
+Bei festen Profilen zählt das erste abgeschlossene
+Sechsstundenfenster mit mindestens 58 von 72 Messpunkten
+jenseits der halben Verschiebung. Alle 32 Fälle je
+Verlaufstyp bleiben im Nenner. Die Angaben vergleichen
+ein neues internes Signal mit dem ursprünglichen Autosens.
+Beide haben eigene Grenzen. Die Reaktion misst weder die
+Abgabe noch die Glukosewirkung.
+
+| Bedarf | Verfahren | Bis 12 h | Bis 24 h | Bis 48 h | Bis 72 h | Bis 144 h |
+|---|---|---:|---:|---:|---:|---:|
+| +25 % | TrioAdapt | 1 | 28 | 32 | 32 | 32 |
+| +25 % | Trio | 1 | 3 | 10 | 10 | 13 |
+| −25 % | TrioAdapt | 3 | 29 | 32 | 32 | 32 |
+| −25 % | Trio | 16 | 18 | 26 | 27 | 30 |
+
+Beim Abfall lag Trio nach zwölf Stunden deutlich vorne.
+Nach einem Tag hatte der lernende Regler in beiden Richtungen
+häufiger reagiert. Bei **konstantem Bedarf** gab es in 3 statt
+13 Verläufen eine Fehlreaktion nach demselben Kriterium.
+Bei festem Profil verlor TrioAdapt im stabilen Fall trotzdem
+0,845 Punkte Zielzeit gegenüber Trio.
+
+### Was passiert nach einem Tag Störung?
+
+| Verlauf | Δ Zielzeit über 6 Tage fest / täglich | Δ unter 70 fest / täglich | Änderungen TrioAdapt / Trio |
+|---|---:|---:|---:|
+| +25 % für 24 h | −0,711 / −0,087 | −0,197 / −0,016 | 7 / 4 |
+| −25 % für 24 h | −1,069 / −0,689 | −0,329 / −0,190 | 2 / 4 |
+| Stabil | −0,845 / −0,618 | −0,316 / −0,201 | 0 / 3 |
+
+Nach dem Mehrbedarf kehrte der Faktor bei festem Profil in
+30/32 Fällen je Verfahren innerhalb eines weiteren Tages in
+ein erstes passendes Fenster zurück. Von den zuvor reagierenden
+Fällen waren es 26/28 bei TrioAdapt und 3/3 bei Trio. Nach
+Minderbedarf waren es insgesamt 26/32 gegenüber 23/32 und
+unter den zuvor reagierenden Fällen 25/29 gegenüber 15/18.
+Eine unveränderte Schätzung kann das Rückkehrkriterium
+erfüllen, ohne zuvor auf die Störung reagiert zu haben.
+
+Am **ersten Tag nach Ende** des Mehrbedarfs stieg die Zeit
+unter 70 trotz günstigerem Sechs-Tage-Mittel um 0,054 Punkte
+bei festem und 0,065 bei täglich geprüftem Profil. Am Tag
+nach Minderbedarf fiel die Zielzeit um 3,722 Punkte bei
+festem Profil [−6,044 bis −1,573] und um 3,700 bei täglicher
+Prüfung. Bei 009/4104 waren es im festen Versuch −16,319
+Punkte, entsprechend 235 Minuten weniger an diesem Tag.
+
+### Spätere Varianten in derselben Gruppe
+
+Die [Kombination aus TA‑04](primary-combined-vs-trio.csv)
+und das [Mahlzeitengedächtnis aus TA‑07](primary-memory-vs-trio.csv)
+erreichen ebenfalls 12/14 Punktschätzungen und jeweils
+9/14 Intervalle in der gewünschten Richtung. Bei Minderbedarf
+verfehlen sie wieder beide Zielzeitkriterien. Mit täglicher
+Prüfung beträgt der Unterschied −0,432 bzw. −0,720 Punkte.
+Beim Gedächtnis liegt das Intervall vollständig unter null
+[−1,506 bis −0,013]. Dies sind explorative Wiederholungen in
+der bereits untersuchten Hauptgruppe.
+
 ## Welchen Unterschied macht das Lernen innerhalb von TrioAdapt?
 
 `primary-vs-ablation` vergleicht **denselben prädiktiven Regler** einmal mit
@@ -15,7 +145,7 @@ Startwerten je Situation und Prüfregel. TIR und TBR unten bei festen
 Einstellungen in Prozentpunkten, Änderungen mit der gemeinsamen Prüfregel
 als absolute Anzahl je 32 Sechs-Tage-Verläufe. Vorzeichen beziehen sich auf
 Lernen minus ausgeschaltetes Lernen. Das ist eine eigene Kontrollfrage.
-Der Nachweis gegenüber Trio 1.1.0 erfordert `primary-vs-trio`.
+Der Vergleich mit Trio 1.1.0 steht in `primary-vs-trio`.
 
 | Verlauf | Δ TIR | Δ TBR <70 | Δ TBR <54 | Änderungen mit / ohne Lernen |
 |---|---:|---:|---:|---:|

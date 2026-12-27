@@ -4347,3 +4347,25 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   damit die separat kontrollierten Pläne getrennt bleiben.
   Die 96 direkt berechneten Modellvarianten verwenden dieselbe
   historische Binärdatei. Abschlussprüfung der 320 Verläufe läuft.
+
+## 2026-12-27 10:11 · 312 · TA‑01 vollständiger Vergleich mit Trio 1.1.0
+
+- Die 320 neu aus den Rohkurven bewerteten Originalfälle ergeben
+  die exakte Exporttabelle mit SHA-256
+  eb6b46c9f21d0f102c2d5b676ca045a1b35ab09f5e618e35b89f17f2269ae8ee.
+  Alle Zwischenstände und 320 Reizpaare bestätigt. Keine Fallbacks
+  oder Wartezustände im Auswertungsfenster. Je 549 Kennzahlen für
+  den ursprünglichen Vergleich und zwei explorative Wiederholungen.
+- 12/14 Punktschätzungen, 7/14 Intervalle in der gewünschten
+  Richtung. Bei täglicher Prüfung 5 statt 8 Änderungen bei +25 %
+  und 6 statt 9 bei −25 %. Beim Abfall beide TIR-Kriterien verfehlt
+  (−0,275 Punkte fest, −0,148 täglich). Unter 70 und 54 keine
+  mittlere Zunahme bei den dauerhaften Änderungen. In keiner der
+  32 Profil-Startwert-Kombinationen weniger Änderungen in beiden
+  Richtungen. Die beiden Intervalle für Änderungen enthalten null.
+- Nach nur einem Tag Mehrbedarf 7 statt 4 Änderungen. Am Folgetag
+  bei festem Profil +0,054 Punkte unter 70. Nach einem Tag
+  Minderbedarf am Folgetag −3,722 Punkte TIR. Die späteren
+  Varianten ohne Neuauswahl ebenfalls 12/14 Punktkriterien.
+- 831 lokale Dokumentationsverweise geprüft. Die iPhone-Pakete
+  und die vorher festgelegten Zusatzprüfungen folgen getrennt.
