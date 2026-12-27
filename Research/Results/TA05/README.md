@@ -118,3 +118,27 @@ bei einem ausgelassenen zulässigen Eingriff.
   · [Kombination](cadence-transfer-combined.csv) · [Termine](cadence-transfer-events.csv)
   · [Auslassungen](cadence-transfer-missed.csv) · [Vergleiche](cadence-transfer-predictive.csv)
   · [Bewertung](cadence-transfer-predictive.json)
+
+### Zwei Prüfungen der Kombination gegen fünf bei Trio · simglucose
+
+Auf den 160 früheren Fällen gab es **fünf statt 28 Änderungen**
+über alle fünf Szenarien. Die mittlere Zielzeit sinkt in drei
+Szenarien. Die Gegenprobe erfüllt sieben von acht
+Punktbedingungen für die beiden dauerhaften Richtungen. Die
+Zielzeit bei Abfall verfehlt die Vorgabe. Bei der Änderungszahl
+reichen beide Modellintervalle bis zum Gleichstand.
+
+| Je 32 Paare | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Änderungen zwei / fünf |
+|---|---:|---:|---:|---:|
+| Anstieg | +1,054 | −0,034 | 0 | 1 / 8 |
+| Abfall | −0,458 | −0,302 | −0,011 | 2 / 9 |
+| Anstieg über einen Tag | +0,101 | −0,155 | 0 | 0 / 4 |
+| Abfall über einen Tag | −0,440 | −0,155 | −0,029 | 2 / 4 |
+| Stabil | −0,184 | −0,210 | 0 | 0 / 3 |
+
+Die Zeitanteile stehen in Prozentpunkten über alle sechs Tage.
+Im Unterschied zur vorigen Tabelle ändern sich hier **sowohl
+Regler als auch Prüfhäufigkeit**. Der Hauptvergleich verwendet
+die getrennten Profile 201–208.
+[Schätzungen](cadence-primary-reference.csv) ·
+[Bedingungen](cadence-primary-reference.json)

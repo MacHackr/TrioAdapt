@@ -4529,3 +4529,12 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   zusätzlichen Sechs-Tage-Bedingungen. Der dauerhafte Anstieg
   besteht im Mittel. Dauerhafter Abfall und beide kurzen Wechsel
   verfehlen die Zielzeit. Kein Gesamterfolg der drei Systeme.
+
+## 2026-12-27 10:30 · 325 · TA‑05 · Zwei gegen fünf Termine im früheren Modell
+
+- Die Kombination mit zwei Prüfungen explorativ gegen die
+  tägliche Originalrechnung der TA‑01-Gruppe verglichen. Über
+  alle fünf Szenarien 5/28 Änderungen. Sieben von acht strikten
+  Punktschätzungen der dauerhaften Richtungen. Zielzeit bei
+  Abfall −0,458 Prozentpunkte. Beide Änderungsintervalle reichen
+  bis zum Gleichstand. Die reservierte TA‑05 bleibt getrennt.
