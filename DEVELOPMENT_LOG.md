@@ -2435,3 +2435,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Modellvarianten aus den archivierten Zählern neu berechnet.
   Alle acht CSV-Dateien bytegleich und zugehörige JSON-Berichte
   inhaltsgleich. Keine bisherigen Fälle geändert.
+
+## 2026-12-27 04:06 · 178 · TA‑11 · Gemeinsame Umwelt bei unterschiedlichen Anfangsprofilen
+
+- Acht geschlossene virtuelle Regelkreise, getrennte Zustände und
+  stündliche Schätzwerte mit vorab definierten Stichprobenzeiten.
+  Der Aufrufer übergibt das erst nach der Wahl zu bindende Verfahren.
+  Weder neue Parameter noch Ergebnisse der Prüfgruppe vorweggenommen.
+- Unabhängige Kontrolle des rechnerischen Ausgangsbedarfs, der
+  Profilrundung und der Eingangsfolgen. An allen 320 früheren
+  Hovorka-Vergleichsläufen aus TA‑03, TA‑04 und TA‑07 Mahlzeiten,
+  Sensorstörungen und Lücken auf 737.280 Schritten nachvollzogen.
+- Drei neue Swift-Tests und alle 213 Python-Studientests bestanden.
+  Der spätere Export prüft Rohdaten und Zeitpunkte vor der Auswertung.
