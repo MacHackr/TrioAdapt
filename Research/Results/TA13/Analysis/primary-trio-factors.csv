@@ -1,0 +1,13 @@
+cohort,arm,pairs,profiles,scenario,scale,event,responses,responses_and_return,horizon,observed,censored,restricted,first,last,median_observed,by6,by12,by24,by48,by72,by120,by144
+primary,trio,32,8,up,prior,response,13,,1728,13,19,1254.75,78,1632,336,0,1,3,10,10,11,13
+primary,trio,32,8,up,twin,response,30,,1728,30,2,674.8125,186,1572,402.0,0,0,7,20,21,27,30
+primary,trio,32,8,down,prior,response,30,,1728,30,2,405.375,90,1542,144.0,0,16,18,26,27,29,30
+primary,trio,32,8,down,twin,response,31,,1728,31,1,408.5625,108,1236,240,0,8,16,24,28,31,31
+primary,trio,32,8,pulseUp,prior,response,3,,288,3,29,276.5625,78,234,186,0,1,3,,,,
+primary,trio,32,8,pulseUp,prior,return,3,3,1440,32,0,116.8125,72,372,72.0,17,27,30,32,32,32,
+primary,trio,32,8,pulseUp,twin,response,7,,288,7,25,278.0625,186,288,258,0,0,7,,,,
+primary,trio,32,8,pulseUp,twin,return,7,7,1440,32,0,109.125,72,312,87.0,13,28,31,32,32,32,
+primary,trio,32,8,pulseDown,prior,response,18,,288,18,14,195.9375,90,198,120.0,0,16,18,,,,
+primary,trio,32,8,pulseDown,prior,return,18,18,1440,32,0,203.25,72,1062,132.0,9,17,23,31,31,32,
+primary,trio,32,8,pulseDown,twin,response,16,,288,16,16,223.3125,108,240,147.0,0,8,16,,,,
+primary,trio,32,8,pulseDown,twin,return,16,16,1440,32,0,123.75,72,252,111.0,5,26,32,32,32,32,

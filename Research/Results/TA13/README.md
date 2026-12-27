@@ -162,3 +162,47 @@ technische Prüfzähler, keine unabhängigen Stichprobenumfänge.
 [201–208](Analysis/validation-controllers-forks.csv) ·
 [301–308](Analysis/coordination-controllers-forks.csv) ·
 [401–404](Analysis/offset-controllers-forks.csv)
+
+## Wie schnell nähern sich die Sensorverläufe gegenüber Trio 1.1.0 an?
+
+In TA‑01 liegt der erste Entwurf bei **jedem der 32 dauerhaften
+Anstiege** und bei **jedem der 32 dauerhaften Abfälle** im
+zeitlichen Mittel näher am Verlauf ohne Bedarfswechsel als Trio
+an seinem eigenen ungestörten Vergleichslauf. Bei Minderbedarf
+ist die Zielzeit trotzdem niedriger. Nähe zu einem Kontrollverlauf
+und Lage im Zielbereich messen unterschiedliche Eigenschaften.
+
+Je Zeile 32 Paare bei festem Profil. Alle Zahlenpaare bedeuten
+TrioAdapt / Trio. Für die dauerhafte Annäherung gilt der Abstand
+von höchstens 10 mg/dl in mindestens 58 von 72 Takten in jedem
+verbleibenden Sechsstundenfenster. Bei einem eintägigen Wechsel
+beginnt die Auswertung erst nach dessen Ende.
+
+| Bedarf | Mittlerer absoluter Abstand in mg/dl | Dauerhaft angenähert bis 24 h | Am Ende noch offen | Begrenztes Zeitmittel in h |
+|---|---:|---:|---:|---:|
+| +25 % dauerhaft | 6,54 / 12,71 | 5 / 0 | 12 / 30 | 97,72 / 143,23 |
+| −25 % dauerhaft | 10,08 / 14,29 | 0 / 0 | 26 / 32 | 139,60 / 144,00 |
+| Nach +25 % für 24 h | 1,67 / 2,00 | 32 / 30 | 0 / 0 | 12,30 / 9,61 |
+| Nach −25 % für 24 h | 2,21 / 2,32 | 31 / 31 | 0 / 0 | 17,13 / 12,36 |
+
+Offene Fälle gehen mit 144 Stunden bei dauerhaften und 120
+Stunden nach vorübergehenden Änderungen ein. Als Unterschied des
+begrenzten Zeitmittels ergibt sich beim Anstieg −45,51 Stunden
+[−79,03 bis −16,77] und beim Abfall −4,40 [−12,92 bis −0,06].
+**Nach vorübergehenden Änderungen ist die mittlere Annäherung
+langsamer.** Nach Mehrbedarf beträgt der Unterschied +2,70 Stunden
+[−5,15 bis +10,14], nach Minderbedarf +4,77 [−3,09 bis +9,71].
+Beide Intervalle lassen auch einen Vorteil zu.
+
+Im festen Versuch bei Minderbedarf hat der Faktor nach 24 Stunden
+in 29 bzw. 18 Fällen reagiert. Trotzdem ist die dauerhafte Annäherung
+der Sensorwerte zu diesem Zeitpunkt in keinem Fall erreicht.
+Bei halbiertem Abstand von 5 mg/dl bleibt der Abfall bis zum Ende
+in 31 bzw. 32 Fällen offen, bei 20 mg/dl in 14 bzw. 23.
+Der Begriff der Anpassungszeit hängt empfindlich davon ab, welche
+Größe und welchen Abstand man verlangt.
+
+[Originalwerte](Analysis/primary-trio-distances.csv) ·
+[TrioAdapt](Analysis/primary-controllers-distances.csv) ·
+[Gepaarte Differenzen](Analysis/primary-trio-effects.csv) ·
+[Verlaufsprüfung](Measurements/primary-trio.json)

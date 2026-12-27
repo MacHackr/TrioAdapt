@@ -4407,3 +4407,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Ohne Profil 009 wären es 10/14. Keine Änderung der Kohorte.
   Erzeugen und unabhängiges erneutes Prüfen bestanden. Die
   weiteren vollständigen Acht-Profil-Gruppen folgen.
+
+## 2026-12-27 10:16 · 316 · TA‑13 Zeit bis zur anhaltenden Annäherung gegenüber Trio
+
+- Die 320 Originalverläufe der Hauptgruppe sind vollständig
+  verarbeitet. Acht Ergebnistabellen und die Eingaben nach
+  Berechnung erneut geprüft. Bei festem Profil liegen beide
+  dauerhaften Änderungen bei allen 32 Paaren im Mittel näher
+  am eigenen ungestörten Vergleichsverlauf als bei Trio.
+- Beim Abfall trotzdem nach 24 Stunden keine dauerhafte
+  Annäherung in beiden Armen. Am Ende des sechsten Tages 26
+  gegenüber 32 Fälle noch offen. Nach eintägigen Änderungen
+  verlängert sich das Zeitmittel um 2,70 bzw. 4,77 Stunden.
+  Beide Intervalle schließen einen Vorteil ein. Die
+  Zeitkriterien und die Zielzeit bleiben getrennte Ergebnisse.
+- Als Nächstes Rückmeldungen, Faktorgrenzen und die gemeinsamen
+  Bedingungen mit Änderungen im selben Fall prüfen.

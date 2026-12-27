@@ -1,0 +1,81 @@
+{
+  "arm_pairs": [
+    [
+      "adapt",
+      "trio"
+    ],
+    [
+      "ablation",
+      "trio"
+    ],
+    [
+      "combined",
+      "trio"
+    ],
+    [
+      "memory",
+      "trio"
+    ],
+    [
+      "regime",
+      "trio"
+    ],
+    [
+      "regimeMemory",
+      "trio"
+    ]
+  ],
+  "arms": [
+    "trio"
+  ],
+  "bootstrap": {
+    "generator": "numpy PCG64",
+    "interpolation": "linear",
+    "limits": [
+      0.025,
+      0.975
+    ],
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "inputs": {
+    "PAIRED_TIME.md": "58b2fc062e739f53566a8a0b03e29da20254168e06655f1a2d06b1ea7cc75568",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "paired_analysis.py": "90c52babc5e9ca8b8678bc2c4439a29e457070fa9256f9bfdd373e2e70dee664",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "paired_tables.py": "f5a55a3c9c6e31d7e1cc221c60398ed2b0c11d43e1690ce44b929f456e5f3f26",
+    "paired_time.py": "54b2c9d42f739e2b1e1385a495bc200b888b2e0f0219cc939b1cb01f92253dea",
+    "paired_trace.py": "2ff796d80be030cb4caebad5ead346e39a9ef22cc77cfd37260d7cc55bbf6371",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "2478140c4532e035e9d46641bff148fbb338283c73b48ec41573a52e53770250",
+    "trio": "7ef174a05b8935cc8084f3be0209ceb0ff5a3af5d412e16fe929d67d2d63e3b9"
+  },
+  "outputs": {
+    "primary-trio-absolute.csv": "fc205bcd3d4adcc85642e3db5788a37e73a5b1e3a299fbb788005aceec8c7262",
+    "primary-trio-blocks.csv": "4bc806ab2ba301033e9d0386fe6b9b526a6a48e9f40172496992d4426ca0de30",
+    "primary-trio-distances.csv": "69e753e17501cb854c3d1b9558d5b235c2cf17e160191e13d469bf325de2792c",
+    "primary-trio-effects.csv": "3c961388dbd764eec13b835497f90a43522691b4a24b1c9ea9598eb9ad48171e",
+    "primary-trio-factors.csv": "974eb0c39bc3ef31241f5aab3ac0af9fe06ac6e5bd63f110310c2951aa5ecb58",
+    "primary-trio-forks.csv": "11fd5f1021208561626fe1e43d3004fc3e94875dc556049a55982fd6209c2c6b",
+    "primary-trio-losses.csv": "99a4e1e32de1d08da5f2a2180e9417aee258c4afd55f58bbe60420d57f51e810",
+    "primary-trio-reviews.csv": "edb55632aec1660ebf5a7ba8778031469a0bbe9f7a1db57ebf97b1485f8b31d3"
+  },
+  "plan": "primary",
+  "rows": {
+    "absolute": 12,
+    "blocks": 96,
+    "distances": 24,
+    "effects": 1620,
+    "factors": 12,
+    "forks": 28,
+    "losses": 48,
+    "reviews": 10
+  },
+  "stage": "trio"
+}
