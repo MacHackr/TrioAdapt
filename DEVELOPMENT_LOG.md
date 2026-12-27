@@ -5593,3 +5593,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Verlustfreies Archiv je Profil nur aus vollständigen Tabellen. Neu berechnete Fallwerte, sämtliche CSV-Bytes, genaue Reihenfolge und Prüfsummen vor und nach dem Packen prüfen. Keine Apple-Abhängigkeit, Wiederherstellung nur in unbenutztem Ordner.
 - Ergebnisindex auf eng begrenzte Tar-XZ-Pfade erweitert. Standardprüfung liest jeden Export, vollständige Prüfung bewertet alle 4.276.224 geplanten Schritte neu.
 - 24 gezielte Python-Tests erfolgreich, einschließlich abgeschnittener Dateien, überzähliger Mitglieder und Schutz der historischen Messordner. Die Archivierung verändert keinen Simulationslauf.
+
+## 2026-12-27 17:52 · 509 · Vollständige Originalexporte für pilot-trio
+
+- 2 Profilarchive mit 40 separat neu ausgewerteten CSV-Verläufen und 92160 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
+- Beide Dateien in einem neuen Ordner entpackt und mit original_replay.py nochmals geprüft. Alle 40 Ergebnisse und 92.160 Schritte stimmen. Das erste Mitglied zusätzlich unabhängig mit GNU tar und sha256sum gelesen.

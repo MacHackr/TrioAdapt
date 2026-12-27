@@ -1,0 +1,13 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "001.tar.xz": "3d97e5d05ffadb49a1118355bc406fb512d2189ed66ab76ef38cd5f7bbb6e980",
+    "002.tar.xz": "f89675cdc63fa56ddb8d5e037fd96353528501ccff1ad625a874c026d0df6586"
+  },
+  "profiles": 2,
+  "series": "pilot-trio",
+  "steps": 92160,
+  "table": "Pilot/reference.csv",
+  "table_sha256": "7d08209697fd1044ec3bf3cc094a9f0a54acb593388237cccf07f13b014186df",
+  "traces": 40
+}
