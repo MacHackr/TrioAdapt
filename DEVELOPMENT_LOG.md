@@ -5748,3 +5748,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Hauptgruppe stellt für acht Profile, vier Startwerte und acht Regler einschließlich Trio jeweils 45 ganze Differenzen bereit. Die 315 Kennzahlen der sieben einheitlichen Zuordnungen bestätigen sämtliche vorliegenden Tabellen. Alle 98 Hauptbedingungen zusätzlich gegen die gleichnamigen Prüfungen validiert.
 - Vier Tests bestehen, darunter veränderte Einzelwerte in Sensor, Modell, Folgetag und Änderungen sowie unvollständige und doppelte Fälle. Keine Teilserie des zweiten Modells in die Analyse aufgenommen.
+
+## 2026-12-27 19:07 · 540 · TA26 · Vollständige Aufzählung und Wahl ohne Prüfdaten
+
+- Die Aufzählung kombiniert zwei Hälften mit je höchstens vier Profilen und zählt ohne Näherung. Die Verschärfungen unterscheiden einen Ausgleich zwischen Profilen von einer nicht verschlechterten Einzelauswertung. Die vier Auswahlregeln entfernen jeweils den gesamten Prüfstart vor dem ersten Vergleich.
+- 13 Tests bestehen. Kleine vollständige Räume mit unabhängigen Python-Ganzzahlen, vertauschte Prüfdaten, unveränderte Profile, verschärfte Modell- und Rückkehrkriterien, strikte Gleichstandsgrenzen und Werte jenseits von 16 Bit abgedeckt. Kein Hauptgruppen-Ergebnis vor dieser Methodenprüfung.
