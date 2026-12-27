@@ -4380,3 +4380,17 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Die Gruppenansicht wird getrennt weiter getestet. Die
   320 Originalverläufe für die unabhängige zeitliche Prüfung
   aus TA-13 sind ebenfalls ausgelesen.
+
+## 2026-12-27 10:14 · 314 · TA‑10c Wechselmodell und Original bei 320 gemeinsamen Fällen
+
+- Die beiden Varianten erreichen je 10 von 14 Punkten und
+  6 von 14 Intervallen. Der Anstieg kostet Zeit unter 70 mg/dl
+  (+0,024 Punkte fest und +0,011 täglich), der Abfall Zeit im
+  Zielbereich. Zusätzlich bei Mehrbedarf ein Warnsignal im
+  Modellplasma. Der Filter ohne Gedächtnis braucht nach dem
+  eintägigen Abfall im begrenzten Mittel 39,34 gegenüber 16,94
+  Stunden für das erste Rückkehrfenster.
+- Sieben Vergleichsdateien gegen das Manifest geprüft und
+  die Original-Nachwirkungen aus den Rohkurven neu berechnet.
+  Explorative Wiederholung, keine geänderte Auswahl. Die
+  weiteren Originalgruppen folgen nach vollständiger Prüfung.

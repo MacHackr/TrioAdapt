@@ -318,3 +318,42 @@ Damit sind alle sieben Wiederholungen mit den prädiktiven
 Verfahren abgeschlossen. Das Archiv umfasst **4.064 Verläufe**.
 Die Gegenüberstellungen mit der Originalreferenz werden für
 jede Gruppe nach deren vollständiger Prüfung separat erzeugt.
+
+## Gegenüber Trio 1.1.0 in der Hauptgruppe
+
+**Beide Varianten verfehlen die gemeinsame Bedingung.** Je 10
+von 14 Punktschätzungen und 6 von 14 Intervallen erfüllen die
+Vorgabe. Beim Anstieg nimmt die Zeit unter 70 mg/dl zu.
+Beim Abfall geht Zielzeit verloren. Das gilt bei festem Profil
+und mit täglicher Prüfung. Alle Differenzen unten sind
+Prozentpunkte, Filter minus Original, in je 32 Paaren.
+
+| Verfahren | Bedarf | Δ Zielzeit fest / täglich | Δ unter 70 fest / täglich | Δ unter 54 fest / täglich | Änderungen Filter / Trio |
+|---|---|---:|---:|---:|---:|
+| Filter | +25 % | +1,427 / +0,801 | +0,024 / +0,011 | 0 / 0 | 7 / 8 |
+| Filter | −25 % | −0,360 / −0,539 | −0,354 / −0,259 | −0,067 / −0,013 | 6 / 9 |
+| Filter mit Gedächtnis | +25 % | +1,427 / +0,792 | +0,024 / +0,011 | 0 / 0 | 7 / 8 |
+| Filter mit Gedächtnis | −25 % | −0,564 / −0,703 | −0,411 / −0,295 | −0,078 / −0,020 | 6 / 9 |
+
+Auch die Zeit unter 70 im Modellplasma nimmt bei festem
+Profil und Mehrbedarf zu (+0,0054 Punkte je Variante).
+Der Filter ohne Gedächtnis erreicht bei festem Profil die
+Schwelle für Mehrbedarf binnen 24 Stunden in 2 statt 3
+Fällen, binnen 48 Stunden in 16 statt 10 und binnen sechs
+Tagen in 32 statt 13. Beim Abfall sind es nach einem Tag 22
+statt 18, nach zwei Tagen 32 statt 26. Ein schnelles
+Ansprechen in beide Richtungen ergibt sich daraus nicht.
+
+Nach **nur einem Tag Minderbedarf** ist die mittlere Wartezeit
+bis zum ersten passenden Rückkehrfenster auf 120 Stunden
+begrenzt. Beim Filter ohne Gedächtnis beträgt sie 39,34
+Stunden, bei Trio 16,94. Am ersten Tag nach Rückkehr liegen
+bei festem Profil 90,918 % statt 96,105 % der Sensorwerte
+im Zielbereich. Mit Tagesprüfung lösen beide Filter über
+sechs Tage 6 statt 4 Änderungen aus. Bei konstantem Bedarf
+sind es 4 statt 3.
+
+[Filter](../Comparisons/primary-regime-vs-trio.csv) ·
+[Filter mit Gedächtnis](../Comparisons/primary-regimeMemory-vs-trio.csv) ·
+[Nachwirkungen der Referenz](../Comparisons/primary-trio-recovery.csv) ·
+[Bestandsnachweis](../Comparisons/primary-trio.json)

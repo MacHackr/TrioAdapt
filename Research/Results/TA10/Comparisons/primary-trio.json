@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "primary.json": "64f5c5e409653408d8486d1f54cc4ffde70eb7f3e56c904478db5c48efb3ba76",
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394"
+  },
+  "outputs": {
+    "primary-regime-vs-trio-losses.csv": "f30f07bbabad2ea4a071356dd54b058b854bb7e9807e30016a462e1044bb5057",
+    "primary-regime-vs-trio.csv": "bd7bca6730c321451a9ae71a9df2cb682a23e190b65dd70bce80a5747ac024dd",
+    "primary-regime-vs-trio.json": "679fe1f6c85d9f20649095d1a7907528f64c58a88f001fe0bbb41864fcb5ec8e",
+    "primary-regimeMemory-vs-trio-losses.csv": "37e2cf4200e1f1aa16a338b02a0f61809054d9c413a74c212c024fdf704b9944",
+    "primary-regimeMemory-vs-trio.csv": "1418ac49e8e714f6c9a99f5de5f7f7d0ab424a8a5b9c64733e6ad2278c63db26",
+    "primary-regimeMemory-vs-trio.json": "aacedec3a6661f6b9bc5b93f9ebc1c31bc80b9b2136f355a80866d655a093edb",
+    "primary-trio-recovery.csv": "f58bc70f2fc3cbbad46eafd86d79463578a73ad2581419afb3deb705fa1e6b2e"
+  },
+  "plan": "primary",
+  "scope": "trio",
+  "source_sha256": "f169f4a2866d7d38b3d2fc028a03134c90b03a225840e9254ea3da0d3b453457"
+}
