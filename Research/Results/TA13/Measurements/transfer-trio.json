@@ -1,0 +1,38 @@
+{
+  "arms": [
+    "trio"
+  ],
+  "histories": 160,
+  "inputs": {
+    "PAIRED_TIME.md": "58b2fc062e739f53566a8a0b03e29da20254168e06655f1a2d06b1ea7cc75568",
+    "cadence.py": "df33859354addfaa9a301a1e5492a84656f82b2e2d5ba62cae26a32ddbd069be",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "paired_time.py": "54b2c9d42f739e2b1e1385a495bc200b888b2e0f0219cc939b1cb01f92253dea",
+    "paired_trace.py": "2ff796d80be030cb4caebad5ead346e39a9ef22cc77cfd37260d7cc55bbf6371",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "outputs": {
+    "transfer-trio-blocks.csv": "72e3f8cd3f6d6836ff0519b52996522c57ae0bf3d03d41c6fecdfb83274d9937",
+    "transfer-trio-distances.csv": "a6d15ce117cf2792cac7df967064e6af41f62abb3e3692b15c147f0270a8b128",
+    "transfer-trio-factors.csv": "189192abd233897fc031c2fb8cd3bfb509f824a11b4fdb9ccd8b1ba1f735f068",
+    "transfer-trio-forks.csv": "8e06d67b6d0761cb911c0766319b94c217edef012aec58f58c6c3d708a5081de",
+    "transfer-trio-reviews.csv": "1d18f0b64566290af93a24b8420ec25dc6207966a45fc7784ab55a1844d672f6",
+    "transfer-trio-sources.csv": "e548c724d00dc7a112bf920d61202bc1b15ce0331ef808700266238fd2716732"
+  },
+  "plan": "transfer",
+  "raw_sha256": "720e2b18868685c3e3aba783a556ec261d385b5c4563d9007bad68f35287f025",
+  "rows": {
+    "blocks": 1536,
+    "distances": 384,
+    "factors": 64,
+    "forks": 64,
+    "reviews": 32,
+    "sources": 160
+  },
+  "scored_sha256": "372d47169296b7f9c501b48c496b1cfc2e8a1d694aeedf9c6d2a3ab7a0ad672f",
+  "stage": "trio"
+}

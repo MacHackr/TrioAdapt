@@ -5976,3 +5976,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Vollständige Terminpläne der Profile 101–108 gegen die tägliche Referenz ausgewertet und unabhängig neu geprüft. Bei anhaltendem Anstieg und Rückgang ist das gemeinsame Sechstageziel des Originals in acht bzw. zehn von 16 Fällen unmöglich. Beim eintägigen Anstieg gilt das für alle 16.
 - Für das eigene Ziel bei Rückgang genügen mit Rückschau je nach Endpunkt 15, 20 oder 22 der 23 Änderungen. Die Ergebnisse begrenzen den möglichen Kalendergewinn. Sie liefern keine vorausschauende Auswahlregel.
+
+## 2026-12-27 22:19 · 579 · Zweites Modell · Nähe zur eigenen Kontrollkurve und niedrige Werte
+
+- 160 Referenzverläufe einschließlich der konstanten Zwillinge rekonstruiert und acht Ergebnistabellen samt Eingaben geprüft. Bei anhaltendem Bedarf erreicht keines der 16 Paare je Richtung bis Stunde 24 die dauerhafte Nähe im 10-mg/dl-Fenster.
+- Nach dem Ende beider Impulse gelangt der erste Entwurf 15-mal binnen 24 Stunden in dauerhafte Nähe, Trio neun- bzw. elfmal. Nach dem Anstieg verschlechtert sich bei 14 von 15 geringeren mittleren Abständen mindestens ein absoluter Endpunkt.

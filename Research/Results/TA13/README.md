@@ -335,3 +335,29 @@ ungestörten Verlauf garantiert keine höhere Zielzeit.
 [Zeitmaße](Analysis/offset-trio-effects.csv) ·
 [Einzelmessungen](Measurements/offset-trio-distances.csv) ·
 [Rechenbeleg](Analysis/offset-trio.json)
+
+## Zweites Modell · Nähe zur eigenen Kontrollkurve und niedrige Werte
+
+Je 16 Paare ohne Nachstellen. Abstände in mg/dl, begrenzte
+Annäherungszeit in Stunden. Zuerst steht der erste Entwurf und
+danach Trio. Die Schwelle für das Zeitmaß beträgt 10 mg/dl.
+
+| Störung | Mittlerer Abstand | Stunden | Bis Stunde 24 dauerhaft nah | Am Ende offen |
+|---|---:|---:|---:|---:|
+| Anstieg | 7,90 / 13,80 | 135,05 / 143,99 | 0 / 0 | 5 / 15 |
+| Rückgang | 14,35 / 18,28 | 143,73 / 143,67 | 0 / 0 | 14 / 13 |
+| Nach eintägigem Anstieg | 2,14 / 3,55 | 17,61 / 46,62 | 15 / 9 | 0 / 2 |
+| Nach eintägigem Rückgang | 2,79 / 3,90 | 21,30 / 39,58 | 15 / 11 | 0 / 1 |
+
+Bei den kurzen Störungen läuft die Uhr ab dem Ende des Impulses.
+Die mittlere Dauer bis zur dauerhaften Nähe fällt hier um 29,01
+bzw. 18,29 Stunden. Das zweite Profilintervall schließt null ein
+(−44,96 bis +1,48). Nach dem Anstieg sind 15 Verläufe des ersten
+Entwurfs näher an der eigenen Kontrollkurve als die Referenz an
+ihrer. Bei 14 dieser 15 Paare verschlechtert sich gleichzeitig
+mindestens ein absoluter Endpunkt. Die Rückkehr zur eigenen
+Kontrollkurve genügt als Ziel also nicht.
+
+[Zeitmaße](Analysis/transfer-trio-effects.csv) ·
+[Einzelmessungen](Measurements/transfer-trio-distances.csv) ·
+[Rechenbeleg](Analysis/transfer-trio.json)

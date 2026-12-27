@@ -1,0 +1,13 @@
+cohort,arm,pairs,profiles,scenario,scale,event,responses,responses_and_return,horizon,observed,censored,restricted,first,last,median_observed,by6,by12,by24,by48,by72,by120,by144
+transfer,trio,16,8,up,prior,response,13,,1728,13,3,657.75,72,1602,198,2,3,7,10,11,12,13
+transfer,trio,16,8,up,twin,response,14,,1728,14,2,531.75,126,1416,228.0,0,2,10,11,13,14,14
+transfer,trio,16,8,down,prior,response,11,,1728,11,5,818.25,108,1200,264,0,2,6,9,10,11,11
+transfer,trio,16,8,down,twin,response,16,,1728,16,0,461.25,138,1080,420.0,0,1,5,13,14,16,16
+transfer,trio,16,8,pulseUp,prior,response,7,,288,7,9,224.625,72,198,162,2,3,7,,,,
+transfer,trio,16,8,pulseUp,prior,return,7,7,1440,16,0,227.625,72,954,156.0,3,7,11,15,15,16,
+transfer,trio,16,8,pulseUp,twin,response,10,,288,10,6,231.75,126,282,183.0,0,2,10,,,,
+transfer,trio,16,8,pulseUp,twin,return,10,10,1440,16,0,144.0,72,318,126.0,1,10,15,16,16,16,
+transfer,trio,16,8,pulseDown,prior,response,6,,288,6,10,250.125,108,264,198.0,0,2,6,,,,
+transfer,trio,16,8,pulseDown,prior,return,6,6,1440,16,0,261.75,72,1008,120.0,6,8,12,14,14,16,
+transfer,trio,16,8,pulseDown,twin,response,5,,288,5,11,261.375,138,246,198,0,1,5,,,,
+transfer,trio,16,8,pulseDown,twin,return,5,5,1440,16,0,156.0,72,294,159.0,4,6,15,16,16,16,
