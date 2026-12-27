@@ -86,3 +86,37 @@ benötigt weder ein Swift-Programm noch einen lokalen Simulationscache.
 Die Pilotgruppe ist eine technische Kontrolle. Sie wird nicht
 mit den neuen Reizfolgen und den explorativen Wiederholungen
 zusammengefasst.
+
+## Paarvergleiche
+
+```bash
+for p in freshS freshH primary transfer
+do
+    python3 Research/Study/pool_analysis.py "$p"
+done
+for p in primary transfer
+do
+    python3 Research/Study/pool_analysis.py "$p" --trio
+done
+```
+
+Jeder Befehl überprüft zuerst die Stunden und die Vergleichsfälle.
+Beim Erstellen der ursprünglichen Ausgaben wurde zusätzlich
+`--write` verwendet. Dieselben Analyseeinstellungen gelten
+für alle vier Gruppen. Die Messwerte `d2_*` der eintägigen
+Änderungen beziehen sich auf die ersten 24 Stunden nach Ende
+der Störung. Für die beiden früheren Gruppen ist die vollständige
+Gleichheit mit dem bestehenden TA‑01-Auswerter erforderlich.
+Die technische Pilotreihe hat keinen Wirksamkeitsvergleich.
+
+In `*-agreement.csv` bedeutet `lowerLoss` eine streng kleinere
+Verlustsumme als mit gleich gewichteten Vorhersagen auf exakt
+demselben Strom des aktiven Reglers. `anyWorse` bezeichnet
+mindestens einen ungünstigeren Sensoranteil in diesem Verlauf
+gegenüber dem **separaten** geschlossenen Versuch mit festen
+Mischgewichten. Die Schnittmenge steht in `lowerLossAndWorse`.
+Die Spalte `lowerLossAndFewerWithoutWorse` erfordert den kleineren
+Verlust und zusätzlich weniger Änderungen ohne Einbußen bei
+allen drei Sensoranteilen. Diese Zahl kann bei festem Profil
+nur null sein. Die Zusatzspalten erläutern den Zusammenhang.
+Entscheidend bleiben die vorab festgelegten 14 Einzelbedingungen.

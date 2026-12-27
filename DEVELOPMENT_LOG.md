@@ -4786,3 +4786,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Mittelwertbetrachtung der Mahlzeitenregel auf Einzelfälle aufgeschlüsselt. Trotz geringerer Zahl modellierter Änderungen erfüllt ein Profil beim Anstieg und zwei beim Abfall die sechs Glukoseziele und die Einsparung. Kein Profil erfüllt beides zugleich. Nur zwei von acht haben dafür bei Trio überhaupt positive Änderungszahlen in beiden Richtungen.
 - Bei den kurzen Störungen ein Profil in beiden Richtungen, mit den zusätzlichen Plasma- und Rettungskriterien keines. Vollständige Tabellen nochmals berechnet.
+
+## 2026-12-27 11:31 · 351 · TA‑21 · Vorhersagequalität und Rückkopplung getrennt prüfen
+
+- Die festgelegten Kontraste verwenden die komplette Fallmatrix und das bekannte Modellintervall mit 10.000 Ziehungen auf Profilebene. Die technische Pilotgruppe ist für Wirksamkeitsberechnungen gesperrt. Die beiden neuen Reizgruppen besitzen keine eigene Originalreferenz.
+- Historische Testdaten in einem getrennten Test auf die neue Tabellenform abgebildet. Der ursprüngliche Auswerter und der neue Weg stimmen bei allen 549 Messgrößen, Zeitfenstern und 14 Entscheidungen überein. Vier neue Tests bestanden, einschließlich einer ungünstigen Glukosebilanz trotz besserer Hilfsvorhersage.
+- Unter den neuen Messungen keine Auswahl nach Ergebnissen. Alle drei Varianten werden mit dem zuvor eingefrorenen Swift-Programm simuliert.
