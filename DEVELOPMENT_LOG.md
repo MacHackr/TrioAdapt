@@ -1752,3 +1752,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Ereignisse aus den Messreihen rekonstruiert und nach erneutem
   Einlesen bestätigt. Die Terminregel wird im nächsten Schritt
   festgeschrieben. Hier noch kein Vergleich ihrer Wirkung.
+
+## 2026-12-27 01:53 · 127 · TA‑09 · Rangregel mit leerer Schwelle festgeschrieben
+
+- Zwei Modelle auf 12.974 zulässigen Tagen gelernt. Beim
+  Zusammenfassen der 389 richtungsspezifischen Gruppen bleiben für
+  simglucose nur zwei mit Anstieg und elf mit Abfall der simulierten
+  Einstellung. Beide globalen Grenzen bleiben daher nach Plan
+  uneingeschränkt. Die Regel kann nur die bereits gesperrten
+  Termine einsparen. Keine Anpassung nach Sichtung dieser Zahlen.
+- Erneute Berechnung einschließlich gruppierter Grenzwerte
+  erfolgreich. 1.108.800 Merkmale, 50.400 Ränge und 25.200
+  Einladungen in Swift unabhängig aus den Messungen bestätigt.
+  Noch keine Messung der fünf Terminpläne im Vergleich.

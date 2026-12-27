@@ -1,0 +1,21 @@
+{
+  "examples": 25200,
+  "features": 1108800,
+  "inputs": {
+    "NoticeInput.swift": "de235393b0b869ea120f018075116f12bf22ff45eda3e5f8be6a6f66b82c4620",
+    "NoticeRankParity.swift": "114245133017e29708bdcc1b90b4b22f5315efcf16a85d3501a98ff3ec3324ca",
+    "NoticeRanks.swift": "d5d815a851c1aa54aa0fbfbb4c674e60cf9e471368ec0465caed8387157eff84",
+    "capture.json": "19b779285e8f613f6ab2b01d3bf7eb8f8acf2ba17f72076ac7e592529c383d9c",
+    "daily.jsonl.gz": "a9d7106c8f9e068a159230e305f0a912c4d5215045e7601a5bd9986444646d15",
+    "groups.csv": "738de48fd17208cf4eec3175b40cca7ca81fd9459f6d9f3aace83dda6d21e1dd",
+    "notice.py": "6a0fbedc17c0b11f99f44b66b7fe41396880d7f169316eef732ce41d8ba46233",
+    "notice_capture.py": "894b40bc9f44609b7444114933b0742d05790f32592eedd50bd7cb5d8462b9f2",
+    "notice_fit.py": "6b6d77ee71d904d3d7857517384f57594adfc37bffacd24b6a5f5badde0cc048",
+    "notice_lock.py": "ff9f12eea8e523cbbfb0ce475c82290e0d2982f9c18362f11904ef88f8dd1426",
+    "notice_model.py": "aca7e63917956aa5a046f6588361fa7a73ca8d8dc52649fd9a9409bd0e70f805",
+    "notice_parity.sh": "bd04be30488feefdfe94869acd14f9ab89dec178ee950ed5eeb2053d8a4c9cae"
+  },
+  "invitations": 25200,
+  "model": "785fa260e66de2cd01e2ba2e21f881c47e68c9d50e5970310f453978398d447a",
+  "rankings": 50400
+}
