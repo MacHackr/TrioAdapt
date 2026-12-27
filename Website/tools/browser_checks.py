@@ -188,6 +188,26 @@ def outputs(page):
     check("+0,966" in content("#challengeResults") and
           page.locator("#challengeResults .challenge-dots i").count()==48, "strict sensor")
     extra.evaluate("e => e.open=false")
+    rules = page.locator("#regeln")
+    rules.evaluate("e => e.open=true")
+    check(page.evaluate("""() => Object.keys(TrioRules).length===81 &&
+        Object.values(TrioRules).every(r=>r.total===12 && r.windows.sustained.slice(0,3).join("")==="100"
+            && r.windows.temporary.join("")==="0000")"""),"incomplete daily comparison")
+    check(content("#ruleScore") == "12 von 14 Bedingungen", "changed gates")
+    def daily_row(case):
+        return page.locator("#gridResult [data-shift="+case+"] td").all_text_contents()
+    check(daily_row("down")[:2] == ["6 / 9","−12,81"] and
+          daily_row("pulseUp")[:2] == ["7 / 4","−7,50"], "default daily rule")
+    page.locator("#gridInputs select").first.select_option("13")
+    check(daily_row("up")[:2] == ["5 / 7","+95,16"] and
+          page.locator(".grid-delta b").all_text_contents() == ["3 Änderungen","+1","−2"],
+          "threshold-dependent counts and difference to stable")
+    page.locator("#gridSignal [data-reading=model]").click()
+    check(daily_row("up")[:2] == ["5 / 7","+92,50"],"model-only durations")
+    page.locator("#resetRule").click()
+    check(daily_row("up")[:2] == ["5 / 8","+104,84"], "rule reset")
+    page.locator("#gridSignal [data-reading=sensor]").click()
+    rules.evaluate("e => e.open=false")
     check(page.locator("#phoneView .mini-flow b").all_text_contents() ==
           ["215 min","240 min","275 min","145 min"], "device walk-through")
     page.locator("[data-panel=group]").click()

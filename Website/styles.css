@@ -710,3 +710,54 @@ footer .brand svg { width: 32px; height: 31px }
 }
 
 #challengeContext b { display: block; color: var(--ink); margin-bottom: 4px; text-wrap: balance }
+
+/* Four thresholds, all 81 completed feedback paths per trial. */
+.variations { margin-block: 36px 0; padding-bottom: 0 }
+.variations[open] { padding-bottom: 24px }
+.variations p { color: var(--muted); max-width: 83ch }
+.variations h4 { font-size: 21px; letter-spacing: -.025em; margin-bottom: 7px }
+.grid-head, .grid-status { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 38px; margin-block: 25px 14px }
+.grid-head p { font-size: 16px }
+#resetRule { flex-shrink: 0; min-height: 44px; padding: 6px 0; border-bottom: 1px solid currentColor }
+#resetRule:hover { color: var(--night) }
+#gridInputs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px }
+#gridInputs label { display: flex; flex-direction: column; justify-content: space-between; gap: 7px; font-size: 15px; font-weight: 580 }
+#gridInputs select { display: block; min-height: 46px; width: 100%; padding: 8px 11px; border-radius: 9px; background: white; font-size: 16px; border: 1px solid #8eaca1 }
+.grid-status { align-items: center; flex-wrap: wrap }
+#ruleScore { font-size: clamp(18px,2.4vw,25px); letter-spacing: -.033em; font-weight: 630 }
+#gridResult table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+#gridResult th, #gridResult td { text-align: right; padding: 12px 5px; border-bottom: 1px solid var(--thin) }
+#gridResult thead th { font-size: 14px; color: var(--muted); font-weight: 550; vertical-align: bottom }
+#gridResult small { font-size: .88em; margin-left: .35em }
+#gridResult th:first-child { text-align: left; padding-left: 0 }
+#gridResult tbody th { font-weight: 585 }
+#gridResult td { font-weight: 555 }
+#gridResult .grid-delta { color: var(--ink); margin-top: 20px; font-size: 16px; max-width: none; background: #e6eee6; padding: 17px 20px; border-radius: 14px }
+.variations .source { margin-top: 15px }
+.variations .grid-takeaway { margin-top: 28px; color: var(--ink) }
+@media (max-width: 950px) {
+  #gridInputs { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 780px) {
+  .grid-head { display: block; margin-bottom: 18px }
+  #resetRule { margin-top: 5px }
+  #gridResult table, #gridResult tbody { display: block }
+  #gridResult thead { clip-path: inset(50%); position: absolute; width: 1px; height: 1px; overflow: hidden }
+  #gridResult tr { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 12px 0; gap: 12px 5px; border-bottom: 1px solid var(--thin) }
+  #gridResult tbody th, #gridResult td { border: none; padding: 0; text-align: left }
+  #gridResult tbody th { font-weight: 650; font-size: 16px }
+  #gridResult td { font-size: 16px }
+  #gridResult td::before { content: attr(data-col); display: block; margin-bottom: 3px; font-size: 13px; font-weight: 520; color: var(--muted) }
+  #gridResult td:last-child { grid-column: 3; grid-row: 1 }
+  #gridInputs { gap: 13px }
+  #gridInputs label { font-size: 14px; text-wrap: balance }
+  #gridInputs select { padding-inline: 5px }
+}
+@media (max-width: 425px) {
+  #gridResult tr { grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  #gridResult tbody th { grid-column: 1/-1 }
+  #gridResult td:last-child { grid-column: 2; grid-row: 2 }
+  #gridResult td:nth-child(3) { grid-column: 1/-1 }
+  #gridResult td:nth-child(n+3):not(:last-child) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 5px }
+  #gridResult td:nth-child(n+3):not(:last-child)::before { margin: 0 }
+}

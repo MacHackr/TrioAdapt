@@ -72,6 +72,7 @@ der komprimierten Kurven mit den versionierten Dateien verglichen.
 python3 -B Website/tools/study.py
 python3 -B Website/tools/assignments.py
 python3 -B Website/tools/challenges.py
+python3 -B Website/tools/rule_grid.py
 python3 -B Website/tools/alternatives.py
 python3 -B Website/tools/curves.py primary validation coordination offset
 python3 -B -m unittest discover -s Website/tools -p 'test_*.py'
@@ -98,6 +99,13 @@ beide Messkanäle der jeweiligen Gruppe. Für jedes Ereignis werden
 die arithmetischen Mittel, Differenzen und Richtungshäufigkeiten aus
 16 Paaren mit der veröffentlichten Analyse abgeglichen. Die Seite
 rechnet mit ungerundeten Daten.
+
+Die [81 Tagesregeln](tools/rule_grid.py) verwenden nur die später
+vollständig aufgelösten Verläufe aus TA‑25c. Vor dem Export werden
+die drei Ausgabetabellen gegen die Originalprüfsummen gelesen,
+sämtliche Minuten- und Ereignisdifferenzen geprüft und alle
+14 Bedingungen sowie die Vergleiche mit konstantem Bedarf erneut
+aus den Summen bestimmt.
 `Website/data/*.js` sind erzeugte Dateien. Bei absichtlich
 aktualisierten Ausgangsdaten den jeweiligen Generator mit
 `--write` aufrufen und die Kontrolle ohne diesen Schalter wiederholen.

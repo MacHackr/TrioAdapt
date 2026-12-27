@@ -243,7 +243,25 @@
         </div>
       </div>
       <p class="source">Die Terminzählung verändert die Regelung nicht. Sie beschreibt mögliche Prüfungen unter einer Modellannahme. Wie viel Arbeit Menschen tatsächlich sparen, ist unbekannt. <a data-doc="Results/TA18/README.md">Belege für den Vorlaufeffekt ↗</a></p>
-      <!-- RULE_GRID -->
+      <details class="fold variations" id="regeln">
+        <summary><span><b>Eine Messung mehr oder weniger</b><small>81 Varianten der täglichen Prüfung</small></span><i aria-hidden="true"></i></summary>
+        <p>Schon ein einzelner Messwert kann entscheiden, ob die Tagesprüfung eine Änderung auslöst. Wir haben jede der vier Zählgrenzen versuchsweise um eine Messung verschoben. Jede Variante gilt für beide Regler. Nach einer Änderung erlebt jeder Regler seinen eigenen weiteren Verlauf.</p>
+        <div class="grid-head"><div><h4>Welche Zählgrenzen gelten?</h4>
+          <p>Pro Tag gibt es 288 Messungen in mg/dl. Zwischen zwei Änderungen müssen mindestens zwei Tagesgrenzen liegen. Ist eine Änderung möglich, genügt eine der ersten beiden Bedingungen für eine Senkung. Nur wenn beide ausbleiben, kommen die letzten beiden zum Zug. Für eine Erhöhung müssen sie gleichzeitig gelten.</p></div>
+          <button type="button" class="text-link" id="resetRule">Ausgangsregel</button>
+        </div>
+        <div id="gridInputs"></div>
+        <div class="grid-status">
+          <span id="ruleScore"></span>
+          <div class="seg" id="gridSignal" role="group" aria-label="Messung im Regelvergleich">
+            <button type="button" data-reading="sensor">Sensor</button><button type="button" data-reading="model">Modell</button>
+          </div>
+        </div>
+        <div id="gridResult" aria-live="polite"></div>
+        <p class="source">Änderungen und simulierte Rettungen als Summe für TrioAdapt / Trio 1.1.0. Zeiten als mittlere Differenz in Minuten über sechs Tage, jeweils TrioAdapt minus Trio. Pro Zeile 32 Paare bei täglicher Prüfung. Unter 54 ist in unter 70 mg/dl enthalten. Die 14 Bedingungen verwenden immer den Sensor und beide Prüfpläne mit festem und täglich geprüftem Profil. Die vier Zählgrenzen beschreiben nur die Simulation.</p>
+        <p class="grid-takeaway"><b>Alle 81 Regeln führen zum selben Befund.</b> Bei dauerhaft höherem und niedrigerem Bedarf gibt es weniger Profiländerungen. Bei keiner Regel ist der Vorteil in beiden Richtungen größer als bei gleichbleibendem Bedarf. Bei nur 24 Stunden Mehrbedarf ergeben sich zwei bis drei zusätzliche Änderungen.</p>
+        <p class="source">Für 25.920 Regelverläufe genügten neben den Ausgangsdaten zehn zusätzliche Simulationen. Eine Kurve wurde nur wiederverwendet, wenn alle ausgeführten Änderungen identisch waren. Die 81 Varianten teilen sich dieselben acht Profile. <a data-doc="Results/TA25c/README.md">Zählung und Zeitvergleich ↗</a></p>
+      </details>
       <div class="experiment" id="varianten">
         <h3>Andere Wege zur Anpassung</h3>
         <p>In der Hauptgruppe sparten alle sieben Verfahren bei dauerhaft höherem und niedrigerem Bedarf Änderungen ein. Bei sinkendem Bedarf hatten alle sieben auch weniger Zeit im Ziel und weniger Zeit unter 70 mg/dl. Die späteren Entwürfe wurden in Kenntnis der ersten Ergebnisse entwickelt.</p>
@@ -366,6 +384,8 @@
   <script src="scripts/plot.js"></script>
   <script src="scripts/browser.js"></script>
   <script src="scripts/learning.js"></script>
+  <script src="data/grid.js"></script>
+  <script src="scripts/grid.js"></script>
   <script src="data/alternatives.js"></script>
   <script src="scripts/comparisons.js"></script>
   <script src="data/assignments.js"></script>

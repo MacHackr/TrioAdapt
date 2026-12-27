@@ -5881,3 +5881,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die vier veröffentlichten Kombinationen aus engeren und weiteren Prüfschwellen und beiden dauerhaften Bedarfsänderungen sind jetzt einzeln auswählbar. Jede Ansicht zeigt beide Regler, die Differenz, Intervall, 16 Paarrichtungen und die modellierten Ereignisse. Zwischen Sensor und Modell lässt sich umschalten.
 - Der Datenexport prüft Zuordnung, Vollständigkeit, Abdeckung, Mittelwerte, Vorzeichen und Ereignisse. 28 Python-Tests bestanden. Browserprüfungen für den lokalen Server einschließlich zweier axe-Läufe ohne Befund und die Interaktionen in der gesperrten Einzeldatei bestanden.
 - Für 320 Pixel sind die Optionsnamen gekürzt und die gewählte Bedingung darunter ausgeschrieben. Die HTML-Datei wurde nach dem Ausgleich des Zeilenumbruchs neu erzeugt und nochmals byteweise geprüft.
+
+## 2026-12-27 20:40 · 561 · Website · 81 vollständig simulierte Tagesregeln vergleichen
+
+- Vier Zählgrenzen, Zurücksetzen, Sensor und Modell. Jede der 81 Regeln zeigt beide Ereigniszahlen, fünf Szenarien und die mittleren Zeitdifferenzen über je 32 Paare. Die Differenz gegenüber konstantem Bedarf und der Wert aus den 14 ursprünglichen Kriterien bleiben getrennt.
+- Der Generator kontrolliert Prüfsummen, 410 Gruppeneinträge, 162 Gegenüberstellungen und alle Einzelbedingungen neu. 33 Python-Tests und vollständiger Offline-Browserlauf mit Tastatur, 16 Breiten und zwei unauffälligen axe-Prüfungen bestanden. Sichtproben bei 320, 390, 717 und 1.280 Pixeln einschließlich eines direkten Regel-Links.
+- Zuletzt Regelabstand ausgeschrieben, Minuteneinheit und Ausrichtung auf kleinen Geräten präzisiert. Einzeldatei neu erzeugt und bytegleich überprüft. Die lokale Browserwiederholung ist gestartet.
