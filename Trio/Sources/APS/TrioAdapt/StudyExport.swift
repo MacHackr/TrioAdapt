@@ -12,6 +12,15 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "regime-training" {
+                guard arguments.count == 3, let number = Int(arguments[1]), let seed = UInt64(arguments[2])
+                else { throw Usage.parameters }
+                let (evidence, samples) = try TrioAdapt.RegimeCapture.run(subject: number, seed: seed)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                try FileHandle.standardError.write(contentsOf: encoder.encode(evidence))
+                return try export(samples)
+            }
             if arguments.first == "notice-training" {
                 guard arguments.count == 4, let subject = Int(arguments[1]), let seed = UInt64(arguments[2]),
                       let scenario = TrioAdapt.Scenario(rawValue: arguments[3]) else { throw Usage.parameters }

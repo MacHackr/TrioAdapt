@@ -2030,3 +2030,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   mit veränderlicher Stärke, Uhrzeit und Dauer. Bislang keine
   TA‑10-Daten. Nächster Schritt ist der Abgleich der kausalen
   Stundenbeobachtungen mit unabhängig ausgewerteten Verläufen.
+
+## 2026-12-27 02:43 · 148 · TA‑10 · Kausale Stunden und synthetische Verlaufsmuster
+
+- Im gemeinsamen Swift-Modul erfassen 25 Merkmale jeweils zwölf
+  vergangene Quittungen und die zugehörigen späteren Messungen.
+  Ausfälle werden nicht ergänzt. Steigungen nutzen echte
+  Zeitabstände. Offene Stunden mit Profilwechsel werden verworfen.
+- Der nur im Studienprogramm verfügbare Entwicklungsversuch
+  kombiniert acht Verlaufsformen mit vier eingefrorenen Reglern,
+  sechs Störungsmustern und wechselnden Uhrzeiten. Die Speicherung
+  verändert die ursprünglichen Steuerentscheidungen nicht.
+- Ein Swift-Testmakro mit Schlüsselpfad wurde korrigiert, ein
+  durch eine parallele Änderung abgebrochener Build wiederholt.
+  Alle sieben neuen Tests bestanden. Darunter zwei vollständige
+  Acht-Tage-Vergleiche mit und ohne Aufzeichnung. Weiter mit
+  unabhängiger Stundenprüfung und 48 technischen Vorversuchen.
