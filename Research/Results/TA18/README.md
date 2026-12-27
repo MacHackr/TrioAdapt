@@ -280,3 +280,27 @@ einer menschlichen Prüfung.
 [Fristen](Analysis/offset-trio-deadlines.csv) ·
 [Vergleiche](Analysis/offset-trio-comparisons.csv) ·
 [Einzelfälle](Analysis/offset-trio-pairs.csv)
+
+## Zweites Modell · Gemeinsame Fristen für 400 mögliche Prüfungen
+
+Über alle fünf Szenarien ergeben sich 74 Änderungen für den
+ersten Entwurf und 67 für das Original. Beide Seiten nutzen hier
+dieselbe Vorprüfung. Ein Prüftermin entfällt, wenn zum festgelegten
+Zeitpunkt bereits jede mögliche Fortsetzung eine Änderung ausschließt.
+
+| Vorlauf | Termine erster Entwurf | Termine Trio | Fälle mit weniger Terminen und Änderungen |
+|---|---:|---:|---:|
+| 15 Minuten | 339 | 343 | 0 / 80 |
+| 10 Minuten | 83 | 77 | 5 / 80 |
+| 5 Minuten | 79 | 70 | 7 / 80 |
+| 0 Minuten | 74 | 67 | 9 / 80 |
+
+Bei 15 Minuten Vorlauf stehen vier eingesparten Terminen sieben
+zusätzliche Änderungen gegenüber. Kein Einzelfall gewinnt beides.
+Bei zehn Minuten sind es bei dauerhaftem Anstieg 11 statt 13
+Termine und bei Rückgang 26 statt 26. Die Null-Minuten-Grenze
+zählt nur Änderungen. Die Zahlen messen keine Arbeitszeit.
+
+[Fristen](Analysis/transfer-trio-deadlines.csv) ·
+[Vergleiche](Analysis/transfer-trio-comparisons.csv) ·
+[Einzelfälle](Analysis/transfer-trio-pairs.csv)

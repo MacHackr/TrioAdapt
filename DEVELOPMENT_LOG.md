@@ -6001,3 +6001,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Aus 80 Referenzkurven 384 gepaarte Tage mit der jeweils ungestörten Vergleichssimulation geprüft. Bei Anstieg reagiert die virtuelle Tagesmenge beider Regler in allen 16 Fällen innerhalb der ersten 24 Stunden.
 - Beim Original reagiert in sechs Fällen bei Anstieg und sieben bei Rückgang die Tagesmenge ohne gleichzeitigen Faktortreffer. Der Zwillingsvergleich hat einen anderen Bezug als die Faktorgrenze aus TA‑16.
+
+## 2026-12-27 22:21 · 584 · Zweites Modell · Gemeinsame Fristen für 400 mögliche Prüfungen
+
+- Für 80 Verläufe und 400 mögliche Termine 115.600 Zwischenstände der Referenz geprüft. Die 67 tatsächlich geänderten Profileinstellungen bleiben bei allen Fristen enthalten.
+- Bei 15 Minuten ergeben sich vier Meldungen weniger mit dem ersten Entwurf. Kein Einzelfall spart sowohl Meldungen als auch Änderungen. Bei zehn Minuten Vorlauf überwiegen mit dem ersten Entwurf sechs zusätzliche Meldungen.
