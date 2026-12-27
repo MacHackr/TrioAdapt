@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394",
+    "settings.json": "ae490f92088d608cc9dac8b328ecfe95e54f645821ad8f561772474234e239ab"
+  },
+  "outputs": {
+    "settings-regime-vs-trio-losses.csv": "15a13ffdcb6bf4e039db17c9d3dc849e7be4c0fc8e6db2f02a072b3936d3c78d",
+    "settings-regime-vs-trio.csv": "f84564058d28fd0abf34150bf6879702dfa501e9499bd0d8249262c0961e6271",
+    "settings-regime-vs-trio.json": "46d56e64ae7efa525b0a7c1b33e00a6e1feb5025781649a4dcb3565c7b688267",
+    "settings-regimeMemory-vs-trio-losses.csv": "73361e7ebfeded24622e4d0b04e728194f5da28c67cbf6076e9e4b5967481001",
+    "settings-regimeMemory-vs-trio.csv": "02046268598a146cce3df1b7814db9e95de67b131a75aa48ded5c778b4db47ab",
+    "settings-regimeMemory-vs-trio.json": "f26c847cae3bd339b916bc64acdf83405921eeb1821b1573c6a8da86404c160a"
+  },
+  "plan": "settings",
+  "scope": "trio",
+  "source_sha256": "d44fce0102a6e9ca96991839e5425cf08fd20caf306df295782bc9df39a1ac5d"
+}

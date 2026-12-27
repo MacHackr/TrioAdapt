@@ -5571,3 +5571,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-27 17:38 · 503 · Gegenseitige Kontrolle der beiden vollständigen Originalreihen
 
 - Je 32 unabhängig beobachtete Alternativen mit den Identifikationsgrenzen aus der jeweils anderen Tagesregel verglichen. Alle 64 tatsächlichen Anzahlen innerhalb der Grenzen. Zweimal 22 vollständig bekannte Rückkopplungen, mit der echten Summe 16 in 11–27 bzw. 4 in 1–19.
+
+## 2026-12-27 17:39 · 504 · TA‑10c · Alternative Tagesregeln mit beiden Wechselfiltern gegen Trio
+
+- Sechs Vergleichsausgaben und beide Eingangsbelege bestätigt. Bei strengerer Regel und Anstieg 8/7 Änderungen für beide Varianten. Beim Rückgang 6/9 bzw. 5/9 und bei großzügigerer Regel jeweils 1/4. Die niedrigen Zeiten sinken bei Rückgang zugleich mit der Zielzeit.

@@ -414,3 +414,25 @@ Punkten liegen bei diesen acht Profilen vollständig unter null.
 [Filter mit Gedächtnis](../Comparisons/validation-regimeMemory-vs-trio.csv) ·
 [Nachwirkungen der Referenz](../Comparisons/validation-trio-recovery.csv) ·
 [Bestandsnachweis](../Comparisons/validation-trio.json)
+
+## Zusätzliche Tagesregeln im Vergleich mit Trio
+
+Bei strengerer Regel und dauerhafter Zunahme benötigen beide
+Filtervarianten **acht statt sieben** Modelländerungen. Die
+Zielzeit steigt um 0,647 bzw. 0,622 Punkte und die Zeit unter
+70 bei beiden um 0,040 Punkte. Bei großzügigerer Regel bleibt
+es in allen drei Armen ohne Änderung. Die Zielzeit steigt
+jeweils um 1,241 Punkte, die Zeit unter 70 um 0,004 Punkte.
+
+Beim Rückgang mit strengerer Regel braucht der Filter sechs,
+mit Gedächtnis fünf und Trio neun Änderungen. Die Zielzeit fällt
+um 0,535 bzw. 0,492 Punkte. Die Zeit unter 70 fällt ebenfalls
+um 0,336 bzw. 0,376 Punkte. Bei großzügigerer Prüfung zählen
+beide Filter eine Änderung gegenüber vier bei Trio. Mit und ohne
+Gedächtnis sinkt die Zielzeit auch hier. Die Änderung der
+Prüfregel beseitigt das Spannungsverhältnis zwischen diesen
+beiden Zielen bei den 16 Paaren pro Zeile nicht.
+
+[Wechselfilter](../Comparisons/settings-regime-vs-trio.csv) ·
+[Mit Gedächtnis](../Comparisons/settings-regimeMemory-vs-trio.csv) ·
+[Rechenbelege](../Comparisons/settings-trio.json)
