@@ -4764,3 +4764,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Vorlaufregel mit Gedächtnis bietet bei Anstieg und Abfall 35 bzw. 33 von je 40 Prüfterminen an. Die hybride Vorprüfung benötigt 18 bzw. 23 mit denselben tatsächlichen Änderungen. Referenz hier jeweils 40 Termine.
 - Der Unterschied bei der Zeit unter 70 im Anstieg bleibt bestehen. Für die Zählung mit identischer Gelegenheit zur Absage auf beiden Seiten folgt TA‑18. 440 bzw. 600 vollständige Verläufe in den beiden Auswertungen.
+
+## 2026-12-27 11:26 · 347 · TA‑12 · Mindeständerungen des Mahlzeitengedächtnisses auf 301–308
+
+- Die eigenen Sechstagesziele könnten rückblickend mit je drei Änderungen statt sechs und acht erreicht werden. Unter den täglichen Anforderungen steigen die Minima auf sechs und sieben.
+- Bei gemeinsamen Sechstagesvorgaben gegenüber täglichem Trio drei sichere Vorteile beim Anstieg und fünf beim Abfall. Je drei Ziele sind mit keinem der 32 Pläne erreichbar. Unter der täglichen Forderung beim Abfall alle acht unerreichbar. Keine Vorabverfügbarkeit der günstigen Termine.
+- Falltabelle, Zusammenfassung und Eingangsbeleg unabhängig erneut erzeugt und geprüft.

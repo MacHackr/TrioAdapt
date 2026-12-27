@@ -122,3 +122,38 @@ Pläne lassen sich daraus nicht im Voraus wählen.
 
 [Ergebnisse je Fall](Comparisons/primary-cases.csv) ·
 [Nachweis der Eingaben](Comparisons/primary.json)
+
+## Mahlzeitengedächtnis auf den acht Profilen 301–308
+
+[Gruppen](Comparisons/coordination-groups.csv) ·
+[Fälle](Comparisons/coordination-cases.csv) ·
+[Nachweis](Comparisons/coordination.json)
+
+Die tägliche Prüfung des Reglers mit Gedächtnis führt beim
+Anstieg zu sechs, beim Abfall zu acht Profiländerungen. Die
+jeweils **eigenen** drei Sensorziele über sechs Tage wären
+mit rückblickend ausgewählten Terminen in beiden Richtungen
+schon mit je drei Änderungen erreichbar. Mit der Forderung
+für jeden einzelnen Tag werden daraus sechs bzw. sieben.
+Aus täglich tatsächlich beobachteten Änderungen allein lässt
+sich deshalb nicht auf die Mindestzahl schließen.
+
+Für die **gemeinsamen** sechs Tage mit den drei Sensoranteilen
+des täglich geprüften Trio als Ziel ergibt sich je Situation
+folgende Verteilung. Jedes Profil zählt je Zeile einmal.
+
+| Situation | Strikt weniger nötig | Gleich viele | Mehr nötig | Trotz 32 Plänen unerreichbar |
+|---|---:|---:|---:|---:|
+| Dauerhafter Anstieg | 3 | 2 | 0 | 3 |
+| Dauerhafter Abfall | 5 | 0 | 0 | 3 |
+| Eintägiger Anstieg | 2 | 3 | 0 | 3 |
+| Eintägiger Abfall | 2 | 2 | 0 | 4 |
+| Stabil | 3 | 2 | 0 | 3 |
+
+Beim dauerhaften Abfall sind fünf Erfolge ohne Änderung
+möglich. Die übrigen drei scheitern unter jedem geprüften
+Plan. Sollen die Sensorbedingungen **an jedem Tag** erfüllt
+sein, bleibt beim Abfall kein erreichbarer Fall. Beim Anstieg
+sind dann fünf unerreichbar, in zwei überschneiden sich die
+Grenzen und einer braucht gleich viele Änderungen. Kein
+hier rückblickend ermittelter Plan wird dem Regler mitgegeben.
