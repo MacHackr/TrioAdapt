@@ -124,3 +124,28 @@ Rettungen beträgt in beiden Fällen null.
 [Alle 80 Paare](coordination-trio-cases.csv) ·
 [Zehn Gruppen](coordination-trio-groups.csv) ·
 [Prüfsummen](coordination-trio.json)
+
+## Zeitgleiche Sensor- und Plasmakategorien der Referenz auf 201–208 und 301–308
+
+Der direkte Vergleich im selben Originalverlauf hält Zeit und
+Regler fest. Je acht Profile mit dauerhaft sinkendem Bedarf
+und täglicher Prüfung. Jede Zeile teilt 69.120 Minuten in
+vier Gruppen ohne Messlücken.
+
+| Profile | Schwelle | Beide darunter | Nur Sensor | Nur Modellplasma | Beide darüber oder gleich |
+|---|---:|---:|---:|---:|---:|
+| 201–208 | 70 | 1.200 | 630 | 550 | 66.740 |
+| 201–208 | 54 | 145 | 110 | 170 | 68.695 |
+| 301–308 | 70 | 1.805 | 595 | 605 | 66.115 |
+| 301–308 | 54 | 240 | 165 | 200 | 68.515 |
+
+Bei 301–308 unterscheiden sich die gesamten niedrigen Zeiten
+unter 70 nur um zehn Minuten. An 1.200 Minuten liegen
+Sensor und Modellplasma dennoch auf unterschiedlichen Seiten
+der Grenze. Die reine Zeitdifferenz verschleiert diese
+Verschiebung. Die Zuordnung gilt für den ungerundeten
+Modellwert zu Beginn des Fünf-Minuten-Takts.
+
+[Alle Werte 201–208](validation-plasma.csv) ·
+[Alle Werte 301–308](coordination-plasma.csv) ·
+[Herleitung und Format](../../Study/EXPOSURE.md#wenn-sensor-und-modell-voneinander-abweichen)

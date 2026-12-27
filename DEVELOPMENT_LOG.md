@@ -5103,3 +5103,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - `app_plasma.py` erzeugt zu einem vollständig geprüften Sensorpaket nach dem Lauf eine getrennte Liste der Bereichswechsel des Modellplasmas. Jede Projektion verlangt die Identität des vollständigen Rohverlaufs und aller 1.728 Sensorwerte. Keine Abgaben oder Modellparameter in der Ergänzung.
 - Eigene Zählung für zeitgleiche Unterschreitung, einseitige Unterschreitung, beidseitige Nichtunterschreitung und zwei Fälle mit Sensorlücke. Die ungerundeten Punktwerte werden getrennt vom späteren Tiefstwert behandelt. Die sechs Kategorien müssen je Schwelle exakt 8.640 Minuten ergeben.
 - Fünf Tests bestanden, darunter 5.460 mögliche kurze Bereichsfolgen, exakte Grenzen, Lücken, eine verwechselt zugeordnete Quelle und unzulässige Übergänge. Archivierung der bereits geprüften Gruppen läuft.
+
+## 2026-12-27 13:42 · 411 · Zeitgleiche Sensor- und Plasmakategorien der Referenz auf 201–208 und 301–308
+
+- Die Modellbereiche von 160 vollständigen Trio-Verläufen direkt aus den archivalisch gebundenen Rohdaten bestimmt. 16 separate Projektdateien und 320 Zeilen mit sechs Kategorien. Abgleich ohne Rohdaten erfolgreich.
+- Bei 301–308 und täglicher Kontrolle im Rückgang unterscheiden sich die beiden Summen unter 70 um lediglich zehn Minuten, die Seite der Grenze aber in insgesamt 1.200 Minuten. Die spätere Darstellung wird nie als Eingang des Reglers verwendet.
