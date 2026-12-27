@@ -6006,3 +6006,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Für 80 Verläufe und 400 mögliche Termine 115.600 Zwischenstände der Referenz geprüft. Die 67 tatsächlich geänderten Profileinstellungen bleiben bei allen Fristen enthalten.
 - Bei 15 Minuten ergeben sich vier Meldungen weniger mit dem ersten Entwurf. Kein Einzelfall spart sowohl Meldungen als auch Änderungen. Bei zehn Minuten Vorlauf überwiegen mit dem ersten Entwurf sechs zusätzliche Meldungen.
+
+## 2026-12-27 22:21 · 585 · Zweites Modell · Einfluss von Profil 107
+
+- Fünf Verfahren, je acht Auslassungen und vollständige Auszählung der geordneten Profilziehungen. Alle 70 Intervallentscheidungen bestätigt.
+- Einzig das Entfernen von Profil 107 beim Wechselfilter mit Gedächtnis führt für eine Auslassung zu 14/14. Die vollständige Gruppe mit 107 bleibt maßgeblich. Für drei Verfahren erreicht keine erneute Gewichtung durch die betrachteten Ziehungen alle 14 Bedingungen.

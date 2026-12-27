@@ -1,0 +1,38 @@
+{
+  "comparisons": 5,
+  "conditions": 70,
+  "inputs": {
+    "Analysis/transfer-combined-vs-trio.csv": "fbb035a74f30fe08c45326e6dfcc5476b2c95a52cbb5d896de656ced6e46cd0e",
+    "Analysis/transfer-combined-vs-trio.json": "da7ad16634d07f917d686d802173875c2e104eced24c59d4ed1cbc814ff09959",
+    "Analysis/transfer-memory-vs-trio.csv": "4c6a0eaaeefd6fb6a8cbb5de02844200e748374362fe2222d8c2994d859e03c6",
+    "Analysis/transfer-memory-vs-trio.json": "142b24e6791245d6361ad274e84e6305a0ba1f2bf61e96d657271c98d141a969",
+    "Analysis/transfer-vs-trio.csv": "255f790182844b3782f0240bee7d3b54d3112c07b374ae418c0e44e73104e6b8",
+    "Analysis/transfer-vs-trio.json": "71dafac07f7daf54ff4bc08b94a0c7a4f6e7abc7e8edd77fe99b69e0acc2d63f",
+    "TA03/transfer-adapt-ablation.csv": "16eeed42aa20305f391479b6e7a44b7ae7af356f36cc8483385b295d25da92ca",
+    "TA03/transfer-trio.csv": "837ab2740fe11efd5de4982e0ea3bb1fcb9a9133a8b5f60076a0c6b6d4ecd66f",
+    "TA04/transfer-reversible-calibrated-combined.csv": "8e3e372498e666db67ada77a174e5c31ce11d762aa7945b763ed265b08ea0507",
+    "TA07/transfer-combined-constant-current-memory.csv": "2dd5e3538cd352a7af6efdd9851e8d546aa7616443bf19c4b85197b618502825",
+    "TA10/Comparisons/transfer-regime-vs-trio.csv": "8ab07dea9fb43f50b7062259a627dc69175909a1d20057e371e7da778bb211c3",
+    "TA10/Comparisons/transfer-regime-vs-trio.json": "5ba55c56c70410e78a56021c7be97dd83eef01e68f342c7727e60b08d9ca2a05",
+    "TA10/Comparisons/transfer-regimeMemory-vs-trio.csv": "ea57b88d11dd754a23c8a154a132f527f9ef865eff8e622685f245d4920d6f41",
+    "TA10/Comparisons/transfer-regimeMemory-vs-trio.json": "6b581ee7fc89d43de850d8d2c0cfe4b62ee249e3a0f0d4f2778c9071db0531d1",
+    "TA10/Reference/transfer.csv": "965cf6592e001ec285af4e33fdf0f663e1deb5e29ed88f4aa8d94d34c9ca7e20"
+  },
+  "ordered": 16777216,
+  "outputs": {
+    "transfer-trio-conditions.csv": "32b05964826581a3217bfa80b30afa318ccf6a66da0167724cfab2133ecf4dbf",
+    "transfer-trio-distributions.csv": "0bf3a5ff0833ea1252fe2b2942738471f5b425de7b2cb1e62f2c2dac060cd687",
+    "transfer-trio-profiles.csv": "046d66cddb516c8fc1805822133651fa75a202aacca1f623fd95f997ed4e2f39",
+    "transfer-trio-summary.csv": "0dac10328731b3b9b1bf2f6ebc40a59e511cb3c28ff24e108a5cce29779b0c00"
+  },
+  "plan": "transfer",
+  "programs": {
+    "PROFILE_WEIGHTS.md": "340143484cddec4ef2e82fe57e456ef9c992eaebd4f09c878ec698b3b7a76f2e",
+    "profile_audit.py": "fb7d1028d55325fd0719f69ada42c992ceedf8003b9a632a6027036febb5cef4",
+    "profile_records.py": "bee477b6a2c32f9c867eda8be90914ff0ec593897218f9a49d6bcb0598330004",
+    "profile_sensitivity.py": "8a4b8c1d36fc93fb77d046b757c8d5a0c50662f5825352a08cb8d0b5a3a5b93d",
+    "profile_space.py": "c7ef7d60a103b3dba1bf5a3a0088dbfa84d85332b1a98a02d9c5e5ab50a2add7"
+  },
+  "stage": "trio",
+  "unique": 6435
+}

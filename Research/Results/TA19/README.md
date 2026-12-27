@@ -173,3 +173,28 @@ acht Profile und keine Ausschlussaussage über neue Profile.
 [Einzelprofile](validation-trio-profiles.csv) ·
 [Kriterien](validation-trio-conditions.csv) ·
 [Verteilung](validation-trio-distributions.csv)
+
+## Zweites Modell · Einfluss von Profil 107
+
+Der Wechselfilter mit Gedächtnis erfüllt elf von 14 Bedingungen.
+Wird nur Profil 107 mit beiden Startwerten entfernt, sind es
+14 von 14. Es bleibt im Vergleich enthalten. Beim ersten Entwurf
+liegt die Zahl selbst nach Weglassen eines einzelnen Profils
+zwischen vier und acht.
+
+| Verfahren | Alle Profile | Beim Weglassen eines Profils | Geordnete Ziehungen mit 14 / 14 |
+|---|---:|---:|---:|
+| Erster Entwurf | 4 | 4–8 | 0 |
+| Kombination | 10 | 8–12 | 0 |
+| Gedächtnis | 11 | 11–13 | 0 |
+| Wechselfilter | 7 | 7–13 | 127.456 |
+| Wechselfilter mit Gedächtnis | 11 | 10–14 | 1.023.484 |
+
+Pro Verfahren sind es 16.777.216 mögliche Ziehungen mit Zurücklegen.
+Bei allen 70 Kriterien ergibt die vollständige Rechnung die gleiche
+Intervallentscheidung wie die Stichprobe von 10.000 Ziehungen.
+Die Verteilung hängt von diesen acht künstlichen Profilen ab.
+[Zusammenfassung](transfer-trio-summary.csv) ·
+[Einzelprofile](transfer-trio-profiles.csv) ·
+[Kriterien](transfer-trio-conditions.csv) ·
+[Verteilung](transfer-trio-distributions.csv)
