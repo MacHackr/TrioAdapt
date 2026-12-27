@@ -126,3 +126,32 @@ die geplante Regel nachträglich zu ersetzen.
 [Szenarien](validation-trio-groups.csv) ·
 [Beide Richtungen](validation-trio-joint.csv) ·
 [Nachweis](validation-trio.json)
+
+## Mahlzeitengedächtnis gegen Trio bei 301 bis 308
+
+**72 der 81 Regeln sichern eine Einsparung in beiden Richtungen.**
+Darunter sind alle acht einzeln veränderten Grenzen. Beim Anstieg
+bleibt es bei 6 zu 7 Änderungen unter der Ausgangsregel und genau
+einer Änderung weniger unter jeder anderen Regel. Beim Rückgang
+steht es ursprünglich 8 zu 12. Hier bleiben neun Varianten offen.
+In diesen neun werden die Grenzen für niedrige Werte auf 11 und
+für hohe Werte auf 72 gesenkt. Die beiden übrigen Grenzen ändern
+dieses Ergebnis nicht.
+
+Die offenen Bereiche entstehen aus tatsächlicher Unsicherheit über
+den weiteren Verlauf. Beispielsweise weicht das Mahlzeitengedächtnis
+bei 304 und 306 für die Regel `11_3_72_2` nach dem dritten bzw.
+ersten Tag vom bisherigen Ablauf ab. Die Summe der oberen Grenzen
+erlaubt dann auch einen Gleichstand. Ein tatsächlicher Gleichstand
+ist dadurch nicht nachgewiesen.
+
+Beim eintägigen Anstieg sind es durchgehend eine bis drei
+Änderungen weniger. Beim eintägigen Rückgang reicht die Spanne
+von einer weniger bis vier mehr und nur 18 Regeln sichern eine
+Einsparung. Bei konstantem Bedarf ergibt sich ein Vorteil von
+zwei bis vier Änderungen in der Gruppe.
+
+[Einzelfälle](coordination-trio-cases.csv) ·
+[Szenarien](coordination-trio-groups.csv) ·
+[Beide Richtungen](coordination-trio-joint.csv) ·
+[Nachweis](coordination-trio.json)

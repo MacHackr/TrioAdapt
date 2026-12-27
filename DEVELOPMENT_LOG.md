@@ -5206,3 +5206,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 3.240 Varianten der Kombination im Vergleich zur festen Trio-Referenz. Gemeinsame Einsparung bei 27 von 81 Tagesregeln und bei einer der acht Einzelverschiebungen. Bei der Ausgangsregel unverändert 2/2 im Anstieg und 7/9 im Rückgang.
 - Der Wechsel von 73 auf 72 hohe Fünf-Minuten-Werte betrifft beim Anstieg die Trio-Verläufe 206 und 208. Über ihre weitere Glukose wird keine Annahme getroffen. Zweiter Durchlauf exakt bestätigt.
+
+## 2026-12-27 14:45 · 430 · TA‑23 · Mahlzeitengedächtnis gegen Trio bei 301 bis 308
+
+- 3.240 Varianten geprüft und im Folgelauf bestätigt. Weniger Änderungen in beiden Richtungen bei 72/81 Regeln, darunter alle acht Einzelverschiebungen. Bei neun Kombinationen erlaubt die obere Grenze einen Gleichstand im Rückgang.
+- Bei eintägigem Rückgang nur 18/81 garantierte Einsparungen. Unbekannte Glukose nach einer anderen Handlung bleibt von den bekannten Einsparungen getrennt.
