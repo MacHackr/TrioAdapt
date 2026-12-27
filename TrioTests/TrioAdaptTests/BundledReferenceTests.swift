@@ -30,11 +30,13 @@ import Testing
             try #require(parts.count == 3)
             let subject = try #require(Int(parts[1]))
             let seed = try #require(UInt64(parts[2]))
-            let policy: TA.ReviewPolicy = parts[0] == "TA05" ? .spaced : .standard
-            let replay = TA.Replay(subject: subject, seed: seed, policy: policy)
+            let stress = (5101 ... 5102).contains(seed)
+            let policy: TA.ReviewPolicy = stress ? .fixed : (parts[0] == "TA05" ? .spaced : .standard)
+            let replay = TA.Replay(subject: subject, seed: seed, scenario: stress ? .gap : .up, policy: policy)
             #expect(replay.resourceName == name)
             let trace = try replay.readPack(Data(contentsOf: file))
             #expect(trace != nil)
+            if stress { #expect(trace?.summary.measured == 1440) }
         }
     }
 

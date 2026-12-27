@@ -38,10 +38,12 @@ Rettung. Die ergänzenden Pläne verwenden eigene Startwerte.
 
 ## Anzeige im iPhone-Target
 
-`app_data.py` reduziert vollständige Referenzfälle aus TA‑01 und TA‑03 auf Messungen,
-internen Faktoren, Eingriffszeitpunkte und Rettungsanzahl. Kein Profil, keine
-Pumpenrate, keine Abgabe. Jeder Block enthält alle zehn Kombinationen eines
-Profils und Startwerts. Er wird anhand des Reiz-Hashes gegen die anderen Arme
+`app_data.py` reduziert vollständige Referenzfälle auf Messungen,
+interne Faktoren, Eingriffszeitpunkte und Rettungsanzahl. Kein Profil, keine
+Pumpenrate, keine Abgabe. Jeder Block enthält alle Kombinationen eines
+Profils und Startwerts. In der Hauptreihe sind es zehn, in der
+Belastungsprüfung 16 und bei den zwei Terminen von TA‑05 fünf.
+Er wird anhand des Reiz-Hashes gegen die anderen Arme
 geprüft. Auch für Teilsicherungen ist der vollständige Einzelhash
 verbindlich. Die Projektion wird mit den gespeicherten Ergebniszeilen
 abgeglichen. Ohne eine vorhandene Referenzkopie kann der Nutzer den
@@ -55,11 +57,13 @@ python3 Research/Study/app_data.py --subject 3 --seed 4101
 # Alle Blöcke nach Vorliegen der kompletten Referenzserie
 python3 Research/Study/app_data.py --write
 python3 Research/Study/app_data.py
+python3 Research/Study/app_data.py --plan stress --write
+python3 Research/Study/app_data.py --plan stress
 python3 Research/Study/app_data.py --plan transfer --write
 python3 Research/Study/app_data.py --plan transfer
 ```
 
-Die Swift-Ereignisfolge erzeugt die beiden prädiktiven Arme frisch am
+Die Swift-Ereignisfolge erzeugt die prädiktiven Arme frisch am
 Gerät. Ein lokaler Neulauf der Referenz kann von der archivierten
 Linux-Berechnung abweichen. Die App vergleicht dann die tatsächlich
 angezeigten Daten und kennzeichnet das Ergebnis.

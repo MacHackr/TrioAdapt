@@ -197,6 +197,16 @@ am ersten Tag. Die neuen Fälle starten zu Minutenzeiten, etwa 22:40 Uhr
 bei Profil 208. Die letzte Achsenbeschriftung bezeichnet den Beginn des
 nächsten Tages. Der letzte wählbare Messwert liegt fünf Minuten davor.
 
+Ein Archiv für **5101** oder **5102** muss alle 16 Belastungsfälle
+des Profils mit fester Einstellung enthalten. Beim Fall
+„4 Stunden Messlücke pro Tag“ fehlen täglich genau die Beobachtungen
+von 05:00 Uhr bis einschließlich 08:55 Uhr. Zwischen diesen Zeitpunkten
+keine Linie ziehen. Über die sechs Tage gehen nur 1.440 von 1.728
+Beobachtungen in den Nenner der CGM-Anteile ein. Die App prüft beim
+Laden jeden fehlenden Zeitpunkt. Diese Referenz ist unzulässig für die
+anderen Lückenmuster aus TA‑08. Deren Vergleich erfordert weiterhin
+die Berechnung mit genau dem gewählten Ausfallmuster.
+
 ### Erster Entwurf und Prognosekorrektur
 
 Der **erste Entwurf** ist der vorab festgelegte Regler von TA‑01. Die

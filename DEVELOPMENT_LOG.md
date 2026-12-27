@@ -2482,3 +2482,20 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Das ist ein Funktionstest ohne TA‑11-Ergebnisse. Er wurde
   weder für die Reglerwahl noch für die Messung verwendet.
   Als Nächstes Rückprüfung der laufenden Entwicklungsserie.
+
+## 2026-12-27 04:17 · 181 · TA‑01 · Fehlende Zeitpunkte in den mobilen Belastungsfällen
+
+- Für die Belastungsreihe separate Projektionen mit exakt
+  16 festen Szenarien je Profil und Startwert zulassen. Fehlende
+  Werte sind nur an den vorgegebenen Zeitpunkten des vierstündigen
+  Ausfalls zulässig. Keine Wiederverwendung dieser Referenz bei
+  den anderen Ausfallmustern von TA‑08.
+- 224 Studientests und fünf fokussierte Swift-Tests bestanden.
+  Auf allen 768 früheren Belastungsläufen von drei prädiktiven
+  Armen 1.327.104 Zeitpunkte bestätigt. Ein bei gleichem Umfang
+  um fünf Minuten verschobener Ausfall wird abgewiesen.
+  Die Originaldateien folgen erst aus der vollständigen
+  Neuberechnung der jeweiligen Profile.
+- Die dritte Vorkontrolle für TA‑03 stimmt mit allen zehn
+  sigmoidalen Einzelverläufen überein. 8.625 Originalaufrufe und
+  14.415 identische weitere Anfragen. Die vierte Kontrolle läuft.

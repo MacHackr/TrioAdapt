@@ -1,7 +1,7 @@
 import json
 from unittest import TestCase
 
-from app_data import DESTINATION, audit, block, indexes
+from app_data import DESTINATION, audit, block, check_clock, indexes
 
 
 class ProjectionTests(TestCase):
@@ -32,3 +32,16 @@ class ProjectionTests(TestCase):
                 group = json.loads(self.data)
                 group["cases"]["down-standard"][field] = altered
                 self.assertRaises(ValueError, audit, json.dumps(group), "primary", 3, 4101, self.results)
+
+    def test_exact_missing_period_and_stress_pack(self):
+        tasks = block("stress", 3, 5101)
+        self.assertEqual(len(tasks), 16)
+        self.assertTrue(all(c.policy == "fixed" for c in tasks.values()))
+        self.assertRaises(ValueError, block, "stress", 3, 4101)
+        self.assertRaises(ValueError, block, "primary", 3, 5101)
+        values = ([140]*60 + [None]*48 + [140]*180)*6
+        check_clock(values, tasks["gap-fixed"])
+        self.assertRaises(ValueError, check_clock, values, tasks["compression-fixed"])
+        self.assertRaises(ValueError, check_clock, values[1:] + values[:1], tasks["gap-fixed"])
+        self.assertRaises(ValueError, check_clock, [140]*1728, tasks["gap-fixed"])
+        self.assertRaises(ValueError, check_clock, [False]*1728, tasks["bias-fixed"])

@@ -9,7 +9,10 @@ extension TrioAdapt.Replay {
         let cases: [String: TrioAdapt.Readout]
     }
 
-    var archiveCode: String { policy == .spaced ? "TA‑05" : family.code }
+    var archiveCode: String {
+        if isStress { return "TA‑01 · Belastung" }
+        return policy == .spaced ? "TA‑05" : family.code
+    }
 
     var resourceName: String {
         let series = policy == .spaced ? "TA05" : family.rawValue
@@ -17,29 +20,45 @@ extension TrioAdapt.Replay {
     }
 
     private func reference() throws -> TrioAdapt.Readout? {
-        guard procedure != .gaps, !isStress, policy != .spaced || family == .validation else { return nil }
+        guard procedure != .gaps, policy != .spaced || family == .validation else { return nil }
         guard let url = Bundle.main.url(forResource: resourceName, withExtension: "json") else { return nil }
         return try readPack(Data(contentsOf: url))
+    }
+
+    var archivedKeys: Set<String> {
+        if isStress {
+            let core = TrioAdapt.TransferTrial.scenarios
+            let tasks = TrioAdapt.Scenario.phoneChoices.filter { !core.contains($0) }
+            return Set(tasks.map { $0.rawValue + "-fixed" })
+        }
+        return Set(TrioAdapt.TransferTrial.scenarios.flatMap { item in
+            let key = item.rawValue
+            return policy == .spaced ? [key + "-spaced"] : [key + "-fixed", key + "-standard"]
+        })
     }
 
     func readPack(_ data: Data) throws -> TrioAdapt.Readout? {
         guard procedure != .gaps else { throw Failure.invalidSample }
         let group = try JSONDecoder().decode(Pack.self, from: data)
-        let expected = TrioAdapt.TransferTrial.scenarios.flatMap { item in
-            let key = item.rawValue
-            return policy == .spaced ? [key + "-spaced"] : [key + "-fixed", key + "-standard"]
-        }
-        guard policy != .spaced || family == .validation else { throw Failure.incomplete }
-        guard group.revision == family.revision, family.subjects.contains(subject), family.seeds.contains(seed),
+        guard policy != .spaced || family == .validation, !isStress || policy == .fixed else { throw Failure.incomplete }
+        guard group.revision == family.revision, family.subjects.contains(subject), availableSeeds.contains(seed),
               group.subject == subject, group.seed == seed,
-              Set(group.cases.keys) == Set(expected)
+              Set(group.cases.keys) == archivedKeys
         else { throw Failure.incomplete }
         let result = group.cases["\(scenario.rawValue)-\(policy.rawValue)"]
         for (name, readout) in group.cases {
             try readout.validate()
-            guard !readout.cgm.contains(nil), let suffix = name.split(separator: "-").last,
+            guard let suffix = name.split(separator: "-").last,
                   let schedule = TrioAdapt.ReviewPolicy(rawValue: String(suffix))
             else { throw Failure.invalidSample }
+            if name == "gap-fixed" {
+                let expected = TrioAdapt.stimuli(subject: subject, seed: seed, scenario: .gap).dropFirst(TrioAdapt.warmup)
+                guard zip(readout.cgm, expected).allSatisfy({ ($0 == nil) == $1.missing }) else {
+                    throw Failure.invalidSample
+                }
+            } else if readout.cgm.contains(nil) {
+                throw Failure.invalidSample
+            }
             _ = try readout.inspections(schedule)
         }
         return result

@@ -11,7 +11,7 @@ from analyze import MEAL_ARMS
 from campaign import ROOT, BUILD, cases, write_atomic
 from checkpoint import FORECAST_RELEASE
 from inference import load
-from metrics import DAY, START, LENGTH, exposure, parse, score, timing
+from metrics import DAY, HOUR, START, LENGTH, exposure, parse, score, timing
 
 DESTINATION = ROOT / "Trio/Resources/TrioAdapt"
 STUDY = ROOT / "Research/Results"
@@ -20,6 +20,7 @@ FAMILIES = {
     "cadence": ("TA05", FORECAST_RELEASE, BUILD / "cadence"),
     "coordination": ("TA07", "8042d9fb17a4b80fc10c981b3ceecfb6018e652d", BUILD / "coordination-reference"),
     "primary": ("TA01", "40664087d1d816cb9a429cbafd20d9551df3af57", BUILD / "confirm"),
+    "stress": ("TA01", "40664087d1d816cb9a429cbafd20d9551df3af57", BUILD / "confirm"),
     "transfer": ("TA03", "d83535dabcc7ca1ba9946d0220156a3fa3bdbb06", BUILD / "transfer"),
 }
 
@@ -63,14 +64,20 @@ def project(data, case, expected):
     }
 
 
+def check_clock(cgm, case):
+    for i, reading in enumerate(cgm):
+        gap = case.scenario == "gap" and 5*HOUR <= i % DAY < 9*HOUR
+        if (reading is None) != gap or (not gap and (type(reading) is not int or not 39 <= reading <= 400)):
+            raise ValueError(f"{case.key}/{i}: invalid sensor value or gap timing")
+
+
 def audit_record(item, case, expected):
     keys = {"sha256", "cgm", "factors", "preFactor", "edits", "rescueCount"}
     if set(item) != keys or item["sha256"] != expected["sha256"]:
         raise ValueError("Wrong keys or hash for the display pack")
     if len(item["cgm"]) != LENGTH - START or len(item["factors"]) != LENGTH - START:
         raise ValueError("Incomplete trace")
-    if any(type(x) is not int or not 39 <= x <= 400 for x in item["cgm"]):
-        raise ValueError("Invalid sensor value in a complete case")
+    check_clock(item["cgm"], case)
     if not all(math.isfinite(x) and x > 0 for x in [*item["factors"], item["preFactor"]]):
         raise ValueError("Invalid factor")
     edits = item["edits"]
@@ -90,7 +97,7 @@ def audit_record(item, case, expected):
 
 def block(plan, subject, seed):
     selected = [c for c in cases(plan, ["trio"]) if (c.subject, c.seed) == (subject, seed)]
-    if len(selected) != (5 if plan == "cadence" else 10):
+    if len(selected) != {"cadence": 5, "stress": 16}.get(plan, 10):
         raise ValueError("Invalid virtual profile or seed for this plan")
     return {f"{c.scenario}-{c.policy}": c for c in selected}
 
