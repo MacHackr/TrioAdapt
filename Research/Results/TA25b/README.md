@@ -70,3 +70,37 @@ ausdrücklich zulässig.
 - Die JSON-Datei dokumentiert Zuordnung, Umfang und Prüfsummen.
   Alle Zählungen der Regelvarianten betreffen dieselben
   ursprünglichen Modellversuche.
+
+## Erster Entwurf und Trio in der Hauptgruppe
+
+[Übersicht](primary-trio-summary.csv) · [Regeln](primary-trio-groups.csv) ·
+[Profile](primary-trio-profiles.csv) · [Prüfsummen](primary-trio.json)
+
+**Für jede der 81 Regeln ist der direkte Vorteil in beiden
+dauerhaften Richtungen gesichert. Für keine der 81 Regeln ist
+zugleich ein größerer Vorteil als bei konstantem Bedarf in
+beiden Richtungen gesichert.** Bei 63 ist das ausgeschlossen.
+Für 18 lässt es sich aus den ursprünglichen Verläufen nicht
+entscheiden. Diese Grenze betrifft die ausgewerteten
+Ausgangskurven. Eine zusätzliche Simulation könnte die offenen
+Fälle klären.
+
+| Dauerhafte Wechsel | Gesichert | Offen | Ausgeschlossen |
+|---|---:|---:|---:|
+| Direkt | 81 | 0 | 0 |
+| Zusätzlich | 0 | 18 | 63 |
+| Gemeinsam | 0 | 18 | 63 |
+
+Für die acht Regeln mit nur einer verschobenen Grenze ist
+der zusätzliche Vorteil in beiden Richtungen jeweils
+ausgeschlossen. Bei fünf steht der ungünstigere Zusatzabstand
+exakt bei null. Die ursprüngliche Regel ergibt beim direkten
+Vergleich −3 und zusätzlich null. Der gemeinsame Abstand ist
+daher null.
+
+Bei den beiden 24-Stunden-Wechseln ist bereits der direkte
+Vorteil in beiden Richtungen für alle 81 Regeln ausgeschlossen.
+Die ungünstigere Richtung liegt je nach Regel und Fortsetzung
+um eine bis drei Änderungen über Trio, um vier bis sechs
+über dem jeweiligen konstanten Abstand. Pro Richtung gibt es
+32 Paare.

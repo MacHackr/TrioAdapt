@@ -1,0 +1,22 @@
+{
+  "arm": "adapt",
+  "groups": [
+    "primary"
+  ],
+  "inputs": {
+    "TA01/primary-adapt-ablation.csv": "34beaa3096ebc0a64385e71ed0dd8cf9033c7ff9ade996d2c9f0a81e5cb1f4b1",
+    "TA01/primary-trio.csv": "eb6b46c9f21d0f102c2d5b676ca045a1b35ab09f5e618e35b89f17f2269ae8ee",
+    "TA13/Measurements/primary-controllers.json": "2478140c4532e035e9d46641bff148fbb338283c73b48ec41573a52e53770250",
+    "TA13/Measurements/primary-trio.json": "7ef174a05b8935cc8084f3be0209ceb0ff5a3af5d412e16fe929d67d2d63e3b9",
+    "TA23/primary-trio.json": "91d586aee8854048bcbbc764763b86372653c08849fd5ab3e0f9499dd3477bd3"
+  },
+  "members": 32,
+  "outputs": {
+    "primary-trio-groups.csv": "e1e5c6499357f5fae8d4e19e604b3e36e46be3863be007624b25430bfadc6730",
+    "primary-trio-profiles.csv": "c5668f39b2e065bfd5f5183558875ee64b0f720f712c342861928e07585792d1",
+    "primary-trio-summary.csv": "3e12adb2e157957861513faed7a859a777c785013c4c0a874f0cf135463c34b8"
+  },
+  "plan": "primary",
+  "reference": "trio",
+  "rules": 81
+}

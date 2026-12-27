@@ -5378,3 +5378,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Rechnung wiederholt die Fall- und Gruppentabellen aus TA‑23 und prüft je Profil und Startwert die zehn Ursprungsverläufe je Regler anhand der TA‑13-Nachweise. Gemeinsame äußere Eingaben und innerhalb jedes Arms die Einlaufgeschichte müssen stimmen. Automatische Schlussprüfung und Atlas ergänzt.
 - 17 Tests aus TA‑25b und Schlussprüfung bestanden, darunter vertauschte Reizfolgen und fehlende Messreihen. Hauptgruppe zweimal mit vollständigem Quellabgleich ausgeführt. Die Ergebnisse folgen separat. Die beiden Startlagen und die dynamischen Referenzen bleiben eigene Gruppen.
+
+## 2026-12-27 16:26 · 463 · TA‑25b · Erster Entwurf und Trio in der Hauptgruppe
+
+- 32 Startwertpaare, 162 Gegenüberstellungen für beide Dauern und 1.296 je Profil, mit zweiter Ausführung verifiziert. Bei dauerhaftem Wechsel direkt 81 von 81 Regeln gesichert. Zusätzlich bei keiner gesichert, bei 63 ausgeschlossen und bei 18 offen. Bei vorübergehenden Wechseln sind alle drei Bedingungen für jede Regel ausgeschlossen.
+- Die nicht entschiedenen Zählungen stammen aus wenigen verschiedenen abweichenden Entscheidungen. Eine erneute Simulation dieser Alternativen ist daher technisch aussichtsreich und muss als eigene Zusatzrechnung von diesen Grenzen getrennt werden.
