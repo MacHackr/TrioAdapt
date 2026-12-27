@@ -5828,3 +5828,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Zweiter Ausfall des Rechenrechners. Die Einzeldatei wurde aus dem zuletzt gesicherten Quellstand über die GitHub-Verbindung zusammengesetzt. Die Einbettung folgt `Website/tools/standalone.py`. Der Kontrollaufbau von Stand 546 ergibt dieselbe Länge von 5.141.310 Bytes wie die vorausgegangene Offline-Prüfung.
 - Die neue Ausgabe umfasst 5.155.709 Bytes einschließlich aller 16 lokalen Skripte und der beiden lizenzierten Schriften. Skripte syntaktisch und Git-Objekt nach dem Hochladen vollständig gegen den erzeugten Text geprüft. Die neue Profilwahl wurde in Chromium bereits in der regulären Website geprüft. Nach Wiederverbindung folgt der zusätzliche Bytevergleich per Python.
 - Das ist die Ausgabe mit vier vollständigen Versuchsgruppen. Keine Teildaten aus unterbrochenen Versuchen. Ausgabe bei späteren Änderungen der Website samt Daten erneut erzeugen und prüfen.
+
+## 2026-12-27 20:11 · 553b · TA‑25c · Unabhängige Klärung der 18 offenen Dauervergleiche
+
+- Ein gesonderter JavaScript-Abgleich liest TA‑23, TA‑25b und die fünf für den Dauervergleich benötigten ergänzenden Rohverläufe aus dem zuletzt gesicherten Stand. Alle 135 zuvor unbestimmten Einzelzählungen lassen sich über die vollständigen Entscheidungsfolgen klären.
+- Bei 81/81 Regeln weniger Änderungen in beiden Richtungen. Bei 0/81 reicht diese Differenz in beiden Richtungen über den Vorteil bei konstantem Bedarf hinaus. Dreimal 27 Regeln mit den Gesamtunterschieden (konstant, Anstieg, Rückgang) von (−3, −3, −4), (−3, −3, −3) und (−3, −2, −5).
+- Wegen der zweiten Unterbrechung zuerst in V8 mit den über GitHub gelesenen Originaldateien geprüft. Gzip-Inhalte mit CRC und Länge geprüft. Eine absichtlich verfälschte Änderung wurde erkannt. Nativen Node-Aufruf und vollständigen Python-Bericht einschließlich der kurzen Wechsel nach Wiederverbindung nachholen.

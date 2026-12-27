@@ -40,3 +40,44 @@ anhaltenden Anstieg. Der [Nachweis](controls.json) enthält die
 Prüfsummen des Aufbaus und der vollständigen unkomprimierten
 Kurven. Diese Kontrolle betrifft die Reproduktion der Software,
 nicht die physiologischen Modellannahmen.
+
+## Unabhängige Kontrolle der dauerhaften Änderungen
+
+**Die 18 bisher offenen Regeln sind geklärt.** Über alle 81
+Tagesregeln gibt es in der Hauptgruppe weniger simulierte Änderungen
+bei dauerhaft höherem und dauerhaft niedrigerem Bedarf als mit
+Trio 1.1.0. In **keinem** Fall ist diese Einsparung in beiden
+Richtungen größer als bei unverändertem Bedarf.
+
+Die Tabelle zeigt die Differenz der Anzahl ausgeführter Änderungen
+je 32 Verläufe, also erster Entwurf minus Trio. Ein negatives
+Vorzeichen steht für weniger Änderungen.
+
+| Regeln | Konstanter Bedarf | Anstieg | Rückgang |
+|---:|---:|---:|---:|
+| 27 | −3 | −3 | −4 |
+| 27 | −3 | −3 | −3 |
+| 27 | −3 | −2 | −5 |
+
+Bei neun der zuvor offenen Regeln beträgt der Vorteil beim Anstieg
+drei Änderungen, bei den anderen neun zwei. Der Unterschied bei
+konstantem Bedarf beträgt durchgängig drei. Die zuvor mit Schranken
+ausgeschlossenen 63 Regeln bleiben ausgeschlossen.
+
+Die [kleine unabhängige Prüfung](../../Study/sustained_audit.cjs)
+liest die sicheren Zählungen aus TA‑23. Für die 135 in diesen drei
+Szenarien noch unbestimmten Zählungen liest sie fünf ergänzende
+Simulationskurven. Jedes Mal werden alle fünf Tagesentscheidungen aus
+je 288 Messungen neu bestimmt. Die gesamte Folge muss zum simulierten
+Profilstand und zum bekannten Anfang passen. Damit lassen sich auch
+die früheren Grenzen von TA‑25b erneut kontrollieren.
+
+Aus dem Repository-Stamm mit Node.js ausführen.
+
+```bash
+node Research/Study/sustained_audit.cjs
+```
+
+Dieser gesonderte Vergleich beantwortet nur die Zählfrage bei
+konstantem und dauerhaft geändertem Bedarf. Er enthält keine
+Bewertung der Sensorzeiten und keine Messung menschlicher Arbeit.
