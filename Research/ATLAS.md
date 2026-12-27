@@ -83,6 +83,7 @@ wiederverwendete Verläufe werden nicht zusammengezählt.
 | TA‑24 | [Dieselbe Modellminute in beiden Läufen](Study/CLOCK_OVERLAP.md) | [Was eine kleine Zeitdifferenz verdeckt](Results/TA24/README.md) |
 | TA‑25 | [Lernen bei konstantem und verändertem Bedarf](Study/LEARNING_CONTRAST.md) | [Was der Wechsel zusätzlich verändert](Results/TA25/README.md) |
 | TA‑25b | [Derselbe konstante Vergleich bei allen Tagesregeln](Study/STABLE_BOUNDS.md) | [Grenzen des zusätzlichen Abstands](Results/TA25b/README.md) |
+| TA‑25c | [Abweichende Rückkopplung neu simulieren](Study/RULE_COMPLETION.md) | [Vollständige Tagesregeln in der Hauptgruppe](Results/TA25c/README.md) |
 
 ## Wie schnell ist die Anpassung?
 

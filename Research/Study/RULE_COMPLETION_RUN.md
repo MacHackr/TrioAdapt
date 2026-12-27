@@ -90,3 +90,29 @@ Die Zahl 25.920 beschreibt den Umfang des täglichen Vergleichs
 mit 81 Regeln, zwei Verfahren, 32 Startkombinationen und fünf
 Szenarien. Sie ist weder die Zahl verschiedener Trajektorien noch
 die Zahl unabhängiger Beobachtungen.
+
+## Bericht erzeugen und offline prüfen
+
+```bash
+python3 Research/Study/rule_report.py --work --write
+python3 Research/Study/rule_report.py --work
+python3 Research/Study/rule_report.py
+```
+
+Der [Bericht](rule_report.py) braucht zum erstmaligen Schreiben
+`--work` mit dem genannten Arbeitsordner, optional gefolgt von dessen
+abweichendem Pfad. Die letzte Variante liest ausschließlich die
+veröffentlichten Daten. Sie führt keine Swift-Simulation aus.
+Die [Auswertung](rule_outcomes.py) verlangt die unveränderte
+Fallmenge und Regelreihenfolge und sämtliche bislang bekannten
+Entscheidungen. Fehlende, nicht zugeordnete oder abweichende
+neue Messreihen führen zum Abbruch.
+
+Ein kompletter unabhängiger Neubau kann andere Programmprüfsummen
+erzeugen. Die lokale Belegdatei wird an das jeweilige Programm
+gebunden. Eine bereits veröffentlichte abweichende Datei wird
+niemals überschrieben. In diesem Fall die Ergebnisse aus einem
+getrennten Verzeichnis numerisch und anhand der unkomprimierten
+Kurven vergleichen. Die Prüfungen der ursprünglich 640 externen
+Rohdateien setzen ihre lokale Reproduktion voraus. Im Repository
+sind ihre Zusammenfassungen und Abschnittsprüfsummen enthalten.

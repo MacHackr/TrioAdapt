@@ -87,7 +87,7 @@ Der zweite Aufruf ergänzt zwei unabhängige Prüfschritte.
   und müssen sie Byte für Byte bestätigen. Enthalten sind auch
   Zeitverläufe, Extremfälle, Warnungen und weitere Kenngrößen.
 
-Die ergänzenden Verzeichnisse TA‑03 bis TA‑25b haben eigene
+Die ergänzenden Verzeichnisse TA‑03 bis TA‑25c haben eigene
 Nachprüfungen, unter anderem die [Kontrolle der ersten Prüfung](FIRST_REVIEW_RUN.md),
 die [Stundenrechnung für die Modellmischung](POOLING_RUN.md),
 die [Rekonstruktion der Prognosegrenzen](BANDS_RUN.md)
@@ -129,7 +129,7 @@ python3 -B Research/Study/final_check.py --scope all
 |---|---|
 | `quick` | Strenger Archivbestand, Referenzen, niedrige Abschnitte und Zeitüberschneidungen |
 | `standard` | Zusätzlich alle gepaarten Berichte aus `Results/Analysis` und die Profilgewichtung |
-| `pairs` | Zusätzlich zu `standard` die Vergleiche zu Prüfterminen aus TA‑05 und TA‑09, Auswertungen von TA‑11 bis TA‑18, TA‑20, TA‑23, der [Lernvergleich TA‑25](LEARNING_CONTRAST_RUN.md) und die [gemeinsame Kontrolle TA‑25b](../Results/TA25b/README.md) |
+| `pairs` | Zusätzlich zu `standard` die Vergleiche zu Prüfterminen aus TA‑05 und TA‑09, Auswertungen von TA‑11 bis TA‑18, TA‑20, TA‑23, der [Lernvergleich TA‑25](LEARNING_CONTRAST_RUN.md) sowie die [gemeinsame Kontrolle TA‑25b](../Results/TA25b/README.md) und die [ergänzten Verläufe TA‑25c](RULE_COMPLETION_RUN.md) |
 | `learning` | Zusätzlich zu `standard` alle festgelegten Vergleiche und Prognoseprüfungen in TA‑21 und TA‑22 einschließlich beider technischer Pilotgruppen |
 | `all` | Alle vorgenannten Prüfungen gemeinsam |
 

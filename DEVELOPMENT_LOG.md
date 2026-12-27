@@ -5448,3 +5448,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Auswertung prüft die tatsächliche Entscheidung je Tag gegen den bekannten Anfang aus TA‑23. Sie bildet die 32 vollständigen Paare jeder Regel, überprüft die Grenzen aus TA‑25b und trennt die sechs unveränderlichen von den acht täglich geprüften Kriterien. Keine Glukosebewertung auf Basis eines zuvor abgebrochenen Verlaufs.
 - 18 Tests zu Versuch, Rückkopplung und Auswertung bestanden, einschließlich einer ungünstigen Differenz von nur einer fünfminütigen Messung. Die vollständige Ergänzung setzt noch den Abschluss von Bau und Kontrollläufen voraus.
 - Unabhängig davon ist der vor dem iPhone-Ausbau von TA‑24 und TA‑25 angestoßene optimierte Swift-Paketlauf abgeschlossen. Zehn Tests in fünf Gruppen bestanden. Die damals vollständigen Gruppen umfassen 480 Paare. Ein weiterer Test reproduziert die 960 lokalen Prognoseverläufe. Kein iOS-Build.
+
+## 2026-12-27 16:43 · 477 · TA‑25c · Alle 640 ursprünglichen Zeitreihen abgeglichen
+
+- Die insgesamt 1.474.560 Schritte der Hauptgruppe beider Regler und Kalender stimmen mit den gespeicherten Zusammenfassungen überein. 4.480 Abschnittsprüfsummen sowie die Zuordnung zu den ursprünglichen Eingängen wurden erzeugt und erneut gelesen. SHA‑256 des komprimierten Belegs `0d511e219e7a3b6d1f6edb958c528346dbc85301ecd50f9276d0c4223286022b`.
+- Bericht und Offline-Abgleich sind Bestandteil der Schlussprüfung. 27 Tests zur Zusatzrechnung und Schlussprüfung bestanden. Der isolierte Bau mit 73 unveränderten Rechenquellen ist abgeschlossen. Die frische Originalkontrolle des experimentellen Arms stimmt, der Kontrolllauf von Trio ist noch aktiv. Keine zusätzliche alternative Simulation ausgewertet.

@@ -94,6 +94,7 @@ def paired_reports():
     check("review_sensitivity", "all")
     check("learning_report", "all")
     check("stable_report", "all")
+    check("rule_report")
 
 
 def learning_reports():
