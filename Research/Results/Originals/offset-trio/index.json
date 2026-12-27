@@ -1,0 +1,15 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "401.tar.xz": "5038e58489170609d100a21c8784918b0fe265d79b571245c03fbe2f0aa824b8",
+    "402.tar.xz": "1d2524b8f6df9ff5bda2d4dd53d75b39434783dbf8d2e4044c33f540483640ee",
+    "403.tar.xz": "e79dbefb5c465e97752fe32beb5d81e951c25e1b2bdabb3ae06b8b0be955dd53",
+    "404.tar.xz": "4d7eccf96eb37f3aff89ea25c42c8276ad0eaf5750c8fa4ae44eec5f0ecedb7a"
+  },
+  "profiles": 4,
+  "series": "offset-trio",
+  "steps": 184320,
+  "table": "TA11/offset-trio.csv",
+  "table_sha256": "ad1ecc406fcb089ae7a4d351ce90b7896679f598a2d110fce2ce7243de5ec93a",
+  "traces": 80
+}

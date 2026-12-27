@@ -5626,3 +5626,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Den Ansichten im Prüfstand ausschließlich für den Typcheck vereinfachte Signaturen der externen Abhängigkeiten vorangestellt. Der übersetzte Rechenkern und alle Modellzugriffe bleiben echt. Keine Änderung der App oder des Xcode-Projekts.
 - 27 Dateien gegen das unabhängige Swift-Modul 350f580a2 geprüft. In einer zweiten Kopie wurden ein erfundenes Feld und ein ganzer Versuch statt des Vergleichsarms vom Compiler getrennt beanstandet. Vier Python-Tests und 1.431 lokale Links in 119 Dokumenten geprüft. Lauf mit frisch erzeugtem Modul zusätzlich begonnen.
 - Ein früher Versuch hat einen Formatierungsfehler in der Hilfssignatur für die periodische Uhr aufgedeckt. Diese Hilfsdefinition ist berichtigt. Apple-SDK-Typen, Layout, Geräte und Installation bleiben ausschließlich mit dem nativen Ablauf prüfbar.
+
+## 2026-12-27 18:08 · 516 · Vollständige Originalexporte für offset-trio
+
+- 4 Profilarchive mit 80 separat neu ausgewerteten CSV-Verläufen und 184320 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
+- Zweite Auswertung aus dem unabhängigen Git-Archiv 6a96854f7 ohne historischen Cache abgeschlossen. 41 Vergleichstabellen mit 22.473 Feldern reproduziert. Nur vollständige Teilstudien auswerten, bis sämtliche zwölf Referenzreihen vorliegen.
