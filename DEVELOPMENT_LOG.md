@@ -6031,3 +6031,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 6.480 Kombinationen aus 80 Verläufen und 81 Prüfregeln je Vergleich zweimal ausgewertet. Das Vorzeichen der Ersparnis wechselt bei allen Regeln zwischen anhaltendem Anstieg und Rückgang.
 - Es besteht keine Unbestimmtheit für den gemeinsamen Test beider Richtungen. Auch beim kurzen Rückgang sind zusätzliche Änderungen unvermeidlich. Die Grenzen betreffen ausschließlich die Zahl der Änderungen.
+
+## 2026-12-27 22:22 · 590 · TA‑24 · Zweites Modell · Was hinter 159 verlorenen Zielminuten liegt
+
+- 160 Fallpaare und 2.240 Zeitabschnitte aus den Rohverläufen rekonstruiert. Die 140 Gruppen, komprimierten Lernkurven und Einzelpaare anschließend nur mit den gesicherten Artefakten erneut verifiziert.
+- Bei sinkendem Bedarf unter täglicher Prüfung verliert der erste Entwurf im Mittel 159,06 Zielminuten am Sensor und 158,75 im Modell. Die Zeit unter 70 steigt in beiden Kanälen.

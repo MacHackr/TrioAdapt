@@ -143,3 +143,28 @@ niedriger Sensorminuten unter den vier Profilen dieser Startlage.
 Über alle vier ist die Sensorzielzeit im Mittel 77,5 Minuten
 kürzer. Bei 15 % zu niedrigem Startprofil beträgt der mittlere
 Verlust 28,75 Minuten.
+
+## Zweites Modell · Was hinter 159 verlorenen Zielminuten liegt
+
+[Gruppen](transfer-groups.csv) · [Paare](transfer-pairs.csv) ·
+[Lernkurven](transfer-learner.json.gz) · [Prüfsummen](transfer.json)
+
+Bei sinkendem Bedarf unter täglicher Prüfung verliert der erste
+Entwurf im Schnitt 159,06 Minuten Zielzeit je sechstägigem Verlauf.
+Die folgende Aufteilung vergleicht dieselben Uhrzeiten beider
+Verfahren in 16 Paaren. Angaben in Minuten pro Fall.
+
+| Bereich | Nur Trio | Nur erster Entwurf | Beide | Differenz |
+|---|---:|---:|---:|---:|
+| Zielbereich am Sensor | 327,50 | 168,44 | 7.350,94 | −159,06 |
+| Unter 70 am Sensor | 94,69 | 192,50 | 145,63 | +97,81 |
+| Unter 54 am Sensor | 16,88 | 24,38 | 10,94 | +7,50 |
+| Zielbereich im Modell | 312,19 | 153,44 | 7.366,25 | −158,75 |
+| Unter 70 im Modell | 79,06 | 166,88 | 118,44 | +87,81 |
+
+In 14 der 16 Paare gibt es Sensorzeiten im Zielbereich, die nur
+Trio erreicht, und andere, die nur der erste Entwurf erreicht.
+Beim Anstieg gewinnt der erste Entwurf netto 45 Zielminuten.
+Gleichzeitig kommen 30 Minuten unter 70 hinzu. Der Vergleich
+zählt Zeitpunkte zweier Simulationen mit gleichen äußeren Reizen.
+Er zeigt keine kausale Zuordnung einzelner Folgen zu Eingriffen.
