@@ -69,6 +69,29 @@ def position(lead, slot):
     return lead + slot*16, ("" if slot == 0 else f"-{slot}")
 
 
+def retry(work, plan, arm, key):
+    """Recompute a single already attempted case. Leave manifests and failure accounting to campaign.py."""
+    planned = prepare(work, plan, arm)
+    tasks = [c for c in planned if c.key == key]
+    if len(tasks) != 1:
+        raise ValueError("Supply the exact key of one planned case")
+    candidate, = tasks
+    traces = work / "traces"
+    if not traces.is_dir():
+        raise ValueError("Missing historical cache")
+    filename = candidate.key + ".csv.gz"
+    with (work / f".retry-{candidate.key}.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        if (traces/filename).exists():
+            return False
+        with TemporaryDirectory(dir=work, prefix="retry-") as directory:
+            temp = Path(directory)
+            _, hit = long_run(work/"trio-study", temp, candidate)
+            if hit or planned != prepare(work, plan, arm):
+                raise ValueError("Changed case matrix or unexpected historical file")
+            return install(temp/filename, traces/filename)
+
+
 def assist(work, plan, arm, lead, limit, slot=0, *, extended=False):
     if limit is not None and limit <= 0:
         raise ValueError("Use a positive number of cases")
@@ -109,6 +132,14 @@ if __name__ == "__main__":
                         help="Use 0 for normal assistance, 1 or 2 for additional workers with longer leads")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--extended", action="store_true", help="Allow 3600 instead of 1200 wall seconds per run")
+    parser.add_argument("--retry", help="Only recompute this exact missing key with extended time")
     args = parser.parse_args()
+    if args.retry is not None:
+        if args.limit is not None or args.slot or args.lead != 8:
+            parser.error("A single retry uses no parallel slot, lead or limit")
+        installed = retry(args.work, args.plan, args.arm, args.retry)
+        print(args.retry, "computed" if installed else "already present")
+        print("Run the original campaign again after its first pass to verify the entire matrix.")
+        raise SystemExit(0)
     count = assist(args.work, args.plan, args.arm, args.lead, args.limit, args.slot, extended=args.extended)
     print(f"{count} independent single histories. Finalize only with the original campaign and checkpoint.py.")

@@ -10,7 +10,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from campaign import cases, run_one
-from prefetch import assist, install, long_run, pending, position, prepare
+from prefetch import assist, install, long_run, pending, position, prepare, retry
 
 
 class PrefetchTests(TestCase):
@@ -62,6 +62,27 @@ class PrefetchTests(TestCase):
         targets = [pending(self.folder, planned, position(8, i)[0]) for i in range(3)]
         self.assertEqual(targets, [planned[12], planned[30], planned[48]])
         self.assertIsNone(pending(self.folder, planned[:48], 40))
+
+    def test_exact_missing_history_only(self):
+        first = self.cases[0]
+        def finish(binary, directory, case):
+            self.assertEqual(case, first)
+            self.assertEqual(binary, self.work/"trio-study")
+            (directory/self.path(case).name).write_bytes(gzip.compress(b"complete"))
+            return {}, False
+        with patch("prefetch.prepare", return_value=self.cases), patch("prefetch.long_run", side_effect=finish) as run:
+            self.assertRaises(ValueError, retry, self.work, "primary", "logarithmic", "../unplanned")
+            self.assertTrue(retry(self.work, "primary", "logarithmic", first.key))
+            self.assertFalse(retry(self.work, "primary", "logarithmic", first.key))
+            self.assertEqual(run.call_count, 1)
+            self.assertEqual(gzip.decompress(self.path(first).read_bytes()), b"complete")
+        self.assertEqual(list(self.folder.iterdir()), [self.path(first)])
+
+    def test_no_retry_after_change_of_binary_or_matrix(self):
+        with patch("prefetch.prepare", side_effect=[self.cases, self.cases[:-1]]), \
+                patch("prefetch.long_run", return_value=({}, False)):
+            self.assertRaises(ValueError, retry, self.work, "primary", "logarithmic", self.cases[0].key)
+        self.assertFalse(list(self.folder.iterdir()))
 
     def test_three_simultaneous_workers_keep_the_archived_executable(self):
         planned = cases("primary", ["logarithmic"])[:60]

@@ -715,6 +715,15 @@ Auch bei diesem Modus wird ein abgebrochener oder unvollständiger
 Verlauf vollständig verworfen. Ein Test vergleicht Argumente und
 Dateien mit dem unveränderten Einzelaufruf in `campaign.py`.
 
+Eine bereits versuchte, wegen Zeitüberschreitung fehlende
+Einzeldatei kann im selben geprüften Ordner mit
+`--retry VOLLSTÄNDIGER-FALLSCHLÜSSEL` erneut berechnet werden.
+Nur ein Eintrag der festgelegten Matrix ist zulässig. Keine
+vorhandene Datei wird überschrieben. Nach Ende des Hauptlaufs
+muss dessen vollständiger Aufruf wiederholt werden. Er prüft
+alle Fälle und erstellt den neuen Fehlerbericht selbst. Mit
+einem Fehler im Protokoll ist kein Abschluss zulässig.
+
 ### TA‑07 und TA‑08 nach der Auswahl
 
 `8042d9fb1` ist der Programmstand der vier prädiktiven Arme und der

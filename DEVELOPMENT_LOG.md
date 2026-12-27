@@ -4827,3 +4827,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die beiden ursprünglichen Startvarianten von Profil 402 abgeschlossen. Alle 40 vollständigen Verläufe der Profile 401 und 402 gesichtet und als vier iPhone-Pakete geprüft. Die ersten 20 Datenzeilen stimmen bytegenau mit dem vorigen Zwischenstand überein.
 - Teilprüfsumme ac820b2a354975e35a694951d170508016832493d0a0df1bd23be099e675eaab. Die Anfangsbedingungen je Profil bleiben abhängig. Keine vergleichende Auswertung vor Vollständigkeit der vier Profile.
+
+## 2026-12-27 11:41 · 359 · Gezielte Wiederholung vollständig fehlender Einzeldateien
+
+- Im Hauptlauf der logarithmischen Option wurde 006/4101, eintägiger Rückgang mit Tagesprüfung, durch die 1.200-Sekunden-Grenze verworfen. Zusatzbefehl zum Wiederholen genau eines fehlenden Schlüssels mit der längeren Prozessfrist. Programm und Plan werden vorher und nachher geprüft. Kein Schreibzugriff auf bestehende Rohdaten, Übersichten oder Fehlerberichte.
+- Zehn Tests bestanden. Nach Beendigung des gesamten ersten Durchgangs die unveränderte Kampagne erneut aufrufen. Erst deren eigener leerer Fehlerbericht und die vollständige Nachrechnung geben die Veröffentlichung frei.
