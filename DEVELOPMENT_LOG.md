@@ -2833,3 +2833,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   vor Ausführung der neuen Analyse festgelegt.
 - Nur vollständige Gruppen auswerten. Kein Ergebnis einer
   ungestörten Welt darf in eine Entscheidung zurückfließen.
+
+## 2026-12-27 05:17 · 204 · TA‑11 · Drei Anfangsbedingungen je Modell und erste Modellgrenze
+
+- 960 vollständige prädiktive Verläufe erzeugt und die
+  Kennzahlen, alle Quittungen, Prüftermine und Nachfenster
+  kontrolliert. 1.728 gesonderte Schätzpunkte. 480 geprüfte
+  Filterverläufe mit maximaler Abweichung 4,82 × 10⁻¹⁵.
+  Wiederholung der Kontrollen aus dem Rohdatenbestand läuft.
+- Nominelle und tatsächliche Abweichungen für alle zwölf
+  Kombinationen berechnet. Bei 401/9301 unterschreitet das
+  Startprofil den stationären Wert um 17,98 Prozent.
+  Der zu schätzende Logarithmus von 0,19816 liegt oberhalb
+  der größten zugelassenen Anfangskomponente 0,18. Beibehalten.
+- Die 24 internen Vergleiche folgen getrennt. Die 80
+  Referenzverläufe sind für die eigentliche Trio-Frage erforderlich.

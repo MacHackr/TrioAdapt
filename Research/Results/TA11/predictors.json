@@ -1,0 +1,41 @@
+{
+  "binary_sha256": "233c921b07a042ec4fdd4e98dc393da6299c0a4d2aa3160e207606f64700b2ff",
+  "cases_sha256": "35f09da76e64139459797656bd40e9297d556a401a77ee55b554b28cd20a5b2f",
+  "estimates": 1728,
+  "histories": 120,
+  "inputs": {
+    "ForecastSelection.swift": "f19c0e6b9c5069a45241d6f11970ac6491d4eabc999eab876f003e05a18df5d3",
+    "Hovorka.swift": "ac85a9a11e37fd3ee1d50a48829ce8a376ca63b560b83f809e620a0cb7c6469f",
+    "MealSelection.swift": "063d72fe22b52277fa3d303d6c50a5476dca2e8705c862976390740af2312164",
+    "OFFSET.md": "09b82758fa6eb66b279b74abe8ae1f1832d932d994f269818d6ad95b38344683",
+    "OffsetEvaluation.swift": "a6d6bcd6d7bcf30b6a303c06f59f9f9ce9d190f44a5c3c9b1ff869b42c13beda",
+    "OffsetProfiles.swift": "01744655052a3627c9ba05d3b19b0b1b79a52be51670af5d281161f0e3389850",
+    "OffsetTrial.swift": "d193443ad28128b1513f2042f4923652f090cd2e88f5248eecac0fe0a56d270b",
+    "RegimeChoice.swift": "be23a36d5eb945b6976f9fedcac6f0145f6ef75676dc3accf65497609d09f586",
+    "RegimeSelection.swift": "238303b3f653df12de16d2e51f2b4f8e100d340e98f8d2df07ba2b4f08ee56e9",
+    "RegimeWeights.swift": "cef43ef2cc60a3fb145b6f1a82ce5626caf02c5401240f39cb0dddbf10168b43",
+    "Scenario.swift": "82d569d5d3032f88fc466a44d8d0d866f0651dfa8a302a122896c81a0809ff3c",
+    "TransferTrial.swift": "cd1ca8edee83f9e0ef07695a7eb079d6de092e6ed9e07d43258627dbc0eddc8c",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "choice.json": "a3f8203cbc80981a1450d9e63da1d5dfd57d25f14600b24365446c1767685826",
+    "meal_decisions.py": "81459329227732d056fe84cb1286e5bf9ca6970c1c7a4a78ab88bd1cf4953582",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "offset_check.py": "4054c930d86a5eb710beca529b30a0183ac3b35db361365d2f3c8dfaa8ef6296",
+    "offset_design.py": "6f0ac182602ecfa5f088d4a298facb01512c00b574e1d901778f33651d761d03",
+    "offset_runner.py": "4552b93a3526f53c9b6a928cec5e8e50a1f5c570e892b9c0fdccc0a400c1bc35",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282",
+    "regime_check.py": "fc02367737c48f96b66da44588218762a85cc5cb8f606180f1fa7a9758109bf3",
+    "regime_filter.py": "15207148e98c6bfad99c810121193b845b18372daed6c317753b68d9737ac05a",
+    "regime_reference.py": "b65cd1c8d06b84f7c842ebe1f086a4852666b0c2b9e3a2180b05fe351f49a093"
+  },
+  "max_error": 4.8155923693116165e-15,
+  "outputs": {
+    "checks.csv": "1d1fd308596daf01b7df54b06c40d98d5e1f48d1e0b63e32b28c7600eb6cbe97",
+    "estimates.csv": "bd6745ae6b81522355d2cff1575823a2cd8f445e366d140b5a36554a5fa20884",
+    "predictors.csv": "0b75a9048bb851e9569a2f834c8c32c65c6668eb56870429cf28c2df9b5efee2",
+    "recovery.csv": "91c404a6690a37c5271995f513b87e129792710c5912f44897ada7928127147b"
+  },
+  "response": 1,
+  "trajectories": 960,
+  "tz": "Europe/Berlin"
+}
