@@ -4010,3 +4010,16 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   hergeleitet. Technische Zusage nur über diese Modellregel.
 - Als Nächstes getrennte Berechnungen und Überprüfung aller
   Tagespräfixe. Keine neue Wirksamkeits- oder Sicherheitsgrenze.
+
+## 2026-12-27 09:12 · 288 · TA-18 – Endzustände unabhängig bestimmen
+
+- Vorwärtsrechnung aus Präfixzählern und getrennte
+  Rückwärtsrechnung über erreichbare Anzahlen gültiger Werte.
+  Zwei Bits je Fünf-Minuten-Klasse genügen für den Tagesbeleg.
+- Sechs Tests bestanden. 210.600 Kombinationen aus Zählständen
+  nahe den Schranken und vollständig aufgezählten Restfolgen
+  von null bis drei Messungen einschließlich Ausfällen stimmen
+  überein. Grenzwertgleichheit, Sperre und Zeitrichtung geprüft.
+- Noch keine Aussagen über die Häufigkeit im Vergleich.
+  Als Nächstes Uhr und Prüfsummen an die vollständigen
+  Tagesverläufe und die frühere Richtungsprüfung binden.
