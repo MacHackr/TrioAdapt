@@ -3766,3 +3766,18 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   Gleitkommazahlen, Tabellenmanipulation, Nullnenner und beide
   Startbedingungen. Trockenlauf über 3.536 gerichtete Fälle.
   Nächster Schritt ist die unabhängige Bestätigung der Tabellen.
+
+## 2026-12-27 08:17 · 271 · TA-16 · Acht rechnerische Ausschlüsse bei demselben Profil
+
+- Die unabhängige Gegenrechnung bestätigt alle 3.536 gerichteten
+  Fallkombinationen. Die acht Fälle mit unzugänglicher Schwelle
+  betreffen nur 305/9201 bei Abfall, mit oder ohne Rückkehr,
+  zwei Verfahren und je zwei Eingriffsregeln.
+- In der Hauptgruppe erklärt die Skala den Unterschied beim
+  kurzen Anstieg nicht. Der erste Entwurf erreicht in 28 von 32,
+  der Wechselfilter in 2 von 32 Fällen die Messgrenze binnen
+  24 Stunden. Bis zum Ende des dauerhaften Anstiegs jeweils
+  32 von 32. Gilt für das feste Profil.
+- Keine Auswertung gegen unvollständige Referenzen. In der
+  iPhone-Anzeige als Nächstes unzugängliche Schwellen von
+  ausbleibenden Treffern bei offener Skala unterscheiden.

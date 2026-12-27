@@ -1,0 +1,55 @@
+{
+  "checked": 800,
+  "directional": 640,
+  "limits": {
+    "adapt": [
+      0.65,
+      1.45
+    ],
+    "combined": [
+      0.65,
+      1.45
+    ],
+    "memory": [
+      0.65,
+      1.45
+    ],
+    "regime": [
+      0.65,
+      1.45
+    ],
+    "regimeMemory": [
+      0.65,
+      1.45
+    ],
+    "trio": [
+      0.7,
+      1.2
+    ]
+  },
+  "outputs": {
+    "groups.csv": "8087f82666091d8cf0df950012b090e809d410ca5a4737f33e609ff590ddf76e",
+    "signals.csv": "0fb3db88b523b966d9ece1026de6e32a61832205652e6607fe2ca3f1d15738ff"
+  },
+  "plan": "transfer",
+  "sources": {
+    "Research/Study/FACTOR_BOUNDS.md": "90cb873508541b9ed06ba94b575382fb467f18f2c42e32ca0382c9f4720fbe17",
+    "Research/Study/analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "Research/Study/campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "Research/Study/factor_analysis.py": "68aceb249b573ae103e783f128dec6e199281b59ceff9b8a1470252e23be14c0",
+    "Research/Study/factor_bounds.py": "b0ae58be34269795c1d7cdef5758628d90a1f5b40024ab75d574f039277adaa3",
+    "Research/Study/factor_verify.py": "10b60993ba63a0b36d5d57e8abf5a96802dd59a1b42e3c33e09c8355f3e93450",
+    "Research/Study/inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "Research/Study/metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "Research/Study/original_replay.py": "448527a824513005fe13673bc3626e882adf35d9ac5019617b85bf1024a76d67",
+    "Research/Study/schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4",
+    "Trio/Sources/APS/OpenAPSSwift/Autosens/AutosensGenerator.swift": "afe25c6df515e156337515499d3dc696489dfdb0843b1d126b6be15a37cddc7e",
+    "Trio/Sources/APS/TrioAdapt/Control/NeedEstimator.swift": "e58228c088c37f1e94bb319b0ba2fca19e697f8bf75a34463434c6ee97277306",
+    "Trio/Sources/APS/TrioAdapt/Control/RegimeController.swift": "c6ac498914cc74cfd3bbc7e8da22dc95f5dbfd29a034b86f2c4f54a96b3be92e",
+    "Trio/Sources/APS/TrioAdapt/Control/ReversibleEstimate.swift": "508b116d09c82472bddb4bb5d94ae0d6e2ce5d9a954e30fc35add58b855e9378",
+    "Trio/Sources/APS/TrioAdapt/Reference.swift": "812733ee305d8b4a988457d746f057bc83ef5b57fd632e366d026f2c42879e73",
+    "Trio/Sources/Models/Preferences.swift": "2c5abcf305ca7ad8260c18cc258b9ba9a94d0754bf5a70db7678d360e5997ca8"
+  },
+  "stage": "controllers",
+  "table_inputs": "d18970c001878ef24d9e10c0644176ce5e99f69ab674275930ab3d2cd9a72721"
+}
