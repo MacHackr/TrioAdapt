@@ -5663,3 +5663,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die Hauptgruppe, 201–208, 301–308 und die beiden Startabweichungen je Modell bei 401–404 für den Browser aufbereitet. Je Paar 1.728 Zeitschritte je Arm. Unterbrechungen bleiben erhalten. Alle Zellen beider Bereichsmatrizen je Tag und insgesamt gegen TA‑24 geprüft.
 - Sensor- und Modellpakete stammen direkt aus Trio, Lernkurven aus TA‑24. Erzeugte Dateien nochmals ohne Schreiben bytegleich bestätigt. Neun Tests einschließlich der gegenläufigen Beobachtung 202/9101 und des Verlusts von 235 Minuten bei 009/4104 bestanden.
 - Offener Befund im überlasteten parallelen Debuglauf der App-Tests. Der separate Lauf aller 13 Prüfungen der Anfragen, auch mit je 100 gleichzeitigen Aufgaben, ist im identischen Testprogramm ohne Änderungen erfolgreich. Weitere isolierte Prüfungen laufen.
+
+## 2026-12-27 18:25 · 523 · TA‑25c · Sechste ergänzende Simulation sichern
+
+- Die Tagesgrenzen 13/2/72/1 erfordern eine weitere Rückmeldung, diesmal beim dauerhaften Anstieg mit 009/4104 und Trio. Acht Tage des eigenen simulierten Verlaufs mit einer ausgeführten Profiländerung gesichert.
+- Diese Datei und alle sieben früheren Exporte einschließlich der Kontrollfälle stimmen mit dem Arbeitsarchiv überein. Direkten Vergleich und Gegenrechnung mit konstantem Bedarf erst nach vollständiger Abdeckung abschließen.
