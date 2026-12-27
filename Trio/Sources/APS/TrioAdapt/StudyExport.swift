@@ -12,6 +12,27 @@
         }
 
         public static func writeRun(arguments: [String]) throws {
+            if arguments.first == "meal-search" || arguments.first == "meal-audit" {
+                guard arguments.count >= 3, let index = Int(arguments[2]) else { throw Usage.parameters }
+                let candidate = try TrioAdapt.MealSearch.Candidate(arguments[1], index: index)
+                let encoder = JSONEncoder()
+                encoder.outputFormatting = .sortedKeys
+                if arguments.first == "meal-search" {
+                    guard arguments.count == 3 else { throw Usage.parameters }
+                    let result = try TrioAdapt.MealSearch.run(candidate)
+                    return try FileHandle.standardOutput.write(contentsOf: encoder.encode(result))
+                }
+                guard arguments.count == 7, let number = Int(arguments[3]), let seed = UInt64(arguments[4]),
+                      let scenario = TrioAdapt.Scenario(rawValue: arguments[5]),
+                      let policy = TrioAdapt.ReviewPolicy(rawValue: arguments[6])
+                else { throw Usage.parameters }
+                let trial = try TrioAdapt.ForecastTraining(number: number, seed: seed, scenario: scenario, policy: policy)
+                let forest = try TrioAdapt.MealForest(TrioAdapt.MealForest.archive)
+                let samples = try candidate.perform(trial, forest: forest)
+                let evidence = TrioAdapt.MealSearch.evidence(samples)
+                try FileHandle.standardError.write(contentsOf: encoder.encode(evidence))
+                return try export(samples)
+            }
             if arguments.first == "prefix" {
                 guard arguments.count == 4, let subject = Int(arguments[2]), let seed = UInt64(arguments[3])
                 else { throw Usage.parameters }

@@ -1307,3 +1307,19 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
   von 006 rekonstruiert. Alle 16 Hauptpakete mit 160 Ergebnissen
   gegen die gesicherte Tabelle geprüft. Die iPhone-Ansicht vergleicht
   nur vorhandene Kombinationen. Keine Hochrechnung für 007–010.
+
+## 2026-12-27 00:32 · 97 · TA‑07 · Entwicklungsmatrix im Swift-Modell
+
+- Zweite vollständige Auswertung sämtlicher 2.016 lokalen
+  Fortsetzungsdateien erfolgreich, alle veröffentlichten Bytes gleich.
+- `trio-study meal-search` und `meal-audit` erlauben ausschließlich
+  die 20 vorgesehenen Varianten und 1.008 Entwicklungskombinationen.
+  Alle starten mit der ausgewählten TA‑04-Kombination 477 und leerer
+  Erinnerung. Das bisherige CSV bleibt gleich. Die Simulation behält
+  zusätzlich die ursprüngliche Vorgabe und die gewählte Stufe.
+- 10 Swift-Tests in drei Suiten erfolgreich, darunter Vergleich mit
+  der bisherigen Kombination in beiden Modellfamilien, vollständiger
+  Neustart, Ausschluss von Training und späteren Prüfprofilen sowie
+  unveränderte Folge der äußeren Einflüsse.
+- Als Nächstes getrennte Rangfolge mit vollständiger Fallprüfung,
+  anschließend unabhängige Kontrolle der Entscheidungen.

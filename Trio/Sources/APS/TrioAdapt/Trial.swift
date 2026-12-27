@@ -26,6 +26,8 @@ extension TrioAdapt {
             let rescue: Double
             let decision: BenchDecision
             let receipt: Receipt
+            let profileMeal: Double
+            let mealLevel: MealLevel
         }
 
         var world: VirtualWorld<Metabolism> {
@@ -198,7 +200,8 @@ extension TrioAdapt {
                 return Sample(
                     step: step, sensor: sensor, rescueSensor: rescueSensor, tissue: tissue,
                     plasma: before, nadir: nadir, truth: truth, stimulus: signal,
-                    review: event, scale: profile.scale, rescue: rescue, decision: decision, receipt: receipt
+                    review: event, scale: profile.scale, rescue: rescue, decision: decision, receipt: receipt,
+                    profileMeal: meal, mealLevel: level
                 )
             }
         }
