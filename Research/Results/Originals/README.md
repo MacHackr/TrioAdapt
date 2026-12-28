@@ -87,3 +87,18 @@ Arbeitsdateien, falsche Zuordnungen oder eine abweichende App-Datei
 prüfbar. Ein Fehler, der bereits in einer gemeinsamen Ableitungsfunktion
 liegt, kann dabei unentdeckt bleiben. Den ergänzenden Test des
 Swift-Codes beschreibt die [App-Gegenprobe](../../PHONE_REPLAY.md).
+
+### Prüfung aus einem Git-Archiv
+
+Am 28. Dezember 2026 wurden alle sieben App-Reihen aus dem
+[gesicherten Stand](https://github.com/MacHackr/TrioAdapt/commit/1c4a3a93d98c81bde5ab1fd56e35bfb66abab89e)
+in einem temporären Verzeichnis wiederhergestellt.
+`original_projections.py all` bestätigte 1.016 Verläufe, alle 96
+Paketpaare, 288 Nachbeobachtungen, 280 Mahlzeitenhistorien und
+200 Prüftermine. Im Verzeichnis lagen ausschließlich die
+versionierten Eingaben. Die lokalen Rechenordner und ausführbaren
+Dateien der Kampagnen wurden für diese Prüfung nicht benutzt.
+
+Die beiden zusätzlichen dynamischen Konfigurationen von Trio
+besitzen keine eigenen Anzeigepakete. Ihre Einzelverläufe gehören
+zur getrennten Prüfung mit `original_archive.py check all --rescore`.

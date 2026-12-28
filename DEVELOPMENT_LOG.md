@@ -6332,3 +6332,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die technische Abfolge mit vollständigem App-Datenbestand wiederholt. Projektgraph, Identität, Befehlsgrenzen, Treiberwechsel, Sensorpfad und 48 Pfade zum virtuellen Endpunkt bestanden. Eingaben für die 22 Darstellungstests sowie die 27 Ansichten gegen Ersatzsignaturen einschließlich zweier negativer Kontrollen geprüft. Die 188 gemeinsamen Swift-Dateien und 82 Tests sind auch ohne die Paketdefinition typgeprüft.
 - Der iPhone-Prüfplan grenzt diese Ergebnisse jeweils von der noch offenen Apple-Abnahme ab. 1.782 lokale Verweise geprüft. Unveränderte Auswahl mit `freeze.py`, 1.134 Bedingungen und 1.944 Vergleiche mit `sustained_audit.cjs --compare` sowie alle 1.016 Website-Paare und 1.161.984 Zeitfenster unabhängig nachgerechnet.
+
+## 2026-12-28 00:31 · 651 · Aus dem Git-Archiv · Die sieben App-Gruppen vollständig wiederhergestellt
+
+- Im temporär entpackten Git-Archiv von `1c4a3a93d` mit der schlanken Auswertungsumgebung und ohne lokale Simulationsdaten hat `original_projections.py all` 1.016 Fälle, 96 Sensor-/Modellpaketpaare, 288 Nachfenster, 280 Mahlzeitenhistorien und 200 Prüftermine vollständig bestätigt.
+- Die dynamischen Konfigurationen gehören zur Rohdatenprüfung, nicht zu den sieben Anzeigegruppen. Für die logarithmische Konfiguration verbleiben zuletzt drei direkte Einzelverläufe im ursprünglichen Prozess.
