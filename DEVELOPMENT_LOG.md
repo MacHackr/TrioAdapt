@@ -6215,3 +6215,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 680 gepaarte Kennzahlen beider prädiktiven Varianten gegen dieselben 96 Originalfälle. Je sechs Zellen, alle mit festem Profil. Modellintervalle und Einzellaufabweichungen bleiben in den Tabellen erhalten.
 - Beim ersten Entwurf ist die mittlere Zielzeit bei beiden dauerhaften Veränderungen in beiden Annahmen höher. Die niedrige Zeit steigt in einer Zelle um einen einzelnen Fünfminutenwert. Kein Test der Änderungszahl.
+
+## 2026-12-28 00:08 · 626 · Vollständige Originalexporte für model-trio
+
+- 8 Profilarchive mit 96 separat neu ausgewerteten CSV-Verläufen und 221184 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
