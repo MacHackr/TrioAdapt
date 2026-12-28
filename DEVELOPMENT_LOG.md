@@ -6347,3 +6347,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 8 Profilarchive mit 320 separat neu ausgewerteten CSV-Verläufen und 737280 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
 - Damit liegen alle 1.856 Einzelexporte des Originals in zwölf Reihen vor. Diese letzte Serie verwendet die logarithmische Variante. Die Prüfung umfasst die Rohdaten der Einlauf- und Auswertungstage.
+
+## 2026-12-28 00:38 · 654 · Referenzindex · 12 von 12 Vergleichsreihen vollständig
+
+- `reference_index.py --strict` bestätigt 1.856 von 1.856 Originalverläufen mit jeweils 2.304 Takten einschließlich Einlauf. Alle 12 Matrizen, zugehörigen Reize und 1.016 Originaldarstellungen der iPhone-App in 96 Paketen sind vollständig. 86 Profilarchive in zwölf Serien, keine Teiltabellen mehr im Ergebnisbaum.
+- Erstmals `--seal` ausgeführt. Erneute strenge Prüfung desselben Bestands bestanden. SHA‑256 von `ReferenceIndex.json` ist `6416ea3432c8445b7aed6ec72b2d2eb1d50e05f5ff63835f1b4a9bbba16ebcdc`. Den separaten Gesamtindex nach den zugehörigen Ergebnistabellen veröffentlichen.
