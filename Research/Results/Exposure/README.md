@@ -378,3 +378,21 @@ auf zwei. Dies sind Einzelfälle aus einem Vergleich mit denselben
 32 Startbedingungen wie im Hauptversuch.
 
 [Gruppen](primary-sigmoid-groups.csv) · [Fälle](primary-sigmoid-cases.csv) · [Prüfbeleg](primary-sigmoid.json)
+
+## Logarithmische Referenz · Einzelfall mit kürzerer Gesamtzeit
+
+Bei dauerhaftem Rückgang und täglicher Prüfung summieren sich die
+niedrigen Sensorzeiten des ersten Entwurfs auf 1.365 statt 2.020
+Minuten bei der logarithmischen Trio-Option. Unter 70 zählen wir
+26 statt 43 Episoden sowie insgesamt 25 statt 38 simulierte Rettungen.
+In 15 von 32 Fällen ist die niedrige Zeit kürzer. Bei 009/4103
+sinkt sie von 440 auf 310 Minuten, während die längste Episode
+von 85 auf 90 Minuten steigt. Dieser Fall spart zugleich eine
+Profiländerung ein und gewinnt 185 Minuten im Ziel.
+
+Bei eintägigem Anstieg sind es in 009/4101 trotz fünf Minuten
+weniger unter 70 zwei statt einer modellierten Rettung sowie
+zwei statt einer Änderung. Die Einzelfallergebnisse enthalten
+beide Arten von Abweichungen.
+
+[Gruppen](primary-logarithmic-groups.csv) · [Fälle](primary-logarithmic-cases.csv) · [Prüfbeleg](primary-logarithmic.json)

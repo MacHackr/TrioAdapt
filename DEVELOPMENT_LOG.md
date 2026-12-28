@@ -6357,3 +6357,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 320 Paare und 549 Kenngrößen gegen die logarithmische Variante. 12/14 Mittelwerte, 8/14 Einzelintervalle, beide Zielzeitbedingungen beim Rückgang verfehlt. Bei täglicher Prüfung fünf zu sechs und sechs zu zehn Änderungen.
 - Gegen alle drei Konfigurationen zeigt der erste Entwurf dieselbe Richtung der Zielzeit, bei Anstieg mehr und bei Rückgang weniger. Nur im sigmoidalen Vergleich kehrt sich bei Anstieg das Vorzeichen der Änderungsdifferenz um.
+
+## 2026-12-28 00:38 · 656 · Logarithmische Referenz · Einzelfall mit kürzerer Gesamtzeit
+
+- 320 Paare in zehn Zellen geprüft. In 009/4103 bei weniger Änderungen und mehr Zielzeit dennoch eine längere Episode. Damit sind alle elf geplanten Referenzvergleiche dieser Untersuchung mit 1.816 Paaren ausgewertet.
