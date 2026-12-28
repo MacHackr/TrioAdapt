@@ -1,0 +1,22 @@
+{
+  "arm": "adapt",
+  "groups": [
+    "primary"
+  ],
+  "inputs": {
+    "TA01/primary-adapt-ablation.csv": "34beaa3096ebc0a64385e71ed0dd8cf9033c7ff9ade996d2c9f0a81e5cb1f4b1",
+    "TA02/primary-logarithmic.csv": "0ad1b7681bfd2b03ab03acdb7c954069f1a35880e50a677026e518a01867ac7c",
+    "TA13/Measurements/primary-controllers.json": "2478140c4532e035e9d46641bff148fbb338283c73b48ec41573a52e53770250",
+    "TA13/Measurements/primary-dynamic.json": "c51559dc0e46f644e074e34cd87e51e49f4a00e976b480b5dc504bd429ae51ec",
+    "TA23/primary-logarithmic.json": "ad94f802c868407bd62ee8e274e9881959909e5b7b0aa9315c65420a4e49891d"
+  },
+  "members": 32,
+  "outputs": {
+    "primary-logarithmic-groups.csv": "5eee9a60071812baee907b19c55bf4a97d31306e4733782836d9d3f5a0e5279c",
+    "primary-logarithmic-profiles.csv": "7e05b7ee6a5f2ba5282d45b3fdd8c68b6327f7fe4142b6de66c435924202b66e",
+    "primary-logarithmic-summary.csv": "2af7bb369ea7891930ba0fafe87a6b8cb0867b0a41a19bc9f4fdd60520b8850f"
+  },
+  "plan": "primary",
+  "reference": "logarithmic",
+  "rules": 81
+}

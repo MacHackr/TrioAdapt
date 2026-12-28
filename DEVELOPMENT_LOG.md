@@ -6365,3 +6365,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:38 · 657 · TA‑23 · Vergleich mit der logarithmischen Option von Trio
 
 - 12.960 Regelkombinationen aus 160 Paarverläufen zweimal geprüft. Beim dauerhaften Anstieg hängt eine Einsparung gegenüber der logarithmischen Konfiguration von der genauen Tagesregel ab. Beim Rückgang ergibt sich in allen 81 Regeln eine Einsparung.
+
+## 2026-12-28 00:39 · 658 · TA‑25b · Logarithmische Option · Die Einsparung bleibt unter dem stabilen Vergleich
+
+- 32 belegte identische Ausgangsgeschichten, 162 Vergleiche beider Richtungen und 1.296 Profilvergleiche geprüft. Zusätzliche Einsparung gegenüber dem stabilen Abstand unter allen 81 Tagesregeln ausgeschlossen.

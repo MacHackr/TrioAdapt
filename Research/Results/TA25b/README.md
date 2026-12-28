@@ -194,3 +194,23 @@ Selbst der günstigste noch offene Verlauf erlaubt bei keiner
 Regel eine gemeinsame Ersparnis. Das gilt auch bei Abzug der
 Änderungen, die bereits bei konstantem Bedarf eingetreten wären.
 Die Aussage ist auf diese Regelumgebung beschränkt.
+
+## Logarithmische Option · Die Einsparung bleibt unter dem stabilen Vergleich
+
+[Übersicht](primary-logarithmic-summary.csv) · [Regeln](primary-logarithmic-groups.csv) ·
+[Profile](primary-logarithmic-profiles.csv) · [Prüfsummen](primary-logarithmic.json)
+
+Mit der ursprünglichen Tagesregel sind es bei dauerhaftem
+Anstieg eine, bei Rückgang vier Änderungen weniger als bei Trio.
+Bei gleichbleibendem Bedarf beträgt die Einsparung ebenfalls
+vier. In der ungünstigeren der beiden Richtungen fehlen somit
+drei Änderungen, um überhaupt dieselbe Differenz wie ohne
+Wechsel zu erreichen.
+
+Unter den 81 Varianten ist eine direkte Einsparung in beiden
+Richtungen 27-mal gesichert, 27-mal offen und 27-mal ausgeschlossen.
+Ein größerer Abstand als bei konstantem Bedarf ist in beiden
+Richtungen zusammen 81-mal ausgeschlossen. Die engste Untergrenze
+für die ungünstigere Zusatzdifferenz liegt bei +1. Beim eintägigen
+Wechsel liegt sie bei +5. Negative Werte wären für eine zusätzliche
+Einsparung erforderlich.
