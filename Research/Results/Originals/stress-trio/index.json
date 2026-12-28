@@ -1,0 +1,19 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "003.tar.xz": "13026aca12f6c389d9e1690efa5a68502f9519bff8a1519c0c278ef7dfc182ae",
+    "004.tar.xz": "756b0935fd4e2d1d7eac9a16d2a45334f2d43505b9fdb6244c6e1b9ccd950604",
+    "005.tar.xz": "db11e045ea30cc162b4a033dd45c40028abfe00f9bc66c3b4e7894fc5480d091",
+    "006.tar.xz": "79016b6e44eb844b9992a516bc53247ea7adcdc70bf0f894161bd9824ad73abe",
+    "007.tar.xz": "914cacb17a92a6c4294bfb0469015be5a0be3ef62e85ef2d3acdfcd7eda555ce",
+    "008.tar.xz": "5c06d4ec85e22bee23345d06ca9d3a148c9d3e7a46fbd69a29a341c71ddda3d1",
+    "009.tar.xz": "e9e4caa0009dc7474462d15310e90289541266eef86596f246d24416b3a7839f",
+    "010.tar.xz": "ed527b6402bffe8faba3a903221a8b0c0221a9b99b73a7072ccdd182f3600a52"
+  },
+  "profiles": 8,
+  "series": "stress-trio",
+  "steps": 589824,
+  "table": "TA01/stress-trio.csv",
+  "table_sha256": "09aa69cbade60ed0804f86be6778a03eee7bc06bf652913eab9e051f08f64fcd",
+  "traces": 256
+}

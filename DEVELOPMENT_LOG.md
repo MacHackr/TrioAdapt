@@ -6252,3 +6252,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die sieben vorab aus unterschiedlichen Gruppen festgelegten Verläufe aus dem separat kompilierten App-Code sind mit `phone_replay.py audit --publish` sowie erneut mit `audit` und dem Python-Lauf `check` geprüft. Alle 12.096 Anzeigezeitpunkte einschließlich 288 Lücken stimmen. Den Fallbeleg im Repository gesichert.
 - Das separat kompilierte Modul ist ein Linux-Nachweis. Sichtprüfung auf einem realen iPhone und Hardwarekopplung bleiben außerhalb dieses Ergebnisses.
+
+## 2026-12-28 00:11 · 634 · Vollständige Originalexporte für stress-trio
+
+- 8 Profilarchive mit 256 separat neu ausgewerteten CSV-Verläufen und 589824 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
