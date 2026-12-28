@@ -6404,3 +6404,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:41 · 666 · Dynamische Empfindlichkeit · Abhängigkeit von den acht Profilen
 
 - Für beide Optionen unabhängige Rekonstruktion aus den Falltabellen und vollständige Auszählung der 8⁸ geordneten Profilziehungen. Keine Entscheidung der 28 Einzelintervalle änderte sich. Die Rechnung mit sieben verschiedenen Profilen erzielt bei beiden Referenzen höchstens 13/14.
+
+## 2026-12-28 00:41 · 667 · Gesamtindex · Alle veröffentlichten Ergebnistabellen
+
+- Die Versiegelung mit `verify_results.py --seal` hat 1.592 Dateien, 975 Ausgaben in 247 Manifesten, neun Prüfgruppen für die Profilgewichte und sämtliche 51 gepaarten Berichte aus `Results/Analysis` mit 28.583 Kenngrößen geprüft. Die 51 Berichte umfassen interne Vergleiche. Die 30 direkten Vergleiche der Website mit je 14 Bedingungen verwenden eine andere Auswahl.
+- SHA‑256 von `ResultsIndex.json` ist `c851ca5bd5f5c32b29714e8c74c3492578089a7e4028cd435f56446a8153b317`. Alle erfassten Daten und der Referenzindex sind bereits im Repository. 1.828 lokale Verweise geprüft. Nächster Schritt ist der vollständige Prüflauf aus einer frischen Kopie ohne Rechenordner.
