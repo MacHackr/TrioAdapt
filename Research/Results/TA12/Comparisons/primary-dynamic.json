@@ -1,0 +1,21 @@
+{
+  "comparisons": 1920,
+  "controls_sha256": "577d31b3b8a6d68d275cca734936d9f5613dc46bd37c043dbc9d1298b527c658",
+  "groups": 60,
+  "inputs": {
+    "NECESSITY.md": "c52aafaab4ca4ac4d412867836ecd9ad11729256a1efccbdb1f476512328bc1d",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "necessity.py": "cec9cfb763ca1d8c5718e9afc876f03d55ea52c4b0344fa60a3eb21619157b99",
+    "schedule_analysis.py": "ca4c96da0e2b5add9133e21b3d33dd2d7874d5d26c0ba7f1b4a25717ec74c0b2",
+    "schedule_bounds.py": "59982d24d1f816e90b133294003723751a8849c73f1ad6d1cebe5813d56f5866",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "outputs": {
+    "primary-dynamic-cases.csv": "e46f2c851a5263f93bc0d40e81cb2b72645a416870df871d5df47365b0d7929b",
+    "primary-dynamic-groups.csv": "d5f56617470ebe345bf2b14b11998f71fab42bce371808b45333102d29d7e929"
+  },
+  "plan": "primary",
+  "scope": "dynamic"
+}

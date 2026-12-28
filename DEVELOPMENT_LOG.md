@@ -6379,3 +6379,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die dynamischen Konfigurationen von Trio sind neben dem Hauptvergleich als eigene Gruppe erreichbar. Die Tabelle wurde aus den gepaarten Daten neu erzeugt. Keiner der 30 Vergleiche erfüllt alle 14 Bedingungen. Gemeinsame Fälle, Richtung der Differenzen und angenommene Vorgeschichte werden erläutert.
 - `verify_site.py --complete --render` mit axe-core für Quellseite und Einzeldatei bestanden. Vollständigkeit der sieben Kurvengruppen, sechs Verfahrensgruppen, drei Zusatzreihen und zwei Zuordnungsgruppen. 53 Webtests, beide dynamischen Optionen und Richtungen, alle Zeitvergleiche und sieben CSV-Downloads geprüft. Keine von axe-core gemeldeten Verstöße im Prüfumfang.
 - Eigenständige HTML-Datei 9.225.318 Byte, SHA‑256 `f8d04bfe288be166da552ff890f871bee935a742d398f49afcd733ae418874e2`. Reproduzierbar mit den dokumentierten lokalen Werkzeugen.
+
+## 2026-12-28 00:39 · 661 · Trio mit dynamischer Empfindlichkeit · Grenzen aus zwei Rechnungen
+
+- Zwei dynamische Originaloptionen mit je 160 festen und 160 täglichen Vergleichsverläufen. 1.920 Zielvergleiche in 60 Gruppen anhand der belegten Endpunkte geprüft. Keine Vollerhebung der 32 Terminpläne für diese beiden Originaloptionen.
+- Bei Anstieg ist die eigene Vorgabe häufiger ohne Eingriff erreichbar als das gemeinsame Sensorziel der täglich geprüften Autosens-Referenz.

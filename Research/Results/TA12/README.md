@@ -232,3 +232,32 @@ sind es 20. Für jedes einzelne Tagesziel sind es 22. Diese Grenzen
 verwenden die spätere Entwicklung und waren dem Regler nicht bekannt.
 [Gruppen](Comparisons/transfer-groups.csv) ·
 [Fälle](Comparisons/transfer-cases.csv) · [Prüfsummen](Comparisons/transfer.json)
+
+## Trio mit dynamischer Empfindlichkeit · Grenzen aus zwei Rechnungen
+
+Hier sind die beiden dynamischen Optionen selbst die verglichenen
+Verfahren. Das gemeinsame Ziel ist die tägliche **Autosens-Referenz**
+aus TA‑01. Von den dynamischen Optionen verwenden wir nur die beiden
+belegten Verläufe je Fall, das feste Profil und die tägliche Prüfung.
+Für die übrigen Kalender gelten die rechnerischen Grenzen. Es wird
+kein nicht beobachteter Verlauf ergänzt.
+
+Wie oft erfüllen die dynamischen Varianten die drei Sensorbedingungen
+über sechs Tage gegenüber der täglichen Autosens-Referenz?
+
+| Konfiguration | Wechsel | Fest erfüllt | Täglich erfüllt | Unerreichbar | Offen |
+|---|---|---:|---:|---:|---:|
+| Logarithmisch | Anstieg | 2 | 3 | 24 | 5 |
+| Logarithmisch | Rückgang | 22 | 22 | 6 | 4 |
+| Sigmoidal | Anstieg | 5 | 8 | 23 | 1 |
+| Sigmoidal | Rückgang | 19 | 20 | 9 | 3 |
+
+Je Zeile 32 Fälle. Die ersten beiden Spalten können sich überschneiden.
+Bei Anstieg genügt für das **eigene** tägliche Ergebnis dagegen
+in 26 bzw. 28 Fällen das feste Profil. Identische Eingriffszahlen
+und eigene Zielerfüllung sind daher schlechte Stellvertreter für
+einen gemeinsamen Vergleich mit dem ursprünglichen Ziel.
+
+[Gruppen](Comparisons/primary-dynamic-groups.csv) ·
+[Fälle](Comparisons/primary-dynamic-cases.csv) ·
+[Prüfsummen](Comparisons/primary-dynamic.json)
