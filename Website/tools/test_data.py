@@ -67,6 +67,13 @@ class DataTests(TestCase):
             samples = [v["pulseDown"][0] for v in test[plan].values()]
             self.assertEqual([sum(a[1][k]-a[0][k] for a in samples) for k in (0, 1, 8)], [target, low, rescues])
 
+    def test_schedule_totals(self):
+        down = self.main["calendar"]["down"]
+        self.assertEqual(down["combined-spaced"], [4, 61480, 1975, 150, 47])
+        self.assertEqual(down["combined-standard"], [7, 61595, 1755, 155, 44])
+        self.assertEqual(down["trio-spaced"], [5, 62160, 2315, 330, 54])
+        self.assertEqual(down["trio-standard"], [9, 62150, 1830, 255, 40])
+
     def test_deadlines_and_changes_are_distinct(self):
         self.assertEqual(self.main["reviews"][15]["all"], [782, 776, 20, 28])
         self.assertEqual(self.main["reviews"][10]["all"], [23, 36, 20, 28])

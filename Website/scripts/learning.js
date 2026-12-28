@@ -94,3 +94,40 @@
   });
   show();
 })();
+
+(function calendarEffect() {
+  const box = $("#kalender"), select = $("#scheduleEvent");
+  const periods = ["spaced","standard"];
+  const events = ["up","down","pulseUp","pulseDown","stable"];
+  let left = choose("termineA",periods,"spaced"), right = choose("termineT",periods,"standard");
+  select.innerHTML = options(events,choose("terminfall",events,"down"));
+
+  function draw(save = true) {
+    const row = TrioReport.calendar[select.value];
+    const a = row["combined-"+left], b = row["trio-"+right];
+    const labels = ["Änderungen","Im Ziel","Unter 70","Unter 54","Rettungen"];
+    const rows = labels.map((label,i) => {
+      const time = i > 0 && i < 4, factor = time ? 1/8 : 1, places = time ? 2 : 0;
+      const diff = (a[i]-b[i])*factor;
+      const direction = diff === 0 ? "" : (i===1 ? diff>0 : diff<0) ? "gain" : "loss";
+      return `<tr><th scope="row">${label}</th><td>${decimal(a[i]*factor,places)}</td>
+        <td>${decimal(b[i]*factor,places)}</td><td class="${direction}">${delta(diff,places)}</td></tr>`;
+    }).join("");
+    const deltaTime = (a[1]-b[1])/8;
+    const comparison = left === right ? "Beide Kalender sind gleich." : "Die Kalender unterscheiden sich.";
+    const edit = a[0] === b[0] ? "Gleich viele Änderungen" :
+      `${Math.abs(a[0]-b[0])} ${Math.abs(a[0]-b[0])===1?"Änderung":"Änderungen"} ${a[0]<b[0]?"weniger":"mehr"}`;
+    const target = deltaTime === 0 ? "gleich viel Zeit im Ziel" :
+      `${decimal(Math.abs(deltaTime),2)} Minuten ${deltaTime<0?"weniger":"mehr"} im Ziel`;
+    $("#scheduleOutput").innerHTML = `<h4>${edit}, ${target}</h4>
+      <p>${comparison} Differenz jeweils TrioAdapt minus Trio. Die Glukosezeiten sind Minuten je Verlauf über sechs Tage. Änderungen und simulierte Rettungen sind Summen für alle acht Fälle.</p>
+      <table aria-label="Vergleich der gewählten Kalender"><thead><tr><th scope="col">Messgröße</th>
+      <th scope="col">Trio<wbr>Adapt</th><th scope="col">Trio</th><th scope="col"><abbr title="Differenz">Δ</abbr></th>
+      </tr></thead><tbody>${rows}</tbody></table>`;
+    if (save) storeState({termineA:left,termineT:right,terminfall:select.value});
+  }
+  selectGroup(box,"leftdays",left,v=>{left=v;draw();});
+  selectGroup(box,"rightdays",right,v=>{right=v;draw();});
+  select.addEventListener("change",()=>draw());
+  draw(false);
+})();

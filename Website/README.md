@@ -149,6 +149,16 @@ erzeugt die drei Balken aus 864 archivierten Zeilen und prüft beim Aufbau
 Zeitverlauf und sein CSV-Export zeigen weiterhin die regulären beiden
 Verfahren.
 
+Im [Kalendervergleich](index.html#kalender) werden zwei oder fünf
+Termine für jedes der beiden Verfahren unabhängig gewählt. Die vier
+Referenzspalten beruhen auf den gleichen acht virtuellen Profilen
+201–208 und dem Startwert 9101. Die Erzeugung rechnet die Mittelwerte
+in die genauen Summen der fünfminütigen Beobachtungen, Änderungen und
+Rettungen zurück. Sie vergleicht jeden Eintrag in mindestens zwei der
+veröffentlichten Auswertungen. Der Browsertest prüft alle 20 möglichen
+Kombinationen einschließlich der fünf Szenarien direkt gegen
+[TA‑05](../Research/Results/TA05/README.md).
+
 Die [kleinen Tabellen](tools/study.py) verwenden den Hauptvergleich,
 die Messung der Faktoren aus TA‑16, mögliche Prüftermine aus TA‑18,
 die gemeinsame Zeitaufteilung aus TA‑24 und die drei direkten

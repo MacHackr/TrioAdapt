@@ -335,6 +335,21 @@
         </div>
       </div>
       <p class="source">Die Terminzählung verändert die Regelung nicht. Sie beschreibt mögliche Prüfungen unter einer Modellannahme. Wie viel Arbeit Menschen tatsächlich sparen, ist unbekannt. <a data-doc="Results/TA18/README.md">Belege für den Vorlaufeffekt ↗</a></p>
+      <details class="fold variations" id="kalender">
+        <summary><span><b>Zwei Termine statt fünf</b><small>Was ändert allein der Kalender?</small></span><i aria-hidden="true"></i></summary>
+        <p>In diesem Versuch mit acht weiteren Profilen fallen drei der fünf täglichen Prüfgelegenheiten fest weg. Wähle die Termine bei beiden Verfahren getrennt. Hier läuft die Variante mit kombiniertem Lernen im zweiten Modell.</p>
+        <div class="schedule-inputs">
+          <label for="scheduleEvent">Bedarf<select id="scheduleEvent"></select></label>
+          <div><span>TrioAdapt</span><div class="seg" role="group" aria-label="Termine bei TrioAdapt">
+            <button data-leftdays="spaced">Zwei</button><button data-leftdays="standard">Fünf</button>
+          </div></div>
+          <div><span>Trio 1.1.0</span><div class="seg" role="group" aria-label="Termine bei Trio 1.1.0">
+            <button data-rightdays="spaced">Zwei</button><button data-rightdays="standard">Fünf</button>
+          </div></div>
+        </div>
+        <div id="scheduleOutput" aria-live="polite"></div>
+        <p class="source">Fünf Prüfgelegenheiten pro Verlauf ergeben 40 Termine in der Gruppe, zwei ergeben 16. Geprüft wurde eine feste Modellregel. Gleiche Änderungszahlen können mit unterschiedlichen Glukosezeiten einhergehen. <a data-doc="Results/TA05/README.md">Kalender und alle ausgelassenen Termine ↗</a></p>
+      </details>
       <details class="fold variations" id="regeln">
         <summary><span><b>Eine Messung mehr oder weniger</b><small>81 Varianten der täglichen Prüfung</small></span><i aria-hidden="true"></i></summary>
         <p>Schon ein einzelner Messwert kann entscheiden, ob die Tagesprüfung eine Änderung auslöst. Wir haben jede der vier Zählgrenzen versuchsweise um eine Messung verschoben. Jede Variante gilt für beide Regler. Nach einer Änderung erlebt jeder Regler seinen eigenen weiteren Verlauf.</p>

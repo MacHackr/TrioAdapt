@@ -158,6 +158,40 @@ def diagnostic():
     return data
 
 
+def calendar():
+    """Recover exact counts from the two schedule comparisons and the daily validation table."""
+    metrics = ("edits", "tir", "tbr70", "tbr54", "rescues")
+    columns = ("combined-spaced", "combined-standard", "trio-spaced", "trio-standard")
+    result = {e: {col: [None]*5 for col in columns} for e in SCENARIOS}
+    visits = defaultdict(int)
+    for path in (RESULTS/"TA05/cadence-predictive.csv", RESULTS/"TA05/cadence-reference.csv",
+                 ANALYSIS/"validation-combined-vs-trio.csv"):
+        for row in rows(path):
+            if row["metric"] not in metrics:
+                continue
+            if row["left_arm"] not in ("combined", "trio") or row["right_arm"] not in ("combined", "trio"):
+                continue
+            if row.get("policy", "standard") != "standard":
+                continue
+            metric, event = metrics.index(row["metric"]), row["scenario"]
+            require(row["n_pairs"] == row["n_subjects"] == "8" and event in result, "Wrong calendar cohort")
+            require(isclose(float(row["left"])-float(row["right"]), float(row["difference"]),
+                            abs_tol=1e-10), "Inconsistent calendar contrast")
+            for side in ("left", "right"):
+                label = row[side+"_arm"]+"-"+row.get(side+"_policy", "standard")
+                measured = metric in (1, 2, 3)
+                total = float(row[side])*8*(86.4 if measured else 1)
+                exact = round(total)
+                require(0 <= exact and isclose(total, exact, abs_tol=1e-8, rel_tol=0) and
+                        (not measured or (exact <= 8*8640 and exact % 5 == 0)), "Non-integral calendar counts")
+                line = result[event][label]
+                require(line[metric] in (None, exact), "Mismatched schedule totals across trials")
+                line[metric] = exact
+                visits[event, label, metric] += 1
+    require(len(visits) == 100 and min(visits.values()) >= 2, "Unpaired schedule table")
+    return result
+
+
 def reviews():
     data = defaultdict(dict)
     for item in rows(RESULTS / "TA18/Analysis/primary-trio-comparisons.csv"):
@@ -206,7 +240,7 @@ def build():
             require(isclose((sum(m[2::4])-sum(m[8:12]))/86.4, study[key]["tir"]["difference"], abs_tol=1e-10),
                     "Time budget disagrees with primary outcome")
     return dict(results=study, clocks=times, responses=speed(), secondResponses=speed("transfer"),
-                edits=edits, reviews=offers, diagnostic=diagnostic(),
+                edits=edits, reviews=offers, diagnostic=diagnostic(), calendar=calendar(),
                 comparison=sha(read(ANALYSIS/"primary-vs-trio.csv")))
 
 

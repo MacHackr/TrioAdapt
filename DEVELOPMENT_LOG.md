@@ -6199,3 +6199,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die vollständige Gruppe 201–208 ist in der Verlaufsauswahl mit dem Zweiterminkalender verfügbar. 760 Paare aus sechs Gruppen, 80 App-Pakete und 10.640 Tabellen über Sensor und Modell geprüft.
 - Der Browsertest stimmt für alle 10.368 Fünfminutenzeilen aus sechs Downloads mit den separaten Neuberechnungen des App-Codes überein. Beide Ausgabeformen mit den automatisierten Tests bestanden. Einzeldatei `fbfac07835c53accea42d461d203eafb2d672344e6abd6b2a5dfedb20217ab5d`.
+
+## 2026-12-28 00:01 · 623 · Website · Prüftermine beim Lernen und beim Original unabhängig wählen
+
+- Der Kalendervergleich nutzt die acht gemeinsamen Profile von TA‑04 und TA‑05. Je Seite zwei oder fünf Termine, fünf Szenarien. Gleiche und unterschiedliche Kalender bleiben gekennzeichnet. Die Summen für Änderungen und Rettungen sind von mittleren Glukoseminuten getrennt.
+- Beide Webausgaben geprüft. 20 Kombinationen und 300 angezeigte Werte gegen die Versuchsdaten, alle 10.368 Zeilen aus sechs Downloads gegen die Swift-Neuberechnungen. Browserprüfungen einschließlich automatischer Barrierefreiheitskontrollen bestanden. Darstellung der Bedienelemente und Ergebnisse bei 320 und 1.210 Pixeln angesehen.
+- Einzeldatei SHA‑256 `6df58502184f9f2a2c19b06b03ea50b598d1e2c8cd96663549ac892712aed709`. Noch offene Zusatzreihen bleiben aus der Website ausgeschlossen.

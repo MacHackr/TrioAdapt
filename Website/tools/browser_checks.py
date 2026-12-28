@@ -134,6 +134,42 @@ def cross_model(page):
     print("Both models, 120 estimates with intervals and 80 totals verified", flush=True)
 
 
+def confirm_calendar(page):
+    # Compare visible values on every schedule pairing against the source study tables.
+    raw = SITE.parent/"Research/Results/TA05"
+    available = {}
+    for family, arm in (("reference", "trio"), ("predictive", "combined")):
+        with (raw/f"cadence-{family}.csv").open() as stream:
+            for r in csv.DictReader(stream):
+                if r["left_arm"] == r["right_arm"] == arm:
+                    for side in ("left", "right"):
+                        key = arm, r["scenario"], r[side+"_policy"], r["metric"]
+                        value = float(r[side])
+                        available[key] = round(value*8) if r["metric"] in ("edits","rescues") else round(value*691.2)/8
+    fold = page.locator("#kalender")
+    fold.evaluate("e=>e.open=true")
+    seen = 0
+    for event in ("up","down","pulseUp","pulseDown","stable"):
+        page.locator("#scheduleEvent").select_option(event)
+        for left in ("spaced", "standard"):
+            page.locator(f"[data-leftdays={left}]").click()
+            for right in ("spaced", "standard"):
+                page.locator(f"[data-rightdays={right}]").click()
+                cells = page.locator("#scheduleOutput tbody td").all_text_contents()
+                check(len(cells)==15, "missing calendar column")
+                for i, metric in enumerate(("edits","tir","tbr70","tbr54","rescues")):
+                    a = available["combined",event,left,metric]
+                    b = available["trio",event,right,metric]
+                    # Browser rounds ties away from zero at the second decimal.
+                    for x, text in zip((a,b,a-b),cells[3*i:3*i+3]):
+                        value = float(text.replace(".","").replace(",",".").replace("−","-"))
+                        check(abs(value-x) <= .005001, "calendar",event,left,right,metric,text,x)
+                        seen += 1
+    fold.evaluate("e=>e.open=false")
+    check(seen == 300, "schedule cases")
+    print("All 20 calendar choices and 300 displayed fields verified", flush=True)
+
+
 def phone_exports(page):
     """Compare actual UI downloads with fresh app-code results for the prespecified examples."""
     records = SITE.parent/"Research/Support/ReplayHarness/records"
@@ -328,6 +364,7 @@ def outputs(page):
     check("+0,966" in content("#challengeResults") and
           page.locator("#challengeResults .challenge-dots i").count()==48, "strict sensor")
     extra.evaluate("e => e.open=false")
+    confirm_calendar(page)
     rules = page.locator("#regeln")
     rules.evaluate("e => e.open=true")
     check(page.evaluate("""() => Object.keys(TrioRules).length===81 &&
