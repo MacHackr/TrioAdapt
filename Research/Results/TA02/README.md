@@ -51,3 +51,22 @@ Vergleichen nicht ein zweites Mal gezählt.
 
 SHA‑256 der Tabelle
 `bd396ca7959eb090cec88dc3c67b369146a0fa76346fa52e52dadb084c5e8258`.
+
+## TA‑02 · Vollständige logarithmische Originalrechnung
+
+Die [320 einzeln berechneten Fälle](primary-logarithmic.csv)
+entsprechen derselben Matrix von acht virtuellen Profilen, vier
+Startwerten und zehn Kombinationen aus Bedarfswechsel und
+Prüfregel. Die Einzelläufe verwenden die historische Binärdatei
+aus `4b94387c0`. Nach Abschluss der Kampagne wurden sämtliche
+Kennzahlen aus den gespeicherten Schritten neu berechnet und
+mit ihrem Export und den lückenlos gesicherten Profilblöcken
+verglichen.
+
+SHA‑256 der Tabelle
+`0ad1b7681bfd2b03ab03acdb7c954069f1a35880e50a677026e518a01867ac7c`.
+
+Die [beiden Auswertungen](../Analysis/README.md)
+betreffen die alternativen Konfigurationen von Trio 1.1.0.
+Für die Hauptaussage bleibt der ursprüngliche Vergleich mit
+Autosens maßgeblich.

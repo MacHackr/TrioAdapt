@@ -6337,3 +6337,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Im temporär entpackten Git-Archiv von `1c4a3a93d` mit der schlanken Auswertungsumgebung und ohne lokale Simulationsdaten hat `original_projections.py all` 1.016 Fälle, 96 Sensor-/Modellpaketpaare, 288 Nachfenster, 280 Mahlzeitenhistorien und 200 Prüftermine vollständig bestätigt.
 - Die dynamischen Konfigurationen gehören zur Rohdatenprüfung, nicht zu den sieben Anzeigegruppen. Für die logarithmische Konfiguration verbleiben zuletzt drei direkte Einzelverläufe im ursprünglichen Prozess.
+
+## 2026-12-28 00:36 · 652 · TA‑02 · Vollständige logarithmische Originalrechnung
+
+- Die letzte Referenzkampagne hat alle 320 Einzelläufe einschließlich der vorab separat berechneten Originalfälle geprüft und ihren Export vollständig geschrieben. `checkpoint.py primary logarithmic Research/.build/dynamic --finish` bestätigt frühere Prüfstände sowie Übereinstimmung der vollständigen Tabelle mit den Rohkurven.
+- Alle 1.856 geplanten Originalfälle sind vorhanden. Jetzt beide dynamischen Optionen einzeln auswerten, alle Anzeigedaten und die Vollständigkeit des Archivs prüfen.
