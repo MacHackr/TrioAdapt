@@ -93,3 +93,24 @@ Testsignal mit einem synthetischen Profil. Nur die virtuelle Pumpe
 liefert Rückmeldung. Die mitgelieferten Herstellertreiber können
 bei der Einrichtung und in ihren Menüs unabhängig davon echte
 Gerätebefehle senden. Die physische Trennung bleibt unverzichtbar.
+
+## Was vor dem Apple-Test bereits geprüft wurde
+
+Am 28. Dezember 2026 wurde der folgende Durchgang mit dem
+vollständigen Bestand an 96 Sensor- und 96 Modellpaketen unter
+Linux wiederholt. Prüfstand und Tests verwenden die Swift-Quellen
+aus `350f580a2`. Die im Verlauf ergänzten Dateien sind Daten für
+die Auswertung.
+
+| Geprüfter Bereich | Ergebnis | Was erst auf Apple-Geräten messbar ist |
+|---|---|---|
+| Projektverweise und Identität | 18 Workspace-Mitglieder, 30 lokale Framework-Ziele, 192 Ressourcen und 22 lokalisierte App-Namen geprüft | Auflösung der Apple-SDKs, Build, Signatur und Einbettung in das App-Produkt |
+| Gemeinsame Rechenlogik | 188 gemeinsame Swift-Dateien und 82 Testdateien ohne Paketdefinition typgeprüft, [346 optimierte Tests](README.md#vollständiger-test-mit-den-veröffentlichten-ressourcen) im Paket bestanden | Kompilierung im iOS-Ziel, Leistung und Speicherverbrauch auf dem iPhone |
+| Anzeige | 27 native Ansichtsdateien gegen vereinfachte Signaturen geprüft. Die Kontrollen mit falschem Feld und Typ wurden abgewiesen. 22 Eingaben der Darstellungstests bestanden | SwiftUI-Ausgabe, Bedienbarkeit und Barrierefreiheit der tatsächlichen Ansichten |
+| Ereignisfolge mit Testdoppeln | 60 einstündige Sensorfolgen mit 780 virtuellen Takten, zehn Ablaufvarianten am Plugin und 48 Pfade bis zum virtuellen Endpunkt geprüft | Funkverbindung, echtes Gerät, Betriebssystemplanung, Datenbank und Hintergrundwechsel |
+
+Die [technischen Prüfungen](BENCH.md) laufen ohne eine verbundene
+Pumpe. Im Prüfprotokoll für einen Apple-Lauf die Git-Revision,
+Xcode- und Betriebssystemversion, Prüfart und erste Abweichung
+angeben. Keine Schlüssel, Gerätekennungen, echten Messwerte oder
+personenbezogenen Daten in das Repository übernehmen.

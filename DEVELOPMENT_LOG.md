@@ -6327,3 +6327,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die ersten 240 von 320 vollständigen, zusammenhängenden Einzelverläufen mit dem festgeschriebenen historischen Programm, der Fallliste, allen Vergleichsreizen und dem vorherigen Zwischenstand geprüft. SHA‑256 `2ed9a1d9eeb4699025c5c26385b13a35b3e850dce580a860c1f15046637af9da`.
 - Die noch nicht lückenlose Folge für 009 und die vorab abgeschlossenen Einzelrechnungen für 010 verbleiben bis zur Bestätigung im Arbeitsordner. Die Teiltabelle geht in keine Auswertung ein.
+
+## 2026-12-28 00:28 · 650 · Abnahmegrenzen · iPhone und portable Prüfungen getrennt belegen
+
+- Die technische Abfolge mit vollständigem App-Datenbestand wiederholt. Projektgraph, Identität, Befehlsgrenzen, Treiberwechsel, Sensorpfad und 48 Pfade zum virtuellen Endpunkt bestanden. Eingaben für die 22 Darstellungstests sowie die 27 Ansichten gegen Ersatzsignaturen einschließlich zweier negativer Kontrollen geprüft. Die 188 gemeinsamen Swift-Dateien und 82 Tests sind auch ohne die Paketdefinition typgeprüft.
+- Der iPhone-Prüfplan grenzt diese Ergebnisse jeweils von der noch offenen Apple-Abnahme ab. 1.782 lokale Verweise geprüft. Unveränderte Auswahl mit `freeze.py`, 1.134 Bedingungen und 1.944 Vergleiche mit `sustained_audit.cjs --compare` sowie alle 1.016 Website-Paare und 1.161.984 Zeitfenster unabhängig nachgerechnet.
