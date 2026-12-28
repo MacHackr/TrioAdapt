@@ -198,3 +198,29 @@ Die Verteilung hängt von diesen acht künstlichen Profilen ab.
 [Einzelprofile](transfer-trio-profiles.csv) ·
 [Kriterien](transfer-trio-conditions.csv) ·
 [Verteilung](transfer-trio-distributions.csv)
+
+## Dynamische Empfindlichkeit · Abhängigkeit von den acht Profilen
+
+Die 14 Mittelwertbedingungen des ersten Entwurfs ergeben gegenüber
+der logarithmischen Option zwölf Treffer und gegenüber der sigmoidalen
+elf. Entfernt man jeweils ein Profil samt seinen vier Startwerten,
+liegen beide Vergleiche je nach Profil zwischen zehn und 13 Treffern.
+In keinem Fall genügen sieben der acht Profile für alle 14 Bedingungen.
+
+Bei acht Ziehungen mit Zurücklegen gibt es 16.777.216 geordnete
+Folgen je Referenz. In 343.308 Folgen gegen die logarithmische
+und 403.900 gegen die sigmoidale Option treffen alle 14 Bedingungen
+zusammen. Das entspricht 2,0463 % und 2,4074 % **dieser endlichen
+Neugewichtungen**. Die acht synthetischen Profile definieren die
+gesamte Verteilung. Das sind keine Erfolgswahrscheinlichkeiten
+für andere Profile oder Menschen.
+
+Die vollständige Rechnung ändert keine der 28 Entscheidungen
+anhand einzelner Intervalle gegenüber den 10.000 vorab definierten
+Ziehungen. Acht Intervalle je Vergleich erfüllen die jeweilige
+Bedingung.
+
+[Übersicht](primary-dynamic-summary.csv) ·
+[Einzelprofile](primary-dynamic-profiles.csv) ·
+[Bedingungen](primary-dynamic-conditions.csv) ·
+[Verteilungen](primary-dynamic-distributions.csv)

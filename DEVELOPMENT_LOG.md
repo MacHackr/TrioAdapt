@@ -6400,3 +6400,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:41 · 665 · Dynamische Varianten · Prüftermine bei gleicher Vorlaufzeit
 
 - Auswertungen zu beiden dynamischen Referenzen zweimal geprüft. Insgesamt weniger Änderungen und bei 15 Minuten Vorlauf mehr mögliche Termine als bei allen drei Trio-Konfigurationen. Bei zehn Minuten Vorlauf kehrt sich die gesamte Termindifferenz um.
+
+## 2026-12-28 00:41 · 666 · Dynamische Empfindlichkeit · Abhängigkeit von den acht Profilen
+
+- Für beide Optionen unabhängige Rekonstruktion aus den Falltabellen und vollständige Auszählung der 8⁸ geordneten Profilziehungen. Keine Entscheidung der 28 Einzelintervalle änderte sich. Die Rechnung mit sieben verschiedenen Profilen erzielt bei beiden Referenzen höchstens 13/14.

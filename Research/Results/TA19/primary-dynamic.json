@@ -1,0 +1,30 @@
+{
+  "comparisons": 2,
+  "conditions": 28,
+  "inputs": {
+    "Analysis/primary-vs-logarithmic.csv": "ac60cda9dd7cb1339f0c413401194169a4442ef2e1957dfaa1f3ff55340f72ec",
+    "Analysis/primary-vs-logarithmic.json": "ebb9f3bc1c196cb618689a4cbdb67462565b7e7b7782324ca84149614b7f06ac",
+    "Analysis/primary-vs-sigmoid.csv": "38e6cedd309c06b8963af2cdb53452a4935dccea28c524a684d061838c14a090",
+    "Analysis/primary-vs-sigmoid.json": "7fe4663df370cd72e33377ffcb065adabec265980700f9c1dd7d8048e558ca7e",
+    "TA01/primary-adapt-ablation.csv": "34beaa3096ebc0a64385e71ed0dd8cf9033c7ff9ade996d2c9f0a81e5cb1f4b1",
+    "TA02/primary-logarithmic.csv": "0ad1b7681bfd2b03ab03acdb7c954069f1a35880e50a677026e518a01867ac7c",
+    "TA02/primary-sigmoid.csv": "bd396ca7959eb090cec88dc3c67b369146a0fa76346fa52e52dadb084c5e8258"
+  },
+  "ordered": 16777216,
+  "outputs": {
+    "primary-dynamic-conditions.csv": "174d88ebba739b6cf2dbf7f976120647c9f2896c0f939048c9d81a5bc6c9d4a8",
+    "primary-dynamic-distributions.csv": "e4fdd88b0232cbcfe4884e946126b41d942dd172fdd539cf83f90761ad8ba39b",
+    "primary-dynamic-profiles.csv": "8a720bd3ccd750efa033328222fcf9aff483dad2cf98cf6b2c623cc0f19535bc",
+    "primary-dynamic-summary.csv": "1d5a5550719a5d528449c1e1ca7e59cd75abbbe039b74864512300448f2e67b5"
+  },
+  "plan": "primary",
+  "programs": {
+    "PROFILE_WEIGHTS.md": "340143484cddec4ef2e82fe57e456ef9c992eaebd4f09c878ec698b3b7a76f2e",
+    "profile_audit.py": "fb7d1028d55325fd0719f69ada42c992ceedf8003b9a632a6027036febb5cef4",
+    "profile_records.py": "bee477b6a2c32f9c867eda8be90914ff0ec593897218f9a49d6bcb0598330004",
+    "profile_sensitivity.py": "8a4b8c1d36fc93fb77d046b757c8d5a0c50662f5825352a08cb8d0b5a3a5b93d",
+    "profile_space.py": "c7ef7d60a103b3dba1bf5a3a0088dbfa84d85332b1a98a02d9c5e5ab50a2add7"
+  },
+  "stage": "dynamic",
+  "unique": 6435
+}
