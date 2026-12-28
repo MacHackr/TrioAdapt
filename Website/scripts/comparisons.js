@@ -4,7 +4,7 @@
   const available = ["primary","transfer","validation","coordination","offset","dynamic"].filter(k => TrioComparisons[k]);
   const names = {
     primary:"Hauptgruppe · TA01", transfer:"Modellwechsel · TA03", validation:"Neue Profile · TA04",
-    coordination:"Mahlzeiten · TA07", offset:"Startprofil · TA11", dynamic:"Dynamische ISF · TA02"
+    coordination:"Mahlzeiten · TA07", offset:"Startprofil · TA11", dynamic:"Dynamische Empfindlichkeit · TA02"
   };
   const notes = {
     primary:"Die Hauptgruppe enthält vier Startwerte je virtuellem Profil. Spätere Entwürfe kannten bereits die ersten Ergebnisse dieser Gruppe.",
@@ -12,7 +12,7 @@
     validation:"In dieser Gruppe war die Kombination die vorab gewählte Variante. Jeder Fall verwendet ein anderes Hovorka-Profil.",
     coordination:"Hier steht das Mahlzeitengedächtnis im Mittelpunkt. Die acht Profile waren von der Auswahl getrennt.",
     offset:"Jedes der vier Hovorka-Profile beginnt einmal mit niedrigerer und einmal mit höherer nomineller Vorgabe. Der Wechselfilter stand vorab im Mittelpunkt.",
-    dynamic:"Der erste Entwurf bleibt gleich. Hier wechselt die Einstellung der dynamischen Insulinempfindlichkeit in Trio. Die frühere Gesamtmenge ist simuliert."
+    dynamic:"Der erste Entwurf bleibt gleich. Trio nutzt zwei Formeln für die dynamische Empfindlichkeit und eine simulierte Vorgeschichte der Tagesmengen. Bei Mehrbedarf und täglicher Prüfung hat der erste Entwurf fünf Änderungen, Trio je nach Formel sechs oder vier. Mit Autosens waren es acht."
   };
   const titles = {
     adapt:"Erster Entwurf", combined:"Kombination", memory:"Mahlzeitengedächtnis", regime:"Wechselfilter",

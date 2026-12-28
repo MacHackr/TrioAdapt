@@ -292,6 +292,24 @@ def outputs(page):
         check(page.locator("#methodLines tr.chosen button").get_attribute("data-method") == method,
               "preselected method",group)
         check(page.locator("#methodFocus dd").first.inner_text() == str(count)+" / 14", "gate",group)
+    check(page.evaluate("""()=> {
+      const results=Object.values(TrioComparisons).flat();
+      return results.length===30 && results.every(r=>r.passes[0]<14 && r.passes[1]<14);
+    }"""), "comparison headline")
+    page.locator("#otherPlan").select_option("dynamic")
+    check(page.locator("#methodLines tr.chosen td").all_text_contents() ==
+          ["−0,192","−0,237","−0,022","6 / 10"],"logarithmic down")
+    page.locator("#otherEvent").select_option("up")
+    check(page.locator("#methodLines tr.chosen td").all_text_contents() ==
+          ["+1,456","−0,049","0,000","5 / 6"],"logarithmic up")
+    page.locator("[data-method=sigmoid]").click()
+    check(page.locator("#methodLines tr.chosen td").all_text_contents() ==
+          ["+1,036","−0,038","0,000","5 / 4"] and
+          page.locator("#methodFocus dd").first.inner_text() == "11 / 14","sigmoid up")
+    page.locator("#otherEvent").select_option("down")
+    check(page.locator("#methodLines tr.chosen td").all_text_contents() ==
+          ["−0,260","−0,248","−0,011","6 / 9"],"sigmoid down")
+    page.locator("#otherPlan").select_option("offset")
     page.locator("[data-method=memory]").click()
     check(page.locator("#methodFocus dd").first.inner_text() == "13 / 14", "switch alternative")
     page.locator("#otherChecks").select_option("fixed")

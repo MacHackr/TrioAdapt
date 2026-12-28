@@ -6373,3 +6373,9 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:39 · 659 · TA‑25b · Sigmoidale Option · Keine gemeinsame Einsparung in beiden Richtungen
 
 - Die zweite dynamische Option mit 32 vorab gepaarten Ausgangsgeschichten, 162 Richtungsvergleichen und 1.296 Profilvergleichen zweimal bestätigt. Für keine Tagesregel ergibt sich eine direkte oder zusätzliche Einsparung in beiden Richtungen.
+
+## 2026-12-28 00:39 · 660 · Website und Ergebnistabelle · 30 vollständige Vergleiche
+
+- Die dynamischen Konfigurationen von Trio sind neben dem Hauptvergleich als eigene Gruppe erreichbar. Die Tabelle wurde aus den gepaarten Daten neu erzeugt. Keiner der 30 Vergleiche erfüllt alle 14 Bedingungen. Gemeinsame Fälle, Richtung der Differenzen und angenommene Vorgeschichte werden erläutert.
+- `verify_site.py --complete --render` mit axe-core für Quellseite und Einzeldatei bestanden. Vollständigkeit der sieben Kurvengruppen, sechs Verfahrensgruppen, drei Zusatzreihen und zwei Zuordnungsgruppen. 53 Webtests, beide dynamischen Optionen und Richtungen, alle Zeitvergleiche und sieben CSV-Downloads geprüft. Keine von axe-core gemeldeten Verstöße im Prüfumfang.
+- Eigenständige HTML-Datei 9.225.318 Byte, SHA‑256 `f8d04bfe288be166da552ff890f871bee935a742d398f49afcd733ae418874e2`. Reproduzierbar mit den dokumentierten lokalen Werkzeugen.

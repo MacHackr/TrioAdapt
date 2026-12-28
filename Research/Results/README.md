@@ -2,7 +2,7 @@
 
 **Simulationen für einen isolierten technischen Prüfstand.** Keine Aussagen zur Behandlung oder zur tatsächlich eingesparten Arbeit von Menschen.
 
-**Keiner der 28 Vergleiche** erfüllt alle 14 Bedingungen anhand der Mittelwerte. Auch bei den 95-%-Intervallen erfüllt kein Vergleich alle Bedingungen. Mehrere Vergleiche verwenden dieselben Verläufe. Die Anzahl ist keine Schätzung einer Erfolgswahrscheinlichkeit.
+**Keiner der 30 Vergleiche** erfüllt alle 14 Bedingungen anhand der Mittelwerte. Auch bei den 95-%-Intervallen erfüllt kein Vergleich alle Bedingungen. Mehrere Vergleiche verwenden dieselben Verläufe. Die Anzahl ist keine Schätzung einer Erfolgswahrscheinlichkeit.
 
 [Hauptbefund und Unsicherheit](Analysis/README.md) · [Versuchsplan](../PROTOCOL.md) · [Verfahren und Datensätze](../ATLAS.md) · [Originalkurven](Originals/README.md)
 
@@ -13,7 +13,7 @@
 - **Sensorzeiten** sind mittlere Differenzen in Prozentpunkten über sechs Auswertungstage, TrioAdapt minus Trio. Der erste Wert steht für das feste Profil, der zweite für die tägliche Prüfung. Die Zeit von 70 bis 180 mg/dl darf nicht abnehmen. Die beiden niedrigen Zeitanteile dürfen nicht zunehmen. Unter 54 ist in unter 70 mg/dl enthalten.
 - **Erfüllt** zeigt für beide Richtungen zusammen, wie viele von 14 Bedingungen anhand der Mittelwerte und wie viele anhand der Einzelintervalle erfüllt sind. Deshalb steht dieselbe Zahl in beiden Zeilen eines Vergleichs. Die Intervalle beziehen sich auf das wiederholte Ziehen ganzer virtueller Profile und sind keine gemeinsame Absicherung aller Bedingungen.
 
-Ein Link in der Verfahrensspalte führt zur Tabelle mit beiden Ausgangswerten und Intervallen. Der reguläre Vergleich verwendet den ursprünglichen Algorithmus mit Autosens. Die dynamischen Optionen sind getrennte Versuche.
+Ein Link in der Verfahrensspalte führt zur Tabelle mit beiden Ausgangswerten und Intervallen. Der reguläre Vergleich verwendet den ursprünglichen Algorithmus mit Autosens. Im Abschnitt zur dynamischen Insulinempfindlichkeit sind die abweichenden Einstellungen im Namen angegeben.
 
 ## [Hauptgruppe](TA01/README.md)
 
@@ -35,6 +35,17 @@ Ein Link in der Verfahrensspalte führt zur Tabelle mit beiden Ausgangswerten un
 | [Gewichtete Prognosen](TA21/Analysis/primary-pool-vs-trio.csv) | −25 % | 7 / 9 | **−0,233** · **−0,228** | −0,259 · −0,192 | −0,063 · −0,002 | 12 · 7 |
 | [Lernende Grenzen](TA22/Analysis/primary-onlineBand-vs-trio.csv) | +25 % | 5 / 8 | +1,260 · +1,260 | −0,033 · −0,013 | 0 · 0 | 12 · 10 |
 | [Lernende Grenzen](TA22/Analysis/primary-onlineBand-vs-trio.csv) | −25 % | 6 / 9 | **−0,423** · **−0,307** | −0,425 · −0,307 | −0,065 · −0,009 | 12 · 10 |
+
+## [Dynamische Insulinempfindlichkeit im Original](TA02/README.md)
+
+8 Profile, 32 Paare je Richtung und Prüfregel. Der erste Entwurf ist in beiden Zeilenpaaren derselbe. Gewechselt wird die Vergleichseinstellung in Trio. Die Vorgeschichte der Tagesmengen ist simuliert. Diese Profile und Reize werden auch in der Hauptgruppe verwendet.
+
+| Verfahren | Bedarf | Änderungen | Im Ziel | Unter 70 | Unter 54 | Erfüllt |
+|---|---:|---:|---:|---:|---:|---:|
+| [Trio logarithmisch](Analysis/primary-vs-logarithmic.csv) | +25 % | 5 / 6 | +1,356 · +1,456 | −0,060 · −0,049 | 0 · 0 | 12 · 8 |
+| [Trio logarithmisch](Analysis/primary-vs-logarithmic.csv) | −25 % | 6 / 10 | **−0,354** · **−0,192** | −0,318 · −0,237 | −0,061 · −0,022 | 12 · 8 |
+| [Trio sigmoid](Analysis/primary-vs-sigmoid.csv) | +25 % | **5 / 4** | +1,062 · +1,036 | −0,052 · −0,038 | 0 · 0 | 11 · 8 |
+| [Trio sigmoid](Analysis/primary-vs-sigmoid.csv) | −25 % | 6 / 9 | **−0,295** · **−0,260** | −0,436 · −0,248 | −0,072 · −0,011 | 11 · 8 |
 
 ## [Wechsel der Modellfamilie](TA03/README.md)
 
@@ -105,8 +116,6 @@ Ein Link in der Verfahrensspalte führt zur Tabelle mit beiden Ausgangswerten un
 | [Wechselfilter](TA11/Comparisons/trio-effects.csv) | −25 % | **10 / 10** | **−0,441** · **−0,615** | −0,571 · **+0,253** | −0,231 · −0,152 | 8 · 5 |
 | [Filter mit Gedächtnis](TA11/Comparisons/trio-effects.csv) | +25 % | 5 / 8 | +5,259 · +3,530 | −0,022 · **+0,058** | 0 · 0 | 11 · 7 |
 | [Filter mit Gedächtnis](TA11/Comparisons/trio-effects.csv) | −25 % | **10 / 10** | +0,463 · **−0,441** | −1,816 · −0,130 | −0,492 · −0,297 | 11 · 7 |
-
-Noch ausstehende Gruppen für diese Übersicht sind Dynamische Insulinempfindlichkeit im Original. Die Übersicht enthält nur vollständig veröffentlichte Gruppen.
 
 ## Fragen außerhalb dieser 14 Bedingungen
 
