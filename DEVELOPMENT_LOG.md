@@ -6237,3 +6237,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Belastungsansicht zeigt die beiden Modelländerungen aus TA‑01 mit je drei Szenarien und je 16 Paaren. Ausgangsempfindlichkeit und fehlende Rettung sind getrennt wählbar. Kein Schalter für eine Anwendung an Menschen.
 - Beide Datenläufe, alle Generatoren, die Website-Tests und die Einzeldatei geprüft. SHA‑256 `649500325521a99509c8aaef1aa73770fcd0c23c8dbd26f53e64105b246f16e0`. Die 16 Belastungsszenarien folgen nach der Prüfung aller App-Pakete.
+
+## 2026-12-28 00:10 · 631 · iPhone · Alle 96 Sensorpakete und 1.016 Verläufe
+
+- Die letzten beiden Pakete 010/5101 und 010/5102 stellen 32 zusätzliche Belastungsfälle bereit. Anschließend die gesamte Gruppe `stress` mit und ohne Schreibschritt gegen die Originale geprüft. Alle 16 Pakete mit 256 Verläufen stimmen.
+- Nun sind alle sieben für die App vorgesehenen Sensorgruppen vorhanden. Die Modellbereiche werden separat veröffentlicht. Es handelt sich um Ressourcen der Trio-App, die Prüfung auf Apple-Hardware ist offen.
