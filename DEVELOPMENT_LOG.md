@@ -6318,3 +6318,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Mit allen vier Vollständigkeitsschaltern, dem unveränderten optimierten Testprogramm und serieller Ausführung alle 346 Tests in 99 Gruppen unter Linux bestanden. Alle 1.016 App-Verläufe der niedrigen Bereiche enthalten. Laufdauer 457,555 Sekunden. Die früheren Probleme bei stark ausgelasteter paralleler Debug-Ausführung bleiben dokumentiert.
 - Die getrennte Forschungsumgebung hat 580 Python-Studientests bestanden. Die systemgebundenen Abnahmen auf iPhone und in Xcode bleiben offen. Die Forschungsanleitung enthält den vollständigen reproduzierbaren Release-Aufruf.
+
+## 2026-12-28 00:21 · 648 · Vollständige Originalexporte für primary-sigmoid
+
+- 8 Profilarchive mit 320 separat neu ausgewerteten CSV-Verläufen und 737280 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.

@@ -1,0 +1,19 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "003.tar.xz": "fba85ca53f65f2a0f1c0f9207f0d703b4d3990e87af0542e4b6f388053016564",
+    "004.tar.xz": "24c8fa7faa6713c51c91052876b3ce976d019e93b93c684f04e078b61f639920",
+    "005.tar.xz": "95f6845635be44fcc5e5a7ff187218341dfa80c235c21f655d91a7a666f81b34",
+    "006.tar.xz": "6d867381ce1c8ea859ae4e151981fc287e26d7c97ae427a16d4ad670a789f5df",
+    "007.tar.xz": "c07e16c1aef93d046661a3c98d1a044e8affc3fcda6069893c83fde7eb9661f6",
+    "008.tar.xz": "f7ef7d0304124d15130478e8e6645bc75f90556ec76bc59019061c223a15ca05",
+    "009.tar.xz": "7f0193802298e638def108f9313599d7b6ae5e8d32626455b186bfb40ac5042c",
+    "010.tar.xz": "49a4a16244ef44608ed9e992b9d1cc5a2fdba4731a042c9016714131c9c2c280"
+  },
+  "profiles": 8,
+  "series": "primary-sigmoid",
+  "steps": 737280,
+  "table": "TA02/primary-sigmoid.csv",
+  "table_sha256": "bd396ca7959eb090cec88dc3c67b369146a0fa76346fa52e52dadb084c5e8258",
+  "traces": 320
+}
