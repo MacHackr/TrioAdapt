@@ -6247,3 +6247,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die letzten 16 App-Ressourcen aus 256 Originalverläufen mit `app_plasma.py stress` erzeugt und separat nachgeprüft. Alle 96 Sensorpakete haben damit den zugehörigen Modellbereich. 1.016 Verläufe in sieben Gruppen.
 - In den 16 Druckfällen liegen 1.040 Sensorminuten unter 54, keine Modellminute. Bei Ausfall enthält die Lücke 15 Modellminuten unter 70. Fehlende Messungen werden nicht ergänzt.
+
+## 2026-12-28 00:10 · 633 · App-Neuberechnung · Sieben Originalverläufe gegen alle Anzeigequellen
+
+- Die sieben vorab aus unterschiedlichen Gruppen festgelegten Verläufe aus dem separat kompilierten App-Code sind mit `phone_replay.py audit --publish` sowie erneut mit `audit` und dem Python-Lauf `check` geprüft. Alle 12.096 Anzeigezeitpunkte einschließlich 288 Lücken stimmen. Den Fallbeleg im Repository gesichert.
+- Das separat kompilierte Modul ist ein Linux-Nachweis. Sichtprüfung auf einem realen iPhone und Hardwarekopplung bleiben außerhalb dieses Ergebnisses.

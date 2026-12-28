@@ -107,3 +107,29 @@ Nach Veröffentlichung prüft
 `python3 Research/Support/phone_replay.py check` die gespeicherten
 Fälle und ihren Abgleich mit den App-Ressourcen allein mit Python.
 Dieser Schritt wiederholt keine Swift-Berechnung.
+
+## Ergebnis der sieben vorab festgelegten Neuberechnungen
+
+Die sieben Vergleiche bestehen sowohl im separaten Swift-Programm
+als auch in der unabhängigen Prüfung der Datenfelder mit Python.
+Zusammen sind das **16.128 berechnete Fünfminutenschritte** mit
+Einlauf und **12.096 Anzeigezeitpunkte** ohne Einlauf. Der Ausfall
+enthält wie vorgesehen 288 fehlende Messungen. Der Modellbereich ist
+für jeden Zeitpunkt vorhanden. Auch die vier simulierten Änderungen
+und 16 simulierten Rettungen stimmen in der Gesamtheit der sieben Fälle.
+
+[Prüfergebnis je Fall](Support/ReplayHarness/records/verified.json) ·
+[Quellen und Bauumgebung](Support/ReplayHarness/records/identity.json) ·
+[Sieben Ausgaben](Support/ReplayHarness/records)
+
+- App-Rechenquellen aus `350f580a22412e235d803f17d90c2e5af0a737bc`,
+  Referenz `3491b2b12894cabc5701f9b036be00e25c685485`.
+- Prüfprogramm unter Linux mit Swift 6.2.3, SHA‑256
+  `618e8dda266df5168b34f81003ee513cb5a50306295df65e687322f071ddda62`.
+- SHA‑256 des Prüfergebnisses
+  `436c1d9602253f267602179bd29285f4391e448ffcc9c8fddd488bc5506ea84c`.
+
+Die sieben Einzelfälle belegen die Übereinstimmung der geprüften Felder
+des App-Rechenwegs mit den gebündelten Ergebnissen. Die grafische
+Darstellung, Laufzeiten auf dem iPhone, Funk und Hintergrundverhalten
+sind eigene [Apple-Prüfungen](IPHONE.md).
