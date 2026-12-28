@@ -272,3 +272,30 @@ nur drei Reaktionen der Tagesmenge. Keine Aussage über Geräteabgaben.
 [Messungen](Measurements/transfer-trio.csv) ·
 [Vergleiche](Analysis/transfer-trio-summary.csv) ·
 [Beiträge](Analysis/transfer-trio-contributions.csv)
+
+## Dynamische Varianten · Auch bei ausbleibendem Faktortreffer verändert sich die Menge
+
+Die erste Tagesmenge der sigmoidalen Option weicht in 26 von
+32 Anstiegen und 29 von 32 Rückgängen um mindestens 12,5 %
+in der vorgegebenen Richtung von ihrer eigenen stabilen Kontrolle
+ab. Ihr interner Faktor erfüllt währenddessen **in keinem Fall**
+das Kriterium relativ zum stabilen Zwilling. Dieser Vergleich ist
+von der Messung relativ zum Vorwert in TA‑01 zu unterscheiden.
+
+| Erste 24 Stunden, festes Profil | Faktor | Tagesmenge | Beides | Mittlere Mengenänderung |
+|---|---:|---:|---:|---:|
+| Anstieg · erster Entwurf | 29 | 30 | 28 | +18,47 % |
+| Anstieg · logarithmisch | 3 | 25 | 3 | +16,52 % |
+| Anstieg · sigmoidal | 0 | 26 | 0 | +16,54 % |
+| Rückgang · erster Entwurf | 31 | 31 | 31 | −19,05 % |
+| Rückgang · logarithmisch | 4 | 29 | 2 | −18,14 % |
+| Rückgang · sigmoidal | 0 | 29 | 0 | −18,33 % |
+
+Nach einem eintägigen Anstieg liegt die virtuelle Menge am Folgetag
+beim ersten Entwurf im Mittel 2,33 % über der stabilen Gegenrechnung.
+Bei den dynamischen Optionen sind es 0,19 % und 0,10 %. Nach einem
+eintägigen Rückgang bleiben −2,45 % gegenüber −0,11 % und −0,09 %.
+
+[Quittungen](Measurements/primary-dynamic.csv) ·
+[Erster Tag](Analysis/primary-dynamic-summary.csv) ·
+[Alle Tage](Analysis/primary-dynamic-daily.csv)

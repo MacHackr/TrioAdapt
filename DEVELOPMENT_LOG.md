@@ -6392,3 +6392,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:40 · 663 · Dynamische Referenzen · Kein gemeinsamer Erfolg in beiden Richtungen
 
 - Für beide dynamischen Varianten den gleichzeitigen Vorteil je Profil und Startwert geprüft. Gegen die logarithmische Referenz drei Fälle nur im Anstieg und drei nur im Rückgang erfolgreich. Gegen die sigmoidale drei bzw. zwei. Null gemeinsame Fälle. Jeweils die strukturelle Obergrenze ausgewiesen.
+
+## 2026-12-28 00:41 · 664 · Dynamische Varianten · Auch bei ausbleibendem Faktortreffer verändert sich die Menge
+
+- TA‑17 mit beiden dynamischen Referenzen einschließlich Rohdatenprüfung bestätigt. Die sigmoidale Variante hat relativ zum stabilen Zwilling keinen Faktortreffer am ersten Tag. Die virtuelle Menge ändert sich dennoch in 26/32 bzw. 29/32 Fällen um mindestens die halbe vorgegebene Sprunghöhe.

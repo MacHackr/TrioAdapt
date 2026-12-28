@@ -1,0 +1,9 @@
+cohort,arm,scenario,phase,profiles,n,initial_factor,initial_amount,factor,amount,cgm,unresolved,relapse,by1,by2,by3,first_n,first_median_complete,permanent_n,permanent_median_complete,initial_f0a0,f0a0g0,f0a0g1,initial_f0a1,f0a1g0,f0a1g1,initial_f1a0,f1a0g0,f1a0g1,initial_f1a1,f1a1g0,f1a1g1,after_hit_amount,after_hit_unresolved,after_hit_relapse
+primary,logarithmic,up,change,8,32,3,25,3,25,0,4,12,20,20,20,32,1.0,28,1.0,7,7,0,22,22,0,0,0,0,3,3,0,,,
+primary,logarithmic,down,change,8,32,4,29,4,29,0,2,3,28,28,28,32,1.0,30,1.0,1,1,0,27,27,0,2,2,0,2,2,0,,,
+primary,logarithmic,pulseUp,return,8,32,3,25,32,32,30,0,0,32,32,32,32,1.0,32,1.0,7,0,0,22,0,0,0,0,0,3,2,30,25,0,0
+primary,logarithmic,pulseDown,return,8,32,4,29,32,32,30,0,0,32,32,32,32,1.0,32,1.0,1,0,0,27,0,0,2,0,0,2,2,30,29,0,0
+primary,sigmoid,up,change,8,32,0,26,0,26,0,4,10,21,21,21,32,1.0,28,1.0,6,6,0,26,26,0,0,0,0,0,0,0,,,
+primary,sigmoid,down,change,8,32,0,29,0,29,0,2,6,24,25,25,32,1.0,30,1.0,3,3,0,29,29,0,0,0,0,0,0,0,,,
+primary,sigmoid,pulseUp,return,8,32,0,26,32,32,30,0,0,32,32,32,32,1.0,32,1.0,6,0,0,26,0,0,0,0,0,0,2,30,26,0,0
+primary,sigmoid,pulseDown,return,8,32,0,29,32,32,30,0,0,32,32,32,32,1.0,32,1.0,3,0,0,29,0,0,0,0,0,0,2,30,29,0,0

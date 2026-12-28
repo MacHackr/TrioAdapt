@@ -1,0 +1,20 @@
+{
+  "cases": 64,
+  "csv_sha256": "b3057e7170d39d591d4223a1effd116011143b5662ed86bd2ddae769d730797d",
+  "days": 1536,
+  "fixed_curves": 320,
+  "inputs": {
+    "ACTUATION.md": "639278b26dbddb891a2e0ea3e7f5e81d775e7601e8ea6c7e4ef554feaa3d2d47",
+    "actuation_measure.py": "372f61bb336c1caf05943574117a754fd134aa66904b0b4fc794b656afab75e3",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "paired_tables.py": "f5a55a3c9c6e31d7e1cc221c60398ed2b0c11d43e1690ce44b929f456e5f3f26",
+    "paired_time.py": "54b2c9d42f739e2b1e1385a495bc200b888b2e0f0219cc939b1cb01f92253dea",
+    "prefix.py": "9ef2b2585d89598a675a9ec183503a54fe7a3265ea9faed35e48c536974e6282"
+  },
+  "paired_sha256": "c51559dc0e46f644e074e34cd87e51e49f4a00e976b480b5dc504bd429ae51ec",
+  "plan": "primary",
+  "stage": "dynamic",
+  "virtual_pump": "a95f79f5e5bad38b4cea084eadfa99460854461cb6a8387c25e150a3b864d111"
+}
