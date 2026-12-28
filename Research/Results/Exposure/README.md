@@ -323,3 +323,23 @@ Episode von 65 auf 80 Minuten wächst. Alle Vergleiche gelten je
 Verlauf für dieselbe Annahme auf beiden Seiten.
 
 [Gruppen](model-trio-groups.csv) · [Fälle](model-trio-cases.csv) · [Prüfbeleg](model-trio.json)
+
+## iPhone · Was eine Sensorstörung im Modell verdeckt
+
+Die 16 zusätzlichen Pakete enthalten die **Bereiche** des simulierten
+Plasmawerts für alle 256 Belastungsfälle der Originalreferenz.
+Die [512 Auswertungen](stress-plasma.csv) zeigen dieselben Uhrzeiten
+für Sensor und Modell, je einmal mit beiden Schwellen. Die folgenden
+Zahlen summieren jeweils 16 Verläufe über sechs Tage.
+
+- Bei simuliertem Druck meldet der Sensor 1.040 Minuten unter 54.
+  Der Modellwert liegt im gesamten Szenario nie unter 54.
+- Bei Messversatz fallen 305 Minuten in beiden Signalen unter 70.
+  Hinzu kommen 200 nur im Sensor und 985 nur im Modell.
+- Beim Ausfall fehlen 23.040 Sensorminuten. In 15 davon liegt das
+  Modell unter 70. Eine Lücke bleibt eine Lücke, auch wenn zur selben
+  Zeit ein Modellbereich vorliegt.
+
+Der [Rechenbeleg](stress-plasma.json) gehört zur Originalreferenz.
+Er vergleicht zwei Darstellungen desselben virtuellen Organismus,
+keine unterschiedlichen Regler und keine klinischen Messverfahren.

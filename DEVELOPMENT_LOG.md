@@ -6242,3 +6242,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die letzten beiden Pakete 010/5101 und 010/5102 stellen 32 zusätzliche Belastungsfälle bereit. Anschließend die gesamte Gruppe `stress` mit und ohne Schreibschritt gegen die Originale geprüft. Alle 16 Pakete mit 256 Verläufen stimmen.
 - Nun sind alle sieben für die App vorgesehenen Sensorgruppen vorhanden. Die Modellbereiche werden separat veröffentlicht. Es handelt sich um Ressourcen der Trio-App, die Prüfung auf Apple-Hardware ist offen.
+
+## 2026-12-28 00:10 · 632 · iPhone · Was eine Sensorstörung im Modell verdeckt
+
+- Die letzten 16 App-Ressourcen aus 256 Originalverläufen mit `app_plasma.py stress` erzeugt und separat nachgeprüft. Alle 96 Sensorpakete haben damit den zugehörigen Modellbereich. 1.016 Verläufe in sieben Gruppen.
+- In den 16 Druckfällen liegen 1.040 Sensorminuten unter 54, keine Modellminute. Bei Ausfall enthält die Lücke 15 Modellminuten unter 70. Fehlende Messungen werden nicht ergänzt.
