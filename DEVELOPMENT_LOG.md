@@ -6295,3 +6295,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Die siebte Gruppe ergänzt 256 Paare aus den geprüften Störungen. Die Belastungsansicht umfasst damit 26 Versuche. Aus den 16 Störungen führt ein Knopf zum ersten festgelegten Profil samt gewähltem Szenario und unveränderter Anzeige von Sensor oder Modell. Geprüft für Messausfall und Druck mit Fokuswechsel zur Fallauswahl.
 - Datenabgleich aller 14.224 Zeittabellen. Alle sieben CSV-Downloads mit 12.096 Anzeigezeitpunkten gegen separate Swift-Rechnungen geprüft. Beide Ausgabeformen mit den Browser-, Tastatur-, Touch- und automatischen Barrierefreiheitstests bestanden. Ansichten bei 320 und 1.190 Pixeln kontrolliert.
 - Einzeldatei SHA‑256 `d711dca2edfef4209514a5ac0d71a8265ac98ec4e042a4fda8726e7503bb5026`. Bei den Verfahrensvergleichen fehlt noch TA‑02.
+
+## 2026-12-28 00:19 · 643 · TA‑02 · Vollständige sigmoidale Originalrechnung
+
+- Alle 32 Gruppen und 320 sigmoidalen Originalverläufe mit `prefix_series.py primary finish` abgeschlossen. 299.399 direkte Aufrufe, 437.881 gemeinsam nutzbare Entscheidungen bei gleichen Eingaben.
+- Die beiden vorab festgelegten späten Einzelproben mit 744.089 Bytes stimmen einschließlich der Nachkommastellen. Schreib- und Prüflauf bestanden. Eigene Rohdaten und Gegenüberstellung folgen.

@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "arm": "sigmoid",
+      "option": "nominal",
+      "policy": "fixed",
+      "scenario": "up",
+      "seed": 4103,
+      "subject": 8
+    },
+    {
+      "arm": "sigmoid",
+      "option": "nominal",
+      "policy": "standard",
+      "scenario": "down",
+      "seed": 4104,
+      "subject": 10
+    }
+  ],
+  "controls_sha256": "cfc7957c8c14fef9b13e7d54f181a6cec3a1d4ea86f8d5b4210358bee3d23b9f",
+  "direct_sha256": "55880fd08abe563671c96da880f467df3b30e08aa8d82c3a1948d1b616f86da9",
+  "plan": "primary",
+  "series_sha256": "bd396ca7959eb090cec88dc3c67b369146a0fa76346fa52e52dadb084c5e8258",
+  "shared_sha256": "43b7b4edab54638258419bf88db4950cf2048ba50a46fceb49209d102523bdfb",
+  "source_sha256": "648a11d0a90b733433987fd13e90cabccca18ab653f281bb86e854daf71b6a3a",
+  "tz": "Europe/Berlin",
+  "verified": [
+    {
+      "bytes_compared": 377719,
+      "key": "sigmoid-8-4103-up-fixed-2304-nominal",
+      "sha256": "acfeb4cabbeb62252ec818e5a65ae098b69a6dcd6219a23bc50b2b9856bedcaf"
+    },
+    {
+      "bytes_compared": 366370,
+      "key": "sigmoid-10-4104-down-standard-2304-nominal",
+      "sha256": "418c2a7774799312e85f7fdea639fbb6f81a5b7085a07072c39a69edaf4b3f1d"
+    }
+  ]
+}

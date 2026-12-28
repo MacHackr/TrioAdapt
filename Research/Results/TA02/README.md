@@ -33,3 +33,21 @@ keine allgemeine Geschwindigkeitsaussage und kein Glukoseergebnis.
   begann die Erhebung der 32 Gruppen zu je zehn Fällen.
 - Eine Datei mit der Endung `.partial.csv` dient der Sicherung.
   Sie bleibt aus allen endgültigen Vergleichen ausgeschlossen.
+
+## TA‑02 · Vollständige sigmoidale Originalrechnung
+
+Die [320 Verläufe](primary-sigmoid.csv) verteilen sich auf
+32 getrennte Gruppen zu je zehn Fällen. Der
+[Nachweis der Vorgeschichten](primary-sigmoid-history.json) zählt
+299.399 Aufrufe und 437.881 identische vorangegangene Entscheidungen,
+zusammen 737.280 Schritte. Alle zuvor gesicherten Profilblöcke
+stimmen mit dem Endergebnis überein.
+
+Die [zwei zusätzlichen Einzelproben](prefix-spots.json) wiederholen
+Anstieg bei 008/4103 ohne Nachstellen und Rückgang bei 010/4104
+mit täglicher Prüfung. Alle 377.719 bzw. 366.370 Vergleichsbytes
+stimmen. Die beiden direkten Kontrollläufe werden in den
+Vergleichen nicht ein zweites Mal gezählt.
+
+SHA‑256 der Tabelle
+`bd396ca7959eb090cec88dc3c67b369146a0fa76346fa52e52dadb084c5e8258`.
