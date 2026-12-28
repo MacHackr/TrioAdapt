@@ -304,3 +304,32 @@ zählt nur Änderungen. Die Zahlen messen keine Arbeitszeit.
 [Fristen](Analysis/transfer-trio-deadlines.csv) ·
 [Vergleiche](Analysis/transfer-trio-comparisons.csv) ·
 [Einzelfälle](Analysis/transfer-trio-pairs.csv)
+
+## Dynamische Varianten · Prüftermine bei gleicher Vorlaufzeit
+
+Dieselbe Vorprüfung auf beiden Seiten, dieselben 160 Verläufe
+aus den fünf Szenarien und je fünf mögliche Termine ergeben
+800 Gelegenheiten pro Verfahren.
+
+| Verfahren | Änderungen | Termine bei 15 Minuten | Termine bei 10 Minuten |
+|---|---:|---:|---:|
+| Erster Entwurf | 20 | 782 | 23 |
+| Trio mit Autosens | 28 | 776 | 36 |
+| Trio logarithmisch | 28 | 774 | 34 |
+| Trio sigmoidal | 26 | 776 | 30 |
+
+Gegenüber den drei Konfigurationen spart der erste Entwurf
+insgesamt sechs bis acht Änderungen. Bei 15 Minuten Vorlauf bleiben
+sechs bis acht **zusätzliche** mögliche Termine. Bei zehn Minuten
+entfallen dagegen sieben bis 13. Die Richtung der Termindifferenz
+hängt hier stärker von der Vorlaufzeit als von der Trio-Option ab.
+
+Auch die Summe verdeckt Unterschiede. Mit zehn Minuten Vorlauf
+bleiben beim dauerhaften Anstieg sieben mögliche Termine für den
+ersten Entwurf und vier für die sigmoidale Option. Beim dauerhaften
+Rückgang sind es sechs und zehn. Welche Vorlaufzeit für Menschen
+nützlich ist, wurde nicht gemessen.
+
+[Direktvergleiche](Analysis/primary-dynamic-comparisons.csv) ·
+[Zeitpunkte](Analysis/primary-dynamic-deadlines.csv) ·
+[Tagesbelege](Measurements/primary-dynamic-days.csv)

@@ -6396,3 +6396,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:41 · 664 · Dynamische Varianten · Auch bei ausbleibendem Faktortreffer verändert sich die Menge
 
 - TA‑17 mit beiden dynamischen Referenzen einschließlich Rohdatenprüfung bestätigt. Die sigmoidale Variante hat relativ zum stabilen Zwilling keinen Faktortreffer am ersten Tag. Die virtuelle Menge ändert sich dennoch in 26/32 bzw. 29/32 Fällen um mindestens die halbe vorgegebene Sprunghöhe.
+
+## 2026-12-28 00:41 · 665 · Dynamische Varianten · Prüftermine bei gleicher Vorlaufzeit
+
+- Auswertungen zu beiden dynamischen Referenzen zweimal geprüft. Insgesamt weniger Änderungen und bei 15 Minuten Vorlauf mehr mögliche Termine als bei allen drei Trio-Konfigurationen. Bei zehn Minuten Vorlauf kehrt sich die gesamte Termindifferenz um.

@@ -1,0 +1,25 @@
+{
+  "counts": {
+    "comparisons": 648,
+    "deadlines": 108,
+    "pairs": 1920,
+    "times": 107
+  },
+  "inputs": {
+    "certainty_analysis.py": "fd3a23a953d21680c6fbb15e3563fc7b2133372e01b1fd21e2ac425fcf8f9947",
+    "certainty_tables.py": "782fbdc570ba6a412917f40a7efc4456ef166ee57b9f480ae1b67e82a025ac15",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "1fafe45ce9c990e474fcdb647df6a93ba9a6f2f172544a27ac841fd1365a62d0",
+    "dynamic": "107fce2aa8aeee7f07e9ccc06b4d1a2d5154e52609b61be796b708bedbfe9975"
+  },
+  "outputs": {
+    "primary-dynamic-comparisons.csv": "e80d64d127db39c22448de19aca6e6dd9738b8d897fdf1b590fe8feae30d6e71",
+    "primary-dynamic-deadlines.csv": "9708488d1abfacce105dcf4ff5979011b5a0b1d3794966f6e987fcf8ef251c3d",
+    "primary-dynamic-pairs.csv": "26d9a6f1f744f2a44ef373ffa351932ed458a1af2949ec2d2de0c8c73aa35ef1",
+    "primary-dynamic-times.csv": "547f7c45eca03879a6ffdda9676db31430ed389ce9d4af3db1f9305fcb9680ef"
+  },
+  "plan": "primary",
+  "stage": "dynamic"
+}
