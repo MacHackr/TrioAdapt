@@ -214,3 +214,25 @@ in keiner Richtung, Zielzeiten und Ersparnis im selben Fall zu verbinden.
 [Einzelfälle](Analysis/transfer-trio-cases.csv) ·
 [Zusammenfassung](Analysis/transfer-trio-summary.csv) ·
 [Beide Richtungen](Analysis/transfer-trio-directions.csv)
+
+## Dynamische Referenzen · Kein gemeinsamer Erfolg in beiden Richtungen
+
+Gegen die logarithmische Variante erreicht der erste Entwurf
+in drei der 32 Anstiege und drei der 32 Rückgänge weniger
+Profiländerungen ohne Verlust bei einer der sechs Sensorbedingungen.
+Diese Gruppen überlappen sich nicht. Gegen die sigmoidale
+Variante sind es drei Anstiege und zwei Rückgänge, ebenfalls
+ohne einen gemeinsamen Fall.
+
+Nur in einem der 32 Ausgangsfälle hat die logarithmische Referenz
+in beiden Richtungen überhaupt eine Änderung. Die sigmoidale
+Referenz hat keinen solchen Fall. Ein strikter Vorteil der
+Änderungszahl in beiden Richtungen ist damit für die meisten
+Fälle schon durch den Ausgangswert ausgeschlossen. Auch bei
+eintägiger Änderung erfüllt kein Paar das vollständige Ziel in
+beiden Richtungen. Diese Auswertung erfasst keine tatsächlich
+wahrgenommene Entlastung.
+
+[Einzelfälle](Analysis/primary-dynamic-cases.csv) ·
+[Richtungen](Analysis/primary-dynamic-directions.csv) ·
+[Zusammenfassung](Analysis/primary-dynamic-summary.csv)

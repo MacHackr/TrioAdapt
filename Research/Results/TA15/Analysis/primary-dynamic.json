@@ -1,0 +1,46 @@
+{
+  "comparisons": [
+    [
+      "adapt",
+      "logarithmic"
+    ],
+    [
+      "adapt",
+      "sigmoid"
+    ]
+  ],
+  "histories": 2560,
+  "inputs": {
+    "JOINT_CASES.md": "adcf3406d46f1b7165f8dbe877b669547ab2e0caa6eefb14233a36b32634c191",
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "campaign.py": "bc8008483f236183177d3b82f7a912fe94ab453d5b5f512fee2ea137102a597d",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "joint_analysis.py": "5d6ff043abfcdeee91085e7db701bff328ed52ca7f6d274795a08c7f54d8d562",
+    "joint_cases.py": "8a9fb15c91a0843177a21860c4397087c98784a23e4085fc00bdd704eaa72bea",
+    "joint_tables.py": "59e62757120cc720088c0d49af92eb342ff852900e914dbb0ceb7266f9735f0f",
+    "joint_verify.py": "ad5da56b5127c615a50e8324482f93e14d697f1f87fcc71ebf64b549660246eb",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "necessity.py": "cec9cfb763ca1d8c5718e9afc876f03d55ea52c4b0344fa60a3eb21619157b99",
+    "offset_runner.py": "4552b93a3526f53c9b6a928cec5e8e50a1f5c570e892b9c0fdccc0a400c1bc35",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "outputs": {
+    "primary-dynamic-cases.csv": "069d21c76f26a1f9cf3c7e783a17abdfc49afb5957a643702b4f3ead600c1005",
+    "primary-dynamic-directions.csv": "9ee6e2d59fb9bec4ad0ed07dcdf38587bcd948a2e45ee902219cc0bb3fe52994",
+    "primary-dynamic-profiles.csv": "b5641ab3a588f4d33fe60420fc0906998308ea301e724abf691c5897e93c4eb9",
+    "primary-dynamic-summary.csv": "0af5d6339f7d18bc7c47c52a960a5d2b4036c3501aacc228cca73111fd1889d1"
+  },
+  "plan": "primary",
+  "profiles": 8,
+  "rows": {
+    "cases": 320,
+    "directions": 4,
+    "profiles": 80,
+    "summary": 10
+  },
+  "scored_sha256": "824cdb058c6f007a15a54608cb8105e736ec0dd369185ebe4c521ebb500e9c46",
+  "stage": "dynamic",
+  "units": 32
+}

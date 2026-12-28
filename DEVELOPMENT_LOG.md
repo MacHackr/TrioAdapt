@@ -6388,3 +6388,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:40 · 662 · Dynamische Trio-Optionen · Rückkehr nach einem eintägigen Wechsel
 
 - Für zwei dynamische Referenzen die 640 Originalverläufe in 64 Zehnergruppen gepaart. Messungen und acht Auswertungstabellen nachgeprüft. Dauerhafte Wechsel hinterlassen beim ersten Entwurf im Mittel den kleineren absoluten Abstand. Nach kurzen Wechseln dauert die Rückkehr im Mittel länger als bei beiden dynamischen Trio-Optionen.
+
+## 2026-12-28 00:40 · 663 · Dynamische Referenzen · Kein gemeinsamer Erfolg in beiden Richtungen
+
+- Für beide dynamischen Varianten den gleichzeitigen Vorteil je Profil und Startwert geprüft. Gegen die logarithmische Referenz drei Fälle nur im Anstieg und drei nur im Rückgang erfolgreich. Gegen die sigmoidale drei bzw. zwei. Null gemeinsame Fälle. Jeweils die strukturelle Obergrenze ausgewiesen.
