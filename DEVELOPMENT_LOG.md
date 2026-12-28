@@ -6322,3 +6322,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:21 · 648 · Vollständige Originalexporte für primary-sigmoid
 
 - 8 Profilarchive mit 320 separat neu ausgewerteten CSV-Verläufen und 737280 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
+
+## 2026-12-28 00:22 · 649 · TA‑02 · Logarithmische Option bis Profil 008
+
+- Die ersten 240 von 320 vollständigen, zusammenhängenden Einzelverläufen mit dem festgeschriebenen historischen Programm, der Fallliste, allen Vergleichsreizen und dem vorherigen Zwischenstand geprüft. SHA‑256 `2ed9a1d9eeb4699025c5c26385b13a35b3e850dce580a860c1f15046637af9da`.
+- Die noch nicht lückenlose Folge für 009 und die vorab abgeschlossenen Einzelrechnungen für 010 verbleiben bis zur Bestätigung im Arbeitsordner. Die Teiltabelle geht in keine Auswertung ein.
