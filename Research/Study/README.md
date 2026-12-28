@@ -116,11 +116,13 @@ Der zweite Aufruf ergänzt zwei unabhängige Prüfschritte.
   und müssen sie Byte für Byte bestätigen. Enthalten sind auch
   Zeitverläufe, Extremfälle, Warnungen und weitere Kenngrößen.
 
-Die ergänzenden Verzeichnisse TA‑03 bis TA‑26 haben eigene
+Die ergänzenden Verzeichnisse TA‑03 bis TA‑28 haben eigene
 Nachprüfungen, unter anderem die [Kontrolle der ersten Prüfung](FIRST_REVIEW_RUN.md),
 die [Stundenrechnung für die Modellmischung](POOLING_RUN.md),
-die [Rekonstruktion der Prognosegrenzen](BANDS_RUN.md)
-und die [Prüfung der Tagesregeln](REVIEW_SENSITIVITY_RUN.md).
+die [Rekonstruktion der Prognosegrenzen](BANDS_RUN.md),
+die [Prüfung der Tagesregeln](REVIEW_SENSITIVITY_RUN.md),
+die [Dauer der erkannten Änderung](SIGNAL_PERSISTENCE.md)
+und die [Gegenprobe am bekannten Ende einer Störung](RETURN_STATE.md).
 Nicht jedes Ergebnis dieser Verzeichnisse wird
 durch die beiden Optionen numerisch neu berechnet. Die
 Übereinstimmung von Prüfsummen allein ist kein unabhängiger
@@ -162,7 +164,7 @@ python3 -B Research/Study/final_check.py --scope all
 |---|---|
 | `quick` | Strenger Archivbestand, Referenzen, niedrige Abschnitte und Zeitüberschneidungen |
 | `standard` | Zusätzlich alle gepaarten Berichte aus `Results/Analysis`, die Profilgewichtung und die Einzelprüfsummen aller [Originalverläufe](../Results/Originals/README.md) |
-| `pairs` | Zusätzlich zu `standard` die Vergleiche zu Prüfterminen aus TA‑05 und TA‑09, Auswertungen von TA‑11 bis TA‑18, TA‑20, TA‑23, der [Lernvergleich TA‑25](LEARNING_CONTRAST_RUN.md) sowie die [gemeinsame Kontrolle TA‑25b](../Results/TA25b/README.md), die [ergänzten Verläufe TA‑25c](RULE_COMPLETION_RUN.md) und die [Profilwahl mit ihren Einzelgrenzen](PROFILE_ASSIGNMENT.md) |
+| `pairs` | Zusätzlich zu `standard` die Vergleiche zu Prüfterminen aus TA‑05 und TA‑09, Auswertungen von TA‑11 bis TA‑18, TA‑20, TA‑23, der [Lernvergleich TA‑25](LEARNING_CONTRAST_RUN.md) sowie die [gemeinsame Kontrolle TA‑25b](../Results/TA25b/README.md), die [ergänzten Verläufe TA‑25c](RULE_COMPLETION_RUN.md), die [Profilwahl mit ihren Einzelgrenzen](PROFILE_ASSIGNMENT.md), die [Faktorverläufe TA‑27](SIGNAL_PERSISTENCE.md) und die [Gegenprobe TA‑28](RETURN_STATE.md) |
 | `learning` | Zusätzlich zu `standard` beide Auswertungsreihen der Wechselfilter TA‑10c für sieben Gruppen sowie alle festgelegten Vergleiche und Prognoseprüfungen in TA‑21 und TA‑22 einschließlich beider technischer Pilotgruppen |
 | `all` | Alle vorgenannten Prüfungen, die erneute Berechnung aller Fallkennzahlen aus 1.856 CSV-Exporten des Originals sowie der [Neuaufbau der App-Daten und Zeitfenster](../Results/Originals/README.md#vom-originalexport-bis-zur-app) aus den Profilarchiven |
 

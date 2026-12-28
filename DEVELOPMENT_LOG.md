@@ -6284,3 +6284,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:15 · 640 · TA‑22 · Lernende Grenzen gegenüber Trio unter 16 Störungen
 
 - 768 Simulationen und 2.308.480 Prognosen aus der Störungsreihe wiedergeprüft, beide Vergleiche gegen die 256 Originalverläufe im Schreib- und Prüflauf bestätigt. Die lernende Variante gewinnt bei vier der 16 Störungen Zielzeit, die feste Variante bei sechs. Damit sind die drei vorgesehenen Originalreihen für TA‑22 ausgewertet.
+
+## 2026-12-28 00:17 · 641 · Prüfanleitung · Nachweise bis TA‑28 und alle App-Ressourcen
+
+- Die Beschreibung des bestehenden Umfangs `pairs` nennt jetzt auch die Prüfung der fortdauernden Reaktion und den diagnostischen Eingriff am bekannten Ende. Die Ergebnisüberschrift zur Modellannahme benennt die tatsächlich gemessene niedrige Zeit. Rechnungen bleiben unverändert.
+- Aktueller Softwarestand mit vollständigen Ressourcen durch `check_isolation.py`, `check_identity.py`, `check_docs.py` und die 60 Support-Tests geprüft. Alle 192 Dateien zur Sensor- und Modellansicht erkannt. Nach der Ergänzung 1.765 lokale Verweise in 128 Markdown-Dateien kontrolliert.

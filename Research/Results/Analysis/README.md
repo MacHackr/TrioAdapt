@@ -265,7 +265,7 @@ Außerdem nimmt bei Anstieg mit beiden Prüfregeln die Zeit unter 70
 zu. Beide Weiterentwicklungen wurden nach Einsicht in diese Modellfamilie
 untersucht. Die Fälle teilen sich die gleichen Störungen.
 
-## Modellannahmen · Schutzwirkung und Zielzeit getrennt lesen
+## Modellannahmen · Niedrige Zeit und Zielzeit getrennt lesen
 
 Je 16 Paare aus acht Profilen bei festem Profil, sechs Auswertungstage.
 **Die beiden Modelländerungen sind keine Faktoren eines gekreuzten
