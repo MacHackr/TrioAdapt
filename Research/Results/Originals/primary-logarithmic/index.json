@@ -1,0 +1,19 @@
+{
+  "format": "trioadapt-original-ustar-xz-1",
+  "outputs": {
+    "003.tar.xz": "ecc31d8e30f95f262abe11ea9b02ae37487a2d1acffa1b13b8371689e1ea0b5c",
+    "004.tar.xz": "6c5ada994e175d8454da785c496eee9969dba8f329ed0d43aa8df35551355000",
+    "005.tar.xz": "462f23cb777bd48c69fd96e38739957656106dce523aa678ec67021b6ee9ecc6",
+    "006.tar.xz": "17476020ebac50e2671e9a1454fa6d85f3d4be214aa872ec655f9c2854a9daea",
+    "007.tar.xz": "00ff852a34f1475da1791d29053fd3e4427241c7653b37f0308474f82ad0ac62",
+    "008.tar.xz": "1b5c9622a620ea597dab74a28ef4f5d9a5e6b3ea313849b4dce68fa9afdb7e92",
+    "009.tar.xz": "ae549eb470b3fc140c294c115b7bbef6d8e83cd40d3e4ea4636a627cd3ebb577",
+    "010.tar.xz": "6c10a91f69870d665ee4bf5351e49e551cce74be2f7bcf939806da8377de0acc"
+  },
+  "profiles": 8,
+  "series": "primary-logarithmic",
+  "steps": 737280,
+  "table": "TA02/primary-logarithmic.csv",
+  "table_sha256": "0ad1b7681bfd2b03ab03acdb7c954069f1a35880e50a677026e518a01867ac7c",
+  "traces": 320
+}

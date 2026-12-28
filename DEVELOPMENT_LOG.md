@@ -6342,3 +6342,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die letzte Referenzkampagne hat alle 320 Einzelläufe einschließlich der vorab separat berechneten Originalfälle geprüft und ihren Export vollständig geschrieben. `checkpoint.py primary logarithmic Research/.build/dynamic --finish` bestätigt frühere Prüfstände sowie Übereinstimmung der vollständigen Tabelle mit den Rohkurven.
 - Alle 1.856 geplanten Originalfälle sind vorhanden. Jetzt beide dynamischen Optionen einzeln auswerten, alle Anzeigedaten und die Vollständigkeit des Archivs prüfen.
+
+## 2026-12-28 00:37 · 653 · Vollständige Originalexporte für primary-logarithmic
+
+- 8 Profilarchive mit 320 separat neu ausgewerteten CSV-Verläufen und 737280 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
+- Damit liegen alle 1.856 Einzelexporte des Originals in zwölf Reihen vor. Diese letzte Serie verwendet die logarithmische Variante. Die Prüfung umfasst die Rohdaten der Einlauf- und Auswertungstage.
