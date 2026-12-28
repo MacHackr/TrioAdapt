@@ -1,0 +1,483 @@
+{
+  "bootstrap": {
+    "method": "paired percentile linear",
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "gate": {
+    "checks": [
+      {
+        "difference": 1.3563368055555556,
+        "hi": 3.3854166666666665,
+        "interval": "uncertain",
+        "lo": -0.16456886574074073,
+        "metric": "tir",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": ">= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.05967881944444445,
+        "hi": 0.005425347222222222,
+        "interval": "uncertain",
+        "lo": -0.18446180555555555,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": 0.0,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 1.4558015046296295,
+        "hi": 2.7018681278935186,
+        "interval": "meets",
+        "lo": 0.37254050925925924,
+        "metric": "tir",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": ">= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.048828125,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": -0.146484375,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": 0.0,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": 0.0,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.03125,
+        "hi": 0.25,
+        "interval": "uncertain",
+        "lo": -0.3125,
+        "metric": "edits",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "< 0",
+        "scenario": "up"
+      },
+      {
+        "difference": -0.35445601851851855,
+        "hi": 0.1953125,
+        "interval": "uncertain",
+        "lo": -1.0199652777777777,
+        "metric": "tir",
+        "point_pass": false,
+        "policy": "fixed",
+        "rule": ">= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.31828703703703703,
+        "hi": -0.019892939814814815,
+        "interval": "meets",
+        "lo": -0.8318865740740741,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.06148726851851852,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": -0.18446180555555555,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "fixed",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.19169560185185186,
+        "hi": 0.6040219907407407,
+        "interval": "uncertain",
+        "lo": -0.9946469907407407,
+        "metric": "tir",
+        "point_pass": false,
+        "policy": "standard",
+        "rule": ">= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.2369068287037037,
+        "hi": -0.019892939814814815,
+        "interval": "meets",
+        "lo": -0.5877459490740741,
+        "metric": "tbr70",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.021701388888888888,
+        "hi": 0.0,
+        "interval": "meets",
+        "lo": -0.06510416666666667,
+        "metric": "tbr54",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "<= 0",
+        "scenario": "down"
+      },
+      {
+        "difference": -0.125,
+        "hi": 0.0,
+        "interval": "uncertain",
+        "lo": -0.375,
+        "metric": "edits",
+        "point_pass": true,
+        "policy": "standard",
+        "rule": "< 0",
+        "scenario": "down"
+      }
+    ],
+    "interval_pass": false,
+    "point_pass": false
+  },
+  "left": "adapt",
+  "plan": "primary",
+  "right": "logarithmic",
+  "timing": [
+    {
+      "left_arm": "adapt",
+      "n_pairs": 32,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "primary",
+      "policy": "fixed",
+      "right_arm": "logarithmic",
+      "scenario": "up",
+      "time": {
+        "adapt": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 1,
+            "by144": 32,
+            "by24": 28,
+            "by48": 32,
+            "by6": 0,
+            "by72": 32,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 144,
+            "median_responders": 16.0,
+            "restricted_mean": 18.3125
+          }
+        },
+        "logarithmic": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 0,
+            "by144": 31,
+            "by24": 8,
+            "by48": 23,
+            "by6": 0,
+            "by72": 29,
+            "censored": 1,
+            "events": 31,
+            "horizon_h": 144,
+            "median_responders": 37.25,
+            "restricted_mean": 42.526041666666664
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 32,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "primary",
+      "policy": "fixed",
+      "right_arm": "logarithmic",
+      "scenario": "down",
+      "time": {
+        "adapt": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 3,
+            "by144": 32,
+            "by24": 29,
+            "by48": 32,
+            "by6": 0,
+            "by72": 32,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 144,
+            "median_responders": 18.0,
+            "restricted_mean": 18.3125
+          }
+        },
+        "logarithmic": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 5,
+            "by144": 32,
+            "by24": 6,
+            "by48": 29,
+            "by6": 2,
+            "by72": 32,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 144,
+            "median_responders": 28.166666666666664,
+            "restricted_mean": 26.955729166666668
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 32,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "primary",
+      "policy": "fixed",
+      "right_arm": "logarithmic",
+      "scenario": "pulseUp",
+      "time": {
+        "adapt": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 1,
+            "by144": null,
+            "by24": 28,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 4,
+            "events": 28,
+            "horizon_h": 24,
+            "median_responders": 15.0,
+            "restricted_mean": 17.3125
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 32,
+            "by12": 5,
+            "by144": null,
+            "by24": 30,
+            "by48": 32,
+            "by6": 3,
+            "by72": 32,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 120,
+            "median_responders": 17.0,
+            "restricted_mean": 16.8125
+          },
+          "return_responders": {
+            "at_risk": 28,
+            "by12": 3,
+            "by144": null,
+            "by24": 26,
+            "by48": 28,
+            "by6": 1,
+            "by72": 28,
+            "censored": 0,
+            "events": 28,
+            "horizon_h": 120,
+            "median_responders": 17.0,
+            "restricted_mean": 17.607142857142858
+          }
+        },
+        "logarithmic": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 0,
+            "by144": null,
+            "by24": 8,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 24,
+            "events": 8,
+            "horizon_h": 24,
+            "median_responders": 17.791666666666664,
+            "restricted_mean": 22.2890625
+          },
+          "no_hit_but_off_by_10pct_at_end": 0,
+          "return_all": {
+            "at_risk": 32,
+            "by12": 20,
+            "by144": null,
+            "by24": 25,
+            "by48": 30,
+            "by6": 13,
+            "by72": 31,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 120,
+            "median_responders": 8.583333333333334,
+            "restricted_mean": 16.744791666666668
+          },
+          "return_responders": {
+            "at_risk": 8,
+            "by12": 5,
+            "by144": null,
+            "by24": 6,
+            "by48": 7,
+            "by6": 4,
+            "by72": 8,
+            "censored": 0,
+            "events": 8,
+            "horizon_h": 120,
+            "median_responders": 7.208333333333333,
+            "restricted_mean": 15.8125
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 32,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "primary",
+      "policy": "fixed",
+      "right_arm": "logarithmic",
+      "scenario": "pulseDown",
+      "time": {
+        "adapt": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 3,
+            "by144": null,
+            "by24": 29,
+            "by48": null,
+            "by6": 0,
+            "by72": null,
+            "censored": 3,
+            "events": 29,
+            "horizon_h": 24,
+            "median_responders": 18.0,
+            "restricted_mean": 17.96875
+          },
+          "no_hit_but_off_by_10pct_at_end": 1,
+          "return_all": {
+            "at_risk": 32,
+            "by12": 0,
+            "by144": null,
+            "by24": 26,
+            "by48": 32,
+            "by6": 0,
+            "by72": 32,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 120,
+            "median_responders": 16.5,
+            "restricted_mean": 19.125
+          },
+          "return_responders": {
+            "at_risk": 29,
+            "by12": 0,
+            "by144": null,
+            "by24": 25,
+            "by48": 29,
+            "by6": 0,
+            "by72": 29,
+            "censored": 0,
+            "events": 29,
+            "horizon_h": 120,
+            "median_responders": 15.0,
+            "restricted_mean": 18.689655172413794
+          }
+        },
+        "logarithmic": {
+          "detection": {
+            "at_risk": 32,
+            "by12": 5,
+            "by144": null,
+            "by24": 6,
+            "by48": null,
+            "by6": 2,
+            "by72": null,
+            "censored": 26,
+            "events": 6,
+            "horizon_h": 24,
+            "median_responders": 6.583333333333334,
+            "restricted_mean": 21.1328125
+          },
+          "no_hit_but_off_by_10pct_at_end": 1,
+          "return_all": {
+            "at_risk": 32,
+            "by12": 20,
+            "by144": null,
+            "by24": 31,
+            "by48": 31,
+            "by6": 0,
+            "by72": 32,
+            "censored": 0,
+            "events": 32,
+            "horizon_h": 120,
+            "median_responders": 10.083333333333332,
+            "restricted_mean": 11.958333333333334
+          },
+          "return_responders": {
+            "at_risk": 6,
+            "by12": 3,
+            "by144": null,
+            "by24": 5,
+            "by48": 5,
+            "by6": 0,
+            "by72": 6,
+            "censored": 0,
+            "events": 6,
+            "horizon_h": 120,
+            "median_responders": 11.666666666666668,
+            "restricted_mean": 18.59722222222222
+          }
+        }
+      }
+    },
+    {
+      "left_arm": "adapt",
+      "n_pairs": 32,
+      "n_subjects": 8,
+      "option": "nominal",
+      "plan": "primary",
+      "policy": "fixed",
+      "right_arm": "logarithmic",
+      "scenario": "stable",
+      "time": {
+        "adapt": {
+          "false_shifts": 3
+        },
+        "logarithmic": {
+          "false_shifts": 5
+        }
+      }
+    }
+  ]
+}

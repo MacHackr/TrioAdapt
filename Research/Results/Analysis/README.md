@@ -373,3 +373,43 @@ in einem von 32 Fällen die Schwelle. Ihre dynamische Empfindlichkeit
 hängt direkt von der Glukose ab. Aus diesem Signal allein folgt
 keine Aussage über den Zeitpunkt der virtuellen Abgabe oder die
 Qualität der Glukoseverläufe.
+
+## Zusatzvergleich · Trio mit logarithmischer dynamischer Empfindlichkeit
+
+**12 von 14 Mittelwertbedingungen, acht von 14 Einzelintervallen.**
+Wie im Hauptvergleich fehlen die beiden Zielzeitbedingungen beim
+Rückgang. Der [Versuchsplan](../../Study/DYNAMIC.md) legt die
+Annahmen über die simulierten Tagesmengen offen. Die ursprüngliche
+Formel bleibt unverändert. [Tabelle](primary-vs-logarithmic.csv) ·
+[Entscheidung und Zeiten](primary-vs-logarithmic.json)
+
+| Dauerhafter Wechsel | Änderungen Entwurf / Trio | Δ Ziel fest / täglich | Δ unter 70 fest / täglich | Δ unter 54 fest / täglich |
+|---|---:|---:|---:|---:|
+| +25 % | 5 / 6 | +1,356 / +1,456 | −0,060 / −0,049 | 0 / 0 |
+| −25 % | 6 / 10 | −0,354 / −0,192 | −0,318 / −0,237 | −0,061 / −0,022 |
+
+Je 32 Paare, sechs Auswertungstage. Zeitdifferenzen in Prozentpunkten,
+Änderungen in Summe bei täglicher Prüfung. Bei Mehrbedarf steigt die
+Zielzeit mit dieser Prüfung im Mittel um 125,78 Minuten. Vier Fälle
+haben weniger, drei mehr und 25 gleich viele Änderungen. Bei
+Minderbedarf sinkt die Zielzeit im Mittel um 16,56 Minuten und die
+Zeit unter 70 um 20,47 Minuten. Hier haben vier Fälle weniger,
+28 gleich viele Änderungen. Beide Änderungsintervalle schließen
+Gleichstand ein.
+
+Beim eintägigen Anstieg sind es sieben statt vier und beim
+eintägigen Rückgang zwei statt vier Änderungen. In den 24 Stunden
+nach dem Rückgang fehlen bei täglicher Prüfung im Mittel 52,19
+Minuten im Ziel (−3,624 Punkte). Auch ohne Änderung des Bedarfs
+sind es null statt vier Änderungen.
+
+## Was bleibt unabhängig von der Trio-Option?
+
+Bei täglicher Prüfung liegt die Zielzeit in der Hauptgruppe mit
+dem ersten Entwurf bei **jeder** der drei Trio-Konfigurationen im
+Anstieg höher und beim Rückgang niedriger. Die mittlere Zeit unter
+70 ist in beiden Richtungen jeweils geringer. Die Einsparung an
+Profiländerungen bei Anstieg reicht dagegen von drei weniger bis
+eins mehr. Alle drei Auswertungen teilen sich die identischen
+TrioAdapt-Verläufe. Ihre Übereinstimmung ist keine unabhängige
+Wiederholung des Versuchs.

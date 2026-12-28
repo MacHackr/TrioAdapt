@@ -6352,3 +6352,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - `reference_index.py --strict` bestätigt 1.856 von 1.856 Originalverläufen mit jeweils 2.304 Takten einschließlich Einlauf. Alle 12 Matrizen, zugehörigen Reize und 1.016 Originaldarstellungen der iPhone-App in 96 Paketen sind vollständig. 86 Profilarchive in zwölf Serien, keine Teiltabellen mehr im Ergebnisbaum.
 - Erstmals `--seal` ausgeführt. Erneute strenge Prüfung desselben Bestands bestanden. SHA‑256 von `ReferenceIndex.json` ist `6416ea3432c8445b7aed6ec72b2d2eb1d50e05f5ff63835f1b4a9bbba16ebcdc`. Den separaten Gesamtindex nach den zugehörigen Ergebnistabellen veröffentlichen.
+
+## 2026-12-28 00:38 · 655 · Zusatzvergleich · Trio mit logarithmischer dynamischer Empfindlichkeit
+
+- 320 Paare und 549 Kenngrößen gegen die logarithmische Variante. 12/14 Mittelwerte, 8/14 Einzelintervalle, beide Zielzeitbedingungen beim Rückgang verfehlt. Bei täglicher Prüfung fünf zu sechs und sechs zu zehn Änderungen.
+- Gegen alle drei Konfigurationen zeigt der erste Entwurf dieselbe Richtung der Zielzeit, bei Anstieg mehr und bei Rückgang weniger. Nur im sigmoidalen Vergleich kehrt sich bei Anstieg das Vorzeichen der Änderungsdifferenz um.
