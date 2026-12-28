@@ -48,6 +48,10 @@
     const caption = document.createElement("b");
     caption.textContent = cell.name;
     $("#challengeContext").replaceChildren(caption, " ", detail);
+    const button = $("#openStress");
+    $("#stressBridge").hidden = cell.mode !== "stress" || !window.curves_stress;
+    button.dataset.disturbance = cell.scenario;
+    button.dataset.signal = signal;
     const values = cell.values;
     const sensor = signal === "sensor";
     const metric = key => {

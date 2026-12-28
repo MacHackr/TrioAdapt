@@ -947,3 +947,7 @@ footer .brand svg { width: 32px; height: 31px }
   #scheduleOutput table :is(th,td) { font-size: clamp(12px,3.55vw,15px); padding: 9px 2px; white-space: normal; letter-spacing: -.025em }
   #scheduleOutput table th:first-child { width: 28% }
 }
+
+#stressBridge { margin: 18px 0 23px; padding-left: 18px; border-left: 3px solid var(--teal) }
+#stressBridge p { margin: 0 0 4px; max-width: 72ch }
+#openStress { text-align: left; min-height: 44px; padding: 6px 0; text-decoration: underline; text-underline-offset: .22em }

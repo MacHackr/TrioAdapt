@@ -494,6 +494,27 @@ def outputs(page):
         active(4)
         check("240 min" in content("#periodTotals") and
               page.locator('#trialGraph rect[fill="url(#hole)"]').count() == 1, "missing data")
+    if page.locator("#challengeCase option[value='stress-gap']").count():
+        check(page.evaluate("""() => {
+            const rows = window.TrioChallenges.stress;
+            return rows.length === 16 && rows.every(({values:v})=>v.tbr70.left < v.tbr70.right)
+              && rows.filter(({values:v})=>v.tir.left < v.tir.right).length === 12;
+        }"""), "stress summary")
+        extra.evaluate("e => e.open=true")
+        check(page.locator("#stressBridge").is_hidden(), "unexpected curve for a settings experiment")
+        for signal, scenario, view in (("plasma", "compression", "model"), ("sensor", "gap", "sensor")):
+            challenge.select_option("stress-" + scenario)
+            page.locator("#challengeSignal [data-channel=" + signal + "]").click()
+            page.locator("#openStress").click()
+            rendered(page)
+            check(page.locator("#studyChoice").input_value() == "stress" and
+                  page.locator("#caseChoice").input_value() == "003/5101" and
+                  page.locator("#eventChoice").input_value() == scenario and
+                  page.locator("[data-view=" + view + "]").get_attribute("aria-pressed") == "true" and
+                  page.locator("[data-day='0']").get_attribute("aria-pressed") == "true" and
+                  page.locator("#studyChoice").evaluate("e => document.activeElement===e"),
+                  "group to individual case", scenario)
+        extra.evaluate("e => e.open=false")
     phone_exports(page)
     # Change groups faster than the asynchronous decompression can finish.
     page.evaluate("""() => {

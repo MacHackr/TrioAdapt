@@ -99,7 +99,7 @@ python3 -B Website/tools/rule_grid.py
 python3 -B Website/tools/recovery.py
 python3 -B Website/tools/alternatives.py
 python3 -B Website/tools/outcomes.py
-python3 -B Website/tools/curves.py primary validation coordination offset
+python3 -B Website/tools/curves.py all
 python3 -B -m unittest discover -s Website/tools -p 'test_*.py'
 ```
 
@@ -212,7 +212,12 @@ kurzlebigen Server auf `127.0.0.1`. In der Prüfung der Einzeldatei
 sind alle Netzwerkanfragen gesperrt. Es werden weder Daten hochgeladen
 noch Seiten ins Internet gestellt.
 
-Für jede enthaltene Kurvengruppe stellt der Test über die sichtbaren
+Die 16 Störungen verknüpfen die Gruppenwerte über einen eigenen Knopf
+mit dem ersten Fall der jeweiligen Reihe, 003/5101. Die Auswahl
+zwischen Sensor und Modell bleibt erhalten. Der Fall ist unabhängig
+von seinem Ergebnis gewählt.
+
+Für alle sieben Kurvengruppen stellt der Test über die sichtbaren
 Auswahlfelder einen der [vorab benannten App-Fälle](../Research/PHONE_REPLAY.md)
 ein. Er liest den tatsächlichen CSV-Download und vergleicht für Trio
 alle 1.728 Zeilen mit der unabhängigen Neuberechnung aus dem gemeinsamen
@@ -223,7 +228,7 @@ aus der erläuternden Anzeige geprüft. Damit ist der Weg bis in den
 Export überprüfbar. Die Neuberechnung fand unter Linux statt.
 
 ```bash
-node Website/tools/test_pair.cjs primary validation coordination offset
+node Website/tools/test_pair.cjs
 node Website/tools/test_windows.cjs
 python3 -m pip install playwright==1.62.0
 python3 -B Website/tools/browser_checks.py

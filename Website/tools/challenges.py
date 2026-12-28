@@ -9,7 +9,7 @@ from math import fsum, isclose
 from files import RESULTS, deliver, number, read, require, rows
 
 # Do not display incomplete cohorts, including those with a partially available original arm.
-AVAILABLE = ("settings","model")
+AVAILABLE = ("settings","model","stress")
 STRESS = ("rampUp", "rampDown", "briefUp", "briefDown", "reverse", "gap", "bias", "compression",
           "peripheral", "hepatic", "slowAbsorption", "unannounced", "mildUp", "mildDown", "strongUp", "strongDown")
 PLANS = {

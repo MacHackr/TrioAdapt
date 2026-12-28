@@ -444,6 +444,10 @@
         </div>
         <p id="challengeContext"></p>
         <div id="challengeResults" aria-live="polite"></div>
+        <div id="stressBridge" hidden>
+          <p>Bei allen 16 Störungen verbrachte der erste Entwurf im Mittel weniger Zeit mit Sensorwerten unter 70 mg/dl. Bei zwölf davon verlor er zugleich Zeit im Zielbereich.</p>
+          <button type="button" class="text-link" id="openStress">Diese Störung für 003/5101 ansehen ↑</button>
+        </div>
         <p class="source">Acht virtuelle Profile mit je zwei Startwerten. Die Werte in Klammern zeigen das 95-%-Intervall der Differenz beim wiederholten Ziehen ganzer Profile. Die Ergebnisse sind für jeden Versuch separat zu lesen. Aus zwei verschiedenen Startwertreihen lässt sich keine Wirkung der geänderten Annahme allein berechnen. <a data-doc="Results/Analysis/README.md">Gepaarte Auswertung ↗</a></p>
       </details>
       <p class="source">Der erste Entwurf stand vor der Hauptauswertung fest. Weitere Verfahren haben eigene Tests und Vergleichsgruppen. <a data-doc="ARCHITECTURE.md">Entwurf und Alternativen ↗</a></p>
@@ -499,6 +503,7 @@
   <script src="data/offset.js"></script>
   <script src="data/transfer.js"></script>
   <script src="data/cadence.js"></script>
+  <script src="data/stress.js"></script>
   <!-- EXPERIMENT_SCRIPTS -->
   <script src="scripts/pair.js"></script>
   <script src="scripts/plot.js"></script>

@@ -176,6 +176,23 @@
     [,plan,key,scenario,policy,day,view] = presets[+k];
     loadPair();
   });
+  $("#openStress").addEventListener("click", async event => {
+    const { disturbance, signal } = event.currentTarget.dataset;
+    const start = "003/5101";
+    if (!window.curves_stress?.cases[start]?.[disturbance+"-fixed"]) return;
+    plan = "stress";
+    key = start;
+    scenario = disturbance;
+    policy = "fixed";
+    day = 0;
+    view = signal === "plasma" ? "model" : "sensor";
+    const pending = loadPair();
+    const sequence = inFlight;
+    await pending;
+    if (sequence !== inFlight) return;
+    study.focus({preventScroll:true});
+    $("#traceLab").scrollIntoView();
+  });
   for (const control of controls) control.addEventListener("change", () => {
     plan = study.value;
     key = profile.value;
