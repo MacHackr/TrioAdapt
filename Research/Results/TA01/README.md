@@ -130,3 +130,20 @@ Alle früheren Komplettprofile wurden aus den 2.304 Schritten je Lauf
 erneut geprüft. Die Ergebnistabelle stimmt bytegenau mit dem direkten
 Export überein. SHA‑256
 `c2ee7fb94b4155917689c9d3918fbb078b66eb558e46c79a630465fe205f423e`.
+
+## TA‑01 · Originalreihe mit 16 Störungen je Start
+
+Die [256 vollständigen Läufe](stress-trio.csv) bilden 16 Belastungen
+je Kombination aus acht virtuellen Profilen und zwei Startwerten ab.
+Das Profil bleibt fest. Die [16 direkten Kontrollen](stress-controls.json)
+stimmen über 5.534.572 Byte mit der gruppierten Berechnung überein.
+Der [Nachweis](stress-trio-history.json) umfasst 446.778 Aufrufe und
+143.046 Nutzungen einer Entscheidung bei bis dahin identischer
+Vorgeschichte, insgesamt 589.824 Fünfminutenschritte.
+
+Die gezielt späten Einzelkontrollen für Profil 010 und Startwert 5102
+stimmen mit dem gruppierten Export vollständig überein. Das sind
+335.156 Byte bei Ausfall und 333.876 Byte bei Kompression. Die
+tatsächlichen Beobachtungslücken bleiben im Export enthalten.
+SHA‑256 der vollständigen Tabelle
+`09aa69cbade60ed0804f86be6778a03eee7bc06bf652913eab9e051f08f64fcd`.

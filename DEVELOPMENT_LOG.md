@@ -6223,3 +6223,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:08 · 627 · Modellvarianten · Ähnliche Summen verdecken verschiedene Ereignisse
 
 - 96 Paarverläufe in sechs Zellen mit ausschließlich festen Profilen ausgelesen und nochmals geprüft. Die 1.140 bzw. 1.150 eingesparten Gruppenminuten unter 70 bei Minderbedarf gehen mit 27 bzw. drei Episoden weniger einher. Getrennte Modellannahmen und abweichende Einzelverläufe im Bericht.
+
+## 2026-12-28 00:09 · 628 · TA‑01 · Originalreihe mit 16 Störungen je Start
+
+- Alle 16 Gruppen der unveränderten Originalrechnung und alle 256 Einzelfälle abgeschlossen. Einzeldaten, Vergleichsreize, frühere Teilpublikationen, 16 direkte und zwei späte Kontrollen sowie die festgelegte Gruppierung erneut geprüft.
+- Damit sind alle vier ursprünglichen TA‑01-Pläne vollständig. Zwei gesonderte dynamische Trio-Optionen in TA‑02 sind noch in Arbeit.
