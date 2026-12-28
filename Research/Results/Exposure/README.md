@@ -343,3 +343,21 @@ Zahlen summieren jeweils 16 Verläufe über sechs Tage.
 Der [Rechenbeleg](stress-plasma.json) gehört zur Originalreferenz.
 Er vergleicht zwei Darstellungen desselben virtuellen Organismus,
 keine unterschiedlichen Regler und keine klinischen Messverfahren.
+
+## Belastungen · Dauer und Länge einzelner niedriger Abschnitte
+
+Beim Bedarfsrückgang um 40 % zählen wir für den ersten Entwurf über
+16 Verläufe 2.120 Sensorminuten unter 70 mg/dl, für Trio 3.670.
+Die Ereigniszahl sinkt von 86 auf 48. In 14 Fällen ist die gesamte
+niedrige Zeit kürzer. In drei davon verlängert sich dennoch der
+längste zusammenhängende Abschnitt. Bei 010/5102 stehen beispielsweise
+75 statt 140 Minuten insgesamt, aber 70 statt 50 Minuten am Stück.
+
+Bei fehlender Mahlzeitenmeldung im Fall 009/5102 sinkt die
+Sensordauer von 305 auf 220 Minuten. Gleichzeitig verlängert sich
+die niedrige Zeit des simulierten Plasmawerts von 90 auf 135 Minuten.
+Und bei Sensordruck in 006/5102 werden trotz zehn Minuten weniger
+unter 70 im Sensor fünf statt vier Rettungen ausgelöst. In beiden
+Modellverläufen dieses Paars gibt es keine einzige Minute unter 70.
+
+[Gruppen](stress-trio-groups.csv) · [Fälle](stress-trio-cases.csv) · [Prüfbeleg](stress-trio.json)

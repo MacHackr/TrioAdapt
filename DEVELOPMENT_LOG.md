@@ -6261,3 +6261,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 3 × 895 gepaarte Kennzahlen aus 256 Referenzen, inklusive der vorübergehenden Verläufe. Bei sechs Stunden Bedarfsänderung erreicht der erste Entwurf nie die festgelegte Faktorschwelle. Bei einem dauerhaften Sprung um 40 % sind die mittleren Zielzeiten höher, bei 12 % beidseits niedriger.
 - In allen 16 Bedingungen weniger Zeit unter 70, in zwölf davon weniger Zeit im Ziel. Alle Bedingungen bleiben einzeln einsehbar.
+
+## 2026-12-28 00:12 · 636 · Belastungen · Dauer und Länge einzelner niedriger Abschnitte
+
+- 256 Paare aus den 16 Störungen je zweimal geprüft. Beim großen Bedarfsrückgang in 14 Fällen weniger niedrige Sensorzeit, darunter drei mit verlängerter längster Episode. Ausgewählte Gegenbeispiele zu Rettungen und Modellwerten dokumentiert.

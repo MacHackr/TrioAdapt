@@ -1,0 +1,15 @@
+{
+  "arm": "adapt",
+  "groups": 16,
+  "inputs": {
+    "TA01/stress-adapt-ablation.csv": "008dd6b9aec25c94c1ddbcdbb7aee4f0f41e3af5c19532c95e5ad650a62661f5",
+    "TA01/stress-trio.csv": "09aa69cbade60ed0804f86be6778a03eee7bc06bf652913eab9e051f08f64fcd"
+  },
+  "outputs": {
+    "stress-trio-cases.csv": "e7ef1131ed46f53a986e842d08aa20b46a124d750b86db406620294b885acba8",
+    "stress-trio-groups.csv": "af5151675e7d76ed2f21a2a6152f46e32e9b93bb89957151a96e734b197745f5"
+  },
+  "pairs": 256,
+  "plan": "stress",
+  "reference": "trio"
+}
