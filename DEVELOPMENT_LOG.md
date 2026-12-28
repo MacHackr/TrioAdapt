@@ -6232,3 +6232,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:09 · 629 · TA‑10c · Modellannahmen mit vollständiger Originalreihe
 
 - Die beiden Varianten des Zustandsmodells je 96-mal mit Trio verglichen, sechs Ausgaben einschließlich Gegenrechnung auf Einzelverläufen und Signaturen geprüft. Mehr Zielzeit in allen sechs Zellen, aber ohne Rettungen bei Anstieg zugleich mehr niedrige Zeit in beiden Bereichen. Kein Vergleich von Eingriffen bei festem Profil.
+
+## 2026-12-28 00:09 · 630 · Website · Zusätzliche Modellannahmen vergleichen
+
+- Die Belastungsansicht zeigt die beiden Modelländerungen aus TA‑01 mit je drei Szenarien und je 16 Paaren. Ausgangsempfindlichkeit und fehlende Rettung sind getrennt wählbar. Kein Schalter für eine Anwendung an Menschen.
+- Beide Datenläufe, alle Generatoren, die Website-Tests und die Einzeldatei geprüft. SHA‑256 `649500325521a99509c8aaef1aa73770fcd0c23c8dbd26f53e64105b246f16e0`. Die 16 Belastungsszenarien folgen nach der Prüfung aller App-Pakete.
