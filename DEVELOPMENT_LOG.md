@@ -6414,3 +6414,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - `AGENTS.md` und `Research/CONTINUITY.md` führen zuerst zu den vollständig gesicherten Beständen und den Leseprüfungen. Historische Zwischenstände, Wiederholung, neue Bestätigungsstudien und Apple-Abnahme klar getrennt. 1.841 lokale Verweise kontrolliert.
 - Die Schlussprüfung läuft separat auf der unveränderten Momentaufnahme von `d11370b3e`. Die Anleitung erfordert keinen bestehenden Simulationscache.
+
+## 2026-12-28 00:42 · 669 · Hauptergebnis · Drei Originalkonfigurationen nebeneinander
+
+- Die Startseite des Repositorys zeigt die Rolle der Konfiguration von Trio, die Bedarfsänderungen um 12 und 40 Prozent und die Gesamtzahl der direkten Vergleiche. Auf der ersten Seite stehen auch die Grenzen der App-Prüfung und die beiden Verzeichnisse mit Prüfsummen. 1.852 lokale Verweise kontrolliert.
+- Der erste Entwurf verliert bei dauerhaftem Minderbedarf mit täglicher Prüfung in allen drei Hauptkonfigurationen des Originals im Mittel Zielzeit. Eine allgemeine Einsparung an manuellen Änderungen ohne Nachteile ließ sich nicht belegen.

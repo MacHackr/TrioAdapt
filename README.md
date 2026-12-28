@@ -18,6 +18,15 @@ niedrigen Bereichen zu erhöhen.
 Zum Erkunden der Simulationen die HTML-Datei speichern und im aktuellen Browser öffnen.
 Die Auswahl der Versuche, beide Glukoseansichten und der CSV-Export funktionieren lokal.
 
+**Stand der Entwicklung** · Die bestehende Trio-App enthält einen
+virtuellen Prüfstand mit eigener Lern- und Entscheidungslogik.
+Die [Architektur](Research/ARCHITECTURE.md) zeigt den Weg von der
+Beobachtung bis zur quittierten virtuellen Abgabe. Die App verwendet
+für den Gerätestest die vorhandenen Anbindungen. Das experimentelle
+Verfahren hat keinen Ausgang für eine physische Abgabe. Die gemeinsame
+Software wurde unter Linux geprüft. **Ein erfolgreicher Xcode-Build,
+die Installation auf einem iPhone und reale Funkstrecken sind offen.**
+
 ## Antwort der Hauptstudie
 
 **Weniger modellierte Änderungen bei dauerhaftem Mehr- und Minderbedarf,
@@ -119,6 +128,39 @@ Verlust von 53,6 auf 20 Zielminuten. Gegenüber dem unveränderten
 Lernverfahren stieg die niedrige Zeit um 1,6 Minuten, im zweiten Modell
 um 7,2 Minuten. Die App hat kein solches Vorwissen.
 
+## Was bleibt bei anderen Konfigurationen von Trio?
+
+Der erste Entwurf bleibt in allen drei Vergleichen unverändert.
+Nur die Konfiguration des [Originals](Research/Results/TA02/README.md)
+wechselt. Die Tabelle zählt modellierte Profiländerungen bei fünf
+Prüfgelegenheiten in sechs Tagen, jeweils für dieselben 32 Verläufe
+bei dauerhaftem Anstieg oder Rückgang. Die letzte Spalte berücksichtigt
+zusätzlich die Glukosezeiten mit und ohne Nachstellen.
+
+| Trio 1.1.0 im Vergleich | Anstieg · Entwurf / Trio | Rückgang · Entwurf / Trio | Mittelwertbedingungen erfüllt |
+|---|---:|---:|---:|
+| [Autosens, Hauptvergleich](Research/Results/Analysis/primary-vs-trio.csv) | 5 / 8 | 6 / 9 | 12 / 14 |
+| [Dynamisch, logarithmisch](Research/Results/Analysis/primary-vs-logarithmic.csv) | 5 / 6 | 6 / 10 | 12 / 14 |
+| [Dynamisch, sigmoidal](Research/Results/Analysis/primary-vs-sigmoid.csv) | 5 / 4 | 6 / 9 | 11 / 14 |
+
+Bei Rückgang verliert der erste Entwurf bei täglicher Prüfung
+je nach Referenz im Mittel 12,8 bis 22,5 Minuten im Zielbereich.
+Bei Anstieg hängt es von der Referenz ab, ob überhaupt Änderungen
+entfallen. Die [16 Störungen](Research/Results/TA01/README.md)
+ergänzen das Bild. Bei dauerhaft 40 % höherem oder niedrigerem
+Bedarf gewinnt der erste Entwurf bei festem Profil Zielzeit
+gegenüber Autosens. Bei 12 % geht in beiden Richtungen Zielzeit
+verloren.
+
+**Keiner der [30 direkten Vergleiche](Research/Results/README.md)
+erfüllt alle 14 Bedingungen.** Sie verwenden teils dieselben
+Profile und Verläufe. Das ist eine Grenze der hier geprüften
+Verfahren und Modellannahmen. Offen bleibt, ob sich eine
+Verbesserung unter anderen Bedingungen bestätigen lässt.
+Die [nächsten Forschungsfragen](Research/ATLAS.md) setzen bei
+unbekannter Störungsdauer, Modellwechsel und unterschiedlichen
+Ausgangsprofilen an.
+
 ## Einstieg
 
 | Ziel | Pfad |
@@ -136,6 +178,7 @@ um 7,2 Minuten. Die App hat kein solches Vorwissen.
 | Den Reglervergleich reproduzieren | [Studienwerkzeuge](Research/Study/README.md) · [Auswahl des Reglers](Research/Results/Search/README.md) |
 | Die Evidenz prüfen | [Gepaarte Auswertung](Research/Results/Analysis/README.md) · [Einzelfälle](Research/Results/TA01/README.md) · [Pilot](Research/Results/Pilot/README.md) |
 | Niedrige Werte nachvollziehen | [Sensor und Modellplasma](Research/Results/Exposure/README.md) · [Zeitpunkte in der App](Research/BENCH.md#zeitlich-versetzte-niedrige-werte-im-einzelfall) |
+| Den gesicherten Stand prüfen | [Weiterarbeit und Prüfungen](Research/CONTINUITY.md) · [Referenzindex](Research/Results/ReferenceIndex.json) · [Gesamtindex](Research/Results/ResultsIndex.json) |
 | Weiterentwickeln | [Arbeitsregeln](AGENTS.md) · [Entwicklungslog](DEVELOPMENT_LOG.md) |
 
 ## Was läuft wo?
