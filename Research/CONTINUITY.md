@@ -34,6 +34,31 @@ werden die tatsächlichen App-Ressourcen benötigt. Die
 [Apple-Prüfung](IPHONE.md) umfasst davon getrennt Simulator,
 Gerätebau, Signierung und physisch isolierte Hardware.
 
+### Nachgewiesener Stand vom 28. Dezember 2026
+
+- Der [Datenstand](https://github.com/MacHackr/TrioAdapt/commit/d11370b3e89706d60d364632556f8fbab5b81052)
+  wurde mit `git archive` ohne lokale Berechnungsordner entpackt.
+  `final_check.py --scope all --jobs 3` bestand mit 1.794 unveränderten
+  Datendateien einschließlich beider Verzeichnisse. Die Prüfung umfasst
+  auch die 51 Berichte in `Results/Analysis` mit 28.583 Kennzahlen und
+  die erneute Auswertung aller 1.856 CSV-Verläufe des Originals.
+  Die [30 direkten Vergleiche](Results/README.md) mit 14 Bedingungen
+  sind eine eigenständige Auswahl. In den 51 Berichten kommen auch
+  Vergleiche zwischen zwei Entwürfen vor.
+- In einer [zweiten Git-Kopie](https://github.com/MacHackr/TrioAdapt/commit/1c6217b5a09224bb314393f204ae3ec50b7d5400)
+  ohne installierte Python-Zusatzpakete bestätigten Python 3.12.14
+  und Node 24.22.3 den vollständigen Website-Bestand, die 53 Webtests
+  und die eigenständige HTML-Datei. Bei der Browserprüfung mit
+  Playwright und axe-core wurden Quellseite und Einzeldatei getrennt
+  geprüft. SHA‑256 von `TrioAdapt.html` ist
+  `f8d04bfe288be166da552ff890f871bee935a742d398f49afcd733ae418874e2`.
+- Die [Softwareprüfung](README.md) unter Linux, der
+  [Abgleich des App-Codes](PHONE_REPLAY.md) und die
+  [ausstehende Abnahme auf Apple-Hardware](IPHONE.md) beantworten
+  unterschiedliche Fragen. Die isolierte Gerätekopplung wurde mit
+  Testdoppeln erprobt. Es gab keinen Kontakt mit Menschen, Insulin
+  oder realen Geräten.
+
 **Für die Fortsetzung** zuerst die offenen Fragen im
 [Wegweiser](ATLAS.md) lesen. Für neue Untersuchungen die bestehenden
 Fälle als bereits ausgewertet behandeln. Für eine unabhängige
