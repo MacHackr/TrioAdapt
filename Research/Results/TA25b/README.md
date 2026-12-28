@@ -214,3 +214,20 @@ Richtungen zusammen 81-mal ausgeschlossen. Die engste Untergrenze
 für die ungünstigere Zusatzdifferenz liegt bei +1. Beim eintägigen
 Wechsel liegt sie bei +5. Negative Werte wären für eine zusätzliche
 Einsparung erforderlich.
+
+## Sigmoidale Option · Keine gemeinsame Einsparung in beiden Richtungen
+
+[Übersicht](primary-sigmoid-summary.csv) · [Regeln](primary-sigmoid-groups.csv) ·
+[Profile](primary-sigmoid-profiles.csv) · [Prüfsummen](primary-sigmoid.json)
+
+Über alle 81 Regeln ist eine direkte Einsparung in beiden
+Richtungen ausgeschlossen. Bei konstantem Bedarf spart der erste
+Entwurf stets vier Änderungen. Beim dauerhaften Anstieg entsteht
+mindestens eine zusätzliche Änderung. Für die ungünstigere der
+beiden Richtungen ergibt das eine Differenz gegenüber dem stabilen
+Vergleich zwischen +5 und +7. Bei eintägigen Wechseln liegt sie
+zwischen +5 und +6.
+
+Auch bei den dynamischen Optionen sind die Ausgangsbedingungen
+identisch. Die neuen Vergleichszeilen ändern daher die Referenz,
+vergrößern jedoch nicht die Zahl der geprüften virtuellen Profile.

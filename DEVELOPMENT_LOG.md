@@ -6369,3 +6369,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:39 · 658 · TA‑25b · Logarithmische Option · Die Einsparung bleibt unter dem stabilen Vergleich
 
 - 32 belegte identische Ausgangsgeschichten, 162 Vergleiche beider Richtungen und 1.296 Profilvergleiche geprüft. Zusätzliche Einsparung gegenüber dem stabilen Abstand unter allen 81 Tagesregeln ausgeschlossen.
+
+## 2026-12-28 00:39 · 659 · TA‑25b · Sigmoidale Option · Keine gemeinsame Einsparung in beiden Richtungen
+
+- Die zweite dynamische Option mit 32 vorab gepaarten Ausgangsgeschichten, 162 Richtungsvergleichen und 1.296 Profilvergleichen zweimal bestätigt. Für keine Tagesregel ergibt sich eine direkte oder zusätzliche Einsparung in beiden Richtungen.
