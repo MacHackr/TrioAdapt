@@ -188,3 +188,24 @@ wird, untersucht [TA‑17](../TA17/README.md).
 
 [Einzelbelege](transfer-trio-signals.csv) ·
 [Vergleich](transfer-trio-contrasts.csv) · [Gruppen](transfer-trio-groups.csv)
+
+## Belastungen · Bei starkem Anstieg sind sieben Treffer ausgeschlossen
+
+Beim Sprung um +40 % über sechs Tage sind sieben der 16
+Faktorschwellen für Trio vom jeweiligen Ausgangswert aus
+unerreichbar. Unter allen 16 erreicht der erste Entwurf binnen
+24 Stunden elf Treffer und Trio drei. In den neun beidseitig
+erreichbaren Fällen sind es sechs und drei. Bis zum Ende lauten
+die Zahlen 16 zu sieben insgesamt und neun zu sieben in der
+gemeinsamen Teilmenge. Sieben der neun zusätzlichen Treffer
+am Ende entfallen somit auf rechnerisch ausgeschlossene Fälle.
+
+Bei −40 % ist die Schwelle in allen Paaren erreichbar. Nach 24
+Stunden sind es 15 statt neun, am Ende 16 statt 15 Treffer.
+Auch der sechsstündige Rückgang ist in allen 16 Fällen rechnerisch
+erreichbar. Beide Regler verfehlen die Schwelle ausnahmslos, bevor
+die Störung endet. Andere Veränderungen, etwa der tatsächliche
+Verlauf der virtuellen Abgabe, werden durch diesen Test nicht erfasst.
+
+[Einzelbelege](stress-trio-signals.csv) ·
+[Vergleich](stress-trio-contrasts.csv) · [Gruppen](stress-trio-groups.csv)

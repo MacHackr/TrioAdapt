@@ -6270,3 +6270,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Alle 3.584 Zeittabellen aus 256 Paaren und 224 Zusammenfassungen aus den Rohkurven geprüft. Zweite Prüfung unabhängig vom Arbeitsordner bestanden. Der siebte Satz schließt 14.224 Tabellen zu 1.016 App-Paaren ab.
 - Die Zonenverluste bei Ausfall haben je Signal unterschiedliche Nenner. Bei Druck wird der Unterschied der Sensorzeiten unter 54 im Modell nicht beobachtet.
+
+## 2026-12-28 00:14 · 638 · Belastungen · Bei starkem Anstieg sind sieben Treffer ausgeschlossen
+
+- Faktorgrenzen für die vorgesehenen Bedarfsänderungen aus der vollständigen Belastungsreihe geprüft. Bei +40 % liegen sieben von 16 Zielschwellen für Trio außerhalb der Reichweite. In den neun beidseitig möglichen Fällen sechs zu drei Treffer binnen 24 Stunden, am Ende neun zu sieben.
+- Der kurze Rückgang bleibt bei beiden ausnahmslos ohne Treffer, obwohl die Schwelle für beide in allen Fällen erreichbar wäre.
