@@ -1,0 +1,17 @@
+{
+  "arm": "adapt",
+  "default": "12_3_73_2",
+  "inputs": {
+    "TA01/primary-adapt-ablation.csv": "34beaa3096ebc0a64385e71ed0dd8cf9033c7ff9ade996d2c9f0a81e5cb1f4b1",
+    "TA02/primary-logarithmic.csv": "0ad1b7681bfd2b03ab03acdb7c954069f1a35880e50a677026e518a01867ac7c"
+  },
+  "outputs": {
+    "primary-logarithmic-cases.csv": "dd72db46ccd5814048cb39341fbcb8bef55e616a4f2abded96e8c22f06316657",
+    "primary-logarithmic-groups.csv": "06f1d94ec0ce3f33aa517c9059ace5141a8ee8734bbbf0afb34811c0a767b5ff",
+    "primary-logarithmic-joint.csv": "9d4cfa6b5740cf0641757bdd44eda85f328cb7992c0f43a9b780a1989a977428"
+  },
+  "pairs": 160,
+  "plan": "primary",
+  "reference": "logarithmic",
+  "rules": 81
+}

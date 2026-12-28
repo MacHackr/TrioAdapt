@@ -6361,3 +6361,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:38 · 656 · Logarithmische Referenz · Einzelfall mit kürzerer Gesamtzeit
 
 - 320 Paare in zehn Zellen geprüft. In 009/4103 bei weniger Änderungen und mehr Zielzeit dennoch eine längere Episode. Damit sind alle elf geplanten Referenzvergleiche dieser Untersuchung mit 1.816 Paaren ausgewertet.
+
+## 2026-12-28 00:38 · 657 · TA‑23 · Vergleich mit der logarithmischen Option von Trio
+
+- 12.960 Regelkombinationen aus 160 Paarverläufen zweimal geprüft. Beim dauerhaften Anstieg hängt eine Einsparung gegenüber der logarithmischen Konfiguration von der genauen Tagesregel ab. Beim Rückgang ergibt sich in allen 81 Regeln eine Einsparung.

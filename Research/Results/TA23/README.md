@@ -244,3 +244,26 @@ Vorgeschichte abweichende Entscheidungen ein.
 [Szenarien](primary-sigmoid-groups.csv) ·
 [Beide Richtungen](primary-sigmoid-joint.csv) ·
 [Nachweis](primary-sigmoid.json)
+
+## Vergleich mit der logarithmischen Option von Trio
+
+Die ursprüngliche Regel zählt bei dauerhaftem Mehrbedarf fünf
+gegenüber sechs Änderungen. Für 27 der 81 Regeln ist eine
+Einsparung in beiden Richtungen gesichert. Für weitere 27 bleibt
+sie offen und für 27 ist sie ausgeschlossen. Die Unsicherheit
+kommt vom Anstieg. Beim Rückgang sichern alle Regeln im Modell
+vier bis sechs Änderungen weniger.
+
+Die acht Regeln, bei denen sich nur ein Grenzwert um einen
+Fünfminutenwert verschiebt, ergeben sechsmal eine gesicherte
+Einsparung, einmal einen offenen Ausgang und einmal einen
+Ausschluss. Beim eintägigen Anstieg sind es unter allen 81 Regeln
+mindestens eine und höchstens drei Änderungen mehr. Bei stabilem
+Bedarf liegen die Grenzen bereits bei drei bis sechs Änderungen
+weniger. Die Gegenprobe mit diesem stabilen Abstand steht in
+[TA‑25b](../TA25b/README.md).
+
+[Einzelfälle](primary-logarithmic-cases.csv) ·
+[Szenarien](primary-logarithmic-groups.csv) ·
+[Beide Richtungen](primary-logarithmic-joint.csv) ·
+[Nachweis](primary-logarithmic.json)
