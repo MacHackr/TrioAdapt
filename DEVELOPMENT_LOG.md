@@ -6205,3 +6205,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 - Der Kalendervergleich nutzt die acht gemeinsamen Profile von TA‑04 und TA‑05. Je Seite zwei oder fünf Termine, fünf Szenarien. Gleiche und unterschiedliche Kalender bleiben gekennzeichnet. Die Summen für Änderungen und Rettungen sind von mittleren Glukoseminuten getrennt.
 - Beide Webausgaben geprüft. 20 Kombinationen und 300 angezeigte Werte gegen die Versuchsdaten, alle 10.368 Zeilen aus sechs Downloads gegen die Swift-Neuberechnungen. Browserprüfungen einschließlich automatischer Barrierefreiheitskontrollen bestanden. Darstellung der Bedienelemente und Ergebnisse bei 320 und 1.210 Pixeln angesehen.
 - Einzeldatei SHA‑256 `6df58502184f9f2a2c19b06b03ea50b598d1e2c8cd96663549ac892712aed709`. Noch offene Zusatzreihen bleiben aus der Website ausgeschlossen.
+
+## 2026-12-28 00:07 · 624 · TA‑01 · Vollständige Originalreihe zu zwei Modellannahmen
+
+- Die historische Originalserie mit Einzelaufrufen hat 96/96 Fälle abgeschlossen. Die letzten zwölf gehören zu Profil 010. Alle acht Profile, Reize und früheren Teiltabellen mit `checkpoint.py model trio Research/.build/confirm --finish` geprüft.
+- Die Zeilen messen Verläufe bei festem Profil. Keine Fallauswahl und keine Aussage über Profiländerungen aus diesem Teilversuch. Paarvergleiche und Rohdaten folgen.

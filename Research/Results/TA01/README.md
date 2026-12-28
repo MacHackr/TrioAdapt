@@ -115,3 +115,18 @@ der Zusammenfassung gleicher Vorgeschichten umfasst der
 147.456 Fünf-Minuten-Schritte. Die zusätzliche direkte
 Gegenprobe für Profil 010, Startwert 6102, Abfall und
 großzügigere Regel stimmt über 337.413 Byte überein.
+
+## TA‑01 · Vollständige Originalreihe zu zwei Modellannahmen
+
+Die [96 direkten Einzelläufe](model-trio.csv) bilden je acht Profile,
+zwei Reizfolgen und drei Bedarfsverläufe bei festem Profil ab.
+Der erste Kontrollversuch (`quest`) nimmt die Ausgangsempfindlichkeit
+direkt aus dem jeweiligen virtuellen Profil. Der zweite (`noRescue`)
+lässt bei regulärem Ausgangsprofil die sonst nachgebildeten Rettungen
+weg. Diese beiden Änderungen werden **getrennt** untersucht. Die
+zweite Variante ist ausschließlich eine Modellrechnung.
+
+Alle früheren Komplettprofile wurden aus den 2.304 Schritten je Lauf
+erneut geprüft. Die Ergebnistabelle stimmt bytegenau mit dem direkten
+Export überein. SHA‑256
+`c2ee7fb94b4155917689c9d3918fbb078b66eb558e46c79a630465fe205f423e`.
