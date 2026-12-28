@@ -187,3 +187,27 @@ In 99,375 Minuten ist nur Trio unter 70, in 56,875 Minuten nur die
 Kombination. Fünf der acht Paare weisen beide Arten der Abweichung
 auf. Die Modellwerte ergeben 89,375 Zielminuten weniger und 43,125
 Minuten weniger unter 70. Angaben je Fall über sechs Tage.
+
+## Störungen · Dieselben Uhren bei unterschiedlicher Beobachtbarkeit
+
+[Gruppen](stress-groups.csv) · [Paare](stress-pairs.csv) ·
+[Lernkurven](stress-learner.json.gz) · [Prüfsummen](stress.json)
+
+Beim Druck auf den simulierten Sensor liegt im Mittel pro Verlauf
+32,50 Minuten nur das Original unter 54 und 0,94 Minuten nur der
+erste Entwurf. Weitere 32,50 Minuten betrifft das beide Sensoren
+gleichzeitig. Im Modell unterschreitet **keiner** der beiden Verläufe
+diese Grenze. Die Differenz von −31,56 Minuten im Sensor sagt in
+diesem Versuch daher nichts über einen Rückgang entsprechend tiefer
+Modellwerte aus.
+
+Beim Ausfall fehlt je Verlauf ein ganzer Tag Sensorwerte. Der
+Zeitvergleich beider Sensoren ergibt 7,50 Minuten weniger im Ziel
+für den ersten Entwurf. Das entspricht −0,104 Punkten bezogen auf
+7.200 beobachtete Minuten. Im Modell sind es 8,44 Minuten weniger
+bei vollständigen 8.640 Minuten.
+
+Beim Rückgang um 40 % betreffen im Mittel 140,31 Minuten unter
+70 nur Trio und 43,44 Minuten nur den ersten Entwurf. In elf von
+16 Paaren treten **beide** Richtungen auf. Die Bilanz von −96,88
+Minuten beschreibt den Mittelwert über die gesamte Gruppe.

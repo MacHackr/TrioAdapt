@@ -6265,3 +6265,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:12 · 636 · Belastungen · Dauer und Länge einzelner niedriger Abschnitte
 
 - 256 Paare aus den 16 Störungen je zweimal geprüft. Beim großen Bedarfsrückgang in 14 Fällen weniger niedrige Sensorzeit, darunter drei mit verlängerter längster Episode. Ausgewählte Gegenbeispiele zu Rettungen und Modellwerten dokumentiert.
+
+## 2026-12-28 00:12 · 637 · TA‑24 · Störungen · Dieselben Uhren bei unterschiedlicher Beobachtbarkeit
+
+- Alle 3.584 Zeittabellen aus 256 Paaren und 224 Zusammenfassungen aus den Rohkurven geprüft. Zweite Prüfung unabhängig vom Arbeitsordner bestanden. Der siebte Satz schließt 14.224 Tabellen zu 1.016 App-Paaren ab.
+- Die Zonenverluste bei Ausfall haben je Signal unterschiedliche Nenner. Bei Druck wird der Unterschied der Sensorzeiten unter 54 im Modell nicht beobachtet.
