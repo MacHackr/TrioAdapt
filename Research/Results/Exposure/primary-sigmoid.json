@@ -1,0 +1,15 @@
+{
+  "arm": "adapt",
+  "groups": 10,
+  "inputs": {
+    "TA01/primary-adapt-ablation.csv": "34beaa3096ebc0a64385e71ed0dd8cf9033c7ff9ade996d2c9f0a81e5cb1f4b1",
+    "TA02/primary-sigmoid.csv": "bd396ca7959eb090cec88dc3c67b369146a0fa76346fa52e52dadb084c5e8258"
+  },
+  "outputs": {
+    "primary-sigmoid-cases.csv": "91163bec9ff2d4cf30df731eb7d20378c9e53fac5e50174599e40b79465a1393",
+    "primary-sigmoid-groups.csv": "994c5c6c12c886b5c1e334a54b17f01faedaeffeeaed8ded75c83cf2cc729d0d"
+  },
+  "pairs": 320,
+  "plan": "primary",
+  "reference": "sigmoid"
+}

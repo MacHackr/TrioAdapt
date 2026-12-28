@@ -6309,3 +6309,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:20 · 645 · TA‑23 · Vergleich mit der sigmoidalen Option von Trio
 
 - 160 Paarverläufe und 12.960 Regelkombinationen zweimal geprüft. Beim dauerhaften Anstieg schließt jede Regel eine Einsparung gegenüber der sigmoidalen Option aus, beim Rückgang sichert sie eine Einsparung innerhalb des Rechenmodells.
+
+## 2026-12-28 00:20 · 646 · Sigmoidale Referenz · Die längste niedrige Episode einzeln prüfen
+
+- 320 Paare in zehn Zellen unabhängig vom Hauptvergleich geprüft. 685 Sensorminuten unter 70 weniger beim täglichen Minderbedarfsvergleich. In einem Paar ist dabei die längste Episode länger. Am Beispiel 009/4102 Zahl und Länge nach kurzem Anstieg getrennt.

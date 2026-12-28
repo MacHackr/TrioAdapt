@@ -361,3 +361,20 @@ unter 70 im Sensor fünf statt vier Rettungen ausgelöst. In beiden
 Modellverläufen dieses Paars gibt es keine einzige Minute unter 70.
 
 [Gruppen](stress-trio-groups.csv) · [Fälle](stress-trio-cases.csv) · [Prüfbeleg](stress-trio.json)
+
+## Sigmoidale Referenz · Die längste niedrige Episode einzeln prüfen
+
+Beim dauerhaften Rückgang und täglicher Prüfung entfallen beim
+ersten Entwurf auf 32 Fälle 1.365 statt 2.050 Minuten unter 70.
+Die Zahl der Episoden sinkt von 42 auf 26 und die der Rettungen
+von 40 auf 25. Bei 009/4103 sind es zwar 310 statt 370 Minuten
+unter 70. Die längste Episode wächst von 85 auf 90 Minuten.
+
+Der eintägige Anstieg führt bei 009/4102 zu einer anderen
+Verschiebung. Die Gesamtdauer sinkt von 160 auf 145 Minuten,
+die längste Folge von 65 auf 35. Die Zahl der Episoden steigt
+von vier auf fünf und die der modellierten Änderungen von eins
+auf zwei. Dies sind Einzelfälle aus einem Vergleich mit denselben
+32 Startbedingungen wie im Hauptversuch.
+
+[Gruppen](primary-sigmoid-groups.csv) · [Fälle](primary-sigmoid-cases.csv) · [Prüfbeleg](primary-sigmoid.json)
