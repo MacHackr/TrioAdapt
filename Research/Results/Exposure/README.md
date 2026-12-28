@@ -305,3 +305,21 @@ Unterschreitung unberücksichtigt. Unterhalb von 54 liegen
 175 Minuten gemeinsam, 155 nur am Sensor und 225 nur im Modell.
 
 [Tabelle je Verlauf](cadence-plasma.csv) · [Prüfsummen](cadence-plasma.json)
+
+## Modellvarianten · Ähnliche Summen verdecken verschiedene Ereignisse
+
+Bei Rückgang und Empfindlichkeit aus dem Modellprofil entfallen beim
+ersten Entwurf auf 16 Verläufe 750 statt 1.890 Sensorminuten unter 70.
+Es bleiben 15 statt 42 Episoden und 18 statt 44 simulierte Rettungen.
+In der gesonderten Modellrechnung ohne Rettungen sind es 1.610 statt
+2.760 Minuten, aber 16 statt 19 Episoden. Beide Unterschiede der
+Gesamtzeit betragen rund 19 Stunden über die gesamte Gruppe.
+
+Für 009/7102 mit Rückgang ohne Rettungen sinkt die Zeit unter 70
+von 1.275 auf 700 Minuten. Die Episodenzahl steigt von sechs auf
+neun. Für 009/7101 mit Anstieg und der anderen Ausgangsempfindlichkeit
+sinkt die Gesamtzeit von 175 auf 95 Minuten, während die längste
+Episode von 65 auf 80 Minuten wächst. Alle Vergleiche gelten je
+Verlauf für dieselbe Annahme auf beiden Seiten.
+
+[Gruppen](model-trio-groups.csv) · [Fälle](model-trio-cases.csv) · [Prüfbeleg](model-trio.json)

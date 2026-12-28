@@ -6219,3 +6219,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:08 · 626 · Vollständige Originalexporte für model-trio
 
 - 8 Profilarchive mit 96 separat neu ausgewerteten CSV-Verläufen und 221184 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
+
+## 2026-12-28 00:08 · 627 · Modellvarianten · Ähnliche Summen verdecken verschiedene Ereignisse
+
+- 96 Paarverläufe in sechs Zellen mit ausschließlich festen Profilen ausgelesen und nochmals geprüft. Die 1.140 bzw. 1.150 eingesparten Gruppenminuten unter 70 bei Minderbedarf gehen mit 27 bzw. drei Episoden weniger einher. Getrennte Modellannahmen und abweichende Einzelverläufe im Bericht.
