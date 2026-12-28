@@ -6228,3 +6228,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Alle 16 Gruppen der unveränderten Originalrechnung und alle 256 Einzelfälle abgeschlossen. Einzeldaten, Vergleichsreize, frühere Teilpublikationen, 16 direkte und zwei späte Kontrollen sowie die festgelegte Gruppierung erneut geprüft.
 - Damit sind alle vier ursprünglichen TA‑01-Pläne vollständig. Zwei gesonderte dynamische Trio-Optionen in TA‑02 sind noch in Arbeit.
+
+## 2026-12-28 00:09 · 629 · TA‑10c · Modellannahmen mit vollständiger Originalreihe
+
+- Die beiden Varianten des Zustandsmodells je 96-mal mit Trio verglichen, sechs Ausgaben einschließlich Gegenrechnung auf Einzelverläufen und Signaturen geprüft. Mehr Zielzeit in allen sechs Zellen, aber ohne Rettungen bei Anstieg zugleich mehr niedrige Zeit in beiden Bereichen. Kein Vergleich von Eingriffen bei festem Profil.

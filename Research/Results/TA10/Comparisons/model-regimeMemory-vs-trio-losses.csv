@@ -1,0 +1,7 @@
+plan,left_arm,right_arm,scenario,policy,option,n_pairs,n_subjects,window,scheduled,left_edits,left_rescues,right_edits,right_rescues,tir_worse,tbr70_worse,tbr54_worse,plasma_tir_worse,plasma_tbr70_worse,plasma_tbr54_worse,any_worse,listed
+model,regimeMemory,trio,up,fixed,quest,16,8,full,0,0,1,0,12,6,0,0,6,0,0,6,005/7101 005/7102 009/7101 009/7102 010/7101 010/7102
+model,regimeMemory,trio,up,fixed,noRescue,16,8,full,0,0,0,0,0,5,1,1,3,1,0,5,005/7101 005/7102 008/7101 008/7102 009/7101
+model,regimeMemory,trio,down,fixed,quest,16,8,full,0,0,16,0,44,5,0,1,5,0,0,7,004/7101 004/7102 006/7102 009/7101 009/7102 010/7101 010/7102
+model,regimeMemory,trio,down,fixed,noRescue,16,8,full,0,0,0,0,0,6,0,0,5,0,0,6,004/7101 004/7102 006/7102 007/7102 010/7101 010/7102
+model,regimeMemory,trio,stable,fixed,quest,16,8,full,0,0,9,0,19,7,1,0,6,0,0,7,004/7101 004/7102 005/7102 009/7101 009/7102 010/7101 010/7102
+model,regimeMemory,trio,stable,fixed,noRescue,16,8,full,0,0,0,0,0,6,1,1,5,1,1,6,004/7101 004/7102 005/7102 009/7101 010/7101 010/7102

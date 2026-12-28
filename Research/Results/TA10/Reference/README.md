@@ -459,3 +459,27 @@ weniger häufig angepasst. Gleichzeitig fällt die Zielzeit.
 [Wechselfilter](../Comparisons/transfer-regime-vs-trio.csv) ·
 [Mit Gedächtnis](../Comparisons/transfer-regimeMemory-vs-trio.csv) ·
 [Prüfbeleg](../Comparisons/transfer-trio.json)
+
+## Modellannahmen gegen Trio 1.1.0
+
+Beide Varianten des Zustandsmodells erreichen in allen sechs
+Annahme-Szenario-Kombinationen im Mittel mehr Zeit im Ziel als
+Trio. Darunter sind auch zwei Kontrollen bei stabilem Bedarf.
+Kein Profil wird nachgestellt.
+
+- Bei Anstieg und einer Empfindlichkeit aus dem Modellprofil gewinnen
+  beide 0,622 Prozentpunkte Zielzeit. Eine statt zwölf Rettungen wird
+  simuliert. Bis Stunde 24 trifft der Faktor die Schwelle in fünf
+  statt drei von 16 Fällen.
+- Bei Anstieg in der getrennten Gegenprobe ohne Rettungen steigt die
+  Zielzeit beider Varianten um 1,450 Punkte. Die Zeit unter 70 nimmt
+  um 0,134, die Zeit unter 54 um 0,004 Punkte zu. Die Faktorschwelle
+  erreichen binnen 24 Stunden zwei statt vier der 16 Fälle.
+- Bei Rückgang ohne Rettungen gewinnt die Variante mit Gedächtnis
+  0,322 Punkte im Ziel und spart 1,114 Punkte unter 70. Bei konstantem
+  Bedarf unter derselben Annahme steigt allerdings die Zeit unter 54
+  mit und ohne Gedächtnis um 0,043 Punkte gegenüber Trio.
+
+[Zustandsmodell](../Comparisons/model-regime-vs-trio.csv) ·
+[Zusätzliches Gedächtnis](../Comparisons/model-regimeMemory-vs-trio.csv) ·
+[Einzelabweichungen](../Comparisons/model-regimeMemory-vs-trio-losses.csv)
