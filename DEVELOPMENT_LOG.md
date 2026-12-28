@@ -6275,3 +6275,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Faktorgrenzen für die vorgesehenen Bedarfsänderungen aus der vollständigen Belastungsreihe geprüft. Bei +40 % liegen sieben von 16 Zielschwellen für Trio außerhalb der Reichweite. In den neun beidseitig möglichen Fällen sechs zu drei Treffer binnen 24 Stunden, am Ende neun zu sieben.
 - Der kurze Rückgang bleibt bei beiden ausnahmslos ohne Treffer, obwohl die Schwelle für beide in allen Fällen erreichbar wäre.
+
+## 2026-12-28 00:15 · 639 · TA‑10c · Beide Filter unter 16 Belastungen gegen Trio
+
+- Die Originalkurven über den eigenen Sensitivitätsordner ausgewertet. Schreib- und Prüflauf liefern denselben Nachweis `90383ee81af309d7f72cc3f5cebcf74a5d88ce67902a5c702891bdb035a6f3e7`. Alle sieben Ausgaben zusätzlich mit ihren Prüfsummen abgeglichen.
+- Die beiden Wechselfilter halten in neun Szenarien alle drei mittleren Sensorbedingungen. Die 24 Stunden nach einem sechsstündigen Wechsel zeigen nach Richtung unterschiedliche Zielzeit. Damit sind alle sieben TA‑10c-Originalvergleiche vollständig.

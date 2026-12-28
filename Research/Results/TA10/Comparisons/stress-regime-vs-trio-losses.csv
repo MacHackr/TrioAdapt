@@ -1,0 +1,19 @@
+plan,left_arm,right_arm,scenario,policy,option,n_pairs,n_subjects,window,scheduled,left_edits,left_rescues,right_edits,right_rescues,tir_worse,tbr70_worse,tbr54_worse,plasma_tir_worse,plasma_tbr70_worse,plasma_tbr54_worse,any_worse,listed
+stress,regime,trio,rampUp,fixed,nominal,16,8,full,0,0,2,0,2,2,1,0,6,1,0,6,005/5101 005/5102 007/5101 008/5101 009/5101 009/5102
+stress,regime,trio,rampDown,fixed,nominal,16,8,full,0,0,12,0,18,8,1,0,5,1,0,8,004/5101 004/5102 005/5102 006/5101 006/5102 009/5101 009/5102 010/5102
+stress,regime,trio,briefUp,fixed,nominal,16,8,full,0,0,5,0,8,8,0,0,6,0,0,8,003/5101 004/5101 004/5102 005/5102 009/5101 009/5102 010/5101 010/5102
+stress,regime,trio,briefUp,fixed,nominal,16,8,post,0,0,1,0,1,6,1,0,6,1,0,7,004/5101 004/5102 005/5102 009/5101 009/5102 010/5101 010/5102
+stress,regime,trio,briefDown,fixed,nominal,16,8,full,0,0,7,0,9,8,1,0,7,1,0,10,003/5101 004/5101 004/5102 005/5101 005/5102 007/5101 009/5101 009/5102 010/5101 010/5102
+stress,regime,trio,briefDown,fixed,nominal,16,8,post,0,0,1,0,1,2,1,0,4,1,0,5,004/5102 005/5102 009/5101 009/5102 010/5102
+stress,regime,trio,reverse,fixed,nominal,16,8,full,0,0,12,0,15,7,6,0,5,2,0,11,003/5102 004/5101 004/5102 005/5101 005/5102 006/5101 006/5102 007/5101 007/5102 009/5102 010/5102
+stress,regime,trio,gap,fixed,nominal,16,8,full,0,0,9,0,4,7,3,0,8,2,0,9,003/5101 004/5101 004/5102 005/5101 005/5102 006/5101 009/5101 009/5102 010/5102
+stress,regime,trio,bias,fixed,nominal,16,8,full,0,0,5,0,5,7,1,0,3,0,1,9,003/5102 004/5101 004/5102 005/5102 007/5101 009/5101 009/5102 010/5101 010/5102
+stress,regime,trio,compression,fixed,nominal,16,8,full,0,0,78,0,85,8,1,1,8,0,0,9,004/5101 004/5102 005/5102 006/5101 007/5101 009/5101 009/5102 010/5101 010/5102
+stress,regime,trio,peripheral,fixed,nominal,16,8,full,0,0,8,0,12,4,0,0,5,0,0,5,003/5101 005/5101 005/5102 009/5101 009/5102
+stress,regime,trio,hepatic,fixed,nominal,16,8,full,0,0,2,0,2,6,1,0,7,0,0,8,003/5101 003/5102 004/5101 004/5102 005/5101 005/5102 009/5101 009/5102
+stress,regime,trio,slowAbsorption,fixed,nominal,16,8,full,0,0,17,0,17,8,2,2,8,2,0,10,003/5101 004/5101 004/5102 005/5101 005/5102 007/5101 007/5102 009/5101 009/5102 010/5102
+stress,regime,trio,unannounced,fixed,nominal,16,8,full,0,0,13,0,11,14,2,1,14,2,0,14,003/5101 003/5102 004/5101 004/5102 005/5101 005/5102 006/5101 006/5102 007/5101 007/5102 009/5101 009/5102 010/5101 010/5102
+stress,regime,trio,mildUp,fixed,nominal,16,8,full,0,0,2,0,3,8,0,0,8,0,0,9,003/5101 003/5102 004/5101 004/5102 005/5101 005/5102 007/5101 009/5101 009/5102
+stress,regime,trio,mildDown,fixed,nominal,16,8,full,0,0,9,0,15,6,0,0,5,0,0,7,004/5101 004/5102 005/5102 006/5102 008/5101 009/5102 010/5102
+stress,regime,trio,strongUp,fixed,nominal,16,8,full,0,0,1,0,1,2,0,0,2,0,0,2,009/5101 009/5102
+stress,regime,trio,strongDown,fixed,nominal,16,8,full,0,0,50,0,80,5,2,1,6,2,0,7,003/5101 004/5101 004/5102 006/5101 006/5102 007/5101 007/5102

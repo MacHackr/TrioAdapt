@@ -483,3 +483,28 @@ Kein Profil wird nachgestellt.
 [Zustandsmodell](../Comparisons/model-regime-vs-trio.csv) ·
 [Zusätzliches Gedächtnis](../Comparisons/model-regimeMemory-vs-trio.csv) ·
 [Einzelabweichungen](../Comparisons/model-regimeMemory-vs-trio-losses.csv)
+
+## Wechselfilter und Original unter 16 Belastungen
+
+Bei festem Profil liegen beide Filter in zehn der 16 Szenarien
+im Mittel länger im Ziel. In neun davon steigen zugleich weder
+die Zeit unter 70 noch die unter 54. Bei fehlender Mahlzeitenmeldung
+sind alle drei Bilanzwerte schlechter. Beide Varianten verlieren
+2,355 Prozentpunkte im Ziel und verbringen 0,061 Punkte mehr
+unter 70 sowie 0,014 mehr unter 54. Dazu kommen jeweils 13 statt
+elf simulierte Rettungen.
+
+Die [24 Stunden nach dem sechsstündigen Impuls](../Comparisons/stress-trio-recovery.csv)
+fallen je nach Richtung unterschiedlich aus. Der Filter ohne
+und der Filter mit Gedächtnis verlieren nach dem Anstieg jeweils
+im Mittel 5,625 Zielminuten gegenüber Trio (−0,391 Punkte).
+In sechs Fällen sinkt die Zielzeit, in zehn bleibt sie gleich.
+Nach dem Rückgang gewinnen beide im Mittel 10,313 Minuten
+(+0,716 Punkte). In zwei Fällen sinkt die Zielzeit, in acht
+bleibt sie gleich und in sechs steigt sie. Die Einzelergebnisse
+für die beiden niedrigen Bereiche müssen separat gelesen werden.
+
+[Filter](../Comparisons/stress-regime-vs-trio.csv) ·
+[Abweichungen](../Comparisons/stress-regime-vs-trio-losses.csv) ·
+[Mit Gedächtnis](../Comparisons/stress-regimeMemory-vs-trio.csv) ·
+[Abweichungen mit Gedächtnis](../Comparisons/stress-regimeMemory-vs-trio-losses.csv)

@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "regime_contrasts.py": "11dc3564e5ed05b6050c2a795b254ab3077e164b3f823d700e9ed6b2794e0394",
+    "stress.json": "0b62e703535540188547963cb1c379a6322b85a595afa8bcfde9d03eed9a39bf"
+  },
+  "outputs": {
+    "stress-regime-vs-trio-losses.csv": "988097b0443b6d28b5c228e7111dc2bc2e2bef3fd9a7af48f40939259fec71f6",
+    "stress-regime-vs-trio.csv": "49ca8f98d3470d4f49de8b5a5a44fa37e1b5b6517f5b67aa15ddd94f0b47ccbe",
+    "stress-regime-vs-trio.json": "cc68c40500c8b114bf7eb5b34a8f4f5ae198ba0dd5cdeb3aa05c6b11281cc811",
+    "stress-regimeMemory-vs-trio-losses.csv": "d650055a93306d54bd953a2098752266e187696fa7cb840c65deefdbfb64d856",
+    "stress-regimeMemory-vs-trio.csv": "664323b4a1069c0e3703aba00c0166f05abb99e2eabddc6606581d14855cd968",
+    "stress-regimeMemory-vs-trio.json": "77bdeaa25df0ab1ff5f129ca0985b5654079025303e61bf1cd55660c225c65bb",
+    "stress-trio-recovery.csv": "bd03bbff130d7fb05a97e43339e6b61f6cbf5973fdd27e50e59826d7d76aefe6"
+  },
+  "plan": "stress",
+  "scope": "trio",
+  "source_sha256": "3a26c8928c609aa146d1ce4a14a815ba5508e1c4134d37ca4924376e70caa5d0"
+}
