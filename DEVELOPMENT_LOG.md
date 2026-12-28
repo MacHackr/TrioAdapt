@@ -6280,3 +6280,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Originalkurven über den eigenen Sensitivitätsordner ausgewertet. Schreib- und Prüflauf liefern denselben Nachweis `90383ee81af309d7f72cc3f5cebcf74a5d88ce67902a5c702891bdb035a6f3e7`. Alle sieben Ausgaben zusätzlich mit ihren Prüfsummen abgeglichen.
 - Die beiden Wechselfilter halten in neun Szenarien alle drei mittleren Sensorbedingungen. Die 24 Stunden nach einem sechsstündigen Wechsel zeigen nach Richtung unterschiedliche Zielzeit. Damit sind alle sieben TA‑10c-Originalvergleiche vollständig.
+
+## 2026-12-28 00:15 · 640 · TA‑22 · Lernende Grenzen gegenüber Trio unter 16 Störungen
+
+- 768 Simulationen und 2.308.480 Prognosen aus der Störungsreihe wiedergeprüft, beide Vergleiche gegen die 256 Originalverläufe im Schreib- und Prüflauf bestätigt. Die lernende Variante gewinnt bei vier der 16 Störungen Zielzeit, die feste Variante bei sechs. Damit sind die drei vorgesehenen Originalreihen für TA‑22 ausgewertet.

@@ -403,3 +403,24 @@ Beide verfehlen die gemeinsame Anforderung.
 [Lernende Grenzen](Analysis/transfer-onlineBand-vs-trio.csv) ·
 [Feste Grenzen](Analysis/transfer-staticBand-vs-trio.csv) ·
 [Prüfbeleg](Analysis/transfer-trio.json)
+
+## Lernende Grenzen gegenüber Trio unter 16 Störungen
+
+In allen 16 Belastungen liegen beide Varianten im Mittel kürzer
+unter 70 als Trio. Die lernenden Grenzen kosten in zwölf Szenarien
+Zielzeit, die festen in zehn. Bei verzögerter Aufnahme liegt die
+Zeit unter 54 mit beiden Verfahren um 0,018 Punkte höher. Bei
+fehlender Mahlzeitenmeldung verlieren die lernenden Grenzen
+3,085 Punkte Zielzeit und die festen 2,434.
+
+Bei sechsstündigem Anstieg verliert die lernende Variante 1,060
+Punkte Zielzeit, bei sechsstündigem Rückgang 0,966. Für die
+festen Grenzen sind es 0,608 und 0,550 Punkte. Der dauerhafte
+Rückgang um 40 % ergibt ein anderes Bild. Dort gewinnt die
+lernende Variante 1,027 Punkte Zielzeit, die Zeit unter 70 sinkt
+um 1,143 Punkte und die modellierten Rettungen sinken von 80 auf
+45. Diese Vergleiche umfassen je 16 Paare bei festem Profil.
+
+[Lernende Grenzen](Analysis/stress-onlineBand-vs-trio.csv) ·
+[Feste Grenzen](Analysis/stress-staticBand-vs-trio.csv) ·
+[Prüfbeleg](Analysis/stress-trio.json)

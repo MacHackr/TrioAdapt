@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "analyze.py": "243945f43cd83e4aa434b59942a9115a289f48e92ca2bcb7df74b993d27d659a",
+    "band_analysis.py": "08fd7a88d40f1d301fffe62f98ed23988395f674ef0987dbc7b74169836b0e46",
+    "band_runner.py": "069f4eb03497aea56be162047842b8d682b4c929065e45f95bf1b62759104bbf",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "measurements": "61c504ad8a9c4477ba2686cbe6cfa10467ea1870f9832eeedbe1eacd1d7f33b2",
+    "pool_analysis.py": "c0bd00c030b3244aa76814e3400cf0dc3df65c90fd740b069c8430f24c77c598",
+    "trio": "09aa69cbade60ed0804f86be6778a03eee7bc06bf652913eab9e051f08f64fcd"
+  },
+  "outputs": {
+    "stress-onlineBand-vs-trio.csv": "196d153550657cd6a53ac759a9942f4f61f10801170da4ea31089196a037ba47",
+    "stress-onlineBand-vs-trio.json": "52ac0fb8de50952424a7e2dfc3775b21434079fd99e7e1f1a67fb1e38699ba5f",
+    "stress-staticBand-vs-trio.csv": "db0d1c3f0beff89dc2666b0d1bb1f5ebd1c72eac16084588b951b849952f0c9e",
+    "stress-staticBand-vs-trio.json": "3d18dbf3eb6c36e1980673fc8c6b33b7c69c5f50f29b7f5af097ad83f38eab97"
+  },
+  "plan": "stress"
+}
