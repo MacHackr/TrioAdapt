@@ -15,6 +15,26 @@ in the commit. Push each meaningful commit immediately using
 `git push origin HEAD:refs/heads/experimental/development`. Check the result.
 If access fails, preserve the commit locally and report the failure.
 
+## Completed research snapshot
+
+- The final inventory and release checks are described in
+  [CONTINUITY.md](Research/CONTINUITY.md). From a clean checkout, start with
+  `python3 -B Research/Study/final_check.py --scope quick` and
+  `python3 -B Website/tools/verify_site.py --complete` using the documented
+  dependencies. The full audit is `--scope all --jobs 3`. Use a fixed
+  snapshot. Do not mix an in-progress publication into the audit.
+- Preserve the sealed [reference index](Research/Results/ReferenceIndex.json)
+  and [result index](Research/Results/ResultsIndex.json). Do not regenerate
+  them to silence an inconsistency. Report the first failing path and step.
+  New confirmatory experiments should have a new protocol, versioned data
+  separate from this snapshot and genuinely unrevealed cases.
+- Read [the outcome table](Research/Results/README.md) together with the
+  [main analysis](Research/Results/Analysis/README.md). Reduced modeled
+  edits were not a reliable joint improvement in edits and glucose times.
+  The tests cover synthetic cases only. The next platform checks are
+  [Xcode and the isolated bench](Research/IPHONE.md). Never connect this
+  development product to a person or allow learned commands to reach a pump.
+
 ## Research boundaries
 
 - Isolated engineering bench only. No person, insulin, patient data or therapy

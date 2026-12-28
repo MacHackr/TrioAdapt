@@ -6409,3 +6409,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die Versiegelung mit `verify_results.py --seal` hat 1.592 Dateien, 975 Ausgaben in 247 Manifesten, neun Prüfgruppen für die Profilgewichte und sämtliche 51 gepaarten Berichte aus `Results/Analysis` mit 28.583 Kenngrößen geprüft. Die 51 Berichte umfassen interne Vergleiche. Die 30 direkten Vergleiche der Website mit je 14 Bedingungen verwenden eine andere Auswahl.
 - SHA‑256 von `ResultsIndex.json` ist `c851ca5bd5f5c32b29714e8c74c3492578089a7e4028cd435f56446a8153b317`. Alle erfassten Daten und der Referenzindex sind bereits im Repository. 1.828 lokale Verweise geprüft. Nächster Schritt ist der vollständige Prüflauf aus einer frischen Kopie ohne Rechenordner.
+
+## 2026-12-28 00:42 · 668 · Weiterarbeit · Erster Einstieg für Entwickler und KI-Agenten
+
+- `AGENTS.md` und `Research/CONTINUITY.md` führen zuerst zu den vollständig gesicherten Beständen und den Leseprüfungen. Historische Zwischenstände, Wiederholung, neue Bestätigungsstudien und Apple-Abnahme klar getrennt. 1.841 lokale Verweise kontrolliert.
+- Die Schlussprüfung läuft separat auf der unveränderten Momentaufnahme von `d11370b3e`. Die Anleitung erfordert keinen bestehenden Simulationscache.

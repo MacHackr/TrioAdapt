@@ -5,7 +5,48 @@ Aktueller Stand im [Entwicklungsprotokoll](../DEVELOPMENT_LOG.md).
 Zuständigkeiten der Rechenordner. Die folgenden Schritte betreffen
 ausschließlich die synthetischen Versuche. Kein Gerät anschließen.
 
-## Was tatsächlich vorliegt
+## Gesicherter Abschluss
+
+Die beiden Verzeichnisse mit Prüfsummen gehören zum selben
+Versuchsstand. Der [Referenzindex](Results/ReferenceIndex.json)
+umfasst **zwölf Reihen mit 1.856 vollständigen Originalverläufen**.
+Der [Gesamtindex](Results/ResultsIndex.json) enthält die zugehörigen
+Auswertungen und ergänzenden Dateien. Die Darstellung in der App
+nutzt sieben Reihen mit 1.016 Verläufen in 96 Paaren aus
+Sensor- und Modellpaket. Diese Verlaufszahlen sind keine Anzahl
+unabhängiger Versuchspersonen.
+
+Aus einem sauberen Stand die
+[Prüfung der gespeicherten Ergebnisse](Study/README.md#schlussprüfung-aus-einer-frischen-kopie)
+ohne Simulationsordner und ohne angeschlossenes Gerät ausführen.
+Die beiden folgenden Befehle setzen die dokumentierten Python-
+und Node-Umgebungen voraus.
+
+```bash
+python3 -B Research/Study/final_check.py --scope all --jobs 3
+python3 -B Website/tools/verify_site.py --complete
+```
+
+Die [Websiteprüfung](../Website/README.md) kann mit `--render`
+beide Ausgabeformen im Browser bedienen. Für den
+[optimierten Swift-Test](README.md#vollständiger-test-mit-den-veröffentlichten-ressourcen)
+werden die tatsächlichen App-Ressourcen benötigt. Die
+[Apple-Prüfung](IPHONE.md) umfasst davon getrennt Simulator,
+Gerätebau, Signierung und physisch isolierte Hardware.
+
+**Für die Fortsetzung** zuerst die offenen Fragen im
+[Wegweiser](ATLAS.md) lesen. Für neue Untersuchungen die bestehenden
+Fälle als bereits ausgewertet behandeln. Für eine unabhängige
+Bestätigung Protokoll und neue Fälle vor der Auswertung festlegen,
+die ursprünglichen Vergleichsarme und die versiegelten Dateien
+erhalten. Keine geschützte Ausgabe mit `--seal` neu erzeugen, um
+eine Abweichung zu übergehen.
+
+Die folgenden Angaben dokumentieren auch frühere, unvollständige
+Rechenstände und dienen im Bedarfsfall der Reproduktion. In der
+fertigen Fassung muss keine dieser Serien neu gestartet werden.
+
+## Bestand prüfen und frühere Arbeitsstände einordnen
 
 Im Repository-Stamm mit den [Auswertungspaketen](requirements-audit.txt)
 prüfen. Die ersten beiden Befehle benötigen weder den lokalen
