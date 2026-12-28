@@ -1,0 +1,17 @@
+cohort,left_arm,right_arm,scenario,pairs,profiles,window,level,limit,less_tir,more_tbr70,more_tbr54,more_rescues,glucose_worse,any_worse,earlier,earlier_worse,earlier_glucose_worse,smaller,smaller_worse,resolved,resolved_worse
+primary,adapt,logarithmic,up,32,8,full,cgm,10,9,1,0,0,10,10,20,2,2,32,10,20,2
+primary,adapt,logarithmic,up,32,8,full,plasma,10,9,0,0,0,9,9,19,1,1,32,9,19,1
+primary,adapt,logarithmic,down,32,8,full,cgm,10,14,1,0,0,14,14,6,3,3,32,14,6,3
+primary,adapt,logarithmic,down,32,8,full,plasma,10,14,0,0,0,14,14,4,1,1,32,14,4,1
+primary,adapt,logarithmic,pulseUp,32,8,post,cgm,10,22,2,0,0,23,23,10,9,9,20,13,32,23
+primary,adapt,logarithmic,pulseUp,32,8,post,plasma,10,23,0,0,0,23,23,9,9,9,20,15,32,23
+primary,adapt,logarithmic,pulseDown,32,8,post,cgm,10,27,1,0,0,27,27,5,5,5,9,9,32,27
+primary,adapt,logarithmic,pulseDown,32,8,post,plasma,10,26,0,0,0,26,26,4,4,4,9,9,32,26
+primary,adapt,sigmoid,up,32,8,full,cgm,10,11,1,0,0,12,12,20,2,2,32,12,20,2
+primary,adapt,sigmoid,up,32,8,full,plasma,10,12,0,0,0,12,12,19,2,2,32,12,19,2
+primary,adapt,sigmoid,down,32,8,full,cgm,10,14,1,0,0,14,14,6,3,3,31,13,6,3
+primary,adapt,sigmoid,down,32,8,full,plasma,10,14,0,0,0,14,14,4,1,1,31,13,4,1
+primary,adapt,sigmoid,pulseUp,32,8,post,cgm,10,24,1,0,0,24,24,9,9,9,19,13,32,24
+primary,adapt,sigmoid,pulseUp,32,8,post,plasma,10,23,0,0,0,23,23,9,9,9,19,14,32,23
+primary,adapt,sigmoid,pulseDown,32,8,post,cgm,10,27,0,0,0,27,27,5,5,5,8,8,32,27
+primary,adapt,sigmoid,pulseDown,32,8,post,plasma,10,26,0,0,0,26,26,3,3,3,8,8,32,26

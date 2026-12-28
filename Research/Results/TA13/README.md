@@ -361,3 +361,36 @@ Kontrollkurve genügt als Ziel also nicht.
 [Zeitmaße](Analysis/transfer-trio-effects.csv) ·
 [Einzelmessungen](Measurements/transfer-trio-distances.csv) ·
 [Rechenbeleg](Analysis/transfer-trio.json)
+
+## Dynamische Trio-Optionen · Rückkehr nach einem eintägigen Wechsel
+
+Für jeden Regler wird der Verlauf mit seiner eigenen stabilen
+Gegenrechnung verglichen. Das feste Profil, der gleitende Abstand
+über sechs Stunden und die 10-mg/dl-Grenze sind für alle gleich.
+Bei dauerhaftem Anstieg bleibt die Annäherung am Ende in zwölf
+von 32 Fällen des ersten Entwurfs offen, bei der logarithmischen
+Option in 29 und bei der sigmoidalen in 30. Bei dauerhafter
+Abnahme lauten die Zahlen 26, 32 und 32.
+
+Der mittlere absolute Abstand nach einem dauerhaften Anstieg
+beträgt 6,54 gegenüber 12,77 und 13,58 mg/dl, nach dem Rückgang
+10,08 gegenüber 15,02 und 15,03 mg/dl. Trotz des kleineren
+Abstands nach dem Rückgang liegt die absolute Zielzeit des
+ersten Entwurfs unter beiden dynamischen Referenzen.
+
+Nach **nur einem Tag** Bedarfsänderung erreichen alle drei
+Regler in allen 32 Verläufen wieder anhaltende Nähe. Die Uhr
+beginnt mit dem Ende des Impulses.
+
+| Zeit bis zur anhaltenden Nähe in Stunden | Erster Entwurf | Logarithmisch | Sigmoidal |
+|---|---:|---:|---:|
+| Nach dem Anstieg | 12,30 | 9,32 | 11,00 |
+| Nach dem Rückgang | 17,12 | 15,23 | 13,74 |
+
+Bei beiden Impulsrichtungen und gegenüber beiden dynamischen
+Optionen dauert die Rückkehr des ersten Entwurfs im Mittel länger.
+
+[Zeitvergleiche](Analysis/primary-dynamic-effects.csv) ·
+[Abstände](Analysis/primary-dynamic-distances.csv) ·
+[Nachweise der Paarung](Measurements/primary-dynamic.json) ·
+[Abweichungen](Analysis/primary-dynamic-losses.csv)

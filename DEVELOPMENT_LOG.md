@@ -6384,3 +6384,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Zwei dynamische Originaloptionen mit je 160 festen und 160 täglichen Vergleichsverläufen. 1.920 Zielvergleiche in 60 Gruppen anhand der belegten Endpunkte geprüft. Keine Vollerhebung der 32 Terminpläne für diese beiden Originaloptionen.
 - Bei Anstieg ist die eigene Vorgabe häufiger ohne Eingriff erreichbar als das gemeinsame Sensorziel der täglich geprüften Autosens-Referenz.
+
+## 2026-12-28 00:40 · 662 · Dynamische Trio-Optionen · Rückkehr nach einem eintägigen Wechsel
+
+- Für zwei dynamische Referenzen die 640 Originalverläufe in 64 Zehnergruppen gepaart. Messungen und acht Auswertungstabellen nachgeprüft. Dauerhafte Wechsel hinterlassen beim ersten Entwurf im Mittel den kleineren absoluten Abstand. Nach kurzen Wechseln dauert die Rückkehr im Mittel länger als bei beiden dynamischen Trio-Optionen.

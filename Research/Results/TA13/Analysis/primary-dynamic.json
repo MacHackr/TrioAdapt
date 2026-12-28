@@ -1,0 +1,66 @@
+{
+  "arm_pairs": [
+    [
+      "adapt",
+      "logarithmic"
+    ],
+    [
+      "adapt",
+      "sigmoid"
+    ]
+  ],
+  "arms": [
+    "logarithmic",
+    "sigmoid"
+  ],
+  "bootstrap": {
+    "generator": "numpy PCG64",
+    "interpolation": "linear",
+    "limits": [
+      0.025,
+      0.975
+    ],
+    "n": 10000,
+    "seed": 20261226,
+    "unit": "subject"
+  },
+  "inputs": {
+    "PAIRED_TIME.md": "58b2fc062e739f53566a8a0b03e29da20254168e06655f1a2d06b1ea7cc75568",
+    "inference.py": "4c2cd436f050ed8a058d3ea23de771a77127b5dbf2a80a7cba52b73027e6b139",
+    "metrics.py": "d4b7ae42f3e0c1e4e558342b542d1b46d2d369d91acbd1044a19c3e32850e9c1",
+    "paired_analysis.py": "90c52babc5e9ca8b8678bc2c4439a29e457070fa9256f9bfdd373e2e70dee664",
+    "paired_contrasts.py": "a9c024ab455bb8f43afca12b66f4b7b939ac03f9c92b3145c56ff42d88155600",
+    "paired_evidence.py": "77018fb65fb762ae8f1d82433e583e04ead5b8afcba576f693d93e2f48e3b520",
+    "paired_runner.py": "462ea5e4bdfc992c983ade8fccbf4bc3b05ce14e904aab5a9cab8bc1cd1110fe",
+    "paired_tables.py": "f5a55a3c9c6e31d7e1cc221c60398ed2b0c11d43e1690ce44b929f456e5f3f26",
+    "paired_time.py": "54b2c9d42f739e2b1e1385a495bc200b888b2e0f0219cc939b1cb01f92253dea",
+    "paired_trace.py": "2ff796d80be030cb4caebad5ead346e39a9ef22cc77cfd37260d7cc55bbf6371",
+    "schedule_cases.py": "2583afbd46ce87f36524e05c90971d7b4ccc32bfce9fb9a2462fe09c18706bb4"
+  },
+  "measurements": {
+    "controllers": "2478140c4532e035e9d46641bff148fbb338283c73b48ec41573a52e53770250",
+    "dynamic": "c51559dc0e46f644e074e34cd87e51e49f4a00e976b480b5dc504bd429ae51ec"
+  },
+  "outputs": {
+    "primary-dynamic-absolute.csv": "779d7768a9a02fed7691bf6aec423bcd0705dedf36a8cd8fda8b971177940ddf",
+    "primary-dynamic-blocks.csv": "f8ec13da8d76e0a815a896fea71430bd5b5294e331ca6d353ddf3be5529a4740",
+    "primary-dynamic-distances.csv": "6bb10d41c39aa9a0df410e46f878aebe044f5a9e79d4f9a990e19e7e37f43be2",
+    "primary-dynamic-effects.csv": "e64d348db39f26f5a70adb01222aa47f344d76152bf06e6cfaa978710f2f98b5",
+    "primary-dynamic-factors.csv": "df874e47e89fb96a8715eda9d119373691a043a219c04acd1138b0aee6b3d677",
+    "primary-dynamic-forks.csv": "5ed4f1899d6d33b2159ddb14125e764c9ac1f851266cf0765f744d29a97152dd",
+    "primary-dynamic-losses.csv": "ab4adbcaf2fece0ee0cffb5f16bac88cdf4a7c5f7c192d01322d5d789a3cf86a",
+    "primary-dynamic-reviews.csv": "85987eb19b9e5f4e59820eb2b80f26e2f7448d743d144e0c3bc1e489e4fb5a0e"
+  },
+  "plan": "primary",
+  "rows": {
+    "absolute": 24,
+    "blocks": 192,
+    "distances": 48,
+    "effects": 540,
+    "factors": 24,
+    "forks": 56,
+    "losses": 16,
+    "reviews": 20
+  },
+  "stage": "dynamic"
+}
