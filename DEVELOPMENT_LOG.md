@@ -6210,3 +6210,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Die historische Originalserie mit Einzelaufrufen hat 96/96 Fälle abgeschlossen. Die letzten zwölf gehören zu Profil 010. Alle acht Profile, Reize und früheren Teiltabellen mit `checkpoint.py model trio Research/.build/confirm --finish` geprüft.
 - Die Zeilen messen Verläufe bei festem Profil. Keine Fallauswahl und keine Aussage über Profiländerungen aus diesem Teilversuch. Paarvergleiche und Rohdaten folgen.
+
+## 2026-12-28 00:07 · 625 · Modellannahmen · Schutzwirkung und Zielzeit getrennt lesen
+
+- 680 gepaarte Kennzahlen beider prädiktiven Varianten gegen dieselben 96 Originalfälle. Je sechs Zellen, alle mit festem Profil. Modellintervalle und Einzellaufabweichungen bleiben in den Tabellen erhalten.
+- Beim ersten Entwurf ist die mittlere Zielzeit bei beiden dauerhaften Veränderungen in beiden Annahmen höher. Die niedrige Zeit steigt in einer Zelle um einen einzelnen Fünfminutenwert. Kein Test der Änderungszahl.

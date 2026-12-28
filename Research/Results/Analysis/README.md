@@ -264,3 +264,33 @@ Mittel). Der strikte Test bleibt auch an dieser Grenze unverändert.
 Außerdem nimmt bei Anstieg mit beiden Prüfregeln die Zeit unter 70
 zu. Beide Weiterentwicklungen wurden nach Einsicht in diese Modellfamilie
 untersucht. Die Fälle teilen sich die gleichen Störungen.
+
+## Modellannahmen · Schutzwirkung und Zielzeit getrennt lesen
+
+Je 16 Paare aus acht Profilen bei festem Profil, sechs Auswertungstage.
+**Die beiden Modelländerungen sind keine Faktoren eines gekreuzten
+Versuchs.** Ihre Differenz beschreibt nicht den Effekt einer einzelnen
+Änderung. Die folgenden Werte gelten für den
+[ersten Entwurf gegen Trio](model-vs-trio.csv), jeweils in Prozentpunkten.
+
+| Annahme | Bedarf | Δ Zielzeit [95 %] | Δ unter 70 [95 %] | Δ unter 54 |
+|---|---|---:|---:|---:|
+| Empfindlichkeit aus Modellprofil | Anstieg | +0,094 [−2,456, +2,861] | −0,217 [−0,662, +0,011] | 0 |
+| Empfindlichkeit aus Modellprofil | Rückgang | +0,362 [−0,568, +1,320] | −0,825 [−1,740, −0,072] | −0,109 |
+| Simulierte Rettung entfällt | Anstieg | +1,432 [+0,007, +3,530] | +0,004 [0, +0,011] | 0 |
+| Simulierte Rettung entfällt | Rückgang | +0,297 [−0,774, +1,751] | −0,832 [−2,206, −0,018] | −0,557 |
+
+Bei Rückgang sind das im Mittel 71,25 bzw. 71,88 Minuten weniger
+unter 70. Nur bei der ersten Annahme werden Rettungen simuliert.
+Dort zählen wir bei Rückgang 18 statt 44. Bei Anstieg ohne Rettungen
+entspricht die zusätzliche niedrige Zeit einem einzigen
+Fünfminutenwert über alle 16 Verläufe. Bei stabilem Bedarf liegt die
+Zielzeit unter beiden Annahmen niedriger (−0,293 und −0,615 Punkte).
+
+Die [Reaktionsschwelle](model-vs-trio.json) erreichen bei Rückgang
+bis Stunde 24 jeweils 15 von 16 gegenüber 6 bzw. 10. Bei Anstieg
+sind es 12 gegenüber 3 und 11 gegenüber 4. Die
+[spätere Kombination](model-combined-vs-trio.csv) verliert bei
+Anstieg unter der ersten Annahme 0,058 Punkte Zielzeit und gewinnt
+unter der zweiten 1,758 bei 0,080 Punkten mehr unter 70.
+Ohne Einstellungsprüfung lässt sich die Hauptfrage nicht entscheiden.
