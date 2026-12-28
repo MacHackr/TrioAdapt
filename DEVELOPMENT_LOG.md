@@ -6300,3 +6300,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - Alle 32 Gruppen und 320 sigmoidalen Originalverläufe mit `prefix_series.py primary finish` abgeschlossen. 299.399 direkte Aufrufe, 437.881 gemeinsam nutzbare Entscheidungen bei gleichen Eingaben.
 - Die beiden vorab festgelegten späten Einzelproben mit 744.089 Bytes stimmen einschließlich der Nachkommastellen. Schreib- und Prüflauf bestanden. Eigene Rohdaten und Gegenüberstellung folgen.
+
+## 2026-12-28 00:19 · 644 · Zusatzvergleich · Trio mit sigmoidaler dynamischer Empfindlichkeit
+
+- 320 gepaarte Kurven gegen die sigmoidale Option des Originals. 11/14 Mittelwerte, 8/14 Einzelintervalle, gemeinsame Anforderung verfehlt. Bei Anstieg fünf statt vier modellierte Änderungen. Bei Rückgang sechs statt neun, dabei unter täglicher Prüfung 22,50 Minuten weniger im Ziel.
+- Der Unterschied der internen Faktoren ist wegen der unterschiedlichen Bedeutung der Signale nur ergänzend interpretierbar. Der Vergleich zur tatsächlich quittierten Menge folgt nach der zweiten dynamischen Option.

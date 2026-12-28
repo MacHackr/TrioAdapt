@@ -336,3 +336,40 @@ der 16 Zellen zugleich mindestens die Zielzeit und höchstens die
 beiden niedrigen Zeitanteile von Trio. Bei nicht gemeldeten Mahlzeiten
 verlieren beide noch 2,836 Punkte Zielzeit. Die Zellen teilen sich
 Profile und Zufallsfolgen. Die Anzahl ist keine Erfolgswahrscheinlichkeit.
+
+## Zusatzvergleich · Trio mit sigmoidaler dynamischer Empfindlichkeit
+
+**11 von 14 Mittelwertbedingungen, acht von 14 Einzelintervallen.**
+Der erste Entwurf verfehlt die Änderungszahl bei Mehrbedarf und
+beide Zielzeitbedingungen bei Minderbedarf. Acht Profile und
+vier Startwerte je Profil sind dieselben wie im Hauptvergleich.
+[Versuchsplan und Tagesmengen](../../Study/DYNAMIC.md) ·
+[Vergleichstabelle](primary-vs-sigmoid.csv) ·
+[Entscheidung und Zeiten](primary-vs-sigmoid.json)
+
+| Dauerhafter Wechsel | Änderungen Entwurf / Trio | Δ Ziel fest / täglich | Δ unter 70 fest / täglich | Δ unter 54 fest / täglich |
+|---|---:|---:|---:|---:|
+| +25 % | 5 / 4 | +1,062 / +1,036 | −0,052 / −0,038 | 0 / 0 |
+| −25 % | 6 / 9 | −0,295 / −0,260 | −0,436 / −0,248 | −0,072 / −0,011 |
+
+Je 32 Paare, sechs Auswertungstage. Zeitdifferenzen in Prozentpunkten,
+Änderungen in Summe bei täglicher Prüfung. Bei Mehrbedarf stehen
+im Mittel 89,53 Minuten mehr im Ziel **einer zusätzlichen Änderung**
+in der gesamten Gruppe gegenüber. Bei Minderbedarf fehlen im Mittel
+22,50 Zielminuten. Die Zeit unter 70 fällt um 21,41 Minuten. Die
+Intervalle für die mittlere Änderungsdifferenz schließen in beiden
+Richtungen Gleichstand ein. Bei gleichbleibendem Bedarf beträgt die
+Zahl der Änderungen bereits null gegenüber vier.
+
+Nur ein Tag Anstieg führt bei täglicher Prüfung zu sieben statt fünf
+Änderungen, ein Tag Rückgang zu zwei statt vier. Am ersten Tag nach
+dem Rückgang liegt die Zielzeit in 23 Paaren niedriger und in zwei
+höher. Der mittlere Unterschied beträgt −3,895 Punkte über diesen
+einen Tag, also −56,09 Minuten.
+
+Bei festen Profilen trifft die gemessene interne Größe dieser
+Trio-Option bis Stunde 48 bei Anstieg in keinem und bei Rückgang
+in einem von 32 Fällen die Schwelle. Ihre dynamische Empfindlichkeit
+hängt direkt von der Glukose ab. Aus diesem Signal allein folgt
+keine Aussage über den Zeitpunkt der virtuellen Abgabe oder die
+Qualität der Glukoseverläufe.
