@@ -130,6 +130,29 @@ AlgorithmPackage/.build/debug/TrioAlgorithmPackageTests.xctest \
   --testing-library swift-testing --filter TrioAdapt --no-parallel
 ```
 
+### Vollständiger Test mit den veröffentlichten Ressourcen
+
+```bash
+TRIOADAPT_COMPLETE_POOLS=1 TRIOADAPT_COMPLETE_GROUPS=1 \
+TRIOADAPT_COMPLETE_LOWS=1 TRIOADAPT_COMPLETE_BANDS=1 \
+Research/swift.sh test -c release --no-parallel --filter TrioAdapt
+```
+
+Der optimierte Lauf enthält vier zusätzliche Archivtests. Am
+28. Dezember 2026 bestanden in der Linux-Umgebung alle **346 Tests
+in 99 Gruppen**. Der Lauf nutzte das vorhandene Release-Testprogramm
+mit `--skip-build`. Die geprüften Swift-Dateien haben sich seit
+dessen Bau nicht geändert. Beim ersten Aufruf in einem neuen
+Arbeitsverzeichnis den oben gezeigten Befehl mit Build verwenden.
+
+Der Archivtest der niedrigen Zeiten liest alle 1.016 App-Verläufe.
+Der Gruppentest zu den Profiländerungen umfasst die fünf dafür
+vorgesehenen Gruppen mit festen und täglichen Vergleichen.
+Die weiteren Tests prüfen die Vorhersageverfahren TA‑21 und TA‑22.
+Die [separate Neuberechnung der sieben Beispiele](PHONE_REPLAY.md)
+verwendet zusätzlich den gemeinsamen App-Code ohne Paketdefinition.
+Die [Apple-Prüfung](IPHONE.md) bleibt eigenständig.
+
 [Reference.swift](../Trio/Sources/APS/TrioAdapt/Reference.swift) führt Trios
 Generatoren direkt aus. Die virtuelle Uhr ersetzt die Systemzeit. Der Adapter
 erzeugt 24 Stunden Pumpen-, Mahlzeiten- und Glukosehistorie, für Meal und

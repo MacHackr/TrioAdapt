@@ -6313,3 +6313,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:20 · 646 · Sigmoidale Referenz · Die längste niedrige Episode einzeln prüfen
 
 - 320 Paare in zehn Zellen unabhängig vom Hauptvergleich geprüft. 685 Sensorminuten unter 70 weniger beim täglichen Minderbedarfsvergleich. In einem Paar ist dabei die längste Episode länger. Am Beispiel 009/4102 Zahl und Länge nach kurzem Anstieg getrennt.
+
+## 2026-12-28 00:20 · 647 · Vollständiger Swift-Prüflauf · 346 Tests in 99 Gruppen
+
+- Mit allen vier Vollständigkeitsschaltern, dem unveränderten optimierten Testprogramm und serieller Ausführung alle 346 Tests in 99 Gruppen unter Linux bestanden. Alle 1.016 App-Verläufe der niedrigen Bereiche enthalten. Laufdauer 457,555 Sekunden. Die früheren Probleme bei stark ausgelasteter paralleler Debug-Ausführung bleiben dokumentiert.
+- Die getrennte Forschungsumgebung hat 580 Python-Studientests bestanden. Die systemgebundenen Abnahmen auf iPhone und in Xcode bleiben offen. Die Forschungsanleitung enthält den vollständigen reproduzierbaren Release-Aufruf.
