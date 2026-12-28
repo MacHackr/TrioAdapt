@@ -6256,3 +6256,8 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 ## 2026-12-28 00:11 · 634 · Vollständige Originalexporte für stress-trio
 
 - 8 Profilarchive mit 256 separat neu ausgewerteten CSV-Verläufen und 589824 Fünfminutenschritten. Nach dem Packen alle Bytes mit den festgeschriebenen SHA-256 der Ergebnistabellen abgeglichen.
+
+## 2026-12-28 00:11 · 635 · Sechzehn Belastungen · Größe und Dauer des Wechsels zählen
+
+- 3 × 895 gepaarte Kennzahlen aus 256 Referenzen, inklusive der vorübergehenden Verläufe. Bei sechs Stunden Bedarfsänderung erreicht der erste Entwurf nie die festgelegte Faktorschwelle. Bei einem dauerhaften Sprung um 40 % sind die mittleren Zielzeiten höher, bei 12 % beidseits niedriger.
+- In allen 16 Bedingungen weniger Zeit unter 70, in zwölf davon weniger Zeit im Ziel. Alle Bedingungen bleiben einzeln einsehbar.

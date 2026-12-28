@@ -294,3 +294,45 @@ sind es 12 gegenüber 3 und 11 gegenüber 4. Die
 Anstieg unter der ersten Annahme 0,058 Punkte Zielzeit und gewinnt
 unter der zweiten 1,758 bei 0,080 Punkten mehr unter 70.
 Ohne Einstellungsprüfung lässt sich die Hauptfrage nicht entscheiden.
+
+## Sechzehn Belastungen · Größe und Dauer des Wechsels zählen
+
+Der [erste Entwurf](stress-vs-trio.csv) liegt im Mittel bei **allen
+16 Belastungen** kürzer unter 70 mg/dl als Trio. Gleichzeitig geht
+in **zwölf** davon Zielzeit verloren. Bei verzögerter Aufnahme
+steigt sogar die Zeit unter 54 um 0,007 Punkte, zwei Fünfminutenwerte
+über alle 16 Paare. Das feste Profil erlaubt keinen Schluss auf die
+Zahl späterer Profiländerungen.
+
+| Belastung | Δ Zielzeit | Δ unter 70 | Δ unter 54 | Rettungen Entwurf / Trio |
+|---|---:|---:|---:|---:|
+| Anstieg über drei Tage | +0,300 | −0,119 | 0 | 1 / 2 |
+| Rückgang über drei Tage | −0,676 | −0,231 | −0,054 | 9 / 18 |
+| Sechs Stunden Mehrbedarf | −0,926 | −0,217 | 0 | 2 / 8 |
+| Sechs Stunden Minderbedarf | −0,868 | −0,250 | 0 | 4 / 9 |
+| +40 % über sechs Tage | +3,064 | −0,040 | 0 | 0 / 1 |
+| −40 % über sechs Tage | +0,944 | −1,121 | −0,123 | 50 / 80 |
+| Nicht gemeldete Mahlzeiten | −3,006 | −0,156 | 0 | 8 / 11 |
+
+Differenzen in Prozentpunkten, je 16 Paare. Beim großen Anstieg
+gewinnt der erste Entwurf im Mittel 265 Zielminuten, beim großen
+Rückgang 82. In beiden Richtungen sind es elf von 16 Verläufen mit
+mehr Zielzeit. Bei nur zwölf Prozent Änderung verliert er im Mittel
+in beiden Richtungen. Die fehlenden Mahlzeitenmeldungen kosten im
+Vergleich zu Trio im Mittel 260 Zielminuten. In 13 von 16 Paaren
+liegt die Zielzeit niedriger.
+
+Bei einem [sechsstündigen Impuls](stress-vs-trio.json) trifft der
+erste Entwurf in keinem der 32 Fälle die Faktorschwelle während der
+Störung. Trio trifft sie einmal beim Anstieg. Eine spätere Nähe zum
+Ausgangsfaktor kann hier bereits durch die ausgebliebene Reaktion
+entstehen. Bei den dreitägigen Rampen stehen beide nach 48 Stunden
+erst bei fünf Treffern je Richtung. Bis Stunde 72 trifft der Entwurf
+bei 12 Anstiegen und 16 Rückgängen, Trio bei sieben und neun.
+
+Die nachfolgenden Varianten mit [Kombination](stress-combined-vs-trio.csv)
+und [Gedächtnis](stress-memory-vs-trio.csv) erreichen in jeweils acht
+der 16 Zellen zugleich mindestens die Zielzeit und höchstens die
+beiden niedrigen Zeitanteile von Trio. Bei nicht gemeldeten Mahlzeiten
+verlieren beide noch 2,836 Punkte Zielzeit. Die Zellen teilen sich
+Profile und Zufallsfolgen. Die Anzahl ist keine Erfolgswahrscheinlichkeit.
