@@ -222,3 +222,25 @@ die weitere Entwicklung offen.
 [Szenarien](transfer-trio-groups.csv) ·
 [Beide Richtungen](transfer-trio-joint.csv) ·
 [Nachweis](transfer-trio.json)
+
+## Vergleich mit der sigmoidalen Option von Trio
+
+Über alle **81 Prüfregeln** liegt die Zahl der Änderungen des
+ersten Entwurfs bei dauerhaftem Anstieg um mindestens eine und
+höchstens drei über der sigmoidalen Referenz. Bei dauerhaftem
+Rückgang spart er dagegen stets mindestens drei und höchstens
+fünf Änderungen. Keine der 81 Regeln spart in beiden Richtungen.
+
+Die beiden eintägigen Änderungen zeigen dasselbe Vorzeichenmuster.
+Beim Anstieg hat der Entwurf ein bis zwei zusätzliche Änderungen,
+beim Rückgang zwei bis fünf weniger. Bei konstantem Bedarf sind es
+über alle 81 Regeln genau vier weniger. Damit hängt das Zeichen
+des Anstiegsbefunds hier an der Konfiguration der Referenz.
+Die Zahlen beziehen sich auf die Summe über jeweils 32 Verläufe.
+Sie schließen auch die Grenzen für von der beobachteten
+Vorgeschichte abweichende Entscheidungen ein.
+
+[Einzelfälle](primary-sigmoid-cases.csv) ·
+[Szenarien](primary-sigmoid-groups.csv) ·
+[Beide Richtungen](primary-sigmoid-joint.csv) ·
+[Nachweis](primary-sigmoid.json)

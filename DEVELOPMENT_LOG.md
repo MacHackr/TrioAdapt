@@ -6305,3 +6305,7 @@ Die zugehörigen Commits findet man mit `git log --oneline -- DEVELOPMENT_LOG.md
 
 - 320 gepaarte Kurven gegen die sigmoidale Option des Originals. 11/14 Mittelwerte, 8/14 Einzelintervalle, gemeinsame Anforderung verfehlt. Bei Anstieg fünf statt vier modellierte Änderungen. Bei Rückgang sechs statt neun, dabei unter täglicher Prüfung 22,50 Minuten weniger im Ziel.
 - Der Unterschied der internen Faktoren ist wegen der unterschiedlichen Bedeutung der Signale nur ergänzend interpretierbar. Der Vergleich zur tatsächlich quittierten Menge folgt nach der zweiten dynamischen Option.
+
+## 2026-12-28 00:20 · 645 · TA‑23 · Vergleich mit der sigmoidalen Option von Trio
+
+- 160 Paarverläufe und 12.960 Regelkombinationen zweimal geprüft. Beim dauerhaften Anstieg schließt jede Regel eine Einsparung gegenüber der sigmoidalen Option aus, beim Rückgang sichert sie eine Einsparung innerhalb des Rechenmodells.
